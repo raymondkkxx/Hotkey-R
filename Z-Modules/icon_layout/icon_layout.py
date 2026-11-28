@@ -356,7 +356,7 @@ class CodebaseSyncEngine:
         for c in candidates:
             try:
                 c_res = c.resolve()
-                if (c_res / "raymond_hotkey.ahk").is_file() or (c_res / "Z-Config").is_dir():
+                if (c_res / "Hotkey-R.ahk").is_file() or (c_res / "Z-Config").is_dir():
                     return c_res
             except Exception:
                 continue
@@ -364,7 +364,7 @@ class CodebaseSyncEngine:
 
     def update_paths(self, root: Path):
         self.project_root = Path(root).resolve()
-        self.path_main_ahk = self.project_root / "raymond_hotkey.ahk"
+        self.path_main_ahk = self.project_root / "Hotkey-R.ahk"
         self.path_settings = self.project_root / "Z-Config" / "Settings.ahk"
         self.path_site_configs = self.project_root / "Z-Config" / "SiteConfigs.ahk"
         self.path_cluster = self.project_root / "Z-Lib" / "RadialCluster.ahk"

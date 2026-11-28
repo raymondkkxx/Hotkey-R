@@ -11,13 +11,13 @@ from pathlib import Path
 # ==============================================================================
 DEFAULT_ROOT = Path(r"C:\Users\raymond\Desktop\Hotkey-R")
 SCRIPT_DIR = Path(__file__).resolve().parent if "__file__" in locals() else DEFAULT_ROOT
-ROOT_DIR = SCRIPT_DIR if (SCRIPT_DIR / "raymond_hotkey.ahk").exists() else DEFAULT_ROOT
+ROOT_DIR = SCRIPT_DIR if (SCRIPT_DIR / "Hotkey-R.ahk").exists() else DEFAULT_ROOT
 
 OUTPUT_FILE = ROOT_DIR / "all-AHKs.md"
 
 # 扫描目标（严格按优先级顺序排列）
 TARGET_PATHS = [
-    ROOT_DIR / "raymond_hotkey.ahk",
+    ROOT_DIR / "Hotkey-R.ahk",
     ROOT_DIR / "Z-Config",
     ROOT_DIR / "Z-Lib",
     ROOT_DIR / "Z-Modules"

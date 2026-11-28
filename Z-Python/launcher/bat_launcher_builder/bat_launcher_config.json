@@ -112,7 +112,7 @@
     },
     {
       "name": "启动 Hotkey-R",
-      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\raymond_hotkey.ahk",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\Hotkey-R.ahk",
       "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R",
       "args": "",
       "category": "AHK",

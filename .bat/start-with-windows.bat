@@ -229,8 +229,8 @@ if errorlevel 1 (
 
 :: 10. 启动 Hotkey-R (异步启动后继续)
 echo [10/11] 正在启动 Hotkey-R [异步启动后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\raymond_hotkey.ahk" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\raymond_hotkey.ahk"
+if not exist "%USERPROFILE%\Desktop\Hotkey-R\Hotkey-R.ahk" (
+    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\Hotkey-R.ahk"
     set /a ERR_COUNT+=1
     goto :STEP_DONE_10
 )
@@ -238,7 +238,7 @@ if not exist "%USERPROFILE%\Desktop\Hotkey-R" (
     echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R"
     set /a WARN_COUNT+=1
 )
-start "" /d "%USERPROFILE%\Desktop\Hotkey-R" "%USERPROFILE%\Desktop\Hotkey-R\raymond_hotkey.ahk"
+start "" /d "%USERPROFILE%\Desktop\Hotkey-R" "%USERPROFILE%\Desktop\Hotkey-R\Hotkey-R.ahk"
 if errorlevel 1 (
     echo     [报错] 任务 "启动 Hotkey-R" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
     set /a ERR_COUNT+=1

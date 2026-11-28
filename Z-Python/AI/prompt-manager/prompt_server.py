@@ -32,7 +32,7 @@ INACTIVITY_TIMEOUT_MS = 10000  # Auto-hide after 10 seconds of inactivity
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 PROJECT_DIR = next(
-    (p for p in [SCRIPT_DIR, *SCRIPT_DIR.parents] if (p / "raymond_hotkey.ahk").is_file() or (p / "Z-Config").is_dir()),
+    (p for p in [SCRIPT_DIR, *SCRIPT_DIR.parents] if (p / "Hotkey-R.ahk").is_file() or (p / "Z-Config").is_dir()),
     SCRIPT_DIR.parent.parent.parent,
 )
 PROMPT_DIR = PROJECT_DIR / "Z-Resources" / "prompts"

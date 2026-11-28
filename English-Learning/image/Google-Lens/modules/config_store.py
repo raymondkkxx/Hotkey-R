@@ -45,7 +45,7 @@ PROJECT_DIR = SCRIPT_DIR.parent
 def _resolve_hotkey_root_dir() -> Path:
     """Walk upward from SCRIPT_DIR to locate the Hotkey-R root directory."""
     for parent in SCRIPT_DIR.parents:
-        if (parent / "Z-Resources").is_dir() or (parent / "raymond_hotkey.ahk").is_file():
+        if (parent / "Z-Resources").is_dir() or (parent / "Hotkey-R.ahk").is_file():
             return parent
     return SCRIPT_DIR.parents[2] if len(SCRIPT_DIR.parents) > 2 else SCRIPT_DIR.parent
 

@@ -26,7 +26,7 @@ class PathResolver:
         向上递归查找主项目根目录（通过特征文件/目录识别，兼容任意嵌套深度）
         """
         service_dir = cls.get_service_dir()
-        markers = ("Z-Resources", "Z-Config", "ahk_core", "config", "main.ahk", "raymond_hotkey.ahk")
+        markers = ("Z-Resources", "Z-Config", "ahk_core", "config", "main.ahk", "Hotkey-R.ahk")
 
         for candidate in [service_dir, *service_dir.parents]:
             if any((candidate / m).exists() for m in markers):
