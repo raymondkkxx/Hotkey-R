@@ -1,0 +1,40 @@
+{
+  "active_index": 6,
+  "presets": [
+    {
+      "name": "Reddit真实讨论",
+      "mode": "suffix",
+      "content": "site:reddit.com"
+    },
+    {
+      "name": "GitHub开源项目",
+      "mode": "suffix",
+      "content": "site:github.com"
+    },
+    {
+      "name": "官方文档检索",
+      "mode": "suffix",
+      "content": "docs OR documentation"
+    },
+    {
+      "name": "StackOverflow方案",
+      "mode": "suffix",
+      "content": "site:stackoverflow.com"
+    },
+    {
+      "name": "专业PDF报告",
+      "mode": "suffix",
+      "content": "filetype:pdf"
+    },
+    {
+      "name": "高质量中文博客",
+      "mode": "suffix",
+      "content": "(site:juejin.cn | site:zhihu.com)"
+    },
+    {
+      "name": "无后缀常规搜索",
+      "mode": "suffix",
+      "content": ""
+    }
+  ]
+}

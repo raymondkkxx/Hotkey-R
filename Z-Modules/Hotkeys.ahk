@@ -1,0 +1,1594 @@
+﻿#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\Hotkeys.ahk
+; 说明: 全局功能键映射、多击与长按调度、极速单画布右键长按与 Python/AHK 双热重载引擎
+; ==============================================================================
+
+; ==============================================================================
+;            【一、 基础功能快捷键 (解决 Alt 键粘滞)】
+; ==============================================================================
+
+F1::Send("^z")
+
+; ==============================================================================
+;            【桌面全量分屏与槽位定向移动 (F2 组合键生态 & Windows Zoom)】
+; ==============================================================================
+
+#z::WindowTileManager.ToggleWindowsZoom()
+~#Tab::WindowTileManager.NotifyTaskView()
+
+F2 & 1::WindowTileManager.MaximizeAll()
+F2 & 2::WindowTileManager.Tile(2)
+F2 & 3::WindowTileManager.Tile(3)
+F2 & 4::WindowTileManager.Tile(4)
+
+F2 & Left::WindowTileManager.MoveActiveWindow("Left")
+F2 & Right::WindowTileManager.MoveActiveWindow("Right")
+F2 & Up::WindowTileManager.MoveActiveWindow("Up")
+F2 & Down::WindowTileManager.MoveActiveWindow("Down")
+
+F2 & LButton::WindowTileManager.TogglePinHoverWindow()
+F2 & RButton::WindowTileManager.EvacuateUnderPinnedWindows()
+
+TriggerTogglePinWindow(*) {
+    RadialCluster.HideAll()
+    Sleep(25)
+    WindowTileManager.TogglePinHoverWindow()
+}
+
+$F2::Send("{F2}")
+
+#e::OpenDesktopFolderTop()
+F2 & a::SysUtils.SmartRun(APP_QuickStart)
+F2 & d::OpenDesktopFolderTop()
+F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
+F2 & r::Run('explorer.exe "' A_ScriptDir '"')
+
+F3::Send("^v")
+F4::Send("^a")
+
+; ==============================================================================
+;           【F5 智能长短按调度：短按复制并展示悬浮面板，长按全选再复制并展示悬浮面板】
+; ==============================================================================
+
+$F5::HandleF5Key()
+
+HandleF5Key(*) {
+    static isF5Held := false
+    if (isF5Held)
+        return
+
+    isF5Held := true
+    try {
+        if KeyWait("F5", "T0.28") {
+            ; 短按 F5：复制并展示悬浮面板
+            ManualCopyAndShowIcons("^c")
+        } else {
+            ; 长按 F5：全选再复制，并展示悬浮面板
+            SelectAllCopyAndShowIcons()
+            KeyWait("F5")
+        }
+    } finally {
+        isF5Held := false
+    }
+}
+
+SelectAllCopyAndShowIcons() {
+    global g_LastCopiedText, g_IsTextReady, g_IsImageReady, g_SavedImageClip, g_LastImageCopyTime
+    global g_PriorClipboardAll, g_PriorClipboardText, g_LastActiveTargetWin
+
+    ClipboardWatcher.SuppressAutoImage(1000)
+
+    g_LastActiveTargetWin := WinExist("A")
+    g_PriorClipboardText  := SysUtils.SafeGetClipboard()
+    g_PriorClipboardAll   := ClipboardAll()
+    oldClip := ClipboardAll()
+    SysUtils.SafeSetClipboard("")
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+    Sleep(15)
+    SendEvent("^a")
+    Sleep(55)
+    SendEvent("^c")
+    Sleep(15)
+
+    if ClipWait(0.08, 1) {
+        if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+            g_LastImageCopyTime := A_TickCount
+            g_SavedImageClip    := ClipboardAll()
+            g_LastCopiedText    := ""
+            g_IsImageReady      := true
+            g_IsTextReady       := false
+        } else if (DllCall("IsClipboardFormatAvailable", "UInt", 15)) {
+            trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+            if (trimmedFiles != "") {
+                g_LastImageCopyTime := A_TickCount
+                g_SavedImageClip    := ClipboardAll()
+                g_LastCopiedText    := trimmedFiles
+                g_IsTextReady       := true
+                g_IsImageReady      := true
+            } else {
+                ClipboardWatcher.RestorePriorClipboard(oldClip)
+            }
+        } else {
+            trimmedText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+            if (trimmedText != "") {
+                g_LastCopiedText := trimmedText
+                g_IsTextReady    := true
+                g_IsImageReady   := false
+            } else {
+                ClipboardWatcher.RestorePriorClipboard(oldClip)
+            }
+        }
+    } else {
+        ClipboardWatcher.RestorePriorClipboard(oldClip)
+    }
+
+    RadialCluster.ShowAll(4000)
+}
+
+; ==============================================================================
+;           【F6 智能长短按调度：短按 Snipaste 贴图 (Alt+Shift+;)，长按 PixPin 截图 (Ctrl+1)】
+; ==============================================================================
+
+$F6::HandleF6Key()
+
+HandleF6Key(*) {
+    global g_FloatingGuisActive, g_IsPromptGuiVisible
+    static isF6Held := false
+
+    if (isF6Held)
+        return
+
+    isF6Held := true
+    try {
+        if KeyWait("F6", "T0.28") {
+            ; 短按 F6：触发 Snipaste 贴图 (Alt+Shift+;)
+            if (g_FloatingGuisActive || g_IsPromptGuiVisible)
+                RadialCluster.HideAll()
+            SendInput("!+;")
+        } else {
+            ; 长按 F6：触发 PixPin 截图 (Ctrl+1)
+            if (g_FloatingGuisActive || g_IsPromptGuiVisible)
+                RadialCluster.HideAll()
+            SendInput("^1")
+            KeyWait("F6")
+        }
+    } finally {
+        isF6Held := false
+    }
+}
+
+~!;::
+~!+;::RadialCluster.HideAll() 
+
+; ==============================================================================
+;           【分号 (;) 智能长短按调度：短按输出分号，长按稳定触发 Shift+Enter 换行】
+; ==============================================================================
+
+$`;:: {
+    global SEMICOLON_LONG_PRESS_MS
+    if KeyWait(";", "T" . (SEMICOLON_LONG_PRESS_MS / 1000.0)) {
+        Send("{Blind}{vkBA}")
+    } else {
+        Send("+{Enter}")
+        KeyWait(";")
+    }
+}
+
+; ==============================================================================
+;           【单引号 (') 智能长短按调度：短按输出单引号，长按极速切换输入法】
+; ==============================================================================
+
+$vkDE::HandleApostropheKey()
+
+HandleApostropheKey(*) {
+    global APOSTROPHE_LONG_PRESS_MS, g_IsScriptPaused
+    static isApostropheHeld := false
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        Send("{Blind}{vkDE}")
+        return
+    }
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
+        Send("{Blind}{vkDE}")
+        return
+    }
+
+    if (isApostropheHeld)
+        return
+
+    isApostropheHeld := true
+    try {
+        holdMs := IsSet(APOSTROPHE_LONG_PRESS_MS) ? APOSTROPHE_LONG_PRESS_MS : 240
+        if KeyWait("vkDE", "T" . (holdMs / 1000.0)) {
+            Send("{Blind}{vkDE}")
+        } else {
+            SysUtils.SwitchInputMethod()
+            KeyWait("vkDE")
+        }
+    } finally {
+        isApostropheHeld := false
+    }
+}
+
+; ==============================================================================
+;           【等号 (=) 智能长短按调度：短按输出等号，长按极速切换输入法】
+; ==============================================================================
+
+$vkBB::HandleEqualKey()
+
+HandleEqualKey(*) {
+    global EQUAL_LONG_PRESS_MS, g_IsScriptPaused
+    static isEqualHeld := false
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        Send("{Blind}{vkBB}")
+        return
+    }
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
+        Send("{Blind}{vkBB}")
+        return
+    }
+
+    if (isEqualHeld)
+        return
+
+    isEqualHeld := true
+    try {
+        holdMs := IsSet(EQUAL_LONG_PRESS_MS) ? EQUAL_LONG_PRESS_MS : 240
+        if KeyWait("vkBB", "T" . (holdMs / 1000.0)) {
+            Send("{Blind}{vkBB}")
+        } else {
+            SysUtils.SwitchInputMethod()
+            KeyWait("vkBB")
+        }
+    } finally {
+        isEqualHeld := false
+    }
+}
+
+; ==============================================================================
+;           【F7 键零延迟专属映射：按下瞬间原子级发送 Alt+;】
+; ==============================================================================
+
+$F7:: {
+    global g_FloatingGuisActive, g_IsPromptGuiVisible
+    if (g_FloatingGuisActive || g_IsPromptGuiVisible) {
+        g_FloatingGuisActive := false
+        g_IsPromptGuiVisible := false
+        if (RadialCluster.gui)
+            try RadialCluster.gui.Hide()
+        SetTimer(() => RadialCluster.HideAll(), -1)
+    }
+    SendInput("!;")
+}
+
+; ==============================================================================
+;           【F8 键长短按智能调度：短按压缩图片(<1M)并启动单图Lens，长按0.45秒批量归档】
+; ==============================================================================
+
+$F8:: {
+    if !KeyWait("F8", "T0.45") {
+        RadialCluster.HideAll()
+        TriggerBatchGoogleLens()
+        KeyWait("F8")
+    } else {
+        RadialCluster.HideAll()
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}")
+        Sleep(20)
+        TriggerGoogleLensPwa()
+    }
+}
+
+; ==============================================================================
+;           【常规功能热键续接 (Alt+' Google Lens PWA / F10 英译英 / F11 翻译替换)】
+; ==============================================================================
+
+!'::TriggerGoogleLensPwa()
+
+$F10::
+$!+\::TriggerEnglishDictFromClipboard()
+
+$F11::TranslateSelected()
+
+F12::Send("^+{Esc}")
+
+TriggerEnglishDictFromClipboard(*) {
+    global PORT_EnglishDict, APP_TranslatorEnPy
+    RadialCluster.HideAll()
+
+    clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (clipText == "") {
+        SysUtils.ShowTip("⚠️ 剪贴板中无有效文本", -1500)
+        return
+    }
+
+    res := HttpHelper.Post("http://127.0.0.1:" . PORT_EnglishDict, clipText)
+    if (res != "")
+        return
+
+    if (IsSet(APP_TranslatorEnPy) && FileExist(APP_TranslatorEnPy)) {
+        SplitPath(APP_TranslatorEnPy,, &workDir)
+        pywExe := SysUtils.ResolveValidPythonw(workDir)
+        Run('"' pywExe '" "' APP_TranslatorEnPy '"', workDir, "Hide")
+        SysUtils.ShowTip("🚀 正在唤醒英英词典后端服务...", -2000)
+
+        Loop 15 {
+            Sleep(200)
+            retryRes := HttpHelper.Post("http://127.0.0.1:" . PORT_EnglishDict, clipText)
+            if (retryRes != "")
+                return
+        }
+    }
+
+    SysUtils.ShowTip("⚠️ 呼叫英英词典失败，请确认 translator-en.py 已运行于端口 " . PORT_EnglishDict, -2500)
+}
+
+; ==============================================================================
+;           【End 键智能调度：单击单窗跨屏防误触 + 快速4连击双屏所有窗口对调】
+; ==============================================================================
+
+global g_EndTapCount := 0
+global g_EndIsTextMode := false
+
+$End::HandleEndKey()
+
+HandleEndKey() {
+    global g_EndTapCount, g_EndIsTextMode
+
+    isEditing := (A_Cursor = "IBeam" || CaretGetPos(&cx, &cy))
+    if isEditing {
+        Send("{End}")
+        g_EndIsTextMode := true
+    }
+
+    g_EndTapCount++
+
+    if (g_EndTapCount >= 4) {
+        g_EndTapCount := 0
+        g_EndIsTextMode := false
+        SetTimer(ProcessSingleEnd, 0) 
+        WindowTileManager.SwapMonitors()
+        return
+    }
+
+    SetTimer(ProcessSingleEnd, -280)
+}
+
+ProcessSingleEnd() {
+    global g_EndTapCount, g_EndIsTextMode
+    tapCount := g_EndTapCount
+    wasTextMode := g_EndIsTextMode
+
+    g_EndTapCount := 0
+    g_EndIsTextMode := false
+
+    if (wasTextMode)
+        return
+
+    if (tapCount == 1) {
+        ExecuteSingleEndMove()
+    }
+}
+
+ExecuteSingleEndMove() {
+    if (MonitorGetCount() < 2) {
+        SysUtils.ShowTip("ℹ 当前仅有 1 个显示器，无需跨屏移动", -1200)
+        return
+    }
+
+    actHwnd := WinActive("A")
+    if (!actHwnd || !WinExist("ahk_id " . actHwnd))
+        return
+
+    class := WinGetClass("ahk_id " . actHwnd)
+    if (class == "Progman" || class == "WorkerW" || class == "Shell_TrayWnd" 
+     || class == "Shell_SecondaryTrayWnd" || class == "Windows.UI.Core.CoreWindow"
+     || InStr(class, "Popup") || class == "XamlExplorerHostIslandWindow") {
+        return
+    }
+
+    SendEvent("{Blind}{LWin Up}{RWin Up}{Shift Up}{Ctrl Up}{Alt Up}")
+    Sleep(20)
+
+    Send("#+{Right}")
+    Sleep(120)
+    try WinMaximize("ahk_id " . actHwnd)
+
+    SysUtils.ShowTip("➡️ 窗口已移至另一屏幕并最大化", -1200)
+}
+
+PgUp:: {
+    if (g_IsImageReady || g_IsTextReady || SysUtils.SafeGetClipboard() != "") {
+        TriggerUpload()
+    } else {
+        SysUtils.ShowTip("剪贴板中无有效图片或文本")
+    }
+}
+
+PgDn:: {
+    Send("{Ctrl Up}{Shift Up}{Alt Up}")
+    Sleep(20)
+    SendInput("^a")
+    Sleep(35)
+    SendInput("^v")
+}
+
+!z:: {
+    KeyWait("z")
+    SelectAllCopyAndShowIcons()
+    SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
+}
+
+!x:: {
+    KeyWait("x")
+    ManualCopyAndShowIcons("^c")
+}
+
+; ==============================================================================
+;           【Alt + Left / 侧键 Home 短按：鼠标悬停窗口智能感知回退 (句柄级定向直投版)】
+; ==============================================================================
+
+$!Left::NavigateBackUnderMouse()
+
+NavigateBackUnderMouse() {
+    MouseGetPos(,, &rawHwnd)
+    if !rawHwnd
+        return
+
+    hoverWin := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
+    if (!hoverWin || !WinExist("ahk_id " . hoverWin))
+        hoverWin := rawHwnd
+
+    actHwnd := WinActive("A")
+    isAltHeld := GetKeyState("Alt", "P")
+
+    if (actHwnd && actHwnd == hoverWin) {
+        if (isAltHeld)
+            SendInput("{Blind}{Left}")
+        else
+            SendInput("!{Left}")
+        return
+    }
+
+    class := ""
+    try class := WinGetClass("ahk_id " . hoverWin)
+    static ignoreClasses := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "XamlExplorerHostIslandWindow", true
+    )
+    if ignoreClasses.Has(class) {
+        if (isAltHeld)
+            SendInput("{Blind}{Left}")
+        return
+    }
+
+    myPID := ProcessExist()
+    try {
+        if (WinGetPID("ahk_id " . hoverWin) == myPID) {
+            if (isAltHeld)
+                SendInput("{Blind}{Left}")
+            return
+        }
+    } catch {
+        return
+    }
+
+    DllCall("User32\PostMessage", "Ptr", hoverWin, "UInt", 0x0319, "Ptr", hoverWin, "Ptr", 0x10000)
+
+    DllCall("User32\SetForegroundWindow", "Ptr", hoverWin)
+    try WinActivate("ahk_id " . hoverWin)
+}
+
+~*Alt up:: {
+    SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
+}
+
+#+g:: {
+    if (g_IsImageReady || g_IsTextReady || SysUtils.SafeGetClipboard() != "") {
+        TriggerUpload()
+    }
+}
+
+^+y::TriggerYouGlish()
+
+~WheelUp::
+~WheelDown::
+~Esc:: {
+    RadialCluster.HideAll()
+}
+
+; ==============================================================================
+;            【二、 多击与长按核心引擎注册 (MULTI-TAP)】
+; ==============================================================================
+
+RegisterMultiTap("q",       3, TripleQAction)       
+RegisterMultiTap("z",       4, QuadZAction)         
+RegisterMultiTap("r",       3, TripleRAction)       
+RegisterMultiTap("y",       3, TripleYAction)       
+RegisterMultiTap("e",       4, QuadEAction)         
+RegisterMultiTap("a",       4, QuadAAction)         
+RegisterMultiTap("Space",   4, QuadSpaceAction)     
+RegisterMultiTap("n",       5, PentaNAction)        
+RegisterMultiTap("m",       4, QuadMAction)         
+RegisterMultiTap("g",       4, QuadGAction)         
+RegisterMultiTap("d",       4, QuadDAction, 280, 200, LongPressDAction, D_LONG_PRESS_MS) 
+RegisterMultiTap("c",       4, QuadCAction)         
+RegisterMultiTap("b",       4, QuadBAction)         
+RegisterMultiTap("w",       4, QuadWAction)         
+RegisterMultiTap("s",       4, QuadSAction)         
+RegisterMultiTap("v",       4, QuadVAction)         
+RegisterMultiTap("i",       4, QuadIAction)
+RegisterMultiTap("p",       4, QuadPAction)
+
+TripleQAction() {
+    Send("{Backspace 3}")
+    SysUtils.SmartRun(APP_QuickOpenURL)
+}
+
+QuadZAction() {
+    Send("{Backspace 4}")
+    RunChromePWA(URL_ZLibrary)
+}
+
+TripleRAction() { 
+    Send("{Backspace 3}")
+    RunChromePWA(URL_Reddit)
+}
+
+TripleYAction() { 
+    Send("{Backspace 3}")
+    RunChromePWA(URL_YouTube)
+}
+
+QuadEAction() { 
+    Send("{Backspace 4}")
+    SearchEverythingWithClipboard()
+}
+
+QuadAAction() { 
+    Send("{Backspace 4}")
+    SearchAnytxtWithClipboard()
+}
+
+QuadSpaceAction() {
+    Send("{Ctrl Up}{Shift Up}{Alt Up}{Backspace 3}")
+    Sleep(150)
+    TranslateAll()
+}
+
+PentaNAction() { 
+    Send("{Backspace 5}")
+    SysUtils.SmartRun(APP_Notepad)
+}
+
+QuadMAction() { 
+    Send("{Backspace 4}")
+    OpenNewMarkTextWindow()
+}
+
+QuadGAction() {
+    Send("{Backspace 4}")
+    RunChromePWA(URL_GithubTrending)
+}
+
+QuadDAction() {
+    Send("{Backspace 4}")
+    SysUtils.SafeSetClipboard("")
+    SysUtils.ShowTip("🗑️ 剪贴板已强制清空")
+}
+
+LongPressDAction() {
+    Send("{Backspace}")
+    SysUtils.SafeSetClipboard("")
+    SysUtils.ShowTip("🗑 剪贴板已强制清空")
+}
+
+TripleRButtonAction() {
+    global g_IsScriptPaused
+    if (A_IsSuspended || A_IsPaused || g_IsScriptPaused) {
+        ResumeScript()
+    }
+    if GetKeyState("RButton", "P") {
+        KeyWait("RButton", "T0.3")
+    }
+    Send("{Esc}") 
+    Sleep(60)
+    ManualCopyAndShowIcons("^c")
+}
+
+QuadCAction() {
+    Send("{Backspace 4}")
+    LaunchCodePacker()
+}
+
+QuadBAction() {
+    Send("{Backspace 4}")
+    LaunchCreateBlank()
+}
+
+QuadPAction() {
+    Send("{Backspace 4}")
+    LaunchAssetsGalleryMd()
+}
+
+QuadWAction() {
+    Send("{Backspace 4}")
+    RunChromePWA(URL_WpsSuji)
+}
+
+QuadSAction() {
+    Send("{Backspace 4}")
+    SysUtils.SmartRun(APP_SecurityCenter)
+}
+
+QuadVAction() {
+    Send("{Backspace 4}")
+    OpenVoiceRecorder()
+}
+
+QuadIAction() {
+    Send("{Backspace 4}")
+    SysUtils.SmartRun(APP_FuckIDM)
+}
+
+; ==============================================================================
+;           【鼠标右键长按智能感知引擎 (完全避让左键拖拽 / 兼容 PowerToys FancyZones)】
+; ==============================================================================
+
+global g_RButtonTapCount := 0
+global g_PausedRButtonTapCount := 0
+global g_PausedRButtonLastTime := 0
+
+#HotIf (A_IsSuspended || A_IsPaused || g_IsScriptPaused)
+
+#SuspendExempt
+~*RButton::HandlePausedRButtonTap()
+#SuspendExempt False
+
+#HotIf
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && !GetKeyState("LButton", "P") && !IsAppsKeySideButtonActive() && !IsHomeSideButtonActive() && !RadialCluster.IsMouseInPanel()
+
+$RButton::HandleRButton()
+
+#HotIf
+
+HandlePausedRButtonTap() {
+    global g_PausedRButtonTapCount, g_PausedRButtonLastTime
+
+    now := A_TickCount
+    if (g_PausedRButtonLastTime > 0 && (now - g_PausedRButtonLastTime > 450)) {
+        g_PausedRButtonTapCount := 0
+    }
+    g_PausedRButtonLastTime := now
+    g_PausedRButtonTapCount++
+
+    if (g_PausedRButtonTapCount >= 3) {
+        g_PausedRButtonTapCount := 0
+        g_PausedRButtonLastTime := 0
+        SetTimer(() => TripleRButtonAction(), -20)
+    }
+}
+
+HandleRButton() {
+    global RBUTTON_LONG_PRESS_MS, g_RButtonTapCount, g_IsScriptPaused
+    global g_LastLButtonUpTime, g_LastLButtonHoldDuration
+
+    if (A_IsSuspended || A_IsPaused || g_IsScriptPaused) {
+        SendEvent("{Blind}{RButton Down}")
+        KeyWait("RButton")
+        SendEvent("{Blind}{RButton Up}")
+        HandlePausedRButtonTap()
+        return
+    }
+
+    wasLButtonLongPressed := (IsSet(g_LastLButtonUpTime) && (A_TickCount - g_LastLButtonUpTime < 200)) 
+                          && (IsSet(g_LastLButtonHoldDuration) && g_LastLButtonHoldDuration >= 200)
+
+    if GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("Shift", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || IsAppsKeySideButtonActive() || IsHomeSideButtonActive()
+    || wasLButtonLongPressed {
+        SendEvent("{Blind}{RButton Down}")
+        KeyWait("RButton")
+        SendEvent("{Blind}{RButton Up}")
+        return
+    }
+
+    if WinActive("ahk_exe Snipaste.exe") || WinActive("ahk_exe PixPin.exe")
+    || WinActive("ahk_exe SnippingTool.exe") || WinActive("ahk_exe SnippingToolApp.exe") {
+        SendEvent("{Blind}{RButton Down}")
+        KeyWait("RButton")
+        SendEvent("{Blind}{RButton Up}")
+        return
+    }
+
+    timeout := IsSet(RBUTTON_LONG_PRESS_MS) ? RBUTTON_LONG_PRESS_MS : 300
+    dragThreshold := 8
+    startTime := A_TickCount
+
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&x0, &y0)
+    CoordMode("Mouse", oldCoord)
+
+    isLongPressTriggered := false
+
+    while GetKeyState("RButton", "P") {
+        if GetKeyState("LButton", "P") || GetKeyState("LButton") {
+            SendEvent("{Blind}{RButton Down}")
+            KeyWait("RButton")
+            SendEvent("{Blind}{RButton Up}")
+            return
+        }
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&cx, &cy)
+        CoordMode("Mouse", oldCoord)
+
+        dist := Sqrt(((cx - x0) ** 2) + ((cy - y0) ** 2))
+
+        if (dist > dragThreshold) {
+            SendEvent("{Blind}{RButton Down}")
+            KeyWait("RButton")
+            SendEvent("{Blind}{RButton Up}")
+            return
+        }
+
+        if (A_TickCount - startTime >= timeout) {
+            isLongPressTriggered := true
+            break
+        }
+
+        Sleep(12)
+    }
+
+    if (isLongPressTriggered) {
+        g_RButtonTapCount := 0
+        ManualCopyAndShowIcons("^c")
+        KeyWait("RButton")
+        return
+    }
+
+    HandleRButtonTap(true)
+}
+
+HandleRButtonTap(sendClick := true) {
+    global g_RButtonTapCount
+    static lastTapTime := 0
+
+    now := A_TickCount
+    if (lastTapTime > 0 && (now - lastTapTime > 380)) {
+        g_RButtonTapCount := 0
+    }
+    lastTapTime := now
+    g_RButtonTapCount++
+
+    if (sendClick) {
+        SendEvent("{Blind}{RButton}")
+    }
+
+    if (g_RButtonTapCount >= 3) {
+        g_RButtonTapCount := 0
+        lastTapTime := 0
+        SetTimer(ResetRButtonTapCount, 0)
+        TripleRButtonAction()
+        return
+    }
+
+    SetTimer(ResetRButtonTapCount, -380)
+}
+
+ResetRButtonTapCount() {
+    global g_RButtonTapCount := 0
+}
+
+; ==============================================================================
+;            【三、 反引号 ( ` ) 复合导航映射层 (PWA已移交 JSON 动态管理)】
+; ==============================================================================
+
+` & q::SysUtils.SmartRun(APP_QuickOpenURL)   
+` & 1::OpenChromeNewWindow()         
+` & 8::SysUtils.SmartRun(APP_Telegram)
+` & 9::SysUtils.SmartRun(APP_Restart)
+` & 0::SysUtils.SmartRun(APP_Shutdown)
+` & n::SysUtils.SmartRun(APP_Ethernet)
+` & g:: {
+    if (g_IsImageReady || g_IsTextReady || SysUtils.SafeGetClipboard() != "") {
+        TriggerUpload()
+    } else {
+        SysUtils.ShowTip("剪贴板中无有效图片或文本")
+    }
+}
+` & d::PromptManager.Show()
+` & p::OpenPowerShellSmart()
+` & c::SysUtils.SmartRun(APP_CodePackGeneratorVBS)
+` & a::SysUtils.SmartRun(APP_Antigravity)
+` & k::SysUtils.SmartRun(APP_KokoroVBS)
+` & v::OpenExplorerInVSCode()
+` & s::RunCreateShortcut()
+
+` & vkBC::LaunchSymbolInput(0)
+` & vkBE::LaunchSymbolInput(1)
+
+LaunchSymbolInput(page := 0) {
+    global APP_SymbolInputPy
+    scriptPath := IsSet(APP_SymbolInputPy) ? APP_SymbolInputPy : (A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py")
+    if !FileExist(scriptPath) {
+        SysUtils.ShowTip("❌ 未找到符号输入脚本：`n" . scriptPath, -2000)
+        return
+    }
+    SplitPath(scriptPath,, &workDir)
+    pywExe := SysUtils.ResolveValidPythonw(workDir)
+    Run('"' pywExe '" "' scriptPath '" --page ' . page, workDir, "Hide")
+}
+
+` & Left::WindowTileManager.MoveActiveWindow("Left")
+` & Right::WindowTileManager.MoveActiveWindow("Right")
+` & Up::WindowTileManager.MoveActiveWindow("Up")
+` & Down::WindowTileManager.MoveActiveWindow("Down")
+
+` & LButton::WindowTileManager.CycleSlotUnderMouse()
+` & RButton::WindowCycle.CloseWindowUnderMouse()
+` & F2::WindowCycle.Cycle()                      
+
+; ==============================================================================
+;           【鼠标侧键 (AppsKey / Menu) 智能长短按与组合键调度 (硬件防抖 + 彻底屏蔽原生菜单)】
+; ==============================================================================
+
+global g_AppsKeyComboUsed           := false
+global g_AppsKeyDownTick            := 0
+global g_AppsKeyLastUpTick          := 0
+global g_LastAppsKeyLButtonFireTick := 0
+global g_AppsKeyPassthrough         := false
+
+IsAppsKeySideButtonActive() {
+    global g_AppsKeyDownTick, APPSKEY_DEBOUNCE_MS
+    if !GetKeyState("AppsKey", "P")
+        return false
+    if (g_AppsKeyDownTick <= 0)
+        return false
+    debounceMs := IsSet(APPSKEY_DEBOUNCE_MS) ? APPSKEY_DEBOUNCE_MS : 45
+    return (A_TickCount - g_AppsKeyDownTick >= debounceMs)
+}
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && IsAppsKeySideButtonActive()
+
+LButton:: {
+    global g_AppsKeyComboUsed, g_AppsKeyDownTick, g_LastAppsKeyLButtonFireTick
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0
+    global APPSKEY_LBUTTON_HOLD_MS, APPSKEY_COMBO_COOLDOWN_MS, APPSKEY_LBUTTON_MIN_CLICK_MS
+
+    lbtnDownTick := A_TickCount
+
+    if (!GetKeyState("AppsKey", "P") && GetKeyState("AppsKey") && (g_AppsKeyDownTick > 0) && (A_TickCount - g_AppsKeyDownTick >= 4000)) {
+        g_AppsKeyDownTick := 0
+        SendEvent("{Blind}{AppsKey Up}")
+        SendEvent("{Blind}{LButton Down}")
+        KeyWait("LButton")
+        SendEvent("{Blind}{LButton Up}")
+        return
+    }
+
+    Sleep(15)
+    if (!GetKeyState("AppsKey", "P") || g_AppsKeyDownTick <= 0) {
+        if GetKeyState("LButton", "P") {
+            SendEvent("{Blind}{LButton Down}")
+            KeyWait("LButton")
+            SendEvent("{Blind}{LButton Up}")
+        } else {
+            SendEvent("{Blind}{LButton}")
+        }
+        return
+    }
+
+    g_AppsKeyComboUsed := true
+
+    holdMs     := IsSet(APPSKEY_LBUTTON_HOLD_MS) ? APPSKEY_LBUTTON_HOLD_MS : 260
+    cooldownMs := IsSet(APPSKEY_COMBO_COOLDOWN_MS) ? APPSKEY_COMBO_COOLDOWN_MS : 200
+    minClickMs := IsSet(APPSKEY_LBUTTON_MIN_CLICK_MS) ? APPSKEY_LBUTTON_MIN_CLICK_MS : 20
+
+    if (g_LastAppsKeyLButtonFireTick > 0 && (A_TickCount - g_LastAppsKeyLButtonFireTick < cooldownMs)) {
+        KeyWait("LButton", "T0.5")
+        return
+    }
+
+    isShortClick := KeyWait("LButton", "T" . (holdMs / 1000.0))
+    lbtnDuration := A_TickCount - lbtnDownTick
+
+    if (!isShortClick) {
+        RadialCluster.HideAll()
+        WindowListManager.Show()
+        KeyWait("LButton")
+    } else {
+        if (lbtnDuration < minClickMs)
+            return
+
+        if (g_LastAppsKeyLButtonFireTick > 0 && (A_TickCount - g_LastAppsKeyLButtonFireTick < cooldownMs))
+            return
+
+        g_LastAppsKeyLButtonFireTick := A_TickCount
+        CycleOrMinimizeWindowUnderMouse()
+    }
+}
+
+RButton:: {
+    global g_AppsKeyComboUsed := true
+    WindowCycle.CloseWindowUnderMouse()
+}
+
+#HotIf
+
+*AppsKey Up:: {
+    global g_AppsKeyDownTick, g_AppsKeyLastUpTick, g_AppsKeyPassthrough
+    g_AppsKeyDownTick   := 0
+    g_AppsKeyLastUpTick := A_TickCount
+    if (g_AppsKeyPassthrough) {
+        g_AppsKeyPassthrough := false
+        Send("{Blind}{AppsKey Up}")
+    }
+}
+
+CycleOrMinimizeWindowUnderMouse() {
+    global g_FloatingGuisActive
+    if (g_FloatingGuisActive)
+        RadialCluster.HideAll()
+
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&mX, &mY, &rawHwnd)
+    CoordMode("Mouse", oldCoord)
+
+    hoverWin := 0
+    if (rawHwnd) {
+        hoverWin := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
+        if (!hoverWin || !WinExist("ahk_id " . hoverWin))
+            hoverWin := rawHwnd
+    }
+
+    prevCycleTick := WindowTileManager.slotCycleLastTick
+    WindowTileManager.CycleSlotUnderMouse(true)
+
+    didSwitch := (WindowTileManager.slotCycleLastTick > 0 && WindowTileManager.slotCycleLastTick != prevCycleTick)
+    if (!didSwitch && hoverWin && WinExist("ahk_id " . hoverWin)) {
+        if WindowTileManager.IsValidWindowForEvacuate(hoverWin) {
+            try {
+                if (WinGetMinMax("ahk_id " . hoverWin) != -1) {
+                    WinMinimize("ahk_id " . hoverWin)
+                    SysUtils.ShowTip("🔽 已最小化当前窗口", 1200)
+                }
+            } catch {
+                SysUtils.ShowTip("❌ 最小化窗口失败", 1200)
+            }
+        }
+    }
+}
+
+$*AppsKey::HandleAppsKey()
+
+HandleAppsKey(*) {
+    global g_AppsKeyComboUsed, g_AppsKeyDownTick, g_AppsKeyLastUpTick, g_AppsKeyPassthrough
+    global APPSKEY_SHORT_PRESS_MS, APPSKEY_DEBOUNCE_MS, APPSKEY_RELEASE_COOLDOWN_MS, g_IsScriptPaused
+    static isAppsKeyHeld := false
+
+    if (isAppsKeyHeld)
+        return
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        g_AppsKeyPassthrough := true
+        Send("{Blind}{AppsKey Down}")
+        return
+    }
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
+        g_AppsKeyPassthrough := true
+        Send("{Blind}{AppsKey Down}")
+        return
+    }
+
+    releaseCooldownMs := IsSet(APPSKEY_RELEASE_COOLDOWN_MS) ? APPSKEY_RELEASE_COOLDOWN_MS : 120
+    debounceMs        := IsSet(APPSKEY_DEBOUNCE_MS) ? APPSKEY_DEBOUNCE_MS : 45
+    shortMs           := IsSet(APPSKEY_SHORT_PRESS_MS) ? APPSKEY_SHORT_PRESS_MS : 250
+
+    if (g_AppsKeyLastUpTick > 0 && (A_TickCount - g_AppsKeyLastUpTick < releaseCooldownMs)) {
+        return
+    }
+
+    isAppsKeyHeld        := true
+    g_AppsKeyPassthrough := false
+    g_AppsKeyComboUsed   := false
+    g_AppsKeyDownTick    := 0
+
+    try {
+        downTick := A_TickCount
+
+        if KeyWait("AppsKey", "T" . (debounceMs / 1000.0)) {
+            g_AppsKeyDownTick   := 0
+            g_AppsKeyLastUpTick := A_TickCount
+            return
+        }
+
+        g_AppsKeyDownTick := downTick
+
+        remainingShortMs := Max(20, shortMs - debounceMs)
+        if KeyWait("AppsKey", "T" . (remainingShortMs / 1000.0)) {
+            if (!g_AppsKeyComboUsed) {
+                OpenDesktopFolderTop()
+            }
+        } else {
+            KeyWait("AppsKey")
+        }
+    } finally {
+        isAppsKeyHeld       := false
+        g_AppsKeyDownTick   := 0
+        g_AppsKeyLastUpTick := A_TickCount
+    }
+}
+
+; ==============================================================================
+;           【鼠标侧键 (Home) 智能长短按与组合键调度】
+; ==============================================================================
+
+global g_HomeKeyComboUsed         := false
+global g_HomeCaptureFiredThisHold := false
+global g_LastLensCaptureTick      := 0
+global g_HomePromptFiredThisHold  := false
+global g_LastHomePromptTick       := 0
+global g_LastHomeDownTick         := 0
+
+IsScreenshotOverlayActive() {
+    return WinActive("ahk_exe Snipaste.exe")
+        || WinActive("ahk_exe PixPin.exe")
+        || WinActive("ahk_exe SnippingTool.exe")
+        || WinActive("ahk_exe SnippingToolApp.exe")
+        || WinActive("ahk_exe ScreenClippingHost.exe")
+}
+
+IsHomeSideButtonActive() {
+    global g_LastHomeDownTick
+    if GetKeyState("Home", "P")
+        return true
+    if GetKeyState("Home") {
+        if (g_LastHomeDownTick > 0 && (A_TickCount - g_LastHomeDownTick < 4000))
+            return true
+    }
+    return false
+}
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && IsHomeSideButtonActive() && !IsScreenshotOverlayActive()
+
+LButton:: {
+    global g_HomeKeyComboUsed, g_HomeCaptureFiredThisHold, g_LastLensCaptureTick, g_LastHomeDownTick
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0
+
+    if (!GetKeyState("Home", "P") && GetKeyState("Home") && (A_TickCount - g_LastHomeDownTick >= 4000)) {
+        SendEvent("{Blind}{Home Up}")
+        SendEvent("{Blind}{LButton Down}")
+        KeyWait("LButton")
+        SendEvent("{Blind}{LButton Up}")
+        return
+    }
+
+    g_HomeKeyComboUsed := true
+
+    if (g_HomeCaptureFiredThisHold || (A_TickCount - g_LastLensCaptureTick < 900)) {
+        KeyWait("LButton", "T0.5")
+        return
+    }
+
+    isShortClick := KeyWait("LButton", "T0.35")
+    if (!isShortClick) {
+        KeyWait("LButton")
+        return
+    }
+
+    if (g_HomeCaptureFiredThisHold || (A_TickCount - g_LastLensCaptureTick < 900))
+        return
+
+    g_HomeCaptureFiredThisHold := true
+    g_LastLensCaptureTick := A_TickCount
+
+    SetTimer(() => TriggerGoogleLensCapture(), -1)
+}
+
+RButton:: {
+    global g_HomeKeyComboUsed, g_HomePromptFiredThisHold, g_LastHomePromptTick, g_LastHomeDownTick
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_RButtonTapCount := 0
+
+    if (!GetKeyState("Home", "P") && GetKeyState("Home") && (A_TickCount - g_LastHomeDownTick >= 4000)) {
+        SendEvent("{Blind}{Home Up}")
+        SendEvent("{Blind}{RButton Down}")
+        KeyWait("RButton")
+        SendEvent("{Blind}{RButton Up}")
+        return
+    }
+
+    g_HomeKeyComboUsed := true
+
+    if (g_HomePromptFiredThisHold || (A_TickCount - g_LastHomePromptTick < 500)) {
+        KeyWait("RButton", "T0.5")
+        return
+    }
+
+    isShortClick := KeyWait("RButton", "T0.35")
+    if (!isShortClick) {
+        KeyWait("RButton")
+        return
+    }
+
+    if (g_HomePromptFiredThisHold || (A_TickCount - g_LastHomePromptTick < 500))
+        return
+
+    g_HomePromptFiredThisHold := true
+    g_LastHomePromptTick := A_TickCount
+
+    SetTimer(() => PromptManager.Show(), -1)
+}
+
+#HotIf
+
+~*Home Up:: {
+    global g_HomeCaptureFiredThisHold := false
+    global g_HomePromptFiredThisHold  := false
+}
+
+$Home::HandleHomeKey()
+
+HandleHomeKey(*) {
+    global g_HomeKeyComboUsed, g_HomeCaptureFiredThisHold, g_HomePromptFiredThisHold, g_LastHomeDownTick
+    global HOME_SHORT_PRESS_MS, g_IsScriptPaused
+    static isHomeKeyHeld := false
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        Send("{Blind}{Home}")
+        return
+    }
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
+        Send("{Blind}{Home}")
+        return
+    }
+
+    if (isHomeKeyHeld)
+        return
+
+    isHomeKeyHeld := true
+    g_HomeKeyComboUsed := false
+    g_HomeCaptureFiredThisHold := false
+    g_HomePromptFiredThisHold := false
+    g_LastHomeDownTick := A_TickCount
+
+    try {
+        shortMs := IsSet(HOME_SHORT_PRESS_MS) ? HOME_SHORT_PRESS_MS : 250
+        if KeyWait("Home", "T" . (shortMs / 1000.0)) {
+            if (!g_HomeKeyComboUsed) {
+                NavigateBackUnderMouse()
+            }
+        } else {
+            KeyWait("Home")
+        }
+    } finally {
+        isHomeKeyHeld := false
+        g_HomeCaptureFiredThisHold := false
+        g_HomePromptFiredThisHold := false
+    }
+}
+
+global g_BacktickTapCount := 0
+
+`::HandleBacktickTap()
++`::SendText("~")
+
+HandleBacktickTap() {
+    global g_BacktickTapCount
+    g_BacktickTapCount++
+
+    if (g_BacktickTapCount >= 8) {
+        g_BacktickTapCount := 0
+        SetTimer(ResetBacktickTapCount, 0)
+        Send("{Backspace 7}")
+        LaunchPWAManager()
+        return
+    }
+
+    SendText("``")
+    SetTimer(ResetBacktickTapCount, -350)
+}
+
+ResetBacktickTapCount() {
+    global g_BacktickTapCount := 0
+}
+
+; ==============================================================================
+;            【四、 反斜杠 ( \ ) 开发者指令映射层】
+; ==============================================================================
+
+\ & a::SysUtils.SmartRun(APP_RerunAnki)
+\ & b::SysUtils.SmartRun(APP_BatLauncherBuilderVBS)
+\ & v::SysUtils.SmartRun(APP_VbsLauncherBuilderVBS)
+\ & p::SysUtils.SmartRun(APP_KillPython)
+\ & t::CopyScriptToClipboard()
+\ & c::LaunchDeveloperTemplateSelector()
+\ & m::SysUtils.SmartRun(APP_Obsidian)
+\ & g::OpenChromeNewWindow()
+\ & f::OpenFirefoxNewWindow()
+\ & e::OpenEdgeNewWindow()
+\ & s::SysUtils.SmartRun(APP_StartupQuickAdd)
+\ & RButton::WindowTileManager.CycleAllSlotsClockwise()
+
+TriggerPauseScript(*) {
+    PauseScript()
+}
+
+PauseScript() {
+    global g_IsScriptPaused, g_PausedRButtonTapCount, g_PausedRButtonLastTime, g_RButtonTapCount
+    RadialCluster.HideAll()
+    g_IsScriptPaused := true
+    g_PausedRButtonTapCount := 0
+    g_PausedRButtonLastTime := 0
+    g_RButtonTapCount := 0
+    Suspend(true)
+    A_IconTip := "Hotkey-R (已暂停 - 右键快速三击恢复)"
+    SysUtils.ShowTip("⏸️ 脚本已暂停", -1500)
+}
+
+ResumeScript() {
+    global g_IsScriptPaused, g_PausedRButtonTapCount, g_PausedRButtonLastTime, g_RButtonTapCount
+    g_IsScriptPaused := false
+    g_PausedRButtonTapCount := 0
+    g_PausedRButtonLastTime := 0
+    g_RButtonTapCount := 0
+    if (A_IsPaused) {
+        Pause(false)
+    }
+    Suspend(false)
+    A_IconTip := "Hotkey-R - 点击打开工具集群"
+    SysUtils.ShowTip("▶️ 脚本已启用", -1500)
+}
+
+#SuspendExempt
+
+\ & 0::ToggleScriptStatus()
+
+ToggleScriptStatus() {
+    global g_IsScriptPaused
+    if (A_IsSuspended || A_IsPaused || g_IsScriptPaused) {
+        ResumeScript()
+    } else {
+        PauseScript()
+    }
+}
+
+\ & Delete:: {
+    DetectHiddenWindows true 
+    ahkList := WinGetList("ahk_class AutoHotkey")
+    
+    for hwnd in ahkList {
+        if (hwnd != A_ScriptHwnd) {
+            try WinClose("ahk_id " hwnd)
+        }
+    }
+    ExitApp() 
+}
+
+#SuspendExempt False
+
+global g_BackslashTapCount := 0
+
+\::HandleBackslashTap()
++\::SendText("|")
+
+HandleBackslashTap() {
+    global g_BackslashTapCount
+    g_BackslashTapCount++
+
+    if (g_BackslashTapCount >= 8) {
+        g_BackslashTapCount := 0
+        SetTimer(ResetBackslashTapCount, 0)
+        Send("{Backspace 7}")
+        LaunchPWAManager()
+        return
+    }
+
+    SendText("\")
+    SetTimer(ResetBackslashTapCount, -350)
+}
+
+ResetBackslashTapCount() {
+    global g_BackslashTapCount := 0
+}
+
+; ==============================================================================
+;            【五、 代码编辑器保存语法自检与热重载 (CTRL+S)】
+; ==============================================================================
+
+#HotIf IsScriptEditorActive()
+~^s:: {
+    HandleEditorSave()
+}
+#HotIf
+
+IsScriptEditorActive() {
+    if !WinActive("A")
+        return false
+    try {
+        title := WinGetTitle("A")
+        process := WinGetProcessName("A")
+    } catch {
+        return false
+    }
+    
+    if (title == "")
+        return false
+
+    static editorPattern := "i)^(notepad|notepad\+\+|code|cursor|windsurf|sublime_text|scite|codium|zed|fleet|atom|hbuilderx|devenv|pycharm.*|idea.*|webstorm.*|clion.*|rider.*)\.exe$"
+    if !RegExMatch(process, editorPattern)
+        return false
+
+    scriptBaseName := RegExReplace(A_ScriptName, "\.[^.]+$", "")
+    isAhk := InStr(title, ".ahk") || InStr(title, A_ScriptName) || InStr(title, scriptBaseName)
+    isPy  := InStr(title, ".py")
+
+    return isAhk || isPy
+}
+
+HandleEditorSave() {
+    Sleep(250)
+    if !WinActive("A")
+        return
+
+    try {
+        title := WinGetTitle("A")
+    } catch {
+        return
+    }
+
+    scriptBaseName := RegExReplace(A_ScriptName, "\.[^.]+$", "")
+    isAhk := InStr(title, ".ahk") || InStr(title, A_ScriptName) || InStr(title, scriptBaseName)
+    isPy  := InStr(title, ".py")
+
+    if (isAhk) {
+        AutoReloadScript()
+    } else if (isPy) {
+        AutoReloadPythonScript(title)
+    }
+}
+
+AutoReloadScript() {
+    exe := SysUtils.GetAhkExe()
+    validateCmd := '"' exe '" /validate /ErrorStdOut "' A_ScriptFullPath '"'
+
+    exitCode := 0
+    errDetail := ""
+    try {
+        shell := ComObject("WScript.Shell")
+        exec := shell.Exec(validateCmd)
+        while (exec.Status == 0) {
+            Sleep(15)
+        }
+        exitCode := exec.ExitCode
+        errDetail := Trim(exec.StdErr.ReadAll(), " `t`r`n")
+    } catch {
+        try {
+            exitCode := RunWait(validateCmd, , "Hide")
+        } catch {
+            exitCode := -1
+        }
+    }
+
+    if (exitCode != 0) {
+        msg := "⚠️ AHK 脚本语法检测未通过，取消自动重载以防止崩溃！"
+        if (errDetail != "")
+            msg .= "`n" . errDetail
+        else
+            msg .= "`n请检查刚刚修改的代码语法后再次保存。"
+        SysUtils.ShowReloadFailedGui(msg)
+        return
+    }
+
+    try {
+        FileOpen(PATH_ReloadFlag, "w").Write("1")
+    }
+
+    Reload()
+}
+
+AutoReloadPythonScript(activeTitle) {
+    targetPyName := ""
+    if RegExMatch(activeTitle, "i)([a-zA-Z0-9_\-\.]+\.py)", &mName) {
+        targetPyName := mName[1]
+    }
+
+    targetPyPath := ResolvePythonScriptPath(targetPyName, activeTitle)
+    if (targetPyPath == "" || !FileExist(targetPyPath)) {
+        if InStr(activeTitle, "lens_server") {
+            targetPyPath := APP_GoogleLensServerPy
+            targetPyName := "lens_server.py"
+        } else if InStr(activeTitle, "notification_server") {
+            targetPyPath := APP_NotificationServerPy
+            targetPyName := "notification_server.py"
+        } else if InStr(activeTitle, "window_list_server") {
+            targetPyPath := APP_WindowListServerPy
+            targetPyName := "window_list_server.py"
+        } else if InStr(activeTitle, "pinned_cluster_server") {
+            targetPyPath := APP_PinnedClusterServerPy
+            targetPyName := "pinned_cluster_server.py"
+        } else if InStr(activeTitle, "prompt_server") {
+            targetPyPath := APP_PromptServerPy
+            targetPyName := "prompt_server.py"
+        } else if InStr(activeTitle, "bat_launcher_builder") {
+            targetPyPath := APP_BatLauncherBuilderPy
+            targetPyName := "bat_launcher_builder.py"
+        } else if InStr(activeTitle, "vbs_launcher_builder") {
+            targetPyPath := APP_VbsLauncherBuilderPy
+            targetPyName := "vbs_launcher_builder.py"
+        } else if InStr(activeTitle, "code-pack-script-generator") {
+            targetPyPath := APP_CodePackGeneratorPy
+            targetPyName := "code-pack-script-generator.py"
+        } else if InStr(activeTitle, "codes_pack") {
+            targetPyPath := APP_CodePacker
+            targetPyName := "codes_pack.py"
+        }
+    }
+
+    if (targetPyPath != "" && FileExist(targetPyPath)) {
+        SplitPath(targetPyPath, &pyFileName, &pyDir)
+        pyExe := ResolvePythonInterpreter(pyDir)
+
+        checkCmd := '"' pyExe '" -m py_compile "' targetPyPath '"'
+        exitCode := 0
+        try {
+            exitCode := RunWait(checkCmd, pyDir, "Hide")
+        } catch {
+            exitCode := -1
+        }
+
+        if (exitCode != 0) {
+            SysUtils.ShowReloadFailedGui("⚠️ Python 语法检测未通过，取消热重载！`n文件：" . pyFileName . "`n请检查刚刚修改的 Python 代码语法后重新保存。")
+            return
+        }
+
+        if (pyFileName = "notification_server.py") {
+            RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            Sleep(250)
+            SysUtils.ShowTip("🔔 " . pyFileName . " 语法检测通过！`n独立通知中心已自动热重载完成。", -2200)
+        } else if (pyFileName = "window_list_server.py") {
+            RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            Sleep(250)
+            SysUtils.ShowTip("🪟 " . pyFileName . " 语法检测通过！`n桌面窗口列表服务已自动热重载完成。", -2200)
+        } else if (pyFileName = "pinned_cluster_server.py") {
+            RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            Sleep(250)
+            SysUtils.ShowTip("📌 " . pyFileName . " 语法检测通过！`n固定悬浮图标服务已自动热重载完成。", -2200)
+        } else if (pyFileName = "prompt_server.py") {
+            RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            Sleep(250)
+            SysUtils.ShowTip("📝 " . pyFileName . " 语法检测通过！`n提示词管理服务已自动热重载完成。", -2200)
+        } else if (pyFileName = "lens_server.py") {
+            RestartLensServerProcess()
+            SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`nGoogle Lens 后台服务已自动热重载完成。", -2500)
+        } else if (pyFileName = "translator-en.py") {
+            RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`n英英词典服务后台已自动热重载完成。", -2500)
+        } else if (pyFileName = "translator-cn.py") {
+            RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`n中英翻译服务后台已自动热重载完成。", -2500)
+        } else if (pyFileName = "replace.py") {
+            RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`n划词替换翻译服务已自动热重载完成。", -2500)
+        } else {
+            reloaded := RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir, false)
+            if reloaded {
+                SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过并已自动热重启！", -2200)
+            } else {
+                SysUtils.ShowTip("✅ " . pyFileName . " 语法检测通过，代码保存成功！", -1800)
+            }
+        }
+    } else {
+        SysUtils.ShowTip("✅ Python 代码已保存", -1500)
+    }
+}
+
+ResolvePythonScriptPath(pyName, fullTitle) {
+    if RegExMatch(fullTitle, 'i)([a-zA-Z]:\\[^:*?"<>|\r\n]+\.py)', &mPath) {
+        if FileExist(mPath[1])
+            return mPath[1]
+    }
+
+    if (pyName == "")
+        return ""
+
+    global APP_GoogleLensServerPy, APP_NotificationServerPy, APP_WindowListServerPy, APP_PinnedClusterServerPy, APP_PromptServerPy, APP_PWAManagerPy, APP_LauncherManagerPy, APP_BatLauncherBuilderPy, APP_VbsLauncherBuilderPy
+    global APP_TranslatorEnPy, APP_TranslatorCnPy, APP_TranslateReplacePy, APP_CodePacker, APP_CodePackGeneratorPy, APP_CreateBlank, APP_CreateShortcut, APP_CopyTemplate, APP_AssetsGalleryMd, APP_SymbolInputPy
+
+    knownPaths := [
+        IsSet(APP_NotificationServerPy) ? APP_NotificationServerPy : "",
+        A_ScriptDir "\Z-Modules\notification_server.py",
+        IsSet(APP_WindowListServerPy) ? APP_WindowListServerPy : "",
+        A_ScriptDir "\Z-Modules\window_list_server.py",
+        IsSet(APP_PinnedClusterServerPy) ? APP_PinnedClusterServerPy : "",
+        A_ScriptDir "\Z-Modules\pinned_cluster_server.py",
+        IsSet(APP_PromptServerPy) ? APP_PromptServerPy : "",
+        A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py",
+        IsSet(APP_BatLauncherBuilderPy) ? APP_BatLauncherBuilderPy : "",
+        A_ScriptDir "\Z-Python\launcher\bat_launcher_builder\bat_launcher_builder.py",
+        IsSet(APP_VbsLauncherBuilderPy) ? APP_VbsLauncherBuilderPy : "",
+        A_ScriptDir "\Z-Python\launcher\vbs_launcher_builder\vbs_launcher_builder.py",
+        IsSet(APP_GoogleLensServerPy) ? APP_GoogleLensServerPy : "",
+        A_ScriptDir "\English-Learning\image\Google-lens\lens_server.py",
+        IsSet(APP_TranslatorEnPy) ? APP_TranslatorEnPy : "",
+        IsSet(APP_TranslatorCnPy) ? APP_TranslatorCnPy : "",
+        IsSet(APP_TranslateReplacePy) ? APP_TranslateReplacePy : "",
+        IsSet(APP_PWAManagerPy) ? APP_PWAManagerPy : "",
+        IsSet(APP_LauncherManagerPy) ? APP_LauncherManagerPy : "",
+        IsSet(APP_SymbolInputPy) ? APP_SymbolInputPy : "",
+        A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py",
+        A_ScriptDir "\Z-Modules\icon_layout\icon_layout.py",
+        IsSet(APP_AssetsGalleryMd) ? APP_AssetsGalleryMd : "",
+        IsSet(APP_CodePacker) ? APP_CodePacker : "",
+        A_ScriptDir "\Z-Python\codes\codes_pack\codes_pack.py",
+        IsSet(APP_CodePackGeneratorPy) ? APP_CodePackGeneratorPy : "",
+        A_ScriptDir "\Z-Python\codes\code-pack-script-generator\code-pack-script-generator.py",
+        IsSet(APP_CreateBlank) ? APP_CreateBlank : "",
+        A_ScriptDir "\Z-Python\project-create\create_new_blank\create_blank.py",
+        IsSet(APP_CreateShortcut) ? APP_CreateShortcut : "",
+        A_ScriptDir "\Z-Python\project-create\create_shortcuts\make_shortcuts.py",
+        IsSet(APP_CopyTemplate) ? APP_CopyTemplate : "",
+        A_ScriptDir "\Z-Python\project-create\copy-developer-template\copy_template.py"
+    ]
+
+    for p in knownPaths {
+        if (p != "" && InStr(p, pyName) && FileExist(p))
+            return p
+    }
+
+    Loop Files, A_ScriptDir "\" pyName, "R" {
+        return A_LoopFileFullPath
+    }
+
+    return ""
+}
+
+ResolvePythonInterpreter(workDir) {
+    candidates := [
+        workDir "\venv\Scripts\python.exe",
+        A_ScriptDir "\venv\Scripts\python.exe",
+        A_ScriptDir "\.venv\Scripts\python.exe"
+    ]
+    for p in candidates {
+        if FileExist(p)
+            return p
+    }
+
+    Loop Files, EnvGet("LOCALAPPDATA") "\Programs\Python\Python*\python.exe", "D" {
+        if FileExist(A_LoopFileFullPath)
+            return A_LoopFileFullPath
+    }
+    Loop Files, A_ProgramFiles "\Python*\python.exe", "D" {
+        if FileExist(A_LoopFileFullPath)
+            return A_LoopFileFullPath
+    }
+    return "python.exe"
+}
+
+RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound := true) {
+    psKill := "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*" . scriptName . "*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
+    try RunWait('powershell.exe -NoProfile -WindowStyle Hidden -Command "' . psKill . '"', , "Hide")
+    Sleep(120)
+
+    if (restartIfNotFound) {
+        pywExe := SysUtils.ResolveValidPythonw(workDir)
+        try Run('"' pywExe '" "' scriptPath '"', workDir, "Hide")
+        return true
+    }
+    return false
+}

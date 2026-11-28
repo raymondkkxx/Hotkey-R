@@ -1,0 +1,114 @@
+[
+  {
+    "name": "ChatGPT",
+    "prefix": "`",
+    "key": "o",
+    "url": "https://chatgpt.com/",
+    "enabled": true
+  },
+  {
+    "name": "Gemini",
+    "prefix": "`",
+    "key": "2",
+    "url": "https://gemini.google.com/app",
+    "enabled": true
+  },
+  {
+    "name": "GitHub Repos",
+    "prefix": "`",
+    "key": "3",
+    "url": "https://github.com/repos?q=owner%3A%40me+sort%3Aupdated",
+    "enabled": true
+  },
+  {
+    "name": "Gitee Projects",
+    "prefix": "`",
+    "key": "4",
+    "url": "https://gitee.com/dashboard/projects",
+    "enabled": true
+  },
+  {
+    "name": "YouTube",
+    "prefix": "`",
+    "key": "5",
+    "url": "https://www.youtube.com/",
+    "enabled": true
+  },
+  {
+    "name": "Bilibili",
+    "prefix": "`",
+    "key": "6",
+    "url": "https://www.bilibili.com/",
+    "enabled": true
+  },
+  {
+    "name": "抖音 (DouYin)",
+    "prefix": "`",
+    "key": "7",
+    "url": "https://www.douyin.com/user/self?from_tab_name=main&showSubTab=favorite_folder&showTab=favorite_collection",
+    "enabled": true
+  },
+  {
+    "name": "有谱么 (Yopu)",
+    "prefix": "`",
+    "key": "m",
+    "url": "https://yopu.co/explore#view=category&subView=artist",
+    "enabled": true
+  },
+  {
+    "name": "X (Twitter)",
+    "prefix": "`",
+    "key": "x",
+    "url": "https://x.com/explore",
+    "enabled": true
+  },
+  {
+    "name": "Threads",
+    "prefix": "`",
+    "key": "t",
+    "url": "https://www.threads.com/?hl=en",
+    "enabled": true
+  },
+  {
+    "name": "知乎 (Zhihu)",
+    "prefix": "`",
+    "key": "z",
+    "url": "https://www.zhihu.com/",
+    "enabled": true
+  },
+  {
+    "name": "WPS 协作",
+    "prefix": "`",
+    "key": "w",
+    "url": "https://www.kdocs.cn/?show=all",
+    "enabled": true
+  },
+  {
+    "name": "FXG Knowledge",
+    "prefix": "`",
+    "key": "e",
+    "url": "https://en.knowledgefxg.com/",
+    "enabled": true
+  },
+  {
+    "name": "Reddit",
+    "prefix": "\\",
+    "key": "r",
+    "url": "https://www.reddit.com/",
+    "enabled": true
+  },
+  {
+    "name": "Google Calendar",
+    "prefix": "F2",
+    "key": "c",
+    "url": "https://calendar.google.com/calendar/u/0/r?pli=1",
+    "enabled": false
+  },
+  {
+    "name": "bookmark-in-raindrop",
+    "prefix": "`",
+    "key": "b",
+    "url": "https://app.raindrop.io/my/0",
+    "enabled": true
+  }
+]

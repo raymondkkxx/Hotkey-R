@@ -1,0 +1,331 @@
+[2026-11-10 19:10:42] Google Lens Service started at http://127.0.0.1:15056
+[2026-11-10 19:10:49] Image size OK (691.0 KB <= 800 KB): Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 19:10:51] Injected Ctrl+V paste command to foreground window.
+[2026-11-10 19:11:01] Image size OK (691.0 KB <= 800 KB): Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 19:11:03] Injected Ctrl+V paste command to foreground window.
+[2026-11-10 19:11:54] Image size OK (691.0 KB <= 800 KB): Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 19:11:56] Injected Ctrl+V paste command to foreground window.
+[2026-11-10 19:12:04] Image size exceeds limit (4701.1 KB > 800 KB), compressing...
+[2026-11-10 19:12:04] Pillow compressed: 177.5 KB (Q: 88, scale: 1.00)
+[2026-11-10 19:12:06] Injected Ctrl+V paste command to foreground window.
+[2026-11-10 19:12:19] Image size OK (565.1 KB <= 800 KB): Snipaste_2026-10-29_17-21-12.png
+[2026-11-10 19:12:21] Injected Ctrl+V paste command to foreground window.
+[2026-11-10 19:15:50] Google Lens Service started at http://127.0.0.1:15056
+[2026-11-10 19:15:57] Image size exceeds limit (4701.1 KB > 800 KB), compressing...
+[2026-11-10 19:15:57] Pillow compressed: 177.5 KB (Q: 88, scale: 1.00)
+[2026-11-10 19:15:59] Injected Ctrl+V paste command to foreground window.
+[2026-11-10 19:24:06] Google Lens Service running at http://127.0.0.1:15056
+[2026-11-10 19:24:10] Image size OK (691.0 KB <= 800 KB): Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 19:24:10] Clipboard updated: DIB(Bitmap)=False, HDROP(File)=False -> C:\Users\raymond\Desktop\photos-archive-26-1110-1906\Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 19:24:10] Invoking PowerShell SetImage fallback...
+[2026-11-10 19:24:10] PowerShell SetImage completed.
+[2026-11-10 19:24:11] Activated Chrome window (HWND: 1313508)
+[2026-11-10 19:24:13] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 19:24:15] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 19:24:17] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 19:24:19] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 19:24:21] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 19:24:31] Image size exceeds limit (4701.1 KB > 800 KB), compressing...
+[2026-11-10 19:24:31] Pillow compressed: 177.5 KB (Q: 88, scale: 1.00)
+[2026-11-10 19:24:31] Clipboard updated: DIB(Bitmap)=False, HDROP(File)=False -> C:\Users\raymond\AppData\Local\Temp\lens_compressed_cache\lens_upload_Snipaste_2026-10-29_16-58-45.jpg
+[2026-11-10 19:24:31] Invoking PowerShell SetImage fallback...
+[2026-11-10 19:24:32] PowerShell SetImage completed.
+[2026-11-10 19:24:33] Activated Chrome window (HWND: 1313508)
+[2026-11-10 19:24:34] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 19:24:36] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 19:24:38] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 19:24:40] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 19:24:43] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 19:44:10] === Google Lens Service Startup ===
+[2026-11-10 19:44:10] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 19:44:10] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 19:44:10] Generated ICO icon: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 19:44:10] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 19:44:10] System Tray Icon registered successfully.
+[2026-11-10 19:44:52] Exiting Google Lens Service...
+[2026-11-10 19:44:56] === Google Lens Service Startup ===
+[2026-11-10 19:44:56] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 19:44:56] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 19:44:56] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 19:44:56] System Tray Icon registered successfully.
+[2026-11-10 19:46:00] Image size exceeds limit (8439.4 KB > 800 KB), compressing...
+[2026-11-10 19:46:00] Pillow compressed: 541.7 KB (Q: 88, scale: 1.00)
+[2026-11-10 19:46:00] Clipboard updated: DIB(Bitmap)=False, HDROP(File)=False -> C:\Users\raymond\AppData\Local\Temp\lens_compressed_cache\lens_upload_Snipaste_2026-10-31_22-35-20.jpg
+[2026-11-10 19:46:00] Invoking PowerShell SetImage fallback...
+[2026-11-10 19:46:01] PowerShell SetImage completed.
+[2026-11-10 19:46:02] Activated Chrome window (HWND: 1051470)
+[2026-11-10 19:46:03] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 19:46:05] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 19:46:07] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 19:46:09] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 19:46:12] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 19:48:47] Image size exceeds limit (8439.4 KB > 800 KB), compressing...
+[2026-11-10 19:48:47] Pillow compressed: 541.7 KB (Q: 88, scale: 1.00)
+[2026-11-10 19:48:47] Clipboard updated: DIB(Bitmap)=False, HDROP(File)=False -> C:\Users\raymond\AppData\Local\Temp\lens_compressed_cache\lens_upload_Snipaste_2026-10-31_22-35-20.jpg
+[2026-11-10 19:48:47] Invoking PowerShell SetImage fallback...
+[2026-11-10 19:48:47] PowerShell SetImage completed.
+[2026-11-10 19:48:48] Activated Chrome window (HWND: 1707406)
+[2026-11-10 19:48:50] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 19:48:52] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 19:48:54] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 19:48:57] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 19:49:00] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 19:49:06] Image size OK (691.0 KB <= 800 KB): Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 19:49:06] Clipboard updated: DIB(Bitmap)=False, HDROP(File)=False -> C:\Users\raymond\Desktop\photos-archive-26-1110-1945\Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 19:49:06] Invoking PowerShell SetImage fallback...
+[2026-11-10 19:49:06] PowerShell SetImage completed.
+[2026-11-10 19:49:07] Activated Chrome window (HWND: 1772942)
+[2026-11-10 19:49:09] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 19:49:10] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 19:49:13] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 19:49:15] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 19:49:17] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 19:56:59] === Google Lens Service Startup ===
+[2026-11-10 19:56:59] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 19:56:59] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 19:56:59] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 19:56:59] System Tray Icon registered successfully.
+[2026-11-10 19:57:05] === Google Lens Service Startup ===
+[2026-11-10 19:57:05] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 19:57:05] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 19:57:05] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 19:57:05] System Tray Icon registered successfully.
+[2026-11-10 20:01:36] Image size exceeds limit (1610.4 KB > 800 KB), compressing...
+[2026-11-10 20:01:36] Pillow compressed: 118.9 KB (Q: 88, scale: 1.00)
+[2026-11-10 20:01:36] Clipboard updated: DIB(Bitmap)=False, HDROP(File)=False -> C:\Users\raymond\AppData\Local\Temp\lens_compressed_cache\lens_upload_Snipaste_2026-11-01_11-39-36.jpg
+[2026-11-10 20:01:36] Invoking PowerShell SetImage fallback...
+[2026-11-10 20:01:37] PowerShell SetImage completed.
+[2026-11-10 20:01:38] Activated Chrome window (HWND: 1903232)
+[2026-11-10 20:01:40] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 20:01:42] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 20:01:44] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 20:01:47] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 20:01:50] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 20:01:52] Image size OK (691.0 KB <= 800 KB): Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 20:01:52] Clipboard updated: DIB(Bitmap)=False, HDROP(File)=False -> C:\Users\raymond\Desktop\photos-archive-26-1110-1945\Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 20:01:52] Invoking PowerShell SetImage fallback...
+[2026-11-10 20:01:52] PowerShell SetImage completed.
+[2026-11-10 20:01:53] Activated Chrome window (HWND: 1903232)
+[2026-11-10 20:01:55] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 20:01:57] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 20:02:00] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 20:02:03] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 20:02:06] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 20:04:11] === Google Lens Service Startup ===
+[2026-11-10 20:04:11] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 20:04:11] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 20:04:11] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 20:04:11] System Tray Icon registered successfully.
+[2026-11-10 20:04:47] Exiting Google Lens Service...
+[2026-11-10 20:04:50] === Google Lens Service Startup ===
+[2026-11-10 20:04:50] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 20:04:50] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 20:04:50] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 20:04:50] System Tray Icon registered successfully.
+[2026-11-10 20:07:57] Exiting Google Lens Service...
+[2026-11-10 20:08:10] Image size exceeds limit (8439.4 KB > 800 KB), compressing...
+[2026-11-10 20:08:10] Pillow compressed: 541.7 KB (Q: 88, scale: 1.00)
+[2026-11-10 20:08:10] Clipboard updated: DIB(Bitmap)=False, HDROP(File)=False -> C:\Users\raymond\AppData\Local\Temp\lens_compressed_cache\lens_upload_Snipaste_2026-10-31_22-35-20.jpg
+[2026-11-10 20:08:10] Invoking PowerShell SetImage fallback...
+[2026-11-10 20:08:10] PowerShell SetImage completed.
+[2026-11-10 20:08:11] Activated Chrome window (HWND: 1903232)
+[2026-11-10 20:08:13] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 20:08:15] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 20:08:18] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 20:08:21] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 20:08:24] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 20:17:44] Image size OK (691.0 KB <= 800 KB): Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 20:17:44] Clipboard updated: DIB(Bitmap)=False, HDROP(File)=False -> C:\Users\raymond\Desktop\photos-archive-26-1110-2017\Snipaste_2026-10-31_22-55-41.png
+[2026-11-10 20:17:44] Invoking PowerShell SetImage fallback...
+[2026-11-10 20:17:44] PowerShell SetImage completed.
+[2026-11-10 20:17:45] Activated Chrome window (HWND: 2165548)
+[2026-11-10 20:17:47] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 20:17:49] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 20:17:52] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 20:17:55] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 20:17:58] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 21:26:01] === Google Lens Service Startup ===
+[2026-11-10 21:26:01] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 21:26:01] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 21:26:01] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 21:26:01] System Tray Icon registered successfully.
+[2026-11-10 21:40:53] === Google Lens Service Startup ===
+[2026-11-10 21:40:53] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 21:40:53] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 21:40:53] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 21:40:53] System Tray Icon registered successfully.
+[2026-11-10 21:40:53] Pillow compressed JPEG: 30.5 KB (Q: 88, size: 472x382)
+[2026-11-10 21:40:54] Prepared clipboard streams: JPEG=30.5 KB, PNG=184.8 KB
+[2026-11-10 21:40:54] Clipboard updated: HDROP=True, PNG=True, DIB=True -> C:\Users\raymond\AppData\Local\Temp\lens_compressed_cache\lens_short_f8_latest.jpg
+[2026-11-10 21:46:25] Pillow compressed JPEG: 15.8 KB (Q: 88, size: 407x286)
+[2026-11-10 21:46:25] Prepared clipboard streams: JPEG=15.8 KB, PNG=97.1 KB
+[2026-11-10 21:46:25] Clipboard updated: HDROP=True, PNG=True, DIB=True -> C:\Users\raymond\AppData\Local\Temp\lens_compressed_cache\lens_short_f8_latest.jpg
+[2026-11-10 21:46:49] Image size OK (15.8 KB <= 800 KB): lens_short_f8_latest.jpg
+[2026-11-10 21:46:49] Prepared clipboard streams: JPEG=15.8 KB, PNG=97.1 KB
+[2026-11-10 21:46:49] Clipboard updated: HDROP=True, PNG=True, DIB=True -> C:\Users\raymond\AppData\Local\Temp\lens_compressed_cache\lens_short_f8_latest.jpg
+[2026-11-10 21:49:23] Restarting Google Lens Service...
+[2026-11-10 21:49:24] === Google Lens Service Startup ===
+[2026-11-10 21:49:24] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 21:49:24] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 21:49:24] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 21:49:24] System Tray Icon registered successfully.
+[2026-11-10 21:49:45] Clipboard bitmap < 1 MB (193.7 KB), sending original directly.
+[2026-11-10 21:50:28] Clipboard bitmap < 1 MB (193.7 KB), sending original directly.
+[2026-11-10 21:57:04] Image size < 1 MB (380.7 KB), sending original directly: Snipaste_2026-11-07_14-54-22.png
+[2026-11-10 21:57:04] Clipboard updated: DIB=True, HDROP=True -> C:\Users\raymond\Desktop\photos-archive-26-1110-2157\Snipaste_2026-11-07_14-54-22.png
+[2026-11-10 21:57:05] Activated Chrome window (HWND: 9638616)
+[2026-11-10 21:57:07] Injected Ctrl+V paste (attempt 1/5)
+[2026-11-10 21:57:09] Injected Ctrl+V paste (attempt 2/5)
+[2026-11-10 21:57:11] Injected Ctrl+V paste (attempt 3/5)
+[2026-11-10 21:57:13] Injected Ctrl+V paste (attempt 4/5)
+[2026-11-10 21:57:16] Injected Ctrl+V paste (attempt 5/5)
+[2026-11-10 23:21:14] === Google Lens Service Startup ===
+[2026-11-10 23:21:14] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-10 23:21:14] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-10 23:21:14] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-10 23:21:14] System Tray Icon registered successfully.
+[2026-11-11 10:48:11] === Google Lens Service Startup ===
+[2026-11-11 10:48:12] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-11 10:48:13] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-11 10:48:13] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-11 10:48:13] System Tray Icon registered successfully.
+[2026-11-11 11:18:33] Restarting Google Lens Service...
+[2026-11-11 11:22:52] === Google Lens Service Startup ===
+[2026-11-11 11:22:52] Google Lens HTTP Server listening at http://127.0.0.1:15056
+[2026-11-11 11:22:52] Located icon path: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.png
+[2026-11-11 11:22:52] Successfully loaded HICON from: C:\Users\raymond\Desktop\raymond_hotkey\resources\photo\google-lens.ico
+[2026-11-11 11:22:52] System Tray Icon registered successfully with Left-Click Hotkey Bridge.
+[2026-11-11 11:22:54] Tray Icon Left-Clicked: Triggering Long-Press F8 Google Lens Batch Archive...
+[2026-11-11 11:30:26] Tray Icon Left-Clicked: Triggering Long-Press F8 Google Lens Batch Archive...
+[2026-11-11 11:46:20] Tray Icon Left-Clicked: Triggering Long-Press F8 Google Lens Batch Archive...
+[2026-11-11 12:06:49] Tray Icon Left-Clicked: Triggering Long-Press F8 Google Lens Batch Archive...
+[2026-11-11 12:06:55] Restarting Google Lens Service...
+[2026-11-11 12:10:42] === Google Lens Modern UI Service Started ===
+[2026-11-11 12:13:42] === Google Lens Modern UI Service Started ===
+[2026-11-11 12:57:11] === Google Lens Modern UI Service Started ===
+[2026-11-11 13:01:27] === Google Lens Modern UI Service Started ===
+[2026-11-11 13:15:35] === Google Lens Modern UI Service Started ===
+[2026-11-11 13:15:46] === Google Lens Modern UI Service Started ===
+[2026-11-11 13:16:08] === Google Lens Modern UI Service Started ===
+[2026-11-12 01:52:21] === Google Lens Modern UI Service Started ===
+[2026-11-12 11:45:31] === Google Lens Modern UI Service Started ===
+[2026-11-12 12:08:18] === Google Lens Modern UI Service Started ===
+[2026-11-13 02:44:59] === Google Lens Modern UI Service Started ===
+[2026-11-13 04:26:25] === Google Lens Modern UI Service Started ===
+[2026-11-13 19:14:09] === Google Lens Modern UI Service Started ===
+[2026-11-13 19:46:57] === Google Lens Modern UI Service Started ===
+[2026-11-13 20:01:59] === Google Lens Modern UI Service Started ===
+[2026-11-13 23:02:34] === Google Lens Modern UI Service Started ===
+[2026-11-14 05:07:07] === Google Lens Modern UI Service Started ===
+[2026-11-14 15:21:41] === Google Lens Modern UI Service Started ===
+[2026-11-15 19:35:16] === Google Lens Modern UI Service Started ===
+[2026-11-15 20:25:17] === Google Lens Modern UI Service Started ===
+[2026-11-16 01:37:42] === Google Lens Modern UI Service Started ===
+[2026-11-16 01:43:06] === Google Lens Modern UI Service Started ===
+[2026-11-17 03:02:49] === Google Lens Modern UI Service Started ===
+[2026-11-17 03:23:42] === Google Lens Modern UI Service Started ===
+[2026-11-18 00:43:43] === Google Lens Modern UI Service Started ===
+[2026-11-18 04:26:45] === Google Lens Modern UI Service Started ===
+[2026-11-19 06:50:27] === Google Lens Modern UI Service Started ===
+[2026-11-20 06:39:06] === Google Lens Modern UI Service Started ===
+[2026-11-20 06:41:43] === Google Lens Modern UI Service Started ===
+[2026-11-20 13:49:24] === Google Lens Modern UI Service Started ===
+[2026-11-20 18:07:57] === Google Lens Modern UI Service Started ===
+[2026-11-20 18:08:38] === Google Lens Modern UI Service Started ===
+[2026-11-20 18:14:16] === Google Lens Modern UI Service Started ===
+[2026-11-20 18:28:06] === Google Lens Modern UI Service Started ===
+[2026-11-20 19:28:15] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-20 19:28:16] === Google Lens Modern UI Service Started ===
+[2026-11-20 19:31:01] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-20 19:32:03] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-20 19:32:28] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-21 04:24:05] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-21 04:24:05] === Google Lens Modern UI Service Started ===
+[2026-11-21 04:59:11] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-21 04:59:12] === Google Lens Modern UI Service Started ===
+[2026-11-21 04:59:46] === Google Lens Modern UI Service Started ===
+[2026-11-21 05:52:41] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-21 05:52:41] === Google Lens Modern UI Service Started ===
+[2026-11-21 06:06:05] ImageGrab.grabclipboard check warning: failed to open clipboard
+[2026-11-21 07:06:30] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-21 07:06:30] === Google Lens Modern UI Service Started ===
+[2026-11-21 10:47:05] === Google Lens Modern UI Service Started ===
+[2026-11-21 16:11:53] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-22 06:22:39] === Google Lens Modern UI Service Started ===
+[2026-11-22 17:09:25] === Google Lens Modern UI Service Started ===
+[2026-11-22 17:20:04] === Google Lens Modern UI Service Started ===
+[2026-11-23 05:50:52] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-23 05:55:05] === Google Lens Modern UI Service Started ===
+[2026-11-23 05:55:13] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-24 05:20:25] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-24 05:21:55] === Google Lens Modern UI Service Started ===
+[2026-11-25 07:21:48] === Google Lens Modern UI Service Started ===
+[2026-11-25 22:29:24] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-25 22:29:26] === Google Lens Modern UI Service Started (Plan C: Tabbed New Window) ===
+[2026-11-25 22:29:33] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-25 22:29:39] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-25 22:36:18] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-25 22:51:49] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-26 08:22:10] === Google Lens Modern UI Service Started (Plan C: Tabbed New Window) ===
+[2026-11-26 08:22:15] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-26 11:25:02] === Google Lens Modern UI Service Started (Plan C + Custom Capture Archive) ===
+[2026-11-26 12:04:56] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-26 12:06:18] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:09:08] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:09:10] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:09:17] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:09:21] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:09:25] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:09:38] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:09:50] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:09:53] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:09:57] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:10:03] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:10:06] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-26 12:10:17] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-27 02:19:42] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-27 08:26:30] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-27 08:26:34] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-27 08:29:26] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-27 17:35:43] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-27 17:35:44] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-27 17:36:37] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-27 17:52:05] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-27 18:18:01] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-27 18:46:14] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-27 18:49:42] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-28 01:15:36] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-28 03:00:48] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-28 12:01:50] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-28 12:02:04] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-28 15:42:35] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-28 16:18:06] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-28 16:18:28] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-28 16:18:44] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-28 16:20:25] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-28 19:55:55] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-28 22:30:24] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-28 22:32:43] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-28 22:32:43] [Notice] Another process holds the mutex. Exiting duplicate instance.
+[2026-11-28 22:44:55] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-28 23:02:20] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-28 23:08:39] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-28 23:18:59] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-28 23:24:42] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-28 23:27:59] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-29 00:00:21] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-29 00:02:16] [Notice] lens_server is ALREADY running on port 15056. Exiting duplicate instance.
+[2026-11-29 00:02:23] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-29 00:02:23] === Google Lens Modern UI Service Started (Modular Architecture) ===
+[2026-11-29 00:02:34] [PlanC] Launching standalone tabbed window: C:\Program Files\Google\Chrome\Application\chrome.exe --new-window https://lens.google.com/
+[2026-11-29 00:40:17] === Google Lens Modern UI Service Started (Standalone Single-File Edition) ===
+[2026-11-29 00:50:03] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-29 00:50:03] === Google Lens Modern UI Service Started (Standalone Single-File Edition) ===
+[2026-11-29 02:06:41] [Notice] lens_server is ALREADY running on port 15056. Exiting duplicate instance.
+[2026-11-29 02:07:09] === Google Lens Modern UI Service Started (Standalone Single-File Edition) ===
+[2026-11-29 02:10:05] === Google Lens Modern UI Service Started (Standalone Single-File Edition) ===
+[2026-11-29 02:15:52] === Google Lens Modern UI Service Started (Standalone Single-File Edition) ===
+[2026-11-29 02:33:28] === Google Lens Modern UI Service Started (Standalone Single-File Edition) ===
+[2026-11-29 02:33:34] [Notice] lens_server is ALREADY running on port 15056. Exiting duplicate instance.
+[2026-11-29 02:34:47] === Google Lens Modern UI Service Exited (code=0) ===
+[2026-11-29 02:34:48] === Google Lens Modern UI Service Started (Standalone Single-File Edition) ===

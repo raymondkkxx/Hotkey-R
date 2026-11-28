@@ -1,0 +1,45 @@
+{
+  "active_index": 7,
+  "presets": [
+    {
+      "name": "微软官方文档",
+      "mode": "suffix",
+      "content": "site:learn.microsoft.com"
+    },
+    {
+      "name": "Reddit真实讨论",
+      "mode": "suffix",
+      "content": "site:reddit.com"
+    },
+    {
+      "name": "GitHub开源项目",
+      "mode": "suffix",
+      "content": "site:github.com"
+    },
+    {
+      "name": "官方文档检索",
+      "mode": "suffix",
+      "content": "docs OR documentation"
+    },
+    {
+      "name": "StackOverflow方案",
+      "mode": "suffix",
+      "content": "site:stackoverflow.com"
+    },
+    {
+      "name": "专业PDF报告",
+      "mode": "suffix",
+      "content": "filetype:pdf"
+    },
+    {
+      "name": "高质量中文社区",
+      "mode": "suffix",
+      "content": "(site:zhihu.com | site:juejin.cn)"
+    },
+    {
+      "name": "无后缀常规搜索",
+      "mode": "suffix",
+      "content": ""
+    }
+  ]
+}

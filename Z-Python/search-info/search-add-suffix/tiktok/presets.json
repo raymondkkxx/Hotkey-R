@@ -1,0 +1,35 @@
+{
+  "active_index": 0,
+  "presets": [
+    {
+      "name": "原词直接搜索 (纯净模式)",
+      "mode": "suffix",
+      "content": ""
+    },
+    {
+      "name": "热门爆款趋势 (Viral & Trending)",
+      "mode": "suffix",
+      "content": "viral trending edit"
+    },
+    {
+      "name": "新手实操教程 (Tutorial & How-to)",
+      "mode": "suffix",
+      "content": "tutorial step by step for beginners"
+    },
+    {
+      "name": "真实评测避坑 (Honest Review)",
+      "mode": "suffix",
+      "content": "honest review pros and cons worth it"
+    },
+    {
+      "name": "原声配乐与BGM (Soundtrack / Audio)",
+      "mode": "suffix",
+      "content": "sound bgm audio trend"
+    },
+    {
+      "name": "前缀限定：TikTok 爆款合集",
+      "mode": "prefix",
+      "content": "best of"
+    }
+  ]
+}

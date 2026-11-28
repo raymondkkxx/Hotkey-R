@@ -1,0 +1,308 @@
+/* ==========================================
+   🎨 图标大小配置区
+   ========================================== */
+:root {
+  --ahv-icon-size: 28px;
+}
+
+/* ==========================================
+   1. 网页生词高亮样式 (保持极细行高，不遮挡上一行)
+   ========================================== */
+ahv-word {
+  background-color: #FF5E00 !important;
+  color: #FFFFFF !important; 
+  cursor: pointer !important;
+  border-radius: 4px !important;
+  padding: 1px 4px !important;
+  margin: 0 2px !important;
+  font-weight: inherit !important;
+  line-height: 1.15 !important;
+  vertical-align: baseline !important;
+  display: inline-block !important; 
+  transition: all 0.15s ease !important;
+  text-decoration: none !important;
+  border: none !important;
+  box-shadow: 0 1px 2px rgba(255, 94, 0, 0.2) !important;
+}
+
+ahv-word:hover {
+  filter: brightness(1.1) !important;
+  box-shadow: 0 2px 6px rgba(255, 94, 0, 0.45) !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ==========================================
+   2. 划词添加的小图标 (PNG)
+   ========================================== */
+#ahv-add-icon {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+  width: var(--ahv-icon-size) !important;
+  height: var(--ahv-icon-size) !important;
+  cursor: pointer !important;
+  display: none; 
+  border-radius: 50% !important;
+  background-color: transparent !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  transition: transform 0.1s ease !important;
+}
+
+#ahv-add-icon:hover {
+  transform: scale(1.1) !important;
+}
+
+/* ==========================================
+   3. 悬停/编辑 交互白卡
+   ========================================== */
+#ahv-hover-card {
+  position: absolute !important;
+  z-index: 2147483647 !important;
+  display: none; 
+  width: 280px !important;
+  background-color: #FFFFFF !important;
+  border: 1px solid #EAEAEA !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15) !important;
+  padding: 14px !important;
+  box-sizing: border-box !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+  color: #333333 !important;
+  text-align: left !important;
+  animation: ahv-fade-in 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+}
+
+#ahv-hover-card.locked {
+  border-color: #FF5E00 !important;
+  box-shadow: 0 10px 28px rgba(255, 94, 0, 0.2) !important;
+}
+
+#ahv-hover-card .ahv-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 10px !important;
+  border-bottom: 1px dashed #eee !important;
+  padding-bottom: 8px !important;
+}
+
+#ahv-hover-card .ahv-word-title {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #111 !important;
+  margin: 0 !important;
+  word-break: break-all !important;
+}
+
+/* 🌟 右上角按钮横向排列区域 */
+#ahv-hover-card .ahv-header-actions {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#ahv-hover-card .ahv-btn-jump-url,
+#ahv-hover-card .ahv-btn-delete-word {
+  cursor: pointer !important;
+  font-size: 16px !important;
+  opacity: 0.65 !important;
+  transition: all 0.2s !important;
+  user-select: none !important;
+}
+#ahv-hover-card .ahv-btn-jump-url:hover,
+#ahv-hover-card .ahv-btn-delete-word:hover {
+  opacity: 1 !important;
+  transform: scale(1.15) !important;
+}
+
+/* --- 新增备注卡片按钮 --- */
+#ahv-btn-add-memo {
+  display: none;
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 6px 0 !important;
+  margin-bottom: 10px !important;
+  background-color: #FFF5EC !important;
+  border: 1px dashed #FF5E00 !important;
+  color: #FF5E00 !important;
+  font-weight: 700 !important;
+  font-size: 12.5px !important;
+  border-radius: 6px !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  transition: all 0.15s !important;
+}
+#ahv-btn-add-memo:hover {
+  background-color: #FF5E00 !important;
+  color: #FFFFFF !important;
+}
+
+#ahv-memos-container {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  max-height: 320px !important;
+  overflow-y: auto !important;
+}
+
+.ahv-memo-edit-item {
+  position: relative !important;
+  width: 100% !important;
+}
+.ahv-memo-edit-item textarea {
+  width: 100% !important;
+  min-height: 64px !important;
+  box-sizing: border-box !important;
+  border: 1.5px solid #FF5E00 !important;
+  border-radius: 6px !important;
+  padding: 8px 24px 8px 8px !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  color: #222 !important;
+  background-color: #FFF !important;
+  resize: vertical !important;
+  outline: none !important;
+}
+.ahv-memo-item-delete {
+  position: absolute !important;
+  top: 6px !important;
+  right: 6px !important;
+  cursor: pointer !important;
+  font-size: 13px !important;
+  opacity: 0.4 !important;
+  transition: opacity 0.2s !important;
+}
+.ahv-memo-item-delete:hover {
+  opacity: 1 !important;
+}
+
+/* ==========================================
+   🌟 全能 Markdown 渲染排版样式
+   ========================================== */
+.ahv-memo-card {
+  border: 1px solid rgba(255, 94, 0, 0.4) !important;
+  background-color: #FFFDFB !important;
+  border-radius: 6px !important;
+  padding: 8px 10px !important;
+  font-size: 13.5px !important;
+  color: #222 !important;
+  word-break: break-word !important;
+  line-height: 1.5 !important;
+}
+
+.ahv-memo-card h1 { font-size: 16px !important; color: #FF5E00 !important; margin: 4px 0 !important; font-weight: 800 !important; }
+.ahv-memo-card h2 { font-size: 15px !important; color: #FF5E00 !important; margin: 4px 0 !important; font-weight: 800 !important; }
+.ahv-memo-card h3 { font-size: 14px !important; color: #E65100 !important; margin: 4px 0 !important; font-weight: 700 !important; }
+.ahv-memo-card h4 { font-size: 13.5px !important; color: #E65100 !important; margin: 4px 0 !important; font-weight: 700 !important; }
+
+.ahv-memo-card strong { color: #FF5E00 !important; font-weight: 700 !important; }
+.ahv-memo-card em { font-style: italic !important; }
+.ahv-memo-card del { color: #999 !important; text-decoration: line-through !important; }
+
+.ahv-memo-card hr {
+  border: none !important;
+  border-top: 1px dashed rgba(255, 94, 0, 0.3) !important;
+  margin: 8px 0 !important;
+}
+
+.ahv-memo-card blockquote {
+  margin: 4px 0 !important;
+  padding: 4px 8px !important;
+  border-left: 3px solid #FF5E00 !important;
+  color: #555 !important;
+  background: rgba(255, 94, 0, 0.05) !important;
+  border-radius: 0 4px 4px 0 !important;
+}
+
+.ahv-memo-card ul, .ahv-memo-card ol {
+  margin: 4px 0 !important;
+  padding-left: 18px !important;
+}
+.ahv-memo-card li { margin-bottom: 2px !important; }
+
+.ahv-memo-card code {
+  background: rgba(0, 0, 0, 0.06) !important;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+  font-family: monospace !important;
+  color: #D32F2F !important;
+  font-size: 12px !important;
+}
+
+@keyframes ahv-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================
+   4. 智能备份提醒弹窗样式
+   ========================================== */
+#ahv-backup-reminder {
+  position: fixed !important;
+  bottom: 24px !important;
+  right: 24px !important;
+  width: 320px !important;
+  background: #FFFFFF !important;
+  border: 2px solid #FF5E00 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  box-shadow: 0 10px 40px rgba(255, 94, 0, 0.25) !important;
+  z-index: 2147483647 !important;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  animation: ahv-slide-up 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+  display: none;
+  box-sizing: border-box !important;
+}
+
+#ahv-backup-reminder h3 {
+  margin: 0 0 8px 0 !important;
+  color: #FF5E00 !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+#ahv-backup-reminder p {
+  margin: 0 0 16px 0 !important;
+  font-size: 13.5px !important;
+  color: #444 !important;
+  line-height: 1.5 !important;
+  font-weight: 500 !important;
+}
+
+.ahv-reminder-btns {
+  display: flex !important;
+  gap: 12px !important;
+}
+
+.ahv-reminder-btn {
+  flex: 1 !important;
+  padding: 10px 0 !important;
+  border-radius: 6px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  border: none !important;
+  text-align: center !important;
+  transition: all 0.2s !important;
+}
+
+.ahv-btn-confirm {
+  background: #FF5E00 !important;
+  color: #FFF !important;
+}
+.ahv-btn-confirm:hover { background: #E65100 !important; }
+
+.ahv-btn-cancel {
+  background: #F5F5F5 !important;
+  color: #666 !important;
+}
+.ahv-btn-cancel:hover { background: #E0E0E0 !important; }
+
+@keyframes ahv-slide-up {
+  from { transform: translateY(60px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

@@ -1,0 +1,144 @@
+{
+  "engines": [
+    {
+      "id": "douyin",
+      "name": "抖音搜索",
+      "url": "https://www.douyin.com/search/{q}",
+      "app": true,
+      "enabled": false,
+      "icon": "douyin.png",
+      "is_gemini": false
+    },
+    {
+      "id": "x",
+      "name": "X (Twitter)",
+      "url": "https://x.com/search?q={q}",
+      "app": true,
+      "enabled": false,
+      "icon": "x.png",
+      "is_gemini": false
+    },
+    {
+      "id": "bilibili",
+      "name": "Bilibili",
+      "url": "https://search.bilibili.com/all?keyword={q}",
+      "app": true,
+      "enabled": false,
+      "icon": "bilibili.png",
+      "is_gemini": false
+    },
+    {
+      "id": "reddit",
+      "name": "Reddit",
+      "url": "https://www.reddit.com/search/?q={q}",
+      "app": true,
+      "enabled": false,
+      "icon": "reddit.png",
+      "is_gemini": false
+    },
+    {
+      "id": "zhihu",
+      "name": "知乎搜索",
+      "url": "https://www.zhihu.com/search?type=content&q={q}",
+      "app": true,
+      "enabled": false,
+      "icon": "zhihu.png",
+      "is_gemini": false
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "url": "https://www.google.com/search?q={q}",
+      "app": false,
+      "enabled": false,
+      "icon": "google.png",
+      "is_gemini": false
+    },
+    {
+      "id": "google_image",
+      "name": "Google 图片",
+      "url": "https://www.google.com/search?tbm=isch&q={q}",
+      "app": false,
+      "enabled": false,
+      "icon": "google_image.png",
+      "is_gemini": false
+    },
+    {
+      "id": "youtube",
+      "name": "YouTube",
+      "url": "https://www.youtube.com/results?search_query={q}",
+      "app": true,
+      "enabled": false,
+      "icon": "youtube.png",
+      "is_gemini": false
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "url": "https://github.com/search?q={q}&type=repositories",
+      "app": true,
+      "enabled": false,
+      "icon": "github.png",
+      "is_gemini": false
+    },
+    {
+      "id": "custom_11",
+      "name": "淘宝",
+      "url": "https://s.taobao.com/search?q={q}",
+      "app": true,
+      "icon": "shopping.png",
+      "enabled": true,
+      "is_gemini": false
+    },
+    {
+      "id": "custom_12",
+      "name": "闲鱼",
+      "url": "https://www.goofish.com/search?q={q}",
+      "app": true,
+      "icon": "shopping.png",
+      "enabled": true,
+      "is_gemini": false
+    },
+    {
+      "id": "custom_13",
+      "name": "京东",
+      "url": "https://search.jd.com/Search?keyword={q}",
+      "app": true,
+      "icon": "shopping.png",
+      "enabled": true,
+      "is_gemini": false
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "url": "https://gemini.google.com/app",
+      "app": true,
+      "enabled": false,
+      "icon": "gemini.png",
+      "is_gemini": true
+    }
+  ],
+  "active_index": 0,
+  "presets": [
+    {
+      "name": "全网原生检索 (无前后缀)",
+      "mode": "suffix",
+      "content": ""
+    },
+    {
+      "name": "真实评测与口碑",
+      "mode": "suffix",
+      "content": "真实评价 体验 优缺点"
+    },
+    {
+      "name": "深度解析与前沿",
+      "mode": "suffix",
+      "content": "深入解析 原理 源码 最佳实践"
+    },
+    {
+      "name": "最新2026进展",
+      "mode": "suffix",
+      "content": "最新动态 进展 2026"
+    }
+  ]
+}

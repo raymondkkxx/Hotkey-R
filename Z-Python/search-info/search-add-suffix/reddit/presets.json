@@ -1,0 +1,30 @@
+{
+  "active_index": 0,
+  "presets": [
+    {
+      "name": "原词直接搜索 (纯净模式)",
+      "mode": "suffix",
+      "content": ""
+    },
+    {
+      "name": "真实评测与避坑 (Honest Reviews)",
+      "mode": "suffix",
+      "content": "honest review worth it pros and cons"
+    },
+    {
+      "name": "社区疑难解决 (Solved & Fix)",
+      "mode": "suffix",
+      "content": "fix solved issue error solution"
+    },
+    {
+      "name": "最佳推荐与替代方案 (Best Alternatives)",
+      "mode": "suffix",
+      "content": "best alternative recommendation reddit"
+    },
+    {
+      "name": "前缀限定：社区深度探讨",
+      "mode": "prefix",
+      "content": "what do you think about"
+    }
+  ]
+}

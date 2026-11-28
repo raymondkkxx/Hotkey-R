@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Desktop Folder",
+    "prefix": "F2",
+    "key": "d",
+    "type": "folder",
+    "target": "${DESKTOP}",
+    "enabled": true
+  },
+  {
+    "name": "Start Menu Programs",
+    "prefix": "F2",
+    "key": "p",
+    "type": "folder",
+    "target": "${PROGRAMDATA}\\Microsoft\\Windows\\Start Menu\\Programs",
+    "enabled": true
+  },
+  {
+    "name": "Hotkey Project Root",
+    "prefix": "F2",
+    "key": "r",
+    "type": "folder",
+    "target": "${PROJECT_ROOT}",
+    "enabled": true
+  },
+  {
+    "name": "Quick Start All Script",
+    "prefix": "F2",
+    "key": "a",
+    "type": "program",
+    "target": "${PROJECT_ROOT}\\aaa_QuickStartAllScript.bat",
+    "enabled": true
+  },
+  {
+    "name": "Antigravity",
+    "prefix": "`",
+    "key": "a",
+    "type": "program",
+    "target": "${LOCALAPPDATA}\\Programs\\antigravity\\Antigravity.exe",
+    "enabled": true
+  }
+]

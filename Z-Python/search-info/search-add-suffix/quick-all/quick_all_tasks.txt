@@ -1,0 +1,3 @@
+app|https://s.taobao.com/search?q={q}
+app|https://www.goofish.com/search?q={q}
+app|https://search.jd.com/Search?keyword={q}

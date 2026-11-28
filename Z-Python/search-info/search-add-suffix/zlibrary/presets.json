@@ -1,0 +1,35 @@
+{
+  "active_index": 0,
+  "presets": [
+    {
+      "name": "原样搜索（无前后缀）",
+      "mode": "suffix",
+      "content": ""
+    },
+    {
+      "name": "EPUB 电子书优先",
+      "mode": "suffix",
+      "content": "epub"
+    },
+    {
+      "name": "PDF 高清版",
+      "mode": "suffix",
+      "content": "pdf"
+    },
+    {
+      "name": "中文版检索",
+      "mode": "suffix",
+      "content": "中文"
+    },
+    {
+      "name": "英文原版检索",
+      "mode": "suffix",
+      "content": "English"
+    },
+    {
+      "name": "第2版 / 修订版",
+      "mode": "suffix",
+      "content": "2nd edition"
+    }
+  ]
+}

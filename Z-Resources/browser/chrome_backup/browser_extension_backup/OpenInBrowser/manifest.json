@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Open in Browser",
+  "version": "1.1",
+  "description": "在右键菜单中添加 'Open this webpage in the browser' 选项，并增强了稳定性。",
+  "permissions": [
+    "contextMenus"
+  ],
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "active_index": 0,
+  "presets": [
+    {
+      "name": "原词直接搜索 (纯净模式)",
+      "mode": "suffix",
+      "content": ""
+    },
+    {
+      "name": "高赞精选推文 (min_faves 过滤)",
+      "mode": "suffix",
+      "content": "min_faves:100"
+    },
+    {
+      "name": "硬核干货长推文 (Threads 深度串)",
+      "mode": "suffix",
+      "content": "thread"
+    },
+    {
+      "name": "实时快讯与突发动态 (Breaking & Latest)",
+      "mode": "suffix",
+      "content": "breaking news latest"
+    },
+    {
+      "name": "前缀限定：作者核心洞察",
+      "mode": "prefix",
+      "content": "insights on"
+    }
+  ]
+}

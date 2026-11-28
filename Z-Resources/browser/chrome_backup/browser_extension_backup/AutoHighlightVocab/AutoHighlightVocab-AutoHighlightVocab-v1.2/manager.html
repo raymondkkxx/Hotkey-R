@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生词本大本营 - Auto Highlight Vocab</title>
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <!-- 顶部导航栏 (方案C：左侧永不折叠 + 右侧极限收纳) -->
+  <header class="top-bar">
+    <!-- 🌟 左侧核心信息区：双排锁定、永不折叠、永不竖排 -->
+    <div class="left-section">
+      <div class="title-wrapper">
+        <div class="title-row">
+          <h1 id="date-range-title" class="clickable-title" title="回到当天/本周/本月">加载中...</h1>
+          <span id="week-number-badge" class="badge"></span>
+        </div>
+        <div class="stats-row">
+          <span id="stat-total" class="stat-text">至今总数: 0</span>
+          <span id="stat-period" class="stat-text period-stat">本周新增: 0</span>
+          <span id="stat-backup" class="stat-text" style="color: #FF5E00; border: 1px solid rgba(255, 94, 0, 0.3); background-color: rgba(255, 245, 236, var(--ui-opacity)); font-weight: 800;">距自动备份: 15词</span>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 🌟 右侧操作区：极简高频常驻 + 全功能菜单收纳 -->
+    <div class="right-section">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="搜索生词 (A-Z)...">
+      </div>
+      
+      <div class="view-toggles">
+        <button id="btn-month-view">月列表</button>
+        <button id="btn-week-view" class="active">周列表</button>
+      </div>
+      
+      <div class="nav-arrows">
+        <button id="btn-prev" title="上一周/月">❮</button>
+        <button id="btn-next" title="下一周/月">❯</button>
+      </div>
+      
+      <button id="btn-manual-add" class="tips-btn primary-btn" title="手动输入生词">➕ 添加</button>
+      
+      <!-- 🌟 终极收纳菜单：技巧、黑白名单、背景、导出等全进菜单，确保外部绝不超宽被切 -->
+      <div class="export-dropdown more-tools-dropdown">
+        <button class="tips-btn" title="更多工具与系统设置">🛠️ 菜单</button>
+        <div class="dropdown-content more-tools-menu">
+          <a href="#" id="btn-tutorial">💡 技巧与使用指南</a>
+          <a href="#" id="btn-settings">⚙️ Blacklist (黑白名单)</a>
+          <a href="#" id="btn-upload-bg">🖼️ 自定义网页背景</a>
+          
+          <div class="opacity-menu-item" style="padding: 10px 16px; border-bottom: 1px solid #EEE;">
+            <label for="opacity-slider" style="display:block; font-size:12px; font-weight:bold; color:#555; margin-bottom:6px;">🌗 面板透明度</label>
+            <input type="range" id="opacity-slider" min="0.1" max="1" step="0.05" value="0.85" style="width: 100%; cursor: pointer;">
+          </div>
+          
+          <a href="#" id="export-json">📥 导出 JSON (完整备份)</a>
+          <a href="#" id="export-csv">📥 导出 CSV (表格数据)</a>
+          <a href="#" id="export-txt">📥 导出 TXT (纯文本)</a>
+          <a href="#" id="btn-import">📤 导入备份数据</a>
+          <a href="#" id="btn-clear-all" style="color: #D32F2F; font-weight: 800;">🗑️ 一键清空生词本</a>
+        </div>
+      </div>
+
+      <!-- 隐藏的文件选择框 -->
+      <input type="file" id="bg-upload-input" accept="image/png, image/jpeg" style="display: none;">
+      <input type="file" id="import-file" accept=".csv, .txt, .json" style="display: none;">
+    </div>
+  </header>
+
+  <!-- 主要内容区 -->
+  <main class="main-content">
+    <div id="timeline-view" class="view-container active">
+      <div class="timeline-header" id="timeline-header"></div>
+      <div class="timeline-body" id="timeline-body"></div>
+    </div>
+
+    <div id="search-view" class="view-container">
+      <div class="az-grid" id="az-grid"></div>
+      <div id="search-empty" class="empty-state">没有找到匹配的生词...</div>
+    </div>
+  </main>
+
+  <!-- 悬停/编辑卡片 -->
+  <div id="manager-hover-card" class="manager-card">
+    <div class="card-header">
+      <span class="card-title" id="card-word-title"></span>
+      <div style="display:flex; gap: 8px; align-items:center;">
+        <span class="card-action-icon" id="card-btn-jump" title="跳转至原始网页 (Open Source URL)">🧭</span>
+        <span class="card-action-icon" id="card-btn-delete" title="彻底删除该生词 (Delete)">🗑️</span>
+      </div>
+    </div>
+    <button id="btn-add-card-memo">➕ 新增备注卡片 (Ctrl+Enter保存)</button>
+    <div id="card-memos-container"></div>
+  </div>
+
+  <!-- 「技巧指南」弹窗 -->
+  <div id="tutorial-modal" class="modal-overlay">
+    <div class="modal-content" style="width: 580px; max-height: 80vh; overflow-y: auto;">
+      <h2>💡 生词本高阶使用技巧</h2>
+      <div class="tips-text">
+        <p><strong>1. 极速添加生词（最长支持 10 个词的词组）</strong></p>
+        <p>• <strong>划词小图标</strong>：选取网页任意英文单词/短语，点击浮出的橘子图标直接存入。</p>
+        <p>• <strong>快捷键秒存</strong>：选中文字后按键盘 <code>Alt + V</code> 即可极速收录。</p>
+        <p>• <strong>右键选单</strong>：选中单词后右键选择「加入生词大本营」。</p>
+        <hr style="border:none; border-top:1px dashed #eee; margin:10px 0;">
+        <p><strong>2. 来源追溯与最先添加位置跳转</strong></p>
+        <p>• <strong>列表左侧导航图示</strong>：在周列表、月列表或搜索页面中，点击每个单词卡片最左侧的 <code>🧭</code> 图标，即可打开最先添加该单词的目标网页！</p>
+        <p>• <strong>备注卡片内部跳转</strong>：点击单词打开备注卡片后，标题栏右侧同样配有 <code>🧭</code> 跳转按钮，一键找回初识语境。</p>
+        <p>• <em>提示：旧版本存入或无具体来源网址的单词，若再次在网页端划词右键添加，系统会自动为你补完网址记录！</em></p>
+        <hr style="border:none; border-top:1px dashed #eee; margin:10px 0;">
+        <p><strong>3. Markdown 心得排版</strong></p>
+        <p>• 单击卡片可锁定编辑面板，支持创建多个备注段落。</p>
+        <p>• 完美支持 <code>**加粗**</code>、<code># 标题</code>、<code>- 列表</code> 及 <code>[文字](URL)</code> 链接语法，<code>Ctrl + Enter</code> 快速保存。</p>
+      </div>
+      <button id="btn-close-tutorial" class="close-tips-btn">知道了，开始练习！</button>
+    </div>
+  </div>
+
+  <!-- 手动添加生词弹窗 -->
+  <div id="manual-add-modal" class="modal-overlay">
+    <div class="modal-content">
+      <h2>➕ 手动添加生词</h2>
+      <div style="margin: 15px 0;">
+        <input type="text" id="manual-word-input" class="memo-input" placeholder="输入英文单词..." style="min-height: 40px; margin-bottom: 12px; font-size: 16px; font-weight: bold; width: 100%; box-sizing: border-box; padding: 8px;">
+        <textarea id="manual-memo-input" class="memo-input" placeholder="输入备注/心得（选填，支持 Markdown）..." style="width: 100%; box-sizing: border-box; padding: 8px; min-height: 80px;"></textarea>
+      </div>
+      <div style="display: flex; gap: 12px;">
+        <button id="btn-save-manual" class="close-tips-btn" style="margin-top: 0; flex: 1;">保存入库</button>
+        <button id="btn-cancel-manual" class="close-tips-btn" style="margin-top: 0; flex: 1; background-color: #999;">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⚙️ Blacklist (黑白名单) -->
+  <div id="settings-modal" class="modal-overlay">
+    <div class="modal-content" style="width: 500px;">
+      <h2>⚙️ Blacklist / 白名单配置</h2>
+      <div style="margin: 15px 0;">
+        <div style="margin-bottom: 10px;">
+          <label style="font-weight: bold; display: block; margin-bottom: 5px;">运行模式:</label>
+          <select id="list-mode-select" style="padding: 6px; width: 100%; border-radius: 4px; border: 1px solid #ccc;">
+            <option value="blacklist">黑名单模式 (在以下网站禁用)</option>
+            <option value="whitelist">白名单模式 (仅在以下网站启用)</option>
+          </select>
+        </div>
+        <div id="blacklist-container">
+          <label style="font-weight: bold; display: block; margin-bottom: 5px;">黑名单域名 (每行一个，例如 douyin.com):</label>
+          <textarea id="blacklist-input" style="width: 100%; box-sizing: border-box; padding: 8px; min-height: 100px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+        </div>
+        <div id="whitelist-container" style="display: none;">
+          <label style="font-weight: bold; display: block; margin-bottom: 5px;">白名单域名 (每行一个，例如 github.com):</label>
+          <textarea id="whitelist-input" style="width: 100%; box-sizing: border-box; padding: 8px; min-height: 100px; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+        </div>
+      </div>
+      <div style="display: flex; gap: 12px;">
+        <button id="btn-save-settings" class="close-tips-btn" style="margin-top: 0; flex: 1;">保存设置</button>
+        <button id="btn-cancel-settings" class="close-tips-btn" style="margin-top: 0; flex: 1; background-color: #999;">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="manager.js"></script>
+</body>
+</html>

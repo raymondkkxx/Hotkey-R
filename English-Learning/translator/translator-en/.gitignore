@@ -1,0 +1,21 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Sensitive user configuration
+config.json
+
+# Runtime notebooks & logs
+data/*.log
+data/*.txt
+*.log
+
+# IDE settings
+.vscode/
+.idea/

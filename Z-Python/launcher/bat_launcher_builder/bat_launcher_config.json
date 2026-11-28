@@ -1,0 +1,139 @@
+{
+  "config_version": 5,
+  "transparency": 33,
+  "bat_filename": "QuickStart_Workspace.bat",
+  "bat_title": "一键启动工作台组件",
+  "output_dir": "C:\\Users\\raymond\\Desktop",
+  "output_bat_path": "C:\\Users\\raymond\\Desktop\\QuickStart_Workspace.bat",
+  "close_delay": 0,
+  "launch_interval_ms": 0,
+  "run_as_admin": true,
+  "use_env_vars": true,
+  "use_relative_dp0": false,
+  "items": [
+    {
+      "name": "启动 run-Python-global",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\English-Learning\\translator\\replace\\run-Python-global.vbs",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\English-Learning\\translator\\replace",
+      "args": "",
+      "category": "VBS",
+      "launch_mode": "start_direct",
+      "wait_complete": true,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 run_translator_cn",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\English-Learning\\translator\\translator-cn\\run_translator_cn.vbs",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\English-Learning\\translator\\translator-cn",
+      "args": "",
+      "category": "VBS",
+      "launch_mode": "start_direct",
+      "wait_complete": true,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 run_translator_en",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\English-Learning\\translator\\translator-en\\run_translator_en.vbs",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\English-Learning\\translator\\translator-en",
+      "args": "",
+      "category": "VBS",
+      "launch_mode": "start_direct",
+      "wait_complete": true,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 run",
+      "target_path": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\KokoroTTS\\run.vbs",
+      "work_dir": "C:\\ProgramData\\Microsoft\\Windows\\Start Menu\\Programs\\KokoroTTS",
+      "args": "",
+      "category": "VBS",
+      "launch_mode": "start_direct",
+      "wait_complete": false,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 kill_windows_security_center",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\.bat\\kill_windows_security_center.bat",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\.bat",
+      "args": "",
+      "category": "BAT",
+      "launch_mode": "call_bat",
+      "wait_complete": true,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 notification_server",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\Z-Modules\\notification_server.py",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\Z-Modules",
+      "args": "",
+      "category": "PY",
+      "launch_mode": "pythonw",
+      "wait_complete": false,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 pinned_cluster_server",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\Z-Modules\\pinned_cluster_server.py",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\Z-Modules",
+      "args": "",
+      "category": "PY",
+      "launch_mode": "pythonw",
+      "wait_complete": false,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 window_list_server",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\Z-Modules\\window_list_server.py",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\Z-Modules",
+      "args": "",
+      "category": "PY",
+      "launch_mode": "pythonw",
+      "wait_complete": false,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 prompt_server",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\Z-Python\\AI\\prompt-manager\\prompt_server.py",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\Z-Python\\AI\\prompt-manager",
+      "args": "",
+      "category": "PY",
+      "launch_mode": "pythonw",
+      "wait_complete": false,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 Hotkey-R",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\raymond_hotkey.ahk",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R",
+      "args": "",
+      "category": "AHK",
+      "launch_mode": "start_direct",
+      "wait_complete": false,
+      "check_exists": true,
+      "enabled": true
+    },
+    {
+      "name": "启动 run",
+      "target_path": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\English-Learning\\image\\Google-Lens\\run.vbs",
+      "work_dir": "C:\\Users\\raymond\\Desktop\\Hotkey-R\\English-Learning\\image\\Google-Lens",
+      "args": "",
+      "category": "VBS",
+      "launch_mode": "start_direct",
+      "wait_complete": false,
+      "check_exists": true,
+      "enabled": true
+    }
+  ],
+  "backup_to_desktop": true,
+  "auto_copy_file": true,
+  "auto_copy_clipboard": true
+}

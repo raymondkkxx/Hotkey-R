@@ -1,0 +1,8 @@
+{
+  "transparency": 15,
+  "lock_aspect": true,
+  "auto_save": true,
+  "auto_reload_ahk": true,
+  "show_polar_grid": true,
+  "snap_guides": true
+}

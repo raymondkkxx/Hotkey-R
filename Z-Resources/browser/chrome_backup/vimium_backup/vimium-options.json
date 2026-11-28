@@ -1,0 +1,22 @@
+{
+  "exclusionRules": [
+    {
+      "passKeys": "",
+      "pattern": "https?://mail.google.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://github.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://github.com/*"
+    },
+    {
+      "passKeys": "",
+      "pattern": "https?://hub.atk.pro/*"
+    }
+  ],
+  "keyMappings": "unmap q\nunmap w\nunmap e\nunmap r \nunmap t\nunmap y\nunmap u\nunmap o\nunmap p\nunmap a\nunmap s\nunmap d\nunmap f\nunmap h\nunmap l\nunmap z\nunmap x\nunmap c\nunmap v\nunmap b \nunmap n\nunmap m  \nunmap /",
+  "settingsVersion": "2.4.2"
+}

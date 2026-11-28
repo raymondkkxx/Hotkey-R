@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Highlight Vocab (无刷新生词本)",
+  "version": "2.2",
+  "description": "无刷新极速高亮网页生词，支持多卡片 Markdown 心得、定时自动保存 CSV 及 JSON 设置还原。",
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "alarms",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["content.css"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["add_icon.png", "icon.png"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_title": "打开生词本大本营"
+  },
+  "icons": {
+    "16": "icon.png",
+    "48": "icon.png",
+    "128": "icon.png"
+  }
+}

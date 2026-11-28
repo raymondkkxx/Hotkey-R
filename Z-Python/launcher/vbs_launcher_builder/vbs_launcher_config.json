@@ -1,0 +1,19 @@
+{
+  "config_version": 5,
+  "transparency": 36,
+  "script_desc": "静默启动工作台组件",
+  "output_dir": "C:\\Users\\raymond\\Desktop",
+  "vbs_filename": "run_silent_launcher.vbs",
+  "launch_interval_ms": 0,
+  "close_delay": 0,
+  "run_as_admin": true,
+  "use_relative_dir": false,
+  "use_env_vars": true,
+  "backup_to_desktop": true,
+  "auto_copy_file": true,
+  "notify_on_complete": false,
+  "items": [],
+  "bat_title": "一键启动工作台组件",
+  "bat_filename": "QuickStart_Workspace.bat",
+  "use_relative_dp0": true
+}

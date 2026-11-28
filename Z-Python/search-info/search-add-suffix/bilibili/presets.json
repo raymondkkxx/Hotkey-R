@@ -1,0 +1,35 @@
+{
+  "active_index": 4,
+  "presets": [
+    {
+      "name": "教程与实操",
+      "mode": "suffix",
+      "content": "教程 实操合集 零基础"
+    },
+    {
+      "name": "原理深度解析",
+      "mode": "suffix",
+      "content": "原理 底层逻辑 深度讲解"
+    },
+    {
+      "name": "名场面与高光",
+      "mode": "suffix",
+      "content": "名场面 经典切片"
+    },
+    {
+      "name": "全面评测避坑",
+      "mode": "suffix",
+      "content": "评测 优缺点 避坑指南"
+    },
+    {
+      "name": "无后缀纯搜",
+      "mode": "suffix",
+      "content": ""
+    },
+    {
+      "name": "的",
+      "mode": "suffix",
+      "content": "的英文"
+    }
+  ]
+}

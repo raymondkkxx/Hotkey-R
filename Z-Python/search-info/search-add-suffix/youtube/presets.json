@@ -1,0 +1,40 @@
+{
+  "active_index": 5,
+  "presets": [
+    {
+      "name": "深度教程实操",
+      "mode": "suffix",
+      "content": "tutorial guide step by step walkthrough"
+    },
+    {
+      "name": "底层原理剖析",
+      "mode": "suffix",
+      "content": "deep dive explained architecture internally"
+    },
+    {
+      "name": "真实评测避坑",
+      "mode": "suffix",
+      "content": "review vs pros and cons comparison"
+    },
+    {
+      "name": "访谈与高质量播客",
+      "mode": "suffix",
+      "content": "podcast interview talk"
+    },
+    {
+      "name": "高清演示现场",
+      "mode": "suffix",
+      "content": "4K live presentation demo"
+    },
+    {
+      "name": "无后缀纯搜",
+      "mode": "suffix",
+      "content": ""
+    },
+    {
+      "name": "访谈",
+      "mode": "suffix",
+      "content": " interview"
+    }
+  ]
+}

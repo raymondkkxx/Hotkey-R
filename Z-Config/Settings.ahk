@@ -1,0 +1,305 @@
+﻿#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Config\Settings.ahk
+; 说明: 全局常数、环形浮窗坐标偏移量、死区阈值、窗口关闭黑名单与全局运行时状态锁
+; ==============================================================================
+
+A_MaxHotkeysPerInterval := 99000
+
+; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
+
+; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
+global CFG_PromptManagerOffsetX := -136     ; 独立提示词管理器 (h42)：12点钟偏左外侧，点击直接唤起词库
+global CFG_PromptManagerOffsetY := 38
+global CFG_PromptManagerSize    := "h42 w-1"
+global CFG_PromptOffsetX        := -180     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
+global CFG_PromptOffsetY        := -93
+global CFG_PromptSize           := "h30 w-1"
+global CFG_SnipastePasteOffsetX := -100     ; Snipaste 贴图 (h46)：位于 Gemini 左侧紧邻位置
+global CFG_SnipastePasteOffsetY := -168
+global CFG_SnipastePasteSize    := "h46 w-1"
+global CFG_OpenAIOffsetX        := -52      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
+global CFG_OpenAIOffsetY        := -170
+global CFG_OpenAISize           := "h46 w-1"
+global CFG_GeminiOffsetX        := -81      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
+global CFG_GeminiOffsetY        := -115
+global CFG_GeminiSize           := "h49 w-1"
+global CFG_PadlockOffsetX       := -197     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -138
+global CFG_PadlockSize          := "h35 w-1"
+
+; [聚合多功能全网搜索中心]
+global CFG_QuickAllOffsetX      := -3       ; 聚合搜索 (h44)：12点钟正上方核心带
+global CFG_QuickAllOffsetY      := -102
+global CFG_QuickAllSize         := "h44 w-1"
+
+; [截屏与贴图组]
+global CFG_PixPinOffsetX        := 79       ; PixPin 截图：11点方向偏内圈
+global CFG_PixPinOffsetY        := 88
+global CFG_PixPinSize           := "h39 w-1"
+global CFG_SnipasteOffsetX      := 38       ; Snipaste 贴图：与 PixPin 相邻呼应
+global CFG_SnipasteOffsetY      := 86
+global CFG_SnipasteSize         := "h42 w-1"
+
+; [OCR 文本识别与 MarkText 摘抄组]
+global CFG_OcrOffsetX           := 210      ; 位于 PixPin(71) 顺时针外侧，避免重叠
+global CFG_OcrOffsetY           := 485
+global CFG_OcrSize              := "h44 w-1"
+global CFG_ExcerptOffsetX       := 120      ; 摘抄图标：位于 OCR(119) 顺时针同轴外侧
+global CFG_ExcerptOffsetY       := 85
+global CFG_ExcerptSize          := "h44 w-1"
+
+; [右上至正右：长/短视频与全网搜索组]
+global CFG_YouTubeOffsetX       := 42       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetY       := -49
+global CFG_YouTubeSize          := "h40 w-1"
+global CFG_GithubOffsetX        := 223      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
+global CFG_GithubOffsetY        := -108
+global CFG_GithubSize           := "h44 w-1"
+global CFG_XOffsetX             := 84       ; X (Twitter) (h44)：12点半方向
+global CFG_XOffsetY             := -98
+global CFG_XSize                := "h36 w-1"
+global CFG_TikTokOffsetX        := 126      ; TikTok (h44)：2点方向
+global CFG_TikTokOffsetY        := -163
+global CFG_TikTokSize           := "h50 w-1"
+global CFG_RedditOffsetX        := 38       ; Reddit (h44)：2点方向外圈
+global CFG_RedditOffsetY        := -99
+global CFG_RedditSize           := "h42 w-1"
+global CFG_DouYinOffsetX        := 80       ; 抖音 (h44)：2点半方向
+global CFG_DouYinOffsetY        := -153
+global CFG_DouYinSize           := "h46 w-1"
+global CFG_GoogleOffsetX        := 162      ; Google 搜索 (37x37)：3点半方向
+global CFG_GoogleOffsetY        := 40
+global CFG_GoogleSize           := "h46 w-1"
+global CFG_GoogleImageOffsetX   := 108      ; Google 图片 (h52)：4点钟方向
+global CFG_GoogleImageOffsetY   := 40
+global CFG_GoogleImageSize      := "h46 w-1"
+
+global CFG_GoogleLensOffsetX    := -155     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
+global CFG_GoogleLensOffsetY    := -146
+global CFG_GoogleLensSize       := "h44 w-1"
+
+; [Edge 与 Firefox 默认引擎浏览器搜索 (紧邻 Google 附近布局)]
+global CFG_EdgeOffsetX          := 216      ; Edge 搜索：位于 Google 顺时针外侧
+global CFG_EdgeOffsetY          := 40
+global CFG_EdgeSize             := "h44 w-1"
+global CFG_FirefoxOffsetX       := 311      ; Firefox 搜索：位于 Edge 下方，与全网搜索组呼应
+global CFG_FirefoxOffsetY       := 640
+global CFG_FirefoxSize          := "h44 w-1"
+
+; [国内三大电商比价搜索：淘宝、闲鱼、京东 (紧邻 Firefox 右侧顺延布局)]
+global CFG_ShoppingOffsetX      := 240      ; 电商搜索 (h44)：紧邻 Firefox(213) 顺延外侧
+global CFG_ShoppingOffsetY      := -51
+global CFG_ShoppingSize         := "h38 w-1"
+
+; [Z-Library 电子书搜索 (紧邻电商搜索右侧顺延布局)]
+global CFG_ZLibraryOffsetX      := 182      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
+global CFG_ZLibraryOffsetY      := -12
+global CFG_ZLibrarySize         := "h49 w-1"
+
+; [Anna's Archive 电子书搜索 (紧邻 Z-Library 右侧水平并排，零重叠)]
+global CFG_AnnaOffsetX          := 58       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
+global CFG_AnnaOffsetY          := -2
+global CFG_AnnaSize             := "h36 w-1"
+
+global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
+global CFG_ZhihuOffsetY         := -103
+global CFG_ZhihuSize            := "h44 w-1"
+
+; [右下至正下：翻译、纯英英英词典与生词本沉淀组]
+global CFG_TranslateOffsetX     := -160     ; 中英翻译悬浮窗 (48x48)：5点钟偏外
+global CFG_TranslateOffsetY     := -52
+global CFG_TranslateSize        := "h46 w-1"
+global CFG_EnglishDictOffsetX   := -210     ; 纯英英英词典 (48x48)：紧邻中英翻译左侧，保持黄金交互距
+global CFG_EnglishDictOffsetY   := -52
+global CFG_EnglishDictSize      := "h44 w-1"
+global CFG_OriginalOffsetX      := -265     ; 原句保存 (48x48)：6点钟正下方
+global CFG_OriginalOffsetY      := -55
+global CFG_OriginalSize         := "h48 w-1"
+
+; [左下至正左：双 TTS 与多模态发音组]
+global CFG_KokoroOffsetX        := -208     ; Kokoro TTS (h40)：7点钟方向
+global CFG_KokoroOffsetY        := -7
+global CFG_KokoroSize           := "h47 w-1"
+global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
+global CFG_ChatTTSOffsetY       := 665
+global CFG_ChatTTSSize          := "h38 w-1"
+global CFG_YouGlishOffsetX      := -47      ; YouGlish (h32)：9点钟正左侧
+global CFG_YouGlishOffsetY      := 17
+global CFG_YouGlishSize         := "h34 w-1"
+
+; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
+global CFG_EverythingOffsetX    := -57      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetY    := -56
+global CFG_EverythingSize       := "h55 w-1"
+global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
+global CFG_AnytxtOffsetY        := 670
+global CFG_AnytxtSize           := "h29 w-1"
+
+; [左上/右上内容社区搜索：Bilibili & 小红书]
+global CFG_BilibiliOffsetX      := 140      ; Bilibili (h78)：11点钟方向
+global CFG_BilibiliOffsetY      := -54
+global CFG_BilibiliSize         := "h45 w-1"
+global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
+global CFG_XiaohongshuOffsetY   := -102
+global CFG_XiaohongshuSize      := "h44 w-1"
+
+; [剪贴板极速复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
+global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
+global CFG_PwaOffsetY           := 85
+global CFG_PwaSize              := "h42 w-1"
+global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
+global CFG_WindowsListOffsetY   := 81
+global CFG_WindowsListSize      := "h48 w-1"
+global CFG_CopyOffsetX          := -44      ; 复制图标 (h44)：紧邻中心偏下左侧
+global CFG_CopyOffsetY          := 40
+global CFG_CopySize             := "h42 w-1"
+global CFG_PasteOffsetX         := 9        ; 粘贴图标 (h44)：紧邻复制图标右侧
+global CFG_PasteOffsetY         := 39
+global CFG_PasteSize            := "h44 w-1"
+global CFG_BackspaceOffsetX     := 58       ; 删除退格图标 (h44)：位于粘贴图标右侧
+global CFG_BackspaceOffsetY     := 41
+global CFG_BackspaceSize        := "h41 w-1"
+global CFG_UndoOffsetX          := -92      ; 撤销/重做图标 (h42)：紧邻删除退格图标右侧，左键Undo / 右键Redo
+global CFG_UndoOffsetY          := 40
+global CFG_UndoSize             := "h42 w-1"
+
+; [CopyQ 剪贴板历史管理器]
+global CFG_CopyQOffsetX         := -180     ; CopyQ 图标 (h44)：位于中心偏左上内圈空位
+global CFG_CopyQOffsetY         := 40
+global CFG_CopyQSize            := "h42 w-1"
+
+; [微信输入法快速启动]
+global CFG_WeTypeOffsetX        := 168      ; 微信输入法图标 (h44)：位于左下 ChatTTS 左侧空位
+global CFG_WeTypeOffsetY        := 662
+global CFG_WeTypeSize           := "h44 w-1"
+
+; [脚本暂停控制]
+global CFG_PauseOffsetX         := 4        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
+global CFG_PauseOffsetY         := 2
+global CFG_PauseSize            := "h28 w-1"
+
+; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~4分屏)]
+global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
+global CFG_MaximizeOffsetY      := 86
+global CFG_MaximizeSize         := "h45 w-1"
+
+global CFG_PinWindowOffsetX     := 109
+global CFG_PinWindowOffsetY     := 131
+global CFG_PinWindowSize        := "h44 w-1"
+
+global CFG_DesktopOffsetX       := -113     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
+global CFG_DesktopOffsetY       := 86
+global CFG_DesktopSize          := "h42 w-1"
+
+global CFG_Tile1OffsetX         := -67
+global CFG_Tile1OffsetY         := 130
+global CFG_Tile1Size            := "h44 w-1"
+
+global CFG_Tile2OffsetX         := -25
+global CFG_Tile2OffsetY         := 133
+global CFG_Tile2Size            := "h44 w-1"
+
+global CFG_Tile3OffsetX         := 28
+global CFG_Tile3OffsetY         := 132
+global CFG_Tile3Size            := "h44 w-1"
+
+global CFG_Tile4OffsetX         := 69
+global CFG_Tile4OffsetY         := 132
+global CFG_Tile4Size            := "h44 w-1"
+
+; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
+global CFG_VSCodeOffsetX        := 161
+global CFG_VSCodeOffsetY        := 88
+global CFG_VSCodeSize           := "h44 w-1"
+
+; --- 拖拽与长按阈值 ---
+global MIN_DRAG_X                   := 35
+global MIN_DRAG_Y                   := 45
+global MIN_DRAG_TIME_MS             := 50
+global MAX_DRAG_TIME_MS             := 15000
+global D_LONG_PRESS_MS              := 350      ; d 键长按触发阈值 (毫秒)
+global SEMICOLON_LONG_PRESS_MS      := 220      ; 分号键长按判定阈值 (毫秒)
+global APOSTROPHE_LONG_PRESS_MS     := 240      ; 单引号键 (') 长按切换输入法判定阈值 (毫秒)
+global EQUAL_LONG_PRESS_MS          := 240      ; 等号键 (=) 长按切换输入法判定阈值 (毫秒)
+global RBUTTON_LONG_PRESS_MS        := 300      ; 鼠标右键长按呼出悬浮图标阈值 (毫秒)
+global APPSKEY_SHORT_PRESS_MS       := 250      ; 侧键(AppsKey)短按打开桌面文件夹判定阈值 (毫秒，超过则视为长按不触发)
+global APPSKEY_LBUTTON_HOLD_MS      := 260      ; 侧键(AppsKey)+左键长按呼出桌面窗口列表阈值 (毫秒)
+global APPSKEY_DEBOUNCE_MS          := 45       ; 侧键(AppsKey)按下硬件消抖阈值 (毫秒，低于此值的瞬时脉冲视为微动抖动忽略)
+global APPSKEY_RELEASE_COOLDOWN_MS  := 120      ; 侧键(AppsKey)松开后的回弹屏蔽冷却期 (毫秒，防止松开回弹抖动误触发)
+global APPSKEY_COMBO_COOLDOWN_MS    := 200      ; 侧键(AppsKey)+左键短击触发后的冷却时间 (毫秒，防止微动连击二次误触发)
+global APPSKEY_LBUTTON_MIN_CLICK_MS := 20       ; 侧键组合下左键有效短击最小时长 (毫秒，过滤左键接触毛刺)
+global HOME_SHORT_PRESS_MS          := 250      ; 侧键(Home)短按触发鼠标所在窗口回退判定阈值 (毫秒，超过则视为长按不触发)
+
+; --- 本地网络服务端口配置 ---
+global PORT_Translate           := "15051"
+global PORT_KokoroTTS           := "54322"
+global PORT_ChatTTS             := "54323"
+global PORT_EnglishDict         := "54325"
+global PORT_GoogleLensService   := "15056"  ; Google Lens 本地 HTTP 调度端口
+global PORT_Notification        := "15057"  ; 独立通知中心微服务端口
+global PORT_WindowList          := "15058"  ; 桌面窗口列表管理微服务端口
+global PORT_PromptManager       := "15059"  ; 独立提示词管理微服务端口
+global PORT_PinnedCluster       := "15060"  ; 固定置顶悬浮图标窗口微服务端口
+
+; --- 核心路径与临时标记 ---
+global PATH_AppDir              := A_ScriptDir "\Z-Resources\"
+global PATH_RecordFlag          := A_Temp "\ahk_vocab_record.flag"
+global PATH_RecordFlagEn        := A_Temp "\ahk_vocab_en_record.flag"
+global PATH_ReloadFlag          := A_Temp "\ahk_reload_success.flag"
+
+; --- 鼠标侧键(Menu)+右键 / 手势快捷关闭黑名单配置 ---
+global CFG_CloseBlacklistShowTip := true
+global CFG_CloseWindowBlacklist  := [
+    {
+        processPattern: "i)pecofence",
+        mode: "windowless_only",
+        allowTitlePatterns: ["i)PecoFence\s*(Settings|设置|設定)"]
+    }
+]
+
+; --- 全局运行时原子锁与状态变量 ---
+global g_IsScriptPaused         := false
+global g_SuppressD              := false
+global g_FloatingGuisActive     := false
+global g_TransOriginalText      := ""
+global g_TransTargetHwnd        := 0
+global g_TransIsBusy            := false
+
+global g_IsPromptGuiVisible     := false
+global g_IsImageReady           := false
+global g_IsTextReady            := false
+global g_IsManualShowing        := false
+global g_PromptShowX            := 0, g_PromptShowY := 0
+global g_DragStartX             := 0, g_DragStartY  := 0, g_DragStartTime := 0
+global g_DragStartWin           := 0
+global g_LastActiveTargetWin    := 0
+global g_ClipLastChangeTime     := 0
+global g_LastImageCopyTime      := 0
+global g_SavedImageClip         := ""
+global g_LastCopiedText         := ""
+global g_PriorClipboardAll      := ""
+global g_PriorClipboardText     := ""
+
+global g_AnchorX                := 0
+global g_AnchorY                := 0
+global g_CurrentScale           := 1.0
+
+; --- 鼠标左键长按状态感知标记 (防止长按左键误触发右键长按功能) ---
+global g_LastLButtonUpTime      := 0
+global g_LastLButtonHoldDuration:= 0
+
+; --- 显示器物理边界全局变量 ---
+global g_MonLeft                := 0
+global g_MonTop                 := 0
+global g_MonRight               := 0
+global g_MonBottom              := 0
+
+; MarkText 最近使用窗口句柄缓存
+global g_LastMarkTextHwnd       := 0
+
+; 窗口轮换引擎状态
+global g_CycleWinList           := []
+global g_CycleIndex             := 0
+global g_CycleLastTick          := 0
+global g_CycleMonitor           := 0
