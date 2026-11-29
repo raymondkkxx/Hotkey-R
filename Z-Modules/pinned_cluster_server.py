@@ -252,6 +252,74 @@ def resolve_tray_icon() -> QIcon:
     return QIcon(pm)
 
 
+def _resolve_icon_candidate(raw_token: str) -> str:
+    """Resolve an AHK icon filename or relative path fragment to an existing image file."""
+    cleaned = raw_token.strip().strip('"').strip("'").lstrip("\\/")
+    if not cleaned:
+        return ""
+
+    # Normalize relative fragments such as "Z-Resources\photo\foo.png" or "photo\foo.png"
+    rel_path = Path(cleaned)
+    candidates = []
+    if rel_path.is_absolute():
+        candidates.append(rel_path)
+    else:
+        candidates.append(PROJECT_DIR / rel_path)
+        name_only = rel_path.name
+        candidates.extend([
+            PROJECT_DIR / "Z-Resources" / "photo" / name_only,
+            PROJECT_DIR / "photo" / name_only,
+            PROJECT_DIR / name_only,
+        ])
+
+    for cand in candidates:
+        if cand.is_file():
+            return str(cand)
+    return ""
+
+
+def _parse_ahk_icon_map(site_cfg_path: Path) -> dict:
+    """Parse ICON_* definitions (both ResolveIconPath(...) and direct paths) from SiteConfigs.ahk."""
+    icons_map = {}
+    if not site_cfg_path.exists():
+        return icons_map
+
+    text = site_cfg_path.read_text(encoding="utf-8", errors="ignore")
+    # Strip single-line ';' comments so commented paths don't interfere
+    text_no_comments = re.sub(r'(?m)(?:^|\s);[^\r\n]*', '', text)
+
+    # 1. Match single-line or multi-line ResolveIconPath("a.png", ... "b.png")
+    resolve_pat = re.compile(
+        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*ResolveIconPath\s*\((.*?)\)',
+        re.DOTALL,
+    )
+    for m in resolve_pat.finditer(text_no_comments):
+        var_name = m.group(1)
+        args_body = m.group(2)
+        for qm in re.finditer(r'"([^"\r\n]+)"', args_body):
+            resolved = _resolve_icon_candidate(qm.group(1))
+            if resolved:
+                icons_map[var_name] = resolved
+                break
+
+    # 2. Fallback: direct path assignments containing image filenames (e.g. A_ScriptDir "\...\foo.png")
+    direct_pat = re.compile(
+        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*([^\r\n]+)'
+    )
+    for m in direct_pat.finditer(text_no_comments):
+        var_name = m.group(1)
+        if var_name in icons_map:
+            continue
+        rhs = m.group(2)
+        for qm in re.finditer(r'"([^"\r\n]+\.(?:png|ico|jpg|jpeg|bmp|webp))"', rhs, re.IGNORECASE):
+            resolved = _resolve_icon_candidate(qm.group(1))
+            if resolved:
+                icons_map[var_name] = resolved
+                break
+
+    return icons_map
+
+
 # ------------------------------------------------------------------------------
 # 3. Fallback AHK Cluster Definition Loader (Syncs with Settings/SiteConfigs/RadialCluster)
 # ------------------------------------------------------------------------------
@@ -274,18 +342,7 @@ def load_cluster_items_from_ahk() -> list:
                 except ValueError:
                     vars_map[name] = raw_val
 
-    icons_map = {}
-    if site_cfg_path.exists():
-        text = site_cfg_path.read_text(encoding="utf-8", errors="ignore")
-        for m in re.finditer(r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*.*?photo\\([^"\r\n]+)', text):
-            var_name = m.group(1)
-            img_name = m.group(2).strip()
-            if var_name not in icons_map:
-                for base in (PROJECT_DIR / "Z-Resources" / "photo", PROJECT_DIR / "photo"):
-                    cand = base / img_name
-                    if cand.exists():
-                        icons_map[var_name] = str(cand)
-                        break
+    icons_map = _parse_ahk_icon_map(site_cfg_path)
 
     items = []
     if cluster_path.exists():
@@ -385,8 +442,12 @@ class ClusterIconButton(QLabel):
         self.update_theme(is_dark)
 
     def _load_visual(self):
-        if self.icon_path and os.path.exists(self.icon_path):
-            pm = QPixmap(self.icon_path)
+        resolved_path = self.icon_path
+        if not (resolved_path and os.path.exists(resolved_path)) and resolved_path:
+            resolved_path = _resolve_icon_candidate(os.path.basename(resolved_path))
+
+        if resolved_path and os.path.exists(resolved_path):
+            pm = QPixmap(resolved_path)
             if not pm.isNull():
                 scaled = pm.scaled(
                     self.target_w,
@@ -398,6 +459,9 @@ class ClusterIconButton(QLabel):
                 return
         self.setText(self.fallback)
         self.setFont(make_ui_font(8.0, bold=True))
+        self.setMaximumWidth(16777215)
+        self.adjustSize()
+        self.setFixedSize(max(self.target_w, self.width() + 6), self.target_h)
 
     def update_theme(self, is_dark: bool):
         self.is_dark = is_dark
@@ -936,19 +1000,40 @@ class PinnedClusterWindow(QWidget):
         if save:
             self.save_config_timer.start(220)
 
-    # --- Drag-to-Move on Empty Background ---
+    # --- Drag-to-Move & Double-Click Empty Area to Close ---
+    def _is_empty_area_at(self, local_pos) -> bool:
+        child = self.childAt(local_pos)
+        if isinstance(child, (ClusterIconButton, QPushButton, QSlider)):
+            return False
+        if child is not None and (child is self.setting_panel or self.setting_panel.isAncestorOf(child)):
+            return False
+        return True
+
     def mousePressEvent(self, event):
         if event.button() == MOUSE_LEFT:
             gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
             lpos = self.mapFromGlobal(gpos)
-            child = self.childAt(lpos)
-            if not isinstance(child, (ClusterIconButton, QPushButton, QSlider)) and not self.setting_panel.isAncestorOf(child):
+            if self._is_empty_area_at(lpos):
                 self._is_dragging = True
                 self._drag_offset = gpos - self.frameGeometry().topLeft()
                 self.setCursor(CURSOR_SIZEALL)
                 event.accept()
                 return
         super().mousePressEvent(event)
+
+    def mouseDoubleClickEvent(self, event):
+        if event.button() == MOUSE_LEFT:
+            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
+            lpos = self.mapFromGlobal(gpos)
+            if self._is_empty_area_at(lpos):
+                self._is_dragging = False
+                self._drag_offset = None
+                self.unsetCursor()
+                self.hide_cluster()
+                self._dispatch_to_ahk("padlock", "unpin")
+                event.accept()
+                return
+        super().mouseDoubleClickEvent(event)
 
     def mouseMoveEvent(self, event):
         if self._is_dragging and self._drag_offset is not None:
