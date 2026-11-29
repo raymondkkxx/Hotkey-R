@@ -1,0 +1,10 @@
+{
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "ui_lang": "zh_CN",
+    "auto_read_english": true,
+    "word_prompt": "你是一个英语翻译专家。用户输入的是单词，请提供美式音标、各个词性及其对应的中文释义, 一句简洁实用的例句。 【排版格式要求】 1. 音标独占一行：**US:** /音标/ 2. 每一个词性必须独占一行，格式为：**词性.** 释义 3. 其他形态独占一行。 4. 各部分之间使用换行分隔，直接输出内容，不要任何寒暄或废话。 5. 例句也单独占一行。",
+    "sentence_prompt": "你是一个精通中英双语的翻译家。请将以下文本翻译为中文，务必做到'信'和'达'。直接输出最终结果，无需任何解释或废话。",
+    "auto_kokoro": true,
+    "kokoro_silent": true
+}

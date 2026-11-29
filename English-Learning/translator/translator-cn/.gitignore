@@ -1,6 +1,27 @@
-config.json
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Sensitive user secrets (API keys)
+config/secrets.json
+secrets.json
+*.secret.json
+*_secret.json
+.env
+.env.*
+!.env.example
+
+# Runtime notebooks, text & logs
 data/
 *.txt
 *.log
-__pycache__/
-*.pyc
+
+# IDE settings
+.vscode/
+.idea/

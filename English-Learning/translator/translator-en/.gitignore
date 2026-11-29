@@ -8,8 +8,14 @@ __pycache__/
 venv/
 env/
 
-# Sensitive user configuration
-config.json
+# Sensitive user secrets (API keys)
+config/secrets.json
+secrets.json
+*.secret.json
+*_secret.json
+.env
+.env.*
+!.env.example
 
 # Runtime notebooks & logs
 data/*.log

@@ -603,8 +603,8 @@ def build_full_bat_script(config: dict) -> str:
         lines.append("exit")
     else:
         # Default: keep terminal open with no countdown and no auto-close
-        lines.append("echo 终端已保持打开（不自动关闭、无倒计时），上方已保留完整运行与报错日志。")
-        lines.append("echo 如需关闭窗口，请直接点击右上角 × 或按任意键退出...")
+        lines.append("echo ")
+        lines.append("echo 按任意键退出...")
         lines.append("pause >nul")
 
     return "\r\n".join(lines) + "\r\n"

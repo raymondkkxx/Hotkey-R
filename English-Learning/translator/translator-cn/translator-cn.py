@@ -78,9 +78,12 @@ def main():
     app.setQuitOnLastWindowClosed(False)
 
     service_dir = PathResolver.get_service_dir()
+    config_dir = PathResolver.get_config_dir()
     config_mgr = ConfigManager(
-        config_path=str(service_dir / "config.json"),
-        example_path=str(service_dir / "config.example.json"),
+        config_path=str(config_dir / "config.json"),
+        secrets_path=str(config_dir / "secrets.json"),
+        example_path=str(config_dir / "config.example.json"),
+        secrets_example_path=str(config_dir / "secrets.example.json"),
     )
     vocab_mgr = VocabManager(service_dir=service_dir, data_dir=DATA_DIR)
 

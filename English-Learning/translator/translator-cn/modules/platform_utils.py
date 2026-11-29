@@ -61,6 +61,13 @@ class PathResolver:
         return Path(__file__).resolve().parent.parent
 
     @classmethod
+    def get_config_dir(cls) -> Path:
+        """返回配置目录 (<ServiceDir>/config)"""
+        config_dir = cls.get_service_dir() / "config"
+        config_dir.mkdir(parents=True, exist_ok=True)
+        return config_dir
+
+    @classmethod
     def get_data_dir(cls) -> Path:
         """返回运行时数据目录 (<ServiceDir>/data)"""
         data_dir = cls.get_service_dir() / "data"
@@ -71,10 +78,15 @@ class PathResolver:
     def get_project_root(cls) -> Path:
         """向上递归查找主项目根目录（通过特征目录/入口文件识别）"""
         service_dir = cls.get_service_dir()
-        markers = ("Z-Resources", "Z-Config", "ahk_core", "config", "main.ahk", "Hotkey-R.ahk")
+        root_markers = ("Hotkey-R.ahk", "Z-Resources", "Z-Config", "ahk_core", "main.ahk")
 
         for candidate in [service_dir, *service_dir.parents]:
-            if any((candidate / m).exists() for m in markers):
+            if any((candidate / m).exists() for m in root_markers):
+                return candidate
+
+        # 仅在父级目录中回退检查 config 目录，避免命中当前服务自身的 config/
+        for candidate in service_dir.parents:
+            if (candidate / "config").exists():
                 return candidate
 
         if len(service_dir.parents) >= 3:
@@ -121,6 +133,7 @@ class PathResolver:
         """查找主项目统一全局配置文件（供 API Key 跨模块继承）"""
         project_root = cls.get_project_root()
         candidates = [
+            project_root / "config" / "secrets.json",
             project_root / "config" / "user_config.json",
             project_root / "Z-Config" / "api_config.json",
             project_root / "Z-Config" / "config.json",

@@ -12,7 +12,7 @@ from .i18n import (
     DEFAULT_SENTENCE_PROMPT_EN,
 )
 from .platform_utils import PathResolver, WindowsPlatform, setup_safe_streams
-from .config_manager import ConfigManager, DEFAULT_CONFIG
+from .config_manager import ConfigManager, DEFAULT_CONFIG, DEFAULT_SECRETS
 from .vocab_manager import VocabManager
 from .tts_engine import SendToKokoroPlayerThread
 from .translator_worker import TranslatorThread
@@ -33,6 +33,7 @@ __all__ = [
     "setup_safe_streams",
     "ConfigManager",
     "DEFAULT_CONFIG",
+    "DEFAULT_SECRETS",
     "VocabManager",
     "SendToKokoroPlayerThread",
     "TranslatorThread",

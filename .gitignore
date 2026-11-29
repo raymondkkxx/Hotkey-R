@@ -1,0 +1,22 @@
+# ==============================================================================
+# 敏感信息 / API Key (切勿提交)
+# ==============================================================================
+
+# 翻译模块独立密钥文件 (含 DeepSeek api_key)
+English-Learning/translator/replace/config/secrets.json
+English-Learning/translator/translator-cn/config/secrets.json
+English-Learning/translator/translator-en/config/secrets.json
+
+# 旧版根目录配置文件（防止误放含密钥的旧配置）
+English-Learning/translator/replace/config.json
+English-Learning/translator/translator-cn/config.json
+English-Learning/translator/translator-en/config.json
+
+# 通用密钥文件
+.env
+.env.*
+!.env.example
+*.secret.json
+*_secret.json
+secrets.json
+credentials.json

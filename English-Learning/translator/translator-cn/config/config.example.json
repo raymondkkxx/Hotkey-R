@@ -1,5 +1,4 @@
 {
-    "api_key": "",
     "base_url": "https://api.deepseek.com",
     "model": "deepseek-chat",
     "ui_lang": "zh_CN",

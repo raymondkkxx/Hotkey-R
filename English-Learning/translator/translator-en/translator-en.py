@@ -9,6 +9,7 @@ from PyQt6.QtCore import QTimer
 
 from modules.platform_utils import (
     get_base_dir,
+    get_config_dir,
     get_data_dir,
     setup_console_streams,
     SingleInstanceMutex,
@@ -60,7 +61,13 @@ def main():
         mutex.release()
         sys.exit(1)
 
-    config_mgr = ConfigManager(os.path.join(base_dir, "config.json"))
+    config_dir = get_config_dir(base_dir)
+    config_mgr = ConfigManager(
+        config_path=os.path.join(config_dir, "config.json"),
+        secrets_path=os.path.join(config_dir, "secrets.json"),
+        example_path=os.path.join(config_dir, "config.example.json"),
+        secrets_example_path=os.path.join(config_dir, "secrets.example.json"),
+    )
     vocab_mgr = VocabManager(base_dir=base_dir, data_dir=data_dir)
     tts_player_script = find_tts_player_script(base_dir)
     icon_path = find_icon_path(base_dir)

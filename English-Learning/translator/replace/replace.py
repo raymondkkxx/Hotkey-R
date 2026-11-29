@@ -54,14 +54,19 @@ class ReplaceTranslateApp:
 
         self.script_path = Path(__file__).resolve()
         self.base_dir = self.script_path.parent
-        self.config_path = self.base_dir / "config.json"
-        self.example_config_path = self.base_dir / "config.example.json"
-        self.presets_path = self.base_dir / "presets.json"
+        self.config_dir = PathResolver.get_config_dir()
+        self.config_path = self.config_dir / "config.json"
+        self.secrets_path = self.config_dir / "secrets.json"
+        self.example_config_path = self.config_dir / "config.example.json"
+        self.example_secrets_path = self.config_dir / "secrets.example.json"
+        self.presets_path = self.config_dir / "presets.json"
 
         # 1. 初始化配置与预设管理器
         self.config_mgr = ConfigManager(
             config_path=str(self.config_path),
+            secrets_path=str(self.secrets_path),
             example_path=str(self.example_config_path),
+            secrets_example_path=str(self.example_secrets_path),
         )
         self.preset_mgr = PresetManager(presets_path=str(self.presets_path))
 

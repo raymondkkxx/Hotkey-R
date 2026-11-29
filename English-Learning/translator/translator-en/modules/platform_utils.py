@@ -46,6 +46,14 @@ def get_base_dir() -> str:
     return os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def get_config_dir(base_dir: str | None = None) -> str:
+    """Return and ensure the configuration directory exists."""
+    root = base_dir or get_base_dir()
+    config_dir = os.path.join(root, "config")
+    os.makedirs(config_dir, exist_ok=True)
+    return config_dir
+
+
 def get_data_dir(base_dir: str | None = None) -> str:
     """Return and ensure the runtime data directory exists."""
     root = base_dir or get_base_dir()
