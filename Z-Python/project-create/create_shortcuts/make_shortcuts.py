@@ -1,13 +1,12 @@
 # -*- coding: utf-8 -*-
 """
-Shortcut Creator Entrypoint (Multi-User Portable & UAC Administrator Elevation)
-Location: <Hotkey-R>\\Z-Python\\project-create\\create_shortcuts\\make_shortcuts.py
+Shortcut Creator Entrypoint (with Automatic UAC Administrator Elevation)
+Path: C:\\Users\\raymond\\Desktop\\Hotkey-R\\Z-Python\\project-create\\create_shortcuts\\make_shortcuts.py
 Invoked via run.vbs (` + s in Hotkey-R) or File Explorer context menu.
 """
 
 import sys
 import ctypes
-import argparse
 import subprocess
 from pathlib import Path
 from typing import List
@@ -36,7 +35,6 @@ if sys.platform == "win32":
                 pass
 
 from shortcut_creator.path_resolver import resolve_target_path, get_active_explorer_path
-from shortcut_creator.shortcut_builder import get_special_folders
 from shortcut_creator.ui_panel import run_shortcut_panel
 
 
@@ -58,20 +56,11 @@ def _resolve_gui_python_exe() -> str:
 
 def relaunch_as_admin(forwarded_args: List[str]) -> bool:
     """
-    Re-invoke this script with Administrator privileges via ShellExecuteW('runas'),
-    preserving the initiating user's Desktop & Start Menu folders.
+    Re-invoke this script with Administrator privileges via ShellExecuteW('runas').
+    Returns True if elevation launch succeeded (caller should exit immediately).
     """
     exe = _resolve_gui_python_exe()
-    orig_desktop, orig_programs = get_special_folders()
-    cmd_args = [
-        str(Path(__file__).resolve()),
-        "--elevated",
-        "--orig-desktop",
-        orig_desktop,
-        "--orig-programs",
-        orig_programs,
-        *forwarded_args,
-    ]
+    cmd_args = [str(Path(__file__).resolve()), "--elevated", *forwarded_args]
     params = subprocess.list2cmdline(cmd_args)
     try:
         ret = ctypes.windll.shell32.ShellExecuteW(
@@ -88,14 +77,8 @@ def relaunch_as_admin(forwarded_args: List[str]) -> bool:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(add_help=False)
-    parser.add_argument("--elevated", action="store_true")
-    parser.add_argument("--no-elevate", action="store_true")
-    parser.add_argument("--orig-desktop", default="")
-    parser.add_argument("--orig-programs", default="")
-    known, raw_args = parser.parse_known_args(sys.argv[1:])
-
-    skip_elevation = known.elevated or known.no_elevate
+    raw_args = [a for a in sys.argv[1:] if a not in ("--elevated", "--no-elevate")]
+    skip_elevation = ("--elevated" in sys.argv) or ("--no-elevate" in sys.argv)
 
     target_path = None
     is_dir = False
@@ -122,8 +105,6 @@ def main() -> None:
             is_dir=is_dir,
             info_msg=info_msg,
             is_admin=admin_now,
-            override_desktop=known.orig_desktop or None,
-            override_programs=known.orig_programs or None,
         )
     )
 

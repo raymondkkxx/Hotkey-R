@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Configuration, Theme Constants, Portable Environment Paths & Hotkey-R Auto-Discovery
+Configuration, Theme Constants & Hotkey-R Project Auto-Discovery
 """
 
 import os
@@ -26,11 +26,14 @@ PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
 # System-level single-file DLL icon repository (%LOCALAPPDATA%\ShortcutCreator)
-_LOCAL_APP_DATA = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local"))
+_LOCAL_APP_DATA = Path(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")))
 SYSTEM_STORE_DIR = _LOCAL_APP_DATA / "ShortcutCreator"
 SYSTEM_ICON_DLL_PATH = SYSTEM_STORE_DIR / "IconLibrary.dll"
 SYSTEM_ICON_INDEX_PATH = SYSTEM_STORE_DIR / "icon_index.json"
 APP_CONFIG_PATH = SYSTEM_STORE_DIR / "shortcut_creator_config.json"
+
+# Default fallback path for Hotkey-R
+DEFAULT_HOTKEY_R_HINT = Path(r"C:\Users\raymond\Desktop\Hotkey-R")
 
 
 @dataclass
@@ -56,53 +59,6 @@ def clamp_transparency(val: int) -> int:
     except Exception:
         v = 0
     return max(0, min(95, v))
-
-
-def to_portable_env_path(path: str) -> str:
-    """
-    Replace user-specific or system directory prefixes with portable Windows
-    environment variables (%LOCALAPPDATA%, %APPDATA%, %USERPROFILE%, etc.)
-    so generated .lnk files work across all Windows user accounts.
-    """
-    if not path:
-        return path
-
-    clean = str(path).strip("\"'")
-    if clean.startswith("\\\\?\\"):
-        clean = clean[4:]
-    norm = os.path.normpath(clean)
-    norm_case = os.path.normcase(norm)
-
-    env_vars = [
-        "LOCALAPPDATA",
-        "APPDATA",
-        "USERPROFILE",
-        "PUBLIC",
-        "ProgramData",
-        "ProgramFiles",
-        "ProgramFiles(x86)",
-        "SystemRoot",
-    ]
-
-    candidates = []
-    for var in env_vars:
-        val = os.environ.get(var, "").strip()
-        if val:
-            base = os.path.normpath(val)
-            candidates.append((len(base), var, os.path.normcase(base)))
-
-    # Longest prefix match first so %LOCALAPPDATA% / %APPDATA% win over %USERPROFILE%
-    candidates.sort(key=lambda item: item[0], reverse=True)
-
-    for _, var, base_case in candidates:
-        if norm_case == base_case:
-            return f"%{var}%"
-        prefix_case = base_case + os.sep
-        if norm_case.startswith(prefix_case):
-            rel = norm[len(base_case) + 1 :]
-            return f"%{var}%\\{rel}"
-
-    return norm
 
 
 def load_app_config() -> AppConfig:
@@ -136,7 +92,7 @@ def load_app_config() -> AppConfig:
             if isinstance(raw_list, list):
                 for item in raw_list:
                     if isinstance(item, dict) and item.get("path"):
-                        norm_p = os.path.normpath(os.path.expandvars(str(item["path"]).strip()))
+                        norm_p = os.path.normpath(str(item["path"]).strip())
                         key = os.path.normcase(norm_p)
                         if norm_p and key not in seen:
                             seen.add(key)
@@ -144,15 +100,16 @@ def load_app_config() -> AppConfig:
                                 CustomDirEntry(path=norm_p, enabled=bool(item.get("enabled", True)))
                             )
                     elif isinstance(item, str) and item.strip():
-                        norm_p = os.path.normpath(os.path.expandvars(item.strip()))
+                        norm_p = os.path.normpath(item.strip())
                         key = os.path.normcase(norm_p)
                         if norm_p and key not in seen:
                             seen.add(key)
                             parsed_dirs.append(CustomDirEntry(path=norm_p, enabled=True))
 
+            # Migrate legacy single custom_dir if present
             legacy_dir = str(raw.get("custom_dir", "") or "").strip()
             if legacy_dir:
-                norm_legacy = os.path.normpath(os.path.expandvars(legacy_dir))
+                norm_legacy = os.path.normpath(legacy_dir)
                 key = os.path.normcase(norm_legacy)
                 if key not in seen:
                     seen.add(key)
@@ -287,8 +244,7 @@ def _scan_running_processes_for_hotkey_r() -> Optional[Path]:
 
 def find_hotkey_r_root(extra_hints: Optional[List[str]] = None) -> Optional[Path]:
     """
-    Automatically locate the Hotkey-R project root directory for any Windows user
-    across drives and standard user locations (zero hardcoded username).
+    Automatically locate the Hotkey-R project root directory across drives and standard locations.
     """
     candidates: List[Path] = []
 
@@ -301,18 +257,17 @@ def find_hotkey_r_root(extra_hints: Optional[List[str]] = None) -> Optional[Path
         for h in extra_hints:
             if h:
                 try:
-                    hp = Path(os.path.normpath(os.path.expandvars(h)))
+                    hp = Path(os.path.normpath(h))
                     candidates.extend([hp, *hp.parents])
                 except Exception:
                     pass
 
-    # 3. Current user's Registry Desktop, Path.home() Desktop & Documents
+    # 3. Registry Desktop & standard user Desktop & explicit default path
     reg_desktop = _get_windows_desktop_dir()
     if reg_desktop:
         candidates.append(reg_desktop / "Hotkey-R")
     candidates.append(Path.home() / "Desktop" / "Hotkey-R")
-    candidates.append(Path.home() / "Documents" / "Hotkey-R")
-    candidates.append(Path.home() / "Hotkey-R")
+    candidates.append(DEFAULT_HOTKEY_R_HINT)
 
     # 4. Common root/project folders across fixed drives C:..Z:
     for letter in "CDEFGHIJKLMNOPQRSTUVWXYZ":

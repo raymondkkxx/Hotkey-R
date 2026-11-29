@@ -1,11 +1,9 @@
 # -*- coding: utf-8 -*-
 """
-Windows .lnk Builder & Clipboard Synchronizer (User-Independent / Multi-User Portable):
-- Converts user-profile paths into unexpanded %USERPROFILE% / %LOCALAPPDATA% / %APPDATA%
-  inside .lnk TargetPath, WorkingDirectory, and IconLocation
-- Sets SLDF_FORCE_NO_LINKINFO to prevent volume serial / user SID lock-in
+Windows .lnk Builder & Clipboard Synchronizer:
 - Dual COM engines (IShellLink primary, WScript.Shell fallback)
-- Automatic proxy for CloudDrive2 / WinFsp virtual paths and Start Menu documents
+- Automatic explorer.exe proxy for CloudDrive2 / WinFsp virtual paths and Start Menu documents
+- Multi-destination creation (Desktop / Start Menu / Hotkey-R / Multiple Custom folders)
 - CF_HDROP + CF_UNICODETEXT clipboard export for instant Ctrl+V pasting
 """
 
@@ -19,31 +17,15 @@ import win32clipboard
 import pythoncom
 from win32com.shell import shell
 
-from .config import to_portable_env_path
 from .path_resolver import is_virtual_or_cloud_path, get_safe_base_name
 from .icon_engine import prepare_shortcut_icon
 
-SLDF_FORCE_NO_LINKINFO = 0x00000100
-SW_SHOWNORMAL = 1
-SW_SHOWMINNOACTIVE = 7
 
-
-def get_special_folders(
-    override_desktop: Optional[str] = None,
-    override_programs: Optional[str] = None,
-) -> Tuple[str, str]:
-    """Return (desktop_dir, start_menu_programs_dir) for the active Windows user."""
+def get_special_folders() -> Tuple[str, str]:
+    """Return (desktop_dir, start_menu_programs_dir) for the current Windows user."""
     ws_shell = win32com.client.Dispatch("WScript.Shell")
-    desktop_dir = (
-        override_desktop
-        if (override_desktop and os.path.isdir(override_desktop))
-        else ws_shell.SpecialFolders("Desktop")
-    )
-    start_menu_dir = (
-        override_programs
-        if (override_programs and os.path.isdir(override_programs))
-        else ws_shell.SpecialFolders("Programs")
-    )
+    desktop_dir = ws_shell.SpecialFolders("Desktop")
+    start_menu_dir = ws_shell.SpecialFolders("Programs")
     return desktop_dir, start_menu_dir
 
 
@@ -56,9 +38,8 @@ def create_single_shortcut(
     is_start_menu: bool = False,
 ) -> str:
     """
-    Create a single user-independent .lnk file in dest_dir.
-    User profile prefixes are stored as portable environment variables (%USERPROFILE%,
-    %LOCALAPPDATA%, %APPDATA%, %SystemRoot%) so any Windows user account can open it.
+    Create a single .lnk file in dest_dir, automatically proxying CloudDrive2/WinFsp
+    paths and Start Menu non-executables via explorer.exe.
     """
     os.makedirs(dest_dir, exist_ok=True)
     lnk_path = os.path.join(dest_dir, f"{safe_name}.lnk")
@@ -67,31 +48,18 @@ def create_single_shortcut(
     is_executable = ext in (".exe", ".bat", ".cmd", ".msc", ".cpl", ".ps1") or is_dir
     is_cloud_target = is_virtual_or_cloud_path(target_path)
 
-    portable_target = to_portable_env_path(target_path)
-    show_cmd = SW_SHOWNORMAL
-
     if (is_start_menu and not is_executable) or is_cloud_target:
-        # Note: explorer.exe does not expand %VAR% in command-line arguments;
-        # if target contains %VAR%, route through cmd.exe /c start "" (minimized) so any user resolves it.
-        if "%" in portable_target and not is_cloud_target:
-            final_target = r"%SystemRoot%\System32\cmd.exe"
-            final_args = f'/c start "" "{portable_target}"'
-            show_cmd = SW_SHOWMINNOACTIVE
-        else:
-            final_target = r"%SystemRoot%\explorer.exe"
-            final_args = f'"{portable_target}"'
-        work_dir = r"%USERPROFILE%"
+        final_target = os.path.expandvars(r"%SystemRoot%\explorer.exe")
+        final_args = f'"{target_path}"'
+        work_dir = os.path.expandvars("%USERPROFILE%")
     else:
-        final_target = portable_target
+        final_target = target_path
         final_args = ""
-        raw_work_dir = target_path if is_dir else os.path.dirname(target_path)
-        work_dir = to_portable_env_path(raw_work_dir) if raw_work_dir else r"%USERPROFILE%"
+        work_dir = target_path if is_dir else os.path.dirname(target_path)
 
     icon_path, icon_index = icon_tuple if icon_tuple else (None, 0)
-    has_valid_icon = bool(icon_path and os.path.isfile(icon_path))
-    portable_icon = to_portable_env_path(icon_path) if has_valid_icon else None
 
-    # Engine 1: Native IShellLink COM interface + EXP_SZ environment blocks
+    # Engine 1: Native IShellLink COM interface
     try:
         sl = pythoncom.CoCreateInstance(
             shell.CLSID_ShellLink,
@@ -104,17 +72,8 @@ def create_single_shortcut(
             sl.SetArguments(final_args)
         if work_dir:
             sl.SetWorkingDirectory(work_dir)
-        if portable_icon:
-            sl.SetIconLocation(portable_icon, int(icon_index))
-        sl.SetShowCmd(show_cmd)
-
-        # Prevent hardcoding machine/user volume serial & link tracking data
-        try:
-            sldl = sl.QueryInterface(shell.IID_IShellLinkDataList)
-            flags = sldl.GetFlags()
-            sldl.SetFlags(flags | SLDF_FORCE_NO_LINKINFO)
-        except Exception:
-            pass
+        if icon_path and os.path.isfile(icon_path):
+            sl.SetIconLocation(icon_path, int(icon_index))
 
         pf = sl.QueryInterface(pythoncom.IID_IPersistFile)
         pf.Save(lnk_path, True)
@@ -130,9 +89,8 @@ def create_single_shortcut(
         shortcut.Arguments = final_args
     if work_dir:
         shortcut.WorkingDirectory = work_dir
-    if portable_icon:
-        shortcut.IconLocation = f"{portable_icon},{int(icon_index)}"
-    shortcut.WindowStyle = show_cmd
+    if icon_path and os.path.isfile(icon_path):
+        shortcut.IconLocation = f"{icon_path},{int(icon_index)}"
 
     shortcut.Save()
     return lnk_path
@@ -148,6 +106,10 @@ def create_shortcuts_in_destinations(
 ) -> Tuple[List[str], List[str], str]:
     """
     Create .lnk files across all requested destinations (deduplicating identical folders).
+    Parameters:
+      destinations: list of (label, directory_path, is_start_menu)
+    Returns:
+      (created_lnk_paths, error_messages, icon_storage_mode_desc)
     """
     safe_name = (
         get_safe_base_name(shortcut_name, is_dir=False)

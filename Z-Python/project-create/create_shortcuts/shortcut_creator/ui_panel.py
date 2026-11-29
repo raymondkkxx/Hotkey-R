@@ -5,14 +5,13 @@ Interactive Qt Panel for Shortcut Creator (PySide6 / PyQt6 / PyQt5 adaptive)
 - Remembers last opened directory when picking custom icon images
 - Fixed destination checkbox for Hotkey-R (<Hotkey-R>\\Z-Resources\\shortcuts)
 - Multi-directory custom destination manager with direct new-folder creation
-- Built-in User-Dependency Converter view: scans & converts .lnk shortcuts tied to a
-  specific username (e.g. raymond) into portable user-independent shortcuts
+- Real-time preview of resolved icon & active storage policy (Hotkey-R .ico vs. IconLibrary.dll)
+- Completion notification (via 127.0.0.1:15057 or built-in fallback toast) + auto-exit
 """
 
 import os
 import sys
 import json
-import getpass
 import urllib.request
 from pathlib import Path
 from typing import Optional, List, Tuple
@@ -36,7 +35,6 @@ try:
         QFileDialog,
         QInputDialog,
         QScrollArea,
-        QStackedWidget,
         QGraphicsDropShadowEffect,
         QMenu,
     )
@@ -58,7 +56,6 @@ except ImportError:
             QFileDialog,
             QInputDialog,
             QScrollArea,
-            QStackedWidget,
             QGraphicsDropShadowEffect,
             QMenu,
         )
@@ -79,7 +76,6 @@ except ImportError:
             QFileDialog,
             QInputDialog,
             QScrollArea,
-            QStackedWidget,
             QGraphicsDropShadowEffect,
             QMenu,
         )
@@ -117,11 +113,6 @@ from .shortcut_builder import (
     get_special_folders,
     create_shortcuts_in_destinations,
     copy_files_to_clipboard,
-)
-from .lnk_converter import (
-    ShortcutInspection,
-    scan_shortcuts_for_user_dependency,
-    apply_shortcut_conversion,
 )
 
 if hasattr(Qt, "WindowType"):
@@ -171,6 +162,10 @@ def make_ui_font(pt_size: float, bold: bool = False) -> QFont:
 
 
 def send_companion_toast(text: str, duration: int = 1800, tip_type: str = "success") -> bool:
+    """
+    Send toast notification to Hotkey-R companion notification_server (127.0.0.1:15057).
+    Returns True if the companion server acknowledged it.
+    """
     payload = json.dumps(
         {"text": text, "duration": duration, "type": tip_type},
         ensure_ascii=False,
@@ -278,8 +273,6 @@ class ShortcutCreatorPanel(QWidget):
         initial_is_dir: bool = False,
         initial_info: Optional[str] = None,
         is_admin: bool = False,
-        override_desktop: Optional[str] = None,
-        override_programs: Optional[str] = None,
     ):
         super().__init__()
         self.setWindowFlags(FLAG_PANEL)
@@ -297,17 +290,10 @@ class ShortcutCreatorPanel(QWidget):
         hints = [self.cfg.hotkey_r_custom_root, self.target_path, *(d.path for d in self.cfg.custom_dirs)]
         self.hotkey_r_root: Optional[Path] = self._resolve_hotkey_r_root(hints)
 
-        self._desktop_dir, self._start_menu_dir = get_special_folders(
-            override_desktop=override_desktop,
-            override_programs=override_programs,
-        )
+        self._desktop_dir, self._start_menu_dir = get_special_folders()
         self._user_edited_name: bool = False
         self._fallback_toast: Optional[FallbackToastPopup] = None
         self._is_completing: bool = False
-
-        # Converter page state
-        self._scanned_inspections: List[ShortcutInspection] = []
-        self._conv_row_checks: List[QCheckBox] = []
 
         # Drag & Edge-Resize state
         self._is_dragging = False
@@ -325,7 +311,7 @@ class ShortcutCreatorPanel(QWidget):
 
     def _resolve_hotkey_r_root(self, extra_hints: List[str]) -> Optional[Path]:
         if self.cfg.hotkey_r_custom_root:
-            p = Path(os.path.expandvars(self.cfg.hotkey_r_custom_root))
+            p = Path(self.cfg.hotkey_r_custom_root)
             if p.exists() and p.is_dir():
                 return p.resolve()
         return find_hotkey_r_root(extra_hints)
@@ -374,14 +360,6 @@ class ShortcutCreatorPanel(QWidget):
         self.cloud_badge.setFont(make_ui_font(7.6, bold=True))
         self.cloud_badge.setVisible(False)
 
-        self.btn_mode_convert = QPushButton("转换旧快捷方式", self.header_bar)
-        self.btn_mode_convert.setCursor(CURSOR_POINTER)
-        self.btn_mode_convert.setFont(make_ui_font(7.8, bold=True))
-        self.btn_mode_convert.setToolTip(
-            "将依赖特定用户名（如 raymond）的 .lnk 快捷方式批量或单个转换为通用便携快捷方式"
-        )
-        self.btn_mode_convert.clicked.connect(self._toggle_converter_view)
-
         self.theme_btn = QPushButton("外观", self.header_bar)
         self.theme_btn.setCursor(CURSOR_POINTER)
         self.theme_btn.setFont(make_ui_font(7.8, bold=True))
@@ -400,31 +378,12 @@ class ShortcutCreatorPanel(QWidget):
         header_lay.addWidget(self.priv_badge)
         header_lay.addWidget(self.cloud_badge)
         header_lay.addStretch(1)
-        header_lay.addWidget(self.btn_mode_convert)
         header_lay.addWidget(self.theme_btn)
         header_lay.addWidget(self.close_btn)
         root_lay.addWidget(self.header_bar)
 
-        # === Stacked Body: Page 0 (Create Shortcut) & Page 1 (User-Dependency Converter) ===
-        self.body_stack = QStackedWidget(self.card)
-        self.page_create = self._build_create_page()
-        self.page_convert = self._build_converter_page()
-        self.body_stack.addWidget(self.page_create)
-        self.body_stack.addWidget(self.page_convert)
-        root_lay.addWidget(self.body_stack, 1)
-
-        outer.addWidget(self.card)
-        self.setMinimumSize(570, 535)
-        self.resize(610, 580)
-
-    def _build_create_page(self) -> QWidget:
-        page = QWidget(self.card)
-        lay = QVBoxLayout(page)
-        lay.setContentsMargins(0, 0, 0, 0)
-        lay.setSpacing(9)
-
         # === Section 1: Target Path ===
-        sec_target = self._make_section_box(page)
+        sec_target = self._make_section_box()
         t_lay = QVBoxLayout(sec_target)
         t_lay.setContentsMargins(11, 8, 11, 8)
         t_lay.setSpacing(5)
@@ -467,10 +426,10 @@ class ShortcutCreatorPanel(QWidget):
         self.target_hint_lbl.setVisible(False)
         t_lay.addWidget(self.target_hint_lbl)
 
-        lay.addWidget(sec_target)
+        root_lay.addWidget(sec_target)
 
         # === Section 2: Shortcut Name ===
-        sec_name = self._make_section_box(page)
+        sec_name = self._make_section_box()
         n_lay = QVBoxLayout(sec_name)
         n_lay.setContentsMargins(11, 8, 11, 8)
         n_lay.setSpacing(5)
@@ -487,18 +446,23 @@ class ShortcutCreatorPanel(QWidget):
         self.name_input.textChanged.connect(lambda _: self._update_icon_preview_and_policy())
         n_lay.addWidget(self.name_input)
 
-        lay.addWidget(sec_name)
+        root_lay.addWidget(sec_name)
 
-        # === Section 3: Fixed Destinations + Multi Custom Dirs ===
-        sec_dest = self._make_section_box(page)
+        # === Section 3: Fixed Destinations (Desktop / Start Menu / Hotkey-R) + Multi Custom Dirs ===
+        sec_dest = self._make_section_box()
         d_lay = QVBoxLayout(sec_dest)
         d_lay.setContentsMargins(11, 8, 11, 8)
         d_lay.setSpacing(7)
 
+        d_top = QHBoxLayout()
+        d_top.setSpacing(6)
         self.lbl_sec_dest = QLabel("3. 保存位置 (固定目录 + 多指定目录)", sec_dest)
         self.lbl_sec_dest.setFont(make_ui_font(8.3, bold=True))
-        d_lay.addWidget(self.lbl_sec_dest)
+        d_top.addWidget(self.lbl_sec_dest)
+        d_top.addStretch(1)
+        d_lay.addLayout(d_top)
 
+        # Fixed Destination Checkboxes Row
         fixed_row = QHBoxLayout()
         fixed_row.setSpacing(12)
 
@@ -531,11 +495,13 @@ class ShortcutCreatorPanel(QWidget):
         fixed_row.addStretch(1)
         d_lay.addLayout(fixed_row)
 
+        # Hotkey-R resolved path status hint
         self.hotkey_r_path_lbl = QLabel("", sec_dest)
         self.hotkey_r_path_lbl.setFont(make_ui_font(7.5, bold=False))
         self.hotkey_r_path_lbl.setWordWrap(True)
         d_lay.addWidget(self.hotkey_r_path_lbl)
 
+        # Custom Directory Add / Create Bar
         add_dir_row = QHBoxLayout()
         add_dir_row.setSpacing(6)
 
@@ -563,6 +529,7 @@ class ShortcutCreatorPanel(QWidget):
         add_dir_row.addWidget(self.btn_browse_add_dir)
         d_lay.addLayout(add_dir_row)
 
+        # Scrollable Multi-Custom-Directory List Container
         self.custom_dirs_scroll = QScrollArea(sec_dest)
         self.custom_dirs_scroll.setObjectName("customDirsScroll")
         self.custom_dirs_scroll.setWidgetResizable(True)
@@ -578,10 +545,10 @@ class ShortcutCreatorPanel(QWidget):
         self.custom_dirs_scroll.setWidget(self.custom_dirs_container)
         d_lay.addWidget(self.custom_dirs_scroll)
 
-        lay.addWidget(sec_dest)
+        root_lay.addWidget(sec_dest)
 
         # === Section 4: Icon Selection & Storage Policy Preview ===
-        sec_icon = self._make_section_box(page)
+        sec_icon = self._make_section_box()
         i_lay = QVBoxLayout(sec_icon)
         i_lay.setContentsMargins(11, 8, 11, 8)
         i_lay.setSpacing(6)
@@ -632,25 +599,25 @@ class ShortcutCreatorPanel(QWidget):
         self.storage_policy_lbl.setWordWrap(True)
         i_lay.addWidget(self.storage_policy_lbl)
 
-        lay.addWidget(sec_icon)
+        root_lay.addWidget(sec_icon)
 
-        # === Feedback Banner ===
-        self.feedback_lbl = QLabel("", page)
+        # === Error / Status Feedback Banner ===
+        self.feedback_lbl = QLabel("", self.card)
         self.feedback_lbl.setFont(make_ui_font(8.0, bold=True))
         self.feedback_lbl.setWordWrap(True)
         self.feedback_lbl.setVisible(False)
-        lay.addWidget(self.feedback_lbl)
+        root_lay.addWidget(self.feedback_lbl)
 
         # === Footer Actions ===
         footer = QHBoxLayout()
         footer.setSpacing(8)
 
-        self.btn_cancel = QPushButton("取消 (Esc)", page)
+        self.btn_cancel = QPushButton("取消 (Esc)", self.card)
         self.btn_cancel.setCursor(CURSOR_POINTER)
         self.btn_cancel.setFont(make_ui_font(8.3, bold=True))
         self.btn_cancel.clicked.connect(self._cancel_and_quit)
 
-        self.btn_create = QPushButton("创建并复制快捷方式 (Enter)", page)
+        self.btn_create = QPushButton("创建并复制快捷方式 (Enter)", self.card)
         self.btn_create.setCursor(CURSOR_POINTER)
         self.btn_create.setFont(make_ui_font(8.6, bold=True))
         self.btn_create.clicked.connect(self._on_create_clicked)
@@ -658,221 +625,16 @@ class ShortcutCreatorPanel(QWidget):
         footer.addWidget(self.btn_cancel)
         footer.addStretch(1)
         footer.addWidget(self.btn_create)
-        lay.addLayout(footer)
+        root_lay.addLayout(footer)
 
-        return page
+        outer.addWidget(self.card)
+        self.setMinimumSize(550, 520)
+        self.resize(590, 565)
 
-    def _build_converter_page(self) -> QWidget:
-        """Built-in view for stripping specific usernames (e.g. raymond) from existing .lnk files."""
-        page = QWidget(self.card)
-        lay = QVBoxLayout(page)
-        lay.setContentsMargins(0, 0, 0, 0)
-        lay.setSpacing(9)
-
-        # === Converter Section 1: Source Path & Quick Presets ===
-        sec_src = self._make_section_box(page)
-        s_lay = QVBoxLayout(sec_src)
-        s_lay.setContentsMargins(11, 8, 11, 8)
-        s_lay.setSpacing(6)
-
-        s_top = QHBoxLayout()
-        s_top.setSpacing(6)
-        self.lbl_conv_src = QLabel("1. 选择要转换的快捷方式 (.lnk 文件或文件夹)", sec_src)
-        self.lbl_conv_src.setFont(make_ui_font(8.3, bold=True))
-        s_top.addWidget(self.lbl_conv_src)
-        s_top.addStretch(1)
-        s_lay.addLayout(s_top)
-
-        path_row = QHBoxLayout()
-        path_row.setSpacing(6)
-        self.conv_path_input = QLineEdit(sec_src)
-        self.conv_path_input.setFont(make_ui_font(8.1, bold=False))
-        self.conv_path_input.setPlaceholderText("输入或拖入 .lnk 文件 / 包含快捷方式的文件夹路径...")
-        self.conv_path_input.setClearButtonEnabled(True)
-
-        self.btn_conv_pick_file = QPushButton("选文件...", sec_src)
-        self.btn_conv_pick_file.setCursor(CURSOR_POINTER)
-        self.btn_conv_pick_file.setFont(make_ui_font(7.7, bold=True))
-        self.btn_conv_pick_file.clicked.connect(self._on_conv_pick_file)
-
-        self.btn_conv_pick_dir = QPushButton("选文件夹...", sec_src)
-        self.btn_conv_pick_dir.setCursor(CURSOR_POINTER)
-        self.btn_conv_pick_dir.setFont(make_ui_font(7.7, bold=True))
-        self.btn_conv_pick_dir.clicked.connect(self._on_conv_pick_dir)
-
-        path_row.addWidget(self.conv_path_input, 1)
-        path_row.addWidget(self.btn_conv_pick_file)
-        path_row.addWidget(self.btn_conv_pick_dir)
-        s_lay.addLayout(path_row)
-
-        preset_row = QHBoxLayout()
-        preset_row.setSpacing(6)
-        self.lbl_conv_quick = QLabel("快速填充:", sec_src)
-        self.lbl_conv_quick.setFont(make_ui_font(7.7, bold=False))
-
-        self.btn_conv_preset_hkr = QPushButton("Hotkey-R 快捷方式目录", sec_src)
-        self.btn_conv_preset_hkr.setCursor(CURSOR_POINTER)
-        self.btn_conv_preset_hkr.setFont(make_ui_font(7.6, bold=True))
-        self.btn_conv_preset_hkr.clicked.connect(lambda: self._fill_and_scan_conv("hotkey_r"))
-
-        self.btn_conv_preset_desk = QPushButton("当前桌面", sec_src)
-        self.btn_conv_preset_desk.setCursor(CURSOR_POINTER)
-        self.btn_conv_preset_desk.setFont(make_ui_font(7.6, bold=True))
-        self.btn_conv_preset_desk.clicked.connect(lambda: self._fill_and_scan_conv("desktop"))
-
-        self.btn_conv_preset_sm = QPushButton("开始菜单", sec_src)
-        self.btn_conv_preset_sm.setCursor(CURSOR_POINTER)
-        self.btn_conv_preset_sm.setFont(make_ui_font(7.6, bold=True))
-        self.btn_conv_preset_sm.clicked.connect(lambda: self._fill_and_scan_conv("start_menu"))
-
-        preset_row.addWidget(self.lbl_conv_quick)
-        preset_row.addWidget(self.btn_conv_preset_hkr)
-        preset_row.addWidget(self.btn_conv_preset_desk)
-        preset_row.addWidget(self.btn_conv_preset_sm)
-        preset_row.addStretch(1)
-        s_lay.addLayout(preset_row)
-
-        lay.addWidget(sec_src)
-
-        # === Converter Section 2: Username Filter & Options ===
-        sec_opt = self._make_section_box(page)
-        o_lay = QVBoxLayout(sec_opt)
-        o_lay.setContentsMargins(11, 8, 11, 8)
-        o_lay.setSpacing(6)
-
-        self.lbl_conv_opt = QLabel("2. 要剥离的用户名与转换选项", sec_opt)
-        self.lbl_conv_opt.setFont(make_ui_font(8.3, bold=True))
-        o_lay.addWidget(self.lbl_conv_opt)
-
-        opt_row = QHBoxLayout()
-        opt_row.setSpacing(8)
-
-        self.lbl_conv_user = QLabel("用户名:", sec_opt)
-        self.lbl_conv_user.setFont(make_ui_font(8.1, bold=True))
-
-        self.conv_username_input = QLineEdit(sec_opt)
-        self.conv_username_input.setFont(make_ui_font(8.3, bold=True))
-        self.conv_username_input.setFixedWidth(145)
-        try:
-            default_user = getpass.getuser()
-        except Exception:
-            default_user = os.environ.get("USERNAME", "")
-        self.conv_username_input.setText(default_user)
-        self.conv_username_input.setPlaceholderText("留空=匹配任意用户名")
-        self.conv_username_input.setToolTip(
-            "填写要替换的系统用户名（如 raymond）；若留空，则自动匹配任意 \\Users\\<用户名>\\"
-        )
-
-        self.chk_conv_recursive = QCheckBox("包含子文件夹", sec_opt)
-        self.chk_conv_recursive.setFont(make_ui_font(8.0, bold=False))
-        self.chk_conv_recursive.setChecked(True)
-        self.chk_conv_recursive.setCursor(CURSOR_POINTER)
-
-        self.chk_conv_backup = QCheckBox("保留 .bak 备份", sec_opt)
-        self.chk_conv_backup.setFont(make_ui_font(8.0, bold=False))
-        self.chk_conv_backup.setChecked(True)
-        self.chk_conv_backup.setCursor(CURSOR_POINTER)
-
-        self.btn_conv_scan = QPushButton("扫描检测", sec_opt)
-        self.btn_conv_scan.setCursor(CURSOR_POINTER)
-        self.btn_conv_scan.setFont(make_ui_font(7.9, bold=True))
-        self.btn_conv_scan.clicked.connect(self._on_conv_scan_clicked)
-
-        opt_row.addWidget(self.lbl_conv_user)
-        opt_row.addWidget(self.conv_username_input)
-        opt_row.addWidget(self.chk_conv_recursive)
-        opt_row.addWidget(self.chk_conv_backup)
-        opt_row.addStretch(1)
-        opt_row.addWidget(self.btn_conv_scan)
-        o_lay.addLayout(opt_row)
-
-        lay.addWidget(sec_opt)
-
-        # === Converter Section 3: Scan Preview List ===
-        sec_list = self._make_section_box(page)
-        l_lay = QVBoxLayout(sec_list)
-        l_lay.setContentsMargins(11, 8, 11, 8)
-        l_lay.setSpacing(6)
-
-        l_top = QHBoxLayout()
-        l_top.setSpacing(6)
-        self.lbl_conv_list = QLabel("3. 待转换快捷方式预览 (0 项)", sec_list)
-        self.lbl_conv_list.setFont(make_ui_font(8.3, bold=True))
-
-        self.btn_conv_select_all = QPushButton("全选 / 反选", sec_list)
-        self.btn_conv_select_all.setCursor(CURSOR_POINTER)
-        self.btn_conv_select_all.setFont(make_ui_font(7.6, bold=True))
-        self.btn_conv_select_all.clicked.connect(self._on_conv_toggle_all)
-
-        l_top.addWidget(self.lbl_conv_list)
-        l_top.addStretch(1)
-        l_top.addWidget(self.btn_conv_select_all)
-        l_lay.addLayout(l_top)
-
-        self.conv_scroll = QScrollArea(sec_list)
-        self.conv_scroll.setObjectName("convScrollArea")
-        self.conv_scroll.setWidgetResizable(True)
-        self.conv_scroll.setHorizontalScrollBarPolicy(SCROLL_OFF)
-
-        self.conv_list_container = QWidget()
-        self.conv_list_container.setObjectName("convListContainer")
-        self.conv_list_lay = QVBoxLayout(self.conv_list_container)
-        self.conv_list_lay.setContentsMargins(6, 5, 6, 5)
-        self.conv_list_lay.setSpacing(5)
-        self.conv_scroll.setWidget(self.conv_list_container)
-        l_lay.addWidget(self.conv_scroll, 1)
-
-        lay.addWidget(sec_list, 1)
-
-        # === Converter Feedback Banner ===
-        self.conv_feedback_lbl = QLabel("", page)
-        self.conv_feedback_lbl.setFont(make_ui_font(8.0, bold=True))
-        self.conv_feedback_lbl.setWordWrap(True)
-        self.conv_feedback_lbl.setVisible(False)
-        lay.addWidget(self.conv_feedback_lbl)
-
-        # === Converter Footer Actions ===
-        c_footer = QHBoxLayout()
-        c_footer.setSpacing(8)
-
-        self.btn_conv_back = QPushButton("← 返回创建面板", page)
-        self.btn_conv_back.setCursor(CURSOR_POINTER)
-        self.btn_conv_back.setFont(make_ui_font(8.2, bold=True))
-        self.btn_conv_back.clicked.connect(lambda: self._switch_page(0))
-
-        self.btn_conv_execute = QPushButton("一键转换为通用快捷方式", page)
-        self.btn_conv_execute.setCursor(CURSOR_POINTER)
-        self.btn_conv_execute.setFont(make_ui_font(8.5, bold=True))
-        self.btn_conv_execute.clicked.connect(self._on_conv_execute_clicked)
-
-        c_footer.addWidget(self.btn_conv_back)
-        c_footer.addStretch(1)
-        c_footer.addWidget(self.btn_conv_execute)
-        lay.addLayout(c_footer)
-
-        return page
-
-    def _make_section_box(self, parent: QWidget) -> QFrame:
-        box = QFrame(parent)
+    def _make_section_box(self) -> QFrame:
+        box = QFrame(self.card)
         box.setObjectName("sectionBox")
         return box
-
-    def _switch_page(self, index: int):
-        self.body_stack.setCurrentIndex(index)
-        if index == 1:
-            self.btn_mode_convert.setText("返回创建")
-            if not self.conv_path_input.text().strip():
-                if self.hotkey_r_root:
-                    self.conv_path_input.setText(str(get_hotkey_r_shortcuts_dir(self.hotkey_r_root)))
-                elif self._desktop_dir:
-                    self.conv_path_input.setText(self._desktop_dir)
-                self._on_conv_scan_clicked()
-        else:
-            self.btn_mode_convert.setText("转换旧快捷方式")
-
-    def _toggle_converter_view(self):
-        next_idx = 0 if self.body_stack.currentIndex() == 1 else 1
-        self._switch_page(next_idx)
 
     def _cancel_and_quit(self):
         self.hide()
@@ -882,149 +644,6 @@ class ShortcutCreatorPanel(QWidget):
         if not self._is_completing:
             QApplication.instance().quit()
         super().closeEvent(event)
-
-    # --------------------------------------------------------------------------
-    # Converter Page Logic
-    # --------------------------------------------------------------------------
-    def _fill_and_scan_conv(self, preset: str):
-        if preset == "hotkey_r":
-            if self.hotkey_r_root:
-                self.conv_path_input.setText(str(get_hotkey_r_shortcuts_dir(self.hotkey_r_root)))
-            else:
-                self._show_conv_feedback("未自动定位到 Hotkey-R 目录。", is_error=True)
-                return
-        elif preset == "desktop" and self._desktop_dir:
-            self.conv_path_input.setText(self._desktop_dir)
-        elif preset == "start_menu" and self._start_menu_dir:
-            self.conv_path_input.setText(self._start_menu_dir)
-        self._on_conv_scan_clicked()
-
-    def _on_conv_pick_file(self):
-        init_dir = self._desktop_dir or str(Path.home())
-        picked, _ = QFileDialog.getOpenFileName(
-            self, "选择要转换的快捷方式 (.lnk)", init_dir, "快捷方式 (*.lnk);;所有文件 (*.*)"
-        )
-        if picked:
-            self.conv_path_input.setText(os.path.normpath(picked))
-            self._on_conv_scan_clicked()
-
-    def _on_conv_pick_dir(self):
-        init_dir = self._desktop_dir or str(Path.home())
-        picked = QFileDialog.getExistingDirectory(self, "选择包含快捷方式的文件夹", init_dir)
-        if picked:
-            self.conv_path_input.setText(os.path.normpath(picked))
-            self._on_conv_scan_clicked()
-
-    def _on_conv_scan_clicked(self):
-        self.conv_feedback_lbl.setVisible(False)
-        raw_path = self.conv_path_input.text().strip("\"' ")
-        if not raw_path or not os.path.exists(raw_path):
-            self._show_conv_feedback("请输入或选择有效的 .lnk 文件或文件夹路径。", is_error=True)
-            return
-
-        target_user = self.conv_username_input.text().strip()
-        recursive = self.chk_conv_recursive.isChecked()
-        self._scanned_inspections = scan_shortcuts_for_user_dependency(
-            scan_path=raw_path,
-            target_username=target_user or None,
-            recursive=recursive,
-        )
-        self._rebuild_conv_preview_list()
-
-        if not self._scanned_inspections:
-            u_desc = f"用户名 [{target_user}]" if target_user else "任何特定用户名"
-            self._show_conv_feedback(f"扫描完成：未发现依赖{u_desc}的快捷方式。", is_error=False)
-
-    def _rebuild_conv_preview_list(self):
-        while self.conv_list_lay.count():
-            child = self.conv_list_lay.takeAt(0)
-            if child.widget():
-                child.widget().deleteLater()
-        self._conv_row_checks.clear()
-
-        total = len(self._scanned_inspections)
-        self.lbl_conv_list.setText(f"3. 待转换快捷方式预览 ({total} 项)")
-
-        is_dark = self.cfg.transparency > 0
-        title_fg = "#F4F4F5" if is_dark else PALETTE_BLACK
-        detail_fg = PALETTE_ORANGE_LIGHT if is_dark else PALETTE_ORANGE
-
-        for item in self._scanned_inspections:
-            box = QWidget(self.conv_list_container)
-            b_lay = QVBoxLayout(box)
-            b_lay.setContentsMargins(2, 2, 2, 4)
-            b_lay.setSpacing(2)
-
-            users_tag = ", ".join(item.matched_usernames)
-            chk = QCheckBox(f"{item.lnk_name}  [依赖用户: {users_tag}]", box)
-            chk.setChecked(True)
-            chk.setFont(make_ui_font(8.1, bold=True))
-            chk.setCursor(CURSOR_POINTER)
-            chk.setToolTip(item.lnk_path)
-            chk.setStyleSheet(f"{FONT_STYLE_BASE} color: {title_fg}; background: transparent;")
-            b_lay.addWidget(chk)
-            self._conv_row_checks.append(chk)
-
-            for chg in item.change_summary:
-                d_lbl = QLabel(f"   • {chg}", box)
-                d_lbl.setFont(make_ui_font(7.4, bold=False))
-                d_lbl.setWordWrap(True)
-                d_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {detail_fg}; background: transparent;")
-                b_lay.addWidget(d_lbl)
-
-            self.conv_list_lay.addWidget(box)
-
-        self.conv_list_lay.addStretch(1)
-
-    def _on_conv_toggle_all(self):
-        if not self._conv_row_checks:
-            return
-        any_unchecked = any(not c.isChecked() for c in self._conv_row_checks)
-        for c in self._conv_row_checks:
-            c.setChecked(any_unchecked)
-
-    def _on_conv_execute_clicked(self):
-        self.conv_feedback_lbl.setVisible(False)
-        selected_items: List[ShortcutInspection] = []
-        for chk, item in zip(self._conv_row_checks, self._scanned_inspections):
-            if chk.isChecked():
-                selected_items.append(item)
-
-        if not selected_items:
-            self._show_conv_feedback("请先扫描并勾选至少一个待转换的快捷方式。", is_error=True)
-            return
-
-        create_bak = self.chk_conv_backup.isChecked()
-        ok_count = 0
-        errors: List[str] = []
-
-        for item in selected_items:
-            ok, msg = apply_shortcut_conversion(item, create_backup=create_bak)
-            if ok:
-                ok_count += 1
-            else:
-                errors.append(msg)
-
-        # Re-scan to refresh remaining list
-        self._on_conv_scan_clicked()
-
-        if errors:
-            self._show_conv_feedback(
-                f"成功转换 {ok_count} 项，失败 {len(errors)} 项: {errors[0]}", is_error=True
-            )
-        else:
-            bak_note = "（已保留 .bak 备份）" if create_bak else ""
-            done_msg = f"已成功将 {ok_count} 个快捷方式转换为不依赖特定用户名的通用格式{bak_note}！"
-            self._show_conv_feedback(done_msg, is_error=False)
-            send_companion_toast(f"已转换 {ok_count} 个通用快捷方式", duration=1800, tip_type="success")
-
-    def _show_conv_feedback(self, msg: str, is_error: bool = True):
-        self.conv_feedback_lbl.setText(msg)
-        self.conv_feedback_lbl.setStyleSheet(
-            f"{FONT_STYLE_BASE} color: {PALETTE_ROSE if is_error else PALETTE_ORANGE}; "
-            f"background: transparent; padding: 2px 4px;"
-        )
-        self.conv_feedback_lbl.setVisible(True)
 
     # --------------------------------------------------------------------------
     # State, Config & Multi-Custom-Dir Synchronization
@@ -1214,7 +833,7 @@ class ShortcutCreatorPanel(QWidget):
 
         is_dark = self.cfg.transparency > 0
         if not self.custom_image_path:
-            self.storage_policy_lbl.setText("存储策略: 使用系统默认图标 (自动使用便携环境变量，兼容所有用户)")
+            self.storage_policy_lbl.setText("存储策略: 使用系统默认图标 (无需额外图标文件)")
             pill_bg = "rgba(255, 255, 255, 16)" if is_dark else "rgba(24, 24, 27, 12)"
             pill_fg = "#A1A1AA" if is_dark else PALETTE_BLACK_SUB
         else:
@@ -1224,7 +843,7 @@ class ShortcutCreatorPanel(QWidget):
             self.hotkey_r_root = hk_root
             if hk_root and should_use_hotkey_r_icon_cache(self.target_path, save_dirs, hk_root):
                 self.storage_policy_lbl.setText(
-                    "存储策略: Hotkey-R 项目独立 .ico → %USERPROFILE%\\...\\shortcuts-icon"
+                    "存储策略: Hotkey-R 项目独立 .ico → Z-Resources\\shortcuts\\shortcuts-icon"
                 )
                 pill_bg = "rgba(251, 146, 60, 30)" if is_dark else "rgba(194, 65, 12, 22)"
                 pill_fg = PALETTE_ORANGE_LIGHT if is_dark else PALETTE_ORANGE
@@ -1241,7 +860,7 @@ class ShortcutCreatorPanel(QWidget):
         )
 
     # --------------------------------------------------------------------------
-    # Event Handlers (Create Page)
+    # Event Handlers
     # --------------------------------------------------------------------------
     def _on_name_edited(self, _text: str):
         self._user_edited_name = True
@@ -1260,13 +879,14 @@ class ShortcutCreatorPanel(QWidget):
         self._update_icon_preview_and_policy()
 
     def _on_locate_hotkey_r_clicked(self):
+        """Auto-discover Hotkey-R root, or let user pick it manually if not found."""
         self._clear_feedback()
         found = find_hotkey_r_root(
             [self.target_path, *(d.path for d in self.cfg.custom_dirs)]
         )
         if not found:
             picked = QFileDialog.getExistingDirectory(
-                self, "手动选择 Hotkey-R 项目根目录", str(Path.home())
+                self, "手动选择 Hotkey-R 项目根目录", os.path.expanduser("~")
             )
             if picked and os.path.isdir(picked):
                 found = Path(picked).resolve()
@@ -1285,16 +905,22 @@ class ShortcutCreatorPanel(QWidget):
             self._show_feedback("未找到 Hotkey-R 目录。", is_error=True)
 
     def _on_create_and_add_custom_dir(self):
+        """
+        Create a new directory on disk and add it to the multi-custom-directory list:
+        - If new_dir_input has a path, create it directly (supporting nested folders).
+        - If new_dir_input is empty, prompt for parent folder + new subfolder name.
+        """
         self._clear_feedback()
         raw_text = self.new_dir_input.text().strip("\"' ")
 
         if raw_text:
             expanded = os.path.expandvars(os.path.expanduser(raw_text))
+            # If user typed only a relative folder name without drive letter, anchor inside Hotkey-R\Z-Resources\shortcuts or Desktop
             if not os.path.isabs(expanded):
                 base_anchor = (
                     str(get_hotkey_r_shortcuts_dir(self.hotkey_r_root))
                     if self.hotkey_r_root
-                    else (self._desktop_dir or str(Path.home()))
+                    else (self._desktop_dir or os.path.expanduser("~"))
                 )
                 target_new_dir = os.path.normpath(os.path.join(base_anchor, expanded))
             else:
@@ -1306,7 +932,7 @@ class ShortcutCreatorPanel(QWidget):
                 else (
                     str(get_hotkey_r_shortcuts_dir(self.hotkey_r_root))
                     if self.hotkey_r_root
-                    else (self._desktop_dir or str(Path.home()))
+                    else (self._desktop_dir or os.path.expanduser("~"))
                 )
             )
             parent_dir = QFileDialog.getExistingDirectory(
@@ -1341,7 +967,7 @@ class ShortcutCreatorPanel(QWidget):
         init_dir = (
             self.cfg.custom_dirs[-1].path
             if (self.cfg.custom_dirs and os.path.isdir(self.cfg.custom_dirs[-1].path))
-            else (self._desktop_dir or str(Path.home()))
+            else (self._desktop_dir or os.path.expanduser("~"))
         )
         picked = QFileDialog.getExistingDirectory(self, "添加指定保存目录", init_dir)
         if picked:
@@ -1371,7 +997,7 @@ class ShortcutCreatorPanel(QWidget):
         init_dir = (
             self.target_path
             if (self.target_path and self.is_dir and os.path.exists(self.target_path))
-            else (os.path.dirname(self.target_path) if self.target_path else str(Path.home()))
+            else (os.path.dirname(self.target_path) if self.target_path else os.path.expanduser("~"))
         )
 
         if chosen == act_file:
@@ -1394,17 +1020,20 @@ class ShortcutCreatorPanel(QWidget):
                     self._sync_target_state(reset_name=True)
 
     def _get_initial_icon_dialog_dir(self) -> str:
+        # 1. Prefer remembered last opened directory for custom icons
         if self.cfg.last_icon_dir and os.path.isdir(self.cfg.last_icon_dir):
             return self.cfg.last_icon_dir
+        # 2. Current custom image folder if set
         if self.custom_image_path and os.path.isfile(self.custom_image_path):
             parent = os.path.dirname(self.custom_image_path)
             if os.path.isdir(parent):
                 return parent
+        # 3. Target path folder
         if self.target_path:
             cand = self.target_path if self.is_dir else os.path.dirname(self.target_path)
             if cand and os.path.isdir(cand):
                 return cand
-        return str(Path.home())
+        return os.path.expanduser("~")
 
     def _on_pick_custom_icon(self):
         self._clear_feedback()
@@ -1511,7 +1140,7 @@ class ShortcutCreatorPanel(QWidget):
         self.feedback_lbl.setVisible(False)
 
     # --------------------------------------------------------------------------
-    # Drag & Drop Support (Supports Images, Targets, and .lnk Files for Conversion)
+    # Drag & Drop Support (Drop Image -> Custom Icon; Drop Target -> Set Target)
     # --------------------------------------------------------------------------
     def dragEnterEvent(self, event):
         if event.mimeData().hasUrls():
@@ -1528,17 +1157,6 @@ class ShortcutCreatorPanel(QWidget):
             return
 
         ext = os.path.splitext(local_path)[1].lower()
-        if ext == ".lnk" and os.path.isfile(local_path):
-            self._switch_page(1)
-            self.conv_path_input.setText(os.path.normpath(local_path))
-            self._on_conv_scan_clicked()
-            return
-
-        if self.body_stack.currentIndex() == 1:
-            self.conv_path_input.setText(os.path.normpath(local_path))
-            self._on_conv_scan_clicked()
-            return
-
         if ext in IMAGE_EXTS and os.path.isfile(local_path) and self.target_path:
             norm_picked = os.path.normpath(local_path)
             self.custom_image_path = norm_picked
@@ -1556,7 +1174,7 @@ class ShortcutCreatorPanel(QWidget):
                 self._sync_target_state(reset_name=True)
 
     # --------------------------------------------------------------------------
-    # Theme & Styling
+    # Theme & Styling (0% Solid White vs. Dark Glass Translucent)
     # --------------------------------------------------------------------------
     def _toggle_theme_mode(self):
         new_t = 25 if self.cfg.transparency == 0 else 0
@@ -1564,7 +1182,6 @@ class ShortcutCreatorPanel(QWidget):
         self._persist_current_config()
         self._apply_theme(self.cfg.transparency)
         self._rebuild_custom_dirs_list()
-        self._rebuild_conv_preview_list()
         self._update_icon_preview_and_policy()
 
     def _apply_theme(self, transparency: int):
@@ -1627,12 +1244,12 @@ class ShortcutCreatorPanel(QWidget):
                 border: {sec_bd};
                 border-radius: 9px;
             }}
-            QScrollArea#customDirsScroll, QScrollArea#convScrollArea {{
+            QScrollArea#customDirsScroll {{
                 background-color: {scroll_bg};
                 border: {input_bd};
                 border-radius: 6px;
             }}
-            QWidget#customDirsContainer, QWidget#convListContainer {{
+            QWidget#customDirsContainer {{
                 background-color: transparent;
             }}
             QCheckBox {{
@@ -1677,19 +1294,9 @@ class ShortcutCreatorPanel(QWidget):
             f"color: {orange_accent}; border-radius: 5px; padding: 3px 7px;"
         )
 
-        for lbl in (
-            self.lbl_sec_target,
-            self.lbl_sec_name,
-            self.lbl_sec_dest,
-            self.lbl_sec_icon,
-            self.lbl_conv_src,
-            self.lbl_conv_opt,
-            self.lbl_conv_list,
-            self.lbl_conv_quick,
-        ):
+        for lbl in (self.lbl_sec_target, self.lbl_sec_name, self.lbl_sec_dest, self.lbl_sec_icon):
             lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {sub_fg}; background: transparent;")
 
-        self.lbl_conv_user.setStyleSheet(f"{FONT_STYLE_BASE} color: {text_fg}; background: transparent;")
         self.target_path_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {text_fg}; background: transparent;")
         self.target_hint_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {orange_accent}; background: transparent;")
         self.hotkey_r_path_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {orange_accent}; background: transparent;")
@@ -1712,8 +1319,8 @@ class ShortcutCreatorPanel(QWidget):
                 border: 1px solid {rose_accent};
             }}
         """
-        for le in (self.name_input, self.new_dir_input, self.conv_path_input, self.conv_username_input):
-            le.setStyleSheet(line_edit_style)
+        self.name_input.setStyleSheet(line_edit_style)
+        self.new_dir_input.setStyleSheet(line_edit_style)
 
         neutral_btn_style = f"""
             QPushButton {{
@@ -1741,13 +1348,6 @@ class ShortcutCreatorPanel(QWidget):
             self.btn_pick_icon,
             self.btn_reset_icon,
             self.btn_cancel,
-            self.btn_conv_pick_file,
-            self.btn_conv_pick_dir,
-            self.btn_conv_preset_hkr,
-            self.btn_conv_preset_desk,
-            self.btn_conv_preset_sm,
-            self.btn_conv_select_all,
-            self.btn_conv_back,
         ):
             btn.setStyleSheet(neutral_btn_style)
 
@@ -1778,15 +1378,10 @@ class ShortcutCreatorPanel(QWidget):
                 background-color: {'rgba(251,146,60,54)' if is_dark else 'rgba(194,65,12,42)'};
             }}
         """
-        for btn in (
-            self.btn_mode_convert,
-            self.btn_locate_hotkey_r,
-            self.btn_create_add_dir,
-            self.btn_conv_scan,
-        ):
-            btn.setStyleSheet(accent_orange_btn)
+        self.btn_locate_hotkey_r.setStyleSheet(accent_orange_btn)
+        self.btn_create_add_dir.setStyleSheet(accent_orange_btn)
 
-        primary_rose_btn = f"""
+        self.btn_create.setStyleSheet(f"""
             QPushButton {{
                 {FONT_STYLE_BASE}
                 background-color: {PALETTE_ROSE};
@@ -1798,9 +1393,7 @@ class ShortcutCreatorPanel(QWidget):
             QPushButton:hover {{
                 background-color: {PALETTE_ROSE_DEEP};
             }}
-        """
-        self.btn_create.setStyleSheet(primary_rose_btn)
-        self.btn_conv_execute.setStyleSheet(primary_rose_btn)
+        """)
 
     # --------------------------------------------------------------------------
     # Frameless Drag-to-Move, Edge-Resize & Keyboard Shortcuts
@@ -1901,15 +1494,10 @@ class ShortcutCreatorPanel(QWidget):
     def keyPressEvent(self, event):
         key = event.key()
         if key == KEY_ESC:
-            if self.body_stack.currentIndex() == 1:
-                self._switch_page(0)
-            else:
-                self._cancel_and_quit()
+            self._cancel_and_quit()
             return
         if key in (KEY_RETURN, KEY_ENTER):
-            if self.body_stack.currentIndex() == 1:
-                self._on_conv_scan_clicked()
-                return
+            # If typing in new_dir_input, Enter creates & adds the custom directory instead of submitting the whole form
             if self.new_dir_input.hasFocus() and self.new_dir_input.text().strip():
                 self._on_create_and_add_custom_dir()
                 return
@@ -1940,8 +1528,6 @@ def run_shortcut_panel(
     is_dir: bool = False,
     info_msg: Optional[str] = None,
     is_admin: bool = False,
-    override_desktop: Optional[str] = None,
-    override_programs: Optional[str] = None,
 ) -> int:
     app = QApplication.instance() or QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
@@ -1950,8 +1536,6 @@ def run_shortcut_panel(
         initial_is_dir=is_dir,
         initial_info=info_msg,
         is_admin=is_admin,
-        override_desktop=override_desktop,
-        override_programs=override_programs,
     )
     panel.show_centered_near_cursor()
     return app.exec()
