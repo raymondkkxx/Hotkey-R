@@ -7,7 +7,7 @@
 ![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?logo=windows&logoColor=white)
 ![Local first](https://img.shields.io/badge/Local--first-127.0.0.1-2ea043)
 
-![Hotkey-R](docs/banner.jpg)
+![Hotkey-R](Z-Resources/docs/banner.jpg)
 
 ## 这是什么
 
@@ -38,7 +38,7 @@ Hotkey-R 把这些动作压缩成**一次手势**：
 
 重点不在"打开网站"，而在**把剪贴板内容拼上预置提示词模板再注入**。每个站点有独立的 Python 提示词管理器、`presets.json` 与 `active_prompt.txt`，换一套检索模板不用改代码。
 
-![支持站点一览](docs/sites-cover.png)
+![支持站点一览](Z-Resources/docs/sites-cover.png)
 
 ### 窗口管理
 
@@ -186,11 +186,10 @@ Hotkey-R/
 ├─ Z-Modules/            # 业务层：Hotkeys、WindowTileManager、SiteSearch、ClipboardWatcher…+ 4 个 Python 微服务
 ├─ Z-Python/             # 独立工具：提示词注入、bat/vbs 启动器生成、项目模板、代码打包
 ├─ English-Learning/     # 英语学习：中英翻译 / 英英词典 / 划词替换 / Google Lens 取词
-├─ Z-Resources/          # 图标、提示词库、浏览器备份、PowerToys 配置
+├─ Z-Resources/          # 图标、提示词库、浏览器备份、PowerToys 配置、本文配图（docs/）
 ├─ Z-Install/            # 引导安装器（GUI + CLI）与离线安装包
 ├─ .bat/                 # 系统与运维脚本（请先阅读再运行，见「安全与隐私」）
 ├─ .git-command/         # Git 日常操作封装（push / pull / discard / 分支与环境）
-├─ docs/                 # 本文配图
 └─ all-AHKs.md           # 全量代码归档：36 个模块、20,521 行
 ```
 

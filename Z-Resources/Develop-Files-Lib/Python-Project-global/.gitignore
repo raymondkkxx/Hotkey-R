@@ -9,7 +9,7 @@ venv/
 env/
 
 # Sensitive user secrets (API keys)
-config/secrets.json
+Z-Config/secrets.json
 secrets.json
 *.secret.json
 *_secret.json

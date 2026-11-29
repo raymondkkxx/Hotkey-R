@@ -1,0 +1,12 @@
+{
+  "last_source_dir": "",
+  "output_dir": "",
+  "gen_bat": true,
+  "verify_online": true,
+  "prefix_name": false,
+  "ignore_venv": true,
+  "mirror_key": "tsinghua",
+  "transparency": 0,
+  "panel_width": 640,
+  "panel_height": 720
+}
