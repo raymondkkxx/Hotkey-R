@@ -1,0 +1,17 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Runtime state & logs
+*.txt
+*.log
+
+# IDE settings
+.vscode/
+.idea/
