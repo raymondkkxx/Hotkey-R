@@ -557,9 +557,21 @@ namespace HotkeyRSetup
 
             txtApiKey = new TextBox();
             txtApiKey.Location = new Point(S(14), S(46));
-            txtApiKey.Size = new Size(S(436), S(24));
+            txtApiKey.Size = new Size(S(350), S(24));
             txtApiKey.Font = new Font("Consolas", 9.5f, FontStyle.Regular);
+            txtApiKey.UseSystemPasswordChar = true;
             grpKey.Controls.Add(txtApiKey);
+
+            CheckBox chkShowKey = new CheckBox();
+            chkShowKey.Text = "显示明文";
+            chkShowKey.Location = new Point(S(372), S(47));
+            chkShowKey.Size = new Size(S(82), S(22));
+            chkShowKey.Checked = false;
+            chkShowKey.CheckedChanged += delegate
+            {
+                txtApiKey.UseSystemPasswordChar = !chkShowKey.Checked;
+            };
+            grpKey.Controls.Add(chkShowKey);
 
             lblKeyHint = new Label();
             lblKeyHint.Text = "提示: 若暂不填写，安装器仍会为您初始化默认配置文件，后续可在托盘设置中填入。";
@@ -1026,8 +1038,9 @@ namespace HotkeyRSetup
 
         private void LoadExistingApiKeyIfEmpty()
         {
-            if (!string.IsNullOrEmpty(txtApiKey.Text)) return;
+            // 防泄露安全策略：绝不将本地 secrets.json 中的真实密钥回显到输入框中（防止截图或录屏泄露）
             string secFile = Path.Combine(projectRoot, @"English-Learning\translator\replace\config\secrets.json");
+            bool hasExistingKey = false;
             if (File.Exists(secFile))
             {
                 try
@@ -1039,11 +1052,22 @@ namespace HotkeyRSetup
                         string k = m.Groups[1].Value.Trim();
                         if (k != "YOUR_DEEPSEEK_API_KEY_HERE" && k.StartsWith("sk-"))
                         {
-                            txtApiKey.Text = k;
+                            hasExistingKey = true;
                         }
                     }
                 }
                 catch { }
+            }
+
+            if (hasExistingKey)
+            {
+                lblKeyHint.Text = "[√] 检测到本地已配置有效密钥 (出于防泄露保护不回显；留空则保留原密钥，输入新值则覆盖)。";
+                lblKeyHint.ForeColor = Color.FromArgb(21, 128, 61);
+            }
+            else
+            {
+                lblKeyHint.Text = "提示: 若暂不填写，安装器将仅初始化默认模板文件，后续可在托盘设置中填入。";
+                lblKeyHint.ForeColor = Color.FromArgb(100, 100, 100);
             }
         }
 
