@@ -292,7 +292,54 @@ $!+\::TriggerEnglishDictFromClipboard()
 
 $F11::TranslateSelected()
 
-F12::Send("^+{Esc}")
+; ==============================================================================
+;           【F12 智能调度：单击打开任务管理器 (^+{Esc})，快速4连击运行 start-with-windows.bat】
+; ==============================================================================
+
+global g_F12TapCount := 0
+
+$F12::HandleF12Key()
+
+HandleF12Key(*) {
+    global g_F12TapCount
+    KeyWait("F12")
+
+    g_F12TapCount++
+
+    if (g_F12TapCount >= 4) {
+        g_F12TapCount := 0
+        SetTimer(ProcessSingleF12, 0)
+        RunStartWithWindowsBat()
+        return
+    }
+
+    SetTimer(ProcessSingleF12, -300)
+}
+
+ProcessSingleF12() {
+    global g_F12TapCount
+    tapCount := g_F12TapCount
+    g_F12TapCount := 0
+
+    if (tapCount == 1) {
+        Send("^+{Esc}")
+    }
+}
+
+RunStartWithWindowsBat() {
+    global APP_StartWithWindows
+    batPath := (IsSet(APP_StartWithWindows) && APP_StartWithWindows != "")
+        ? APP_StartWithWindows
+        : (A_ScriptDir "\.bat\start-with-windows.bat")
+
+    if !FileExist(batPath) {
+        SysUtils.ShowTip("❌ File not found: " . batPath, -2500)
+        return
+    }
+
+    SysUtils.ShowTip("🚀 Launching start-with-windows.bat ...", -1500)
+    SysUtils.SmartRun(batPath)
+}
 
 TriggerEnglishDictFromClipboard(*) {
     global PORT_EnglishDict, APP_TranslatorEnPy
@@ -523,7 +570,7 @@ RegisterMultiTap("b",       4, QuadBAction)
 RegisterMultiTap("w",       4, QuadWAction)         
 RegisterMultiTap("s",       4, QuadSAction)         
 RegisterMultiTap("v",       4, QuadVAction)         
-RegisterMultiTap("i",       4, QuadIAction)
+RegisterMultiTap("i",       4, QuadIAction)         
 RegisterMultiTap("p",       4, QuadPAction)
 
 TripleQAction() {

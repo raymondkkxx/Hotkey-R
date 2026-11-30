@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-11-29 14:36:22  
+> **生成时间**：2026-11-30 16:22:02  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **36** 个模块与脚本 | 总行数：**20521** 行 | 总大小：**763.39 KB**  
+> **归档文件清单**：共 **36** 个模块与脚本 | 总行数：**20804** 行 | 总大小：**776.38 KB**  
 
 ---
 
@@ -12,34 +12,34 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 4.83 | 129 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 20.85 | 374 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 15.44 | 305 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 15.56 | 306 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 8.74 | 124 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 55.04 | 1127 |
-| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 40.9 | 1040 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 57.02 | 1170 |
+| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 41.52 | 1052 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 27.89 | 751 |
 | 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 15.42 | 390 |
 | 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 31.65 | 1009 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 50.72 | 1594 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 50.98 | 1590 |
 | 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.62 | 1165 |
 | 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
-| 20 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.14 | 306 |
+| 20 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
 | 21 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 67.19 | 2026 |
 | 22 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.5 | 294 |
 | 23 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
 | 24 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 86.76 | 2424 |
-| 25 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 15.72 | 431 |
+| 25 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
 | 26 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
-| 27 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 41.52 | 1130 |
+| 27 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
 | 28 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
 | 29 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
-| 30 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 27.86 | 746 |
+| 30 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 28.59 | 746 |
 | 31 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
 | 32 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
 | 33 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
@@ -586,7 +586,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：305 行
+* **代码行数**：306 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -813,6 +813,7 @@ global D_LONG_PRESS_MS              := 350      ; d 键长按触发阈值 (毫�
 global SEMICOLON_LONG_PRESS_MS      := 220      ; 分号键长按判定阈值 (毫秒)
 global APOSTROPHE_LONG_PRESS_MS     := 240      ; 单引号键 (') 长按切换输入法判定阈值 (毫秒)
 global EQUAL_LONG_PRESS_MS          := 240      ; 等号键 (=) 长按切换输入法判定阈值 (毫秒)
+global LBRACKET_LONG_PRESS_MS       := 240      ; 左方括号键 ([) 长按展示提示词面板判定阈值 (毫秒)
 global RBUTTON_LONG_PRESS_MS        := 300      ; 鼠标右键长按呼出悬浮图标阈值 (毫秒)
 global APPSKEY_SHORT_PRESS_MS       := 250      ; 侧键(AppsKey)短按打开桌面文件夹判定阈值 (毫秒，超过则视为长按不触发)
 global APPSKEY_LBUTTON_HOLD_MS      := 260      ; 侧键(AppsKey)+左键长按呼出桌面窗口列表阈值 (毫秒)
@@ -1405,7 +1406,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1127 行
+* **代码行数**：1170 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1422,6 +1423,8 @@ class RadialCluster {
     static BG_CORNER_RADIUS        := 16        ; 四周圆角半径 (逻辑 px，随 DPI 缩放)
     static FULL_DISPLAY_DURATION   := 4000      ; 全量呼出 / 拖拽松手 / 短击空白处统一重置周期 (ms)
     static BRIEF_DISPLAY_DURATION  := 2500      ; 划词 / 图片模式展示时长 (ms)
+    static BLANK_DBLCLICK_MAX_MS   := 450       ; 空白处快速双击最大时间间隔 (ms)
+    static BLANK_DBLCLICK_MAX_DIST := 10        ; 空白处快速双击允许的最大位移 (逻辑 px，随 DPI 缩放)
 
     static gui           := ""
     static items         := Map()
@@ -1438,6 +1441,9 @@ class RadialCluster {
     static canvasY       := 0
     static hideTimerFn   := ""
     static itemTimers    := Map()
+    static lastBlankClickTime := 0
+    static lastBlankClickX    := 0
+    static lastBlankClickY    := 0
 
     class Item {
         __New(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -1594,6 +1600,13 @@ class RadialCluster {
             "undo", true
         )
         return keepAliveMap.Has(id)
+    }
+
+    ; --- 重置空白处双击追踪状态 ---
+    static ResetBlankClickState() {
+        this.lastBlankClickTime := 0
+        this.lastBlankClickX    := 0
+        this.lastBlankClickY    := 0
     }
 
     ; --- 取消所有单独图标定时器 ---
@@ -2015,6 +2028,7 @@ class RadialCluster {
         g_FloatingGuisActive := true
         this.isDragging      := false
         this.currentMode     := "full"
+        this.ResetBlankClickState()
         this.ClearItemTimers()
 
         SysUtils.CalcSafeAnchor()
@@ -2053,6 +2067,7 @@ class RadialCluster {
         g_FloatingGuisActive := true
         this.isDragging      := false
         this.currentMode     := "image"
+        this.ResetBlankClickState()
         this.ClearItemTimers()
 
         SysUtils.CalcSafeAnchor()
@@ -2085,6 +2100,7 @@ class RadialCluster {
         global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
         g_FloatingGuisActive := true
         this.currentMode     := "item"
+        this.ResetBlankClickState()
 
         SysUtils.CalcSafeAnchor()
 
@@ -2145,6 +2161,7 @@ class RadialCluster {
         g_IsPromptGuiVisible := false
         this.isDragging := false
         this.currentMode := "none"
+        this.ResetBlankClickState()
         this.canvasW := 0
         this.canvasH := 0
 
@@ -2256,14 +2273,33 @@ class RadialCluster {
         return true
     }
 
-    ; --- 空白处左键：按住直接拖拽（松手急停、限制在当前显示器工作区内、不抢焦点、无额外视觉反馈、不记忆偏移）；短击不关闭并统一重置完整周期 ---
+    ; --- 空白处左键：按住直接拖拽（松手急停、限制在当前显示器工作区内、不抢焦点、无额外视觉反馈、不记忆偏移）；单击不关闭并重置完整周期，快速双击空白处直接隐藏 ---
     static HandleBlankLeftClickOrDrag() {
-        global g_FloatingGuisActive, g_AnchorX, g_AnchorY, g_PromptShowX, g_PromptShowY
+        global g_FloatingGuisActive, g_AnchorX, g_AnchorY, g_PromptShowX, g_PromptShowY, g_CurrentScale
         global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
         global g_DragStartX, g_DragStartY, g_DragStartTime, g_DragStartWin
 
         if (this.isDragging || !g_FloatingGuisActive || !this.gui)
             return
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&startMouseX, &startMouseY)
+
+        clickDownTime := A_TickCount
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        dblDist := Max(8, Round(this.BLANK_DBLCLICK_MAX_DIST * scale))
+        if (this.lastBlankClickTime > 0
+         && (clickDownTime - this.lastBlankClickTime) <= this.BLANK_DBLCLICK_MAX_MS
+         && Abs(startMouseX - this.lastBlankClickX) <= dblDist
+         && Abs(startMouseY - this.lastBlankClickY) <= dblDist) {
+            CoordMode("Mouse", oldCoord)
+            this.ResetBlankClickState()
+            this.HideAll()
+            KeyWait("LButton")
+            g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+            return
+        }
 
         this.isDragging := true
         g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
@@ -2273,10 +2309,6 @@ class RadialCluster {
         if (this.hideTimerFn != "") {
             SetTimer(this.hideTimerFn, 0)
         }
-
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&startMouseX, &startMouseY)
 
         startCanvasX := this.canvasX
         startCanvasY := this.canvasY
@@ -2337,14 +2369,23 @@ class RadialCluster {
 
             if (g_FloatingGuisActive && this.gui) {
                 if (hasMoved) {
+                    this.ResetBlankClickState()
                     ; 同步本次会话的锚点坐标（供保活图标或点击锁固定时保持当前位置；不记忆偏移，下次呼出重新定位）
                     g_AnchorX := this.canvasX + this.originX
                     g_AnchorY := this.canvasY + this.originY
                     g_PromptShowX := g_AnchorX
                     g_PromptShowY := g_AnchorY
+                } else if ((A_TickCount - clickDownTime) <= 300) {
+                    this.lastBlankClickTime := clickDownTime
+                    this.lastBlankClickX    := startMouseX
+                    this.lastBlankClickY    := startMouseY
+                } else {
+                    this.ResetBlankClickState()
                 }
                 ; 无论拖拽松手还是短击空白处，统一重置为一个完整显示周期 (4000ms)
                 this.ScheduleHide(this.FULL_DISPLAY_DURATION)
+            } else {
+                this.ResetBlankClickState()
             }
         }
     }
@@ -2385,12 +2426,14 @@ $LButton:: {
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
     target := RadialCluster.GetHovered()
     if (target) {
+        RadialCluster.ResetBlankClickState()
         KeyWait("LButton")
         global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
         target.ExecuteAction()
     } else if (RadialCluster.IsMouseInPanel()) {
         RadialCluster.HandleBlankLeftClickOrDrag()
     } else {
+        RadialCluster.ResetBlankClickState()
         Send("{Blind}{LButton down}")
         KeyWait("LButton")
         Send("{Blind}{LButton up}")
@@ -2399,6 +2442,7 @@ $LButton:: {
 
 $RButton:: {
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
+    RadialCluster.ResetBlankClickState()
     target := RadialCluster.GetHovered()
     if (target) {
         KeyWait("RButton")
@@ -2545,7 +2589,7 @@ HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
 * **相对路径**：`Z-Lib\SysUtils.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\SysUtils.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1040 行
+* **代码行数**：1052 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -3106,7 +3150,7 @@ class SysUtils {
     ;     【输入法极速切换引擎 (WM_INPUTLANGCHANGEREQUEST 优先 + Win+Space 兜底)】
     ; ==============================================================================
 
-    static SwitchInputMethod() {
+    static SwitchInputMethod(playSound := false) {
         static isSwitching := false
         if (isSwitching)
             return
@@ -3187,6 +3231,8 @@ class SysUtils {
                 textColor: "#15803D",
                 borderColor: "#BBF7D0"
             }
+            if (playSound)
+                toastOpts.sound := "ding"
             caretX := 0, caretY := 0, caretW := 0, caretH := 0
             if this.GetCaretScreenRect(&caretX, &caretY, &caretW, &caretH) {
                 toastOpts.anchor := "caret"
@@ -3370,6 +3416,16 @@ class SysUtils {
             cH := Integer(this.GetToastOption(options, "caretHeight", 0))
             if (cH > 0)
                 payload .= ', "caretHeight": ' . cH
+        }
+        if (this.HasToastOption(options, "sound")) {
+            sndVal := this.GetToastOption(options, "sound", "")
+            if (sndVal is Integer && sndVal == 1) {
+                payload .= ', "sound": "ding"'
+            } else {
+                sndName := Trim(String(sndVal))
+                if (sndName != "" && sndName != "0" && StrLower(sndName) != "false" && StrLower(sndName) != "none")
+                    payload .= ', "sound": "' . HttpHelper.EscapeJson(sndName) . '"'
+            }
         }
 
         payload .= '}'
@@ -3577,7 +3633,7 @@ SafeGetClipboard(maxAttempts := 6, delayMs := 35) => SysUtils.SafeGetClipboard(m
 SafeSetClipboard(val, maxAttempts := 6, delayMs := 35) => SysUtils.SafeSetClipboard(val, maxAttempts, delayMs)
 UriEncode(str) => SysUtils.UriEncode(str)
 BringToTop(hwnd) => SysUtils.BringToTop(hwnd)
-SwitchInputMethod() => SysUtils.SwitchInputMethod()
+SwitchInputMethod(playSound := false) => SysUtils.SwitchInputMethod(playSound)
 SmartRun(Path) => SysUtils.SmartRun(Path)
 ShowTip(text, duration := 1500, options := "") => SysUtils.ShowTip(text, duration, options)
 GetAhkExe() => SysUtils.GetAhkExe()
@@ -6302,7 +6358,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1594 行
+* **代码行数**：1590 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -6486,40 +6542,49 @@ $`;:: {
 }
 
 ; ==============================================================================
+;           【单引号 (') / 等号 (=) / 左方括号 ([) 智能长短按共享调度】
+; ==============================================================================
+
+HandleLongPressKey(vk, holdMs, onLongPress) {
+    global g_IsScriptPaused
+    static heldKeys := Map()
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        Send("{Blind}{" . vk . "}")
+        return
+    }
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
+        Send("{Blind}{" . vk . "}")
+        return
+    }
+
+    if (heldKeys.Get(vk, false))
+        return
+
+    heldKeys[vk] := true
+    try {
+        if KeyWait(vk, "T" . (holdMs / 1000.0)) {
+            Send("{Blind}{" . vk . "}")
+        } else {
+            onLongPress()
+            KeyWait(vk)
+        }
+    } finally {
+        heldKeys[vk] := false
+    }
+}
+
+; ==============================================================================
 ;           【单引号 (') 智能长短按调度：短按输出单引号，长按极速切换输入法】
 ; ==============================================================================
 
 $vkDE::HandleApostropheKey()
 
 HandleApostropheKey(*) {
-    global APOSTROPHE_LONG_PRESS_MS, g_IsScriptPaused
-    static isApostropheHeld := false
-
-    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
-        Send("{Blind}{vkDE}")
-        return
-    }
-
-    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
-        Send("{Blind}{vkDE}")
-        return
-    }
-
-    if (isApostropheHeld)
-        return
-
-    isApostropheHeld := true
-    try {
-        holdMs := IsSet(APOSTROPHE_LONG_PRESS_MS) ? APOSTROPHE_LONG_PRESS_MS : 240
-        if KeyWait("vkDE", "T" . (holdMs / 1000.0)) {
-            Send("{Blind}{vkDE}")
-        } else {
-            SysUtils.SwitchInputMethod()
-            KeyWait("vkDE")
-        }
-    } finally {
-        isApostropheHeld := false
-    }
+    global APOSTROPHE_LONG_PRESS_MS
+    holdMs := IsSet(APOSTROPHE_LONG_PRESS_MS) ? APOSTROPHE_LONG_PRESS_MS : 240
+    HandleLongPressKey("vkDE", holdMs, () => SysUtils.SwitchInputMethod(true))
 }
 
 ; ==============================================================================
@@ -6529,34 +6594,21 @@ HandleApostropheKey(*) {
 $vkBB::HandleEqualKey()
 
 HandleEqualKey(*) {
-    global EQUAL_LONG_PRESS_MS, g_IsScriptPaused
-    static isEqualHeld := false
+    global EQUAL_LONG_PRESS_MS
+    holdMs := IsSet(EQUAL_LONG_PRESS_MS) ? EQUAL_LONG_PRESS_MS : 240
+    HandleLongPressKey("vkBB", holdMs, () => SysUtils.SwitchInputMethod(true))
+}
 
-    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
-        Send("{Blind}{vkBB}")
-        return
-    }
+; ==============================================================================
+;           【左方括号 ([) 智能长短按调度：短按输出 [，长按展示提示词面板】
+; ==============================================================================
 
-    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
-        Send("{Blind}{vkBB}")
-        return
-    }
+$vkDB::HandleLBracketKey()
 
-    if (isEqualHeld)
-        return
-
-    isEqualHeld := true
-    try {
-        holdMs := IsSet(EQUAL_LONG_PRESS_MS) ? EQUAL_LONG_PRESS_MS : 240
-        if KeyWait("vkBB", "T" . (holdMs / 1000.0)) {
-            Send("{Blind}{vkBB}")
-        } else {
-            SysUtils.SwitchInputMethod()
-            KeyWait("vkBB")
-        }
-    } finally {
-        isEqualHeld := false
-    }
+HandleLBracketKey(*) {
+    global LBRACKET_LONG_PRESS_MS
+    holdMs := IsSet(LBRACKET_LONG_PRESS_MS) ? LBRACKET_LONG_PRESS_MS : 240
+    HandleLongPressKey("vkDB", holdMs, () => PromptManager.Show())
 }
 
 ; ==============================================================================
@@ -9568,7 +9620,7 @@ TriggerPinRadialCluster(*) => PinnedClusterManager.ShowFromRadialCluster()
 * **相对路径**：`Z-Modules\PromptManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\PromptManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：306 行
+* **代码行数**：307 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -9629,6 +9681,7 @@ class PromptManager {
         endpoint := openSetting ? "/setting" : "/show"
         payload := '{"x": ' . mX . ', "y": ' . mY . ', "target_hwnd": ' . this.lastTargetHwnd . '}'
 
+        DllCall("User32\AllowSetForegroundWindow", "Int", -1)
         res := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 200)
         if (res != "" && InStr(res, "OK"))
             return
@@ -14756,7 +14809,7 @@ TriggerTile4(*) => WindowTileManager.Tile(4)
 * **相对路径**：`Z-Modules\notification_server.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\notification_server.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：431 行
+* **代码行数**：576 行
 
 ````python
 # -*- coding: utf-8 -*-
@@ -14770,9 +14823,14 @@ import os
 import sys
 import re
 import json
+import math
 import time
+import wave
 import socket
+import struct
 import atexit
+import tempfile
+import winsound
 import subprocess
 import threading
 from pathlib import Path
@@ -14929,11 +14987,120 @@ def resolve_notification_icon() -> QIcon:
     return QIcon(pm)
 
 # ------------------------------------------------------------------------------
-# 3. Modern White-Card Toast with Optional Per-Call Style Overrides
+# 3. Crisp Notification Sound Synthesizer & Non-Blocking Player
+# ------------------------------------------------------------------------------
+class SoundPlayer:
+    WAV_PATH = Path(tempfile.gettempdir()) / "hotkey_r_notification_ding_v3.wav"
+    _lock = threading.Lock()
+
+    @staticmethod
+    def parse_sound_name(raw_sound) -> str:
+        if isinstance(raw_sound, bool):
+            return "ding" if raw_sound else ""
+        if raw_sound is None:
+            return ""
+        name = str(raw_sound).strip().lower()
+        if name in ("", "none", "false", "0"):
+            return ""
+        if name in ("true", "1", "default"):
+            return "ding"
+        return name
+
+    @staticmethod
+    def _synthesize_ding_pcm(sample_rate: int = 44100, duration: float = 0.36) -> bytes:
+        total_samples = int(sample_rate * duration)
+        attack_samples = max(1, int(sample_rate * 0.0022))
+        tail_samples = max(1, int(sample_rate * 0.035))
+        f0 = 1318.51  # E6: crisp, clear, pleasant iOS-style celesta/glass chime
+        two_pi = 2.0 * math.pi
+
+        left_buf = [0.0] * total_samples
+        right_buf = [0.0] * total_samples
+
+        for i in range(total_samples):
+            t = i / sample_rate
+
+            # Smooth raised-cosine strike prevents digital click while keeping crisp attack
+            att = 0.5 * (1.0 - math.cos(math.pi * i / attack_samples)) if i < attack_samples else 1.0
+            tail = 0.5 * (1.0 + math.cos(math.pi * (i - (total_samples - tail_samples)) / tail_samples)) if i >= total_samples - tail_samples else 1.0
+            win = att * tail
+
+            # Dual-stage amplitude envelope: snappy percussive hit + silky crystal tail
+            amp_env = (0.52 * math.exp(-26.0 * t) + 0.48 * math.exp(-9.5 * t)) * win
+
+            # FM modulation index sweeps down rapidly: bright glassy strike -> pure warm ring
+            fm_idx_2 = 1.65 * math.exp(-48.0 * t)
+            fm_idx_1 = 0.55 * math.exp(-28.0 * t)
+
+            # Soft woody/felt mallet body at sub-octave (eliminates harsh electronic beep feel)
+            mallet_body = 0.22 * math.exp(-55.0 * t) * math.sin(two_pi * (f0 * 0.5) * t)
+
+            # Subtle stereo detune (±0.6 Hz) for Apple-like spatial richness
+            f_l = f0 - 0.6
+            f_r = f0 + 0.6
+            mod_l = fm_idx_2 * math.sin(two_pi * (f_l * 2.0) * t) + fm_idx_1 * math.sin(two_pi * f_l * t)
+            mod_r = fm_idx_2 * math.sin(two_pi * (f_r * 2.0) * t) + fm_idx_1 * math.sin(two_pi * f_r * t)
+
+            core_l = 0.78 * math.sin(two_pi * f_l * t + mod_l) + 0.16 * math.exp(-22.0 * t) * math.sin(two_pi * (f_l * 2.0) * t)
+            core_r = 0.78 * math.sin(two_pi * f_r * t + mod_r) + 0.16 * math.exp(-22.0 * t) * math.sin(two_pi * (f_r * 2.0) * t)
+
+            left_buf[i] = (core_l * amp_env) + (mallet_body * win)
+            right_buf[i] = (core_r * amp_env) + (mallet_body * win)
+
+        # Subtle stereo early-reflection ambience (11ms / 17ms)
+        d1 = int(sample_rate * 0.011)
+        d2 = int(sample_rate * 0.017)
+        frames = bytearray(total_samples * 4)
+        gain = 0.44 * 32767.0
+
+        for i in range(total_samples):
+            s_l = left_buf[i] + (0.14 * right_buf[i - d1] if i >= d1 else 0.0) + (0.08 * left_buf[i - d2] if i >= d2 else 0.0)
+            s_r = right_buf[i] + (0.14 * left_buf[i - d1] if i >= d1 else 0.0) + (0.08 * right_buf[i - d2] if i >= d2 else 0.0)
+            val_l = int(max(-32767, min(32767, s_l * gain)))
+            val_r = int(max(-32767, min(32767, s_r * gain)))
+            struct.pack_into("<hh", frames, i * 4, val_l, val_r)
+
+        return bytes(frames)
+
+    @classmethod
+    def ensure_ding_wav(cls) -> Path:
+        with cls._lock:
+            if cls.WAV_PATH.exists() and cls.WAV_PATH.stat().st_size > 44:
+                return cls.WAV_PATH
+            pcm_data = cls._synthesize_ding_pcm()
+            tmp_path = cls.WAV_PATH.with_suffix(".tmp")
+            with wave.open(str(tmp_path), "wb") as wf:
+                wf.setnchannels(2)
+                wf.setsampwidth(2)
+                wf.setframerate(44100)
+                wf.writeframes(pcm_data)
+            os.replace(tmp_path, cls.WAV_PATH)
+            return cls.WAV_PATH
+
+    @classmethod
+    def play(cls, sound_name: str = "ding"):
+        parsed = cls.parse_sound_name(sound_name)
+        if not parsed:
+            return
+        try:
+            wav_path = cls.ensure_ding_wav()
+            flags = winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT
+            winsound.PlaySound(str(wav_path), flags)
+        except Exception as e:
+            log(f"Sound playback failed ({parsed}): {e}")
+            try:
+                winsound.MessageBeep(winsound.MB_OK)
+            except Exception:
+                pass
+
+
+# ------------------------------------------------------------------------------
+# 4. Modern White-Card Toast with Optional Per-Call Style Overrides
 # ------------------------------------------------------------------------------
 class NotificationBridge(QtCore.QObject):
     show_toast_signal = Signal(dict)
     hide_toast_signal = Signal()
+    play_sound_signal = Signal(str)
 
 g_bridge = NotificationBridge()
 
@@ -14975,6 +15142,10 @@ class ModernWhiteToast(QWidget):
         self.hide_timer.timeout.connect(self.hide_toast)
 
     def show_toast(self, data: dict):
+        sound_name = SoundPlayer.parse_sound_name(data.get("sound"))
+        if sound_name:
+            SoundPlayer.play(sound_name)
+
         text = str(data.get("text", "")).strip()
         if not text:
             return
@@ -15086,11 +15257,13 @@ class NotificationTrayController:
         """)
 
         act_test = self.menu.addAction("🔔 测试通知气泡")
+        act_test_ding = self.menu.addAction("🔊 测试提示音 (叮)")
         act_reload = self.menu.addAction("🔄 重载通知中心")
         self.menu.addSeparator()
         act_exit = self.menu.addAction("❌ 退出通知中心")
 
         act_test.triggered.connect(self.test_toast)
+        act_test_ding.triggered.connect(self.test_ding)
         act_reload.triggered.connect(self.reload_service)
         act_exit.triggered.connect(self.exit_service)
 
@@ -15107,6 +15280,14 @@ class NotificationTrayController:
             "text": "✅ Raymond 独立通知中心 (127.0.0.1:15057) 运行正常！",
             "duration": 1800,
             "type": "info"
+        })
+
+    def test_ding(self):
+        self.toast.show_toast({
+            "text": "🔔 提示音测试 (叮)",
+            "duration": 1400,
+            "type": "info",
+            "sound": "ding"
         })
 
     def reload_service(self):
@@ -15128,7 +15309,7 @@ class NotificationTrayController:
 
 
 # ------------------------------------------------------------------------------
-# 4. Local HTTP Control Server (127.0.0.1:15057)
+# 5. Local HTTP Control Server (127.0.0.1:15057)
 # ------------------------------------------------------------------------------
 class NotificationHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
@@ -15159,6 +15340,17 @@ class NotificationHandler(BaseHTTPRequestHandler):
             except Exception as e:
                 log(f"Invalid toast json: {e}")
             self._send_ok("OK")
+        elif self.path == "/sound":
+            sound_name = "ding"
+            try:
+                data = json.loads(raw) if raw.strip() else {}
+                if isinstance(data, dict):
+                    parsed = SoundPlayer.parse_sound_name(data.get("sound", "ding"))
+                    sound_name = parsed or "ding"
+            except Exception as e:
+                log(f"Invalid sound json: {e}")
+            g_bridge.play_sound_signal.emit(sound_name)
+            self._send_ok("OK")
         elif self.path == "/hide_toast":
             g_bridge.hide_toast_signal.emit()
             self._send_ok("OK")
@@ -15172,6 +15364,11 @@ def run_http_server():
 
 
 def main():
+    try:
+        SoundPlayer.ensure_ding_wav()
+    except Exception as e:
+        log(f"Failed to prebuild ding wav: {e}")
+
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
     app.setWindowIcon(resolve_notification_icon())
@@ -15179,6 +15376,7 @@ def main():
     toast = ModernWhiteToast()
     g_bridge.show_toast_signal.connect(toast.show_toast)
     g_bridge.hide_toast_signal.connect(toast.hide_toast)
+    g_bridge.play_sound_signal.connect(SoundPlayer.play)
 
     tray_ctrl = NotificationTrayController(app, toast)
 
@@ -15204,7 +15402,7 @@ if __name__ == "__main__":
 
 ````json
 {
-  "transparency": 88
+  "transparency": 95
 }
 ````
 
@@ -15216,7 +15414,7 @@ if __name__ == "__main__":
 * **相对路径**：`Z-Modules\pinned_cluster_server.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_server.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：1130 行
+* **代码行数**：1215 行
 
 ````python
 # -*- coding: utf-8 -*-
@@ -15473,6 +15671,74 @@ def resolve_tray_icon() -> QIcon:
     return QIcon(pm)
 
 
+def _resolve_icon_candidate(raw_token: str) -> str:
+    """Resolve an AHK icon filename or relative path fragment to an existing image file."""
+    cleaned = raw_token.strip().strip('"').strip("'").lstrip("\\/")
+    if not cleaned:
+        return ""
+
+    # Normalize relative fragments such as "Z-Resources\photo\foo.png" or "photo\foo.png"
+    rel_path = Path(cleaned)
+    candidates = []
+    if rel_path.is_absolute():
+        candidates.append(rel_path)
+    else:
+        candidates.append(PROJECT_DIR / rel_path)
+        name_only = rel_path.name
+        candidates.extend([
+            PROJECT_DIR / "Z-Resources" / "photo" / name_only,
+            PROJECT_DIR / "photo" / name_only,
+            PROJECT_DIR / name_only,
+        ])
+
+    for cand in candidates:
+        if cand.is_file():
+            return str(cand)
+    return ""
+
+
+def _parse_ahk_icon_map(site_cfg_path: Path) -> dict:
+    """Parse ICON_* definitions (both ResolveIconPath(...) and direct paths) from SiteConfigs.ahk."""
+    icons_map = {}
+    if not site_cfg_path.exists():
+        return icons_map
+
+    text = site_cfg_path.read_text(encoding="utf-8", errors="ignore")
+    # Strip single-line ';' comments so commented paths don't interfere
+    text_no_comments = re.sub(r'(?m)(?:^|\s);[^\r\n]*', '', text)
+
+    # 1. Match single-line or multi-line ResolveIconPath("a.png", ... "b.png")
+    resolve_pat = re.compile(
+        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*ResolveIconPath\s*\((.*?)\)',
+        re.DOTALL,
+    )
+    for m in resolve_pat.finditer(text_no_comments):
+        var_name = m.group(1)
+        args_body = m.group(2)
+        for qm in re.finditer(r'"([^"\r\n]+)"', args_body):
+            resolved = _resolve_icon_candidate(qm.group(1))
+            if resolved:
+                icons_map[var_name] = resolved
+                break
+
+    # 2. Fallback: direct path assignments containing image filenames (e.g. A_ScriptDir "\...\foo.png")
+    direct_pat = re.compile(
+        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*([^\r\n]+)'
+    )
+    for m in direct_pat.finditer(text_no_comments):
+        var_name = m.group(1)
+        if var_name in icons_map:
+            continue
+        rhs = m.group(2)
+        for qm in re.finditer(r'"([^"\r\n]+\.(?:png|ico|jpg|jpeg|bmp|webp))"', rhs, re.IGNORECASE):
+            resolved = _resolve_icon_candidate(qm.group(1))
+            if resolved:
+                icons_map[var_name] = resolved
+                break
+
+    return icons_map
+
+
 # ------------------------------------------------------------------------------
 # 3. Fallback AHK Cluster Definition Loader (Syncs with Settings/SiteConfigs/RadialCluster)
 # ------------------------------------------------------------------------------
@@ -15495,18 +15761,7 @@ def load_cluster_items_from_ahk() -> list:
                 except ValueError:
                     vars_map[name] = raw_val
 
-    icons_map = {}
-    if site_cfg_path.exists():
-        text = site_cfg_path.read_text(encoding="utf-8", errors="ignore")
-        for m in re.finditer(r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*.*?photo\\([^"\r\n]+)', text):
-            var_name = m.group(1)
-            img_name = m.group(2).strip()
-            if var_name not in icons_map:
-                for base in (PROJECT_DIR / "Z-Resources" / "photo", PROJECT_DIR / "photo"):
-                    cand = base / img_name
-                    if cand.exists():
-                        icons_map[var_name] = str(cand)
-                        break
+    icons_map = _parse_ahk_icon_map(site_cfg_path)
 
     items = []
     if cluster_path.exists():
@@ -15606,8 +15861,12 @@ class ClusterIconButton(QLabel):
         self.update_theme(is_dark)
 
     def _load_visual(self):
-        if self.icon_path and os.path.exists(self.icon_path):
-            pm = QPixmap(self.icon_path)
+        resolved_path = self.icon_path
+        if not (resolved_path and os.path.exists(resolved_path)) and resolved_path:
+            resolved_path = _resolve_icon_candidate(os.path.basename(resolved_path))
+
+        if resolved_path and os.path.exists(resolved_path):
+            pm = QPixmap(resolved_path)
             if not pm.isNull():
                 scaled = pm.scaled(
                     self.target_w,
@@ -15619,6 +15878,9 @@ class ClusterIconButton(QLabel):
                 return
         self.setText(self.fallback)
         self.setFont(make_ui_font(8.0, bold=True))
+        self.setMaximumWidth(16777215)
+        self.adjustSize()
+        self.setFixedSize(max(self.target_w, self.width() + 6), self.target_h)
 
     def update_theme(self, is_dark: bool):
         self.is_dark = is_dark
@@ -16157,19 +16419,40 @@ class PinnedClusterWindow(QWidget):
         if save:
             self.save_config_timer.start(220)
 
-    # --- Drag-to-Move on Empty Background ---
+    # --- Drag-to-Move & Double-Click Empty Area to Close ---
+    def _is_empty_area_at(self, local_pos) -> bool:
+        child = self.childAt(local_pos)
+        if isinstance(child, (ClusterIconButton, QPushButton, QSlider)):
+            return False
+        if child is not None and (child is self.setting_panel or self.setting_panel.isAncestorOf(child)):
+            return False
+        return True
+
     def mousePressEvent(self, event):
         if event.button() == MOUSE_LEFT:
             gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
             lpos = self.mapFromGlobal(gpos)
-            child = self.childAt(lpos)
-            if not isinstance(child, (ClusterIconButton, QPushButton, QSlider)) and not self.setting_panel.isAncestorOf(child):
+            if self._is_empty_area_at(lpos):
                 self._is_dragging = True
                 self._drag_offset = gpos - self.frameGeometry().topLeft()
                 self.setCursor(CURSOR_SIZEALL)
                 event.accept()
                 return
         super().mousePressEvent(event)
+
+    def mouseDoubleClickEvent(self, event):
+        if event.button() == MOUSE_LEFT:
+            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
+            lpos = self.mapFromGlobal(gpos)
+            if self._is_empty_area_at(lpos):
+                self._is_dragging = False
+                self._drag_offset = None
+                self.unsetCursor()
+                self.hide_cluster()
+                self._dispatch_to_ahk("padlock", "unpin")
+                event.accept()
+                return
+        super().mouseDoubleClickEvent(event)
 
     def mouseMoveEvent(self, event):
         if self._is_dragging and self._drag_offset is not None:

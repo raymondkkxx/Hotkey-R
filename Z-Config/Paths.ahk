@@ -286,6 +286,7 @@ global APP_SecurityCenter   := A_ScriptDir "\.bat\kill_windows_security_center.b
 global APP_KillPython       := A_ScriptDir "\.bat\kill-all-Python.bat"
 global APP_FuckIDM          := A_ScriptDir "\.bat\fuck-IDM.bat"
 global APP_RerunAnki        := A_ScriptDir "\.bat\rerun_anki.bat"
+global APP_StartWithWindows := A_ScriptDir "\.bat\start-with-windows.bat"
 global APP_StartupQuickAdd  := A_ScriptDir "\all_for_ahk\startup-quick-Add\run.vbs"
 global APP_SymbolInputPy    := A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py"
 global APP_Antigravity      := EnvGet("LOCALAPPDATA") "\Programs\antigravity\Antigravity.exe"

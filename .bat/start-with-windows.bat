@@ -1,278 +1,246 @@
 @echo off
 chcp 65001 >nul
-title 一键启动工作台组件
+title Quick-Start Workspace Components
 
-:: --- 自动申请管理员最高权限 (UAC Elevation，无权限限制) ---
+:: ==============================================================================
+:: Auto-elevate to Administrator privileges (UAC Elevation)
+:: ==============================================================================
 net session >nul 2>&1
 if %errorlevel% neq 0 (
     set "BAT_SELF=%~f0"
     powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:BAT_SELF -Verb RunAs"
     if errorlevel 1 (
-        echo [报错] 管理员权限申请被拒绝或失败，请右键以管理员身份运行此脚本！
+        echo [ERROR] Administrator privilege elevation was denied or failed. Please right-click and run as Administrator.
         pause
     )
     exit /b
 )
 
 cd /d "%~dp0"
+
+:: Resolve Hotkey-R root directory dynamically (parent folder -> Desktop fallback)
+set "BASE_DIR=%~dp0"
+if "%BASE_DIR:~-1%"=="\" set "BASE_DIR=%BASE_DIR:~0,-1%"
+if not exist "%BASE_DIR%\Hotkey-R.ahk" (
+    for %%I in ("%BASE_DIR%\..") do (
+        if exist "%%~fI\Hotkey-R.ahk" set "BASE_DIR=%%~fI"
+    )
+)
+if not exist "%BASE_DIR%\Hotkey-R.ahk" (
+    if exist "%USERPROFILE%\Desktop\Hotkey-R" (
+        set "BASE_DIR=%USERPROFILE%\Desktop\Hotkey-R"
+    )
+)
+
 set /a OK_COUNT=0
 set /a ERR_COUNT=0
 set /a WARN_COUNT=0
 
-echo ========================================================
-echo           正在运行: 一键启动工作台组件 (共 11 项 · 管理员最高权限)...
-echo ========================================================
+:: Create lightweight high-precision millisecond sleep helper (WSH)
+set "SLEEP_VBS=%TEMP%\qs_sleep_%RANDOM%_%RANDOM%.vbs"
+> "%SLEEP_VBS%" echo If WScript.Arguments.Count ^> 0 Then WScript.Sleep CLng(WScript.Arguments(0))
 
-:: 1. 启动 run-Python-global (同步等待完成后继续)
-echo [1/11] 正在启动 run-Python-global [同步等待完成后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\replace\run-Python-global.vbs" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\replace\run-Python-global.vbs"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_1
+:: Detect global pythonw.exe once as baseline
+set "GLOBAL_PYW="
+for /f "delims=" %%P in ('where pythonw 2^>nul') do (
+    if not defined GLOBAL_PYW set "GLOBAL_PYW=%%P"
 )
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\replace" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\replace"
-    set /a WARN_COUNT+=1
-)
-start "" /wait /d "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\replace" "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\replace\run-Python-global.vbs"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 run-Python-global" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_1
 
-:: 2. 启动 run_translator_cn (同步等待完成后继续)
-echo [2/11] 正在启动 run_translator_cn [同步等待完成后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-cn\run_translator_cn.vbs" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-cn\run_translator_cn.vbs"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_2
-)
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-cn" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-cn"
-    set /a WARN_COUNT+=1
-)
-start "" /wait /d "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-cn" "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-cn\run_translator_cn.vbs"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 run_translator_cn" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_2
+echo ============================================================================
+echo   Starting Workspace Components (11 Tasks - Async Staggered +200ms Step)
+echo   Root Directory: "%BASE_DIR%"
+echo ============================================================================
 
-:: 3. 启动 run_translator_en (同步等待完成后继续)
-echo [3/11] 正在启动 run_translator_en [同步等待完成后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-en\run_translator_en.vbs" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-en\run_translator_en.vbs"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_3
-)
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-en" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-en"
-    set /a WARN_COUNT+=1
-)
-start "" /wait /d "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-en" "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\translator\translator-en\run_translator_en.vbs"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 run_translator_en" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_3
+:: 1. run-Python-global (0ms)
+call :LAUNCH_VBS 1 0 "run-Python-global" "%BASE_DIR%\English-Learning\translator\replace" "%BASE_DIR%\English-Learning\translator\replace\run-Python-global.vbs"
 
-:: 4. 启动 run (异步启动后继续)
-echo [4/11] 正在启动 run [异步启动后继续] ...
-if not exist "%ProgramData%\Microsoft\Windows\Start Menu\Programs\KokoroTTS\run.vbs" (
-    echo     [报错] 未找到目标文件: "%ProgramData%\Microsoft\Windows\Start Menu\Programs\KokoroTTS\run.vbs"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_4
-)
-if not exist "%ProgramData%\Microsoft\Windows\Start Menu\Programs\KokoroTTS" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%ProgramData%\Microsoft\Windows\Start Menu\Programs\KokoroTTS"
-    set /a WARN_COUNT+=1
-)
-start "" /d "%ProgramData%\Microsoft\Windows\Start Menu\Programs\KokoroTTS" "%ProgramData%\Microsoft\Windows\Start Menu\Programs\KokoroTTS\run.vbs"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 run" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_4
+:: 2. run_translator_cn (200ms)
+call :LAUNCH_VBS 2 200 "run_translator_cn" "%BASE_DIR%\English-Learning\translator\translator-cn" "%BASE_DIR%\English-Learning\translator\translator-cn\run_translator_cn.vbs"
 
-:: 5. 启动 kill_windows_security_center (同步等待完成后继续)
-echo [5/11] 正在启动 kill_windows_security_center [同步等待完成后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\.bat\kill_windows_security_center.bat" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\.bat\kill_windows_security_center.bat"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_5
-)
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\.bat" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R\.bat"
-    set /a WARN_COUNT+=1
-)
-start "" /wait /d "%USERPROFILE%\Desktop\Hotkey-R\.bat" cmd.exe /c ""%USERPROFILE%\Desktop\Hotkey-R\.bat\kill_windows_security_center.bat""
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 kill_windows_security_center" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_5
+:: 3. run_translator_en (400ms)
+call :LAUNCH_VBS 3 400 "run_translator_en" "%BASE_DIR%\English-Learning\translator\translator-en" "%BASE_DIR%\English-Learning\translator\translator-en\run_translator_en.vbs"
 
-:: 6. 启动 notification_server (异步启动后继续)
-echo [6/11] 正在启动 notification_server [异步启动后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules\notification_server.py" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules\notification_server.py"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_6
-)
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules"
-    set /a WARN_COUNT+=1
-)
-where pythonw >nul 2>&1
-if errorlevel 1 (
-    echo     [报错] 未在系统 PATH 中检测到 pythonw.exe，无法启动 Python 后台服务！
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_6
-)
-start "" /d "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules" pythonw "notification_server.py"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 notification_server" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_6
+:: 4. KokoroTTS run.vbs (600ms)
+call :LAUNCH_VBS 4 600 "KokoroTTS run.vbs" "C:\Users\raymond\Desktop\KokoroTTS" "C:\Users\raymond\Desktop\KokoroTTS\run.vbs"
 
-:: 7. 启动 pinned_cluster_server (异步启动后继续)
-echo [7/11] 正在启动 pinned_cluster_server [异步启动后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules\pinned_cluster_server.py" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules\pinned_cluster_server.py"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_7
-)
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules"
-    set /a WARN_COUNT+=1
-)
-where pythonw >nul 2>&1
-if errorlevel 1 (
-    echo     [报错] 未在系统 PATH 中检测到 pythonw.exe，无法启动 Python 后台服务！
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_7
-)
-start "" /d "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules" pythonw "pinned_cluster_server.py"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 pinned_cluster_server" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_7
+:: 5. kill_windows_security_center (800ms)
+call :LAUNCH_BAT 5 800 "kill_windows_security_center" "%BASE_DIR%\.bat" "%BASE_DIR%\.bat\kill_windows_security_center.bat"
 
-:: 8. 启动 window_list_server (异步启动后继续)
-echo [8/11] 正在启动 window_list_server [异步启动后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules\window_list_server.py" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules\window_list_server.py"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_8
-)
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules"
-    set /a WARN_COUNT+=1
-)
-where pythonw >nul 2>&1
-if errorlevel 1 (
-    echo     [报错] 未在系统 PATH 中检测到 pythonw.exe，无法启动 Python 后台服务！
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_8
-)
-start "" /d "%USERPROFILE%\Desktop\Hotkey-R\Z-Modules" pythonw "window_list_server.py"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 window_list_server" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_8
+:: 6. notification_server (1000ms)
+call :LAUNCH_PY 6 1000 "notification_server" "%BASE_DIR%\Z-Modules" "notification_server.py"
 
-:: 9. 启动 prompt_server (异步启动后继续)
-echo [9/11] 正在启动 prompt_server [异步启动后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\Z-Python\AI\prompt-manager\prompt_server.py" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\Z-Python\AI\prompt-manager\prompt_server.py"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_9
-)
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\Z-Python\AI\prompt-manager" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R\Z-Python\AI\prompt-manager"
-    set /a WARN_COUNT+=1
-)
-where pythonw >nul 2>&1
-if errorlevel 1 (
-    echo     [报错] 未在系统 PATH 中检测到 pythonw.exe，无法启动 Python 后台服务！
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_9
-)
-start "" /d "%USERPROFILE%\Desktop\Hotkey-R\Z-Python\AI\prompt-manager" pythonw "prompt_server.py"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 prompt_server" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_9
+:: 7. pinned_cluster_server (1200ms)
+call :LAUNCH_PY 7 1200 "pinned_cluster_server" "%BASE_DIR%\Z-Modules" "pinned_cluster_server.py"
 
-:: 10. 启动 Hotkey-R (异步启动后继续)
-echo [10/11] 正在启动 Hotkey-R [异步启动后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\Hotkey-R.ahk" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\Hotkey-R.ahk"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_10
-)
-if not exist "%USERPROFILE%\Desktop\Hotkey-R" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R"
-    set /a WARN_COUNT+=1
-)
-start "" /d "%USERPROFILE%\Desktop\Hotkey-R" "%USERPROFILE%\Desktop\Hotkey-R\Hotkey-R.ahk"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 Hotkey-R" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_10
+:: 8. window_list_server (1400ms)
+call :LAUNCH_PY 8 1400 "window_list_server" "%BASE_DIR%\Z-Modules" "window_list_server.py"
 
-:: 11. 启动 run (异步启动后继续)
-echo [11/11] 正在启动 run [异步启动后继续] ...
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\image\Google-Lens\run.vbs" (
-    echo     [报错] 未找到目标文件: "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\image\Google-Lens\run.vbs"
-    set /a ERR_COUNT+=1
-    goto :STEP_DONE_11
-)
-if not exist "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\image\Google-Lens" (
-    echo     [警告] 工作目录不存在，将使用默认目录: "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\image\Google-Lens"
-    set /a WARN_COUNT+=1
-)
-start "" /d "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\image\Google-Lens" "%USERPROFILE%\Desktop\Hotkey-R\English-Learning\image\Google-Lens\run.vbs"
-if errorlevel 1 (
-    echo     [报错] 任务 "启动 run" 启动或执行异常，返回错误码 ^(ErrorLevel^): %errorlevel%
-    set /a ERR_COUNT+=1
-) else (
-    set /a OK_COUNT+=1
-)
-:STEP_DONE_11
+:: 9. prompt_server (1600ms)
+call :LAUNCH_PY 9 1600 "prompt_server" "%BASE_DIR%\Z-Python\AI\prompt-manager" "prompt_server.py"
 
-echo ========================================================
-echo 执行汇总: 成功 %OK_COUNT%/11 项 ^| 报错 %ERR_COUNT% 项 ^| 警告 %WARN_COUNT% 项
+:: 10. Hotkey-R (1800ms)
+call :LAUNCH_AHK 10 1800 "Hotkey-R" "%BASE_DIR%" "%BASE_DIR%\Hotkey-R.ahk"
+
+:: 11. Google-Lens run.vbs (2000ms)
+call :LAUNCH_VBS 11 2000 "Google-Lens run.vbs" "%BASE_DIR%\English-Learning\image\Google-Lens" "%BASE_DIR%\English-Learning\image\Google-Lens\run.vbs"
+
+:: Clean up temporary sleep helper
+if exist "%SLEEP_VBS%" del /f /q "%SLEEP_VBS%" >nul 2>&1
+
+echo ============================================================================
+echo   Summary: Succeeded %OK_COUNT%/11 ^| Errors %ERR_COUNT% ^| Warnings %WARN_COUNT%
 if %ERR_COUNT% gtr 0 (
-    echo [异常提示] 以上列表中有 %ERR_COUNT% 项出现报错，请检查上方 [报错] 信息！
+    echo   [ALERT] %ERR_COUNT% task(s) encountered errors. Check [ERROR] logs above.
 )
-echo ========================================================
-echo 终端已保持打开（不自动关闭、无倒计时），上方已保留完整运行与报错日志。
-echo 如需关闭窗口，请直接点击右上角 × 或按任意键退出...
+echo ============================================================================
+echo   Console kept open with full execution log.
+echo   Click the top-right X or press any key to exit...
 pause >nul
+exit /b
+
+:: ==============================================================================
+:: Helper Subroutines
+:: ==============================================================================
+
+:SLEEP_MS
+set "WAIT_MS=%~1"
+if exist "%SLEEP_VBS%" (
+    cscript.exe //nologo "%SLEEP_VBS%" %WAIT_MS% >nul 2>&1
+    if not errorlevel 1 goto :eof
+)
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Sleep -Milliseconds %WAIT_MS%" >nul 2>&1
+goto :eof
+
+:LAUNCH_VBS
+set "STEP_NUM=%~1"
+set "DELAY_MS=%~2"
+set "TASK_NAME=%~3"
+set "WORK_DIR=%~4"
+set "TARGET_FILE=%~5"
+
+if %DELAY_MS% gtr 0 call :SLEEP_MS %DELAY_MS%
+echo [%STEP_NUM%/11] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
+
+if not exist "%TARGET_FILE%" (
+    echo     [ERROR] Target file not found: "%TARGET_FILE%"
+    set /a ERR_COUNT+=1
+    goto :eof
+)
+if not exist "%WORK_DIR%" (
+    echo     [WARN] Working directory missing, using fallback: "%BASE_DIR%"
+    set /a WARN_COUNT+=1
+    set "WORK_DIR=%BASE_DIR%"
+)
+start "" /d "%WORK_DIR%" wscript.exe //nologo "%TARGET_FILE%"
+set "LAST_ERR=%errorlevel%"
+if not "%LAST_ERR%"=="0" (
+    echo     [ERROR] Failed to launch "%TASK_NAME%" ^(ErrorLevel: %LAST_ERR%^)
+    set /a ERR_COUNT+=1
+) else (
+    set /a OK_COUNT+=1
+)
+goto :eof
+
+:LAUNCH_BAT
+set "STEP_NUM=%~1"
+set "DELAY_MS=%~2"
+set "TASK_NAME=%~3"
+set "WORK_DIR=%~4"
+set "TARGET_FILE=%~5"
+
+if %DELAY_MS% gtr 0 call :SLEEP_MS %DELAY_MS%
+echo [%STEP_NUM%/11] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
+
+if not exist "%TARGET_FILE%" (
+    echo     [ERROR] Target file not found: "%TARGET_FILE%"
+    set /a ERR_COUNT+=1
+    goto :eof
+)
+if not exist "%WORK_DIR%" (
+    echo     [WARN] Working directory missing, using fallback: "%BASE_DIR%"
+    set /a WARN_COUNT+=1
+    set "WORK_DIR=%BASE_DIR%"
+)
+start "" /min /d "%WORK_DIR%" cmd.exe /c ""%TARGET_FILE%""
+set "LAST_ERR=%errorlevel%"
+if not "%LAST_ERR%"=="0" (
+    echo     [ERROR] Failed to launch "%TASK_NAME%" ^(ErrorLevel: %LAST_ERR%^)
+    set /a ERR_COUNT+=1
+) else (
+    set /a OK_COUNT+=1
+)
+goto :eof
+
+:LAUNCH_PY
+set "STEP_NUM=%~1"
+set "DELAY_MS=%~2"
+set "TASK_NAME=%~3"
+set "WORK_DIR=%~4"
+set "SCRIPT_NAME=%~5"
+set "TARGET_FILE=%WORK_DIR%\%SCRIPT_NAME%"
+
+if %DELAY_MS% gtr 0 call :SLEEP_MS %DELAY_MS%
+echo [%STEP_NUM%/11] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
+
+if not exist "%TARGET_FILE%" (
+    echo     [ERROR] Target script not found: "%TARGET_FILE%"
+    set /a ERR_COUNT+=1
+    goto :eof
+)
+if not exist "%WORK_DIR%" (
+    echo     [WARN] Working directory missing, using fallback: "%BASE_DIR%"
+    set /a WARN_COUNT+=1
+    set "WORK_DIR=%BASE_DIR%"
+)
+
+set "PYW_EXE="
+if exist "%WORK_DIR%\venv\Scripts\pythonw.exe" set "PYW_EXE=%WORK_DIR%\venv\Scripts\pythonw.exe"
+if not defined PYW_EXE if exist "%BASE_DIR%\venv\Scripts\pythonw.exe" set "PYW_EXE=%BASE_DIR%\venv\Scripts\pythonw.exe"
+if not defined PYW_EXE if exist "%BASE_DIR%\.venv\Scripts\pythonw.exe" set "PYW_EXE=%BASE_DIR%\.venv\Scripts\pythonw.exe"
+if not defined PYW_EXE if defined GLOBAL_PYW set "PYW_EXE=%GLOBAL_PYW%"
+
+if not defined PYW_EXE (
+    echo     [ERROR] pythonw.exe not found in venv or system PATH. Cannot start "%SCRIPT_NAME%".
+    set /a ERR_COUNT+=1
+    goto :eof
+)
+
+start "" /d "%WORK_DIR%" "%PYW_EXE%" "%SCRIPT_NAME%"
+set "LAST_ERR=%errorlevel%"
+if not "%LAST_ERR%"=="0" (
+    echo     [ERROR] Failed to launch "%TASK_NAME%" ^(ErrorLevel: %LAST_ERR%^)
+    set /a ERR_COUNT+=1
+) else (
+    set /a OK_COUNT+=1
+)
+goto :eof
+
+:LAUNCH_AHK
+set "STEP_NUM=%~1"
+set "DELAY_MS=%~2"
+set "TASK_NAME=%~3"
+set "WORK_DIR=%~4"
+set "TARGET_FILE=%~5"
+
+if %DELAY_MS% gtr 0 call :SLEEP_MS %DELAY_MS%
+echo [%STEP_NUM%/11] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
+
+if not exist "%TARGET_FILE%" (
+    echo     [ERROR] Target script not found: "%TARGET_FILE%"
+    set /a ERR_COUNT+=1
+    goto :eof
+)
+if not exist "%WORK_DIR%" (
+    echo     [WARN] Working directory missing, using fallback: "%BASE_DIR%"
+    set /a WARN_COUNT+=1
+    set "WORK_DIR=%BASE_DIR%"
+)
+start "" /d "%WORK_DIR%" "%TARGET_FILE%"
+set "LAST_ERR=%errorlevel%"
+if not "%LAST_ERR%"=="0" (
+    echo     [ERROR] Failed to launch "%TASK_NAME%" ^(ErrorLevel: %LAST_ERR%^)
+    set /a ERR_COUNT+=1
+) else (
+    set /a OK_COUNT+=1
+)
+goto :eof
