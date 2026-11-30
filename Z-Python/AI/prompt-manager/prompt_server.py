@@ -62,6 +62,8 @@ kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWS
 kernel32.CreateMutexW.restype = wintypes.HANDLE
 kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
 kernel32.CloseHandle.restype = wintypes.BOOL
+kernel32.GetCurrentThreadId.argtypes = []
+kernel32.GetCurrentThreadId.restype = wintypes.DWORD
 
 user32.MonitorFromPoint.argtypes = [wintypes.POINT, wintypes.DWORD]
 user32.MonitorFromPoint.restype = wintypes.HMONITOR
@@ -73,10 +75,46 @@ user32.GetAsyncKeyState.argtypes = [ctypes.c_int]
 user32.GetAsyncKeyState.restype = ctypes.c_short
 user32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.UINT]
 user32.SetWindowPos.restype = wintypes.BOOL
+user32.IsWindow.argtypes = [wintypes.HWND]
+user32.IsWindow.restype = wintypes.BOOL
+user32.IsIconic.argtypes = [wintypes.HWND]
+user32.IsIconic.restype = wintypes.BOOL
+user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+user32.ShowWindow.restype = wintypes.BOOL
+user32.GetForegroundWindow.argtypes = []
+user32.GetForegroundWindow.restype = wintypes.HWND
+user32.GetWindowThreadProcessId.argtypes = [wintypes.HWND, ctypes.POINTER(wintypes.DWORD)]
+user32.GetWindowThreadProcessId.restype = wintypes.DWORD
+user32.AttachThreadInput.argtypes = [wintypes.DWORD, wintypes.DWORD, wintypes.BOOL]
+user32.AttachThreadInput.restype = wintypes.BOOL
+user32.BringWindowToTop.argtypes = [wintypes.HWND]
+user32.BringWindowToTop.restype = wintypes.BOOL
+user32.SetForegroundWindow.argtypes = [wintypes.HWND]
+user32.SetForegroundWindow.restype = wintypes.BOOL
 user32.RegisterWindowMessageW.argtypes = [wintypes.LPCWSTR]
 user32.RegisterWindowMessageW.restype = wintypes.UINT
 user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
 user32.PostMessageW.restype = wintypes.BOOL
+
+
+def activate_window_force(hwnd: int):
+    if not hwnd or not user32.IsWindow(hwnd):
+        return
+    if user32.IsIconic(hwnd):
+        user32.ShowWindow(hwnd, 9)
+
+    cur_thread = kernel32.GetCurrentThreadId()
+    fg_hwnd = user32.GetForegroundWindow()
+    fg_thread = user32.GetWindowThreadProcessId(fg_hwnd, None) if fg_hwnd else 0
+
+    if fg_thread and fg_thread != cur_thread:
+        user32.AttachThreadInput(cur_thread, fg_thread, True)
+
+    user32.BringWindowToTop(hwnd)
+    user32.SetForegroundWindow(hwnd)
+
+    if fg_thread and fg_thread != cur_thread:
+        user32.AttachThreadInput(cur_thread, fg_thread, False)
 
 WM_RAYMOND_PROMPT_PASTE = user32.RegisterWindowMessageW(AHK_PASTE_MSG_NAME)
 g_mutex = None
@@ -178,6 +216,7 @@ if hasattr(Qt, "WindowType"):
     TRAY_TRIGGER = QSystemTrayIcon.ActivationReason.Trigger
     ORIENT_HORIZONTAL = Qt.Orientation.Horizontal
     USER_ROLE = Qt.ItemDataRole.UserRole
+    NO_FOCUS = Qt.FocusPolicy.NoFocus
 else:
     FLAG_POPUP = Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
     WA_TRANSLUCENT = Qt.WA_TranslucentBackground
@@ -211,6 +250,7 @@ else:
     TRAY_TRIGGER = QSystemTrayIcon.Trigger
     ORIENT_HORIZONTAL = Qt.Horizontal
     USER_ROLE = Qt.UserRole
+    NO_FOCUS = Qt.NoFocus
 
 # Unified Font: Microsoft YaHei UI
 FONT_STYLE_BASE = 'font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif;'
@@ -545,6 +585,7 @@ class PromptRowWidget(QWidget):
         # Pin Toggle Button
         self.pin_btn = QPushButton("PIN" if self.is_pinned else "\u25cb", self)
         self.pin_btn.setFixedSize(32, 24)
+        self.pin_btn.setFocusPolicy(NO_FOCUS)
         self.pin_btn.setCursor(CURSOR_POINTER)
         self.pin_btn.setToolTip("Unpin Prompt" if self.is_pinned else "Pin Prompt to Top")
         self.pin_btn.setFont(make_ui_font(7.3 if self.is_pinned else 9.5, bold=True))
@@ -554,6 +595,7 @@ class PromptRowWidget(QWidget):
         # Edit Button
         self.edit_btn = QPushButton("\u270e", self)
         self.edit_btn.setFixedSize(26, 26)
+        self.edit_btn.setFocusPolicy(NO_FOCUS)
         self.edit_btn.setCursor(CURSOR_POINTER)
         self.edit_btn.setToolTip("Edit Prompt")
         self.edit_btn.setFont(make_ui_font(10.5, bold=True))
@@ -563,6 +605,7 @@ class PromptRowWidget(QWidget):
         # Instant Confirm / Paste Button
         self.paste_btn = QPushButton("\u21b5", self)
         self.paste_btn.setFixedSize(28, 26)
+        self.paste_btn.setFocusPolicy(NO_FOCUS)
         self.paste_btn.setCursor(CURSOR_POINTER)
         self.paste_btn.setToolTip("Insert / Copy Prompt (Space / Enter)")
         self.paste_btn.setFont(make_ui_font(11.5, bold=True))
@@ -715,6 +758,7 @@ class PromptManagerPopup(QWidget):
 
     def __init__(self):
         super().__init__()
+        self.setWindowTitle("prompt_server - Prompt Manager")
         self.setWindowFlags(FLAG_POPUP)
         self.setAttribute(WA_TRANSLUCENT)
         self.setMouseTracking(True)
@@ -815,11 +859,13 @@ class PromptManagerPopup(QWidget):
 
         self.category_combo = QComboBox(self.header_bar)
         self.category_combo.setFont(make_ui_font(8, bold=False))
+        self.category_combo.setFocusPolicy(NO_FOCUS)
         self.category_combo.setCursor(CURSOR_POINTER)
         self.category_combo.currentIndexChanged.connect(self.on_category_changed)
         self._hook_combo_popup_activity(self.category_combo)
 
         self.setting_btn = QPushButton("setting", self.header_bar)
+        self.setting_btn.setFocusPolicy(NO_FOCUS)
         self.setting_btn.setCursor(CURSOR_POINTER)
         self.setting_btn.setToolTip("Setting (\u900f\u660e\u5ea6\u8c03\u8282)")
         self.setting_btn.setFont(make_ui_font(8, bold=True))
@@ -967,24 +1013,28 @@ class PromptManagerPopup(QWidget):
         footer.setSpacing(6)
 
         self.import_btn = QPushButton("+ Import .md", self.card)
+        self.import_btn.setFocusPolicy(NO_FOCUS)
         self.import_btn.setCursor(CURSOR_POINTER)
         self.import_btn.setToolTip("Import Markdown files from File Explorer (Default: Desktop)")
         self.import_btn.setFont(make_ui_font(8, bold=True))
         self.import_btn.clicked.connect(self.import_markdown_from_explorer)
 
         self.new_btn = QPushButton("+ New", self.card)
+        self.new_btn.setFocusPolicy(NO_FOCUS)
         self.new_btn.setCursor(CURSOR_POINTER)
         self.new_btn.setToolTip("Create a new Markdown prompt")
         self.new_btn.setFont(make_ui_font(8, bold=True))
         self.new_btn.clicked.connect(self.open_new_prompt_editor)
 
         self.open_dir_btn = QPushButton("Folder", self.card)
+        self.open_dir_btn.setFocusPolicy(NO_FOCUS)
         self.open_dir_btn.setCursor(CURSOR_POINTER)
         self.open_dir_btn.setToolTip("Open prompt/ directory in Explorer")
         self.open_dir_btn.setFont(make_ui_font(8, bold=True))
         self.open_dir_btn.clicked.connect(self.open_prompt_folder)
 
         self.confirm_btn = QPushButton("Paste (Enter)", self.card)
+        self.confirm_btn.setFocusPolicy(NO_FOCUS)
         self.confirm_btn.setCursor(CURSOR_POINTER)
         self.confirm_btn.setToolTip("Confirm and paste selected prompt (Space / Enter)")
         self.confirm_btn.setFont(make_ui_font(8, bold=True))
@@ -1536,12 +1586,14 @@ class PromptManagerPopup(QWidget):
 
         self.show()
         self.raise_()
+        activate_window_force(int(self.winId()))
         self.activateWindow()
 
         # Default focus is in the prompt list
         if self.list_widget.count() > 0:
             self.list_widget.setCurrentRow(0)
         self.list_widget.setFocus()
+        QTimer.singleShot(0, self.list_widget.setFocus)
 
         self.reset_inactivity_timer()
         self.outside_click_timer.start()
@@ -2039,6 +2091,10 @@ class PromptManagerPopup(QWidget):
                         return True
                     return super().eventFilter(obj, event)
 
+                # 1.5 Let open category dropdown handle navigation normally
+                if self._is_dropdown_open():
+                    return super().eventFilter(obj, event)
+
                 # 2. Escape handling
                 if key == KEY_ESC:
                     if self.search_input.text():
@@ -2056,6 +2112,8 @@ class PromptManagerPopup(QWidget):
 
                 # 4. Left / Right arrows switch categories
                 if key in (KEY_LEFT, KEY_RIGHT) and not has_ctrl_or_alt:
+                    if obj is self.opacity_slider:
+                        return super().eventFilter(obj, event)
                     if obj is not self.search_input or self.search_input.text() == "":
                         self.switch_category_by_step(-1 if key == KEY_LEFT else 1)
                         return True
@@ -2066,24 +2124,18 @@ class PromptManagerPopup(QWidget):
                     if cnt > 0:
                         if obj is self.search_input:
                             self.list_widget.setFocus()
-                            cur = self.list_widget.currentRow()
-                            if cur < 0:
-                                self.list_widget.setCurrentRow(0)
-                            elif key == KEY_DOWN and cur + 1 < cnt:
-                                self.list_widget.setCurrentRow(cur + 1)
-                            elif key == KEY_UP and cur - 1 >= 0:
-                                self.list_widget.setCurrentRow(cur - 1)
-                            return True
+                        cur = self.list_widget.currentRow()
+                        if cur < 0:
+                            nxt = 0 if key == KEY_DOWN else cnt - 1
+                        elif key == KEY_DOWN:
+                            nxt = (cur + 1) % cnt
                         else:
-                            cur = self.list_widget.currentRow()
-                            if cur < 0:
-                                nxt = 0
-                            elif key == KEY_DOWN:
-                                nxt = (cur + 1) % cnt
-                            else:
-                                nxt = (cur - 1) % cnt
-                            self.list_widget.setCurrentRow(nxt)
-                            return True
+                            nxt = (cur - 1) % cnt
+                        self.list_widget.setCurrentRow(nxt)
+                        item = self.list_widget.item(nxt)
+                        if item:
+                            self.list_widget.scrollToItem(item)
+                        return True
 
                 # 6. Space & Enter confirm when list is focused; Enter also confirms in search box
                 if key in (KEY_RETURN, KEY_ENTER) and not has_ctrl_or_alt:

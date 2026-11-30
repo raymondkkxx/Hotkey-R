@@ -179,40 +179,49 @@ $`;:: {
 }
 
 ; ==============================================================================
+;           【单引号 (') / 等号 (=) / 左方括号 ([) 智能长短按共享调度】
+; ==============================================================================
+
+HandleLongPressKey(vk, holdMs, onLongPress) {
+    global g_IsScriptPaused
+    static heldKeys := Map()
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        Send("{Blind}{" . vk . "}")
+        return
+    }
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
+        Send("{Blind}{" . vk . "}")
+        return
+    }
+
+    if (heldKeys.Get(vk, false))
+        return
+
+    heldKeys[vk] := true
+    try {
+        if KeyWait(vk, "T" . (holdMs / 1000.0)) {
+            Send("{Blind}{" . vk . "}")
+        } else {
+            onLongPress()
+            KeyWait(vk)
+        }
+    } finally {
+        heldKeys[vk] := false
+    }
+}
+
+; ==============================================================================
 ;           【单引号 (') 智能长短按调度：短按输出单引号，长按极速切换输入法】
 ; ==============================================================================
 
 $vkDE::HandleApostropheKey()
 
 HandleApostropheKey(*) {
-    global APOSTROPHE_LONG_PRESS_MS, g_IsScriptPaused
-    static isApostropheHeld := false
-
-    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
-        Send("{Blind}{vkDE}")
-        return
-    }
-
-    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
-        Send("{Blind}{vkDE}")
-        return
-    }
-
-    if (isApostropheHeld)
-        return
-
-    isApostropheHeld := true
-    try {
-        holdMs := IsSet(APOSTROPHE_LONG_PRESS_MS) ? APOSTROPHE_LONG_PRESS_MS : 240
-        if KeyWait("vkDE", "T" . (holdMs / 1000.0)) {
-            Send("{Blind}{vkDE}")
-        } else {
-            SysUtils.SwitchInputMethod()
-            KeyWait("vkDE")
-        }
-    } finally {
-        isApostropheHeld := false
-    }
+    global APOSTROPHE_LONG_PRESS_MS
+    holdMs := IsSet(APOSTROPHE_LONG_PRESS_MS) ? APOSTROPHE_LONG_PRESS_MS : 240
+    HandleLongPressKey("vkDE", holdMs, () => SysUtils.SwitchInputMethod(true))
 }
 
 ; ==============================================================================
@@ -222,34 +231,21 @@ HandleApostropheKey(*) {
 $vkBB::HandleEqualKey()
 
 HandleEqualKey(*) {
-    global EQUAL_LONG_PRESS_MS, g_IsScriptPaused
-    static isEqualHeld := false
+    global EQUAL_LONG_PRESS_MS
+    holdMs := IsSet(EQUAL_LONG_PRESS_MS) ? EQUAL_LONG_PRESS_MS : 240
+    HandleLongPressKey("vkBB", holdMs, () => SysUtils.SwitchInputMethod(true))
+}
 
-    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
-        Send("{Blind}{vkBB}")
-        return
-    }
+; ==============================================================================
+;           【左方括号 ([) 智能长短按调度：短按输出 [，长按展示提示词面板】
+; ==============================================================================
 
-    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")) {
-        Send("{Blind}{vkBB}")
-        return
-    }
+$vkDB::HandleLBracketKey()
 
-    if (isEqualHeld)
-        return
-
-    isEqualHeld := true
-    try {
-        holdMs := IsSet(EQUAL_LONG_PRESS_MS) ? EQUAL_LONG_PRESS_MS : 240
-        if KeyWait("vkBB", "T" . (holdMs / 1000.0)) {
-            Send("{Blind}{vkBB}")
-        } else {
-            SysUtils.SwitchInputMethod()
-            KeyWait("vkBB")
-        }
-    } finally {
-        isEqualHeld := false
-    }
+HandleLBracketKey(*) {
+    global LBRACKET_LONG_PRESS_MS
+    holdMs := IsSet(LBRACKET_LONG_PRESS_MS) ? LBRACKET_LONG_PRESS_MS : 240
+    HandleLongPressKey("vkDB", holdMs, () => PromptManager.Show())
 }
 
 ; ==============================================================================

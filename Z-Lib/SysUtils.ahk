@@ -556,7 +556,7 @@ class SysUtils {
     ;     【输入法极速切换引擎 (WM_INPUTLANGCHANGEREQUEST 优先 + Win+Space 兜底)】
     ; ==============================================================================
 
-    static SwitchInputMethod() {
+    static SwitchInputMethod(playSound := false) {
         static isSwitching := false
         if (isSwitching)
             return
@@ -637,6 +637,8 @@ class SysUtils {
                 textColor: "#15803D",
                 borderColor: "#BBF7D0"
             }
+            if (playSound)
+                toastOpts.sound := "ding"
             caretX := 0, caretY := 0, caretW := 0, caretH := 0
             if this.GetCaretScreenRect(&caretX, &caretY, &caretW, &caretH) {
                 toastOpts.anchor := "caret"
@@ -820,6 +822,16 @@ class SysUtils {
             cH := Integer(this.GetToastOption(options, "caretHeight", 0))
             if (cH > 0)
                 payload .= ', "caretHeight": ' . cH
+        }
+        if (this.HasToastOption(options, "sound")) {
+            sndVal := this.GetToastOption(options, "sound", "")
+            if (sndVal is Integer && sndVal == 1) {
+                payload .= ', "sound": "ding"'
+            } else {
+                sndName := Trim(String(sndVal))
+                if (sndName != "" && sndName != "0" && StrLower(sndName) != "false" && StrLower(sndName) != "none")
+                    payload .= ', "sound": "' . HttpHelper.EscapeJson(sndName) . '"'
+            }
         }
 
         payload .= '}'
@@ -1027,7 +1039,7 @@ SafeGetClipboard(maxAttempts := 6, delayMs := 35) => SysUtils.SafeGetClipboard(m
 SafeSetClipboard(val, maxAttempts := 6, delayMs := 35) => SysUtils.SafeSetClipboard(val, maxAttempts, delayMs)
 UriEncode(str) => SysUtils.UriEncode(str)
 BringToTop(hwnd) => SysUtils.BringToTop(hwnd)
-SwitchInputMethod() => SysUtils.SwitchInputMethod()
+SwitchInputMethod(playSound := false) => SysUtils.SwitchInputMethod(playSound)
 SmartRun(Path) => SysUtils.SmartRun(Path)
 ShowTip(text, duration := 1500, options := "") => SysUtils.ShowTip(text, duration, options)
 GetAhkExe() => SysUtils.GetAhkExe()

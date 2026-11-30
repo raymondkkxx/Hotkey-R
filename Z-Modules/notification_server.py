@@ -9,9 +9,14 @@ import os
 import sys
 import re
 import json
+import math
 import time
+import wave
 import socket
+import struct
 import atexit
+import tempfile
+import winsound
 import subprocess
 import threading
 from pathlib import Path
@@ -168,11 +173,120 @@ def resolve_notification_icon() -> QIcon:
     return QIcon(pm)
 
 # ------------------------------------------------------------------------------
-# 3. Modern White-Card Toast with Optional Per-Call Style Overrides
+# 3. Crisp Notification Sound Synthesizer & Non-Blocking Player
+# ------------------------------------------------------------------------------
+class SoundPlayer:
+    WAV_PATH = Path(tempfile.gettempdir()) / "hotkey_r_notification_ding_v3.wav"
+    _lock = threading.Lock()
+
+    @staticmethod
+    def parse_sound_name(raw_sound) -> str:
+        if isinstance(raw_sound, bool):
+            return "ding" if raw_sound else ""
+        if raw_sound is None:
+            return ""
+        name = str(raw_sound).strip().lower()
+        if name in ("", "none", "false", "0"):
+            return ""
+        if name in ("true", "1", "default"):
+            return "ding"
+        return name
+
+    @staticmethod
+    def _synthesize_ding_pcm(sample_rate: int = 44100, duration: float = 0.36) -> bytes:
+        total_samples = int(sample_rate * duration)
+        attack_samples = max(1, int(sample_rate * 0.0022))
+        tail_samples = max(1, int(sample_rate * 0.035))
+        f0 = 1318.51  # E6: crisp, clear, pleasant iOS-style celesta/glass chime
+        two_pi = 2.0 * math.pi
+
+        left_buf = [0.0] * total_samples
+        right_buf = [0.0] * total_samples
+
+        for i in range(total_samples):
+            t = i / sample_rate
+
+            # Smooth raised-cosine strike prevents digital click while keeping crisp attack
+            att = 0.5 * (1.0 - math.cos(math.pi * i / attack_samples)) if i < attack_samples else 1.0
+            tail = 0.5 * (1.0 + math.cos(math.pi * (i - (total_samples - tail_samples)) / tail_samples)) if i >= total_samples - tail_samples else 1.0
+            win = att * tail
+
+            # Dual-stage amplitude envelope: snappy percussive hit + silky crystal tail
+            amp_env = (0.52 * math.exp(-26.0 * t) + 0.48 * math.exp(-9.5 * t)) * win
+
+            # FM modulation index sweeps down rapidly: bright glassy strike -> pure warm ring
+            fm_idx_2 = 1.65 * math.exp(-48.0 * t)
+            fm_idx_1 = 0.55 * math.exp(-28.0 * t)
+
+            # Soft woody/felt mallet body at sub-octave (eliminates harsh electronic beep feel)
+            mallet_body = 0.22 * math.exp(-55.0 * t) * math.sin(two_pi * (f0 * 0.5) * t)
+
+            # Subtle stereo detune (±0.6 Hz) for Apple-like spatial richness
+            f_l = f0 - 0.6
+            f_r = f0 + 0.6
+            mod_l = fm_idx_2 * math.sin(two_pi * (f_l * 2.0) * t) + fm_idx_1 * math.sin(two_pi * f_l * t)
+            mod_r = fm_idx_2 * math.sin(two_pi * (f_r * 2.0) * t) + fm_idx_1 * math.sin(two_pi * f_r * t)
+
+            core_l = 0.78 * math.sin(two_pi * f_l * t + mod_l) + 0.16 * math.exp(-22.0 * t) * math.sin(two_pi * (f_l * 2.0) * t)
+            core_r = 0.78 * math.sin(two_pi * f_r * t + mod_r) + 0.16 * math.exp(-22.0 * t) * math.sin(two_pi * (f_r * 2.0) * t)
+
+            left_buf[i] = (core_l * amp_env) + (mallet_body * win)
+            right_buf[i] = (core_r * amp_env) + (mallet_body * win)
+
+        # Subtle stereo early-reflection ambience (11ms / 17ms)
+        d1 = int(sample_rate * 0.011)
+        d2 = int(sample_rate * 0.017)
+        frames = bytearray(total_samples * 4)
+        gain = 0.44 * 32767.0
+
+        for i in range(total_samples):
+            s_l = left_buf[i] + (0.14 * right_buf[i - d1] if i >= d1 else 0.0) + (0.08 * left_buf[i - d2] if i >= d2 else 0.0)
+            s_r = right_buf[i] + (0.14 * left_buf[i - d1] if i >= d1 else 0.0) + (0.08 * right_buf[i - d2] if i >= d2 else 0.0)
+            val_l = int(max(-32767, min(32767, s_l * gain)))
+            val_r = int(max(-32767, min(32767, s_r * gain)))
+            struct.pack_into("<hh", frames, i * 4, val_l, val_r)
+
+        return bytes(frames)
+
+    @classmethod
+    def ensure_ding_wav(cls) -> Path:
+        with cls._lock:
+            if cls.WAV_PATH.exists() and cls.WAV_PATH.stat().st_size > 44:
+                return cls.WAV_PATH
+            pcm_data = cls._synthesize_ding_pcm()
+            tmp_path = cls.WAV_PATH.with_suffix(".tmp")
+            with wave.open(str(tmp_path), "wb") as wf:
+                wf.setnchannels(2)
+                wf.setsampwidth(2)
+                wf.setframerate(44100)
+                wf.writeframes(pcm_data)
+            os.replace(tmp_path, cls.WAV_PATH)
+            return cls.WAV_PATH
+
+    @classmethod
+    def play(cls, sound_name: str = "ding"):
+        parsed = cls.parse_sound_name(sound_name)
+        if not parsed:
+            return
+        try:
+            wav_path = cls.ensure_ding_wav()
+            flags = winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT
+            winsound.PlaySound(str(wav_path), flags)
+        except Exception as e:
+            log(f"Sound playback failed ({parsed}): {e}")
+            try:
+                winsound.MessageBeep(winsound.MB_OK)
+            except Exception:
+                pass
+
+
+# ------------------------------------------------------------------------------
+# 4. Modern White-Card Toast with Optional Per-Call Style Overrides
 # ------------------------------------------------------------------------------
 class NotificationBridge(QtCore.QObject):
     show_toast_signal = Signal(dict)
     hide_toast_signal = Signal()
+    play_sound_signal = Signal(str)
 
 g_bridge = NotificationBridge()
 
@@ -214,6 +328,10 @@ class ModernWhiteToast(QWidget):
         self.hide_timer.timeout.connect(self.hide_toast)
 
     def show_toast(self, data: dict):
+        sound_name = SoundPlayer.parse_sound_name(data.get("sound"))
+        if sound_name:
+            SoundPlayer.play(sound_name)
+
         text = str(data.get("text", "")).strip()
         if not text:
             return
@@ -325,11 +443,13 @@ class NotificationTrayController:
         """)
 
         act_test = self.menu.addAction("🔔 测试通知气泡")
+        act_test_ding = self.menu.addAction("🔊 测试提示音 (叮)")
         act_reload = self.menu.addAction("🔄 重载通知中心")
         self.menu.addSeparator()
         act_exit = self.menu.addAction("❌ 退出通知中心")
 
         act_test.triggered.connect(self.test_toast)
+        act_test_ding.triggered.connect(self.test_ding)
         act_reload.triggered.connect(self.reload_service)
         act_exit.triggered.connect(self.exit_service)
 
@@ -346,6 +466,14 @@ class NotificationTrayController:
             "text": "✅ Raymond 独立通知中心 (127.0.0.1:15057) 运行正常！",
             "duration": 1800,
             "type": "info"
+        })
+
+    def test_ding(self):
+        self.toast.show_toast({
+            "text": "🔔 提示音测试 (叮)",
+            "duration": 1400,
+            "type": "info",
+            "sound": "ding"
         })
 
     def reload_service(self):
@@ -367,7 +495,7 @@ class NotificationTrayController:
 
 
 # ------------------------------------------------------------------------------
-# 4. Local HTTP Control Server (127.0.0.1:15057)
+# 5. Local HTTP Control Server (127.0.0.1:15057)
 # ------------------------------------------------------------------------------
 class NotificationHandler(BaseHTTPRequestHandler):
     def log_message(self, format, *args):
@@ -398,6 +526,17 @@ class NotificationHandler(BaseHTTPRequestHandler):
             except Exception as e:
                 log(f"Invalid toast json: {e}")
             self._send_ok("OK")
+        elif self.path == "/sound":
+            sound_name = "ding"
+            try:
+                data = json.loads(raw) if raw.strip() else {}
+                if isinstance(data, dict):
+                    parsed = SoundPlayer.parse_sound_name(data.get("sound", "ding"))
+                    sound_name = parsed or "ding"
+            except Exception as e:
+                log(f"Invalid sound json: {e}")
+            g_bridge.play_sound_signal.emit(sound_name)
+            self._send_ok("OK")
         elif self.path == "/hide_toast":
             g_bridge.hide_toast_signal.emit()
             self._send_ok("OK")
@@ -411,6 +550,11 @@ def run_http_server():
 
 
 def main():
+    try:
+        SoundPlayer.ensure_ding_wav()
+    except Exception as e:
+        log(f"Failed to prebuild ding wav: {e}")
+
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
     app.setWindowIcon(resolve_notification_icon())
@@ -418,6 +562,7 @@ def main():
     toast = ModernWhiteToast()
     g_bridge.show_toast_signal.connect(toast.show_toast)
     g_bridge.hide_toast_signal.connect(toast.hide_toast)
+    g_bridge.play_sound_signal.connect(SoundPlayer.play)
 
     tray_ctrl = NotificationTrayController(app, toast)
 

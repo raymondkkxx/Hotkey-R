@@ -56,6 +56,7 @@ class PromptManager {
         endpoint := openSetting ? "/setting" : "/show"
         payload := '{"x": ' . mX . ', "y": ' . mY . ', "target_hwnd": ' . this.lastTargetHwnd . '}'
 
+        DllCall("User32\AllowSetForegroundWindow", "Int", -1)
         res := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 200)
         if (res != "" && InStr(res, "OK"))
             return

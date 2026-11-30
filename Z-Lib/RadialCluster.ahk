@@ -12,6 +12,8 @@ class RadialCluster {
     static BG_CORNER_RADIUS        := 16        ; 四周圆角半径 (逻辑 px，随 DPI 缩放)
     static FULL_DISPLAY_DURATION   := 4000      ; 全量呼出 / 拖拽松手 / 短击空白处统一重置周期 (ms)
     static BRIEF_DISPLAY_DURATION  := 2500      ; 划词 / 图片模式展示时长 (ms)
+    static BLANK_DBLCLICK_MAX_MS   := 450       ; 空白处快速双击最大时间间隔 (ms)
+    static BLANK_DBLCLICK_MAX_DIST := 10        ; 空白处快速双击允许的最大位移 (逻辑 px，随 DPI 缩放)
 
     static gui           := ""
     static items         := Map()
@@ -28,6 +30,9 @@ class RadialCluster {
     static canvasY       := 0
     static hideTimerFn   := ""
     static itemTimers    := Map()
+    static lastBlankClickTime := 0
+    static lastBlankClickX    := 0
+    static lastBlankClickY    := 0
 
     class Item {
         __New(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -184,6 +189,13 @@ class RadialCluster {
             "undo", true
         )
         return keepAliveMap.Has(id)
+    }
+
+    ; --- 重置空白处双击追踪状态 ---
+    static ResetBlankClickState() {
+        this.lastBlankClickTime := 0
+        this.lastBlankClickX    := 0
+        this.lastBlankClickY    := 0
     }
 
     ; --- 取消所有单独图标定时器 ---
@@ -605,6 +617,7 @@ class RadialCluster {
         g_FloatingGuisActive := true
         this.isDragging      := false
         this.currentMode     := "full"
+        this.ResetBlankClickState()
         this.ClearItemTimers()
 
         SysUtils.CalcSafeAnchor()
@@ -643,6 +656,7 @@ class RadialCluster {
         g_FloatingGuisActive := true
         this.isDragging      := false
         this.currentMode     := "image"
+        this.ResetBlankClickState()
         this.ClearItemTimers()
 
         SysUtils.CalcSafeAnchor()
@@ -675,6 +689,7 @@ class RadialCluster {
         global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
         g_FloatingGuisActive := true
         this.currentMode     := "item"
+        this.ResetBlankClickState()
 
         SysUtils.CalcSafeAnchor()
 
@@ -735,6 +750,7 @@ class RadialCluster {
         g_IsPromptGuiVisible := false
         this.isDragging := false
         this.currentMode := "none"
+        this.ResetBlankClickState()
         this.canvasW := 0
         this.canvasH := 0
 
@@ -846,14 +862,33 @@ class RadialCluster {
         return true
     }
 
-    ; --- 空白处左键：按住直接拖拽（松手急停、限制在当前显示器工作区内、不抢焦点、无额外视觉反馈、不记忆偏移）；短击不关闭并统一重置完整周期 ---
+    ; --- 空白处左键：按住直接拖拽（松手急停、限制在当前显示器工作区内、不抢焦点、无额外视觉反馈、不记忆偏移）；单击不关闭并重置完整周期，快速双击空白处直接隐藏 ---
     static HandleBlankLeftClickOrDrag() {
-        global g_FloatingGuisActive, g_AnchorX, g_AnchorY, g_PromptShowX, g_PromptShowY
+        global g_FloatingGuisActive, g_AnchorX, g_AnchorY, g_PromptShowX, g_PromptShowY, g_CurrentScale
         global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
         global g_DragStartX, g_DragStartY, g_DragStartTime, g_DragStartWin
 
         if (this.isDragging || !g_FloatingGuisActive || !this.gui)
             return
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&startMouseX, &startMouseY)
+
+        clickDownTime := A_TickCount
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        dblDist := Max(8, Round(this.BLANK_DBLCLICK_MAX_DIST * scale))
+        if (this.lastBlankClickTime > 0
+         && (clickDownTime - this.lastBlankClickTime) <= this.BLANK_DBLCLICK_MAX_MS
+         && Abs(startMouseX - this.lastBlankClickX) <= dblDist
+         && Abs(startMouseY - this.lastBlankClickY) <= dblDist) {
+            CoordMode("Mouse", oldCoord)
+            this.ResetBlankClickState()
+            this.HideAll()
+            KeyWait("LButton")
+            g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+            return
+        }
 
         this.isDragging := true
         g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
@@ -863,10 +898,6 @@ class RadialCluster {
         if (this.hideTimerFn != "") {
             SetTimer(this.hideTimerFn, 0)
         }
-
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&startMouseX, &startMouseY)
 
         startCanvasX := this.canvasX
         startCanvasY := this.canvasY
@@ -927,14 +958,23 @@ class RadialCluster {
 
             if (g_FloatingGuisActive && this.gui) {
                 if (hasMoved) {
+                    this.ResetBlankClickState()
                     ; 同步本次会话的锚点坐标（供保活图标或点击锁固定时保持当前位置；不记忆偏移，下次呼出重新定位）
                     g_AnchorX := this.canvasX + this.originX
                     g_AnchorY := this.canvasY + this.originY
                     g_PromptShowX := g_AnchorX
                     g_PromptShowY := g_AnchorY
+                } else if ((A_TickCount - clickDownTime) <= 300) {
+                    this.lastBlankClickTime := clickDownTime
+                    this.lastBlankClickX    := startMouseX
+                    this.lastBlankClickY    := startMouseY
+                } else {
+                    this.ResetBlankClickState()
                 }
                 ; 无论拖拽松手还是短击空白处，统一重置为一个完整显示周期 (4000ms)
                 this.ScheduleHide(this.FULL_DISPLAY_DURATION)
+            } else {
+                this.ResetBlankClickState()
             }
         }
     }
@@ -975,12 +1015,14 @@ $LButton:: {
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
     target := RadialCluster.GetHovered()
     if (target) {
+        RadialCluster.ResetBlankClickState()
         KeyWait("LButton")
         global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
         target.ExecuteAction()
     } else if (RadialCluster.IsMouseInPanel()) {
         RadialCluster.HandleBlankLeftClickOrDrag()
     } else {
+        RadialCluster.ResetBlankClickState()
         Send("{Blind}{LButton down}")
         KeyWait("LButton")
         Send("{Blind}{LButton up}")
@@ -989,6 +1031,7 @@ $LButton:: {
 
 $RButton:: {
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
+    RadialCluster.ResetBlankClickState()
     target := RadialCluster.GetHovered()
     if (target) {
         KeyWait("RButton")
