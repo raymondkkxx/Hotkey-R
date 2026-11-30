@@ -337,8 +337,41 @@ RunStartWithWindowsBat() {
         return
     }
 
+    ; Share the exact same 10-second exclusive lock file with f12_guard.exe
+    lockFile := A_Temp "\HotkeyR_StartWithWindows.lock"
+    nowTick := DllCall("Kernel32\GetTickCount64", "UInt64")
+    acquired := false
+
+    Loop 6 {
+        try {
+            f := FileOpen(lockFile, "rw -rwd", "UTF-8-RAW")
+            try {
+                content := Trim(f.Read(), " `t`r`n")
+                if (content != "" && IsInteger(content)) {
+                    lastTick := Integer(content)
+                    if (lastTick > 0 && nowTick >= lastTick && (nowTick - lastTick) < 10000) {
+                        return
+                    }
+                }
+                f.Length := 0
+                f.Pos := 0
+                f.Write(String(nowTick))
+                acquired := true
+                break
+            } finally {
+                f.Close()
+            }
+        } catch {
+            Sleep(15)
+        }
+    }
+
+    if (!acquired)
+        return
+
+    SplitPath(batPath, , &workDir)
     SysUtils.ShowTip("🚀 Launching start-with-windows.bat ...", -1500)
-    SysUtils.SmartRun(batPath)
+    Run('"' batPath '" --locked', workDir)
 }
 
 TriggerEnglishDictFromClipboard(*) {

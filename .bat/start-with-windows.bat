@@ -1,24 +1,65 @@
 @echo off
+@echo off
 chcp 65001 >nul
 title Quick-Start Workspace Components
 
+set "ARG_FLAG=%~1"
+
 :: ==============================================================================
-:: Auto-elevate to Administrator privileges (UAC Elevation)
+:: Auto-elevate to Administrator privileges (Flat goto avoids CMD parenthesis bugs)
 :: ==============================================================================
 net session >nul 2>&1
-if %errorlevel% neq 0 (
-    set "BAT_SELF=%~f0"
-    powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process -FilePath $env:BAT_SELF -Verb RunAs"
-    if errorlevel 1 (
-        echo [ERROR] Administrator privilege elevation was denied or failed. Please right-click and run as Administrator.
-        pause
-    )
-    exit /b
-)
+if %errorlevel% equ 0 goto :IS_ADMIN
 
+set "ELEVATE_VBS=%TEMP%\hk_elevate_%RANDOM%_%RANDOM%.vbs"
+> "%ELEVATE_VBS%" echo CreateObject("Shell.Application").ShellExecute "%~f0", "%ARG_FLAG%", "%~dp0", "runas", 1
+wscript.exe //nologo "%ELEVATE_VBS%"
+del /f /q "%ELEVATE_VBS%" >nul 2>&1
+exit /b
+
+:IS_ADMIN
 cd /d "%~dp0"
 
+:: ==============================================================================
+:: 10-Second Rate-Limit Guard (Shared across AHK, f12_guard.exe, and direct runs)
+:: ==============================================================================
+if /i "%ARG_FLAG%"=="--locked" goto :SKIP_LOCK_CHECK
+
+if exist "%~dp0f12_guard.exe" (
+    "%~dp0f12_guard.exe" --check-lock
+    if errorlevel 1 (
+        echo [INFO] start-with-windows.bat was already triggered within the last 10s. Skipping duplicate run.
+        exit /b 0
+    )
+    goto :SKIP_LOCK_CHECK
+)
+
+set "LOCK_FILE=%TEMP%\HotkeyR_StartWithWindows.lock"
+set "LOCK_VBS=%TEMP%\hk_lock_%RANDOM%_%RANDOM%.vbs"
+> "%LOCK_VBS%" echo Set fso = CreateObject("Scripting.FileSystemObject")
+>> "%LOCK_VBS%" echo lockPath = WScript.Arguments(0)
+>> "%LOCK_VBS%" echo If fso.FileExists(lockPath) Then
+>> "%LOCK_VBS%" echo     Set f = fso.GetFile(lockPath)
+>> "%LOCK_VBS%" echo     If Abs(DateDiff("s", f.DateLastModified, Now)) ^< 10 Then WScript.Quit 1
+>> "%LOCK_VBS%" echo End If
+>> "%LOCK_VBS%" echo Set ts = fso.CreateTextFile(lockPath, True)
+>> "%LOCK_VBS%" echo ts.Write "0"
+>> "%LOCK_VBS%" echo ts.Close
+>> "%LOCK_VBS%" echo WScript.Quit 0
+
+cscript.exe //nologo "%LOCK_VBS%" "%LOCK_FILE%"
+set "LOCK_BUSY=%errorlevel%"
+del /f /q "%LOCK_VBS%" >nul 2>&1
+if "%LOCK_BUSY%"=="1" (
+    echo [INFO] start-with-windows.bat was already triggered within the last 10s. Skipping duplicate run.
+    exit /b 0
+)
+
+:SKIP_LOCK_CHECK
+
+:: ==============================================================================
 :: Resolve Hotkey-R root directory dynamically (parent folder -> Desktop fallback)
+:: ==============================================================================
 set "BASE_DIR=%~dp0"
 if "%BASE_DIR:~-1%"=="\" set "BASE_DIR=%BASE_DIR:~0,-1%"
 if not exist "%BASE_DIR%\Hotkey-R.ahk" (
@@ -36,9 +77,17 @@ set /a OK_COUNT=0
 set /a ERR_COUNT=0
 set /a WARN_COUNT=0
 
-:: Create lightweight high-precision millisecond sleep helper (WSH)
-set "SLEEP_VBS=%TEMP%\qs_sleep_%RANDOM%_%RANDOM%.vbs"
-> "%SLEEP_VBS%" echo If WScript.Arguments.Count ^> 0 Then WScript.Sleep CLng(WScript.Arguments(0))
+:: Create silent WSH helper for millisecond sleep and hidden batch execution
+set "HELPER_VBS=%TEMP%\qs_helper_%RANDOM%_%RANDOM%.vbs"
+> "%HELPER_VBS%" echo If WScript.Arguments.Count ^>= 2 Then
+>> "%HELPER_VBS%" echo     If WScript.Arguments(0) = "sleep" Then
+>> "%HELPER_VBS%" echo         WScript.Sleep CLng(WScript.Arguments(1))
+>> "%HELPER_VBS%" echo     ElseIf WScript.Arguments(0) = "runbat" Then
+>> "%HELPER_VBS%" echo         Set sh = CreateObject("WScript.Shell")
+>> "%HELPER_VBS%" echo         If WScript.Arguments.Count ^>= 3 Then sh.CurrentDirectory = WScript.Arguments(2)
+>> "%HELPER_VBS%" echo         sh.Run Chr(34) ^& WScript.Arguments(1) ^& Chr(34), 0, False
+>> "%HELPER_VBS%" echo     End If
+>> "%HELPER_VBS%" echo End If
 
 :: Detect global pythonw.exe once as baseline
 set "GLOBAL_PYW="
@@ -46,8 +95,16 @@ for /f "delims=" %%P in ('where pythonw 2^>nul') do (
     if not defined GLOBAL_PYW set "GLOBAL_PYW=%%P"
 )
 
+:: Detect built-in Windows C# compiler (csc.exe) for f12_guard.exe auto-build
+set "CSC_EXE="
+if exist "%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe" (
+    set "CSC_EXE=%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+) else if exist "%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe" (
+    set "CSC_EXE=%WINDIR%\Microsoft.NET\Framework\v4.0.30319\csc.exe"
+)
+
 echo ============================================================================
-echo   Starting Workspace Components (11 Tasks - Async Staggered +200ms Step)
+echo   Starting Workspace Components (12 Tasks - Async Staggered +200ms Step)
 echo   Root Directory: "%BASE_DIR%"
 echo ============================================================================
 
@@ -63,8 +120,8 @@ call :LAUNCH_VBS 3 400 "run_translator_en" "%BASE_DIR%\English-Learning\translat
 :: 4. KokoroTTS run.vbs (600ms)
 call :LAUNCH_VBS 4 600 "KokoroTTS run.vbs" "C:\Users\raymond\Desktop\KokoroTTS" "C:\Users\raymond\Desktop\KokoroTTS\run.vbs"
 
-:: 5. kill_windows_security_center (800ms)
-call :LAUNCH_BAT 5 800 "kill_windows_security_center" "%BASE_DIR%\.bat" "%BASE_DIR%\.bat\kill_windows_security_center.bat"
+:: 5. kill_windows_security_center (800ms - hidden execution, zero popup terminal)
+call :LAUNCH_BAT_HIDDEN 5 800 "kill_windows_security_center" "%BASE_DIR%\.bat" "%BASE_DIR%\.bat\kill_windows_security_center.bat"
 
 :: 6. notification_server (1000ms)
 call :LAUNCH_PY 6 1000 "notification_server" "%BASE_DIR%\Z-Modules" "notification_server.py"
@@ -84,11 +141,14 @@ call :LAUNCH_AHK 10 1800 "Hotkey-R" "%BASE_DIR%" "%BASE_DIR%\Hotkey-R.ahk"
 :: 11. Google-Lens run.vbs (2000ms)
 call :LAUNCH_VBS 11 2000 "Google-Lens run.vbs" "%BASE_DIR%\English-Learning\image\Google-Lens" "%BASE_DIR%\English-Learning\image\Google-Lens\run.vbs"
 
-:: Clean up temporary sleep helper
-if exist "%SLEEP_VBS%" del /f /q "%SLEEP_VBS%" >nul 2>&1
+:: 12. f12_guard.exe native F12 4x listener (2200ms - auto-compiles from f12_guard.cs if needed)
+call :LAUNCH_F12_GUARD 12 2200 "f12_guard.exe" "%BASE_DIR%\.bat" "%BASE_DIR%\.bat\f12_guard.cs" "%BASE_DIR%\.bat\f12_guard.exe"
+
+:: Clean up temporary helper script
+if exist "%HELPER_VBS%" del /f /q "%HELPER_VBS%" >nul 2>&1
 
 echo ============================================================================
-echo   Summary: Succeeded %OK_COUNT%/11 ^| Errors %ERR_COUNT% ^| Warnings %WARN_COUNT%
+echo   Summary: Succeeded %OK_COUNT%/12 ^| Errors %ERR_COUNT% ^| Warnings %WARN_COUNT%
 if %ERR_COUNT% gtr 0 (
     echo   [ALERT] %ERR_COUNT% task(s) encountered errors. Check [ERROR] logs above.
 )
@@ -104,11 +164,11 @@ exit /b
 
 :SLEEP_MS
 set "WAIT_MS=%~1"
-if exist "%SLEEP_VBS%" (
-    cscript.exe //nologo "%SLEEP_VBS%" %WAIT_MS% >nul 2>&1
+if exist "%HELPER_VBS%" (
+    cscript.exe //nologo "%HELPER_VBS%" sleep %WAIT_MS% >nul 2>&1
     if not errorlevel 1 goto :eof
 )
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Sleep -Milliseconds %WAIT_MS%" >nul 2>&1
+ping -n 1 -w %WAIT_MS% 127.0.0.1 >nul 2>&1
 goto :eof
 
 :LAUNCH_VBS
@@ -119,7 +179,7 @@ set "WORK_DIR=%~4"
 set "TARGET_FILE=%~5"
 
 if %DELAY_MS% gtr 0 call :SLEEP_MS %DELAY_MS%
-echo [%STEP_NUM%/11] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
+echo [%STEP_NUM%/12] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
 
 if not exist "%TARGET_FILE%" (
     echo     [ERROR] Target file not found: "%TARGET_FILE%"
@@ -141,7 +201,7 @@ if not "%LAST_ERR%"=="0" (
 )
 goto :eof
 
-:LAUNCH_BAT
+:LAUNCH_BAT_HIDDEN
 set "STEP_NUM=%~1"
 set "DELAY_MS=%~2"
 set "TASK_NAME=%~3"
@@ -149,7 +209,7 @@ set "WORK_DIR=%~4"
 set "TARGET_FILE=%~5"
 
 if %DELAY_MS% gtr 0 call :SLEEP_MS %DELAY_MS%
-echo [%STEP_NUM%/11] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
+echo [%STEP_NUM%/12] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async Hidden] ...
 
 if not exist "%TARGET_FILE%" (
     echo     [ERROR] Target file not found: "%TARGET_FILE%"
@@ -161,7 +221,7 @@ if not exist "%WORK_DIR%" (
     set /a WARN_COUNT+=1
     set "WORK_DIR=%BASE_DIR%"
 )
-start "" /min /d "%WORK_DIR%" cmd.exe /c ""%TARGET_FILE%""
+cscript.exe //nologo "%HELPER_VBS%" runbat "%TARGET_FILE%" "%WORK_DIR%" >nul 2>&1
 set "LAST_ERR=%errorlevel%"
 if not "%LAST_ERR%"=="0" (
     echo     [ERROR] Failed to launch "%TASK_NAME%" ^(ErrorLevel: %LAST_ERR%^)
@@ -180,7 +240,7 @@ set "SCRIPT_NAME=%~5"
 set "TARGET_FILE=%WORK_DIR%\%SCRIPT_NAME%"
 
 if %DELAY_MS% gtr 0 call :SLEEP_MS %DELAY_MS%
-echo [%STEP_NUM%/11] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
+echo [%STEP_NUM%/12] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
 
 if not exist "%TARGET_FILE%" (
     echo     [ERROR] Target script not found: "%TARGET_FILE%"
@@ -223,7 +283,7 @@ set "WORK_DIR=%~4"
 set "TARGET_FILE=%~5"
 
 if %DELAY_MS% gtr 0 call :SLEEP_MS %DELAY_MS%
-echo [%STEP_NUM%/11] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
+echo [%STEP_NUM%/12] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
 
 if not exist "%TARGET_FILE%" (
     echo     [ERROR] Target script not found: "%TARGET_FILE%"
@@ -236,6 +296,62 @@ if not exist "%WORK_DIR%" (
     set "WORK_DIR=%BASE_DIR%"
 )
 start "" /d "%WORK_DIR%" "%TARGET_FILE%"
+set "LAST_ERR=%errorlevel%"
+if not "%LAST_ERR%"=="0" (
+    echo     [ERROR] Failed to launch "%TASK_NAME%" ^(ErrorLevel: %LAST_ERR%^)
+    set /a ERR_COUNT+=1
+) else (
+    set /a OK_COUNT+=1
+)
+goto :eof
+
+:LAUNCH_F12_GUARD
+set "STEP_NUM=%~1"
+set "DELAY_MS=%~2"
+set "TASK_NAME=%~3"
+set "WORK_DIR=%~4"
+set "CS_FILE=%~5"
+set "EXE_FILE=%~6"
+
+if %DELAY_MS% gtr 0 call :SLEEP_MS %DELAY_MS%
+echo [%STEP_NUM%/12] [+%DELAY_MS%ms] Launching %TASK_NAME% [Async] ...
+
+if not exist "%WORK_DIR%" (
+    echo     [WARN] Working directory missing, using fallback: "%BASE_DIR%"
+    set /a WARN_COUNT+=1
+    set "WORK_DIR=%BASE_DIR%"
+)
+
+set "NEED_BUILD=0"
+if not exist "%EXE_FILE%" (
+    set "NEED_BUILD=1"
+) else if exist "%CS_FILE%" (
+    xcopy /L /D /Y "%CS_FILE%" "%EXE_FILE%" 2>nul | findstr /i "f12_guard.cs" >nul
+    if not errorlevel 1 set "NEED_BUILD=1"
+)
+
+if "%NEED_BUILD%"=="1" (
+    if not exist "%CS_FILE%" (
+        echo     [ERROR] Source file not found to compile: "%CS_FILE%"
+        set /a ERR_COUNT+=1
+        goto :eof
+    )
+    if not defined CSC_EXE (
+        echo     [ERROR] Built-in .NET compiler csc.exe not found. Cannot build "%EXE_FILE%".
+        set /a ERR_COUNT+=1
+        goto :eof
+    )
+    echo     [INFO] Compiling f12_guard.cs into native winexe...
+    taskkill /f /im f12_guard.exe >nul 2>&1
+    "%CSC_EXE%" /nologo /optimize+ /target:winexe /out:"%EXE_FILE%" "%CS_FILE%"
+    if errorlevel 1 (
+        echo     [ERROR] Compilation failed for "%CS_FILE%".
+        set /a ERR_COUNT+=1
+        goto :eof
+    )
+)
+
+start "" /d "%WORK_DIR%" "%EXE_FILE%"
 set "LAST_ERR=%errorlevel%"
 if not "%LAST_ERR%"=="0" (
     echo     [ERROR] Failed to launch "%TASK_NAME%" ^(ErrorLevel: %LAST_ERR%^)
