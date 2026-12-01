@@ -453,7 +453,7 @@ class WindowTileManager {
             return
         }
 
-        slots := this.CalculateSlots(dominantMode, wL, wT, workW, workH, false)
+        slots := this.CalculateSlots(dominantMode, wL, wT, workW, workH, (workW < workH))
         slotCount := slots.Length
         if (slotCount == 0)
             return
@@ -592,7 +592,7 @@ class WindowTileManager {
             this.lastSplitModes[targetMon] := splitCount
         }
 
-        maxQuota := (splitCount == 4) ? 3 : (splitCount == 3) ? 2 : (splitCount == 2) ? 1 : 0
+        maxQuota := (splitCount >= 2) ? (splitCount - 1) : 0
         if (maxQuota <= 0)
             return
 
@@ -936,7 +936,7 @@ class WindowTileManager {
             else if (direction == "Up")
                 targetSlotIdx := 1
             else if (direction == "Down")
-                targetSlotIdx := (splitCount == 4) ? 3 : 2
+                targetSlotIdx := (splitCount == 6) ? (isVertical ? 3 : 4) : (splitCount == 4) ? 3 : 2
         } else {
             switch splitCount {
                 case 2:
@@ -979,6 +979,37 @@ class WindowTileManager {
                         row := Min(1, row + 1)
 
                     targetSlotIdx := (row * 2) + col + 1
+
+                case 6:
+                    if (!isVertical) {
+                        row := (curSlotIdx > 3) ? 1 : 0
+                        col := Mod(curSlotIdx - 1, 3)
+
+                        if (direction == "Left")
+                            col := Max(0, col - 1)
+                        else if (direction == "Right")
+                            col := Min(2, col + 1)
+                        else if (direction == "Up")
+                            row := Max(0, row - 1)
+                        else if (direction == "Down")
+                            row := Min(1, row + 1)
+
+                        targetSlotIdx := (row * 3) + col + 1
+                    } else {
+                        row := (curSlotIdx - 1) // 2
+                        col := Mod(curSlotIdx - 1, 2)
+
+                        if (direction == "Left")
+                            col := Max(0, col - 1)
+                        else if (direction == "Right")
+                            col := Min(1, col + 1)
+                        else if (direction == "Up")
+                            row := Max(0, row - 1)
+                        else if (direction == "Down")
+                            row := Min(2, row + 1)
+
+                        targetSlotIdx := (row * 2) + col + 1
+                    }
             }
         }
 
@@ -1095,6 +1126,49 @@ class WindowTileManager {
                 slots.Push({ x: left + w1 + gap, y: top,          w: w2, h: h1 })  ; 2: 右上
                 slots.Push({ x: left,          y: top + h1 + gap, w: w1, h: h2 })  ; 3: 左下
                 slots.Push({ x: left + w1 + gap, y: top + h1 + gap, w: w2, h: h2 })  ; 4: 右下
+
+            case 6:
+                if (!isVertical) {
+                    availW := width - (gap * 2)
+                    wL := availW // 4
+                    wM := availW // 2
+                    wR := availW - wL - wM
+
+                    availH := height - gap
+                    h1 := availH // 2
+                    h2 := availH - h1
+
+                    x2 := left + wL + gap
+                    x3 := x2 + wM + gap
+                    y2 := top + h1 + gap
+
+                    slots.Push({ x: left, y: top, w: wL, h: h1 })  ; 1: 左上 (1/4宽)
+                    slots.Push({ x: x2,   y: top, w: wM, h: h1 })  ; 2: 中上 (1/2宽, 即1/4屏)
+                    slots.Push({ x: x3,   y: top, w: wR, h: h1 })  ; 3: 右上 (1/4宽)
+                    slots.Push({ x: left, y: y2,  w: wL, h: h2 })  ; 4: 左下 (1/4宽)
+                    slots.Push({ x: x2,   y: y2,  w: wM, h: h2 })  ; 5: 中下 (1/2宽, 即1/4屏)
+                    slots.Push({ x: x3,   y: y2,  w: wR, h: h2 })  ; 6: 右下 (1/4宽)
+                } else {
+                    availW := width - gap
+                    w1 := availW // 2
+                    w2 := availW - w1
+
+                    availH := height - (gap * 2)
+                    hT := availH // 4
+                    hM := availH // 2
+                    hB := availH - hT - hM
+
+                    x2 := left + w1 + gap
+                    y2 := top + hT + gap
+                    y3 := y2 + hM + gap
+
+                    slots.Push({ x: left, y: top, w: w1, h: hT })
+                    slots.Push({ x: x2,   y: top, w: w2, h: hT })
+                    slots.Push({ x: left, y: y2,  w: w1, h: hM })
+                    slots.Push({ x: x2,   y: y2,  w: w2, h: hM })
+                    slots.Push({ x: left, y: y3,  w: w1, h: hB })
+                    slots.Push({ x: x2,   y: y3,  w: w2, h: hB })
+                }
         }
         return slots
     }
@@ -1315,7 +1389,10 @@ class WindowTileManager {
             return
 
         ; 仅在非置顶槽位之间顺时针轮换，严禁将普通窗口旋转进置顶窗口槽位
-        clockwiseOrder := (splitCount == 4) ? [1, 2, 4, 3] : (splitCount == 3) ? [1, 2, 3] : [1, 2]
+        clockwiseOrder := (splitCount == 6) ? (isVertical ? [1, 2, 4, 6, 5, 3] : [1, 2, 3, 6, 5, 4])
+                        : (splitCount == 4) ? [1, 2, 4, 3]
+                        : (splitCount == 3) ? [1, 2, 3]
+                        : [1, 2]
         freeRing := []
         for sIdx in clockwiseOrder {
             if (!pinnedSlotMap.Has(sIdx) && sIdx <= slots.Length)
@@ -1383,7 +1460,7 @@ class WindowTileManager {
         return (ww >= workW * 0.85 && wh >= workH * 0.85)
     }
 
-    ; --- 实时识别当前屏幕与悬停窗口所属的分屏布局模式 (1 / 2 / 3 / 4) ---
+    ; --- 实时识别当前屏幕与悬停窗口所属的分屏布局模式 (1 / 2 / 3 / 4 / 6) ---
     static DetectLayoutForCycle(curMon, hoverWin, hoverMinMax) {
         if (hoverMinMax == 1)
             return 1
@@ -1398,26 +1475,37 @@ class WindowTileManager {
 
         ; 1. 优先直接识别鼠标正下方窗口的实际几何分屏比例 (彻底规避脚本重载后默认4分屏误判)
         if (hoverWin && WinExist("ahk_id " . hoverWin) && hoverMinMax == 0) {
-            hw := 0, hh := 0
-            try WinGetPos(,, &hw, &hh, "ahk_id " . hoverWin)
+            hx := 0, hy := 0, hw := 0, hh := 0
+            try WinGetPos(&hx, &hy, &hw, &hh, "ahk_id " . hoverWin)
             if (hw > 60 && hh > 60) {
+                if this.IsQuarterWindowInMiddle(hx, hy, hw, hh, wL, wT, workW, workH, isVertical)
+                    return 6
+
                 ratioW := hw / workW
                 ratioH := hh / workH
 
                 if (!isVertical) {
+                    if (Abs(ratioW - 0.25) <= 0.08 && Abs(ratioH - 0.5) <= 0.15)
+                        return 6
                     if (Abs(ratioW - 0.333) <= 0.08 && ratioH >= 0.70)
                         return 3
-                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15)
-                        return 4
+                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) {
+                        visibleWins := []
+                        return (this.DetectDominantMode(curMon, 0, &visibleWins) == 6) ? 6 : 4
+                    }
                     if (Abs(ratioW - 0.5) <= 0.12 && ratioH >= 0.70)
                         return 2
                     if (ratioW >= 0.85 && ratioH >= 0.85)
                         return 1
                 } else {
+                    if (Abs(ratioH - 0.25) <= 0.08 && Abs(ratioW - 0.5) <= 0.15)
+                        return 6
                     if (Abs(ratioH - 0.333) <= 0.08 && ratioW >= 0.70)
                         return 3
-                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15)
-                        return 4
+                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) {
+                        visibleWins := []
+                        return (this.DetectDominantMode(curMon, 0, &visibleWins) == 6) ? 6 : 4
+                    }
                     if (Abs(ratioH - 0.5) <= 0.12 && ratioW >= 0.70)
                         return 2
                     if (ratioW >= 0.85 && ratioH >= 0.85)
@@ -1796,8 +1884,23 @@ class WindowTileManager {
         }
     }
 
-    static GetWindowNormalRect(hwnd, &ww, &wh, &isMaximized) {
-        ww := 0, wh := 0, isMaximized := false
+    static IsQuarterWindowInMiddle(wx, wy, ww, wh, wL, wT, workW, workH, isVertical) {
+        ratioW := ww / workW
+        ratioH := wh / workH
+        if (Abs(ratioW - 0.5) > 0.12 || Abs(ratioH - 0.5) > 0.15)
+            return false
+
+        if (!isVertical) {
+            midX := wx + (ww / 2)
+            return Abs(midX - (wL + (workW / 2))) <= (workW * 0.12)
+        } else {
+            midY := wy + (wh / 2)
+            return Abs(midY - (wT + (workH / 2))) <= (workH * 0.12)
+        }
+    }
+
+    static GetWindowNormalRect(hwnd, &ww, &wh, &isMaximized, &wx := 0, &wy := 0) {
+        wx := 0, wy := 0, ww := 0, wh := 0, isMaximized := false
 
         minMax := 0
         try minMax := WinGetMinMax("ahk_id " . hwnd)
@@ -1822,6 +1925,8 @@ class WindowTileManager {
                 rcT := NumGet(wp, 32, "Int")
                 rcR := NumGet(wp, 36, "Int")
                 rcB := NumGet(wp, 40, "Int")
+                wx := rcL
+                wy := rcT
                 ww := rcR - rcL
                 wh := rcB - rcT
                 if (ww > 60 && wh > 60)
@@ -1831,7 +1936,7 @@ class WindowTileManager {
         }
 
         try {
-            WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
             return (ww > 60 && wh > 60)
         }
         return false
@@ -1841,8 +1946,9 @@ class WindowTileManager {
         visibleWins := []
         rawCandidates := this.GetCandidateWindows(targetMon)
 
-        countMap := Map(1, 0, 2, 0, 3, 0, 4, 0)
+        countMap := Map(1, 0, 2, 0, 3, 0, 4, 0, 6, 0)
         validTotal := 0
+        hasCenterQuarterWin := false
 
         wL := 0, wT := 0, wR := 0, wB := 0
         if !MonitorGetWorkArea(targetMon, &wL, &wT, &wR, &wB)
@@ -1864,8 +1970,8 @@ class WindowTileManager {
                 visibleWins.Push(h)
             }
 
-            ww := 0, wh := 0, isMax := false
-            if !this.GetWindowNormalRect(h, &ww, &wh, &isMax)
+            wx := 0, wy := 0, ww := 0, wh := 0, isMax := false
+            if !this.GetWindowNormalRect(h, &ww, &wh, &isMax, &wx, &wy)
                 continue
 
             validTotal++
@@ -1874,11 +1980,20 @@ class WindowTileManager {
                 continue
             }
 
+            ; 只要屏幕中间存在 1/4 窗口 (非最小化)，直接判定为自动 6 槽位
+            if (minMax == 0 && this.IsQuarterWindowInMiddle(wx, wy, ww, wh, wL, wT, workW, workH, isVertical)) {
+                hasCenterQuarterWin := true
+                countMap[6]++
+                continue
+            }
+
             ratioW := ww / workW
             ratioH := wh / workH
 
             if (!isVertical) {
-                if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioW <= 0.28 && ratioH >= 0.70)) {
+                if (Abs(ratioW - 0.25) <= 0.08 && Abs(ratioH - 0.5) <= 0.15) {
+                    countMap[6]++
+                } else if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioW <= 0.28 && ratioH >= 0.70)) {
                     countMap[4]++
                 } else if (Abs(ratioW - 0.333) <= 0.08 && ratioH >= 0.70) {
                     countMap[3]++
@@ -1898,7 +2013,9 @@ class WindowTileManager {
                         countMap[4]++
                 }
             } else {
-                if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioH <= 0.28 && ratioW >= 0.70)) {
+                if (Abs(ratioH - 0.25) <= 0.08 && Abs(ratioW - 0.5) <= 0.15) {
+                    countMap[6]++
+                } else if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioH <= 0.28 && ratioW >= 0.70)) {
                     countMap[4]++
                 } else if (Abs(ratioH - 0.333) <= 0.08 && ratioW >= 0.70) {
                     countMap[3]++
@@ -1920,12 +2037,15 @@ class WindowTileManager {
             }
         }
 
+        if (hasCenterQuarterWin)
+            return 6
+
         if (validTotal == 0)
             return this.lastSplitModes.Has(targetMon) ? this.lastSplitModes[targetMon] : this.DEFAULT_SPLIT_MODE
 
         bestMode := this.DEFAULT_SPLIT_MODE
         maxCount := 0
-        for m in [4, 3, 2, 1] {
+        for m in [6, 4, 3, 2, 1] {
             if (countMap[m] > maxCount) {
                 maxCount := countMap[m]
                 bestMode := m
@@ -2422,3 +2542,4 @@ TriggerTile1(*) => WindowTileManager.MaximizeAll()
 TriggerTile2(*) => WindowTileManager.Tile(2)
 TriggerTile3(*) => WindowTileManager.Tile(3)
 TriggerTile4(*) => WindowTileManager.Tile(4)
+TriggerTile6(*) => WindowTileManager.Tile(6)
