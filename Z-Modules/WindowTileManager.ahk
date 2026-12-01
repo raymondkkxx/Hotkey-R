@@ -1129,45 +1129,47 @@ class WindowTileManager {
 
             case 6:
                 if (!isVertical) {
-                    availW := width - (gap * 2)
-                    wL := availW // 4
-                    wM := availW // 2
-                    wR := availW - wL - wM
+                    availW := width - gap
+                    w1 := availW // 2
+                    w2 := availW - w1
+                    wMid := w1
+
+                    xLeft  := left
+                    xMid   := left + ((width - wMid) // 2)
+                    xRight := left + w1 + gap
 
                     availH := height - gap
                     h1 := availH // 2
                     h2 := availH - h1
-
-                    x2 := left + wL + gap
-                    x3 := x2 + wM + gap
                     y2 := top + h1 + gap
 
-                    slots.Push({ x: left, y: top, w: wL, h: h1 })  ; 1: 左上 (1/4宽)
-                    slots.Push({ x: x2,   y: top, w: wM, h: h1 })  ; 2: 中上 (1/2宽, 即1/4屏)
-                    slots.Push({ x: x3,   y: top, w: wR, h: h1 })  ; 3: 右上 (1/4宽)
-                    slots.Push({ x: left, y: y2,  w: wL, h: h2 })  ; 4: 左下 (1/4宽)
-                    slots.Push({ x: x2,   y: y2,  w: wM, h: h2 })  ; 5: 中下 (1/2宽, 即1/4屏)
-                    slots.Push({ x: x3,   y: y2,  w: wR, h: h2 })  ; 6: 右下 (1/4宽)
+                    slots.Push({ x: xLeft,  y: top, w: w1,   h: h1 })  ; 1: 左上 (1/4屏)
+                    slots.Push({ x: xMid,   y: top, w: wMid, h: h1 })  ; 2: 中上 (1/4屏, 居中叠加)
+                    slots.Push({ x: xRight, y: top, w: w2,   h: h1 })  ; 3: 右上 (1/4屏)
+                    slots.Push({ x: xLeft,  y: y2,  w: w1,   h: h2 })  ; 4: 左下 (1/4屏)
+                    slots.Push({ x: xMid,   y: y2,  w: wMid, h: h2 })  ; 5: 中下 (1/4屏, 居中叠加)
+                    slots.Push({ x: xRight, y: y2,  w: w2,   h: h2 })  ; 6: 右下 (1/4屏)
                 } else {
                     availW := width - gap
                     w1 := availW // 2
                     w2 := availW - w1
-
-                    availH := height - (gap * 2)
-                    hT := availH // 4
-                    hM := availH // 2
-                    hB := availH - hT - hM
-
                     x2 := left + w1 + gap
-                    y2 := top + hT + gap
-                    y3 := y2 + hM + gap
 
-                    slots.Push({ x: left, y: top, w: w1, h: hT })
-                    slots.Push({ x: x2,   y: top, w: w2, h: hT })
-                    slots.Push({ x: left, y: y2,  w: w1, h: hM })
-                    slots.Push({ x: x2,   y: y2,  w: w2, h: hM })
-                    slots.Push({ x: left, y: y3,  w: w1, h: hB })
-                    slots.Push({ x: x2,   y: y3,  w: w2, h: hB })
+                    availH := height - gap
+                    h1 := availH // 2
+                    h2 := availH - h1
+                    hMid := h1
+
+                    yTop := top
+                    yMid := top + ((height - hMid) // 2)
+                    yBot := top + h1 + gap
+
+                    slots.Push({ x: left, y: yTop, w: w1, h: h1 })
+                    slots.Push({ x: x2,   y: yTop, w: w2, h: h1 })
+                    slots.Push({ x: left, y: yMid, w: w1, h: hMid })
+                    slots.Push({ x: x2,   y: yMid, w: w2, h: hMid })
+                    slots.Push({ x: left, y: yBot, w: w1, h: h2 })
+                    slots.Push({ x: x2,   y: yBot, w: w2, h: h2 })
                 }
         }
         return slots
@@ -1332,7 +1334,17 @@ class WindowTileManager {
             DllCall("User32\BringWindowToTop", "Ptr", hwnd)
         }
 
-        if (candidates.Length > 0) {
+        if (splitCount == 6) {
+            ; 6槽位中，居中槽位 (横屏为 2/5，竖屏为 3/4) 需置于两侧槽位之上，避免被左右窗口遮挡
+            midSlotA := isVertical ? 3 : 2
+            midSlotB := isVertical ? 4 : 5
+            if (winCount >= midSlotB)
+                DllCall("User32\BringWindowToTop", "Ptr", candidates[midSlotB])
+            if (winCount >= midSlotA)
+                this.BringToTop(candidates[midSlotA])
+            else if (winCount > 0)
+                this.BringToTop(candidates[1])
+        } else if (candidates.Length > 0) {
             this.BringToTop(candidates[1])
         }
     }
@@ -1792,10 +1804,21 @@ class WindowTileManager {
         if (slots.Length == 0)
             return 0
 
+        bestIdx := 0
+        minDistSq := 0x7FFFFFFFFFFFFFFF
         for idx, s in slots {
-            if (ptX >= s.x && ptX < (s.x + s.w) && ptY >= s.y && ptY < (s.y + s.h))
-                return idx
+            if (ptX >= s.x && ptX < (s.x + s.w) && ptY >= s.y && ptY < (s.y + s.h)) {
+                sMidX := s.x + (s.w // 2)
+                sMidY := s.y + (s.h // 2)
+                d := ((ptX - sMidX) ** 2) + ((ptY - sMidY) ** 2)
+                if (d < minDistSq) {
+                    minDistSq := d
+                    bestIdx := idx
+                }
+            }
         }
+        if (bestIdx > 0)
+            return bestIdx
 
         ; 若指针恰好落在 1px 缝隙上，匹配中心最近的槽位
         bestIdx := 1
