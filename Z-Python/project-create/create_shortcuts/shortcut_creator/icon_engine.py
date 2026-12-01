@@ -12,6 +12,7 @@ Dual-Track Icon Storage & PE Resource Injection Engine:
 import io
 import os
 import json
+import time
 import shutil
 import struct
 import hashlib
@@ -43,7 +44,11 @@ shell32 = ctypes.WinDLL("shell32", use_last_error=True)
 RT_ICON = 3
 RT_GROUP_ICON = 14
 LANG_NEUTRAL = 0x0000
+FILE_ATTRIBUTE_READONLY = 0x01
 FILE_ATTRIBUTE_HIDDEN = 0x02
+FILE_ATTRIBUTE_SYSTEM = 0x04
+FILE_ATTRIBUTE_NORMAL = 0x80
+INVALID_FILE_ATTRIBUTES = 0xFFFFFFFF
 
 kernel32.BeginUpdateResourceW.argtypes = [wintypes.LPCWSTR, wintypes.BOOL]
 kernel32.BeginUpdateResourceW.restype = wintypes.HANDLE
@@ -60,6 +65,9 @@ kernel32.UpdateResourceW.restype = wintypes.BOOL
 
 kernel32.EndUpdateResourceW.argtypes = [wintypes.HANDLE, wintypes.BOOL]
 kernel32.EndUpdateResourceW.restype = wintypes.BOOL
+
+kernel32.GetFileAttributesW.argtypes = [wintypes.LPCWSTR]
+kernel32.GetFileAttributesW.restype = wintypes.DWORD
 
 kernel32.SetFileAttributesW.argtypes = [wintypes.LPCWSTR, wintypes.DWORD]
 kernel32.SetFileAttributesW.restype = wintypes.BOOL
@@ -150,6 +158,22 @@ def _set_hidden_attribute(path: Path) -> None:
         pass
 
 
+def _clear_restrictive_attributes(path: Path) -> None:
+    """Clear HIDDEN / READONLY / SYSTEM attributes before writing or Win32 resource updates."""
+    if not path.exists():
+        return
+    try:
+        attrs = kernel32.GetFileAttributesW(str(path))
+        if attrs != INVALID_FILE_ATTRIBUTES:
+            cleaned = attrs & ~(FILE_ATTRIBUTE_READONLY | FILE_ATTRIBUTE_HIDDEN | FILE_ATTRIBUTE_SYSTEM)
+            if cleaned == 0:
+                cleaned = FILE_ATTRIBUTE_NORMAL
+            if cleaned != attrs:
+                kernel32.SetFileAttributesW(str(path), cleaned)
+    except Exception:
+        pass
+
+
 # ------------------------------------------------------------------------------
 # 1. Minimal Valid PE32+ Resource-Only DLL Generator
 # ------------------------------------------------------------------------------
@@ -212,6 +236,7 @@ def ensure_system_icon_dll() -> Path:
     """Create and validate %LOCALAPPDATA%\\ShortcutCreator\\IconLibrary.dll if missing."""
     SYSTEM_STORE_DIR.mkdir(parents=True, exist_ok=True)
     if not SYSTEM_ICON_DLL_PATH.exists() or SYSTEM_ICON_DLL_PATH.stat().st_size < 0x400:
+        _clear_restrictive_attributes(SYSTEM_ICON_DLL_PATH)
         SYSTEM_ICON_DLL_PATH.write_bytes(_build_minimal_pe32plus_resource_dll())
         _set_hidden_attribute(SYSTEM_ICON_DLL_PATH)
     return SYSTEM_ICON_DLL_PATH
@@ -270,6 +295,7 @@ def _load_dll_index_db() -> dict:
 
 def _save_dll_index_db(db: dict) -> None:
     SYSTEM_STORE_DIR.mkdir(parents=True, exist_ok=True)
+    _clear_restrictive_attributes(SYSTEM_ICON_INDEX_PATH)
     SYSTEM_ICON_INDEX_PATH.write_text(
         json.dumps(db, indent=2, ensure_ascii=False),
         encoding="utf-8",
@@ -341,10 +367,24 @@ def inject_ico_into_system_dll(ico_bytes: bytes) -> Tuple[str, int]:
             )
         )
 
-    h_update = kernel32.BeginUpdateResourceW(str(dll_path), False)
+    # Clear HIDDEN/READONLY/SYSTEM attributes; Windows BeginUpdateResourceW rejects hidden/read-only files.
+    _clear_restrictive_attributes(dll_path)
+
+    h_update = None
+    last_err = 0
+    for _ in range(3):
+        h_update = kernel32.BeginUpdateResourceW(str(dll_path), False)
+        if h_update:
+            break
+        last_err = ctypes.get_last_error()
+        if last_err in (5, 32):  # ERROR_ACCESS_DENIED / ERROR_SHARING_VIOLATION
+            time.sleep(0.1)
+            continue
+        break
+
     if not h_update:
-        err = ctypes.get_last_error()
-        raise OSError(f"BeginUpdateResourceW failed (Win32 error {err})")
+        _set_hidden_attribute(dll_path)
+        raise OSError(f"BeginUpdateResourceW failed (Win32 error {last_err})")
 
     discard = True
     try:
@@ -378,11 +418,10 @@ def inject_ico_into_system_dll(ico_bytes: bytes) -> Tuple[str, int]:
         discard = False
     finally:
         end_ok = kernel32.EndUpdateResourceW(h_update, discard)
+        _set_hidden_attribute(dll_path)
         if not discard and not end_ok:
             err = ctypes.get_last_error()
             raise OSError(f"EndUpdateResourceW failed (Win32 error {err})")
-
-    _set_hidden_attribute(dll_path)
 
     zero_index = group_id - 1
     items[digest] = {
