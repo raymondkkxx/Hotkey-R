@@ -704,7 +704,7 @@ class PWAManager {
 
             g_IsManualShowing := true
             SetTimer(() => (g_IsManualShowing := false), -1200)
-            oldClip := ClipboardAll()
+            oldClip := SysUtils.SafeGetClipboardAll()
 
             menuOpened := false
             try {
@@ -923,7 +923,7 @@ class PWAManager {
         g_IsManualShowing := true
         SetTimer(() => (g_IsManualShowing := false), -750)
 
-        oldClip := ClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
         try {
             if (WinActive("A") != hwnd) {
                 SysUtils.BringToTop(hwnd)

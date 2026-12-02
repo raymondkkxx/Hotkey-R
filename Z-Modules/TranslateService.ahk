@@ -58,7 +58,7 @@ GetSelectedTextSafely() {
     Send("{Ctrl Up}{Shift Up}{Alt Up}")
     Sleep(30)
 
-    ClipSaved := ClipboardAll()
+    ClipSaved := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard("")
 
     Send("^c")
@@ -100,7 +100,7 @@ DoTranslateAndReplace(text) {
     if (translatedText != "") {
         finalText := leadWs . Trim(translatedText, " `t`r`n") . trailWs
 
-        ClipSaved := ClipboardAll()
+        ClipSaved := SysUtils.SafeGetClipboardAll()
         SysUtils.SafeSetClipboard("")
         SysUtils.SafeSetClipboard(finalText)
         if !ClipWait(1, 1) {

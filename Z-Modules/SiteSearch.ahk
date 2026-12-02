@@ -169,7 +169,7 @@ TriggerPromptUpload(*) {
             Sleep(400)
         }
         
-        oldClip := ClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
         hasImg  := (g_LastImageCopyTime > 0 && (A_TickCount - g_LastImageCopyTime) < 8000)
         
         if (hasImg && g_SavedImageClip != "") {
@@ -348,7 +348,7 @@ TriggerUploadNewWindow(customText := "", autoSend := false) {
             Sleep(400)
         }
 
-        oldClip := ClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
 
         if (hasImg) {
             if (g_SavedImageClip != "") {
@@ -613,7 +613,7 @@ TriggerOpenAIUploadNewWindow(customText := "", autoSend := false) {
             Sleep(250)
         }
 
-        oldClip := ClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
 
         if (hasMedia) {
             if (g_SavedImageClip != "") {
@@ -1154,7 +1154,7 @@ TriggerGoogleLensSearch(isPwa := false) {
     if (hasImg) {
         CompressImageForGoogleLens(targetImgFile, &lensMode, &lensSizeInfo)
         Sleep(30)
-        g_SavedImageClip := ClipboardAll()
+        g_SavedImageClip := SysUtils.SafeGetClipboardAll()
     }
 
     lensUrl := (IsSet(URL_GoogleLens) && URL_GoogleLens != "") ? URL_GoogleLens : "https://lens.google.com/"
@@ -1545,7 +1545,7 @@ TriggerCopyAction(*) {
     global g_LastCopiedText, g_IsTextReady, g_IsImageReady
 
     ActivateTargetEditorWindow()
-    oldClip := ClipboardAll()
+    oldClip := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard("")
 
     SendEditorKeyChord("{Ctrl Down}c{Ctrl Up}")
@@ -1582,7 +1582,7 @@ TriggerSelectAllCopyAction(*) {
 
     ActivateTargetEditorWindow()
 
-    oldClip := ClipboardAll()
+    oldClip := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard("")
 
     SendEditorKeyChord("{Ctrl Down}a{Ctrl Up}", 85)

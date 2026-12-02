@@ -31,6 +31,17 @@ class SysUtils {
         return false
     }
 
+    static SafeGetClipboardAll(maxAttempts := 8, delayMs := 35) {
+        Loop maxAttempts {
+            try {
+                return ClipboardAll()
+            } catch {
+                Sleep(delayMs)
+            }
+        }
+        return ""
+    }
+
     ; --- 鼠标与屏幕多 DPI 自适应计算 ---
     static GetMonitorDpi(mX, mY) {
         pt := ((mY & 0xFFFFFFFF) << 32) | (mX & 0xFFFFFFFF)
@@ -1037,6 +1048,7 @@ class SysUtils {
 ; 保持向下兼容的全局包装别名
 SafeGetClipboard(maxAttempts := 6, delayMs := 35) => SysUtils.SafeGetClipboard(maxAttempts, delayMs)
 SafeSetClipboard(val, maxAttempts := 6, delayMs := 35) => SysUtils.SafeSetClipboard(val, maxAttempts, delayMs)
+SafeGetClipboardAll(maxAttempts := 8, delayMs := 35) => SysUtils.SafeGetClipboardAll(maxAttempts, delayMs)
 UriEncode(str) => SysUtils.UriEncode(str)
 BringToTop(hwnd) => SysUtils.BringToTop(hwnd)
 SwitchInputMethod(playSound := false) => SysUtils.SwitchInputMethod(playSound)

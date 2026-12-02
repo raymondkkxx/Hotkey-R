@@ -82,8 +82,8 @@ SelectAllCopyAndShowIcons() {
 
     g_LastActiveTargetWin := WinExist("A")
     g_PriorClipboardText  := SysUtils.SafeGetClipboard()
-    g_PriorClipboardAll   := ClipboardAll()
-    oldClip := ClipboardAll()
+    g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+    oldClip := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard("")
 
     SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
@@ -98,7 +98,7 @@ SelectAllCopyAndShowIcons() {
          || DllCall("IsClipboardFormatAvailable", "UInt", 8)
          || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
             g_LastImageCopyTime := A_TickCount
-            g_SavedImageClip    := ClipboardAll()
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
             g_LastCopiedText    := ""
             g_IsImageReady      := true
             g_IsTextReady       := false
@@ -106,7 +106,7 @@ SelectAllCopyAndShowIcons() {
             trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
             if (trimmedFiles != "") {
                 g_LastImageCopyTime := A_TickCount
-                g_SavedImageClip    := ClipboardAll()
+                g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
                 g_LastCopiedText    := trimmedFiles
                 g_IsTextReady       := true
                 g_IsImageReady      := true

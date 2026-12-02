@@ -67,7 +67,7 @@ TriggerExcerptSave(*) {
         return
     }
 
-    oldClip := ClipboardAll()
+    oldClip := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard(rawText)
     if !ClipWait(0.5, 1) {
         SysUtils.SafeSetClipboard(oldClip)

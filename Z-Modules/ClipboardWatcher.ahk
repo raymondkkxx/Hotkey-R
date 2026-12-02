@@ -89,7 +89,7 @@ class ClipboardWatcher {
         isPureFile := false
         if (this.DetectClipboardMedia(&isPureFile)) {
             g_LastImageCopyTime := A_TickCount
-            g_SavedImageClip    := ClipboardAll()
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
             g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
             g_IsImageReady      := true
             g_IsTextReady       := (g_LastCopiedText != "")
@@ -117,13 +117,13 @@ class ClipboardWatcher {
 
         g_LastActiveTargetWin := WinExist("A")
         g_PriorClipboardText  := SysUtils.SafeGetClipboard()
-        g_PriorClipboardAll   := ClipboardAll()
+        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
 
         ; 1. 同步剪贴板中的图片或本地文件状态（供完整面板中的 Gemini/Lens/贴图直接使用）
         isPureFile := false
         if (this.DetectClipboardMedia(&isPureFile)) {
             g_LastImageCopyTime := A_TickCount
-            g_SavedImageClip    := ClipboardAll()
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
             g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
             g_IsImageReady      := true
             g_IsTextReady       := (g_LastCopiedText != "")
@@ -150,12 +150,14 @@ class ClipboardWatcher {
     static RestorePriorClipboard(oldClip) {
         global g_IsImageReady, g_IsTextReady, g_SavedImageClip, g_LastImageCopyTime, g_LastCopiedText
         this.SuppressAutoImage(1000)
+        if !IsObject(oldClip)
+            return
         SysUtils.SafeSetClipboard(oldClip)
         isPureFile := false
         if (this.DetectClipboardMedia(&isPureFile)) {
             g_IsImageReady      := true
             g_IsTextReady       := isPureFile
-            g_SavedImageClip    := ClipboardAll()
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
             g_LastImageCopyTime := A_TickCount
             g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
         } else {
@@ -177,8 +179,8 @@ class ClipboardWatcher {
 
         g_LastActiveTargetWin := WinExist("A")
         g_PriorClipboardText  := SysUtils.SafeGetClipboard()
-        g_PriorClipboardAll   := ClipboardAll()
-        oldClip := ClipboardAll()
+        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
         SysUtils.SafeSetClipboard("")
         
         SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
@@ -193,7 +195,7 @@ class ClipboardWatcher {
              || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
              || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
                 g_LastImageCopyTime := A_TickCount
-                g_SavedImageClip    := ClipboardAll()
+                g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
                 g_LastCopiedText    := ""
                 g_IsImageReady      := true
                 g_IsTextReady       := false
@@ -201,7 +203,7 @@ class ClipboardWatcher {
                 trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
                 if (trimmedFiles != "") {
                     g_LastImageCopyTime := A_TickCount
-                    g_SavedImageClip    := ClipboardAll()
+                    g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
                     g_LastCopiedText    := trimmedFiles
                     g_IsTextReady       := true
                     g_IsImageReady      := true
@@ -340,8 +342,8 @@ class ClipboardWatcher {
         
         g_LastActiveTargetWin := endWin
         g_PriorClipboardText  := priorText
-        g_PriorClipboardAll   := ClipboardAll()
-        oldClip := ClipboardAll()
+        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
         ClipboardWatcher.SuppressAutoImage(1000)
         SysUtils.SafeSetClipboard("")
 
