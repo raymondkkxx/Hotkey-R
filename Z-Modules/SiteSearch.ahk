@@ -1378,6 +1378,34 @@ TriggerGoogleLensCapture(*) {
     }
 }
 
+ToggleGoogleLensPauseMode(*) {
+    global PORT_GoogleLensService
+    static isToggling := false
+    if (isToggling)
+        return
+    isToggling := true
+    try {
+        RadialCluster.HideAll()
+        serverReady := EnsureLensServerRunning()
+        if (!serverReady) {
+            SysUtils.ShowTip("⚠️ Google Lens 后台服务启动失败", -2000)
+            return
+        }
+
+        port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
+        res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toggle_pause", "{}", false, 1200)
+        if (res == "") {
+            Sleep(300)
+            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toggle_pause", "{}", false, 1200)
+        }
+        if (res == "") {
+            SysUtils.ShowTip("⚠️ Google Lens 后台服务未响应 (端口 " . port . ")", -2000)
+        }
+    } finally {
+        isToggling := false
+    }
+}
+
 OpenSitePromptManager(siteKey) {
     RadialCluster.HideAll()
     if !SITE_CONFIGS.Has(siteKey)

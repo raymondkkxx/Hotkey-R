@@ -109,6 +109,10 @@ if hasattr(Qt, "WindowType"):
     ELIDE_MIDDLE = Qt.TextElideMode.ElideMiddle
     ELIDE_RIGHT = Qt.TextElideMode.ElideRight
     IMG_FORMAT_RGB888 = QImage.Format.Format_RGB888
+    IMG_FORMAT_ARGB32 = QImage.Format.Format_ARGB32
+    IMG_FORMAT_GRAYSCALE8 = QImage.Format.Format_Grayscale8
+    COMP_SOURCE_OVER = QPainter.CompositionMode.CompositionMode_SourceOver
+    COMP_DEST_IN = QPainter.CompositionMode.CompositionMode_DestinationIn
     EV_MOUSE_MOVE = QtCore.QEvent.Type.MouseMove
     EV_MOUSE_PRESS = QtCore.QEvent.Type.MouseButtonPress
     EV_MOUSE_RELEASE = QtCore.QEvent.Type.MouseButtonRelease
@@ -136,6 +140,10 @@ else:
     ELIDE_MIDDLE = Qt.ElideMiddle
     ELIDE_RIGHT = Qt.ElideRight
     IMG_FORMAT_RGB888 = QImage.Format_RGB888
+    IMG_FORMAT_ARGB32 = QImage.Format_ARGB32
+    IMG_FORMAT_GRAYSCALE8 = QImage.Format_Grayscale8
+    COMP_SOURCE_OVER = QPainter.CompositionMode_SourceOver
+    COMP_DEST_IN = QPainter.CompositionMode_DestinationIn
     EV_MOUSE_MOVE = QtCore.QEvent.MouseMove
     EV_MOUSE_PRESS = QtCore.QEvent.MouseButtonPress
     EV_MOUSE_RELEASE = QtCore.QEvent.MouseButtonRelease
@@ -170,6 +178,7 @@ def make_ui_font(pt_size: float, bold: bool = False) -> QFont:
 class AppBridge(QtCore.QObject):
     """Cross-thread Qt signal hub used by HTTP worker threads and Win32 workers."""
     show_toast_signal = Signal(str, int, str)
+    show_center_toast_signal = Signal(str, int, str)
     hide_toast_signal = Signal()
     show_menu_signal = Signal(dict)
     start_capture_signal = Signal()
@@ -342,11 +351,19 @@ def load_max_images_per_md() -> int:
     return DEFAULT_MAX_IMAGES_PER_MD
 
 
-def get_pictures_dir() -> Path:
-    """
-    Resolve Windows system Pictures directory via SHGetKnownFolderPath(FOLDERID_Pictures),
-    falling back to Path.home() / 'Pictures'.
-    """
+def load_pause_lens_upload() -> bool:
+    data = load_config_dict()
+    return bool(data.get("pause_lens_upload", False))
+
+
+def save_pause_lens_upload(paused: bool):
+    update_config_dict(pause_lens_upload=bool(paused))
+
+
+def _get_known_folder_path(
+    d1: int, d2: int, d3: int, d4: tuple[int, ...], fallback_name: str
+) -> Path:
+    """Resolve a Windows Known Folder via SHGetKnownFolderPath, with Path.home() fallback."""
     try:
         class GUID(ctypes.Structure):
             _fields_ = [
@@ -356,12 +373,7 @@ def get_pictures_dir() -> Path:
                 ("Data4", wintypes.BYTE * 8),
             ]
 
-        folder_id = GUID(
-            0x33E28130,
-            0x4E1E,
-            0x4676,
-            (wintypes.BYTE * 8)(0x83, 0x5A, 0x98, 0x39, 0x5C, 0x3B, 0xC3, 0xBB),
-        )
+        folder_id = GUID(d1, d2, d3, (wintypes.BYTE * 8)(*d4))
         p_path = ctypes.c_wchar_p()
         shell32 = ctypes.WinDLL("shell32", use_last_error=True)
         ole32 = ctypes.WinDLL("ole32", use_last_error=True)
@@ -381,9 +393,23 @@ def get_pictures_dir() -> Path:
     except Exception:
         pass
 
-    fallback = Path.home() / "Pictures"
+    fallback = Path.home() / fallback_name
     fallback.mkdir(parents=True, exist_ok=True)
     return fallback
+
+
+def get_pictures_dir() -> Path:
+    """Resolve Windows system Pictures directory (FOLDERID_Pictures)."""
+    return _get_known_folder_path(
+        0x33E28130, 0x4E1E, 0x4676, (0x83, 0x5A, 0x98, 0x39, 0x5C, 0x3B, 0xC3, 0xBB), "Pictures"
+    )
+
+
+def get_desktop_dir() -> Path:
+    """Resolve Windows system Desktop directory (FOLDERID_Desktop)."""
+    return _get_known_folder_path(
+        0xB4BFCC3A, 0xDB2C, 0x424C, (0xB0, 0x29, 0x7F, 0xE9, 0x9A, 0x87, 0xC6, 0x41), "Desktop"
+    )
 
 
 def load_capture_root_dir_raw() -> str:
@@ -1465,6 +1491,32 @@ def resolve_tray_icon() -> QIcon:
     return create_fallback_icon()
 
 
+def make_grayscale_icon(base_icon: QIcon) -> QIcon:
+    """Convert base_icon to a crisp grayscale QIcon while preserving alpha."""
+    size = 64
+    base_pix = base_icon.pixmap(size, size)
+    if base_pix.isNull():
+        return base_icon
+
+    gray_img = (
+        base_pix.toImage()
+        .convertToFormat(IMG_FORMAT_GRAYSCALE8)
+        .convertToFormat(IMG_FORMAT_ARGB32)
+    )
+    canvas = QPixmap(size, size)
+    canvas.fill(COLOR_TRANSPARENT)
+
+    painter = QPainter(canvas)
+    painter.setRenderHint(RENDER_AA, True)
+    painter.setRenderHint(RENDER_SMOOTH, True)
+    painter.setCompositionMode(COMP_SOURCE_OVER)
+    painter.drawImage(0, 0, gray_img)
+    painter.setCompositionMode(COMP_DEST_IN)
+    painter.drawPixmap(0, 0, size, size, base_pix)
+    painter.end()
+    return QIcon(canvas)
+
+
 def render_badged_tray_icon(base_icon: QIcon, count: int, limit: int) -> QIcon:
     """
     Overlay a crisp high-contrast numeric badge onto the bottom-right of the tray icon.
@@ -1555,11 +1607,18 @@ class ModernToastWidget(QWidget):
         self.timer.setSingleShot(True)
         self.timer.timeout.connect(self.hide)
 
-    def display(self, text: str, duration_ms: int = 1600, tip_type: str = "info"):
+    def display_center(self, text: str, duration_ms: int = 3000, tip_type: str = "info"):
+        self.display(text, duration_ms, tip_type, center=True)
+
+    def display(self, text: str, duration_ms: int = 1600, tip_type: str = "info", center: bool = False):
         try:
             self.timer.stop()
 
-            if tip_type == "success" or "成功" in text or "已" in text:
+            if tip_type == "pause":
+                accent = "#71717A"
+                pill_bg = "#F4F4F5"
+                tag = "PAUSE"
+            elif tip_type == "success" or "成功" in text or "已" in text:
                 accent = PALETTE_ORANGE
                 pill_bg = "rgba(194, 65, 12, 24)"
                 tag = "OK"
@@ -1594,13 +1653,17 @@ class ModernToastWidget(QWidget):
             sc = QApplication.screenAt(cursor_pos) or QApplication.primaryScreen()
             if sc is not None:
                 screen = sc.availableGeometry()
-                target_x = cursor_pos.x() + 16
-                target_y = cursor_pos.y() + 16
+                if center:
+                    target_x = screen.center().x() - self.width() // 2
+                    target_y = screen.center().y() - self.height() // 2
+                else:
+                    target_x = cursor_pos.x() + 16
+                    target_y = cursor_pos.y() + 16
 
-                if target_x + self.width() > screen.right():
-                    target_x = cursor_pos.x() - self.width() - 8
-                if target_y + self.height() > screen.bottom():
-                    target_y = cursor_pos.y() - self.height() - 8
+                    if target_x + self.width() > screen.right():
+                        target_x = cursor_pos.x() - self.width() - 8
+                    if target_y + self.height() > screen.bottom():
+                        target_y = cursor_pos.y() - self.height() - 8
 
                 self.move(target_x, target_y)
 
@@ -2981,6 +3044,20 @@ class LensHttpHandler(BaseHTTPRequestHandler):
             self._send_ok("OK")
             return
 
+        if parsed.path == "/toggle_pause":
+            try:
+                new_paused = run_on_main_sync(
+                    lambda: g_main_app.toggle_pause_lens_upload(show_center_toast=True)
+                    if g_main_app is not None
+                    else False,
+                    timeout=3.0,
+                )
+                self._send_ok(json.dumps({"ok": True, "paused": bool(new_paused)}))
+            except Exception as e:
+                log(f"/toggle_pause error: {e}")
+                self._send_text(500, "ERROR")
+            return
+
         if parsed.path == "/compress_clipboard":
             query = urllib.parse.parse_qs(parsed.query)
             max_kb_raw = (query.get("max_kb") or ["1024"])[0]
@@ -3089,6 +3166,20 @@ class LensHttpHandler(BaseHTTPRequestHandler):
             self._send_ok("OK")
             return
 
+        if parsed.path == "/toggle_pause":
+            try:
+                new_paused = run_on_main_sync(
+                    lambda: g_main_app.toggle_pause_lens_upload(show_center_toast=True)
+                    if g_main_app is not None
+                    else False,
+                    timeout=3.0,
+                )
+                self._send_ok(json.dumps({"ok": True, "paused": bool(new_paused)}))
+            except Exception as e:
+                log(f"/toggle_pause error: {e}")
+                self._send_text(500, "ERROR")
+            return
+
         self._send_text(404, "NOT_FOUND")
 
 
@@ -3113,14 +3204,20 @@ install_global_exception_hooks()
 enforce_single_instance()
 
 
+g_main_app: "LensMainApp | None" = None
+
+
 class LensMainApp:
     def __init__(self):
+        global g_main_app
+        g_main_app = self
         self.app = QApplication.instance() or QApplication(sys.argv)
         self.app.setQuitOnLastWindowClosed(False)
         self._base_tray_icon = resolve_tray_icon()
         self.app.setWindowIcon(self._base_tray_icon)
 
         self.archive_mgr = ArchiveManager()
+        self._pause_lens_upload = load_pause_lens_upload()
         self._last_tray_state = None
         self.tray = None
 
@@ -3149,6 +3246,7 @@ class LensMainApp:
         self.tray_sync_timer.start()
 
         g_bridge.show_toast_signal.connect(self.toast.display)
+        g_bridge.show_center_toast_signal.connect(self.toast.display_center)
         g_bridge.hide_toast_signal.connect(self.toast.hide)
         g_bridge.show_menu_signal.connect(self.menu_dialog.open_menu)
         g_bridge.start_capture_signal.connect(self.start_alt_semicolon_capture)
@@ -3196,9 +3294,24 @@ class LensMainApp:
                 background-color: rgba(244, 63, 94, 42);
                 color: {PALETTE_ROSE_LIGHT};
             }}
+            QMenu::indicator {{
+                width: 14px;
+                height: 14px;
+                margin-left: 6px;
+                border-radius: 3px;
+                border: 1px solid rgba(255, 255, 255, 80);
+                background-color: rgba(255, 255, 255, 16);
+            }}
+            QMenu::indicator:checked {{
+                background-color: {PALETTE_ROSE};
+                border: 1px solid {PALETTE_ROSE_LIGHT};
+            }}
         """)
 
         self.act_tray_capture = self.tray_menu.addAction("截图并立即上传 (Alt+;)")
+        self.act_tray_pause_lens = self.tray_menu.addAction("暂停触发 Google Lens (仅截图存桌面)")
+        self.act_tray_pause_lens.setCheckable(True)
+        self.act_tray_pause_lens.setChecked(self._pause_lens_upload)
         self.act_tray_batch = self.tray_menu.addAction("打开视觉检索面板 (长按 F8)")
         self.act_tray_open_dir = self.tray_menu.addAction("打开当前截图保存目录")
         self.act_tray_setting = self.tray_menu.addAction("Setting (目录 / 命名 / 透明度)")
@@ -3208,6 +3321,7 @@ class LensMainApp:
         self.act_tray_exit = self.tray_menu.addAction("Exit Service")
 
         self.act_tray_capture.triggered.connect(self.start_alt_semicolon_capture)
+        self.act_tray_pause_lens.toggled.connect(self.set_pause_lens_upload)
         self.act_tray_batch.triggered.connect(lambda: g_bridge.show_menu_signal.emit({}))
         self.act_tray_open_dir.triggered.connect(self._open_current_target_from_tray)
         self.act_tray_setting.triggered.connect(lambda: self.menu_dialog.open_with_setting_panel())
@@ -3237,24 +3351,69 @@ class LensMainApp:
         except Exception as e:
             log(f"sync_tray_badge_from_disk error: {e}")
 
+    def toggle_pause_lens_upload(self, show_center_toast: bool = True) -> bool:
+        new_paused = not self._pause_lens_upload
+        self.set_pause_lens_upload(new_paused, show_toast=not show_center_toast)
+        if show_center_toast:
+            if new_paused:
+                g_bridge.show_center_toast_signal.emit(
+                    "已暂停 Google Lens · 仅截图保存至桌面", 3000, "pause"
+                )
+            else:
+                g_bridge.show_center_toast_signal.emit(
+                    "已恢复 Google Lens 视觉检索", 3000, "success"
+                )
+        return new_paused
+
+    def set_pause_lens_upload(self, paused: bool, show_toast: bool = True):
+        paused = bool(paused)
+        if paused == self._pause_lens_upload:
+            return
+        self._pause_lens_upload = paused
+        save_pause_lens_upload(paused)
+
+        if hasattr(self, "act_tray_pause_lens"):
+            self.act_tray_pause_lens.blockSignals(True)
+            self.act_tray_pause_lens.setChecked(paused)
+            self.act_tray_pause_lens.blockSignals(False)
+
+        self._last_tray_state = None
+        self.sync_tray_badge_from_disk()
+
+        if show_toast:
+            if paused:
+                g_bridge.show_toast_signal.emit(
+                    "已暂停触发 Google Lens · 快捷键截图将保存至桌面", 2400, "pause"
+                )
+            else:
+                g_bridge.show_toast_signal.emit("已恢复触发 Google Lens 视觉检索", 2000, "success")
+
     def update_tray_badge(self, count: int, limit: int, folder_name: str, full_path: str):
         if self.tray is None:
             return
-        state = (count, limit, folder_name, full_path)
+        state = (count, limit, folder_name, full_path, self._pause_lens_upload)
         if state == self._last_tray_state:
             return
         self._last_tray_state = state
 
         try:
-            badged_icon = render_badged_tray_icon(self._base_tray_icon, count, limit)
-            self.tray.setIcon(badged_icon)
-            short_name = folder_name.replace("photos-archive-", "")
-            self.tray.setToolTip(
-                f"Google Lens Service (Port {PORT})\n"
-                f"目标目录: {short_name} ({count}/{limit} 张)\n"
-                f"路径: {full_path}\n"
-                f"左键点击：打开控制面板"
-            )
+            if self._pause_lens_upload:
+                self.tray.setIcon(make_grayscale_icon(self._base_tray_icon))
+                self.tray.setToolTip(
+                    f"Google Lens Service (Port {PORT}) [已暂停]\n"
+                    f"侧键(Home)+左键：仅截图保存至桌面（不触发 Google Lens）\n"
+                    f"右键托盘图标可恢复 Google Lens 功能"
+                )
+            else:
+                badged_icon = render_badged_tray_icon(self._base_tray_icon, count, limit)
+                self.tray.setIcon(badged_icon)
+                short_name = folder_name.replace("photos-archive-", "")
+                self.tray.setToolTip(
+                    f"Google Lens Service (Port {PORT})\n"
+                    f"目标目录: {short_name} ({count}/{limit} 张)\n"
+                    f"路径: {full_path}\n"
+                    f"左键点击：打开控制面板"
+                )
         except Exception as e:
             log(f"update_tray_badge error: {e}")
 
@@ -3354,12 +3513,12 @@ class LensMainApp:
                         if valid_imgs:
                             self._watch_active = False
                             self.clip_watch_timer.stop()
-                            self._archive_and_upload_captured(img_paths=[valid_imgs[0]])
+                            self._dispatch_captured_screenshot(img_paths=[valid_imgs[0]])
                             return
                     elif isinstance(c, Image.Image):
                         self._watch_active = False
                         self.clip_watch_timer.stop()
-                        self._archive_and_upload_captured(clip_bitmap=c)
+                        self._dispatch_captured_screenshot(clip_bitmap=c)
                         return
                 except Exception as e:
                     log(f"ImageGrab.grabclipboard check warning: {e}")
@@ -3368,10 +3527,62 @@ class LensMainApp:
             if not qimg.isNull():
                 self._watch_active = False
                 self.clip_watch_timer.stop()
-                self._archive_and_upload_captured(qimage_capture=qimg)
+                self._dispatch_captured_screenshot(qimage_capture=qimg)
                 return
         except Exception as e:
             log(f"_handle_clipboard_updated error: {e}")
+
+    def _dispatch_captured_screenshot(self, img_paths=None, clip_bitmap=None, qimage_capture=None):
+        if self._pause_lens_upload:
+            self._save_captured_to_desktop(
+                img_paths=img_paths,
+                clip_bitmap=clip_bitmap,
+                qimage_capture=qimage_capture,
+            )
+        else:
+            self._archive_and_upload_captured(
+                img_paths=img_paths,
+                clip_bitmap=clip_bitmap,
+                qimage_capture=qimage_capture,
+            )
+
+    def _save_captured_to_desktop(self, img_paths=None, clip_bitmap=None, qimage_capture=None):
+        try:
+            desktop_dir = get_desktop_dir()
+            stamp = time.strftime("%Y%m%d_%H%M%S")
+
+            def _next_desktop_path(ext: str) -> Path:
+                cand = desktop_dir / f"Screenshot_{stamp}{ext}"
+                idx = 1
+                while cand.exists():
+                    cand = desktop_dir / f"Screenshot_{stamp}_{idx}{ext}"
+                    idx += 1
+                return cand
+
+            saved_path = None
+            if qimage_capture is not None and not qimage_capture.isNull():
+                dest = _next_desktop_path(".png")
+                if qimage_capture.save(str(dest), "PNG"):
+                    saved_path = dest
+            elif clip_bitmap is not None:
+                dest = _next_desktop_path(".png")
+                clip_bitmap.save(dest, format="PNG")
+                saved_path = dest
+            elif img_paths:
+                src = img_paths[0]
+                if src.is_file():
+                    dest = _next_desktop_path(src.suffix or ".png")
+                    dest.write_bytes(src.read_bytes())
+                    saved_path = dest
+
+            if saved_path is None:
+                g_bridge.show_toast_signal.emit("桌面截图保存失败", 1800, "error")
+                return
+
+            g_bridge.show_toast_signal.emit(f"已截图保存至桌面 · {saved_path.name}", 2200, "success")
+        except Exception as e:
+            log(f"_save_captured_to_desktop error: {e}")
+            g_bridge.show_toast_signal.emit("桌面截图保存异常", 1800, "error")
 
     def _archive_and_upload_captured(self, img_paths=None, clip_bitmap=None, qimage_capture=None):
         try:

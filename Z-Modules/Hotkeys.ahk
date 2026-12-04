@@ -1,4 +1,4 @@
-﻿#Requires AutoHotkey v2.0
+#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\Hotkeys.ahk
 ; 说明: 全局功能键映射、多击与长按调度、极速单画布右键长按与 Python/AHK 双热重载引擎
@@ -1164,6 +1164,11 @@ LButton:: {
 
     isShortClick := KeyWait("LButton", "T0.35")
     if (!isShortClick) {
+        if (!g_HomeCaptureFiredThisHold) {
+            g_HomeCaptureFiredThisHold := true
+            g_LastLensCaptureTick := A_TickCount
+            SetTimer(() => ToggleGoogleLensPauseMode(), -1)
+        }
         KeyWait("LButton")
         return
     }
