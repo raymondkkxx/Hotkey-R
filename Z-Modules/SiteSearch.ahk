@@ -941,6 +941,45 @@ TriggerGithubSearch(*)      => ExecuteSiteSearch("github")
 TriggerGoogleSearch(*)      => ExecuteSiteSearch("google")
 TriggerZhihuSearch(*)       => ExecuteSiteSearch("zhihu")
 
+; ==============================================================================
+;   【`+g 智能剪贴板调度：图片 -> Google Lens，文本 -> Google 搜索】
+; ==============================================================================
+TriggerGoogleOrLensFromClipboard(*) {
+    global g_IsImageReady, g_IsTextReady, g_SavedImageClip, g_LastCopiedText
+    RadialCluster.HideAll()
+
+    ; 1. 优先检测当前剪贴板是否为图片（位图格式或复制的图片文件）
+    hasClipBitmap := (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+                   || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+                   || DllCall("IsClipboardFormatAvailable", "UInt", 17))
+    if (hasClipBitmap || GetClipboardImageFiles().Length > 0) {
+        TriggerGoogleLensSearch(false)
+        return
+    }
+
+    ; 2. 检测当前剪贴板是否为有效文本（同步更新 g_LastCopiedText 避免读取旧缓存）
+    clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (clipText != "") {
+        g_LastCopiedText := clipText
+        g_IsTextReady := true
+        g_IsImageReady := false
+        ExecuteSiteSearch("google")
+        return
+    }
+
+    ; 3. 当前剪贴板为空时，回退检查最近缓存状态
+    if (g_IsImageReady && IsSet(g_SavedImageClip) && g_SavedImageClip != "") {
+        TriggerGoogleLensSearch(false)
+        return
+    }
+    if (g_IsTextReady && IsSet(g_LastCopiedText) && Trim(g_LastCopiedText, " `t`r`n") != "") {
+        ExecuteSiteSearch("google")
+        return
+    }
+
+    SysUtils.ShowTip("剪贴板中无有效图片或文本")
+}
+
 TriggerGoogleImageSearch(*) {
     global g_LastCopiedText, PATH_Chrome
     RadialCluster.HideAll()

@@ -593,7 +593,6 @@ RegisterMultiTap("z",       4, QuadZAction)
 RegisterMultiTap("r",       3, TripleRAction)       
 RegisterMultiTap("y",       3, TripleYAction)       
 RegisterMultiTap("e",       4, QuadEAction)         
-RegisterMultiTap("a",       4, QuadAAction)         
 RegisterMultiTap("Space",   4, QuadSpaceAction)     
 RegisterMultiTap("n",       5, PentaNAction)        
 RegisterMultiTap("m",       4, QuadMAction)         
@@ -630,11 +629,6 @@ TripleYAction() {
 QuadEAction() { 
     Send("{Backspace 4}")
     SearchEverythingWithClipboard()
-}
-
-QuadAAction() { 
-    Send("{Backspace 4}")
-    SearchAnytxtWithClipboard()
 }
 
 QuadSpaceAction() {
@@ -879,13 +873,7 @@ ResetRButtonTapCount() {
 ` & 9::SysUtils.SmartRun(APP_Restart)
 ` & 0::SysUtils.SmartRun(APP_Shutdown)
 ` & n::SysUtils.SmartRun(APP_Ethernet)
-` & g:: {
-    if (g_IsImageReady || g_IsTextReady || SysUtils.SafeGetClipboard() != "") {
-        TriggerUpload()
-    } else {
-        SysUtils.ShowTip("剪贴板中无有效图片或文本")
-    }
-}
+` & g::TriggerGoogleOrLensFromClipboard()
 ` & d::PromptManager.Show()
 ` & p::OpenPowerShellSmart()
 ` & c::SysUtils.SmartRun(APP_CodePackGeneratorVBS)
@@ -1301,7 +1289,13 @@ ResetBacktickTapCount() {
 \ & t::CopyScriptToClipboard()
 \ & c::LaunchDeveloperTemplateSelector()
 \ & m::SysUtils.SmartRun(APP_Obsidian)
-\ & g::OpenChromeNewWindow()
+\ & g:: {
+    if (g_IsImageReady || g_IsTextReady || SysUtils.SafeGetClipboard() != "") {
+        TriggerUpload()
+    } else {
+        SysUtils.ShowTip("剪贴板中无有效图片或文本")
+    }
+}
 \ & f::OpenFirefoxNewWindow()
 \ & e::OpenEdgeNewWindow()
 \ & s::SysUtils.SmartRun(APP_StartupQuickAdd)
