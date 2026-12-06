@@ -187,8 +187,8 @@ global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maxim
 global CFG_MaximizeOffsetY      := 86
 global CFG_MaximizeSize         := "h45 w-1"
 
-global CFG_PinWindowOffsetX     := 109
-global CFG_PinWindowOffsetY     := 131
+global CFG_PinWindowOffsetX     := -115
+global CFG_PinWindowOffsetY     := 130
 global CFG_PinWindowSize        := "h44 w-1"
 
 global CFG_DesktopOffsetX       := -113     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
@@ -212,8 +212,8 @@ global CFG_Tile4OffsetY         := 132
 global CFG_Tile4Size            := "h44 w-1"
 
 ; [1/3 屏宽 5 窗口重叠堆叠 (等同于 F2 + 5)]
-global CFG_Tile5OffsetX         := 111
-global CFG_Tile5OffsetY         := 132
+global CFG_Tile5OffsetX         := 110
+global CFG_Tile5OffsetY         := 130
 global CFG_Tile5Size            := "h44 w-1"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
 

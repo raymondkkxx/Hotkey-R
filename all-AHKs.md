@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-11-30 16:22:02  
+> **生成时间**：2026-12-07 06:04:13  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **36** 个模块与脚本 | 总行数：**20804** 行 | 总大小：**776.38 KB**  
+> **归档文件清单**：共 **36** 个模块与脚本 | 总行数：**21838** 行 | 总大小：**817.13 KB**  
 
 ---
 
@@ -11,35 +11,35 @@
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 4.83 | 129 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 20.85 | 374 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 15.56 | 306 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 8.74 | 124 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 20.92 | 375 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 16.04 | 315 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 8.85 | 126 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 57.02 | 1170 |
-| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 41.52 | 1052 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 57.77 | 1176 |
+| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 41.89 | 1064 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 27.89 | 751 |
-| 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 15.42 | 390 |
-| 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 31.65 | 1009 |
+| 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 15.63 | 392 |
+| 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 31.95 | 1018 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 50.98 | 1590 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 53.43 | 1671 |
 | 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
-| 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.62 | 1165 |
+| 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
 | 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
 | 20 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
-| 21 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 67.19 | 2026 |
-| 22 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.5 | 294 |
+| 21 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.81 | 2093 |
+| 22 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 23 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
-| 24 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 86.76 | 2424 |
+| 24 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 95.55 | 2629 |
 | 25 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
 | 26 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
 | 27 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
 | 28 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
 | 29 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
-| 30 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 28.59 | 746 |
+| 30 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 53.15 | 1386 |
 | 31 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
 | 32 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
 | 33 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
@@ -199,7 +199,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：374 行
+* **代码行数**：375 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -490,6 +490,7 @@ global APP_SecurityCenter   := A_ScriptDir "\.bat\kill_windows_security_center.b
 global APP_KillPython       := A_ScriptDir "\.bat\kill-all-Python.bat"
 global APP_FuckIDM          := A_ScriptDir "\.bat\fuck-IDM.bat"
 global APP_RerunAnki        := A_ScriptDir "\.bat\rerun_anki.bat"
+global APP_StartWithWindows := A_ScriptDir "\.bat\start-with-windows.bat"
 global APP_StartupQuickAdd  := A_ScriptDir "\all_for_ahk\startup-quick-Add\run.vbs"
 global APP_SymbolInputPy    := A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py"
 global APP_Antigravity      := EnvGet("LOCALAPPDATA") "\Programs\antigravity\Antigravity.exe"
@@ -586,10 +587,10 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：306 行
+* **代码行数**：315 行
 
 ````autohotkey
-﻿#Requires AutoHotkey v2.0
+#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Config\Settings.ahk
 ; 说明: 全局常数、环形浮窗坐标偏移量、死区阈值、窗口关闭黑名单与全局运行时状态锁
@@ -612,6 +613,9 @@ global CFG_SnipastePasteSize    := "h46 w-1"
 global CFG_OpenAIOffsetX        := -52      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
 global CFG_OpenAIOffsetY        := -170
 global CFG_OpenAISize           := "h46 w-1"
+global CFG_WeChatOffsetX        := 0        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
+global CFG_WeChatOffsetY        := -169
+global CFG_WeChatSize           := "h46 w-1"
 global CFG_GeminiOffsetX        := -81      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
 global CFG_GeminiOffsetY        := -115
 global CFG_GeminiSize           := "h49 w-1"
@@ -775,8 +779,8 @@ global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maxim
 global CFG_MaximizeOffsetY      := 86
 global CFG_MaximizeSize         := "h45 w-1"
 
-global CFG_PinWindowOffsetX     := 109
-global CFG_PinWindowOffsetY     := 131
+global CFG_PinWindowOffsetX     := -115
+global CFG_PinWindowOffsetY     := 130
 global CFG_PinWindowSize        := "h44 w-1"
 
 global CFG_DesktopOffsetX       := -113     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
@@ -798,6 +802,12 @@ global CFG_Tile3Size            := "h44 w-1"
 global CFG_Tile4OffsetX         := 69
 global CFG_Tile4OffsetY         := 132
 global CFG_Tile4Size            := "h44 w-1"
+
+; [1/3 屏宽 5 窗口重叠堆叠 (等同于 F2 + 5)]
+global CFG_Tile5OffsetX         := 110
+global CFG_Tile5OffsetY         := 130
+global CFG_Tile5Size            := "h44 w-1"
+global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
 
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
 global CFG_VSCodeOffsetX        := 161
@@ -905,7 +915,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：124 行
+* **代码行数**：126 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1016,6 +1026,7 @@ global ICON_Ocr           := ResolveIconPath("ocr.png")
 global ICON_Excerpt       := ResolveIconPath("excerpt.png")
 global ICON_CopyQ         := ResolveIconPath("copyq.png")
 global ICON_WeType        := ResolveIconPath("wetype.png")
+global ICON_WeChat        := ResolveIconPath("wechat.png")
 global ICON_VSCode        := ResolveIconPath("vscode.png")
 global ICON_Pwa           := ResolveIconPath("pwa.png")
 
@@ -1032,6 +1043,7 @@ global ICON_Tile1         := ResolveIconPath("1.png")
 global ICON_Tile2         := ResolveIconPath("2.png")
 global ICON_Tile3         := ResolveIconPath("3.png")
 global ICON_Tile4         := ResolveIconPath("4.png")
+global ICON_Tile5         := ResolveIconPath("5.png")
 ````
 
 ---
@@ -1406,7 +1418,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1170 行
+* **代码行数**：1176 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1675,6 +1687,7 @@ class RadialCluster {
         this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h30 w-1")
         this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h46 w-1", "贴图")
         this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h46 w-1", "GPT")
+        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h46 w-1", "微信")
         this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h49 w-1")
         this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h35 w-1", "固定")
 
@@ -1751,6 +1764,7 @@ class RadialCluster {
         this.AddItem("tile_2",       "TileSplitTwo",            ICON_Tile2,       CFG_Tile2OffsetX,       CFG_Tile2OffsetY,       "TriggerTile2",              "",                        "h44 w-1", "2")
         this.AddItem("tile_3",       "TileSplitThree",          ICON_Tile3,       CFG_Tile3OffsetX,       CFG_Tile3OffsetY,       "TriggerTile3",              "",                        "h44 w-1", "3")
         this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "h44 w-1", "4")
+        this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h44 w-1", "5")
 
         ; 13. VS Code 智能唤起
         this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
@@ -2080,7 +2094,7 @@ class RadialCluster {
             if (isPureFile) {
                 isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "padlock")
             } else {
-                isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
+                isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
             }
             item.visible := (isTarget && item.offY < 230)
         }
@@ -2483,6 +2497,8 @@ ShowSnipastePasteIcon(duration := 2000)=> RadialCluster.ShowItem("snipaste_paste
 HideSnipastePasteIcon(*)               => RadialCluster.HideItem("snipaste_paste")
 ShowOpenAIIcon(duration := 2000)       => RadialCluster.ShowItem("openai", duration)
 HideOpenAIIcon(*)                      => RadialCluster.HideItem("openai")
+ShowWeChatIcon(duration := 2000)       => RadialCluster.ShowItem("wechat", duration)
+HideWeChatIcon(*)                      => RadialCluster.HideItem("wechat")
 ShowFloatingIcon(duration := 2000)     => RadialCluster.ShowItem("gemini", duration)
 HideFloatingIcon(*)                    => RadialCluster.HideItem("gemini")
 ShowQuickAllIcon(duration := 2000)     => RadialCluster.ShowItem("quick-all", duration)
@@ -2577,6 +2593,8 @@ ShowTile3Icon(duration := 2000)        => RadialCluster.ShowItem("tile_3", durat
 HideTile3Icon(*)                       => RadialCluster.HideItem("tile_3")
 ShowTile4Icon(duration := 2000)        => RadialCluster.ShowItem("tile_4", duration)
 HideTile4Icon(*)                       => RadialCluster.HideItem("tile_4")
+ShowTile5Icon(duration := 2000)        => RadialCluster.ShowItem("tile_5", duration)
+HideTile5Icon(*)                       => RadialCluster.HideItem("tile_5")
 ShowVSCodeIcon(duration := 2000)       => RadialCluster.ShowItem("vscode", duration)
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
 ````
@@ -2589,7 +2607,7 @@ HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
 * **相对路径**：`Z-Lib\SysUtils.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\SysUtils.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1052 行
+* **代码行数**：1064 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -2623,6 +2641,17 @@ class SysUtils {
             }
         }
         return false
+    }
+
+    static SafeGetClipboardAll(maxAttempts := 8, delayMs := 35) {
+        Loop maxAttempts {
+            try {
+                return ClipboardAll()
+            } catch {
+                Sleep(delayMs)
+            }
+        }
+        return ""
     }
 
     ; --- 鼠标与屏幕多 DPI 自适应计算 ---
@@ -3631,6 +3660,7 @@ class SysUtils {
 ; 保持向下兼容的全局包装别名
 SafeGetClipboard(maxAttempts := 6, delayMs := 35) => SysUtils.SafeGetClipboard(maxAttempts, delayMs)
 SafeSetClipboard(val, maxAttempts := 6, delayMs := 35) => SysUtils.SafeSetClipboard(val, maxAttempts, delayMs)
+SafeGetClipboardAll(maxAttempts := 8, delayMs := 35) => SysUtils.SafeGetClipboardAll(maxAttempts, delayMs)
 UriEncode(str) => SysUtils.UriEncode(str)
 BringToTop(hwnd) => SysUtils.BringToTop(hwnd)
 SwitchInputMethod(playSound := false) => SysUtils.SwitchInputMethod(playSound)
@@ -4418,7 +4448,7 @@ TriggerMinimizeMonitorAll(*) {
 * **相对路径**：`Z-Modules\ClipboardWatcher.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ClipboardWatcher.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：390 行
+* **代码行数**：392 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -4512,7 +4542,7 @@ class ClipboardWatcher {
         isPureFile := false
         if (this.DetectClipboardMedia(&isPureFile)) {
             g_LastImageCopyTime := A_TickCount
-            g_SavedImageClip    := ClipboardAll()
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
             g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
             g_IsImageReady      := true
             g_IsTextReady       := (g_LastCopiedText != "")
@@ -4540,13 +4570,13 @@ class ClipboardWatcher {
 
         g_LastActiveTargetWin := WinExist("A")
         g_PriorClipboardText  := SysUtils.SafeGetClipboard()
-        g_PriorClipboardAll   := ClipboardAll()
+        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
 
         ; 1. 同步剪贴板中的图片或本地文件状态（供完整面板中的 Gemini/Lens/贴图直接使用）
         isPureFile := false
         if (this.DetectClipboardMedia(&isPureFile)) {
             g_LastImageCopyTime := A_TickCount
-            g_SavedImageClip    := ClipboardAll()
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
             g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
             g_IsImageReady      := true
             g_IsTextReady       := (g_LastCopiedText != "")
@@ -4573,12 +4603,14 @@ class ClipboardWatcher {
     static RestorePriorClipboard(oldClip) {
         global g_IsImageReady, g_IsTextReady, g_SavedImageClip, g_LastImageCopyTime, g_LastCopiedText
         this.SuppressAutoImage(1000)
+        if !IsObject(oldClip)
+            return
         SysUtils.SafeSetClipboard(oldClip)
         isPureFile := false
         if (this.DetectClipboardMedia(&isPureFile)) {
             g_IsImageReady      := true
             g_IsTextReady       := isPureFile
-            g_SavedImageClip    := ClipboardAll()
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
             g_LastImageCopyTime := A_TickCount
             g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
         } else {
@@ -4600,8 +4632,8 @@ class ClipboardWatcher {
 
         g_LastActiveTargetWin := WinExist("A")
         g_PriorClipboardText  := SysUtils.SafeGetClipboard()
-        g_PriorClipboardAll   := ClipboardAll()
-        oldClip := ClipboardAll()
+        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
         SysUtils.SafeSetClipboard("")
         
         SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
@@ -4616,7 +4648,7 @@ class ClipboardWatcher {
              || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
              || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
                 g_LastImageCopyTime := A_TickCount
-                g_SavedImageClip    := ClipboardAll()
+                g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
                 g_LastCopiedText    := ""
                 g_IsImageReady      := true
                 g_IsTextReady       := false
@@ -4624,7 +4656,7 @@ class ClipboardWatcher {
                 trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
                 if (trimmedFiles != "") {
                     g_LastImageCopyTime := A_TickCount
-                    g_SavedImageClip    := ClipboardAll()
+                    g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
                     g_LastCopiedText    := trimmedFiles
                     g_IsTextReady       := true
                     g_IsImageReady      := true
@@ -4763,8 +4795,8 @@ class ClipboardWatcher {
         
         g_LastActiveTargetWin := endWin
         g_PriorClipboardText  := priorText
-        g_PriorClipboardAll   := ClipboardAll()
-        oldClip := ClipboardAll()
+        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
         ClipboardWatcher.SuppressAutoImage(1000)
         SysUtils.SafeSetClipboard("")
 
@@ -4821,7 +4853,7 @@ ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
 * **相对路径**：`Z-Modules\ExternalTools.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ExternalTools.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1009 行
+* **代码行数**：1018 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4893,7 +4925,7 @@ TriggerExcerptSave(*) {
         return
     }
 
-    oldClip := ClipboardAll()
+    oldClip := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard(rawText)
     if !ClipWait(0.5, 1) {
         SysUtils.SafeSetClipboard(oldClip)
@@ -5833,6 +5865,15 @@ TriggerWeType(*) {
         SysUtils.ShowTip("❌ 启动微信输入法失败：" . err.Message, -2500)
     }
 }
+
+; ==============================================================================
+;           【微信快速打开 (Ctrl+Alt+W)】
+; ==============================================================================
+
+TriggerWeChat(*) {
+    RadialCluster.HideAll()
+    SendEvent("^!w")
+}
 ````
 
 ---
@@ -6358,10 +6399,10 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1590 行
+* **代码行数**：1671 行
 
 ````autohotkey
-﻿#Requires AutoHotkey v2.0
+#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\Hotkeys.ahk
 ; 说明: 全局功能键映射、多击与长按调度、极速单画布右键长按与 Python/AHK 双热重载引擎
@@ -6371,7 +6412,31 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 ;            【一、 基础功能快捷键 (解决 Alt 键粘滞)】
 ; ==============================================================================
 
-F1::Send("^z")
+; ==============================================================================
+;           【F1 智能长短按调度：短按复制并展示悬浮面板，长按全选再复制并展示悬浮面板】
+; ==============================================================================
+
+$F1::HandleF1Key()
+
+HandleF1Key(*) {
+    static isF1Held := false
+    if (isF1Held)
+        return
+
+    isF1Held := true
+    try {
+        if KeyWait("F1", "T0.28") {
+            ; 短按 F1：复制并展示悬浮面板
+            ManualCopyAndShowIcons("^c")
+        } else {
+            ; 长按 F1：全选再复制，并展示悬浮面板
+            SelectAllCopyAndShowIcons()
+            KeyWait("F1")
+        }
+    } finally {
+        isF1Held := false
+    }
+}
 
 ; ==============================================================================
 ;            【桌面全量分屏与槽位定向移动 (F2 组合键生态 & Windows Zoom)】
@@ -6384,6 +6449,8 @@ F2 & 1::WindowTileManager.MaximizeAll()
 F2 & 2::WindowTileManager.Tile(2)
 F2 & 3::WindowTileManager.Tile(3)
 F2 & 4::WindowTileManager.Tile(4)
+F2 & 5::WindowTileManager.StackFive()
+F2 & 6::WindowTileManager.Tile(6)
 
 F2 & Left::WindowTileManager.MoveActiveWindow("Left")
 F2 & Right::WindowTileManager.MoveActiveWindow("Right")
@@ -6410,31 +6477,7 @@ F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 F3::Send("^v")
 F4::Send("^a")
 
-; ==============================================================================
-;           【F5 智能长短按调度：短按复制并展示悬浮面板，长按全选再复制并展示悬浮面板】
-; ==============================================================================
-
-$F5::HandleF5Key()
-
-HandleF5Key(*) {
-    static isF5Held := false
-    if (isF5Held)
-        return
-
-    isF5Held := true
-    try {
-        if KeyWait("F5", "T0.28") {
-            ; 短按 F5：复制并展示悬浮面板
-            ManualCopyAndShowIcons("^c")
-        } else {
-            ; 长按 F5：全选再复制，并展示悬浮面板
-            SelectAllCopyAndShowIcons()
-            KeyWait("F5")
-        }
-    } finally {
-        isF5Held := false
-    }
-}
+F5::Send("^z")
 
 SelectAllCopyAndShowIcons() {
     global g_LastCopiedText, g_IsTextReady, g_IsImageReady, g_SavedImageClip, g_LastImageCopyTime
@@ -6444,8 +6487,8 @@ SelectAllCopyAndShowIcons() {
 
     g_LastActiveTargetWin := WinExist("A")
     g_PriorClipboardText  := SysUtils.SafeGetClipboard()
-    g_PriorClipboardAll   := ClipboardAll()
-    oldClip := ClipboardAll()
+    g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+    oldClip := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard("")
 
     SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
@@ -6460,7 +6503,7 @@ SelectAllCopyAndShowIcons() {
          || DllCall("IsClipboardFormatAvailable", "UInt", 8)
          || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
             g_LastImageCopyTime := A_TickCount
-            g_SavedImageClip    := ClipboardAll()
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
             g_LastCopiedText    := ""
             g_IsImageReady      := true
             g_IsTextReady       := false
@@ -6468,7 +6511,7 @@ SelectAllCopyAndShowIcons() {
             trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
             if (trimmedFiles != "") {
                 g_LastImageCopyTime := A_TickCount
-                g_SavedImageClip    := ClipboardAll()
+                g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
                 g_LastCopiedText    := trimmedFiles
                 g_IsTextReady       := true
                 g_IsImageReady      := true
@@ -6655,7 +6698,87 @@ $!+\::TriggerEnglishDictFromClipboard()
 
 $F11::TranslateSelected()
 
-F12::Send("^+{Esc}")
+; ==============================================================================
+;           【F12 智能调度：单击打开任务管理器 (^+{Esc})，快速4连击运行 start-with-windows.bat】
+; ==============================================================================
+
+global g_F12TapCount := 0
+
+$F12::HandleF12Key()
+
+HandleF12Key(*) {
+    global g_F12TapCount
+    KeyWait("F12")
+
+    g_F12TapCount++
+
+    if (g_F12TapCount >= 4) {
+        g_F12TapCount := 0
+        SetTimer(ProcessSingleF12, 0)
+        RunStartWithWindowsBat()
+        return
+    }
+
+    SetTimer(ProcessSingleF12, -300)
+}
+
+ProcessSingleF12() {
+    global g_F12TapCount
+    tapCount := g_F12TapCount
+    g_F12TapCount := 0
+
+    if (tapCount == 1) {
+        Send("^+{Esc}")
+    }
+}
+
+RunStartWithWindowsBat() {
+    global APP_StartWithWindows
+    batPath := (IsSet(APP_StartWithWindows) && APP_StartWithWindows != "")
+        ? APP_StartWithWindows
+        : (A_ScriptDir "\.bat\start-with-windows.bat")
+
+    if !FileExist(batPath) {
+        SysUtils.ShowTip("❌ File not found: " . batPath, -2500)
+        return
+    }
+
+    ; Share the exact same 10-second exclusive lock file with f12_guard.exe
+    lockFile := A_Temp "\HotkeyR_StartWithWindows.lock"
+    nowTick := DllCall("Kernel32\GetTickCount64", "UInt64")
+    acquired := false
+
+    Loop 6 {
+        try {
+            f := FileOpen(lockFile, "rw -rwd", "UTF-8-RAW")
+            try {
+                content := Trim(f.Read(), " `t`r`n")
+                if (content != "" && IsInteger(content)) {
+                    lastTick := Integer(content)
+                    if (lastTick > 0 && nowTick >= lastTick && (nowTick - lastTick) < 10000) {
+                        return
+                    }
+                }
+                f.Length := 0
+                f.Pos := 0
+                f.Write(String(nowTick))
+                acquired := true
+                break
+            } finally {
+                f.Close()
+            }
+        } catch {
+            Sleep(15)
+        }
+    }
+
+    if (!acquired)
+        return
+
+    SplitPath(batPath, , &workDir)
+    SysUtils.ShowTip("🚀 Launching start-with-windows.bat ...", -1500)
+    Run('"' batPath '" --locked', workDir)
+}
 
 TriggerEnglishDictFromClipboard(*) {
     global PORT_EnglishDict, APP_TranslatorEnPy
@@ -6875,7 +6998,6 @@ RegisterMultiTap("z",       4, QuadZAction)
 RegisterMultiTap("r",       3, TripleRAction)       
 RegisterMultiTap("y",       3, TripleYAction)       
 RegisterMultiTap("e",       4, QuadEAction)         
-RegisterMultiTap("a",       4, QuadAAction)         
 RegisterMultiTap("Space",   4, QuadSpaceAction)     
 RegisterMultiTap("n",       5, PentaNAction)        
 RegisterMultiTap("m",       4, QuadMAction)         
@@ -6886,7 +7008,7 @@ RegisterMultiTap("b",       4, QuadBAction)
 RegisterMultiTap("w",       4, QuadWAction)         
 RegisterMultiTap("s",       4, QuadSAction)         
 RegisterMultiTap("v",       4, QuadVAction)         
-RegisterMultiTap("i",       4, QuadIAction)
+RegisterMultiTap("i",       4, QuadIAction)         
 RegisterMultiTap("p",       4, QuadPAction)
 
 TripleQAction() {
@@ -6912,11 +7034,6 @@ TripleYAction() {
 QuadEAction() { 
     Send("{Backspace 4}")
     SearchEverythingWithClipboard()
-}
-
-QuadAAction() { 
-    Send("{Backspace 4}")
-    SearchAnytxtWithClipboard()
 }
 
 QuadSpaceAction() {
@@ -7161,13 +7278,7 @@ ResetRButtonTapCount() {
 ` & 9::SysUtils.SmartRun(APP_Restart)
 ` & 0::SysUtils.SmartRun(APP_Shutdown)
 ` & n::SysUtils.SmartRun(APP_Ethernet)
-` & g:: {
-    if (g_IsImageReady || g_IsTextReady || SysUtils.SafeGetClipboard() != "") {
-        TriggerUpload()
-    } else {
-        SysUtils.ShowTip("剪贴板中无有效图片或文本")
-    }
-}
+` & g::TriggerGoogleOrLensFromClipboard()
 ` & d::PromptManager.Show()
 ` & p::OpenPowerShellSmart()
 ` & c::SysUtils.SmartRun(APP_CodePackGeneratorVBS)
@@ -7446,6 +7557,11 @@ LButton:: {
 
     isShortClick := KeyWait("LButton", "T0.35")
     if (!isShortClick) {
+        if (!g_HomeCaptureFiredThisHold) {
+            g_HomeCaptureFiredThisHold := true
+            g_LastLensCaptureTick := A_TickCount
+            SetTimer(() => ToggleGoogleLensPauseMode(), -1)
+        }
         KeyWait("LButton")
         return
     }
@@ -7578,7 +7694,13 @@ ResetBacktickTapCount() {
 \ & t::CopyScriptToClipboard()
 \ & c::LaunchDeveloperTemplateSelector()
 \ & m::SysUtils.SmartRun(APP_Obsidian)
-\ & g::OpenChromeNewWindow()
+\ & g:: {
+    if (g_IsImageReady || g_IsTextReady || SysUtils.SafeGetClipboard() != "") {
+        TriggerUpload()
+    } else {
+        SysUtils.ShowTip("剪贴板中无有效图片或文本")
+    }
+}
 \ & f::OpenFirefoxNewWindow()
 \ & e::OpenEdgeNewWindow()
 \ & s::SysUtils.SmartRun(APP_StartupQuickAdd)
@@ -8875,7 +8997,7 @@ class PWAManager {
 
             g_IsManualShowing := true
             SetTimer(() => (g_IsManualShowing := false), -1200)
-            oldClip := ClipboardAll()
+            oldClip := SysUtils.SafeGetClipboardAll()
 
             menuOpened := false
             try {
@@ -9094,7 +9216,7 @@ class PWAManager {
         g_IsManualShowing := true
         SetTimer(() => (g_IsManualShowing := false), -750)
 
-        oldClip := ClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
         try {
             if (WinActive("A") != hwnd) {
                 SysUtils.BringToTop(hwnd)
@@ -9940,7 +10062,7 @@ OpenPromptManagerSetting(*) => PromptManager.Show(true)
 * **相对路径**：`Z-Modules\SiteSearch.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\SiteSearch.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2026 行
+* **代码行数**：2093 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -10114,7 +10236,7 @@ TriggerPromptUpload(*) {
             Sleep(400)
         }
         
-        oldClip := ClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
         hasImg  := (g_LastImageCopyTime > 0 && (A_TickCount - g_LastImageCopyTime) < 8000)
         
         if (hasImg && g_SavedImageClip != "") {
@@ -10293,7 +10415,7 @@ TriggerUploadNewWindow(customText := "", autoSend := false) {
             Sleep(400)
         }
 
-        oldClip := ClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
 
         if (hasImg) {
             if (g_SavedImageClip != "") {
@@ -10558,7 +10680,7 @@ TriggerOpenAIUploadNewWindow(customText := "", autoSend := false) {
             Sleep(250)
         }
 
-        oldClip := ClipboardAll()
+        oldClip := SysUtils.SafeGetClipboardAll()
 
         if (hasMedia) {
             if (g_SavedImageClip != "") {
@@ -10886,6 +11008,45 @@ TriggerGithubSearch(*)      => ExecuteSiteSearch("github")
 TriggerGoogleSearch(*)      => ExecuteSiteSearch("google")
 TriggerZhihuSearch(*)       => ExecuteSiteSearch("zhihu")
 
+; ==============================================================================
+;   【`+g 智能剪贴板调度：图片 -> Google Lens，文本 -> Google 搜索】
+; ==============================================================================
+TriggerGoogleOrLensFromClipboard(*) {
+    global g_IsImageReady, g_IsTextReady, g_SavedImageClip, g_LastCopiedText
+    RadialCluster.HideAll()
+
+    ; 1. 优先检测当前剪贴板是否为图片（位图格式或复制的图片文件）
+    hasClipBitmap := (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+                   || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+                   || DllCall("IsClipboardFormatAvailable", "UInt", 17))
+    if (hasClipBitmap || GetClipboardImageFiles().Length > 0) {
+        TriggerGoogleLensSearch(false)
+        return
+    }
+
+    ; 2. 检测当前剪贴板是否为有效文本（同步更新 g_LastCopiedText 避免读取旧缓存）
+    clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (clipText != "") {
+        g_LastCopiedText := clipText
+        g_IsTextReady := true
+        g_IsImageReady := false
+        ExecuteSiteSearch("google")
+        return
+    }
+
+    ; 3. 当前剪贴板为空时，回退检查最近缓存状态
+    if (g_IsImageReady && IsSet(g_SavedImageClip) && g_SavedImageClip != "") {
+        TriggerGoogleLensSearch(false)
+        return
+    }
+    if (g_IsTextReady && IsSet(g_LastCopiedText) && Trim(g_LastCopiedText, " `t`r`n") != "") {
+        ExecuteSiteSearch("google")
+        return
+    }
+
+    SysUtils.ShowTip("剪贴板中无有效图片或文本")
+}
+
 TriggerGoogleImageSearch(*) {
     global g_LastCopiedText, PATH_Chrome
     RadialCluster.HideAll()
@@ -11099,7 +11260,7 @@ TriggerGoogleLensSearch(isPwa := false) {
     if (hasImg) {
         CompressImageForGoogleLens(targetImgFile, &lensMode, &lensSizeInfo)
         Sleep(30)
-        g_SavedImageClip := ClipboardAll()
+        g_SavedImageClip := SysUtils.SafeGetClipboardAll()
     }
 
     lensUrl := (IsSet(URL_GoogleLens) && URL_GoogleLens != "") ? URL_GoogleLens : "https://lens.google.com/"
@@ -11323,6 +11484,34 @@ TriggerGoogleLensCapture(*) {
     }
 }
 
+ToggleGoogleLensPauseMode(*) {
+    global PORT_GoogleLensService
+    static isToggling := false
+    if (isToggling)
+        return
+    isToggling := true
+    try {
+        RadialCluster.HideAll()
+        serverReady := EnsureLensServerRunning()
+        if (!serverReady) {
+            SysUtils.ShowTip("⚠️ Google Lens 后台服务启动失败", -2000)
+            return
+        }
+
+        port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
+        res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toggle_pause", "{}", false, 1200)
+        if (res == "") {
+            Sleep(300)
+            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toggle_pause", "{}", false, 1200)
+        }
+        if (res == "") {
+            SysUtils.ShowTip("⚠️ Google Lens 后台服务未响应 (端口 " . port . ")", -2000)
+        }
+    } finally {
+        isToggling := false
+    }
+}
+
 OpenSitePromptManager(siteKey) {
     RadialCluster.HideAll()
     if !SITE_CONFIGS.Has(siteKey)
@@ -11490,7 +11679,7 @@ TriggerCopyAction(*) {
     global g_LastCopiedText, g_IsTextReady, g_IsImageReady
 
     ActivateTargetEditorWindow()
-    oldClip := ClipboardAll()
+    oldClip := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard("")
 
     SendEditorKeyChord("{Ctrl Down}c{Ctrl Up}")
@@ -11527,7 +11716,7 @@ TriggerSelectAllCopyAction(*) {
 
     ActivateTargetEditorWindow()
 
-    oldClip := ClipboardAll()
+    oldClip := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard("")
 
     SendEditorKeyChord("{Ctrl Down}a{Ctrl Up}", 85)
@@ -12043,7 +12232,7 @@ GetSelectedTextSafely() {
     Send("{Ctrl Up}{Shift Up}{Alt Up}")
     Sleep(30)
 
-    ClipSaved := ClipboardAll()
+    ClipSaved := SysUtils.SafeGetClipboardAll()
     SysUtils.SafeSetClipboard("")
 
     Send("^c")
@@ -12085,7 +12274,7 @@ DoTranslateAndReplace(text) {
     if (translatedText != "") {
         finalText := leadWs . Trim(translatedText, " `t`r`n") . trailWs
 
-        ClipSaved := ClipboardAll()
+        ClipSaved := SysUtils.SafeGetClipboardAll()
         SysUtils.SafeSetClipboard("")
         SysUtils.SafeSetClipboard(finalText)
         if !ClipWait(1, 1) {
@@ -12372,13 +12561,13 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2424 行
+* **代码行数**：2629 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\WindowTileManager.ahk
-; 说明: 桌面多窗口智能分屏平铺、新窗口自适应、槽位固定置顶(12px间隙/即刻疏散)、普通窗口1px间隙、即时尺寸解绑、释放槽位优先承接与单槽位被覆盖窗口轮换
+; 说明: 桌面多窗口智能分屏平铺、新窗口自适应、槽位固定置顶(12px间隙/即刻疏散)、普通窗口1px间隙(6分屏左右30px间隙)、即时尺寸解绑、释放槽位优先承接与单槽位被覆盖窗口轮换
 ; 修复:
 ;   1. 彻底隔离置顶窗口所在槽位：任何窗口激活(含Win+Tab弹跳)、单槽位兜底唤醒、全槽位顺时针轮转均严禁进入置顶槽位，确保置顶窗口下方零窗口残留
 ;   2. 增强 TogglePinHoverWindow 置顶后的底层疏散复检，防止异步重绘窗口滞留置顶槽位
@@ -12392,6 +12581,7 @@ class WindowTileManager {
     static pinnedWindows      := Map()   ; hwnd -> { mon: curMon, slotIdx: sIdx, slot: targetSlot, time: tick, w: cardW, h: cardH, graceTime: tick }
     static PINNED_GAP         := 12      ; 置顶卡片窗口内缩间距 (像素)
     static NORMAL_GAP         := 1       ; 普通非置顶窗口之间的物理间距 (像素)
+    static SPLIT6_CENTER_GAP  := 30      ; 6槽位分屏下左右两侧窗口之间的水平间隙 (像素)
 
     ; 刚释放置顶的槽位记忆（确保新窗口绝对优先占领此槽位）
     static recentlyVacatedSlots := Map() ; mon -> slotIdx
@@ -12830,7 +13020,7 @@ class WindowTileManager {
             return
         }
 
-        slots := this.CalculateSlots(dominantMode, wL, wT, workW, workH, false)
+        slots := this.CalculateSlots(dominantMode, wL, wT, workW, workH, (workW < workH))
         slotCount := slots.Length
         if (slotCount == 0)
             return
@@ -12969,7 +13159,7 @@ class WindowTileManager {
             this.lastSplitModes[targetMon] := splitCount
         }
 
-        maxQuota := (splitCount == 4) ? 3 : (splitCount == 3) ? 2 : (splitCount == 2) ? 1 : 0
+        maxQuota := (splitCount >= 2) ? (splitCount - 1) : 0
         if (maxQuota <= 0)
             return
 
@@ -13313,7 +13503,7 @@ class WindowTileManager {
             else if (direction == "Up")
                 targetSlotIdx := 1
             else if (direction == "Down")
-                targetSlotIdx := (splitCount == 4) ? 3 : 2
+                targetSlotIdx := (splitCount == 6) ? (isVertical ? 3 : 4) : (splitCount == 4) ? 3 : 2
         } else {
             switch splitCount {
                 case 2:
@@ -13356,6 +13546,37 @@ class WindowTileManager {
                         row := Min(1, row + 1)
 
                     targetSlotIdx := (row * 2) + col + 1
+
+                case 6:
+                    if (!isVertical) {
+                        row := (curSlotIdx > 3) ? 1 : 0
+                        col := Mod(curSlotIdx - 1, 3)
+
+                        if (direction == "Left")
+                            col := Max(0, col - 1)
+                        else if (direction == "Right")
+                            col := Min(2, col + 1)
+                        else if (direction == "Up")
+                            row := Max(0, row - 1)
+                        else if (direction == "Down")
+                            row := Min(1, row + 1)
+
+                        targetSlotIdx := (row * 3) + col + 1
+                    } else {
+                        row := (curSlotIdx - 1) // 2
+                        col := Mod(curSlotIdx - 1, 2)
+
+                        if (direction == "Left")
+                            col := Max(0, col - 1)
+                        else if (direction == "Right")
+                            col := Min(1, col + 1)
+                        else if (direction == "Up")
+                            row := Max(0, row - 1)
+                        else if (direction == "Down")
+                            row := Min(2, row + 1)
+
+                        targetSlotIdx := (row * 2) + col + 1
+                    }
             }
         }
 
@@ -13419,7 +13640,7 @@ class WindowTileManager {
     }
 
     ; ==============================================================================
-    ;           【四、 核心槽位网格计算 (未置顶窗口全局严守 1px 间隙)】
+    ;           【四、 核心槽位网格计算 (普通窗口默认 1px 间隙，6分屏左右 30px 间隙)】
     ; ==============================================================================
 
     static CalculateSlots(splitCount, left, top, width, height, isVertical) {
@@ -13472,6 +13693,52 @@ class WindowTileManager {
                 slots.Push({ x: left + w1 + gap, y: top,          w: w2, h: h1 })  ; 2: 右上
                 slots.Push({ x: left,          y: top + h1 + gap, w: w1, h: h2 })  ; 3: 左下
                 slots.Push({ x: left + w1 + gap, y: top + h1 + gap, w: w2, h: h2 })  ; 4: 右下
+
+            case 6:
+                if (!isVertical) {
+                    lrGap := this.SPLIT6_CENTER_GAP
+                    availW := width - lrGap
+                    w1 := availW // 2
+                    w2 := availW - w1
+                    wMid := w1
+
+                    xLeft  := left
+                    xMid   := left + ((width - wMid) // 2)
+                    xRight := left + w1 + lrGap
+
+                    availH := height - gap
+                    h1 := availH // 2
+                    h2 := availH - h1
+                    y2 := top + h1 + gap
+
+                    slots.Push({ x: xLeft,  y: top, w: w1,   h: h1 })  ; 1: 左上 (1/4屏)
+                    slots.Push({ x: xMid,   y: top, w: wMid, h: h1 })  ; 2: 中上 (1/4屏, 居中叠加)
+                    slots.Push({ x: xRight, y: top, w: w2,   h: h1 })  ; 3: 右上 (1/4屏)
+                    slots.Push({ x: xLeft,  y: y2,  w: w1,   h: h2 })  ; 4: 左下 (1/4屏)
+                    slots.Push({ x: xMid,   y: y2,  w: wMid, h: h2 })  ; 5: 中下 (1/4屏, 居中叠加)
+                    slots.Push({ x: xRight, y: y2,  w: w2,   h: h2 })  ; 6: 右下 (1/4屏)
+                } else {
+                    availW := width - gap
+                    w1 := availW // 2
+                    w2 := availW - w1
+                    x2 := left + w1 + gap
+
+                    availH := height - gap
+                    h1 := availH // 2
+                    h2 := availH - h1
+                    hMid := h1
+
+                    yTop := top
+                    yMid := top + ((height - hMid) // 2)
+                    yBot := top + h1 + gap
+
+                    slots.Push({ x: left, y: yTop, w: w1, h: h1 })
+                    slots.Push({ x: x2,   y: yTop, w: w2, h: h1 })
+                    slots.Push({ x: left, y: yMid, w: w1, h: hMid })
+                    slots.Push({ x: x2,   y: yMid, w: w2, h: hMid })
+                    slots.Push({ x: left, y: yBot, w: w1, h: h2 })
+                    slots.Push({ x: x2,   y: yBot, w: w2, h: h2 })
+                }
         }
         return slots
     }
@@ -13635,9 +13902,77 @@ class WindowTileManager {
             DllCall("User32\BringWindowToTop", "Ptr", hwnd)
         }
 
-        if (candidates.Length > 0) {
+        if (splitCount == 6) {
+            ; 6槽位中，居中槽位 (横屏为 2/5，竖屏为 3/4) 需置于两侧槽位之上，避免被左右窗口遮挡
+            midSlotA := isVertical ? 3 : 2
+            midSlotB := isVertical ? 4 : 5
+            if (winCount >= midSlotB)
+                DllCall("User32\BringWindowToTop", "Ptr", candidates[midSlotB])
+            if (winCount >= midSlotA)
+                this.BringToTop(candidates[midSlotA])
+            else if (winCount > 0)
+                this.BringToTop(candidates[1])
+        } else if (candidates.Length > 0) {
             this.BringToTop(candidates[1])
         }
+    }
+
+    ; 将当前显示器所有窗口调整为 1/3 屏宽、全高，等距排布为 5 个重叠位置 (左右各留 CFG_Stack5SideGap px)
+    static StackFive() {
+        this.ResetSlotCycle()
+        curMon := this.GetCurrentMouseMonitor()
+
+        for pHwnd, pData in this.pinnedWindows.Clone() {
+            if (pData.mon == curMon)
+                this.UnpinWindow(pHwnd, false)
+        }
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return
+
+        candidates := this.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        gap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
+        workW := wR - wL
+        workH := wB - wT
+        slotW := workW / 3                 ; 每个槽位 1/3 屏宽
+        winW := Round(slotW - 2 * gap)     ; 窗口在槽位内左右各留 gap
+        step := (workW - winW) / 4         ; 首窗左缘贴屏幕左侧、末窗右缘贴屏幕右侧
+
+        for hwnd in candidates {
+            try {
+                if (WinGetMinMax("ahk_id " . hwnd) != 0)
+                    WinRestore("ahk_id " . hwnd)
+            }
+        }
+        Sleep(40)
+
+        ; candidates[1] 为最前窗口；从最右位置开始依次向左放，最后统一按从左到右置顶，使右侧窗口在上层
+        winCount := candidates.Length
+        placed := []
+        Loop winCount {
+            hwnd := candidates[A_Index]
+            pos := 4 - Mod(A_Index - 1, 5)          ; 0..4，0 为最左
+            x := wL + Round(step * pos)
+            comp := this.GetDwmFrameCompensation(hwnd)
+            try WinMove(x - comp.left, wT - comp.top, winW + comp.left + comp.right, workH + comp.top + comp.bottom, "ahk_id " . hwnd)
+            placed.Push({hwnd: hwnd, pos: pos})
+        }
+
+        ; 从左到右置顶 (先处理后放入的同位置窗口)
+        Loop 5 {
+            p := A_Index - 1
+            i := placed.Length
+            while (i >= 1) {
+                if (placed[i].pos == p)
+                    DllCall("User32\BringWindowToTop", "Ptr", placed[i].hwnd)
+                i--
+            }
+        }
+        this.BringToTop(candidates[1])
     }
 
     static CycleAllSlotsClockwise() {
@@ -13692,7 +14027,10 @@ class WindowTileManager {
             return
 
         ; 仅在非置顶槽位之间顺时针轮换，严禁将普通窗口旋转进置顶窗口槽位
-        clockwiseOrder := (splitCount == 4) ? [1, 2, 4, 3] : (splitCount == 3) ? [1, 2, 3] : [1, 2]
+        clockwiseOrder := (splitCount == 6) ? (isVertical ? [1, 2, 4, 6, 5, 3] : [1, 2, 3, 6, 5, 4])
+                        : (splitCount == 4) ? [1, 2, 4, 3]
+                        : (splitCount == 3) ? [1, 2, 3]
+                        : [1, 2]
         freeRing := []
         for sIdx in clockwiseOrder {
             if (!pinnedSlotMap.Has(sIdx) && sIdx <= slots.Length)
@@ -13760,7 +14098,7 @@ class WindowTileManager {
         return (ww >= workW * 0.85 && wh >= workH * 0.85)
     }
 
-    ; --- 实时识别当前屏幕与悬停窗口所属的分屏布局模式 (1 / 2 / 3 / 4) ---
+    ; --- 实时识别当前屏幕与悬停窗口所属的分屏布局模式 (1 / 2 / 3 / 4 / 6) ---
     static DetectLayoutForCycle(curMon, hoverWin, hoverMinMax) {
         if (hoverMinMax == 1)
             return 1
@@ -13775,26 +14113,37 @@ class WindowTileManager {
 
         ; 1. 优先直接识别鼠标正下方窗口的实际几何分屏比例 (彻底规避脚本重载后默认4分屏误判)
         if (hoverWin && WinExist("ahk_id " . hoverWin) && hoverMinMax == 0) {
-            hw := 0, hh := 0
-            try WinGetPos(,, &hw, &hh, "ahk_id " . hoverWin)
+            hx := 0, hy := 0, hw := 0, hh := 0
+            try WinGetPos(&hx, &hy, &hw, &hh, "ahk_id " . hoverWin)
             if (hw > 60 && hh > 60) {
+                if this.IsQuarterWindowInMiddle(hx, hy, hw, hh, wL, wT, workW, workH, isVertical)
+                    return 6
+
                 ratioW := hw / workW
                 ratioH := hh / workH
 
                 if (!isVertical) {
+                    if (Abs(ratioW - 0.25) <= 0.08 && Abs(ratioH - 0.5) <= 0.15)
+                        return 6
                     if (Abs(ratioW - 0.333) <= 0.08 && ratioH >= 0.70)
                         return 3
-                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15)
-                        return 4
+                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) {
+                        visibleWins := []
+                        return (this.DetectDominantMode(curMon, 0, &visibleWins) == 6) ? 6 : 4
+                    }
                     if (Abs(ratioW - 0.5) <= 0.12 && ratioH >= 0.70)
                         return 2
                     if (ratioW >= 0.85 && ratioH >= 0.85)
                         return 1
                 } else {
+                    if (Abs(ratioH - 0.25) <= 0.08 && Abs(ratioW - 0.5) <= 0.15)
+                        return 6
                     if (Abs(ratioH - 0.333) <= 0.08 && ratioW >= 0.70)
                         return 3
-                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15)
-                        return 4
+                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) {
+                        visibleWins := []
+                        return (this.DetectDominantMode(curMon, 0, &visibleWins) == 6) ? 6 : 4
+                    }
                     if (Abs(ratioH - 0.5) <= 0.12 && ratioW >= 0.70)
                         return 2
                     if (ratioW >= 0.85 && ratioH >= 0.85)
@@ -14081,12 +14430,23 @@ class WindowTileManager {
         if (slots.Length == 0)
             return 0
 
+        bestIdx := 0
+        minDistSq := 0x7FFFFFFFFFFFFFFF
         for idx, s in slots {
-            if (ptX >= s.x && ptX < (s.x + s.w) && ptY >= s.y && ptY < (s.y + s.h))
-                return idx
+            if (ptX >= s.x && ptX < (s.x + s.w) && ptY >= s.y && ptY < (s.y + s.h)) {
+                sMidX := s.x + (s.w // 2)
+                sMidY := s.y + (s.h // 2)
+                d := ((ptX - sMidX) ** 2) + ((ptY - sMidY) ** 2)
+                if (d < minDistSq) {
+                    minDistSq := d
+                    bestIdx := idx
+                }
+            }
         }
+        if (bestIdx > 0)
+            return bestIdx
 
-        ; 若指针恰好落在 1px 缝隙上，匹配中心最近的槽位
+        ; 若指针恰好落在缝隙上，匹配中心最近的槽位
         bestIdx := 1
         minDistSq := 0x7FFFFFFFFFFFFFFF
         for idx, s in slots {
@@ -14173,8 +14533,23 @@ class WindowTileManager {
         }
     }
 
-    static GetWindowNormalRect(hwnd, &ww, &wh, &isMaximized) {
-        ww := 0, wh := 0, isMaximized := false
+    static IsQuarterWindowInMiddle(wx, wy, ww, wh, wL, wT, workW, workH, isVertical) {
+        ratioW := ww / workW
+        ratioH := wh / workH
+        if (Abs(ratioW - 0.5) > 0.12 || Abs(ratioH - 0.5) > 0.15)
+            return false
+
+        if (!isVertical) {
+            midX := wx + (ww / 2)
+            return Abs(midX - (wL + (workW / 2))) <= (workW * 0.12)
+        } else {
+            midY := wy + (wh / 2)
+            return Abs(midY - (wT + (workH / 2))) <= (workH * 0.12)
+        }
+    }
+
+    static GetWindowNormalRect(hwnd, &ww, &wh, &isMaximized, &wx := 0, &wy := 0) {
+        wx := 0, wy := 0, ww := 0, wh := 0, isMaximized := false
 
         minMax := 0
         try minMax := WinGetMinMax("ahk_id " . hwnd)
@@ -14199,6 +14574,8 @@ class WindowTileManager {
                 rcT := NumGet(wp, 32, "Int")
                 rcR := NumGet(wp, 36, "Int")
                 rcB := NumGet(wp, 40, "Int")
+                wx := rcL
+                wy := rcT
                 ww := rcR - rcL
                 wh := rcB - rcT
                 if (ww > 60 && wh > 60)
@@ -14208,7 +14585,7 @@ class WindowTileManager {
         }
 
         try {
-            WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
             return (ww > 60 && wh > 60)
         }
         return false
@@ -14218,8 +14595,9 @@ class WindowTileManager {
         visibleWins := []
         rawCandidates := this.GetCandidateWindows(targetMon)
 
-        countMap := Map(1, 0, 2, 0, 3, 0, 4, 0)
+        countMap := Map(1, 0, 2, 0, 3, 0, 4, 0, 6, 0)
         validTotal := 0
+        hasCenterQuarterWin := false
 
         wL := 0, wT := 0, wR := 0, wB := 0
         if !MonitorGetWorkArea(targetMon, &wL, &wT, &wR, &wB)
@@ -14241,8 +14619,8 @@ class WindowTileManager {
                 visibleWins.Push(h)
             }
 
-            ww := 0, wh := 0, isMax := false
-            if !this.GetWindowNormalRect(h, &ww, &wh, &isMax)
+            wx := 0, wy := 0, ww := 0, wh := 0, isMax := false
+            if !this.GetWindowNormalRect(h, &ww, &wh, &isMax, &wx, &wy)
                 continue
 
             validTotal++
@@ -14251,11 +14629,20 @@ class WindowTileManager {
                 continue
             }
 
+            ; 只要屏幕中间存在 1/4 窗口 (非最小化)，直接判定为自动 6 槽位
+            if (minMax == 0 && this.IsQuarterWindowInMiddle(wx, wy, ww, wh, wL, wT, workW, workH, isVertical)) {
+                hasCenterQuarterWin := true
+                countMap[6]++
+                continue
+            }
+
             ratioW := ww / workW
             ratioH := wh / workH
 
             if (!isVertical) {
-                if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioW <= 0.28 && ratioH >= 0.70)) {
+                if (Abs(ratioW - 0.25) <= 0.08 && Abs(ratioH - 0.5) <= 0.15) {
+                    countMap[6]++
+                } else if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioW <= 0.28 && ratioH >= 0.70)) {
                     countMap[4]++
                 } else if (Abs(ratioW - 0.333) <= 0.08 && ratioH >= 0.70) {
                     countMap[3]++
@@ -14275,7 +14662,9 @@ class WindowTileManager {
                         countMap[4]++
                 }
             } else {
-                if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioH <= 0.28 && ratioW >= 0.70)) {
+                if (Abs(ratioH - 0.25) <= 0.08 && Abs(ratioW - 0.5) <= 0.15) {
+                    countMap[6]++
+                } else if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioH <= 0.28 && ratioW >= 0.70)) {
                     countMap[4]++
                 } else if (Abs(ratioH - 0.333) <= 0.08 && ratioW >= 0.70) {
                     countMap[3]++
@@ -14297,12 +14686,15 @@ class WindowTileManager {
             }
         }
 
+        if (hasCenterQuarterWin)
+            return 6
+
         if (validTotal == 0)
             return this.lastSplitModes.Has(targetMon) ? this.lastSplitModes[targetMon] : this.DEFAULT_SPLIT_MODE
 
         bestMode := this.DEFAULT_SPLIT_MODE
         maxCount := 0
-        for m in [4, 3, 2, 1] {
+        for m in [6, 4, 3, 2, 1] {
             if (countMap[m] > maxCount) {
                 maxCount := countMap[m]
                 bestMode := m
@@ -14799,6 +15191,9 @@ TriggerTile1(*) => WindowTileManager.MaximizeAll()
 TriggerTile2(*) => WindowTileManager.Tile(2)
 TriggerTile3(*) => WindowTileManager.Tile(3)
 TriggerTile4(*) => WindowTileManager.Tile(4)
+TriggerTile5(*) => WindowTileManager.StackFive()
+TriggerTile6(*) => WindowTileManager.Tile(6)
+
 ````
 
 ---
@@ -19070,7 +19465,7 @@ if __name__ == "__main__":
 * **相对路径**：`Z-Modules\icon_layout\icon_layout.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon_layout\icon_layout.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：746 行
+* **代码行数**：1386 行
 
 ````python
 # -*- coding: utf-8 -*-
@@ -19123,7 +19518,7 @@ PALETTE_ORANGE = "#C2410C"
 PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
-IMAGE_MODE_IDS = {"prompt", "gemini", "google_lens", "snipaste_paste"}
+IMAGE_MODE_IDS = {"prompt", "gemini", "google_lens", "snipaste_paste", "wechat"}
 
 # Human-friendly display names for all 45 RadialCluster items
 FRIENDLY_LABELS = {
@@ -19165,12 +19560,20 @@ FRIENDLY_LABELS = {
     "undo": "撤销 / 重做",
     "copyq": "CopyQ 剪贴板历史",
     "wetype": "微信输入法",
+    "wechat": "微信 (Ctrl+Alt+W)",
     "pause": "脚本暂停控制",
     "pin_window": "窗口固定置顶",
+    "maximize_win": "窗口最大化",
+    "show_desktop": "显示桌面",
+    "padlock": "固定圆盘",
+    "openai": "ChatGPT 上传",
+    "xiaohongshu": "小红书搜索",
+    "prompt_manager": "提示词库",
     "tile_1": "分屏 1 (全屏)",
     "tile_2": "分屏 2 (二分屏)",
     "tile_3": "分屏 3 (三分屏)",
     "tile_4": "分屏 4 (四分屏)",
+    "tile_5": "分屏 5 (1/3 宽五叠)",
     "vscode": "VS Code 打开目录",
 }
 
@@ -19554,8 +19957,8 @@ class CodebaseSyncEngine:
             stripped = line.strip()
             if stripped.startswith(";"):
                 continue
-            m = re.search(r'(?:this\.)?AddItem\s*\(', line)
-            if not m:
+            m = re.search(r'(?:this\.)?AddItem\s*\(\s*(?=["\'])', line)
+            if not m or re.search(r'\bstatic\s+AddItem', line):
                 continue
             start_idx = m.end()
             end_idx = line.rfind(")")
@@ -19723,7 +20126,9 @@ class CodebaseSyncEngine:
                     if re.search(pat_sz, settings_text):
                         settings_text = re.sub(pat_sz, rf'\g<1>"{new_opt}"', settings_text)
 
-                if not has_x or not has_y:
+                # Only append missing globals for genuine CFG_*Offset variables (never for parsed junk)
+                valid_vars = all(re.fullmatch(r'CFG_\w+Offset[XY]', v or "") for v in (offx_var, offy_var))
+                if (not has_x or not has_y) and valid_vars:
                     safe_x_var = re.sub(r'[^a-zA-Z0-9_]', '_', offx_var)
                     safe_y_var = re.sub(r'[^a-zA-Z0-9_]', '_', offy_var)
                     safe_sz_var = re.sub(r'[^a-zA-Z0-9_]', '_', size_var or f"CFG_{it['id']}Size")
@@ -19819,6 +20224,637 @@ class CodebaseSyncEngine:
                     self._is_reloading = False
 
         threading.Thread(target=_worker, daemon=True).start()
+
+
+
+# ------------------------------------------------------------------------------
+# 5. Qt helpers
+# ------------------------------------------------------------------------------
+HIDE_Y_THRESHOLD = 230   # RadialCluster.ahk: items with offY >= 230 are hidden
+
+
+def evt_pos(e) -> QPointF:
+    if hasattr(e, "position"):
+        return QPointF(e.position())
+    return QPointF(e.pos())
+
+
+def evt_mods(e):
+    return e.modifiers()
+
+
+def has_mod(mods, flag) -> bool:
+    try:
+        return bool(mods & flag)
+    except TypeError:
+        return bool(int(mods) & int(flag))
+
+
+def item_top_left(it: dict) -> tuple:
+    """Mirror RadialCluster.ahk anchor logic (offset = icon top-left relative to cursor)."""
+    x, y = it["x"], it["y"]
+    if it.get("is_special_align"):
+        x -= it["w"]
+        y -= it["h"] // 2
+    return x, y
+
+
+def set_item_top_left(it: dict, tlx: int, tly: int):
+    if it.get("is_special_align"):
+        tlx += it["w"]
+        tly += it["h"] // 2
+    it["x"], it["y"] = int(round(tlx)), int(round(tly))
+
+
+# ------------------------------------------------------------------------------
+# 6. Layout canvas
+# ------------------------------------------------------------------------------
+class LayoutCanvas(QWidget):
+    selectionChanged = Signal(object)      # emits item id (str) or None
+    itemsEdited = Signal()                 # emitted after a finished drag / resize
+    itemsEditing = Signal()                # emitted continuously while dragging
+
+    HANDLE = 8
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.items = []
+        self.selected_id = None
+        self.zoom = 1.6
+        self.pan = QPointF(0, 0)
+        self.dark = False
+        self.show_grid = True
+        self.snap = True
+        self.lock_aspect = True
+        self._drag_mode = None             # "move" / "resize" / "pan"
+        self._drag_start = QPointF()
+        self._drag_orig = None
+        self._moved = False
+        self.setMouseTracking(True)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus if hasattr(Qt, "FocusPolicy") else Qt.StrongFocus)
+        self.setMinimumSize(600, 500)
+
+    # --- coordinate transforms ------------------------------------------------
+    def origin_px(self) -> QPointF:
+        return QPointF(self.width() / 2 + self.pan.x(), self.height() / 2 + self.pan.y())
+
+    def to_screen(self, x, y) -> QPointF:
+        o = self.origin_px()
+        return QPointF(o.x() + x * self.zoom, o.y() + y * self.zoom)
+
+    def to_layout(self, p: QPointF) -> QPointF:
+        o = self.origin_px()
+        return QPointF((p.x() - o.x()) / self.zoom, (p.y() - o.y()) / self.zoom)
+
+    def item_rect(self, it) -> QRectF:
+        tlx, tly = item_top_left(it)
+        tl = self.to_screen(tlx, tly)
+        return QRectF(tl.x(), tl.y(), it["w"] * self.zoom, it["h"] * self.zoom)
+
+    def selected(self):
+        for it in self.items:
+            if it["id"] == self.selected_id:
+                return it
+        return None
+
+    def set_items(self, items):
+        self.items = items
+        if not self.selected():
+            self.selected_id = None
+        self.update()
+
+    def select(self, item_id):
+        self.selected_id = item_id
+        self.update()
+
+    def hit_test(self, p: QPointF):
+        sel = self.selected()
+        if sel:
+            r = self.item_rect(sel)
+            h = QRectF(r.right() - self.HANDLE, r.bottom() - self.HANDLE, self.HANDLE * 2, self.HANDLE * 2)
+            if h.contains(p):
+                return sel, "resize"
+        for it in reversed(self.items):
+            if self.item_rect(it).contains(p):
+                return it, "move"
+        return None, None
+
+    # --- painting -------------------------------------------------------------
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(ANTIALIAS)
+        p.setRenderHint(SMOOTH_PIXMAP)
+        bg = QColor("#1F1F23") if self.dark else QColor("#FFFFFF")
+        fg = QColor("#E4E4E7") if self.dark else QColor(PALETTE_BLACK)
+        grid = QColor(255, 255, 255, 28) if self.dark else QColor(0, 0, 0, 22)
+        p.fillRect(self.rect(), bg)
+        o = self.origin_px()
+
+        # Grid (10px layout units) + polar rings
+        if self.show_grid:
+            p.setPen(QPen(grid, 1))
+            step = 10 * self.zoom
+            if step >= 6:
+                x = o.x() % step
+                while x < self.width():
+                    p.drawLine(QPointF(x, 0), QPointF(x, self.height()))
+                    x += step
+                y = o.y() % step
+                while y < self.height():
+                    p.drawLine(QPointF(0, y), QPointF(self.width(), y))
+                    y += step
+            p.setPen(QPen(QColor(PALETTE_ORANGE_LIGHT), 1, PEN_DOT))
+            p.setBrush(QBrush(NO_BRUSH))
+            for r in (50, 100, 150, 200):
+                p.drawEllipse(o, r * self.zoom, r * self.zoom)
+
+        # Deadzone, axes, hidden line
+        p.setPen(QPen(QColor(PALETTE_ROSE_LIGHT), 1, PEN_DASH))
+        p.drawEllipse(o, AHK_DEADZONE_R * self.zoom, AHK_DEADZONE_R * self.zoom)
+        p.setPen(QPen(QColor(PALETTE_ROSE), 1))
+        p.drawLine(QPointF(o.x() - 12, o.y()), QPointF(o.x() + 12, o.y()))
+        p.drawLine(QPointF(o.x(), o.y() - 12), QPointF(o.x(), o.y() + 12))
+        hy = self.to_screen(0, HIDE_Y_THRESHOLD).y()
+        p.setPen(QPen(QColor(PALETTE_BLACK_SUB), 1, PEN_DASH))
+        p.drawLine(QPointF(0, hy), QPointF(self.width(), hy))
+        p.setFont(make_ui_font(8))
+        p.drawText(QPointF(6, hy - 4), f"y >= {HIDE_Y_THRESHOLD}: 隐藏区 (不显示在圆盘中)")
+
+        # Items
+        p.setFont(make_ui_font(8, True))
+        for it in self.items:
+            r = self.item_rect(it)
+            hidden = it["y"] >= HIDE_Y_THRESHOLD
+            p.setOpacity(0.35 if hidden else 1.0)
+            pm = it.get("pixmap")
+            if pm is not None and not pm.isNull():
+                p.drawPixmap(r.toRect(), pm)
+            else:
+                p.setPen(QPen(fg, 1))
+                p.setBrush(QBrush(QColor(PALETTE_ORANGE_LIGHT)))
+                p.drawRoundedRect(r, 6, 6)
+                p.drawText(r, int(ALIGN_CENTER), it.get("fallback_text") or it["id"])
+            p.setOpacity(1.0)
+            if it["id"] == self.selected_id:
+                p.setPen(QPen(QColor(PALETTE_ROSE), 2))
+                p.setBrush(QBrush(NO_BRUSH))
+                p.drawRect(r.adjusted(-2, -2, 2, 2))
+                p.setBrush(QBrush(QColor(PALETTE_ROSE)))
+                p.drawRect(QRectF(r.right() - 4, r.bottom() - 4, 8, 8))
+                p.setPen(QPen(fg, 1))
+                p.drawText(QPointF(r.left(), r.top() - 6),
+                           f"{it['title']}  ({it['x']}, {it['y']})  {it['w']}x{it['h']}")
+        p.end()
+
+    # --- mouse ----------------------------------------------------------------
+    def mousePressEvent(self, e):
+        self.setFocus()
+        pos = evt_pos(e)
+        if e.button() == MOUSE_MID:
+            self._drag_mode = "pan"
+            self._drag_start = pos
+            self._drag_orig = QPointF(self.pan)
+            self.setCursor(CURSOR_CLOSEDHAND)
+            return
+        if e.button() != MOUSE_LEFT:
+            return
+        it, mode = self.hit_test(pos)
+        self.selected_id = it["id"] if it else None
+        self.selectionChanged.emit(self.selected_id)
+        if it:
+            self._drag_mode = mode
+            self._drag_start = pos
+            self._drag_orig = dict(x=it["x"], y=it["y"], w=it["w"], h=it["h"], tl=item_top_left(it))
+            self._moved = False
+        self.update()
+
+    def mouseMoveEvent(self, e):
+        pos = evt_pos(e)
+        if self._drag_mode == "pan":
+            d = pos - self._drag_start
+            self.pan = QPointF(self._drag_orig.x() + d.x(), self._drag_orig.y() + d.y())
+            self.update()
+            return
+        it = self.selected()
+        if self._drag_mode and it:
+            dx = (pos.x() - self._drag_start.x()) / self.zoom
+            dy = (pos.y() - self._drag_start.y()) / self.zoom
+            grid = 5 if (self.snap and not has_mod(evt_mods(e), MOD_SHIFT)) else 1
+            if self._drag_mode == "move":
+                tlx = round((self._drag_orig["tl"][0] + dx) / grid) * grid
+                tly = round((self._drag_orig["tl"][1] + dy) / grid) * grid
+                set_item_top_left(it, tlx, tly)
+            else:
+                tl = self._drag_orig["tl"]
+                if self.lock_aspect:
+                    nh = max(16, int(round(self._drag_orig["h"] + dy)))
+                    nw = max(16, int(round(nh * it["aspect_ratio"])))
+                else:
+                    nw = max(16, int(round(self._drag_orig["w"] + dx)))
+                    nh = max(16, int(round(self._drag_orig["h"] + dy)))
+                it["w"], it["h"] = nw, nh
+                set_item_top_left(it, tl[0], tl[1])
+            self._moved = True
+            self.itemsEditing.emit()
+            self.update()
+            return
+        _, mode = self.hit_test(pos)
+        self.setCursor(CURSOR_FDIAG if mode == "resize" else CURSOR_SIZEALL if mode == "move" else Qt.CursorShape.ArrowCursor if hasattr(Qt, "CursorShape") else Qt.ArrowCursor)
+
+    def mouseReleaseEvent(self, e):
+        was = self._drag_mode
+        self._drag_mode = None
+        self.unsetCursor()
+        if was in ("move", "resize") and self._moved:
+            self.itemsEdited.emit()
+
+    def wheelEvent(self, e):
+        delta = e.angleDelta().y()
+        if delta == 0:
+            return
+        factor = 1.12 if delta > 0 else 1 / 1.12
+        new_zoom = max(0.5, min(5.0, self.zoom * factor))
+        # keep the layout point under the cursor fixed
+        pos = evt_pos(e)
+        before = self.to_layout(pos)
+        self.zoom = new_zoom
+        after = self.to_screen(before.x(), before.y())
+        self.pan = QPointF(self.pan.x() + pos.x() - after.x(), self.pan.y() + pos.y() - after.y())
+        self.update()
+
+
+# ------------------------------------------------------------------------------
+# 7. Main window
+# ------------------------------------------------------------------------------
+class LayoutDesigner(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.cfg = load_ui_config()
+        self.engine = CodebaseSyncEngine()
+        self.items = []
+        self.undo_stack = []
+        self.redo_stack = []
+        self.dirty = False
+        self._syncing_ui = False
+
+        self.setWindowTitle(WINDOW_TITLE)
+        self.resize(DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT)
+        icon_path = self.engine.photo_dir / "quick-all.png"
+        if icon_path.is_file():
+            self.setWindowIcon(QIcon(str(icon_path)))
+
+        self.save_timer = QTimer(self)
+        self.save_timer.setSingleShot(True)
+        self.save_timer.timeout.connect(self.save)
+
+        self._build_ui()
+        self.reload_items()
+
+    # --- UI -------------------------------------------------------------------
+    def _build_ui(self):
+        root = QHBoxLayout(self)
+        root.setContentsMargins(10, 10, 10, 10)
+        root.setSpacing(10)
+
+        # Left: search + list
+        left = QVBoxLayout()
+        self.search = QLineEdit()
+        self.search.setPlaceholderText("搜索图标 (id / 名称)...")
+        self.search.textChanged.connect(self.refresh_list)
+        self.list = QListWidget()
+        self.list.setIconSize(QSize(24, 24))
+        self.list.setVerticalScrollMode(SCROLL_PER_PIXEL)
+        self.list.currentItemChanged.connect(self.on_list_selected)
+        self.list.setFixedWidth(260)
+        left.addWidget(self.search)
+        left.addWidget(self.list)
+        root.addLayout(left)
+
+        # Center: canvas
+        self.canvas = LayoutCanvas()
+        self.canvas.lock_aspect = bool(self.cfg.get("lock_aspect", True))
+        self.canvas.show_grid = bool(self.cfg.get("show_polar_grid", True))
+        self.canvas.snap = bool(self.cfg.get("snap_guides", True))
+        self.canvas.dark = self.cfg.get("transparency", 0) > 0
+        self.canvas.selectionChanged.connect(self.on_canvas_selected)
+        self.canvas.itemsEditing.connect(self.sync_editor)
+        self.canvas.itemsEdited.connect(self.on_edit_committed)
+        self._press_snapshot = None
+        orig_press = self.canvas.mousePressEvent
+
+        def press_with_snapshot(e):
+            self._press_snapshot = self.snapshot()
+            orig_press(e)
+        self.canvas.mousePressEvent = press_with_snapshot
+        root.addWidget(self.canvas, 1)
+
+        # Right: editor panel
+        right = QVBoxLayout()
+        right.setSpacing(6)
+        self.lbl_title = QLabel("未选择图标")
+        self.lbl_title.setFont(make_ui_font(11, True))
+        self.lbl_title.setWordWrap(True)
+        self.lbl_info = QLabel("")
+        self.lbl_info.setWordWrap(True)
+        self.lbl_info.setStyleSheet(f"color:{PALETTE_BLACK_SUB};")
+        right.addWidget(self.lbl_title)
+        right.addWidget(self.lbl_info)
+
+        def spin(lo, hi):
+            s = QSpinBox()
+            s.setRange(lo, hi)
+            s.valueChanged.connect(self.on_spin_changed)
+            return s
+        self.sp_x, self.sp_y = spin(-2000, 2000), spin(-2000, 2000)
+        self.sp_w, self.sp_h = spin(16, 400), spin(16, 400)
+        for label, w in (("X 偏移", self.sp_x), ("Y 偏移", self.sp_y), ("宽 W", self.sp_w), ("高 H", self.sp_h)):
+            row = QHBoxLayout()
+            lb = QLabel(label)
+            lb.setFixedWidth(60)
+            row.addWidget(lb)
+            row.addWidget(w)
+            right.addLayout(row)
+
+        self.btn_hide = QPushButton("隐藏 / 显示该图标")
+        self.btn_hide.clicked.connect(self.toggle_hidden)
+        right.addWidget(self.btn_hide)
+
+        line = QFrame()
+        line.setFrameShape(QFrame.Shape.HLine if hasattr(QFrame, "Shape") else QFrame.HLine)
+        right.addWidget(line)
+
+        def toggle(text, key, attr=None):
+            b = QPushButton()
+            b.setCheckable(True)
+            b.setChecked(bool(self.cfg.get(key, True)))
+
+            def upd():
+                b.setText(f"{text}: {'开' if b.isChecked() else '关'}")
+                self.cfg[key] = b.isChecked()
+                if attr:
+                    setattr(self.canvas, attr, b.isChecked())
+                    self.canvas.update()
+                save_ui_config(self.cfg)
+            b.toggled.connect(lambda _: upd())
+            upd()
+            right.addWidget(b)
+            return b
+        toggle("锁定宽高比", "lock_aspect", "lock_aspect")
+        toggle("网格/极坐标", "show_polar_grid", "show_grid")
+        toggle("5px 吸附 (Shift 临时关闭)", "snap_guides", "snap")
+        toggle("自动保存", "auto_save")
+        toggle("保存后重载 AHK", "auto_reload_ahk")
+
+        self.btn_theme = QPushButton("切换深色 / 浅色画布")
+        self.btn_theme.clicked.connect(self.toggle_theme)
+        right.addWidget(self.btn_theme)
+
+        right.addStretch(1)
+        for text, fn in (("撤销 (Ctrl+Z)", self.undo), ("重做 (Ctrl+Y)", self.redo),
+                         ("重新读取 AHK 配置", self.reload_items), ("居中视图", self.reset_view),
+                         ("保存 (Ctrl+S)", self.save)):
+            b = QPushButton(text)
+            b.clicked.connect(fn)
+            right.addWidget(b)
+        self.lbl_status = QLabel("")
+        self.lbl_status.setWordWrap(True)
+        right.addWidget(self.lbl_status)
+        hint = QLabel("拖动=移动 · 拖右下角=缩放 · 方向键=微调 (Shift×10)\n滚轮=缩放画布 · 中键拖动=平移 · Esc=退出")
+        hint.setWordWrap(True)
+        hint.setStyleSheet(f"color:{PALETTE_BLACK_SUB};")
+        right.addWidget(hint)
+
+        panel = QWidget()
+        panel.setLayout(right)
+        panel.setFixedWidth(250)
+        root.addWidget(panel)
+
+    # --- data -----------------------------------------------------------------
+    def reload_items(self):
+        sel = self.canvas.selected_id
+        self.items = self.engine.load_all_items()
+        self.canvas.set_items(self.items)
+        if sel:
+            self.canvas.select(sel)
+        self.undo_stack.clear()
+        self.redo_stack.clear()
+        self.dirty = False
+        self.refresh_list()
+        self.sync_editor()
+        if not self.items:
+            self.status(f"未读取到图标: 请检查 {self.engine.path_cluster}", error=True)
+        else:
+            self.status(f"已加载 {len(self.items)} 个图标")
+
+    def snapshot(self):
+        return [(it["x"], it["y"], it["w"], it["h"]) for it in self.items]
+
+    def restore(self, snap):
+        for it, (x, y, w, h) in zip(self.items, snap):
+            it["x"], it["y"], it["w"], it["h"] = x, y, w, h
+        self.canvas.update()
+        self.sync_editor()
+        self.mark_dirty()
+
+    def push_undo(self, snap):
+        if snap is None or snap == self.snapshot():
+            return
+        self.undo_stack.append(snap)
+        self.undo_stack = self.undo_stack[-200:]
+        self.redo_stack.clear()
+
+    def undo(self):
+        if self.undo_stack:
+            self.redo_stack.append(self.snapshot())
+            self.restore(self.undo_stack.pop())
+
+    def redo(self):
+        if self.redo_stack:
+            self.undo_stack.append(self.snapshot())
+            self.restore(self.redo_stack.pop())
+
+    def mark_dirty(self):
+        self.dirty = True
+        self.status("有未保存的修改" + (" (将自动保存)" if self.cfg.get("auto_save") else ""))
+        if self.cfg.get("auto_save"):
+            self.save_timer.start(1200)
+
+    def save(self):
+        self.save_timer.stop()
+        if not self.items:
+            return
+        ok, err = self.engine.save_items(self.items, self.cfg.get("lock_aspect", True))
+        if not ok:
+            self.status(f"保存失败: {err}", error=True)
+            send_toast_notification(f"图标布局保存失败: {err}", 2500, "error")
+            return
+        self.dirty = False
+        self.status("已保存到 Settings.ahk / RadialCluster.ahk")
+        if self.cfg.get("auto_reload_ahk"):
+            self.engine.trigger_safe_ahk_reload(
+                lambda ok2, msg: send_toast_notification(
+                    "图标布局已保存并重载" if ok2 else f"重载失败: {msg}", 1600, "info" if ok2 else "error"))
+        else:
+            send_toast_notification("图标布局已保存", 1400, "info")
+
+    # --- UI sync --------------------------------------------------------------
+    def status(self, text, error=False):
+        self.lbl_status.setText(text)
+        self.lbl_status.setStyleSheet(f"color:{PALETTE_ROSE if error else PALETTE_ORANGE};")
+
+    def refresh_list(self):
+        kw = self.search.text().strip().lower()
+        self._syncing_ui = True
+        self.list.clear()
+        for it in self.items:
+            if kw and kw not in it["id"].lower() and kw not in it["title"].lower():
+                continue
+            hidden = "  [隐藏]" if it["y"] >= HIDE_Y_THRESHOLD else ""
+            li = QListWidgetItem(f"{it['title']}{hidden}")
+            li.setData(Qt.ItemDataRole.UserRole if hasattr(Qt, "ItemDataRole") else Qt.UserRole, it["id"])
+            pm = it.get("pixmap")
+            if pm is not None and not pm.isNull():
+                li.setIcon(QIcon(pm))
+            self.list.addItem(li)
+            if it["id"] == self.canvas.selected_id:
+                self.list.setCurrentItem(li)
+        self._syncing_ui = False
+
+    def sync_editor(self):
+        it = self.canvas.selected()
+        self._syncing_ui = True
+        for s in (self.sp_x, self.sp_y, self.sp_w, self.sp_h, self.btn_hide):
+            s.setEnabled(it is not None)
+        if it:
+            self.lbl_title.setText(it["title"])
+            self.lbl_info.setText(f"id: {it['id']}\n变量: {it['offx_var']} / {it['offy_var']}\n尺寸: {it['size_opt']}")
+            self.sp_x.setValue(it["x"])
+            self.sp_y.setValue(it["y"])
+            self.sp_w.setValue(it["w"])
+            self.sp_h.setValue(it["h"])
+        else:
+            self.lbl_title.setText("未选择图标")
+            self.lbl_info.setText("")
+        self._syncing_ui = False
+
+    def on_list_selected(self, cur, _prev):
+        if self._syncing_ui or cur is None:
+            return
+        role = Qt.ItemDataRole.UserRole if hasattr(Qt, "ItemDataRole") else Qt.UserRole
+        self.canvas.select(cur.data(role))
+        self.sync_editor()
+
+    def on_canvas_selected(self, _id):
+        self.refresh_list()
+        self.sync_editor()
+
+    def on_edit_committed(self):
+        self.push_undo(self._press_snapshot)
+        self.sync_editor()
+        self.refresh_list()
+        self.mark_dirty()
+
+    def on_spin_changed(self, _v):
+        if self._syncing_ui:
+            return
+        it = self.canvas.selected()
+        if not it:
+            return
+        snap = self.snapshot()
+        sender = self.sender()
+        if sender is self.sp_w and self.canvas.lock_aspect:
+            it["w"] = self.sp_w.value()
+            it["h"] = max(16, int(round(it["w"] / max(0.1, it["aspect_ratio"]))))
+        elif sender is self.sp_h and self.canvas.lock_aspect:
+            it["h"] = self.sp_h.value()
+            it["w"] = max(16, int(round(it["h"] * it["aspect_ratio"])))
+        else:
+            it["x"], it["y"] = self.sp_x.value(), self.sp_y.value()
+            it["w"], it["h"] = self.sp_w.value(), self.sp_h.value()
+        self.push_undo(snap)
+        self.canvas.update()
+        self.sync_editor()
+        self.mark_dirty()
+
+    def toggle_hidden(self):
+        it = self.canvas.selected()
+        if not it:
+            return
+        snap = self.snapshot()
+        if it["y"] >= HIDE_Y_THRESHOLD:
+            it["y"] = HIDE_Y_THRESHOLD - 100
+        else:
+            it["y"] = HIDE_Y_THRESHOLD + 20
+        self.push_undo(snap)
+        self.canvas.update()
+        self.sync_editor()
+        self.refresh_list()
+        self.mark_dirty()
+
+    def toggle_theme(self):
+        self.canvas.dark = not self.canvas.dark
+        self.cfg["transparency"] = 15 if self.canvas.dark else 0
+        save_ui_config(self.cfg)
+        self.canvas.update()
+
+    def reset_view(self):
+        self.canvas.zoom = 1.6
+        self.canvas.pan = QPointF(0, 0)
+        self.canvas.update()
+
+    # --- keyboard -------------------------------------------------------------
+    def keyPressEvent(self, e):
+        k, mods = e.key(), e.modifiers()
+        ctrl = has_mod(mods, MOD_CTRL)
+        if ctrl and k == KEY_S:
+            self.save()
+        elif ctrl and k == KEY_Z:
+            self.undo()
+        elif ctrl and k == KEY_Y:
+            self.redo()
+        elif k == KEY_ESC:
+            self.close()
+        elif k in (KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN) and self.canvas.selected() and not self.search.hasFocus():
+            it = self.canvas.selected()
+            step = 10 if has_mod(mods, MOD_SHIFT) else 1
+            snap = self.snapshot()
+            if k == KEY_LEFT:
+                it["x"] -= step
+            elif k == KEY_RIGHT:
+                it["x"] += step
+            elif k == KEY_UP:
+                it["y"] -= step
+            else:
+                it["y"] += step
+            self.push_undo(snap)
+            self.canvas.update()
+            self.sync_editor()
+            self.mark_dirty()
+        else:
+            super().keyPressEvent(e)
+
+    def closeEvent(self, e):
+        if self.dirty:
+            self.save()
+        save_ui_config(self.cfg)
+        super().closeEvent(e)
+
+
+# ------------------------------------------------------------------------------
+# 8. Entry point
+# ------------------------------------------------------------------------------
+def main():
+    enforce_single_instance()
+    app = QApplication.instance() or QApplication(sys.argv)
+    app.setFont(make_ui_font(9))
+    win = LayoutDesigner()
+    win.show()
+    sys.exit(app.exec() if hasattr(app, "exec") else app.exec_())
+
+
+if __name__ == "__main__":
+    main()
+
 ````
 
 ---

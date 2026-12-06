@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\WindowTileManager.ahk
-; 说明: 桌面多窗口智能分屏平铺、新窗口自适应、槽位固定置顶(12px间隙/即刻疏散)、普通窗口1px间隙、即时尺寸解绑、释放槽位优先承接与单槽位被覆盖窗口轮换
+; 说明: 桌面多窗口智能分屏平铺、新窗口自适应、槽位固定置顶(12px间隙/即刻疏散)、普通窗口1px间隙(6分屏左右30px间隙)、即时尺寸解绑、释放槽位优先承接与单槽位被覆盖窗口轮换
 ; 修复:
 ;   1. 彻底隔离置顶窗口所在槽位：任何窗口激活(含Win+Tab弹跳)、单槽位兜底唤醒、全槽位顺时针轮转均严禁进入置顶槽位，确保置顶窗口下方零窗口残留
 ;   2. 增强 TogglePinHoverWindow 置顶后的底层疏散复检，防止异步重绘窗口滞留置顶槽位
@@ -15,6 +15,7 @@ class WindowTileManager {
     static pinnedWindows      := Map()   ; hwnd -> { mon: curMon, slotIdx: sIdx, slot: targetSlot, time: tick, w: cardW, h: cardH, graceTime: tick }
     static PINNED_GAP         := 12      ; 置顶卡片窗口内缩间距 (像素)
     static NORMAL_GAP         := 1       ; 普通非置顶窗口之间的物理间距 (像素)
+    static SPLIT6_CENTER_GAP  := 30      ; 6槽位分屏下左右两侧窗口之间的水平间隙 (像素)
 
     ; 刚释放置顶的槽位记忆（确保新窗口绝对优先占领此槽位）
     static recentlyVacatedSlots := Map() ; mon -> slotIdx
@@ -1073,7 +1074,7 @@ class WindowTileManager {
     }
 
     ; ==============================================================================
-    ;           【四、 核心槽位网格计算 (未置顶窗口全局严守 1px 间隙)】
+    ;           【四、 核心槽位网格计算 (普通窗口默认 1px 间隙，6分屏左右 30px 间隙)】
     ; ==============================================================================
 
     static CalculateSlots(splitCount, left, top, width, height, isVertical) {
@@ -1129,14 +1130,15 @@ class WindowTileManager {
 
             case 6:
                 if (!isVertical) {
-                    availW := width - gap
+                    lrGap := this.SPLIT6_CENTER_GAP
+                    availW := width - lrGap
                     w1 := availW // 2
                     w2 := availW - w1
                     wMid := w1
 
                     xLeft  := left
                     xMid   := left + ((width - wMid) // 2)
-                    xRight := left + w1 + gap
+                    xRight := left + w1 + lrGap
 
                     availH := height - gap
                     h1 := availH // 2
@@ -1878,7 +1880,7 @@ class WindowTileManager {
         if (bestIdx > 0)
             return bestIdx
 
-        ; 若指针恰好落在 1px 缝隙上，匹配中心最近的槽位
+        ; 若指针恰好落在缝隙上，匹配中心最近的槽位
         bestIdx := 1
         minDistSq := 0x7FFFFFFFFFFFFFFF
         for idx, s in slots {
