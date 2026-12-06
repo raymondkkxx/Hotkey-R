@@ -106,6 +106,7 @@ global ICON_Ocr           := ResolveIconPath("ocr.png")
 global ICON_Excerpt       := ResolveIconPath("excerpt.png")
 global ICON_CopyQ         := ResolveIconPath("copyq.png")
 global ICON_WeType        := ResolveIconPath("wetype.png")
+global ICON_WeChat        := ResolveIconPath("wechat.png")
 global ICON_VSCode        := ResolveIconPath("vscode.png")
 global ICON_Pwa           := ResolveIconPath("pwa.png")
 

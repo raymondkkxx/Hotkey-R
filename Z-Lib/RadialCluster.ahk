@@ -264,6 +264,7 @@ class RadialCluster {
         this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h30 w-1")
         this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h46 w-1", "贴图")
         this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h46 w-1", "GPT")
+        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h46 w-1", "微信")
         this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h49 w-1")
         this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h35 w-1", "固定")
 
@@ -669,7 +670,7 @@ class RadialCluster {
             if (isPureFile) {
                 isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "padlock")
             } else {
-                isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
+                isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
             }
             item.visible := (isTarget && item.offY < 230)
         }
@@ -1072,6 +1073,8 @@ ShowSnipastePasteIcon(duration := 2000)=> RadialCluster.ShowItem("snipaste_paste
 HideSnipastePasteIcon(*)               => RadialCluster.HideItem("snipaste_paste")
 ShowOpenAIIcon(duration := 2000)       => RadialCluster.ShowItem("openai", duration)
 HideOpenAIIcon(*)                      => RadialCluster.HideItem("openai")
+ShowWeChatIcon(duration := 2000)       => RadialCluster.ShowItem("wechat", duration)
+HideWeChatIcon(*)                      => RadialCluster.HideItem("wechat")
 ShowFloatingIcon(duration := 2000)     => RadialCluster.ShowItem("gemini", duration)
 HideFloatingIcon(*)                    => RadialCluster.HideItem("gemini")
 ShowQuickAllIcon(duration := 2000)     => RadialCluster.ShowItem("quick-all", duration)

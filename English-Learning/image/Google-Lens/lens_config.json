@@ -1,9 +1,10 @@
 {
   "transparency": 20,
-  "active_capture_folder": "Things that cannot be expressed",
+  "active_capture_folder": "英语作文速成",
   "max_images_per_md": 50,
-  "active_capture_dir": "C:\\Users\\raymond\\Desktop\\不知道用英语表达的事物\\Things that cannot be expressed",
+  "active_capture_dir": "C:\\Users\\raymond\\Desktop\\英语作文速成",
   "recent_capture_dirs": [
+    "C:\\Users\\raymond\\Desktop\\英语作文速成",
     "C:\\Users\\raymond\\Desktop\\不知道用英语表达的事物\\Things that cannot be expressed",
     "C:\\Users\\raymond\\Desktop\\文化传承-chunks\\2.非遗记忆-传统节庆-饮食茶艺\\非遗-节日-饮食_2",
     "C:\\Users\\raymond\\Desktop\\文化传承-chunks\\2.非遗记忆-传统节庆-饮食茶艺\\非遗-节日-饮食",
@@ -14,6 +15,7 @@
     "C:\\Users\\raymond\\Desktop\\行",
     "C:\\Users\\raymond\\Pictures\\photos-archive-26-1126-1208"
   ],
-  "capture_root_dir": "C:\\Users\\raymond\\Desktop\\文化传承-chunks\\2.非遗记忆-传统节庆-饮食茶艺",
-  "custom_folder_name": "非遗-节日-饮食"
+  "capture_root_dir": "C:\\Users\\raymond\\Desktop",
+  "custom_folder_name": "英语作文速成",
+  "pause_lens_upload": true
 }

@@ -1,4 +1,4 @@
-﻿#Requires AutoHotkey v2.0
+#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Config\Settings.ahk
 ; 说明: 全局常数、环形浮窗坐标偏移量、死区阈值、窗口关闭黑名单与全局运行时状态锁
@@ -21,6 +21,9 @@ global CFG_SnipastePasteSize    := "h46 w-1"
 global CFG_OpenAIOffsetX        := -52      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
 global CFG_OpenAIOffsetY        := -170
 global CFG_OpenAISize           := "h46 w-1"
+global CFG_WeChatOffsetX        := 0        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
+global CFG_WeChatOffsetY        := -169
+global CFG_WeChatSize           := "h46 w-1"
 global CFG_GeminiOffsetX        := -81      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
 global CFG_GeminiOffsetY        := -115
 global CFG_GeminiSize           := "h49 w-1"

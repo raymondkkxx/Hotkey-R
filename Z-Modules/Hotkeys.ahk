@@ -8,7 +8,31 @@
 ;            【一、 基础功能快捷键 (解决 Alt 键粘滞)】
 ; ==============================================================================
 
-F1::Send("^z")
+; ==============================================================================
+;           【F1 智能长短按调度：短按复制并展示悬浮面板，长按全选再复制并展示悬浮面板】
+; ==============================================================================
+
+$F1::HandleF1Key()
+
+HandleF1Key(*) {
+    static isF1Held := false
+    if (isF1Held)
+        return
+
+    isF1Held := true
+    try {
+        if KeyWait("F1", "T0.28") {
+            ; 短按 F1：复制并展示悬浮面板
+            ManualCopyAndShowIcons("^c")
+        } else {
+            ; 长按 F1：全选再复制，并展示悬浮面板
+            SelectAllCopyAndShowIcons()
+            KeyWait("F1")
+        }
+    } finally {
+        isF1Held := false
+    }
+}
 
 ; ==============================================================================
 ;            【桌面全量分屏与槽位定向移动 (F2 组合键生态 & Windows Zoom)】
@@ -48,31 +72,7 @@ F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 F3::Send("^v")
 F4::Send("^a")
 
-; ==============================================================================
-;           【F5 智能长短按调度：短按复制并展示悬浮面板，长按全选再复制并展示悬浮面板】
-; ==============================================================================
-
-$F5::HandleF5Key()
-
-HandleF5Key(*) {
-    static isF5Held := false
-    if (isF5Held)
-        return
-
-    isF5Held := true
-    try {
-        if KeyWait("F5", "T0.28") {
-            ; 短按 F5：复制并展示悬浮面板
-            ManualCopyAndShowIcons("^c")
-        } else {
-            ; 长按 F5：全选再复制，并展示悬浮面板
-            SelectAllCopyAndShowIcons()
-            KeyWait("F5")
-        }
-    } finally {
-        isF5Held := false
-    }
-}
+F5::Send("^z")
 
 SelectAllCopyAndShowIcons() {
     global g_LastCopiedText, g_IsTextReady, g_IsImageReady, g_SavedImageClip, g_LastImageCopyTime

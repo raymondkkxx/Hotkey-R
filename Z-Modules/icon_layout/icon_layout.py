@@ -48,7 +48,7 @@ PALETTE_ORANGE = "#C2410C"
 PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
-IMAGE_MODE_IDS = {"prompt", "gemini", "google_lens", "snipaste_paste"}
+IMAGE_MODE_IDS = {"prompt", "gemini", "google_lens", "snipaste_paste", "wechat"}
 
 # Human-friendly display names for all 45 RadialCluster items
 FRIENDLY_LABELS = {
@@ -90,6 +90,7 @@ FRIENDLY_LABELS = {
     "undo": "撤销 / 重做",
     "copyq": "CopyQ 剪贴板历史",
     "wetype": "微信输入法",
+    "wechat": "微信 (Ctrl+Alt+W)",
     "pause": "脚本暂停控制",
     "pin_window": "窗口固定置顶",
     "tile_1": "分屏 1 (全屏)",

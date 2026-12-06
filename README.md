@@ -159,12 +159,11 @@ cd Hotkey-R
 | q×3 | 快速打开 URL | z×4 | Z-Library |
 | r×3 | Reddit | y×3 | YouTube |
 | g×4 | GitHub Trending | e×4 | Everything 搜剪贴板 |
-| a×4 | AnyTXT 全文搜索 | Space×4 | 全选并翻译 |
-| n×5 | 记事本 | m×4 | MarkText 新窗口 |
-| w×4 | WPS 速记 | c×4 | 代码打包 |
-| b×4 | 新建空白项目 | p×4 | 素材画廊 Markdown |
-| s×4 | Windows 安全中心 | v×4 | 录音 |
-| d×4 或 d 长按 | 强制清空剪贴板 | | |
+| Space×4 | 全选并翻译 | n×5 | 记事本 |
+| m×4 | MarkText 新窗口 | w×4 | WPS 速记 |
+| c×4 | 代码打包 | b×4 | 新建空白项目 |
+| p×4 | 素材画廊 Markdown | s×4 | Windows 安全中心 |
+| v×4 | 录音 | d×4 或 d 长按 | 强制清空剪贴板 |
 
 ### 鼠标侧键
 
