@@ -1349,6 +1349,64 @@ class WindowTileManager {
         }
     }
 
+    ; 将当前显示器所有窗口调整为 1/3 屏宽、全高，等距排布为 5 个重叠位置 (左右各留 CFG_Stack5SideGap px)
+    static StackFive() {
+        this.ResetSlotCycle()
+        curMon := this.GetCurrentMouseMonitor()
+
+        for pHwnd, pData in this.pinnedWindows.Clone() {
+            if (pData.mon == curMon)
+                this.UnpinWindow(pHwnd, false)
+        }
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return
+
+        candidates := this.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        gap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
+        workW := wR - wL
+        workH := wB - wT
+        slotW := workW / 3                 ; 每个槽位 1/3 屏宽
+        winW := Round(slotW - 2 * gap)     ; 窗口在槽位内左右各留 gap
+        step := (workW - winW) / 4         ; 首窗左缘贴屏幕左侧、末窗右缘贴屏幕右侧
+
+        for hwnd in candidates {
+            try {
+                if (WinGetMinMax("ahk_id " . hwnd) != 0)
+                    WinRestore("ahk_id " . hwnd)
+            }
+        }
+        Sleep(40)
+
+        ; candidates[1] 为最前窗口；从最右位置开始依次向左放，最后统一按从左到右置顶，使右侧窗口在上层
+        winCount := candidates.Length
+        placed := []
+        Loop winCount {
+            hwnd := candidates[A_Index]
+            pos := 4 - Mod(A_Index - 1, 5)          ; 0..4，0 为最左
+            x := wL + Round(step * pos)
+            comp := this.GetDwmFrameCompensation(hwnd)
+            try WinMove(x - comp.left, wT - comp.top, winW + comp.left + comp.right, workH + comp.top + comp.bottom, "ahk_id " . hwnd)
+            placed.Push({hwnd: hwnd, pos: pos})
+        }
+
+        ; 从左到右置顶 (先处理后放入的同位置窗口)
+        Loop 5 {
+            p := A_Index - 1
+            i := placed.Length
+            while (i >= 1) {
+                if (placed[i].pos == p)
+                    DllCall("User32\BringWindowToTop", "Ptr", placed[i].hwnd)
+                i--
+            }
+        }
+        this.BringToTop(candidates[1])
+    }
+
     static CycleAllSlotsClockwise() {
         this.ResetSlotCycle()
         curMon := this.GetCurrentMouseMonitor()
@@ -2565,4 +2623,5 @@ TriggerTile1(*) => WindowTileManager.MaximizeAll()
 TriggerTile2(*) => WindowTileManager.Tile(2)
 TriggerTile3(*) => WindowTileManager.Tile(3)
 TriggerTile4(*) => WindowTileManager.Tile(4)
+TriggerTile5(*) => WindowTileManager.StackFive()
 TriggerTile6(*) => WindowTileManager.Tile(6)

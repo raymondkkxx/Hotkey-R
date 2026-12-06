@@ -45,6 +45,7 @@ F2 & 1::WindowTileManager.MaximizeAll()
 F2 & 2::WindowTileManager.Tile(2)
 F2 & 3::WindowTileManager.Tile(3)
 F2 & 4::WindowTileManager.Tile(4)
+F2 & 5::WindowTileManager.StackFive()
 F2 & 6::WindowTileManager.Tile(6)
 
 F2 & Left::WindowTileManager.MoveActiveWindow("Left")

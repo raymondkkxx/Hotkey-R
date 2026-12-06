@@ -341,6 +341,7 @@ class RadialCluster {
         this.AddItem("tile_2",       "TileSplitTwo",            ICON_Tile2,       CFG_Tile2OffsetX,       CFG_Tile2OffsetY,       "TriggerTile2",              "",                        "h44 w-1", "2")
         this.AddItem("tile_3",       "TileSplitThree",          ICON_Tile3,       CFG_Tile3OffsetX,       CFG_Tile3OffsetY,       "TriggerTile3",              "",                        "h44 w-1", "3")
         this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "h44 w-1", "4")
+        this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h44 w-1", "5")
 
         ; 13. VS Code 智能唤起
         this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
@@ -1169,5 +1170,7 @@ ShowTile3Icon(duration := 2000)        => RadialCluster.ShowItem("tile_3", durat
 HideTile3Icon(*)                       => RadialCluster.HideItem("tile_3")
 ShowTile4Icon(duration := 2000)        => RadialCluster.ShowItem("tile_4", duration)
 HideTile4Icon(*)                       => RadialCluster.HideItem("tile_4")
+ShowTile5Icon(duration := 2000)        => RadialCluster.ShowItem("tile_5", duration)
+HideTile5Icon(*)                       => RadialCluster.HideItem("tile_5")
 ShowVSCodeIcon(duration := 2000)       => RadialCluster.ShowItem("vscode", duration)
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")

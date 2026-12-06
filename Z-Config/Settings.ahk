@@ -211,6 +211,12 @@ global CFG_Tile4OffsetX         := 69
 global CFG_Tile4OffsetY         := 132
 global CFG_Tile4Size            := "h44 w-1"
 
+; [1/3 屏宽 5 窗口重叠堆叠 (等同于 F2 + 5)]
+global CFG_Tile5OffsetX         := 111
+global CFG_Tile5OffsetY         := 132
+global CFG_Tile5Size            := "h44 w-1"
+global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
+
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
 global CFG_VSCodeOffsetX        := 161
 global CFG_VSCodeOffsetY        := 88

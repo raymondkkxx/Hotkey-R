@@ -93,10 +93,17 @@ FRIENDLY_LABELS = {
     "wechat": "微信 (Ctrl+Alt+W)",
     "pause": "脚本暂停控制",
     "pin_window": "窗口固定置顶",
+    "maximize_win": "窗口最大化",
+    "show_desktop": "显示桌面",
+    "padlock": "固定圆盘",
+    "openai": "ChatGPT 上传",
+    "xiaohongshu": "小红书搜索",
+    "prompt_manager": "提示词库",
     "tile_1": "分屏 1 (全屏)",
     "tile_2": "分屏 2 (二分屏)",
     "tile_3": "分屏 3 (三分屏)",
     "tile_4": "分屏 4 (四分屏)",
+    "tile_5": "分屏 5 (1/3 宽五叠)",
     "vscode": "VS Code 打开目录",
 }
 
@@ -480,8 +487,8 @@ class CodebaseSyncEngine:
             stripped = line.strip()
             if stripped.startswith(";"):
                 continue
-            m = re.search(r'(?:this\.)?AddItem\s*\(', line)
-            if not m:
+            m = re.search(r'(?:this\.)?AddItem\s*\(\s*(?=["\'])', line)
+            if not m or re.search(r'\bstatic\s+AddItem', line):
                 continue
             start_idx = m.end()
             end_idx = line.rfind(")")
@@ -649,7 +656,9 @@ class CodebaseSyncEngine:
                     if re.search(pat_sz, settings_text):
                         settings_text = re.sub(pat_sz, rf'\g<1>"{new_opt}"', settings_text)
 
-                if not has_x or not has_y:
+                # Only append missing globals for genuine CFG_*Offset variables (never for parsed junk)
+                valid_vars = all(re.fullmatch(r'CFG_\w+Offset[XY]', v or "") for v in (offx_var, offy_var))
+                if (not has_x or not has_y) and valid_vars:
                     safe_x_var = re.sub(r'[^a-zA-Z0-9_]', '_', offx_var)
                     safe_y_var = re.sub(r'[^a-zA-Z0-9_]', '_', offy_var)
                     safe_sz_var = re.sub(r'[^a-zA-Z0-9_]', '_', size_var or f"CFG_{it['id']}Size")
@@ -745,3 +754,633 @@ class CodebaseSyncEngine:
                     self._is_reloading = False
 
         threading.Thread(target=_worker, daemon=True).start()
+
+
+
+# ------------------------------------------------------------------------------
+# 5. Qt helpers
+# ------------------------------------------------------------------------------
+HIDE_Y_THRESHOLD = 230   # RadialCluster.ahk: items with offY >= 230 are hidden
+
+
+def evt_pos(e) -> QPointF:
+    if hasattr(e, "position"):
+        return QPointF(e.position())
+    return QPointF(e.pos())
+
+
+def evt_mods(e):
+    return e.modifiers()
+
+
+def has_mod(mods, flag) -> bool:
+    try:
+        return bool(mods & flag)
+    except TypeError:
+        return bool(int(mods) & int(flag))
+
+
+def item_top_left(it: dict) -> tuple:
+    """Mirror RadialCluster.ahk anchor logic (offset = icon top-left relative to cursor)."""
+    x, y = it["x"], it["y"]
+    if it.get("is_special_align"):
+        x -= it["w"]
+        y -= it["h"] // 2
+    return x, y
+
+
+def set_item_top_left(it: dict, tlx: int, tly: int):
+    if it.get("is_special_align"):
+        tlx += it["w"]
+        tly += it["h"] // 2
+    it["x"], it["y"] = int(round(tlx)), int(round(tly))
+
+
+# ------------------------------------------------------------------------------
+# 6. Layout canvas
+# ------------------------------------------------------------------------------
+class LayoutCanvas(QWidget):
+    selectionChanged = Signal(object)      # emits item id (str) or None
+    itemsEdited = Signal()                 # emitted after a finished drag / resize
+    itemsEditing = Signal()                # emitted continuously while dragging
+
+    HANDLE = 8
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.items = []
+        self.selected_id = None
+        self.zoom = 1.6
+        self.pan = QPointF(0, 0)
+        self.dark = False
+        self.show_grid = True
+        self.snap = True
+        self.lock_aspect = True
+        self._drag_mode = None             # "move" / "resize" / "pan"
+        self._drag_start = QPointF()
+        self._drag_orig = None
+        self._moved = False
+        self.setMouseTracking(True)
+        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus if hasattr(Qt, "FocusPolicy") else Qt.StrongFocus)
+        self.setMinimumSize(600, 500)
+
+    # --- coordinate transforms ------------------------------------------------
+    def origin_px(self) -> QPointF:
+        return QPointF(self.width() / 2 + self.pan.x(), self.height() / 2 + self.pan.y())
+
+    def to_screen(self, x, y) -> QPointF:
+        o = self.origin_px()
+        return QPointF(o.x() + x * self.zoom, o.y() + y * self.zoom)
+
+    def to_layout(self, p: QPointF) -> QPointF:
+        o = self.origin_px()
+        return QPointF((p.x() - o.x()) / self.zoom, (p.y() - o.y()) / self.zoom)
+
+    def item_rect(self, it) -> QRectF:
+        tlx, tly = item_top_left(it)
+        tl = self.to_screen(tlx, tly)
+        return QRectF(tl.x(), tl.y(), it["w"] * self.zoom, it["h"] * self.zoom)
+
+    def selected(self):
+        for it in self.items:
+            if it["id"] == self.selected_id:
+                return it
+        return None
+
+    def set_items(self, items):
+        self.items = items
+        if not self.selected():
+            self.selected_id = None
+        self.update()
+
+    def select(self, item_id):
+        self.selected_id = item_id
+        self.update()
+
+    def hit_test(self, p: QPointF):
+        sel = self.selected()
+        if sel:
+            r = self.item_rect(sel)
+            h = QRectF(r.right() - self.HANDLE, r.bottom() - self.HANDLE, self.HANDLE * 2, self.HANDLE * 2)
+            if h.contains(p):
+                return sel, "resize"
+        for it in reversed(self.items):
+            if self.item_rect(it).contains(p):
+                return it, "move"
+        return None, None
+
+    # --- painting -------------------------------------------------------------
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(ANTIALIAS)
+        p.setRenderHint(SMOOTH_PIXMAP)
+        bg = QColor("#1F1F23") if self.dark else QColor("#FFFFFF")
+        fg = QColor("#E4E4E7") if self.dark else QColor(PALETTE_BLACK)
+        grid = QColor(255, 255, 255, 28) if self.dark else QColor(0, 0, 0, 22)
+        p.fillRect(self.rect(), bg)
+        o = self.origin_px()
+
+        # Grid (10px layout units) + polar rings
+        if self.show_grid:
+            p.setPen(QPen(grid, 1))
+            step = 10 * self.zoom
+            if step >= 6:
+                x = o.x() % step
+                while x < self.width():
+                    p.drawLine(QPointF(x, 0), QPointF(x, self.height()))
+                    x += step
+                y = o.y() % step
+                while y < self.height():
+                    p.drawLine(QPointF(0, y), QPointF(self.width(), y))
+                    y += step
+            p.setPen(QPen(QColor(PALETTE_ORANGE_LIGHT), 1, PEN_DOT))
+            p.setBrush(QBrush(NO_BRUSH))
+            for r in (50, 100, 150, 200):
+                p.drawEllipse(o, r * self.zoom, r * self.zoom)
+
+        # Deadzone, axes, hidden line
+        p.setPen(QPen(QColor(PALETTE_ROSE_LIGHT), 1, PEN_DASH))
+        p.drawEllipse(o, AHK_DEADZONE_R * self.zoom, AHK_DEADZONE_R * self.zoom)
+        p.setPen(QPen(QColor(PALETTE_ROSE), 1))
+        p.drawLine(QPointF(o.x() - 12, o.y()), QPointF(o.x() + 12, o.y()))
+        p.drawLine(QPointF(o.x(), o.y() - 12), QPointF(o.x(), o.y() + 12))
+        hy = self.to_screen(0, HIDE_Y_THRESHOLD).y()
+        p.setPen(QPen(QColor(PALETTE_BLACK_SUB), 1, PEN_DASH))
+        p.drawLine(QPointF(0, hy), QPointF(self.width(), hy))
+        p.setFont(make_ui_font(8))
+        p.drawText(QPointF(6, hy - 4), f"y >= {HIDE_Y_THRESHOLD}: 隐藏区 (不显示在圆盘中)")
+
+        # Items
+        p.setFont(make_ui_font(8, True))
+        for it in self.items:
+            r = self.item_rect(it)
+            hidden = it["y"] >= HIDE_Y_THRESHOLD
+            p.setOpacity(0.35 if hidden else 1.0)
+            pm = it.get("pixmap")
+            if pm is not None and not pm.isNull():
+                p.drawPixmap(r.toRect(), pm)
+            else:
+                p.setPen(QPen(fg, 1))
+                p.setBrush(QBrush(QColor(PALETTE_ORANGE_LIGHT)))
+                p.drawRoundedRect(r, 6, 6)
+                p.drawText(r, int(ALIGN_CENTER), it.get("fallback_text") or it["id"])
+            p.setOpacity(1.0)
+            if it["id"] == self.selected_id:
+                p.setPen(QPen(QColor(PALETTE_ROSE), 2))
+                p.setBrush(QBrush(NO_BRUSH))
+                p.drawRect(r.adjusted(-2, -2, 2, 2))
+                p.setBrush(QBrush(QColor(PALETTE_ROSE)))
+                p.drawRect(QRectF(r.right() - 4, r.bottom() - 4, 8, 8))
+                p.setPen(QPen(fg, 1))
+                p.drawText(QPointF(r.left(), r.top() - 6),
+                           f"{it['title']}  ({it['x']}, {it['y']})  {it['w']}x{it['h']}")
+        p.end()
+
+    # --- mouse ----------------------------------------------------------------
+    def mousePressEvent(self, e):
+        self.setFocus()
+        pos = evt_pos(e)
+        if e.button() == MOUSE_MID:
+            self._drag_mode = "pan"
+            self._drag_start = pos
+            self._drag_orig = QPointF(self.pan)
+            self.setCursor(CURSOR_CLOSEDHAND)
+            return
+        if e.button() != MOUSE_LEFT:
+            return
+        it, mode = self.hit_test(pos)
+        self.selected_id = it["id"] if it else None
+        self.selectionChanged.emit(self.selected_id)
+        if it:
+            self._drag_mode = mode
+            self._drag_start = pos
+            self._drag_orig = dict(x=it["x"], y=it["y"], w=it["w"], h=it["h"], tl=item_top_left(it))
+            self._moved = False
+        self.update()
+
+    def mouseMoveEvent(self, e):
+        pos = evt_pos(e)
+        if self._drag_mode == "pan":
+            d = pos - self._drag_start
+            self.pan = QPointF(self._drag_orig.x() + d.x(), self._drag_orig.y() + d.y())
+            self.update()
+            return
+        it = self.selected()
+        if self._drag_mode and it:
+            dx = (pos.x() - self._drag_start.x()) / self.zoom
+            dy = (pos.y() - self._drag_start.y()) / self.zoom
+            grid = 5 if (self.snap and not has_mod(evt_mods(e), MOD_SHIFT)) else 1
+            if self._drag_mode == "move":
+                tlx = round((self._drag_orig["tl"][0] + dx) / grid) * grid
+                tly = round((self._drag_orig["tl"][1] + dy) / grid) * grid
+                set_item_top_left(it, tlx, tly)
+            else:
+                tl = self._drag_orig["tl"]
+                if self.lock_aspect:
+                    nh = max(16, int(round(self._drag_orig["h"] + dy)))
+                    nw = max(16, int(round(nh * it["aspect_ratio"])))
+                else:
+                    nw = max(16, int(round(self._drag_orig["w"] + dx)))
+                    nh = max(16, int(round(self._drag_orig["h"] + dy)))
+                it["w"], it["h"] = nw, nh
+                set_item_top_left(it, tl[0], tl[1])
+            self._moved = True
+            self.itemsEditing.emit()
+            self.update()
+            return
+        _, mode = self.hit_test(pos)
+        self.setCursor(CURSOR_FDIAG if mode == "resize" else CURSOR_SIZEALL if mode == "move" else Qt.CursorShape.ArrowCursor if hasattr(Qt, "CursorShape") else Qt.ArrowCursor)
+
+    def mouseReleaseEvent(self, e):
+        was = self._drag_mode
+        self._drag_mode = None
+        self.unsetCursor()
+        if was in ("move", "resize") and self._moved:
+            self.itemsEdited.emit()
+
+    def wheelEvent(self, e):
+        delta = e.angleDelta().y()
+        if delta == 0:
+            return
+        factor = 1.12 if delta > 0 else 1 / 1.12
+        new_zoom = max(0.5, min(5.0, self.zoom * factor))
+        # keep the layout point under the cursor fixed
+        pos = evt_pos(e)
+        before = self.to_layout(pos)
+        self.zoom = new_zoom
+        after = self.to_screen(before.x(), before.y())
+        self.pan = QPointF(self.pan.x() + pos.x() - after.x(), self.pan.y() + pos.y() - after.y())
+        self.update()
+
+
+# ------------------------------------------------------------------------------
+# 7. Main window
+# ------------------------------------------------------------------------------
+class LayoutDesigner(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.cfg = load_ui_config()
+        self.engine = CodebaseSyncEngine()
+        self.items = []
+        self.undo_stack = []
+        self.redo_stack = []
+        self.dirty = False
+        self._syncing_ui = False
+
+        self.setWindowTitle(WINDOW_TITLE)
+        self.resize(DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT)
+        icon_path = self.engine.photo_dir / "quick-all.png"
+        if icon_path.is_file():
+            self.setWindowIcon(QIcon(str(icon_path)))
+
+        self.save_timer = QTimer(self)
+        self.save_timer.setSingleShot(True)
+        self.save_timer.timeout.connect(self.save)
+
+        self._build_ui()
+        self.reload_items()
+
+    # --- UI -------------------------------------------------------------------
+    def _build_ui(self):
+        root = QHBoxLayout(self)
+        root.setContentsMargins(10, 10, 10, 10)
+        root.setSpacing(10)
+
+        # Left: search + list
+        left = QVBoxLayout()
+        self.search = QLineEdit()
+        self.search.setPlaceholderText("搜索图标 (id / 名称)...")
+        self.search.textChanged.connect(self.refresh_list)
+        self.list = QListWidget()
+        self.list.setIconSize(QSize(24, 24))
+        self.list.setVerticalScrollMode(SCROLL_PER_PIXEL)
+        self.list.currentItemChanged.connect(self.on_list_selected)
+        self.list.setFixedWidth(260)
+        left.addWidget(self.search)
+        left.addWidget(self.list)
+        root.addLayout(left)
+
+        # Center: canvas
+        self.canvas = LayoutCanvas()
+        self.canvas.lock_aspect = bool(self.cfg.get("lock_aspect", True))
+        self.canvas.show_grid = bool(self.cfg.get("show_polar_grid", True))
+        self.canvas.snap = bool(self.cfg.get("snap_guides", True))
+        self.canvas.dark = self.cfg.get("transparency", 0) > 0
+        self.canvas.selectionChanged.connect(self.on_canvas_selected)
+        self.canvas.itemsEditing.connect(self.sync_editor)
+        self.canvas.itemsEdited.connect(self.on_edit_committed)
+        self._press_snapshot = None
+        orig_press = self.canvas.mousePressEvent
+
+        def press_with_snapshot(e):
+            self._press_snapshot = self.snapshot()
+            orig_press(e)
+        self.canvas.mousePressEvent = press_with_snapshot
+        root.addWidget(self.canvas, 1)
+
+        # Right: editor panel
+        right = QVBoxLayout()
+        right.setSpacing(6)
+        self.lbl_title = QLabel("未选择图标")
+        self.lbl_title.setFont(make_ui_font(11, True))
+        self.lbl_title.setWordWrap(True)
+        self.lbl_info = QLabel("")
+        self.lbl_info.setWordWrap(True)
+        self.lbl_info.setStyleSheet(f"color:{PALETTE_BLACK_SUB};")
+        right.addWidget(self.lbl_title)
+        right.addWidget(self.lbl_info)
+
+        def spin(lo, hi):
+            s = QSpinBox()
+            s.setRange(lo, hi)
+            s.valueChanged.connect(self.on_spin_changed)
+            return s
+        self.sp_x, self.sp_y = spin(-2000, 2000), spin(-2000, 2000)
+        self.sp_w, self.sp_h = spin(16, 400), spin(16, 400)
+        for label, w in (("X 偏移", self.sp_x), ("Y 偏移", self.sp_y), ("宽 W", self.sp_w), ("高 H", self.sp_h)):
+            row = QHBoxLayout()
+            lb = QLabel(label)
+            lb.setFixedWidth(60)
+            row.addWidget(lb)
+            row.addWidget(w)
+            right.addLayout(row)
+
+        self.btn_hide = QPushButton("隐藏 / 显示该图标")
+        self.btn_hide.clicked.connect(self.toggle_hidden)
+        right.addWidget(self.btn_hide)
+
+        line = QFrame()
+        line.setFrameShape(QFrame.Shape.HLine if hasattr(QFrame, "Shape") else QFrame.HLine)
+        right.addWidget(line)
+
+        def toggle(text, key, attr=None):
+            b = QPushButton()
+            b.setCheckable(True)
+            b.setChecked(bool(self.cfg.get(key, True)))
+
+            def upd():
+                b.setText(f"{text}: {'开' if b.isChecked() else '关'}")
+                self.cfg[key] = b.isChecked()
+                if attr:
+                    setattr(self.canvas, attr, b.isChecked())
+                    self.canvas.update()
+                save_ui_config(self.cfg)
+            b.toggled.connect(lambda _: upd())
+            upd()
+            right.addWidget(b)
+            return b
+        toggle("锁定宽高比", "lock_aspect", "lock_aspect")
+        toggle("网格/极坐标", "show_polar_grid", "show_grid")
+        toggle("5px 吸附 (Shift 临时关闭)", "snap_guides", "snap")
+        toggle("自动保存", "auto_save")
+        toggle("保存后重载 AHK", "auto_reload_ahk")
+
+        self.btn_theme = QPushButton("切换深色 / 浅色画布")
+        self.btn_theme.clicked.connect(self.toggle_theme)
+        right.addWidget(self.btn_theme)
+
+        right.addStretch(1)
+        for text, fn in (("撤销 (Ctrl+Z)", self.undo), ("重做 (Ctrl+Y)", self.redo),
+                         ("重新读取 AHK 配置", self.reload_items), ("居中视图", self.reset_view),
+                         ("保存 (Ctrl+S)", self.save)):
+            b = QPushButton(text)
+            b.clicked.connect(fn)
+            right.addWidget(b)
+        self.lbl_status = QLabel("")
+        self.lbl_status.setWordWrap(True)
+        right.addWidget(self.lbl_status)
+        hint = QLabel("拖动=移动 · 拖右下角=缩放 · 方向键=微调 (Shift×10)\n滚轮=缩放画布 · 中键拖动=平移 · Esc=退出")
+        hint.setWordWrap(True)
+        hint.setStyleSheet(f"color:{PALETTE_BLACK_SUB};")
+        right.addWidget(hint)
+
+        panel = QWidget()
+        panel.setLayout(right)
+        panel.setFixedWidth(250)
+        root.addWidget(panel)
+
+    # --- data -----------------------------------------------------------------
+    def reload_items(self):
+        sel = self.canvas.selected_id
+        self.items = self.engine.load_all_items()
+        self.canvas.set_items(self.items)
+        if sel:
+            self.canvas.select(sel)
+        self.undo_stack.clear()
+        self.redo_stack.clear()
+        self.dirty = False
+        self.refresh_list()
+        self.sync_editor()
+        if not self.items:
+            self.status(f"未读取到图标: 请检查 {self.engine.path_cluster}", error=True)
+        else:
+            self.status(f"已加载 {len(self.items)} 个图标")
+
+    def snapshot(self):
+        return [(it["x"], it["y"], it["w"], it["h"]) for it in self.items]
+
+    def restore(self, snap):
+        for it, (x, y, w, h) in zip(self.items, snap):
+            it["x"], it["y"], it["w"], it["h"] = x, y, w, h
+        self.canvas.update()
+        self.sync_editor()
+        self.mark_dirty()
+
+    def push_undo(self, snap):
+        if snap is None or snap == self.snapshot():
+            return
+        self.undo_stack.append(snap)
+        self.undo_stack = self.undo_stack[-200:]
+        self.redo_stack.clear()
+
+    def undo(self):
+        if self.undo_stack:
+            self.redo_stack.append(self.snapshot())
+            self.restore(self.undo_stack.pop())
+
+    def redo(self):
+        if self.redo_stack:
+            self.undo_stack.append(self.snapshot())
+            self.restore(self.redo_stack.pop())
+
+    def mark_dirty(self):
+        self.dirty = True
+        self.status("有未保存的修改" + (" (将自动保存)" if self.cfg.get("auto_save") else ""))
+        if self.cfg.get("auto_save"):
+            self.save_timer.start(1200)
+
+    def save(self):
+        self.save_timer.stop()
+        if not self.items:
+            return
+        ok, err = self.engine.save_items(self.items, self.cfg.get("lock_aspect", True))
+        if not ok:
+            self.status(f"保存失败: {err}", error=True)
+            send_toast_notification(f"图标布局保存失败: {err}", 2500, "error")
+            return
+        self.dirty = False
+        self.status("已保存到 Settings.ahk / RadialCluster.ahk")
+        if self.cfg.get("auto_reload_ahk"):
+            self.engine.trigger_safe_ahk_reload(
+                lambda ok2, msg: send_toast_notification(
+                    "图标布局已保存并重载" if ok2 else f"重载失败: {msg}", 1600, "info" if ok2 else "error"))
+        else:
+            send_toast_notification("图标布局已保存", 1400, "info")
+
+    # --- UI sync --------------------------------------------------------------
+    def status(self, text, error=False):
+        self.lbl_status.setText(text)
+        self.lbl_status.setStyleSheet(f"color:{PALETTE_ROSE if error else PALETTE_ORANGE};")
+
+    def refresh_list(self):
+        kw = self.search.text().strip().lower()
+        self._syncing_ui = True
+        self.list.clear()
+        for it in self.items:
+            if kw and kw not in it["id"].lower() and kw not in it["title"].lower():
+                continue
+            hidden = "  [隐藏]" if it["y"] >= HIDE_Y_THRESHOLD else ""
+            li = QListWidgetItem(f"{it['title']}{hidden}")
+            li.setData(Qt.ItemDataRole.UserRole if hasattr(Qt, "ItemDataRole") else Qt.UserRole, it["id"])
+            pm = it.get("pixmap")
+            if pm is not None and not pm.isNull():
+                li.setIcon(QIcon(pm))
+            self.list.addItem(li)
+            if it["id"] == self.canvas.selected_id:
+                self.list.setCurrentItem(li)
+        self._syncing_ui = False
+
+    def sync_editor(self):
+        it = self.canvas.selected()
+        self._syncing_ui = True
+        for s in (self.sp_x, self.sp_y, self.sp_w, self.sp_h, self.btn_hide):
+            s.setEnabled(it is not None)
+        if it:
+            self.lbl_title.setText(it["title"])
+            self.lbl_info.setText(f"id: {it['id']}\n变量: {it['offx_var']} / {it['offy_var']}\n尺寸: {it['size_opt']}")
+            self.sp_x.setValue(it["x"])
+            self.sp_y.setValue(it["y"])
+            self.sp_w.setValue(it["w"])
+            self.sp_h.setValue(it["h"])
+        else:
+            self.lbl_title.setText("未选择图标")
+            self.lbl_info.setText("")
+        self._syncing_ui = False
+
+    def on_list_selected(self, cur, _prev):
+        if self._syncing_ui or cur is None:
+            return
+        role = Qt.ItemDataRole.UserRole if hasattr(Qt, "ItemDataRole") else Qt.UserRole
+        self.canvas.select(cur.data(role))
+        self.sync_editor()
+
+    def on_canvas_selected(self, _id):
+        self.refresh_list()
+        self.sync_editor()
+
+    def on_edit_committed(self):
+        self.push_undo(self._press_snapshot)
+        self.sync_editor()
+        self.refresh_list()
+        self.mark_dirty()
+
+    def on_spin_changed(self, _v):
+        if self._syncing_ui:
+            return
+        it = self.canvas.selected()
+        if not it:
+            return
+        snap = self.snapshot()
+        sender = self.sender()
+        if sender is self.sp_w and self.canvas.lock_aspect:
+            it["w"] = self.sp_w.value()
+            it["h"] = max(16, int(round(it["w"] / max(0.1, it["aspect_ratio"]))))
+        elif sender is self.sp_h and self.canvas.lock_aspect:
+            it["h"] = self.sp_h.value()
+            it["w"] = max(16, int(round(it["h"] * it["aspect_ratio"])))
+        else:
+            it["x"], it["y"] = self.sp_x.value(), self.sp_y.value()
+            it["w"], it["h"] = self.sp_w.value(), self.sp_h.value()
+        self.push_undo(snap)
+        self.canvas.update()
+        self.sync_editor()
+        self.mark_dirty()
+
+    def toggle_hidden(self):
+        it = self.canvas.selected()
+        if not it:
+            return
+        snap = self.snapshot()
+        if it["y"] >= HIDE_Y_THRESHOLD:
+            it["y"] = HIDE_Y_THRESHOLD - 100
+        else:
+            it["y"] = HIDE_Y_THRESHOLD + 20
+        self.push_undo(snap)
+        self.canvas.update()
+        self.sync_editor()
+        self.refresh_list()
+        self.mark_dirty()
+
+    def toggle_theme(self):
+        self.canvas.dark = not self.canvas.dark
+        self.cfg["transparency"] = 15 if self.canvas.dark else 0
+        save_ui_config(self.cfg)
+        self.canvas.update()
+
+    def reset_view(self):
+        self.canvas.zoom = 1.6
+        self.canvas.pan = QPointF(0, 0)
+        self.canvas.update()
+
+    # --- keyboard -------------------------------------------------------------
+    def keyPressEvent(self, e):
+        k, mods = e.key(), e.modifiers()
+        ctrl = has_mod(mods, MOD_CTRL)
+        if ctrl and k == KEY_S:
+            self.save()
+        elif ctrl and k == KEY_Z:
+            self.undo()
+        elif ctrl and k == KEY_Y:
+            self.redo()
+        elif k == KEY_ESC:
+            self.close()
+        elif k in (KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN) and self.canvas.selected() and not self.search.hasFocus():
+            it = self.canvas.selected()
+            step = 10 if has_mod(mods, MOD_SHIFT) else 1
+            snap = self.snapshot()
+            if k == KEY_LEFT:
+                it["x"] -= step
+            elif k == KEY_RIGHT:
+                it["x"] += step
+            elif k == KEY_UP:
+                it["y"] -= step
+            else:
+                it["y"] += step
+            self.push_undo(snap)
+            self.canvas.update()
+            self.sync_editor()
+            self.mark_dirty()
+        else:
+            super().keyPressEvent(e)
+
+    def closeEvent(self, e):
+        if self.dirty:
+            self.save()
+        save_ui_config(self.cfg)
+        super().closeEvent(e)
+
+
+# ------------------------------------------------------------------------------
+# 8. Entry point
+# ------------------------------------------------------------------------------
+def main():
+    enforce_single_instance()
+    app = QApplication.instance() or QApplication(sys.argv)
+    app.setFont(make_ui_font(9))
+    win = LayoutDesigner()
+    win.show()
+    sys.exit(app.exec() if hasattr(app, "exec") else app.exec_())
+
+
+if __name__ == "__main__":
+    main()
