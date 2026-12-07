@@ -5,23 +5,24 @@
 ; ==============================================================================
 
 global SITE_CONFIGS := Map(
-    "gemini",      { dir: "Gemini",      bat: PATH_GeminiPromptBat,      py: PATH_GeminiEditor,      prompt: PATH_ActivePrompt,            name: "Gemini" },
-    "douyin",      { dir: "douyin",      bat: PATH_DouYinPromptBat,      py: PATH_DouYinEditor,      prompt: PATH_DouYinActivePrompt,      name: "抖音",     url: "https://www.douyin.com/search/{q}",         app: true },
-    "tiktok",      { dir: "tiktok",      bat: PATH_TikTokPromptBat,      py: PATH_TikTokEditor,      prompt: PATH_TikTokActivePrompt,      name: "TikTok",   url: "https://www.tiktok.com/search?q={q}",         app: true },
-    "x",           { dir: "x",           bat: PATH_XPromptBat,           py: PATH_XEditor,           prompt: PATH_XActivePrompt,           name: "X",        url: "https://x.com/search?q={q}",                app: true },
-    "reddit",      { dir: "reddit",      bat: PATH_RedditPromptBat,      py: PATH_RedditEditor,      prompt: PATH_RedditActivePrompt,      name: "Reddit",   url: "https://www.reddit.com/search/?q={q}",      app: true },
-    "bilibili",    { dir: "bilibili",    bat: PATH_BilibiliPromptBat,    py: PATH_BilibiliEditor,    prompt: PATH_BilibiliActivePrompt,    name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}", app: true },
-    "xiaohongshu", { dir: "xiaohongshu", bat: PATH_XiaohongshuPromptBat, py: PATH_XiaohongshuEditor, prompt: PATH_XiaohongshuActivePrompt, name: "小红书",   url: "https://www.xiaohongshu.com/search_result?keyword={q}&source=web_search_result_notes", app: true },
-    "youtube",     { dir: "youtube",     bat: PATH_YouTubePromptBat,     py: PATH_YouTubeEditor,     prompt: PATH_YouTubeActivePrompt,     name: "YouTube",  url: "https://www.youtube.com/results?search_query={q}", app: true },
-    "github",      { dir: "github",      bat: PATH_GithubPromptBat,      py: PATH_GithubEditor,      prompt: PATH_GithubActivePrompt,      name: "GitHub",   url: "https://github.com/search?q={q}&type=repositories", app: true },
-    "zhihu",       { dir: "zhihu",       bat: PATH_ZhihuPromptBat,       py: PATH_ZhihuEditor,       prompt: PATH_ZhihuActivePrompt,       name: "知乎",     url: "https://www.zhihu.com/search?type=content&q={q}", app: true },
-    "google",      { dir: "google",      bat: PATH_GooglePromptBat,      py: PATH_GoogleEditor,      prompt: PATH_GoogleActivePrompt,      name: "Google",   url: "https://www.google.com/search?q={q}",       app: false },
-    "edge",        { dir: "edge",        vbs: PATH_EdgePromptVbs,        bat: PATH_EdgePromptBat,        py: PATH_EdgeEditor,        prompt: PATH_EdgeActivePrompt,        name: "Edge",     url: "", app: false },
-    "firefox",     { dir: "firefox",     vbs: PATH_FirefoxPromptVbs,     bat: PATH_FirefoxPromptBat,     py: PATH_FirefoxEditor,     prompt: PATH_FirefoxActivePrompt,     name: "Firefox",  url: "", app: false },
-    "quick-all",   { dir: "quick-all",   vbs: PATH_QuickAllPromptVbs,    bat: PATH_QuickAllPromptBat,    py: PATH_QuickAllEditor,    prompt: PATH_QuickAllActivePrompt,    name: "聚合搜索", url: "", app: false },
-    "shopping",    { dir: "shopping",    vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
-    "zlibrary",    { dir: "zlibrary",    vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
-    "anna",        { dir: "anna",        vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "Anna's Archive", url: "https://annas-archive.gl/search?q={q}", app: false }
+    "gemini",        { dir: "Gemini",        bat: PATH_GeminiPromptBat,      py: PATH_GeminiEditor,      prompt: PATH_ActivePrompt,            name: "Gemini" },
+    "douyin",        { dir: "douyin",        bat: PATH_DouYinPromptBat,      py: PATH_DouYinEditor,      prompt: PATH_DouYinActivePrompt,      name: "抖音",     url: "https://www.douyin.com/search/{q}",         app: true },
+    "tiktok",        { dir: "tiktok",        bat: PATH_TikTokPromptBat,      py: PATH_TikTokEditor,      prompt: PATH_TikTokActivePrompt,      name: "TikTok",   url: "https://www.tiktok.com/search?q={q}",         app: true },
+    "x",             { dir: "x",             bat: PATH_XPromptBat,           py: PATH_XEditor,           prompt: PATH_XActivePrompt,           name: "X",        url: "https://x.com/search?q={q}",                app: true },
+    "reddit",        { dir: "reddit",        bat: PATH_RedditPromptBat,      py: PATH_RedditEditor,      prompt: PATH_RedditActivePrompt,      name: "Reddit",   url: "https://www.reddit.com/search/?q={q}",      app: true },
+    "bilibili",      { dir: "bilibili",      bat: PATH_BilibiliPromptBat,    py: PATH_BilibiliEditor,    prompt: PATH_BilibiliActivePrompt,    name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}", app: true },
+    "xiaohongshu",   { dir: "xiaohongshu",   bat: PATH_XiaohongshuPromptBat, py: PATH_XiaohongshuEditor, prompt: PATH_XiaohongshuActivePrompt, name: "小红书",   url: "https://www.xiaohongshu.com/search_result?keyword={q}&source=web_search_result_notes", app: true },
+    "youtube",       { dir: "youtube",       bat: PATH_YouTubePromptBat,     py: PATH_YouTubeEditor,     prompt: PATH_YouTubeActivePrompt,     name: "YouTube",  url: "https://www.youtube.com/results?search_query={q}", app: true },
+    "github",        { dir: "github",        bat: PATH_GithubPromptBat,      py: PATH_GithubEditor,      prompt: PATH_GithubActivePrompt,      name: "GitHub",   url: "https://github.com/search?q={q}&type=repositories", app: true },
+    "zhihu",         { dir: "zhihu",         bat: PATH_ZhihuPromptBat,       py: PATH_ZhihuEditor,       prompt: PATH_ZhihuActivePrompt,       name: "知乎",     url: "https://www.zhihu.com/search?type=content&q={q}", app: true },
+    "google",        { dir: "google",        bat: PATH_GooglePromptBat,      py: PATH_GoogleEditor,      prompt: PATH_GoogleActivePrompt,      name: "Google",   url: "https://www.google.com/search?q={q}",       app: false },
+    "edge",          { dir: "edge",          vbs: PATH_EdgePromptVbs,        bat: PATH_EdgePromptBat,        py: PATH_EdgeEditor,        prompt: PATH_EdgeActivePrompt,        name: "Edge",     url: "", app: false },
+    "firefox",       { dir: "firefox",       vbs: PATH_FirefoxPromptVbs,     bat: PATH_FirefoxPromptBat,     py: PATH_FirefoxEditor,     prompt: PATH_FirefoxActivePrompt,     name: "Firefox",  url: "", app: false },
+    "quick-all",     { dir: "quick-all",     vbs: PATH_QuickAllPromptVbs,    bat: PATH_QuickAllPromptBat,    py: PATH_QuickAllEditor,    prompt: PATH_QuickAllActivePrompt,    name: "聚合搜索", url: "", app: false },
+    "shopping",      { dir: "shopping",      vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
+    "zlibrary",      { dir: "zlibrary",      vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
+    "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "Anna's Archive", url: "https://annas-archive.gl/search?q={q}", app: false },
+    "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false }
 )
 
 ; --- 通用图标多级动态寻踪器 (仅基于相对路径，不依赖任何用户名) ---
@@ -61,6 +62,7 @@ global ICON_QuickAll      := ResolveIconPath("quick-all.png")
 global ICON_Shopping      := ResolveIconPath("shopping.png")
 global ICON_ZLibrary      := ResolveIconPath("zlibrary.png")
 global ICON_Anna          := ResolveIconPath("anna.png")
+global ICON_Semiconductor := ResolveIconPath("semiconductor.png")
 global ICON_PixPin        := ResolveIconPath("pixpin.png")
 global ICON_Snipaste      := ResolveIconPath("snipaste.png")
 global ICON_DouYin        := ResolveIconPath("douyin.png")

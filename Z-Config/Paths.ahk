@@ -202,6 +202,8 @@ global URL_WpsSuji          := "https://suji.wps.cn/"
 global URL_KnowledgeFXG     := "https://en.knowledgefxg.com/"
 global URL_ZLibrary         := "https://1lib.sk/"
 global URL_Anna             := "https://annas-archive.gl/"
+global URL_Semiee           := "https://www.semiee.com/"
+global URL_Szlcsc           := "https://www.szlcsc.com/"
 
 ; --- 外部软件动态探测 ---
 global APP_Telegram := EnvGet("APPDATA") "\Telegram Desktop\Telegram.exe"

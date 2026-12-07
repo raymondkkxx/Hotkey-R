@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-07 19:10:45  
+> **生成时间**：2026-12-08 00:14:39  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **36** 个模块与脚本 | 总行数：**21937** 行 | 总大小：**822.73 KB**  
+> **归档文件清单**：共 **36** 个模块与脚本 | 总行数：**22104** 行 | 总大小：**830.98 KB**  
 
 ---
 
@@ -12,20 +12,20 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 4.83 | 129 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 20.92 | 375 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 16.23 | 320 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 17.28 | 327 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 8.9 | 127 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
 | 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 58.12 | 1179 |
-| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 41.89 | 1064 |
+| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 43.74 | 1109 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 27.89 | 751 |
 | 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 15.63 | 392 |
 | 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 31.95 | 1018 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 53.43 | 1671 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 58.79 | 1786 |
 | 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
 | 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
@@ -587,7 +587,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：320 行
+* **代码行数**：327 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -619,8 +619,8 @@ global CFG_WeChatSize           := "h46 w-1"
 global CFG_GeminiOffsetX        := -81      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
 global CFG_GeminiOffsetY        := -115
 global CFG_GeminiSize           := "h49 w-1"
-global CFG_PadlockOffsetX       := -230     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
-global CFG_PadlockOffsetY       := -185
+global CFG_PadlockOffsetX       := -210     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -165
 global CFG_PadlockSize          := "h35 w-1"
 
 ; [聚合多功能全网搜索中心]
@@ -824,6 +824,7 @@ global MIN_DRAG_X                   := 35
 global MIN_DRAG_Y                   := 45
 global MIN_DRAG_TIME_MS             := 50
 global MAX_DRAG_TIME_MS             := 15000
+global F3_LONG_PRESS_MS             := 280      ; F3 键长按触发全选粘贴判定阈值 (毫秒，短按为普通粘贴)
 global D_LONG_PRESS_MS              := 350      ; d 键长按触发阈值 (毫秒)
 global SEMICOLON_LONG_PRESS_MS      := 220      ; 分号键长按判定阈值 (毫秒)
 global APOSTROPHE_LONG_PRESS_MS     := 240      ; 单引号键 (') 长按切换输入法判定阈值 (毫秒)
@@ -837,6 +838,12 @@ global APPSKEY_RELEASE_COOLDOWN_MS  := 120      ; 侧键(AppsKey)松开后的回
 global APPSKEY_COMBO_COOLDOWN_MS    := 200      ; 侧键(AppsKey)+左键短击触发后的冷却时间 (毫秒，防止微动连击二次误触发)
 global APPSKEY_LBUTTON_MIN_CLICK_MS := 20       ; 侧键组合下左键有效短击最小时长 (毫秒，过滤左键接触毛刺)
 global HOME_SHORT_PRESS_MS          := 250      ; 侧键(Home)短按触发鼠标所在窗口回退判定阈值 (毫秒，超过则视为长按不触发)
+global HOME_DEBOUNCE_MS             := 45       ; 侧键(Home)按下硬件消抖阈值 (毫秒，低于此值的瞬时脉冲视为微动抖动忽略)
+global HOME_RELEASE_COOLDOWN_MS     := 140      ; 侧键(Home)松开后的回弹屏蔽冷却期 (毫秒，防止松开回弹抖动误触发浏览器回退)
+global HOME_COMBO_COOLDOWN_MS       := 600      ; 侧键(Home)+左键/右键触发截图或提示词后的冷却时间 (毫秒，防止微动连击误触发回退)
+global HOME_TRAILING_GRACE_MS       := 50       ; 侧键(Home)松开后的组合键宽容窗口 (毫秒，兼容快速连按时侧键先于左键几毫秒松开)
+global HOME_LBUTTON_HOLD_MS         := 1150     ; 侧键(Home)+左键长按切换 Google Lens 暂停状态阈值 (毫秒，原 350ms 延长 800ms -> 1150ms)
+global HOME_LENS_TOGGLE_TIP_MS      := 750      ; 侧键(Home)+左键长按切换 Google Lens 状态时的短时跟随鼠标通知时长 (毫秒)
 
 ; --- 本地网络服务端口配置 ---
 global PORT_Translate           := "15051"
@@ -2616,7 +2623,7 @@ HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
 * **相对路径**：`Z-Lib\SysUtils.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\SysUtils.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1064 行
+* **代码行数**：1109 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -2627,6 +2634,16 @@ HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
 
 class SysUtils {
     static fallbackToastGui := ""
+    static nextTipOverride  := ""
+
+    ; --- 设定下一次 ShowTip 的单次覆写参数 (用于短时状态提示与跟随鼠标展示) ---
+    static SetNextTipOverride(durationMs, followMouse := true, validWindowMs := 1500) {
+        this.nextTipOverride := {
+            duration: durationMs,
+            followMouse: followMouse,
+            expireTick: A_TickCount + validWindowMs
+        }
+    }
 
     ; --- 剪贴板安全操作，彻底规避争用报错 ---
     static SafeGetClipboard(maxAttempts := 6, delayMs := 35) {
@@ -3356,6 +3373,41 @@ class SysUtils {
 
     static ShowTip(text, duration := 1500, options := "") {
         global PORT_Notification
+
+        ; 消费单次通知覆写参数（用于短时状态提示与跟随鼠标展示）
+        if IsObject(this.nextTipOverride) {
+            ov := this.nextTipOverride
+            this.nextTipOverride := ""
+            if (A_TickCount <= ov.expireTick) {
+                if (ov.duration > 0)
+                    duration := ov.duration
+                if (ov.followMouse) {
+                    oldCoord := A_CoordModeMouse
+                    CoordMode("Mouse", "Screen")
+                    MouseGetPos(&mX, &mY)
+                    CoordMode("Mouse", oldCoord)
+
+                    if !IsObject(options) {
+                        options := { anchor: "mouse", x: mX + 16, y: mY + 16 }
+                    } else if (options is Map) {
+                        if !options.Has("anchor")
+                            options["anchor"] := "mouse"
+                        if !options.Has("x")
+                            options["x"] := mX + 16
+                        if !options.Has("y")
+                            options["y"] := mY + 16
+                    } else {
+                        if !options.HasOwnProp("anchor")
+                            options.anchor := "mouse"
+                        if !options.HasOwnProp("x")
+                            options.x := mX + 16
+                        if !options.HasOwnProp("y")
+                            options.y := mY + 16
+                    }
+                }
+            }
+        }
+
         dur := Abs(duration)
         if (dur <= 0)
             dur := 1500
@@ -6408,10 +6460,10 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1671 行
+* **代码行数**：1786 行
 
 ````autohotkey
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\Hotkeys.ahk
 ; 说明: 全局功能键映射、多击与长按调度、极速单画布右键长按与 Python/AHK 双热重载引擎
@@ -6483,7 +6535,40 @@ F2 & d::OpenDesktopFolderTop()
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 
-F3::Send("^v")
+; ==============================================================================
+;           【F3 智能长短按调度：短按粘贴 (^v)，长按全选再粘贴 (^a -> ^v)】
+; ==============================================================================
+
+$F3::HandleF3Key()
+
+HandleF3Key(*) {
+    global F3_LONG_PRESS_MS
+    static isF3Held := false
+
+    if (isF3Held)
+        return
+
+    isF3Held := true
+    holdMs := IsSet(F3_LONG_PRESS_MS) ? F3_LONG_PRESS_MS : 280
+
+    try {
+        if KeyWait("F3", "T" . (holdMs / 1000.0)) {
+            ; 短按 F3：直接粘贴
+            Send("^v")
+        } else {
+            ; 长按 F3：释放粘滞修饰键 -> 全选 -> 粘贴
+            SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+            Sleep(15)
+            SendEvent("^a")
+            Sleep(45)
+            SendEvent("^v")
+            KeyWait("F3")
+        }
+    } finally {
+        isF3Held := false
+    }
+}
+
 F4::Send("^a")
 
 F5::Send("^z")
@@ -6925,9 +7010,25 @@ PgDn:: {
 ;           【Alt + Left / 侧键 Home 短按：鼠标悬停窗口智能感知回退 (句柄级定向直投版)】
 ; ==============================================================================
 
-$!Left::NavigateBackUnderMouse()
+$!Left::NavigateBackUnderMouse(false)
 
-NavigateBackUnderMouse() {
+NavigateBackUnderMouse(fromSideButton := false) {
+    global g_HomeCaptureFiredThisHold, g_LastLensCaptureTick
+    global g_HomePromptFiredThisHold, g_LastHomePromptTick
+    global HOME_COMBO_COOLDOWN_MS
+
+    if (fromSideButton) {
+        comboCooldownMs := IsSet(HOME_COMBO_COOLDOWN_MS) ? HOME_COMBO_COOLDOWN_MS : 600
+        if IsScreenshotOverlayActive()
+            return
+        if (GetKeyState("LButton", "P") || GetKeyState("RButton", "P"))
+            return
+        if (g_HomeCaptureFiredThisHold || (g_LastLensCaptureTick > 0 && (A_TickCount - g_LastLensCaptureTick < comboCooldownMs)))
+            return
+        if (g_HomePromptFiredThisHold || (g_LastHomePromptTick > 0 && (A_TickCount - g_LastHomePromptTick < comboCooldownMs)))
+            return
+    }
+
     MouseGetPos(,, &rawHwnd)
     if !rawHwnd
         return
@@ -7514,15 +7615,18 @@ HandleAppsKey(*) {
 }
 
 ; ==============================================================================
-;           【鼠标侧键 (Home) 智能长短按与组合键调度】
+;           【鼠标侧键 (Home) 智能长短按与组合键调度 (硬件防抖 + 组合冷却防误触)】
 ; ==============================================================================
 
-global g_HomeKeyComboUsed         := false
-global g_HomeCaptureFiredThisHold := false
-global g_LastLensCaptureTick      := 0
-global g_HomePromptFiredThisHold  := false
-global g_LastHomePromptTick       := 0
-global g_LastHomeDownTick         := 0
+global g_HomeKeyComboUsed          := false
+global g_HomeCaptureFiredThisHold  := false
+global g_LastLensCaptureTick       := 0
+global g_HomePromptFiredThisHold   := false
+global g_LastHomePromptTick        := 0
+global g_LastHomeDownTick          := 0
+global g_LastHomeUpTick            := 0
+global g_IsHomeKeyHeld             := false
+global g_IsHomeTrailingGraceActive := false
 
 IsScreenshotOverlayActive() {
     return WinActive("ahk_exe Snipaste.exe")
@@ -7533,7 +7637,9 @@ IsScreenshotOverlayActive() {
 }
 
 IsHomeSideButtonActive() {
-    global g_LastHomeDownTick
+    global g_LastHomeDownTick, g_IsHomeKeyHeld, g_IsHomeTrailingGraceActive
+    if (g_IsHomeKeyHeld || g_IsHomeTrailingGraceActive)
+        return true
     if GetKeyState("Home", "P")
         return true
     if GetKeyState("Home") {
@@ -7548,6 +7654,7 @@ IsHomeSideButtonActive() {
 LButton:: {
     global g_HomeKeyComboUsed, g_HomeCaptureFiredThisHold, g_LastLensCaptureTick, g_LastHomeDownTick
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0
+    global HOME_LBUTTON_HOLD_MS, HOME_LENS_TOGGLE_TIP_MS
 
     if (!GetKeyState("Home", "P") && GetKeyState("Home") && (A_TickCount - g_LastHomeDownTick >= 4000)) {
         SendEvent("{Blind}{Home Up}")
@@ -7564,14 +7671,20 @@ LButton:: {
         return
     }
 
-    isShortClick := KeyWait("LButton", "T0.35")
+    holdMs := IsSet(HOME_LBUTTON_HOLD_MS) ? HOME_LBUTTON_HOLD_MS : 1150
+    isShortClick := KeyWait("LButton", "T" . (holdMs / 1000.0))
     if (!isShortClick) {
         if (!g_HomeCaptureFiredThisHold) {
             g_HomeCaptureFiredThisHold := true
             g_LastLensCaptureTick := A_TickCount
-            SetTimer(() => ToggleGoogleLensPauseMode(), -1)
+            tipDur := IsSet(HOME_LENS_TOGGLE_TIP_MS) ? HOME_LENS_TOGGLE_TIP_MS : 750
+            SetTimer(() => (
+                SysUtils.SetNextTipOverride(tipDur, true),
+                ToggleGoogleLensPauseMode()
+            ), -1)
         }
         KeyWait("LButton")
+        g_LastLensCaptureTick := A_TickCount
         return
     }
 
@@ -7623,13 +7736,19 @@ RButton:: {
 ~*Home Up:: {
     global g_HomeCaptureFiredThisHold := false
     global g_HomePromptFiredThisHold  := false
+    global g_IsHomeKeyHeld            := false
+    global g_LastHomeUpTick           := A_TickCount
 }
 
 $Home::HandleHomeKey()
 
 HandleHomeKey(*) {
-    global g_HomeKeyComboUsed, g_HomeCaptureFiredThisHold, g_HomePromptFiredThisHold, g_LastHomeDownTick
-    global HOME_SHORT_PRESS_MS, g_IsScriptPaused
+    global g_HomeKeyComboUsed, g_HomeCaptureFiredThisHold, g_HomePromptFiredThisHold
+    global g_LastHomeDownTick, g_LastHomeUpTick, g_IsHomeKeyHeld, g_IsHomeTrailingGraceActive
+    global g_LastLensCaptureTick, g_LastHomePromptTick
+    global g_DragStartTime, g_LastLButtonUpTime
+    global HOME_SHORT_PRESS_MS, HOME_DEBOUNCE_MS, HOME_RELEASE_COOLDOWN_MS, HOME_COMBO_COOLDOWN_MS, HOME_TRAILING_GRACE_MS
+    global g_IsScriptPaused
     static isHomeKeyHeld := false
 
     if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
@@ -7645,25 +7764,73 @@ HandleHomeKey(*) {
     if (isHomeKeyHeld)
         return
 
-    isHomeKeyHeld := true
-    g_HomeKeyComboUsed := false
-    g_HomeCaptureFiredThisHold := false
-    g_HomePromptFiredThisHold := false
-    g_LastHomeDownTick := A_TickCount
+    nowTick := A_TickCount
+    releaseCooldownMs := IsSet(HOME_RELEASE_COOLDOWN_MS) ? HOME_RELEASE_COOLDOWN_MS : 140
+    comboCooldownMs   := IsSet(HOME_COMBO_COOLDOWN_MS)   ? HOME_COMBO_COOLDOWN_MS   : 600
+    debounceMs        := IsSet(HOME_DEBOUNCE_MS)         ? HOME_DEBOUNCE_MS         : 45
+    shortMs           := IsSet(HOME_SHORT_PRESS_MS)      ? HOME_SHORT_PRESS_MS      : 250
+    trailingGraceMs   := IsSet(HOME_TRAILING_GRACE_MS)   ? HOME_TRAILING_GRACE_MS   : 50
+
+    ; 1. 松开回弹屏蔽冷却期：防止侧键松开瞬间微动机械回弹二次触发短按回退
+    if (g_LastHomeUpTick > 0 && (nowTick - g_LastHomeUpTick < releaseCooldownMs)) {
+        return
+    }
+
+    isHomeKeyHeld               := true
+    g_IsHomeKeyHeld             := true
+    g_IsHomeTrailingGraceActive := false
+    g_HomeKeyComboUsed          := false
+    g_HomeCaptureFiredThisHold  := false
+    g_HomePromptFiredThisHold   := false
+    g_LastHomeDownTick          := nowTick
+
+    ; 2. 并发/抢跑左键容错：若左键已先于侧键几毫秒按下或刚释放，直接标记为组合意图，杜绝误触回退
+    if (GetKeyState("LButton", "P") || GetKeyState("RButton", "P")
+     || (IsSet(g_DragStartTime) && g_DragStartTime > 0 && (nowTick - g_DragStartTime <= 120))
+     || (IsSet(g_LastLButtonUpTime) && g_LastLButtonUpTime > 0 && (nowTick - g_LastLButtonUpTime <= 100))) {
+        g_HomeKeyComboUsed := true
+    }
+
+    ; 3. 刚触发截图或提示词面板后的冷却期内，禁止单独触发浏览器回退
+    if ((g_LastLensCaptureTick > 0 && (nowTick - g_LastLensCaptureTick < comboCooldownMs))
+     || (g_LastHomePromptTick > 0 && (nowTick - g_LastHomePromptTick < comboCooldownMs))) {
+        g_HomeKeyComboUsed := true
+    }
 
     try {
-        shortMs := IsSet(HOME_SHORT_PRESS_MS) ? HOME_SHORT_PRESS_MS : 250
         if KeyWait("Home", "T" . (shortMs / 1000.0)) {
-            if (!g_HomeKeyComboUsed) {
-                NavigateBackUnderMouse()
+            holdDuration := A_TickCount - nowTick
+
+            ; 4. 硬件按下消抖：低于阈值 (45ms) 的瞬时毛刺脉冲视为抖动忽略
+            if (!g_HomeKeyComboUsed && holdDuration >= debounceMs) {
+                ; 5. 松开后组合键宽容窗口：兼容快速连按时侧键先于左/右键几毫秒松开的时序竞态
+                if (trailingGraceMs > 0) {
+                    g_IsHomeTrailingGraceActive := true
+                    graceDeadline := A_TickCount + trailingGraceMs
+                    while (A_TickCount < graceDeadline) {
+                        if (g_HomeKeyComboUsed || GetKeyState("LButton", "P") || GetKeyState("RButton", "P") || GetKeyState("Home", "P")) {
+                            g_HomeKeyComboUsed := true
+                            break
+                        }
+                        Sleep(10)
+                    }
+                    g_IsHomeTrailingGraceActive := false
+                }
+
+                if (!g_HomeKeyComboUsed) {
+                    NavigateBackUnderMouse(true)
+                }
             }
         } else {
             KeyWait("Home")
         }
     } finally {
-        isHomeKeyHeld := false
-        g_HomeCaptureFiredThisHold := false
-        g_HomePromptFiredThisHold := false
+        isHomeKeyHeld               := false
+        g_IsHomeKeyHeld             := false
+        g_IsHomeTrailingGraceActive := false
+        g_HomeCaptureFiredThisHold  := false
+        g_HomePromptFiredThisHold   := false
+        g_LastHomeUpTick            := A_TickCount
     }
 }
 

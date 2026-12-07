@@ -304,6 +304,9 @@ class RadialCluster {
         ; 6.2 Anna's Archive 电子书搜索
         this.AddItem("anna",         "AnnaSearcher",            ICON_Anna,        CFG_AnnaOffsetX,        CFG_AnnaOffsetY,        "TriggerAnnaSearch",         "OpenAnnaPromptUI",        "h36 w-1", "Anna")
 
+        ; 6.3 硬件工程师元器件与芯片资料搜索 (半岛小芯 + 立创商城)
+        this.AddItem("semiconductor", "SemiconductorSearcher",  ICON_Semiconductor, CFG_SemiconductorOffsetX, CFG_SemiconductorOffsetY, "TriggerSemiconductorSearch", "", "h42 w-1", "芯")
+
         ; 7. 翻译、纯英英英词典与生词沉淀
         this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "h46 w-1")
         this.AddItem("english_dict", "EnglishDictLookup",       ICON_EnglishDict, CFG_EnglishDictOffsetX, CFG_EnglishDictOffsetY, "TriggerEnglishDictLookup",  "",                        "h44 w-1", "EN")
@@ -1123,6 +1126,8 @@ ShowZLibraryIcon(duration := 2000)     => RadialCluster.ShowItem("zlibrary", dur
 HideZLibraryIcon(*)                    => RadialCluster.HideItem("zlibrary")
 ShowAnnaIcon(duration := 2000)         => RadialCluster.ShowItem("anna", duration)
 HideAnnaIcon(*)                        => RadialCluster.HideItem("anna")
+ShowSemiconductorIcon(duration := 2000)=> RadialCluster.ShowItem("semiconductor", duration)
+HideSemiconductorIcon(*)               => RadialCluster.HideItem("semiconductor")
 ShowTranslateIcon(duration := 2000)    => RadialCluster.ShowItem("translate", duration)
 HideTranslateIcon(*)                   => RadialCluster.HideItem("translate")
 ShowEnglishDictIcon(duration := 2000)  => RadialCluster.ShowItem("english_dict", duration)

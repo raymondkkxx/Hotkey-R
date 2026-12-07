@@ -105,6 +105,11 @@ global CFG_AnnaOffsetX          := 58       ; Anna's Archive (h44)：紧邻 Z-Li
 global CFG_AnnaOffsetY          := -2
 global CFG_AnnaSize             := "h36 w-1"
 
+; [硬件工程师元器件与芯片资料搜索：半岛小芯 + 立创商城]
+global CFG_SemiconductorOffsetX := 170      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
+global CFG_SemiconductorOffsetY := -150
+global CFG_SemiconductorSize    := "h42 w-1"
+
 global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
 global CFG_ZhihuOffsetY         := -103
 global CFG_ZhihuSize            := "h44 w-1"
