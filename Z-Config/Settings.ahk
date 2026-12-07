@@ -27,8 +27,8 @@ global CFG_WeChatSize           := "h46 w-1"
 global CFG_GeminiOffsetX        := -81      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
 global CFG_GeminiOffsetY        := -115
 global CFG_GeminiSize           := "h49 w-1"
-global CFG_PadlockOffsetX       := -197     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
-global CFG_PadlockOffsetY       := -138
+global CFG_PadlockOffsetX       := -230     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -185
 global CFG_PadlockSize          := "h35 w-1"
 
 ; [聚合多功能全网搜索中心]
@@ -182,7 +182,7 @@ global CFG_PauseOffsetX         := 4        ; 脚本暂停图标 (h44)：左下�
 global CFG_PauseOffsetY         := 2
 global CFG_PauseSize            := "h28 w-1"
 
-; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~4分屏)]
+; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
 global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
 global CFG_MaximizeOffsetY      := 86
 global CFG_MaximizeSize         := "h45 w-1"
@@ -216,6 +216,11 @@ global CFG_Tile5OffsetX         := 110
 global CFG_Tile5OffsetY         := 130
 global CFG_Tile5Size            := "h44 w-1"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
+
+; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
+global CFG_Tile6OffsetX         := 155
+global CFG_Tile6OffsetY         := 130
+global CFG_Tile6Size            := "h44 w-1"
 
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
 global CFG_VSCodeOffsetX        := 161
