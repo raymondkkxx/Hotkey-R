@@ -27,8 +27,8 @@ global CFG_WeChatSize           := "h46 w-1"
 global CFG_GeminiOffsetX        := -81      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
 global CFG_GeminiOffsetY        := -115
 global CFG_GeminiSize           := "h49 w-1"
-global CFG_PadlockOffsetX       := -230     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
-global CFG_PadlockOffsetY       := -185
+global CFG_PadlockOffsetX       := -210     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -165
 global CFG_PadlockSize          := "h35 w-1"
 
 ; [聚合多功能全网搜索中心]

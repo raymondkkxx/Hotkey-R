@@ -1749,7 +1749,7 @@ ResolvePythonScriptPath(pyName, fullTitle) {
 
     return ""
 }
-`
+
 ResolvePythonInterpreter(workDir) {
     candidates := [
         workDir "\venv\Scripts\python.exe",
