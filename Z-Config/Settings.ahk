@@ -53,8 +53,8 @@ global CFG_ExcerptOffsetY       := 85
 global CFG_ExcerptSize          := "h44 w-1"
 
 ; [右上至正右：长/短视频与全网搜索组]
-global CFG_YouTubeOffsetX       := 42       ; YouTube (84x84)：11点半至12点方向
-global CFG_YouTubeOffsetY       := -49
+global CFG_YouTubeOffsetX       := 40       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetY       := -50
 global CFG_YouTubeSize          := "h40 w-1"
 global CFG_GithubOffsetX        := 223      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
 global CFG_GithubOffsetY        := -108
@@ -106,9 +106,9 @@ global CFG_AnnaOffsetY          := -2
 global CFG_AnnaSize             := "h36 w-1"
 
 ; [硬件工程师元器件与芯片资料搜索：半岛小芯 + 立创商城]
-global CFG_SemiconductorOffsetX := 170      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
-global CFG_SemiconductorOffsetY := -150
-global CFG_SemiconductorSize    := "h42 w-1"
+global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
+global CFG_SemiconductorOffsetY := -170
+global CFG_SemiconductorSize    := "h62 w-1"
 
 global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
 global CFG_ZhihuOffsetY         := -103
