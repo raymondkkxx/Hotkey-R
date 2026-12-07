@@ -263,7 +263,7 @@ class WindowCycle {
         return 0
     }
 
-    ; --- 悬浮图标左键 (maximize.png)：最大化鼠标所在的窗口；若已最大化则恢复正常大小 ---
+    ; --- 悬浮图标左键 (maximize.png) / 方向上键+左键：最大化鼠标所在的窗口；若已最大化则恢复正常大小 ---
     static MaximizeWindowUnderMouse(useFallbackActive := false) {
         global g_LastActiveTargetWin
 
@@ -398,7 +398,7 @@ class WindowCycle {
         }
 
         ; 分支 B：鼠标所在屏幕所有窗口均已最小化 -> 合并本屏缓存并按逆 Z 序全部恢复原状
-        if this.lastDesktopMinimized.Has(targetMonHandle) {
+        if (this.lastDesktopMinimized.Has(targetMonHandle)) {
             for cachedHwnd in this.lastDesktopMinimized[targetMonHandle] {
                 if (seenMinMap.Has(cachedHwnd) || !WinExist("ahk_id " . cachedHwnd))
                     continue
@@ -648,7 +648,7 @@ class WindowCycle {
         }
     }
 
-    ; --- 鼠标手势 / 悬浮图标右键 (maximize.png)：最小化鼠标所在的窗口 ---
+    ; --- 鼠标手势 / 悬浮图标右键 (maximize.png) / 方向下键+左键：最小化鼠标所在的窗口 ---
     static MinimizeWindowUnderMouse(useFallbackActive := false) {
         global g_LastActiveTargetWin
 
@@ -722,7 +722,6 @@ class WindowCycle {
 
 +LButton::WindowCycle.ToggleMaximizeUnderMouse()
 
-!LButton::
 #LButton::WindowCycle.Cycle()
 #`::WindowCycle.Cycle()
 

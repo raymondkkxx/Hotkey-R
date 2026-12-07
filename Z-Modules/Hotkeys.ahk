@@ -71,6 +71,250 @@ F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Men
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 
 ; ==============================================================================
+;           【Alt + 鼠标左键短击：切换鼠标所在槽位的窗口 (与 Menu + 左键短击一致)】
+; ==============================================================================
+
+global g_LastAltLButtonFireTick := 0
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && !IsAppsKeySideButtonActive() && !IsHomeSideButtonActive()
+
+!LButton::HandleAltLButton()
+
+#HotIf
+
+HandleAltLButton() {
+    global g_LastAltLButtonFireTick
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    global ALT_LBUTTON_SHORT_CLICK_MS, ALT_LBUTTON_MIN_CLICK_MS, ALT_COMBO_COOLDOWN_MS
+
+    downTick   := A_TickCount
+    shortMs    := IsSet(ALT_LBUTTON_SHORT_CLICK_MS) ? ALT_LBUTTON_SHORT_CLICK_MS : 260
+    minClickMs := IsSet(ALT_LBUTTON_MIN_CLICK_MS)   ? ALT_LBUTTON_MIN_CLICK_MS   : 20
+    cooldownMs := IsSet(ALT_COMBO_COOLDOWN_MS)      ? ALT_COMBO_COOLDOWN_MS      : 200
+
+    if (g_LastAltLButtonFireTick > 0 && (downTick - g_LastAltLButtonFireTick < cooldownMs)) {
+        KeyWait("LButton", "T0.5")
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
+
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&x0, &y0)
+    CoordMode("Mouse", oldCoord)
+
+    dragThreshold := 6
+    isPassthrough := false
+
+    while GetKeyState("LButton", "P") {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&cx, &cy)
+        CoordMode("Mouse", oldCoord)
+
+        dist := Sqrt(((cx - x0) ** 2) + ((cy - y0) ** 2))
+        if (dist > dragThreshold || (A_TickCount - downTick >= shortMs)) {
+            isPassthrough := true
+            break
+        }
+        Sleep(10)
+    }
+
+    if (isPassthrough) {
+        SendEvent("{Blind}{LButton Down}")
+        KeyWait("LButton")
+        SendEvent("{Blind}{LButton Up}")
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
+
+    lbtnDuration := A_TickCount - downTick
+    g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+    if (lbtnDuration < minClickMs)
+        return
+
+    nowTick := A_TickCount
+    if (g_LastAltLButtonFireTick > 0 && (nowTick - g_LastAltLButtonFireTick < cooldownMs))
+        return
+
+    g_LastAltLButtonFireTick := nowTick
+    CycleOrMinimizeWindowUnderMouse()
+}
+
+; ==============================================================================
+;           【方向键 (左/右/上/下) + 鼠标左键组合调度】
+;   - Left  + LButton 短击：按槽位逆时针(右->左)移动窗口
+;   - Right + LButton 短击：按槽位顺时针(左->右)移动窗口
+;   - Down  + LButton     ：最小化鼠标所在窗口
+;   - Up    + LButton     ：最大化/还原鼠标所在窗口
+; ==============================================================================
+
+global g_ArrowHoldState := Map(
+    "Left",  { held: false, downTick: 0, comboUsed: false, lastFireTick: 0 },
+    "Right", { held: false, downTick: 0, comboUsed: false, lastFireTick: 0 },
+    "Up",    { held: false, downTick: 0, comboUsed: false, lastFireTick: 0 },
+    "Down",  { held: false, downTick: 0, comboUsed: false, lastFireTick: 0 }
+)
+
+GetActiveArrowHoldDir() {
+    global g_ArrowHoldState
+    for dir in ["Left", "Right", "Up", "Down"] {
+        st := g_ArrowHoldState[dir]
+        if (st.held && GetKeyState(dir, "P"))
+            return dir
+    }
+    return ""
+}
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && (GetActiveArrowHoldDir() != "")
+
+LButton::HandleArrowLButtonCombo()
+
+#HotIf
+
+HandleArrowLButtonCombo() {
+    global g_ArrowHoldState
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    global g_FloatingGuisActive
+    global ARROW_LBUTTON_SHORT_CLICK_MS, ARROW_UD_LBUTTON_CLICK_MS, ARROW_LBUTTON_MIN_CLICK_MS, ARROW_COMBO_COOLDOWN_MS
+
+    dir := GetActiveArrowHoldDir()
+    if (dir == "") {
+        SendEvent("{Blind}{LButton Down}")
+        KeyWait("LButton")
+        SendEvent("{Blind}{LButton Up}")
+        return
+    }
+
+    st := g_ArrowHoldState[dir]
+    st.comboUsed := true
+
+    lbtnDownTick := A_TickCount
+    maxClickMs   := (dir == "Left" || dir == "Right")
+        ? (IsSet(ARROW_LBUTTON_SHORT_CLICK_MS) ? ARROW_LBUTTON_SHORT_CLICK_MS : 280)
+        : (IsSet(ARROW_UD_LBUTTON_CLICK_MS)    ? ARROW_UD_LBUTTON_CLICK_MS    : 450)
+    minClickMs   := IsSet(ARROW_LBUTTON_MIN_CLICK_MS) ? ARROW_LBUTTON_MIN_CLICK_MS : 15
+    cooldownMs   := IsSet(ARROW_COMBO_COOLDOWN_MS)    ? ARROW_COMBO_COOLDOWN_MS    : 180
+
+    if (st.lastFireTick > 0 && (lbtnDownTick - st.lastFireTick < cooldownMs)) {
+        KeyWait("LButton", "T0.5")
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
+
+    isValidClick := KeyWait("LButton", "T" . (maxClickMs / 1000.0))
+    lbtnDuration := A_TickCount - lbtnDownTick
+
+    ; 清零划词拖拽追踪状态，避免短击释放时误触发划词弹窗
+    g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+    if (!isValidClick) {
+        KeyWait("LButton")
+        return
+    }
+
+    if (lbtnDuration < minClickMs)
+        return
+
+    nowTick := A_TickCount
+    if (st.lastFireTick > 0 && (nowTick - st.lastFireTick < cooldownMs))
+        return
+
+    st.lastFireTick := nowTick
+    if (g_FloatingGuisActive)
+        RadialCluster.HideAll()
+
+    switch dir {
+        case "Left":
+            WindowTileManager.MoveWindowSlotCounterClockwise()
+        case "Right":
+            WindowTileManager.MoveWindowSlotClockwise()
+        case "Down":
+            WindowCycle.MinimizeWindowUnderMouse(true)
+        case "Up":
+            WindowCycle.MaximizeWindowUnderMouse(true)
+    }
+}
+
+~*Left Up:: {
+    global g_ArrowHoldState
+    st := g_ArrowHoldState["Left"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+}
+
+~*Right Up:: {
+    global g_ArrowHoldState
+    st := g_ArrowHoldState["Right"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+}
+
+~*Up Up:: {
+    global g_ArrowHoldState
+    st := g_ArrowHoldState["Up"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+}
+
+~*Down Up:: {
+    global g_ArrowHoldState
+    st := g_ArrowHoldState["Down"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+}
+
+$Left::HandleArrowKey("Left")
+$Right::HandleArrowKey("Right")
+$Up::HandleArrowKey("Up")
+$Down::HandleArrowKey("Down")
+
+HandleArrowKey(dir) {
+    global g_IsScriptPaused, g_ArrowHoldState
+    global ARROW_HOLD_REPEAT_DELAY_MS
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        Send("{Blind}{" . dir . "}")
+        return
+    }
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || GetKeyState("F2", "P") || GetKeyState("``", "P")) {
+        Send("{Blind}{" . dir . "}")
+        return
+    }
+
+    st := g_ArrowHoldState[dir]
+    if (st.held)
+        return
+
+    downTick     := A_TickCount
+    repeatDelay  := IsSet(ARROW_HOLD_REPEAT_DELAY_MS) ? ARROW_HOLD_REPEAT_DELAY_MS : 380
+    st.held      := true
+    st.downTick  := downTick
+    st.comboUsed := GetKeyState("LButton", "P") ? true : false
+
+    try {
+        if (!st.comboUsed) {
+            Send("{Blind}{" . dir . "}")
+        }
+
+        while GetKeyState(dir, "P") {
+            if (GetKeyState("LButton", "P")) {
+                st.comboUsed := true
+            }
+
+            if (!st.comboUsed && (A_TickCount - downTick >= repeatDelay)) {
+                Send("{Blind}{" . dir . "}")
+                Sleep(35)
+            } else {
+                Sleep(12)
+            }
+        }
+    } finally {
+        st.held      := false
+        st.downTick  := 0
+        st.comboUsed := false
+    }
+}
+
+; ==============================================================================
 ;           【F3 智能长短按调度：短按粘贴 (^v)，长按全选再粘贴 (^a -> ^v)】
 ; ==============================================================================
 

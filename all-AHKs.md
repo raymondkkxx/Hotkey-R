@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-08 00:14:39  
+> **生成时间**：2026-12-08 04:41:18  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **36** 个模块与脚本 | 总行数：**22104** 行 | 总大小：**830.98 KB**  
+> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**22219** 行 | 总大小：**836.25 KB**  
 
 ---
 
@@ -10,15 +10,15 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 4.83 | 129 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 20.92 | 375 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 17.28 | 327 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 8.9 | 127 |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 4.9 | 130 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.04 | 377 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 17.55 | 332 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.16 | 129 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 58.12 | 1179 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 58.57 | 1184 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 43.74 | 1109 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 27.89 | 751 |
 | 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 15.63 | 392 |
@@ -30,22 +30,23 @@
 | 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
 | 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
 | 20 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
-| 21 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.81 | 2093 |
-| 22 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
-| 23 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
-| 24 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 100.54 | 2719 |
-| 25 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
-| 26 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
-| 27 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
-| 28 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
-| 29 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
-| 30 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 53.15 | 1386 |
-| 31 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
-| 32 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
-| 33 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
-| 34 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
-| 35 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
-| 36 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
+| 21 | `SemiconductorSearch.ahk` | `Z-Modules\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 4.11 | 100 |
+| 22 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.81 | 2093 |
+| 23 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
+| 24 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
+| 25 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 100.54 | 2719 |
+| 26 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
+| 27 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
+| 28 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
+| 29 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
+| 30 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
+| 31 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 53.15 | 1386 |
+| 32 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
+| 33 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
+| 34 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
+| 35 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
+| 36 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
+| 37 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
 
 ---
 
@@ -57,7 +58,7 @@
 * **相对路径**：`Hotkey-R.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Hotkey-R.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：129 行
+* **代码行数**：130 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -97,10 +98,11 @@ if !A_IsAdmin {
 #Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
 #Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
 
-; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, SemiconductorSearch, ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
 #Include Z-Modules\ClipboardWatcher.ahk
 #Include Z-Modules\TranslateService.ahk
 #Include Z-Modules\SiteSearch.ahk
+#Include Z-Modules\SemiconductorSearch.ahk
 #Include Z-Modules\ExternalTools.ahk
 #Include Z-Modules\PWAManager.ahk
 #Include Z-Modules\WindowListManager.ahk
@@ -199,7 +201,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：375 行
+* **代码行数**：377 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -406,6 +408,8 @@ global URL_WpsSuji          := "https://suji.wps.cn/"
 global URL_KnowledgeFXG     := "https://en.knowledgefxg.com/"
 global URL_ZLibrary         := "https://1lib.sk/"
 global URL_Anna             := "https://annas-archive.gl/"
+global URL_Semiee           := "https://www.semiee.com/"
+global URL_Szlcsc           := "https://www.szlcsc.com/"
 
 ; --- 外部软件动态探测 ---
 global APP_Telegram := EnvGet("APPDATA") "\Telegram Desktop\Telegram.exe"
@@ -587,7 +591,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：327 行
+* **代码行数**：332 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -645,8 +649,8 @@ global CFG_ExcerptOffsetY       := 85
 global CFG_ExcerptSize          := "h44 w-1"
 
 ; [右上至正右：长/短视频与全网搜索组]
-global CFG_YouTubeOffsetX       := 42       ; YouTube (84x84)：11点半至12点方向
-global CFG_YouTubeOffsetY       := -49
+global CFG_YouTubeOffsetX       := 40       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetY       := -50
 global CFG_YouTubeSize          := "h40 w-1"
 global CFG_GithubOffsetX        := 223      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
 global CFG_GithubOffsetY        := -108
@@ -696,6 +700,11 @@ global CFG_ZLibrarySize         := "h49 w-1"
 global CFG_AnnaOffsetX          := 58       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
 global CFG_AnnaOffsetY          := -2
 global CFG_AnnaSize             := "h36 w-1"
+
+; [硬件工程师元器件与芯片资料搜索：半岛小芯 + 立创商城]
+global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
+global CFG_SemiconductorOffsetY := -170
+global CFG_SemiconductorSize    := "h62 w-1"
 
 global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
 global CFG_ZhihuOffsetY         := -103
@@ -927,7 +936,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：127 行
+* **代码行数**：129 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -937,23 +946,24 @@ global g_CycleMonitor           := 0
 ; ==============================================================================
 
 global SITE_CONFIGS := Map(
-    "gemini",      { dir: "Gemini",      bat: PATH_GeminiPromptBat,      py: PATH_GeminiEditor,      prompt: PATH_ActivePrompt,            name: "Gemini" },
-    "douyin",      { dir: "douyin",      bat: PATH_DouYinPromptBat,      py: PATH_DouYinEditor,      prompt: PATH_DouYinActivePrompt,      name: "抖音",     url: "https://www.douyin.com/search/{q}",         app: true },
-    "tiktok",      { dir: "tiktok",      bat: PATH_TikTokPromptBat,      py: PATH_TikTokEditor,      prompt: PATH_TikTokActivePrompt,      name: "TikTok",   url: "https://www.tiktok.com/search?q={q}",         app: true },
-    "x",           { dir: "x",           bat: PATH_XPromptBat,           py: PATH_XEditor,           prompt: PATH_XActivePrompt,           name: "X",        url: "https://x.com/search?q={q}",                app: true },
-    "reddit",      { dir: "reddit",      bat: PATH_RedditPromptBat,      py: PATH_RedditEditor,      prompt: PATH_RedditActivePrompt,      name: "Reddit",   url: "https://www.reddit.com/search/?q={q}",      app: true },
-    "bilibili",    { dir: "bilibili",    bat: PATH_BilibiliPromptBat,    py: PATH_BilibiliEditor,    prompt: PATH_BilibiliActivePrompt,    name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}", app: true },
-    "xiaohongshu", { dir: "xiaohongshu", bat: PATH_XiaohongshuPromptBat, py: PATH_XiaohongshuEditor, prompt: PATH_XiaohongshuActivePrompt, name: "小红书",   url: "https://www.xiaohongshu.com/search_result?keyword={q}&source=web_search_result_notes", app: true },
-    "youtube",     { dir: "youtube",     bat: PATH_YouTubePromptBat,     py: PATH_YouTubeEditor,     prompt: PATH_YouTubeActivePrompt,     name: "YouTube",  url: "https://www.youtube.com/results?search_query={q}", app: true },
-    "github",      { dir: "github",      bat: PATH_GithubPromptBat,      py: PATH_GithubEditor,      prompt: PATH_GithubActivePrompt,      name: "GitHub",   url: "https://github.com/search?q={q}&type=repositories", app: true },
-    "zhihu",       { dir: "zhihu",       bat: PATH_ZhihuPromptBat,       py: PATH_ZhihuEditor,       prompt: PATH_ZhihuActivePrompt,       name: "知乎",     url: "https://www.zhihu.com/search?type=content&q={q}", app: true },
-    "google",      { dir: "google",      bat: PATH_GooglePromptBat,      py: PATH_GoogleEditor,      prompt: PATH_GoogleActivePrompt,      name: "Google",   url: "https://www.google.com/search?q={q}",       app: false },
-    "edge",        { dir: "edge",        vbs: PATH_EdgePromptVbs,        bat: PATH_EdgePromptBat,        py: PATH_EdgeEditor,        prompt: PATH_EdgeActivePrompt,        name: "Edge",     url: "", app: false },
-    "firefox",     { dir: "firefox",     vbs: PATH_FirefoxPromptVbs,     bat: PATH_FirefoxPromptBat,     py: PATH_FirefoxEditor,     prompt: PATH_FirefoxActivePrompt,     name: "Firefox",  url: "", app: false },
-    "quick-all",   { dir: "quick-all",   vbs: PATH_QuickAllPromptVbs,    bat: PATH_QuickAllPromptBat,    py: PATH_QuickAllEditor,    prompt: PATH_QuickAllActivePrompt,    name: "聚合搜索", url: "", app: false },
-    "shopping",    { dir: "shopping",    vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
-    "zlibrary",    { dir: "zlibrary",    vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
-    "anna",        { dir: "anna",        vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "Anna's Archive", url: "https://annas-archive.gl/search?q={q}", app: false }
+    "gemini",        { dir: "Gemini",        bat: PATH_GeminiPromptBat,      py: PATH_GeminiEditor,      prompt: PATH_ActivePrompt,            name: "Gemini" },
+    "douyin",        { dir: "douyin",        bat: PATH_DouYinPromptBat,      py: PATH_DouYinEditor,      prompt: PATH_DouYinActivePrompt,      name: "抖音",     url: "https://www.douyin.com/search/{q}",         app: true },
+    "tiktok",        { dir: "tiktok",        bat: PATH_TikTokPromptBat,      py: PATH_TikTokEditor,      prompt: PATH_TikTokActivePrompt,      name: "TikTok",   url: "https://www.tiktok.com/search?q={q}",         app: true },
+    "x",             { dir: "x",             bat: PATH_XPromptBat,           py: PATH_XEditor,           prompt: PATH_XActivePrompt,           name: "X",        url: "https://x.com/search?q={q}",                app: true },
+    "reddit",        { dir: "reddit",        bat: PATH_RedditPromptBat,      py: PATH_RedditEditor,      prompt: PATH_RedditActivePrompt,      name: "Reddit",   url: "https://www.reddit.com/search/?q={q}",      app: true },
+    "bilibili",      { dir: "bilibili",      bat: PATH_BilibiliPromptBat,    py: PATH_BilibiliEditor,    prompt: PATH_BilibiliActivePrompt,    name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}", app: true },
+    "xiaohongshu",   { dir: "xiaohongshu",   bat: PATH_XiaohongshuPromptBat, py: PATH_XiaohongshuEditor, prompt: PATH_XiaohongshuActivePrompt, name: "小红书",   url: "https://www.xiaohongshu.com/search_result?keyword={q}&source=web_search_result_notes", app: true },
+    "youtube",       { dir: "youtube",       bat: PATH_YouTubePromptBat,     py: PATH_YouTubeEditor,     prompt: PATH_YouTubeActivePrompt,     name: "YouTube",  url: "https://www.youtube.com/results?search_query={q}", app: true },
+    "github",        { dir: "github",        bat: PATH_GithubPromptBat,      py: PATH_GithubEditor,      prompt: PATH_GithubActivePrompt,      name: "GitHub",   url: "https://github.com/search?q={q}&type=repositories", app: true },
+    "zhihu",         { dir: "zhihu",         bat: PATH_ZhihuPromptBat,       py: PATH_ZhihuEditor,       prompt: PATH_ZhihuActivePrompt,       name: "知乎",     url: "https://www.zhihu.com/search?type=content&q={q}", app: true },
+    "google",        { dir: "google",        bat: PATH_GooglePromptBat,      py: PATH_GoogleEditor,      prompt: PATH_GoogleActivePrompt,      name: "Google",   url: "https://www.google.com/search?q={q}",       app: false },
+    "edge",          { dir: "edge",          vbs: PATH_EdgePromptVbs,        bat: PATH_EdgePromptBat,        py: PATH_EdgeEditor,        prompt: PATH_EdgeActivePrompt,        name: "Edge",     url: "", app: false },
+    "firefox",       { dir: "firefox",       vbs: PATH_FirefoxPromptVbs,     bat: PATH_FirefoxPromptBat,     py: PATH_FirefoxEditor,     prompt: PATH_FirefoxActivePrompt,     name: "Firefox",  url: "", app: false },
+    "quick-all",     { dir: "quick-all",     vbs: PATH_QuickAllPromptVbs,    bat: PATH_QuickAllPromptBat,    py: PATH_QuickAllEditor,    prompt: PATH_QuickAllActivePrompt,    name: "聚合搜索", url: "", app: false },
+    "shopping",      { dir: "shopping",      vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
+    "zlibrary",      { dir: "zlibrary",      vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
+    "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "Anna's Archive", url: "https://annas-archive.gl/search?q={q}", app: false },
+    "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false }
 )
 
 ; --- 通用图标多级动态寻踪器 (仅基于相对路径，不依赖任何用户名) ---
@@ -993,6 +1003,7 @@ global ICON_QuickAll      := ResolveIconPath("quick-all.png")
 global ICON_Shopping      := ResolveIconPath("shopping.png")
 global ICON_ZLibrary      := ResolveIconPath("zlibrary.png")
 global ICON_Anna          := ResolveIconPath("anna.png")
+global ICON_Semiconductor := ResolveIconPath("semiconductor.png")
 global ICON_PixPin        := ResolveIconPath("pixpin.png")
 global ICON_Snipaste      := ResolveIconPath("snipaste.png")
 global ICON_DouYin        := ResolveIconPath("douyin.png")
@@ -1431,7 +1442,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1179 行
+* **代码行数**：1184 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1739,6 +1750,9 @@ class RadialCluster {
 
         ; 6.2 Anna's Archive 电子书搜索
         this.AddItem("anna",         "AnnaSearcher",            ICON_Anna,        CFG_AnnaOffsetX,        CFG_AnnaOffsetY,        "TriggerAnnaSearch",         "OpenAnnaPromptUI",        "h36 w-1", "Anna")
+
+        ; 6.3 硬件工程师元器件与芯片资料搜索 (半岛小芯 + 立创商城)
+        this.AddItem("semiconductor", "SemiconductorSearcher",  ICON_Semiconductor, CFG_SemiconductorOffsetX, CFG_SemiconductorOffsetY, "TriggerSemiconductorSearch", "", "h62 w-1", "芯")
 
         ; 7. 翻译、纯英英英词典与生词沉淀
         this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "h46 w-1")
@@ -2559,6 +2573,8 @@ ShowZLibraryIcon(duration := 2000)     => RadialCluster.ShowItem("zlibrary", dur
 HideZLibraryIcon(*)                    => RadialCluster.HideItem("zlibrary")
 ShowAnnaIcon(duration := 2000)         => RadialCluster.ShowItem("anna", duration)
 HideAnnaIcon(*)                        => RadialCluster.HideItem("anna")
+ShowSemiconductorIcon(duration := 2000)=> RadialCluster.ShowItem("semiconductor", duration)
+HideSemiconductorIcon(*)               => RadialCluster.HideItem("semiconductor")
 ShowTranslateIcon(duration := 2000)    => RadialCluster.ShowItem("translate", duration)
 HideTranslateIcon(*)                   => RadialCluster.HideItem("translate")
 ShowEnglishDictIcon(duration := 2000)  => RadialCluster.ShowItem("english_dict", duration)
@@ -10232,7 +10248,120 @@ OpenPromptManagerSetting(*) => PromptManager.Show(true)
 
 ---
 
-### 21. `Z-Modules\SiteSearch.ahk`
+### 21. `Z-Modules\SemiconductorSearch.ahk`
+
+* **文件名**：`SemiconductorSearch.ahk`
+* **相对路径**：`Z-Modules\SemiconductorSearch.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\SemiconductorSearch.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：100 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\SemiconductorSearch.ahk
+; 说明: 硬件工程师专属元器件与芯片资料多站点普通窗口聚合搜索 (半岛小芯 + 立创商城)
+; ==============================================================================
+
+class SemiconductorSearch {
+    ; --- 返回需要在一个普通浏览器窗口中同时打开的硬件资料站点列表 ---
+    ; {q} 会被替换为 URL 编码后的剪贴板关键词；剪贴板为空时自动打开 homeUrl
+    static GetSites() {
+        global URL_Semiee, URL_Szlcsc
+        semieeHome := (IsSet(URL_Semiee) && URL_Semiee != "") ? URL_Semiee : "https://www.semiee.com/"
+        szlcscHome := (IsSet(URL_Szlcsc) && URL_Szlcsc != "") ? URL_Szlcsc : "https://www.szlcsc.com/"
+
+        return [
+            {
+                name: "半岛小芯",
+                searchUrl: "https://www.semiee.com/search?searchModel={q}",
+                homeUrl: semieeHome
+            },
+            {
+                name: "立创商城",
+                searchUrl: "https://so.szlcsc.com/global.html?k={q}",
+                homeUrl: szlcscHome
+            }
+        ]
+    }
+
+    ; --- 获取并清洗剪贴板搜索关键词 ---
+    static GetSearchQuery() {
+        global g_LastCopiedText
+        rawText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+        if (rawText == "" && IsSet(g_LastCopiedText) && g_LastCopiedText != "") {
+            rawText := Trim(g_LastCopiedText, " `t`r`n")
+        }
+        ; 将多行换行与连续空白归一化为单个空格，避免型号换行导致 URL 异常
+        cleanText := RegExReplace(rawText, "\s+", " ")
+        return Trim(cleanText)
+    }
+
+    ; --- 解析普通桌面浏览器可执行文件路径 ---
+    static ResolveBrowserExe() {
+        global PATH_Chrome, PATH_Edge
+        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+            return PATH_Chrome
+
+        candidates := [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles") "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe",
+            (IsSet(PATH_Edge) ? PATH_Edge : ""),
+            EnvGet("ProgramFiles(x86)") "\Microsoft\Edge\Application\msedge.exe",
+            EnvGet("ProgramFiles") "\Microsoft\Edge\Application\msedge.exe"
+        ]
+        for p in candidates {
+            if (p != "" && FileExist(p))
+                return p
+        }
+        return ""
+    }
+
+    ; --- 在单个普通浏览器窗口中打开全部配置网页并执行搜索 ---
+    static SearchFromClipboard(*) {
+        RadialCluster.HideAll()
+
+        browserExe := this.ResolveBrowserExe()
+        if (browserExe == "") {
+            SysUtils.ShowTip("❌ 未找到可用的 Chrome / Edge 浏览器", -2200)
+            return
+        }
+
+        query := this.GetSearchQuery()
+        encodedQuery := (query != "") ? SysUtils.UriEncode(query) : ""
+
+        urlArgs := ""
+        for site in this.GetSites() {
+            targetUrl := (encodedQuery != "")
+                ? StrReplace(site.searchUrl, "{q}", encodedQuery)
+                : site.homeUrl
+            urlArgs .= ' "' . targetUrl . '"'
+        }
+
+        newWinFlag := InStr(browserExe, "firefox.exe") ? "-new-window" : "--new-window"
+
+        try {
+            Run('"' . browserExe . '" ' . newWinFlag . urlArgs)
+            if (query != "") {
+                preview := (StrLen(query) > 28) ? (SubStr(query, 1, 28) . "...") : query
+                SysUtils.ShowTip("🔌 硬件资料检索：" . preview, 1600)
+            } else {
+                SysUtils.ShowTip("🔌 已打开半岛小芯 & 立创商城首页", 1600)
+            }
+        } catch as err {
+            SysUtils.ShowTip("❌ 打开硬件检索窗口失败：" . err.Message, -2200)
+        }
+    }
+}
+
+; 供 RadialCluster 与 PinnedClusterManager 调用的全局触发入口
+TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
+````
+
+---
+
+### 22. `Z-Modules\SiteSearch.ahk`
 
 * **文件名**：`SiteSearch.ahk`
 * **相对路径**：`Z-Modules\SiteSearch.ahk`
@@ -12339,7 +12468,7 @@ GetClipboardImageFiles() {
 
 ---
 
-### 22. `Z-Modules\TranslateService.ahk`
+### 23. `Z-Modules\TranslateService.ahk`
 
 * **文件名**：`TranslateService.ahk`
 * **相对路径**：`Z-Modules\TranslateService.ahk`
@@ -12646,7 +12775,7 @@ TriggerChatTTS(*) {
 
 ---
 
-### 23. `Z-Modules\WindowListManager.ahk`
+### 24. `Z-Modules\WindowListManager.ahk`
 
 * **文件名**：`WindowListManager.ahk`
 * **相对路径**：`Z-Modules\WindowListManager.ahk`
@@ -12731,7 +12860,7 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 
 ---
 
-### 24. `Z-Modules\WindowTileManager.ahk`
+### 25. `Z-Modules\WindowTileManager.ahk`
 
 * **文件名**：`WindowTileManager.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
@@ -15464,7 +15593,7 @@ TriggerTile6(*) => WindowTileManager.Tile(6)
 
 ---
 
-### 25. `Z-Modules\notification_server.py`
+### 26. `Z-Modules\notification_server.py`
 
 * **文件名**：`notification_server.py`
 * **相对路径**：`Z-Modules\notification_server.py`
@@ -16053,7 +16182,7 @@ if __name__ == "__main__":
 
 ---
 
-### 26. `Z-Modules\pinned_cluster_config.json`
+### 27. `Z-Modules\pinned_cluster_config.json`
 
 * **文件名**：`pinned_cluster_config.json`
 * **相对路径**：`Z-Modules\pinned_cluster_config.json`
@@ -16069,7 +16198,7 @@ if __name__ == "__main__":
 
 ---
 
-### 27. `Z-Modules\pinned_cluster_server.py`
+### 28. `Z-Modules\pinned_cluster_server.py`
 
 * **文件名**：`pinned_cluster_server.py`
 * **相对路径**：`Z-Modules\pinned_cluster_server.py`
@@ -17297,7 +17426,7 @@ if __name__ == "__main__":
 
 ---
 
-### 28. `Z-Modules\window_list_config.json`
+### 29. `Z-Modules\window_list_config.json`
 
 * **文件名**：`window_list_config.json`
 * **相对路径**：`Z-Modules\window_list_config.json`
@@ -17314,7 +17443,7 @@ if __name__ == "__main__":
 
 ---
 
-### 29. `Z-Modules\window_list_server.py`
+### 30. `Z-Modules\window_list_server.py`
 
 * **文件名**：`window_list_server.py`
 * **相对路径**：`Z-Modules\window_list_server.py`
@@ -19725,7 +19854,7 @@ if __name__ == "__main__":
 
 ---
 
-### 30. `Z-Modules\icon_layout\icon_layout.py`
+### 31. `Z-Modules\icon_layout\icon_layout.py`
 
 * **文件名**：`icon_layout.py`
 * **相对路径**：`Z-Modules\icon_layout\icon_layout.py`
@@ -21125,7 +21254,7 @@ if __name__ == "__main__":
 
 ---
 
-### 31. `Z-Modules\icon_layout\icon_layout_config.json`
+### 32. `Z-Modules\icon_layout\icon_layout_config.json`
 
 * **文件名**：`icon_layout_config.json`
 * **相对路径**：`Z-Modules\icon_layout\icon_layout_config.json`
@@ -21146,7 +21275,7 @@ if __name__ == "__main__":
 
 ---
 
-### 32. `Z-Modules\icon_layout\run_test_Python.bat`
+### 33. `Z-Modules\icon_layout\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\icon_layout\run_test_Python.bat`
@@ -21234,7 +21363,7 @@ cmd /k
 
 ---
 
-### 33. `Z-Modules\symbol-input\run_symbol.vbs`
+### 34. `Z-Modules\symbol-input\run_symbol.vbs`
 
 * **文件名**：`run_symbol.vbs`
 * **相对路径**：`Z-Modules\symbol-input\run_symbol.vbs`
@@ -21260,7 +21389,7 @@ WshShell.Run cmd, 0, False
 
 ---
 
-### 34. `Z-Modules\symbol-input\run_test_Python.bat`
+### 35. `Z-Modules\symbol-input\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\symbol-input\run_test_Python.bat`
@@ -21343,7 +21472,7 @@ exit
 
 ---
 
-### 35. `Z-Modules\symbol-input\symbol_input.py`
+### 36. `Z-Modules\symbol-input\symbol_input.py`
 
 * **文件名**：`symbol_input.py`
 * **相对路径**：`Z-Modules\symbol-input\symbol_input.py`
@@ -22467,7 +22596,7 @@ if __name__ == "__main__":
 
 ---
 
-### 36. `Z-Modules\symbol-input\symbols_config.json`
+### 37. `Z-Modules\symbol-input\symbols_config.json`
 
 * **文件名**：`symbols_config.json`
 * **相对路径**：`Z-Modules\symbol-input\symbols_config.json`

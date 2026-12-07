@@ -38,6 +38,153 @@ class WindowTileManager {
     static suppressAutoResizeHwnd    := 0
     static suppressAutoResizeUntil   := 0
 
+    ; ==========================================================================
+    ;   【按槽位顺时针(左->右) / 逆时针(右->左)移动目标窗口】
+    ; ==========================================================================
+
+    static MoveWindowSlotCounterClockwise() {
+        this.MoveWindowBySlotStep(-1)
+    }
+
+    static MoveWindowSlotClockwise() {
+        this.MoveWindowBySlotStep(1)
+    }
+
+    static MoveWindowBySlotStep(step := 1) {
+        ; 1. 优先锁定鼠标悬停下的窗口，其次回退到当前活动窗口
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        targetHwnd := 0
+        if (rawHwnd) {
+            rootHwnd := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
+            candHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : rawHwnd
+            if this.IsValidWindowForEvacuate(candHwnd)
+                targetHwnd := candHwnd
+        }
+
+        if (!targetHwnd) {
+            actHwnd := WinActive("A")
+            if (actHwnd && this.IsValidWindowForEvacuate(actHwnd))
+                targetHwnd := actHwnd
+        }
+
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd)) {
+            SysUtils.ShowTip("ℹ 当前无可用移动窗口", 1200)
+            return
+        }
+
+        mon := this.GetWindowMonitor(targetHwnd)
+        slots := this.GetActiveMonitorSlots(mon)
+        slotCount := slots.Length
+        if (slotCount < 2) {
+            SysUtils.ShowTip("ℹ 当前屏幕至少需要 2 个分屏槽位", 1200)
+            return
+        }
+
+        ; 2. 确定当前窗口所在槽位 (若未匹配到具体槽位则从第 1 槽位起算)
+        curSlotIdx := this.GetWindowSlotIndex(targetHwnd, mon)
+        if (curSlotIdx < 1 || curSlotIdx > slotCount)
+            curSlotIdx := 1
+
+        ; 3. 构造槽位循环序：横向布局(2/3/5)天然为从左到右；网格布局(4/6)映射为顺时针环形序
+        order := this.BuildSlotCycleOrder(slotCount)
+        posInOrder := 1
+        for idx, sIdx in order {
+            if (sIdx == curSlotIdx) {
+                posInOrder := idx
+                break
+            }
+        }
+
+        nextPos := posInOrder + (step >= 0 ? 1 : -1)
+        if (nextPos > order.Length)
+            nextPos := 1
+        else if (nextPos < 1)
+            nextPos := order.Length
+
+        targetSlotIdx := order[nextPos]
+        targetSlot := slots[targetSlotIdx]
+
+        ; 4. 若窗口处于最大化/最小化则先恢复正常态，再移动至目标槽位
+        try {
+            if (WinGetMinMax("ahk_id " . targetHwnd) != 0)
+                WinRestore("ahk_id " . targetHwnd)
+
+            WinMove(targetSlot.x, targetSlot.y, targetSlot.w, targetSlot.h, "ahk_id " . targetHwnd)
+            this.slotLastActiveTime[mon . "_" . targetSlotIdx] := A_TickCount
+
+            ; 同步更新置顶(Pin)窗口缓存坐标与槽位
+            if (this.pinnedWindows.Has(targetHwnd)) {
+                p := this.pinnedWindows[targetHwnd]
+                p.mon := mon
+                p.slotIdx := targetSlotIdx
+                p.slot := targetSlot
+                p.w := targetSlot.w
+                p.h := targetSlot.h
+                p.graceTime := A_TickCount + 800
+            }
+
+            SysUtils.BringToTop(targetHwnd)
+            arrowIcon := (step >= 0) ? "➡️ 顺时针/右移至槽位 " : "⬅️ 逆时针/左移至槽位 "
+            SysUtils.ShowTip(arrowIcon . targetSlotIdx . "/" . slotCount, 1000)
+        } catch {
+            SysUtils.ShowTip("❌ 移动窗口槽位失败", 1200)
+        }
+    }
+
+    static BuildSlotCycleOrder(slotCount) {
+        if (slotCount == 4)
+            return [1, 2, 4, 3]       ; 2x2 网格：左上 -> 右上 -> 右下 -> 左下 (顺时针)
+        if (slotCount == 6)
+            return [1, 2, 3, 6, 5, 4] ; 2x3 网格：上排左中右 -> 下排右中左 (顺时针)
+
+        order := []
+        Loop slotCount
+            order.Push(A_Index)
+        return order
+    }
+
+    static GetActiveMonitorSlots(mon) {
+        ; 若 WindowTileManager 内部已缓存当前屏幕槽位表则直接读取；否则按当前屏幕窗口数回退生成 2/3 分屏槽位
+        if (this.HasOwnProp("monitorSlots") && IsObject(this.monitorSlots) && this.monitorSlots.Has(mon)) {
+            cached := this.monitorSlots[mon]
+            if (IsObject(cached) && cached.Length >= 2)
+                return cached
+        }
+
+        MonitorGetWorkArea(mon, &wL, &wT, &wR, &wB)
+        totalW := wR - wL
+        totalH := wB - wT
+
+        ; 检查当前屏幕是否存在已对齐的 3 槽位窗口，否则默认 2 槽位左右分屏
+        count := 2
+        for hwnd in WinGetList() {
+            if !this.IsValidWindowForEvacuate(hwnd)
+                continue
+            if (this.GetWindowMonitor(hwnd) != mon)
+                continue
+            try {
+                WinGetPos(,, &ww, , "ahk_id " . hwnd)
+                if (Abs(ww - (totalW // 3)) <= 35) {
+                    count := 3
+                    break
+                }
+            }
+        }
+
+        slots := []
+        slotW := totalW // count
+        Loop count {
+            sx := wL + (A_Index - 1) * slotW
+            sw := (A_Index == count) ? (wR - sx) : slotW
+            slots.Push({ x: sx, y: wT, w: sw, h: totalH })
+        }
+        return slots
+    }
+
     ; ==============================================================================
     ;           【一、 系统级 ShellHook 监听与自适应 / 焦点避让 / 巡检引擎】
     ; ==============================================================================
