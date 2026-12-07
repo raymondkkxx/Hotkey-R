@@ -1,4 +1,4 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\Hotkeys.ahk
 ; 说明: 全局功能键映射、多击与长按调度、极速单画布右键长按与 Python/AHK 双热重载引擎
@@ -70,7 +70,40 @@ F2 & d::OpenDesktopFolderTop()
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 
-F3::Send("^v")
+; ==============================================================================
+;           【F3 智能长短按调度：短按粘贴 (^v)，长按全选再粘贴 (^a -> ^v)】
+; ==============================================================================
+
+$F3::HandleF3Key()
+
+HandleF3Key(*) {
+    global F3_LONG_PRESS_MS
+    static isF3Held := false
+
+    if (isF3Held)
+        return
+
+    isF3Held := true
+    holdMs := IsSet(F3_LONG_PRESS_MS) ? F3_LONG_PRESS_MS : 280
+
+    try {
+        if KeyWait("F3", "T" . (holdMs / 1000.0)) {
+            ; 短按 F3：直接粘贴
+            Send("^v")
+        } else {
+            ; 长按 F3：释放粘滞修饰键 -> 全选 -> 粘贴
+            SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+            Sleep(15)
+            SendEvent("^a")
+            Sleep(45)
+            SendEvent("^v")
+            KeyWait("F3")
+        }
+    } finally {
+        isF3Held := false
+    }
+}
+
 F4::Send("^a")
 
 F5::Send("^z")
@@ -512,9 +545,25 @@ PgDn:: {
 ;           【Alt + Left / 侧键 Home 短按：鼠标悬停窗口智能感知回退 (句柄级定向直投版)】
 ; ==============================================================================
 
-$!Left::NavigateBackUnderMouse()
+$!Left::NavigateBackUnderMouse(false)
 
-NavigateBackUnderMouse() {
+NavigateBackUnderMouse(fromSideButton := false) {
+    global g_HomeCaptureFiredThisHold, g_LastLensCaptureTick
+    global g_HomePromptFiredThisHold, g_LastHomePromptTick
+    global HOME_COMBO_COOLDOWN_MS
+
+    if (fromSideButton) {
+        comboCooldownMs := IsSet(HOME_COMBO_COOLDOWN_MS) ? HOME_COMBO_COOLDOWN_MS : 600
+        if IsScreenshotOverlayActive()
+            return
+        if (GetKeyState("LButton", "P") || GetKeyState("RButton", "P"))
+            return
+        if (g_HomeCaptureFiredThisHold || (g_LastLensCaptureTick > 0 && (A_TickCount - g_LastLensCaptureTick < comboCooldownMs)))
+            return
+        if (g_HomePromptFiredThisHold || (g_LastHomePromptTick > 0 && (A_TickCount - g_LastHomePromptTick < comboCooldownMs)))
+            return
+    }
+
     MouseGetPos(,, &rawHwnd)
     if !rawHwnd
         return
@@ -1101,15 +1150,18 @@ HandleAppsKey(*) {
 }
 
 ; ==============================================================================
-;           【鼠标侧键 (Home) 智能长短按与组合键调度】
+;           【鼠标侧键 (Home) 智能长短按与组合键调度 (硬件防抖 + 组合冷却防误触)】
 ; ==============================================================================
 
-global g_HomeKeyComboUsed         := false
-global g_HomeCaptureFiredThisHold := false
-global g_LastLensCaptureTick      := 0
-global g_HomePromptFiredThisHold  := false
-global g_LastHomePromptTick       := 0
-global g_LastHomeDownTick         := 0
+global g_HomeKeyComboUsed          := false
+global g_HomeCaptureFiredThisHold  := false
+global g_LastLensCaptureTick       := 0
+global g_HomePromptFiredThisHold   := false
+global g_LastHomePromptTick        := 0
+global g_LastHomeDownTick          := 0
+global g_LastHomeUpTick            := 0
+global g_IsHomeKeyHeld             := false
+global g_IsHomeTrailingGraceActive := false
 
 IsScreenshotOverlayActive() {
     return WinActive("ahk_exe Snipaste.exe")
@@ -1120,7 +1172,9 @@ IsScreenshotOverlayActive() {
 }
 
 IsHomeSideButtonActive() {
-    global g_LastHomeDownTick
+    global g_LastHomeDownTick, g_IsHomeKeyHeld, g_IsHomeTrailingGraceActive
+    if (g_IsHomeKeyHeld || g_IsHomeTrailingGraceActive)
+        return true
     if GetKeyState("Home", "P")
         return true
     if GetKeyState("Home") {
@@ -1135,6 +1189,7 @@ IsHomeSideButtonActive() {
 LButton:: {
     global g_HomeKeyComboUsed, g_HomeCaptureFiredThisHold, g_LastLensCaptureTick, g_LastHomeDownTick
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0
+    global HOME_LBUTTON_HOLD_MS, HOME_LENS_TOGGLE_TIP_MS
 
     if (!GetKeyState("Home", "P") && GetKeyState("Home") && (A_TickCount - g_LastHomeDownTick >= 4000)) {
         SendEvent("{Blind}{Home Up}")
@@ -1151,14 +1206,20 @@ LButton:: {
         return
     }
 
-    isShortClick := KeyWait("LButton", "T0.35")
+    holdMs := IsSet(HOME_LBUTTON_HOLD_MS) ? HOME_LBUTTON_HOLD_MS : 1150
+    isShortClick := KeyWait("LButton", "T" . (holdMs / 1000.0))
     if (!isShortClick) {
         if (!g_HomeCaptureFiredThisHold) {
             g_HomeCaptureFiredThisHold := true
             g_LastLensCaptureTick := A_TickCount
-            SetTimer(() => ToggleGoogleLensPauseMode(), -1)
+            tipDur := IsSet(HOME_LENS_TOGGLE_TIP_MS) ? HOME_LENS_TOGGLE_TIP_MS : 750
+            SetTimer(() => (
+                SysUtils.SetNextTipOverride(tipDur, true),
+                ToggleGoogleLensPauseMode()
+            ), -1)
         }
         KeyWait("LButton")
+        g_LastLensCaptureTick := A_TickCount
         return
     }
 
@@ -1210,13 +1271,19 @@ RButton:: {
 ~*Home Up:: {
     global g_HomeCaptureFiredThisHold := false
     global g_HomePromptFiredThisHold  := false
+    global g_IsHomeKeyHeld            := false
+    global g_LastHomeUpTick           := A_TickCount
 }
 
 $Home::HandleHomeKey()
 
 HandleHomeKey(*) {
-    global g_HomeKeyComboUsed, g_HomeCaptureFiredThisHold, g_HomePromptFiredThisHold, g_LastHomeDownTick
-    global HOME_SHORT_PRESS_MS, g_IsScriptPaused
+    global g_HomeKeyComboUsed, g_HomeCaptureFiredThisHold, g_HomePromptFiredThisHold
+    global g_LastHomeDownTick, g_LastHomeUpTick, g_IsHomeKeyHeld, g_IsHomeTrailingGraceActive
+    global g_LastLensCaptureTick, g_LastHomePromptTick
+    global g_DragStartTime, g_LastLButtonUpTime
+    global HOME_SHORT_PRESS_MS, HOME_DEBOUNCE_MS, HOME_RELEASE_COOLDOWN_MS, HOME_COMBO_COOLDOWN_MS, HOME_TRAILING_GRACE_MS
+    global g_IsScriptPaused
     static isHomeKeyHeld := false
 
     if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
@@ -1232,25 +1299,73 @@ HandleHomeKey(*) {
     if (isHomeKeyHeld)
         return
 
-    isHomeKeyHeld := true
-    g_HomeKeyComboUsed := false
-    g_HomeCaptureFiredThisHold := false
-    g_HomePromptFiredThisHold := false
-    g_LastHomeDownTick := A_TickCount
+    nowTick := A_TickCount
+    releaseCooldownMs := IsSet(HOME_RELEASE_COOLDOWN_MS) ? HOME_RELEASE_COOLDOWN_MS : 140
+    comboCooldownMs   := IsSet(HOME_COMBO_COOLDOWN_MS)   ? HOME_COMBO_COOLDOWN_MS   : 600
+    debounceMs        := IsSet(HOME_DEBOUNCE_MS)         ? HOME_DEBOUNCE_MS         : 45
+    shortMs           := IsSet(HOME_SHORT_PRESS_MS)      ? HOME_SHORT_PRESS_MS      : 250
+    trailingGraceMs   := IsSet(HOME_TRAILING_GRACE_MS)   ? HOME_TRAILING_GRACE_MS   : 50
+
+    ; 1. 松开回弹屏蔽冷却期：防止侧键松开瞬间微动机械回弹二次触发短按回退
+    if (g_LastHomeUpTick > 0 && (nowTick - g_LastHomeUpTick < releaseCooldownMs)) {
+        return
+    }
+
+    isHomeKeyHeld               := true
+    g_IsHomeKeyHeld             := true
+    g_IsHomeTrailingGraceActive := false
+    g_HomeKeyComboUsed          := false
+    g_HomeCaptureFiredThisHold  := false
+    g_HomePromptFiredThisHold   := false
+    g_LastHomeDownTick          := nowTick
+
+    ; 2. 并发/抢跑左键容错：若左键已先于侧键几毫秒按下或刚释放，直接标记为组合意图，杜绝误触回退
+    if (GetKeyState("LButton", "P") || GetKeyState("RButton", "P")
+     || (IsSet(g_DragStartTime) && g_DragStartTime > 0 && (nowTick - g_DragStartTime <= 120))
+     || (IsSet(g_LastLButtonUpTime) && g_LastLButtonUpTime > 0 && (nowTick - g_LastLButtonUpTime <= 100))) {
+        g_HomeKeyComboUsed := true
+    }
+
+    ; 3. 刚触发截图或提示词面板后的冷却期内，禁止单独触发浏览器回退
+    if ((g_LastLensCaptureTick > 0 && (nowTick - g_LastLensCaptureTick < comboCooldownMs))
+     || (g_LastHomePromptTick > 0 && (nowTick - g_LastHomePromptTick < comboCooldownMs))) {
+        g_HomeKeyComboUsed := true
+    }
 
     try {
-        shortMs := IsSet(HOME_SHORT_PRESS_MS) ? HOME_SHORT_PRESS_MS : 250
         if KeyWait("Home", "T" . (shortMs / 1000.0)) {
-            if (!g_HomeKeyComboUsed) {
-                NavigateBackUnderMouse()
+            holdDuration := A_TickCount - nowTick
+
+            ; 4. 硬件按下消抖：低于阈值 (45ms) 的瞬时毛刺脉冲视为抖动忽略
+            if (!g_HomeKeyComboUsed && holdDuration >= debounceMs) {
+                ; 5. 松开后组合键宽容窗口：兼容快速连按时侧键先于左/右键几毫秒松开的时序竞态
+                if (trailingGraceMs > 0) {
+                    g_IsHomeTrailingGraceActive := true
+                    graceDeadline := A_TickCount + trailingGraceMs
+                    while (A_TickCount < graceDeadline) {
+                        if (g_HomeKeyComboUsed || GetKeyState("LButton", "P") || GetKeyState("RButton", "P") || GetKeyState("Home", "P")) {
+                            g_HomeKeyComboUsed := true
+                            break
+                        }
+                        Sleep(10)
+                    }
+                    g_IsHomeTrailingGraceActive := false
+                }
+
+                if (!g_HomeKeyComboUsed) {
+                    NavigateBackUnderMouse(true)
+                }
             }
         } else {
             KeyWait("Home")
         }
     } finally {
-        isHomeKeyHeld := false
-        g_HomeCaptureFiredThisHold := false
-        g_HomePromptFiredThisHold := false
+        isHomeKeyHeld               := false
+        g_IsHomeKeyHeld             := false
+        g_IsHomeTrailingGraceActive := false
+        g_HomeCaptureFiredThisHold  := false
+        g_HomePromptFiredThisHold   := false
+        g_LastHomeUpTick            := A_TickCount
     }
 }
 
@@ -1634,7 +1749,7 @@ ResolvePythonScriptPath(pyName, fullTitle) {
 
     return ""
 }
-
+`
 ResolvePythonInterpreter(workDir) {
     candidates := [
         workDir "\venv\Scripts\python.exe",

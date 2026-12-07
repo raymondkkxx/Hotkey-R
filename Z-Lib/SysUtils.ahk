@@ -6,6 +6,16 @@
 
 class SysUtils {
     static fallbackToastGui := ""
+    static nextTipOverride  := ""
+
+    ; --- 设定下一次 ShowTip 的单次覆写参数 (用于短时状态提示与跟随鼠标展示) ---
+    static SetNextTipOverride(durationMs, followMouse := true, validWindowMs := 1500) {
+        this.nextTipOverride := {
+            duration: durationMs,
+            followMouse: followMouse,
+            expireTick: A_TickCount + validWindowMs
+        }
+    }
 
     ; --- 剪贴板安全操作，彻底规避争用报错 ---
     static SafeGetClipboard(maxAttempts := 6, delayMs := 35) {
@@ -735,6 +745,41 @@ class SysUtils {
 
     static ShowTip(text, duration := 1500, options := "") {
         global PORT_Notification
+
+        ; 消费单次通知覆写参数（用于短时状态提示与跟随鼠标展示）
+        if IsObject(this.nextTipOverride) {
+            ov := this.nextTipOverride
+            this.nextTipOverride := ""
+            if (A_TickCount <= ov.expireTick) {
+                if (ov.duration > 0)
+                    duration := ov.duration
+                if (ov.followMouse) {
+                    oldCoord := A_CoordModeMouse
+                    CoordMode("Mouse", "Screen")
+                    MouseGetPos(&mX, &mY)
+                    CoordMode("Mouse", oldCoord)
+
+                    if !IsObject(options) {
+                        options := { anchor: "mouse", x: mX + 16, y: mY + 16 }
+                    } else if (options is Map) {
+                        if !options.Has("anchor")
+                            options["anchor"] := "mouse"
+                        if !options.Has("x")
+                            options["x"] := mX + 16
+                        if !options.Has("y")
+                            options["y"] := mY + 16
+                    } else {
+                        if !options.HasOwnProp("anchor")
+                            options.anchor := "mouse"
+                        if !options.HasOwnProp("x")
+                            options.x := mX + 16
+                        if !options.HasOwnProp("y")
+                            options.y := mY + 16
+                    }
+                }
+            }
+        }
+
         dur := Abs(duration)
         if (dur <= 0)
             dur := 1500

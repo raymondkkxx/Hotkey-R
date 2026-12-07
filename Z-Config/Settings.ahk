@@ -218,7 +218,7 @@ global CFG_Tile5Size            := "h44 w-1"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
 
 ; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
-global CFG_Tile6OffsetX         := 155
+global CFG_Tile6OffsetX         := 159
 global CFG_Tile6OffsetY         := 130
 global CFG_Tile6Size            := "h44 w-1"
 
@@ -232,6 +232,7 @@ global MIN_DRAG_X                   := 35
 global MIN_DRAG_Y                   := 45
 global MIN_DRAG_TIME_MS             := 50
 global MAX_DRAG_TIME_MS             := 15000
+global F3_LONG_PRESS_MS             := 280      ; F3 键长按触发全选粘贴判定阈值 (毫秒，短按为普通粘贴)
 global D_LONG_PRESS_MS              := 350      ; d 键长按触发阈值 (毫秒)
 global SEMICOLON_LONG_PRESS_MS      := 220      ; 分号键长按判定阈值 (毫秒)
 global APOSTROPHE_LONG_PRESS_MS     := 240      ; 单引号键 (') 长按切换输入法判定阈值 (毫秒)
@@ -245,6 +246,12 @@ global APPSKEY_RELEASE_COOLDOWN_MS  := 120      ; 侧键(AppsKey)松开后的回
 global APPSKEY_COMBO_COOLDOWN_MS    := 200      ; 侧键(AppsKey)+左键短击触发后的冷却时间 (毫秒，防止微动连击二次误触发)
 global APPSKEY_LBUTTON_MIN_CLICK_MS := 20       ; 侧键组合下左键有效短击最小时长 (毫秒，过滤左键接触毛刺)
 global HOME_SHORT_PRESS_MS          := 250      ; 侧键(Home)短按触发鼠标所在窗口回退判定阈值 (毫秒，超过则视为长按不触发)
+global HOME_DEBOUNCE_MS             := 45       ; 侧键(Home)按下硬件消抖阈值 (毫秒，低于此值的瞬时脉冲视为微动抖动忽略)
+global HOME_RELEASE_COOLDOWN_MS     := 140      ; 侧键(Home)松开后的回弹屏蔽冷却期 (毫秒，防止松开回弹抖动误触发浏览器回退)
+global HOME_COMBO_COOLDOWN_MS       := 600      ; 侧键(Home)+左键/右键触发截图或提示词后的冷却时间 (毫秒，防止微动连击误触发回退)
+global HOME_TRAILING_GRACE_MS       := 50       ; 侧键(Home)松开后的组合键宽容窗口 (毫秒，兼容快速连按时侧键先于左键几毫秒松开)
+global HOME_LBUTTON_HOLD_MS         := 1150     ; 侧键(Home)+左键长按切换 Google Lens 暂停状态阈值 (毫秒，原 350ms 延长 800ms -> 1150ms)
+global HOME_LENS_TOGGLE_TIP_MS      := 750      ; 侧键(Home)+左键长按切换 Google Lens 状态时的短时跟随鼠标通知时长 (毫秒)
 
 ; --- 本地网络服务端口配置 ---
 global PORT_Translate           := "15051"

@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-07 06:04:13  
+> **生成时间**：2026-12-07 19:10:45  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **36** 个模块与脚本 | 总行数：**21838** 行 | 总大小：**817.13 KB**  
+> **归档文件清单**：共 **36** 个模块与脚本 | 总行数：**21937** 行 | 总大小：**822.73 KB**  
 
 ---
 
@@ -12,13 +12,13 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 4.83 | 129 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 20.92 | 375 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 16.04 | 315 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 8.85 | 126 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 16.23 | 320 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 8.9 | 127 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 57.77 | 1176 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 58.12 | 1179 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 41.89 | 1064 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 27.89 | 751 |
 | 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 15.63 | 392 |
@@ -33,7 +33,7 @@
 | 21 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.81 | 2093 |
 | 22 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 23 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
-| 24 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 95.55 | 2629 |
+| 24 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 100.54 | 2719 |
 | 25 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
 | 26 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
 | 27 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
@@ -587,7 +587,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：315 行
+* **代码行数**：320 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -619,8 +619,8 @@ global CFG_WeChatSize           := "h46 w-1"
 global CFG_GeminiOffsetX        := -81      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
 global CFG_GeminiOffsetY        := -115
 global CFG_GeminiSize           := "h49 w-1"
-global CFG_PadlockOffsetX       := -197     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
-global CFG_PadlockOffsetY       := -138
+global CFG_PadlockOffsetX       := -230     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -185
 global CFG_PadlockSize          := "h35 w-1"
 
 ; [聚合多功能全网搜索中心]
@@ -774,7 +774,7 @@ global CFG_PauseOffsetX         := 4        ; 脚本暂停图标 (h44)：左下�
 global CFG_PauseOffsetY         := 2
 global CFG_PauseSize            := "h28 w-1"
 
-; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~4分屏)]
+; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
 global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
 global CFG_MaximizeOffsetY      := 86
 global CFG_MaximizeSize         := "h45 w-1"
@@ -808,6 +808,11 @@ global CFG_Tile5OffsetX         := 110
 global CFG_Tile5OffsetY         := 130
 global CFG_Tile5Size            := "h44 w-1"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
+
+; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
+global CFG_Tile6OffsetX         := 159
+global CFG_Tile6OffsetY         := 130
+global CFG_Tile6Size            := "h44 w-1"
 
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
 global CFG_VSCodeOffsetX        := 161
@@ -915,7 +920,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：126 行
+* **代码行数**：127 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1044,6 +1049,7 @@ global ICON_Tile2         := ResolveIconPath("2.png")
 global ICON_Tile3         := ResolveIconPath("3.png")
 global ICON_Tile4         := ResolveIconPath("4.png")
 global ICON_Tile5         := ResolveIconPath("5.png")
+global ICON_Tile6         := ResolveIconPath("6.png")
 ````
 
 ---
@@ -1418,7 +1424,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1176 行
+* **代码行数**：1179 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1765,6 +1771,7 @@ class RadialCluster {
         this.AddItem("tile_3",       "TileSplitThree",          ICON_Tile3,       CFG_Tile3OffsetX,       CFG_Tile3OffsetY,       "TriggerTile3",              "",                        "h44 w-1", "3")
         this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "h44 w-1", "4")
         this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h44 w-1", "5")
+        this.AddItem("tile_6",       "TileSplitSix",            ICON_Tile6,       CFG_Tile6OffsetX,       CFG_Tile6OffsetY,       "TriggerTile6",              "",                        "h44 w-1", "6")
 
         ; 13. VS Code 智能唤起
         this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
@@ -2595,6 +2602,8 @@ ShowTile4Icon(duration := 2000)        => RadialCluster.ShowItem("tile_4", durat
 HideTile4Icon(*)                       => RadialCluster.HideItem("tile_4")
 ShowTile5Icon(duration := 2000)        => RadialCluster.ShowItem("tile_5", duration)
 HideTile5Icon(*)                       => RadialCluster.HideItem("tile_5")
+ShowTile6Icon(duration := 2000)        => RadialCluster.ShowItem("tile_6", duration)
+HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
 ShowVSCodeIcon(duration := 2000)       => RadialCluster.ShowItem("vscode", duration)
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
 ````
@@ -12561,17 +12570,18 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2629 行
+* **代码行数**：2719 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\WindowTileManager.ahk
-; 说明: 桌面多窗口智能分屏平铺、新窗口自适应、槽位固定置顶(12px间隙/即刻疏散)、普通窗口1px间隙(6分屏左右30px间隙)、即时尺寸解绑、释放槽位优先承接与单槽位被覆盖窗口轮换
+; 说明: 桌面多窗口智能分屏平铺、新窗口自适应(支持5/6重叠分屏按激活顺序吸附)、槽位固定置顶(12px间隙/即刻疏散)、普通窗口1px间隙(6分屏左右30px间隙)、即时尺寸解绑、释放槽位优先承接与单槽位被覆盖窗口轮换
 ; 修复:
 ;   1. 彻底隔离置顶窗口所在槽位：任何窗口激活(含Win+Tab弹跳)、单槽位兜底唤醒、全槽位顺时针轮转均严禁进入置顶槽位，确保置顶窗口下方零窗口残留
 ;   2. 增强 TogglePinHoverWindow 置顶后的底层疏散复检，防止异步重绘窗口滞留置顶槽位
 ;   3. 支持 CycleSlotUnderMouse(preserveSize := true)：鼠标侧键 + 左键短击时严格保持目标窗口原有尺寸，即使存在全屏窗口也不触发自动全屏
+;   4. 支持 F2+5 (5窗重叠堆叠) 与 F2+6 (6窗居中叠加，左右边缘保持30px间隙) 识别，新窗口严格按窗口激活先后顺序自动吸附对应槽位
 ; ==============================================================================
 
 class WindowTileManager {
@@ -12592,7 +12602,7 @@ class WindowTileManager {
     static lastActiveHwndBeforeTaskView := 0
     static lastActiveSlotBeforeTaskView := 0
     static slotTopWinBeforeTaskView     := Map() ; "mon_slotIdx" -> hwnd
-    static slotLastActiveTime           := Map() ; "mon_slotIdx" -> A_TickCount
+    static slotLastActiveTime           := Map() ; "mon_slotIdx" -> 激活顺序时间戳
 
     ; 单槽位 Z-序被覆盖窗口轮换引擎状态 (` + 鼠标左键 / 侧键 + 鼠标左键短击)
     static SLOT_CYCLE_TIMEOUT_MS     := 5000 ; 超过5秒未继续点击则重置轮换快照
@@ -12957,11 +12967,11 @@ class WindowTileManager {
             }
         }
 
-        ; 窗口正常位于非置顶槽位且未被置顶遮挡时，仅刷新活跃时间
+        ; 窗口正常位于非置顶槽位且未被置顶遮挡时，刷新所属槽位活跃时间戳
         this.slotLastActiveTime[curMon . "_" . curSlotIdx] := A_TickCount
     }
 
-    ; --- 新窗口智能吸附分屏：支持优先吸附到刚被释放的置顶槽位 ---
+    ; --- 新窗口智能吸附分屏：F2+5 / F2+6 重叠布局按窗口激活顺序吸附 ---
     static HandleAutoTile(hwnd) {
         if (!hwnd || !WinExist("ahk_id " . hwnd))
             return
@@ -13026,6 +13036,7 @@ class WindowTileManager {
             return
 
         pinnedOccupiedSlots := this.GetPinnedSlotMap(targetMon)
+        isOverlappingMode := (dominantMode == 5 || dominantMode == 6)
 
         slotTopRank := Map()
         occupiedMap := Map()
@@ -13035,19 +13046,38 @@ class WindowTileManager {
                 continue
 
             try {
-                bestSlot := this.GetWindowSlotIndex(exHwnd, targetMon)
+                bestSlot := this.GetWindowSlotIndex(exHwnd, targetMon, dominantMode)
                 if (bestSlot == 0)
                     continue
 
-                ew := 0, eh := 0
-                WinGetPos(,, &ew, &eh, "ahk_id " . exHwnd)
+                ex := 0, ey := 0, ew := 0, eh := 0
+                WinGetPos(&ex, &ey, &ew, &eh, "ahk_id " . exHwnd)
                 tSlot := slots[bestSlot]
-                if (ew < tSlot.w * 0.70 || eh < tSlot.h * 0.70)
-                    continue
+
+                if (isOverlappingMode) {
+                    ; 重叠布局下通过中心点对齐容差与宽高比例精准识别槽位占用
+                    sMidX := tSlot.x + (tSlot.w // 2)
+                    sMidY := tSlot.y + (tSlot.h // 2)
+                    wMidX := ex + (ew // 2)
+                    wMidY := ey + (eh // 2)
+                    if (Abs(wMidX - sMidX) > 75 || Abs(wMidY - sMidY) > 75) {
+                        if (ew < tSlot.w * 0.65 || eh < tSlot.h * 0.65)
+                            continue
+                    }
+                } else {
+                    if (ew < tSlot.w * 0.70 || eh < tSlot.h * 0.70)
+                        continue
+                }
 
                 occupiedMap[bestSlot] := true
                 if !slotTopRank.Has(bestSlot) {
                     slotTopRank[bestSlot] := zIdx
+                }
+
+                ; 若某槽位尚无激活时间记录（如脚本刚重载），按当前 Z 序补全激活先后基线
+                sKey := targetMon . "_" . bestSlot
+                if !this.slotLastActiveTime.Has(sKey) {
+                    this.slotLastActiveTime[sKey] := now - (zIdx * 100)
                 }
             }
         }
@@ -13063,26 +13093,57 @@ class WindowTileManager {
             }
         }
 
-        ; 规则 2：分配至未被占领且未置顶的标准空闲槽位
+        ; 规则 2：分配至未被占领且未置顶的空闲槽位
+        ;   - F2+5 (5窗堆叠) 按从右至左叠放序列 (5 -> 4 -> 3 -> 2 -> 1) 顺延补位
+        ;   - 其余布局按标准槽位序 (1 -> N) 补位
         if (chosenSlotIdx == 0) {
-            for sIdx, s in slots {
-                if (!occupiedMap.Has(sIdx) && !pinnedOccupiedSlots.Has(sIdx)) {
-                    chosenSlotIdx := sIdx
-                    break
+            if (dominantMode == 5) {
+                Loop slotCount {
+                    sIdx := slotCount - A_Index + 1
+                    if (!occupiedMap.Has(sIdx) && !pinnedOccupiedSlots.Has(sIdx)) {
+                        chosenSlotIdx := sIdx
+                        break
+                    }
+                }
+            } else {
+                for sIdx, s in slots {
+                    if (!occupiedMap.Has(sIdx) && !pinnedOccupiedSlots.Has(sIdx)) {
+                        chosenSlotIdx := sIdx
+                        break
+                    }
                 }
             }
         }
 
-        ; 规则 3：全满时按照 LRU 覆盖非置顶槽位
+        ; 规则 3：槽位全满时
+        ;   - F2+5 / F2+6 重叠布局：严格按窗口激活顺序 (最早激活的槽位最先被新窗口吸附替换，形成循环激活队列)
+        ;   - 常规平铺布局：按 Z 序最久未置顶 (LRU) 覆盖非置顶槽位
         if (chosenSlotIdx == 0) {
-            maxRank := -1
-            for sIdx, s in slots {
-                if pinnedOccupiedSlots.Has(sIdx)
-                    continue
-                rank := slotTopRank.Has(sIdx) ? slotTopRank[sIdx] : 999999
-                if (rank > maxRank) {
-                    maxRank := rank
-                    chosenSlotIdx := sIdx
+            if (isOverlappingMode) {
+                oldestActiveTime := 0x7FFFFFFFFFFFFFFF
+                oldestZRank := -1
+                for sIdx, s in slots {
+                    if pinnedOccupiedSlots.Has(sIdx)
+                        continue
+                    sKey := targetMon . "_" . sIdx
+                    actTime := this.slotLastActiveTime.Has(sKey) ? this.slotLastActiveTime[sKey] : 0
+                    zRank := slotTopRank.Has(sIdx) ? slotTopRank[sIdx] : 999999
+                    if (actTime < oldestActiveTime || (actTime == oldestActiveTime && zRank > oldestZRank)) {
+                        oldestActiveTime := actTime
+                        oldestZRank := zRank
+                        chosenSlotIdx := sIdx
+                    }
+                }
+            } else {
+                maxRank := -1
+                for sIdx, s in slots {
+                    if pinnedOccupiedSlots.Has(sIdx)
+                        continue
+                    rank := slotTopRank.Has(sIdx) ? slotTopRank[sIdx] : 999999
+                    if (rank > maxRank) {
+                        maxRank := rank
+                        chosenSlotIdx := sIdx
+                    }
                 }
             }
 
@@ -13456,7 +13517,6 @@ class WindowTileManager {
                 this.pinnedWindows.Delete(h)
         }
     }
-
     ; ==============================================================================
     ;           【三、 槽位定向移动 (支持置顶槽位平移释放与底层窗口即刻疏散)】
     ; ==============================================================================
@@ -13503,7 +13563,7 @@ class WindowTileManager {
             else if (direction == "Up")
                 targetSlotIdx := 1
             else if (direction == "Down")
-                targetSlotIdx := (splitCount == 6) ? (isVertical ? 3 : 4) : (splitCount == 4) ? 3 : 2
+                targetSlotIdx := (splitCount == 6) ? (isVertical ? 3 : 4) : (splitCount == 5) ? 5 : (splitCount == 4) ? 3 : 2
         } else {
             switch splitCount {
                 case 2:
@@ -13546,6 +13606,12 @@ class WindowTileManager {
                         row := Min(1, row + 1)
 
                     targetSlotIdx := (row * 2) + col + 1
+
+                case 5:
+                    if (direction == "Left")
+                        targetSlotIdx := Max(1, curSlotIdx - 1)
+                    else if (direction == "Right")
+                        targetSlotIdx := Min(5, curSlotIdx + 1)
 
                 case 6:
                     if (!isVertical) {
@@ -13693,6 +13759,16 @@ class WindowTileManager {
                 slots.Push({ x: left + w1 + gap, y: top,          w: w2, h: h1 })  ; 2: 右上
                 slots.Push({ x: left,          y: top + h1 + gap, w: w1, h: h2 })  ; 3: 左下
                 slots.Push({ x: left + w1 + gap, y: top + h1 + gap, w: w2, h: h2 })  ; 4: 右下
+
+            case 5:
+                sideGap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
+                slotW := width / 3
+                winW := Round(slotW - 2 * sideGap)
+                step := (width - winW) / 4
+                Loop 5 {
+                    pos := A_Index - 1
+                    slots.Push({ x: left + Round(step * pos), y: top, w: winW, h: height })
+                }
 
             case 6:
                 if (!isVertical) {
@@ -13884,6 +13960,7 @@ class WindowTileManager {
 
         winCount := candidates.Length
         slotCount := slots.Length
+        baseTick := A_TickCount
 
         Loop winCount {
             idx := winCount - A_Index + 1
@@ -13900,6 +13977,9 @@ class WindowTileManager {
 
             try WinMove(finalX, finalY, finalW, finalH, "ahk_id " . hwnd)
             DllCall("User32\BringWindowToTop", "Ptr", hwnd)
+            if (idx <= slotCount) {
+                this.slotLastActiveTime[curMon . "_" . slotIdx] := baseTick - ((idx - 1) * 10)
+            }
         }
 
         if (splitCount == 6) {
@@ -13931,6 +14011,8 @@ class WindowTileManager {
         if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
             return
 
+        this.lastSplitModes[curMon] := 5
+
         candidates := this.GetCandidateWindows(curMon)
         if (candidates.Length == 0)
             return
@@ -13953,6 +14035,7 @@ class WindowTileManager {
         ; candidates[1] 为最前窗口；从最右位置开始依次向左放，最后统一按从左到右置顶，使右侧窗口在上层
         winCount := candidates.Length
         placed := []
+        baseTick := A_TickCount
         Loop winCount {
             hwnd := candidates[A_Index]
             pos := 4 - Mod(A_Index - 1, 5)          ; 0..4，0 为最左
@@ -13960,6 +14043,9 @@ class WindowTileManager {
             comp := this.GetDwmFrameCompensation(hwnd)
             try WinMove(x - comp.left, wT - comp.top, winW + comp.left + comp.right, workH + comp.top + comp.bottom, "ahk_id " . hwnd)
             placed.Push({hwnd: hwnd, pos: pos})
+            if (A_Index <= 5) {
+                this.slotLastActiveTime[curMon . "_" . (pos + 1)] := baseTick - ((A_Index - 1) * 10)
+            }
         }
 
         ; 从左到右置顶 (先处理后放入的同位置窗口)
@@ -14028,6 +14114,7 @@ class WindowTileManager {
 
         ; 仅在非置顶槽位之间顺时针轮换，严禁将普通窗口旋转进置顶窗口槽位
         clockwiseOrder := (splitCount == 6) ? (isVertical ? [1, 2, 4, 6, 5, 3] : [1, 2, 3, 6, 5, 4])
+                        : (splitCount == 5) ? [1, 2, 3, 4, 5]
                         : (splitCount == 4) ? [1, 2, 4, 3]
                         : (splitCount == 3) ? [1, 2, 3]
                         : [1, 2]
@@ -14098,7 +14185,7 @@ class WindowTileManager {
         return (ww >= workW * 0.85 && wh >= workH * 0.85)
     }
 
-    ; --- 实时识别当前屏幕与悬停窗口所属的分屏布局模式 (1 / 2 / 3 / 4 / 6) ---
+    ; --- 实时识别当前屏幕与悬停窗口所属的分屏布局模式 (1 / 2 / 3 / 4 / 5 / 6) ---
     static DetectLayoutForCycle(curMon, hoverWin, hoverMinMax) {
         if (hoverMinMax == 1)
             return 1
@@ -14123,6 +14210,13 @@ class WindowTileManager {
                 ratioH := hh / workH
 
                 if (!isVertical) {
+                    stack5Gap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
+                    stack5WinW := Round((workW / 3) - 2 * stack5Gap)
+                    if (ratioH >= 0.70 && Abs(hw - stack5WinW) <= 45) {
+                        isStd3Col := (Abs(hx - wL) <= 25) || (Abs(hx - (wL + workW / 3)) <= 25) || (Abs(hx - (wL + 2 * workW / 3)) <= 25)
+                        if (!isStd3Col || (this.lastSplitModes.Has(curMon) && this.lastSplitModes[curMon] == 5))
+                            return 5
+                    }
                     if (Abs(ratioW - 0.25) <= 0.08 && Abs(ratioH - 0.5) <= 0.15)
                         return 6
                     if (Abs(ratioW - 0.333) <= 0.08 && ratioH >= 0.70)
@@ -14595,7 +14689,7 @@ class WindowTileManager {
         visibleWins := []
         rawCandidates := this.GetCandidateWindows(targetMon)
 
-        countMap := Map(1, 0, 2, 0, 3, 0, 4, 0, 6, 0)
+        countMap := Map(1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0)
         validTotal := 0
         hasCenterQuarterWin := false
 
@@ -14606,6 +14700,8 @@ class WindowTileManager {
         workW := wR - wL
         workH := wB - wT
         isVertical := (workW < workH)
+        stack5Gap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
+        stack5WinW := Round((workW / 3) - 2 * stack5Gap)
 
         for h in rawCandidates {
             if (h == newHwnd)
@@ -14640,7 +14736,10 @@ class WindowTileManager {
             ratioH := wh / workH
 
             if (!isVertical) {
-                if (Abs(ratioW - 0.25) <= 0.08 && Abs(ratioH - 0.5) <= 0.15) {
+                isStd3Col := (Abs(wx - wL) <= 25) || (Abs(wx - (wL + workW / 3)) <= 25) || (Abs(wx - (wL + 2 * workW / 3)) <= 25)
+                if (ratioH >= 0.70 && Abs(ww - stack5WinW) <= 45 && (!isStd3Col || (this.lastSplitModes.Has(targetMon) && this.lastSplitModes[targetMon] == 5))) {
+                    countMap[5]++
+                } else if (Abs(ratioW - 0.25) <= 0.08 && Abs(ratioH - 0.5) <= 0.15) {
                     countMap[6]++
                 } else if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioW <= 0.28 && ratioH >= 0.70)) {
                     countMap[4]++
@@ -14694,7 +14793,7 @@ class WindowTileManager {
 
         bestMode := this.DEFAULT_SPLIT_MODE
         maxCount := 0
-        for m in [6, 4, 3, 2, 1] {
+        for m in [6, 5, 4, 3, 2, 1] {
             if (countMap[m] > maxCount) {
                 maxCount := countMap[m]
                 bestMode := m
@@ -15185,7 +15284,7 @@ class WindowTileManager {
 }
 
 ; ==============================================================================
-;           【悬浮图标分屏触发包装器 (与 F2 + 1/2/3/4 行为完全一致)】
+;           【悬浮图标分屏触发包装器 (与 F2 + 1/2/3/4/5/6 行为完全一致)】
 ; ==============================================================================
 TriggerTile1(*) => WindowTileManager.MaximizeAll()
 TriggerTile2(*) => WindowTileManager.Tile(2)
