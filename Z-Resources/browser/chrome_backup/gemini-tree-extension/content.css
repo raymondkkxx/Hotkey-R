@@ -1,0 +1,1566 @@
+/* ==========================================================================
+   Gemini Tree Chrome Extension — Styles for gemini.google.com
+   High-contrast Light/Dark mode support, no overlaps, branch isolation.
+   ========================================================================== */
+
+:root {
+  --gt-primary: #4E80EE;
+  --gt-purple: #9B72CF;
+  --gt-gradient: linear-gradient(135deg, #4E80EE 0%, #9B72CF 100%);
+  --gt-font: 'Google Sans', 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --gt-active-green: #10b981;
+  --gt-fork-amber: #f59e0b;
+}
+
+/* ==========================================================================
+   1. Baner Aktywnego Rozgałęziania (Branch Banner) — WYSOKI KONTRAST
+   ========================================================================== */
+#gt-branch-banner-root {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.gt-branch-banner {
+  border-radius: 12px;
+  padding: 10px 16px;
+  margin: 10px auto;
+  max-width: 820px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--gt-font);
+  animation: gtSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-sizing: border-box;
+}
+
+@keyframes gtSlideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.gt-branch-banner-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.4;
+  min-width: 0;
+  flex: 1;
+}
+
+.gt-banner-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.gt-banner-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.gt-banner-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.gt-banner-cancel-btn {
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-family: var(--gt-font);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+
+/* MOTYW JASNY (LIGHT MODE) - KRYSTALICZNY KONTRAST */
+.gt-theme-light .gt-branch-banner,
+body:not(.dark-theme):not(.theme-dark) .gt-branch-banner {
+  background: #f0f4ff !important;
+  border: 1.5px solid #6366f1 !important;
+  box-shadow: 0 4px 16px rgba(78, 128, 238, 0.18) !important;
+}
+
+.gt-theme-light .gt-branch-banner-info,
+body:not(.dark-theme):not(.theme-dark) .gt-branch-banner-info {
+  color: #0f172a !important; /* Ciemny, wyrazisty tekst */
+}
+
+.gt-theme-light .gt-banner-text strong,
+body:not(.dark-theme):not(.theme-dark) .gt-banner-text strong {
+  color: #3730a3 !important; /* Wyrazisty granat */
+}
+
+.gt-theme-light .gt-banner-icon,
+body:not(.dark-theme):not(.theme-dark) .gt-banner-icon {
+  color: #4f46e5 !important;
+}
+
+.gt-theme-light .gt-banner-cancel-btn,
+body:not(.dark-theme):not(.theme-dark) .gt-banner-cancel-btn {
+  background: #fee2e2 !important;
+  color: #b91c1c !important;
+  border-color: #fca5a5 !important;
+}
+
+.gt-theme-light .gt-banner-cancel-btn:hover,
+body:not(.dark-theme):not(.theme-dark) .gt-banner-cancel-btn:hover {
+  background: #fecaca !important;
+  color: #991b1b !important;
+}
+
+/* MOTYW CIEMNY (DARK MODE) */
+.gt-theme-dark .gt-branch-banner,
+body.dark-theme .gt-branch-banner,
+body.theme-dark .gt-branch-banner {
+  background: #1c1d29 !important;
+  border: 1.5px solid #818cf8 !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.gt-theme-dark .gt-branch-banner-info,
+body.dark-theme .gt-branch-banner-info,
+body.theme-dark .gt-branch-banner-info {
+  color: #f8fafc !important; /* Biały, wyraźny tekst */
+}
+
+.gt-theme-dark .gt-banner-text strong,
+body.dark-theme .gt-banner-text strong,
+body.theme-dark .gt-banner-text strong {
+  color: #c7d2fe !important;
+}
+
+.gt-theme-dark .gt-banner-icon,
+body.dark-theme .gt-banner-icon,
+body.theme-dark .gt-banner-icon {
+  color: #a78bfa !important;
+}
+
+.gt-theme-dark .gt-banner-cancel-btn,
+body.dark-theme .gt-banner-cancel-btn,
+body.theme-dark .gt-banner-cancel-btn {
+  background: rgba(239, 68, 68, 0.2) !important;
+  color: #fca5a5 !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+
+.gt-theme-dark .gt-banner-cancel-btn:hover,
+body.dark-theme .gt-banner-cancel-btn:hover,
+body.theme-dark .gt-banner-cancel-btn:hover {
+  background: rgba(239, 68, 68, 0.35) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   2. Przycisk w Topbarze Gemini (Drzewo Gałęzi) & Brak Nakładania!
+   ========================================================================== */
+.gt-topbar-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #1e1f20;
+  color: #e3e3e3;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-family: var(--gt-font);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 99990;
+  user-select: none;
+}
+
+.gt-theme-light .gt-topbar-button,
+body:not(.dark-theme):not(.theme-dark) .gt-topbar-button {
+  background: #ffffff;
+  color: #1e293b;
+  border-color: #cbd5e1;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.gt-topbar-button:hover,
+.gt-topbar-button.active {
+  background: rgba(78, 128, 238, 0.15);
+  border-color: rgba(78, 128, 238, 0.6);
+  color: #4E80EE;
+}
+
+.gt-topbar-badge {
+  background: var(--gt-gradient);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+/* Floating button — gdy drawer jest OTWARTY, CHOWAMY PRZYCISK, aby nie nakładał się na nagłówek! */
+.gt-floating-toggle-btn {
+  position: fixed;
+  top: 14px;
+  right: 80px;
+  z-index: 99990;
+}
+
+/* KRYTYCZNA POPRAWKA NAKŁADANIA SIĘ ZE SCREENSHOTA 2: */
+body.gt-drawer-open .gt-floating-toggle-btn,
+body.gt-drawer-open .gt-topbar-button {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateX(30px);
+  transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   3. Boczny Panel Gemini Tree (In-Page Drawer)
+   ========================================================================== */
+.gt-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 380px;
+  background: #18191b;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.5);
+  z-index: 999999; /* Zawsze powyżej reszty */
+  display: flex;
+  flex-direction: column;
+  font-family: var(--gt-font);
+  transform: translateX(100%);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gt-theme-light .gt-drawer,
+body:not(.dark-theme):not(.theme-dark) .gt-drawer {
+  background: #ffffff;
+  border-left: 1px solid #e2e8f0;
+  box-shadow: -8px 0 32px rgba(0, 0, 0, 0.15);
+}
+
+.gt-drawer.open {
+  transform: translateX(0);
+}
+
+.gt-drawer-resizer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  bottom: 0;
+  cursor: ew-resize;
+  z-index: 100;
+  background: transparent;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.gt-drawer-resizer:hover,
+.gt-drawer-resizer.is-resizing {
+  background: var(--gt-primary, #6366f1);
+  box-shadow: 0 0 10px rgba(99, 102, 241, 0.7);
+}
+
+.gt-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gt-theme-light .gt-drawer-header,
+body:not(.dark-theme):not(.theme-dark) .gt-drawer-header {
+  border-bottom-color: #e2e8f0;
+}
+
+.gt-drawer-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.gt-drawer-title-wrap h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.gt-theme-light .gt-drawer-title-wrap h3,
+body:not(.dark-theme):not(.theme-dark) .gt-drawer-title-wrap h3 {
+  color: #0f172a;
+}
+
+.gt-drawer-icon-accent {
+  color: var(--gt-primary);
+  display: flex;
+}
+
+.gt-drawer-actions-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gt-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-family: var(--gt-font);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.gt-lang-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.gt-theme-light .gt-lang-btn,
+body:not(.dark-theme):not(.theme-dark) .gt-lang-btn {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #334155;
+}
+
+.gt-theme-light .gt-lang-btn:hover,
+body:not(.dark-theme):not(.theme-dark) .gt-lang-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.gt-drawer-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-family: var(--gt-font);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.gt-drawer-action-btn:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #f87171;
+}
+
+.gt-toast-notice {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #10b981;
+  color: #ffffff;
+  font-family: var(--gt-font);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  z-index: 1000000;
+  animation: gtToast 0.25s ease-out;
+  pointer-events: none;
+}
+
+@keyframes gtToast {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.gt-version-delete-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 3px 5px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.gt-version-delete-btn:hover {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.gt-drawer-close-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.gt-drawer-close-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.gt-theme-light .gt-drawer-close-btn:hover,
+body:not(.dark-theme):not(.theme-dark) .gt-drawer-close-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.gt-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Statystyki w drawerze */
+.gt-stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.gt-theme-light .gt-stats-bar,
+body:not(.dark-theme):not(.theme-dark) .gt-stats-bar {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.gt-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.gt-stat-value {
+  font-size: 16px;
+  font-weight: 700;
+  color: #8ab4f8;
+  line-height: 1.2;
+}
+
+.gt-theme-light .gt-stat-value,
+body:not(.dark-theme):not(.theme-dark) .gt-stat-value {
+  color: #4f46e5;
+}
+
+.gt-stat-label {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.gt-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gt-theme-light .gt-controls-row,
+body:not(.dark-theme):not(.theme-dark) .gt-controls-row {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.gt-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 11px;
+  color: #c4c7c5;
+  padding: 2px 2px;
+}
+
+.gt-theme-light .gt-legend,
+body:not(.dark-theme):not(.theme-dark) .gt-legend {
+  color: #64748b;
+}
+
+.gt-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gt-legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.gt-legend-dot.active {
+  background: var(--gt-active-green);
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
+}
+
+.gt-legend-dot.current {
+  background: var(--gt-active-green);
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+}
+
+.gt-legend-dot.other {
+  background: #a78bfa;
+}
+
+.gt-legend-dot.fork {
+  background: var(--gt-fork-amber);
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.5);
+}
+
+/* Toolbar skalowania i zoomu */
+.gt-canvas-toolbar {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 3px 6px;
+  user-select: none;
+}
+
+.gt-theme-light .gt-canvas-toolbar,
+body:not(.dark-theme):not(.theme-dark) .gt-canvas-toolbar {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+.gt-tool-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.gt-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.gt-theme-light .gt-tool-btn:hover,
+body:not(.dark-theme):not(.theme-dark) .gt-tool-btn:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.gt-zoom-display {
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  min-width: 44px;
+  text-align: center;
+  transition: all 0.15s ease;
+}
+
+.gt-theme-light .gt-zoom-display,
+body:not(.dark-theme):not(.theme-dark) .gt-zoom-display {
+  color: #475569;
+}
+
+.gt-zoom-display:hover {
+  background: rgba(99, 102, 241, 0.15);
+  color: #818cf8;
+}
+
+.gt-tool-fit-btn {
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0 6px 6px 0;
+}
+
+.gt-theme-light .gt-tool-fit-btn,
+body:not(.dark-theme):not(.theme-dark) .gt-tool-fit-btn {
+  border-left-color: #cbd5e1;
+}
+
+/* ==========================================================================
+   4. Przycisk "Rozgałęź" w akcjach prompta
+   ========================================================================== */
+.gt-branch-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(78, 128, 238, 0.12);
+  color: #4f46e5;
+  border: 1px solid rgba(78, 128, 238, 0.3);
+  border-radius: 18px;
+  padding: 4px 10px;
+  font-family: var(--gt-font);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  margin-left: 6px;
+  vertical-align: middle;
+  user-select: none;
+}
+
+.gt-theme-dark .gt-branch-action-btn,
+body.dark-theme .gt-branch-action-btn,
+body.theme-dark .gt-branch-action-btn {
+  background: rgba(78, 128, 238, 0.15);
+  color: #8ab4f8;
+  border-color: rgba(78, 128, 238, 0.4);
+}
+
+.gt-branch-action-btn:hover {
+  background: rgba(78, 128, 238, 0.25);
+  transform: translateY(-1px);
+}
+
+.gt-branch-action-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.gt-custom-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 4px;
+  gap: 6px;
+  opacity: 0.88;
+  transition: opacity 0.2s ease;
+}
+
+.gt-custom-actions-bar:hover {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   5. Selektor Wersji Prompta (Pill Selector) & Ukrywanie Innych Gałęzi
+   ========================================================================== */
+.gt-version-pill-container {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 8px;
+  font-family: var(--gt-font);
+  position: relative;
+  user-select: none;
+}
+
+.gt-version-pill {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1.5px solid #818cf8;
+  border-radius: 16px;
+  padding: 2px 4px;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.18);
+}
+
+.gt-theme-dark .gt-version-pill,
+body.dark-theme .gt-version-pill,
+body.theme-dark .gt-version-pill {
+  background: #1e1f20;
+  border-color: rgba(155, 114, 207, 0.45);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.gt-version-arrow-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s;
+}
+
+.gt-theme-dark .gt-version-arrow-btn,
+body.dark-theme .gt-version-arrow-btn,
+body.theme-dark .gt-version-arrow-btn {
+  color: #94a3b8;
+}
+
+.gt-version-arrow-btn:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.15);
+  color: #4f46e5;
+}
+
+.gt-version-arrow-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.gt-version-label-btn {
+  background: transparent;
+  border: none;
+  color: #4338ca;
+  font-family: var(--gt-font);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 10px;
+}
+
+.gt-theme-dark .gt-version-label-btn,
+body.dark-theme .gt-version-label-btn,
+body.theme-dark .gt-version-label-btn {
+  color: #c7d2fe;
+}
+
+.gt-version-label-btn:hover {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+.gt-version-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 6px;
+  min-width: 250px;
+  max-width: 320px;
+  max-height: 260px;
+  overflow-y: auto;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gt-theme-dark .gt-version-dropdown,
+body.dark-theme .gt-version-dropdown,
+body.theme-dark .gt-version-dropdown {
+  background: #282a2c;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+.gt-version-dropdown-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s;
+  width: 100%;
+}
+
+.gt-version-dropdown-item:hover {
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.gt-version-dropdown-item.active {
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+}
+
+.gt-item-badge {
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(99, 102, 241, 0.2);
+  color: #4f46e5;
+  padding: 2px 6px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.gt-item-label-tag {
+  font-size: 10px;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.14);
+  color: #059669;
+  padding: 1px 6px;
+  border-radius: 6px;
+  max-width: 90px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.gt-theme-dark .gt-item-label-tag,
+body.dark-theme .gt-item-label-tag,
+body.theme-dark .gt-item-label-tag {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.gt-theme-dark .gt-item-badge,
+body.dark-theme .gt-item-badge,
+body.theme-dark .gt-item-badge {
+  color: #a5b4fc;
+}
+
+.gt-item-text {
+  font-size: 11px;
+  color: #0f172a;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.gt-theme-dark .gt-item-text,
+body.dark-theme .gt-item-text,
+body.theme-dark .gt-item-text {
+  color: #e3e3e3;
+}
+
+/* ==========================================================================
+   6. IZOLACJA GAŁĘZI — Ukrywanie wiadomości z innych gałęzi
+   ========================================================================== */
+.gt-hidden-turn {
+  display: none !important;
+}
+
+/* ==========================================================================
+   7. Interaktywny Graf Punktów (Hierarchical Dot Tree)
+   ========================================================================== */
+.gt-graph-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  flex: 1;
+  min-height: 260px;
+  overflow: auto;
+  padding: 16px 10px 64px;
+  box-sizing: border-box;
+  position: relative;
+  cursor: grab;
+  border-radius: 12px;
+  background-color: #111318;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gt-theme-light .gt-graph-container,
+body:not(.dark-theme):not(.theme-dark) .gt-graph-container {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 18px 18px;
+  border-color: #e2e8f0;
+}
+
+.gt-graph-container::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.gt-graph-container::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 3px;
+}
+
+.gt-graph-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gt-graph-container.is-panning {
+  cursor: grabbing !important;
+  user-select: none;
+}
+
+.gt-graph-empty {
+  text-align: center;
+  color: var(--gt-text-muted, #94a3b8);
+  font-size: 13px;
+  padding: 48px 16px;
+  line-height: 1.5;
+}
+
+.gt-tree-stage-wrap {
+  position: relative;
+  margin: 0 auto;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.gt-tree-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+}
+
+/* Poziome linie poziomów w tle */
+.gt-level-guide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gt-theme-light .gt-level-guide,
+body:not(.dark-theme):not(.theme-dark) .gt-level-guide {
+  border-top-color: rgba(0, 0, 0, 0.07);
+}
+
+/* SVG ze ścieżkami Beziera łączącymi rodzica z dziećmi */
+.gt-tree-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gt-tree-edge {
+  fill: none;
+  transition: stroke 0.25s ease, stroke-width 0.25s ease;
+}
+
+.gt-edge-active {
+  stroke: var(--gt-active-green, #10b981) !important;
+  stroke-width: 2.6px;
+  stroke-linecap: round;
+}
+
+.gt-edge-inactive {
+  stroke: rgba(148, 163, 184, 0.35);
+  stroke-width: 1.8px;
+  stroke-dasharray: 4 3;
+  stroke-linecap: round;
+}
+
+.gt-theme-light .gt-edge-inactive,
+body:not(.dark-theme):not(.theme-dark) .gt-edge-inactive {
+  stroke: rgba(100, 116, 139, 0.35);
+}
+
+/* Kontener pojedynczego węzła drzewa */
+.gt-tree-node-wrap {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gt-tree-node-wrap:hover,
+.gt-tree-node-wrap.is-editing {
+  z-index: 100 !important;
+}
+
+/* Kropka / Węzeł */
+.gt-tree-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--gt-font);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  position: relative;
+  padding: 0;
+  outline: none;
+  border: 2px solid transparent;
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), box-shadow 0.2s ease;
+  user-select: none;
+  z-index: 4;
+}
+
+.gt-tree-dot:hover {
+  transform: scale(1.3);
+  z-index: 10;
+}
+
+/* Stan: Aktywna ścieżka */
+.gt-tree-dot.is-active {
+  background: #059669;
+  border-color: #34d399;
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+}
+
+/* Stan: Bieżący (gdzie użytkownik jest w tej chwili) */
+.gt-tree-dot.is-current {
+  background: var(--gt-active-green, #10b981) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.85) !important;
+  transform: scale(1.15);
+}
+
+.gt-tree-dot.is-current:hover {
+  transform: scale(1.35);
+}
+
+/* Pulsujący pierścień dla bieżącego węzła */
+.gt-pulse-ring {
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 50%;
+  border: 2px solid var(--gt-active-green, #10b981);
+  animation: gtPulseRing 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes gtPulseRing {
+  0% { transform: scale(0.9); opacity: 0.9; }
+  60% { transform: scale(1.45); opacity: 0; }
+  100% { transform: scale(0.9); opacity: 0; }
+}
+
+/* Stan: Alternatywna gałąź */
+.gt-tree-dot.is-alt {
+  background: #7c3aed;
+  border-color: #c4b5fd;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(124, 58, 237, 0.3);
+}
+
+.gt-tree-dot.is-alt:hover {
+  box-shadow: 0 0 12px rgba(124, 58, 237, 0.7);
+}
+
+/* Stan: Węzeł początkowy (jeśli istnieje) */
+.gt-tree-dot.is-origin {
+  background: #334155;
+  border-color: #64748b;
+  font-size: 12px;
+}
+
+/* Wskaźnik rozgałęzienia na węźle */
+.gt-fork-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gt-fork-amber, #f59e0b);
+  border: 1.5px solid #0f172a;
+  box-shadow: 0 0 4px rgba(245, 158, 11, 0.8);
+}
+
+/* Etykieta pod węzłem (15 znaków / własna nazwa) */
+.gt-node-label-wrap {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  justify-content: center;
+}
+
+.gt-node-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: max-content;
+  max-width: 108px;
+  padding: 3px 7px;
+  border-radius: 7px;
+  font-family: var(--gt-font);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: all 0.15s ease;
+  background: #1e2028;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #cbd5e1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+}
+
+.gt-theme-light .gt-node-label,
+body:not(.dark-theme):not(.theme-dark) .gt-node-label {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.gt-node-label.is-active {
+  background: #0f2922;
+  border-color: rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+}
+
+.gt-theme-light .gt-node-label.is-active,
+body:not(.dark-theme):not(.theme-dark) .gt-node-label.is-active {
+  background: #ecfdf5;
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #065f46;
+}
+
+.gt-node-label.is-current {
+  background: #064e3b;
+  border-color: #10b981;
+  color: #ecfdf5;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+}
+
+.gt-theme-light .gt-node-label.is-current,
+body:not(.dark-theme):not(.theme-dark) .gt-node-label.is-current {
+  background: #d1fae5;
+  border-color: #10b981;
+  color: #064e3b;
+  font-weight: 600;
+}
+
+.gt-node-label.is-alt {
+  background: #221b38;
+  border-color: rgba(139, 92, 246, 0.35);
+  color: #ddd6fe;
+}
+
+.gt-theme-light .gt-node-label.is-alt,
+body:not(.dark-theme):not(.theme-dark) .gt-node-label.is-alt {
+  background: #f5f3ff;
+  border-color: rgba(139, 92, 246, 0.38);
+  color: #5b21b6;
+}
+
+.gt-node-label.is-origin {
+  cursor: default;
+  opacity: 0.85;
+}
+
+.gt-node-label.is-custom::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #6366f1;
+  flex-shrink: 0;
+}
+
+.gt-node-label:not(.is-origin):hover {
+  border-color: #6366f1;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(99, 102, 241, 0.22);
+}
+
+.gt-node-label-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.gt-node-label-edit-icon {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.75;
+  flex-shrink: 0;
+}
+
+.gt-node-label:hover .gt-node-label-edit-icon {
+  display: inline-flex;
+}
+
+/* Edytor etykiety inline */
+.gt-node-label-editor {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 4px;
+  border-radius: 8px;
+  background: #0f172a;
+  border: 1.5px solid #6366f1;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  transform: var(--gt-tooltip-counter-scale, scale(1));
+  transform-origin: top center;
+  z-index: 200;
+}
+
+.gt-theme-light .gt-node-label-editor,
+body:not(.dark-theme):not(.theme-dark) .gt-node-label-editor {
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.22);
+}
+
+.gt-node-label-input {
+  width: 118px;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--gt-font);
+  font-size: 11px;
+  color: #f8fafc;
+  padding: 2px 4px;
+}
+
+.gt-theme-light .gt-node-label-input,
+body:not(.dark-theme):not(.theme-dark) .gt-node-label-input {
+  color: #0f172a;
+}
+
+.gt-label-edit-save,
+.gt-label-edit-cancel {
+  width: 19px;
+  height: 19px;
+  border: none;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.12s ease;
+}
+
+.gt-label-edit-save {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.gt-label-edit-save:hover {
+  background: #059669;
+}
+
+.gt-label-edit-cancel {
+  background: rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+}
+
+.gt-label-edit-cancel:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+}
+
+/* Tooltip po najechaniu na kropkę */
+.gt-tree-tooltip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 11px;
+  color: #f8fafc;
+  width: 222px;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 9999;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  font-family: var(--gt-font);
+  text-align: left;
+}
+
+.gt-tree-tooltip.tooltip-down {
+  bottom: auto;
+  top: calc(100% + 10px);
+}
+
+.gt-tree-tooltip.align-left {
+  left: -8px;
+  transform: none;
+}
+
+.gt-tree-tooltip.align-right {
+  left: auto;
+  right: -8px;
+  transform: none;
+}
+
+.gt-tree-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+
+.gt-tree-tooltip.tooltip-down::after {
+  top: auto;
+  bottom: 100%;
+  height: 14px;
+}
+
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-dot:hover ~ .gt-tree-tooltip,
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-tooltip:hover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(-2px) var(--gt-tooltip-counter-scale, scale(1));
+  transform-origin: bottom center;
+}
+
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-dot:hover ~ .gt-tree-tooltip.align-left,
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-tooltip.align-left:hover {
+  transform: translateY(-2px) var(--gt-tooltip-counter-scale, scale(1));
+  transform-origin: bottom left;
+}
+
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-dot:hover ~ .gt-tree-tooltip.align-right,
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-tooltip.align-right:hover {
+  transform: translateY(-2px) var(--gt-tooltip-counter-scale, scale(1));
+  transform-origin: bottom right;
+}
+
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-dot:hover ~ .gt-tree-tooltip.tooltip-down,
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-tooltip.tooltip-down:hover {
+  transform: translateX(-50%) translateY(2px) var(--gt-tooltip-counter-scale, scale(1));
+  transform-origin: top center;
+}
+
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-dot:hover ~ .gt-tree-tooltip.tooltip-down.align-left,
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-tooltip.tooltip-down.align-left:hover {
+  transform: translateY(2px) var(--gt-tooltip-counter-scale, scale(1));
+  transform-origin: top left;
+}
+
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-dot:hover ~ .gt-tree-tooltip.tooltip-down.align-right,
+.gt-tree-node-wrap:not(.is-editing) .gt-tree-tooltip.tooltip-down.align-right:hover {
+  transform: translateY(2px) var(--gt-tooltip-counter-scale, scale(1));
+  transform-origin: top right;
+}
+
+.gt-tooltip-custom-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 6px;
+  padding: 2px 7px;
+  margin-bottom: 6px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gt-tooltip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 5px;
+}
+
+.gt-tooltip-title {
+  font-weight: 700;
+  color: #93c5fd;
+  font-size: 11px;
+}
+
+.gt-tooltip-badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.gt-tooltip-badge.current {
+  background: rgba(16, 185, 129, 0.25);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.gt-tooltip-badge.active {
+  background: rgba(5, 150, 105, 0.25);
+  color: #a7f3d0;
+  border: 1px solid rgba(5, 150, 105, 0.4);
+}
+
+.gt-tooltip-badge.alt {
+  background: rgba(139, 92, 246, 0.25);
+  color: #c4b5fd;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+}
+
+.gt-tooltip-snippet {
+  color: #cbd5e1;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+
+.gt-tooltip-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 6px 0;
+}
+
+.gt-tooltip-branch-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--gt-gradient);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: var(--gt-font);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(78, 128, 238, 0.35);
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.gt-tooltip-branch-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(78, 128, 238, 0.55);
+  filter: brightness(1.08);
+}
+
+.gt-tooltip-branch-btn svg {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.gt-tooltip-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-family: var(--gt-font);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.gt-tooltip-edit-btn:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(129, 140, 248, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.gt-tooltip-footer {
+  font-size: 10px;
+  color: #94a3b8;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 4px;
+}
+
+/* Flash animacja przeskoku */
+@keyframes gtFlash {
+  0% { outline: 2px solid transparent; }
+  50% { outline: 3px solid #6366f1; background: rgba(99, 102, 241, 0.15); }
+  100% { outline: 2px solid transparent; }
+}
+
+.gt-highlight-flash {
+  animation: gtFlash 1.4s ease-out;
+  border-radius: 12px;
+}
