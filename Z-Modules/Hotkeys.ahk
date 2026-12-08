@@ -1230,67 +1230,91 @@ LaunchSymbolInput(page := 0) {
 ` & F2::WindowCycle.Cycle()                      
 
 ; ==============================================================================
-;           【鼠标侧键 (AppsKey / Menu) 智能长短按与组合键调度 (硬超时自愈 + 防止左键误抢占)】
+;           【鼠标侧键 (AppsKey / Menu) 智能长短按与组合键调度 (硬超时自愈 + 组合锁防误触)】
 ; ==============================================================================
 
-global g_AppsKeyComboUsed           := false
-global g_AppsKeyDownTick            := 0
-global g_AppsKeyLastUpTick          := 0
-global g_LastAppsKeyLButtonFireTick := 0
-global g_AppsKeyPassthrough         := false
+global g_AppsKeyComboUsed             := false
+global g_AppsKeyDownTick              := 0
+global g_AppsKeyLastUpTick            := 0
+global g_IsAppsKeyHeld                := false
+global g_IsAppsKeyTrailingGraceActive := false
+global g_AppsKeyTrailingGraceDeadline := 0
+global g_LastAppsKeyLButtonFireTick   := 0
+global g_LastAppsKeyComboFireTick     := 0
+global g_AppsKeyPassthrough           := false
 
 IsAppsKeySideButtonActive() {
-    global g_AppsKeyDownTick, g_AppsKeyComboUsed, APPSKEY_DEBOUNCE_MS, APPSKEY_MAX_HOLD_MS
-    if (g_AppsKeyDownTick <= 0)
+    global g_AppsKeyDownTick, g_AppsKeyComboUsed, g_IsAppsKeyHeld
+    global g_IsAppsKeyTrailingGraceActive, g_AppsKeyTrailingGraceDeadline
+    global g_AppsKeyPassthrough, APPSKEY_MAX_HOLD_MS
+
+    if (g_AppsKeyPassthrough)
+        return false
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P"))
         return false
 
     maxHoldMs := IsSet(APPSKEY_MAX_HOLD_MS) ? APPSKEY_MAX_HOLD_MS : 3500
-    ; 若物理状态已释放或超过单次最大按住上限，立即自愈复位锁，彻底杜绝普通单击左键被误劫持
-    if (!GetKeyState("AppsKey", "P") || (A_TickCount - g_AppsKeyDownTick > maxHoldMs)) {
-        g_AppsKeyDownTick  := 0
-        g_AppsKeyComboUsed := false
+    ; 若超过单次最大按住上限，立即自愈复位锁，彻底杜绝普通单击左键被误劫持
+    if (g_AppsKeyDownTick > 0 && (A_TickCount - g_AppsKeyDownTick > maxHoldMs)) {
+        g_IsAppsKeyHeld                := false
+        g_IsAppsKeyTrailingGraceActive := false
+        g_AppsKeyDownTick              := 0
+        g_AppsKeyComboUsed             := false
         if GetKeyState("AppsKey")
             SendEvent("{Blind}{AppsKey Up}")
         return false
     }
 
-    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P"))
-        return false
+    if (g_IsAppsKeyTrailingGraceActive) {
+        if (A_TickCount <= g_AppsKeyTrailingGraceDeadline)
+            return true
+        g_IsAppsKeyTrailingGraceActive := false
+    }
 
-    debounceMs := IsSet(APPSKEY_DEBOUNCE_MS) ? APPSKEY_DEBOUNCE_MS : 85
-    return (A_TickCount - g_AppsKeyDownTick >= debounceMs)
+    if (g_IsAppsKeyHeld && GetKeyState("AppsKey", "P"))
+        return true
+
+    if GetKeyState("AppsKey", "P")
+        return true
+
+    return false
 }
 
 #HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && IsAppsKeySideButtonActive()
 
 LButton:: {
-    global g_AppsKeyComboUsed, g_AppsKeyDownTick, g_LastAppsKeyLButtonFireTick
+    global g_AppsKeyComboUsed, g_AppsKeyDownTick, g_IsAppsKeyHeld, g_IsAppsKeyTrailingGraceActive
+    global g_LastAppsKeyLButtonFireTick, g_LastAppsKeyComboFireTick
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
     global APPSKEY_LBUTTON_HOLD_MS, APPSKEY_COMBO_COOLDOWN_MS, APPSKEY_LBUTTON_MIN_CLICK_MS, APPSKEY_MAX_HOLD_MS
 
     lbtnDownTick := A_TickCount
     maxHoldMs    := IsSet(APPSKEY_MAX_HOLD_MS) ? APPSKEY_MAX_HOLD_MS : 3500
 
-    ; 二次校验侧键状态，超时则立刻清理并透传原生左键
-    if (!GetKeyState("AppsKey", "P") || g_AppsKeyDownTick <= 0 || (lbtnDownTick - g_AppsKeyDownTick > maxHoldMs)) {
+    ; 二次校验侧键状态，仅在非宽容期且侧键已超时卡死时才清理并透传原生左键
+    if (!g_IsAppsKeyTrailingGraceActive && !GetKeyState("AppsKey", "P") && GetKeyState("AppsKey") && (g_AppsKeyDownTick > 0) && (lbtnDownTick - g_AppsKeyDownTick >= maxHoldMs)) {
+        g_IsAppsKeyHeld    := false
         g_AppsKeyDownTick  := 0
         g_AppsKeyComboUsed := false
-        if GetKeyState("AppsKey")
-            SendEvent("{Blind}{AppsKey Up}")
+        SendEvent("{Blind}{AppsKey Up}")
         SendEvent("{Blind}{LButton Down}")
         KeyWait("LButton", "T10.0")
         SendEvent("{Blind}{LButton Up}")
         return
     }
 
-    g_AppsKeyComboUsed := true
+    ; 立即锁定组合意图并刷新触发时间戳，彻底阻断后续任何路径误判为单独短按打开桌面
+    g_AppsKeyComboUsed         := true
+    g_LastAppsKeyComboFireTick := lbtnDownTick
 
     holdMs     := IsSet(APPSKEY_LBUTTON_HOLD_MS) ? APPSKEY_LBUTTON_HOLD_MS : 260
-    cooldownMs := IsSet(APPSKEY_COMBO_COOLDOWN_MS) ? APPSKEY_COMBO_COOLDOWN_MS : 220
+    cooldownMs := IsSet(APPSKEY_COMBO_COOLDOWN_MS) ? APPSKEY_COMBO_COOLDOWN_MS : 450
     minClickMs := IsSet(APPSKEY_LBUTTON_MIN_CLICK_MS) ? APPSKEY_LBUTTON_MIN_CLICK_MS : 20
 
     if (g_LastAppsKeyLButtonFireTick > 0 && (A_TickCount - g_LastAppsKeyLButtonFireTick < cooldownMs)) {
         KeyWait("LButton", "T0.5")
+        g_LastAppsKeyComboFireTick := A_TickCount
         return
     }
 
@@ -1298,32 +1322,38 @@ LButton:: {
     lbtnDuration := A_TickCount - lbtnDownTick
 
     if (!isShortClick) {
+        g_LastAppsKeyComboFireTick := A_TickCount
         RadialCluster.HideAll()
         WindowListManager.Show()
         KeyWait("LButton", "T10.0")
+        g_LastAppsKeyComboFireTick := A_TickCount
     } else {
         if (lbtnDuration < minClickMs)
             return
 
-        if (g_LastAppsKeyLButtonFireTick > 0 && (A_TickCount - g_LastAppsKeyLButtonFireTick < cooldownMs))
+        nowTick := A_TickCount
+        if (g_LastAppsKeyLButtonFireTick > 0 && (nowTick - g_LastAppsKeyLButtonFireTick < cooldownMs))
             return
 
-        g_LastAppsKeyLButtonFireTick := A_TickCount
+        g_LastAppsKeyLButtonFireTick := nowTick
+        g_LastAppsKeyComboFireTick   := nowTick
         CycleOrMinimizeWindowUnderMouse()
     }
 }
 
 RButton:: {
     global g_AppsKeyComboUsed := true
+    global g_LastAppsKeyComboFireTick := A_TickCount
     WindowCycle.CloseWindowUnderMouse()
 }
 
 #HotIf
 
 *AppsKey Up:: {
-    global g_AppsKeyDownTick, g_AppsKeyLastUpTick, g_AppsKeyPassthrough, g_AppsKeyComboUsed
-    g_AppsKeyDownTick   := 0
-    g_AppsKeyComboUsed  := false
+    global g_IsAppsKeyHeld, g_AppsKeyLastUpTick, g_AppsKeyPassthrough
+    ; 注意：1) 严禁加 ~ 前缀，必须拦截 AppsKey Up 防止 Windows 弹出右键上下文菜单 (Menu)
+    ;       2) 严禁在此处清零 g_AppsKeyComboUsed 或 g_AppsKeyDownTick，避免破坏组合键判定
+    g_IsAppsKeyHeld     := false
     g_AppsKeyLastUpTick := A_TickCount
     if (g_AppsKeyPassthrough) {
         g_AppsKeyPassthrough := false
@@ -1370,23 +1400,12 @@ $*AppsKey::HandleAppsKey()
 
 HandleAppsKey(*) {
     global g_AppsKeyComboUsed, g_AppsKeyDownTick, g_AppsKeyLastUpTick, g_AppsKeyPassthrough
-    global APPSKEY_SHORT_PRESS_MS, APPSKEY_DEBOUNCE_MS, APPSKEY_RELEASE_COOLDOWN_MS, APPSKEY_MAX_HOLD_MS, g_IsScriptPaused
-    static isAppsKeyHeld     := false
-    static appsHoldStartTick := 0
-
-    maxHoldMs := IsSet(APPSKEY_MAX_HOLD_MS) ? APPSKEY_MAX_HOLD_MS : 3500
-
-    ; 若上次按下因系统焦点切换丢失 Up 事件，超时后主动解除挂起锁
-    if (isAppsKeyHeld) {
-        if (appsHoldStartTick > 0 && (A_TickCount - appsHoldStartTick > maxHoldMs)) {
-            isAppsKeyHeld       := false
-            g_AppsKeyDownTick   := 0
-            g_AppsKeyComboUsed  := false
-            g_AppsKeyLastUpTick := A_TickCount
-        } else {
-            return
-        }
-    }
+    global g_IsAppsKeyHeld, g_IsAppsKeyTrailingGraceActive, g_AppsKeyTrailingGraceDeadline
+    global g_LastAppsKeyLButtonFireTick, g_LastAppsKeyComboFireTick
+    global g_DragStartTime, g_LastLButtonUpTime
+    global APPSKEY_SHORT_PRESS_MS, APPSKEY_DEBOUNCE_MS, APPSKEY_RELEASE_COOLDOWN_MS, APPSKEY_COMBO_COOLDOWN_MS, APPSKEY_TRAILING_GRACE_MS, APPSKEY_MAX_HOLD_MS
+    global g_IsScriptPaused
+    static isAppsKeyHeld := false
 
     if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
         g_AppsKeyPassthrough := true
@@ -1400,42 +1419,77 @@ HandleAppsKey(*) {
         return
     }
 
-    releaseCooldownMs := IsSet(APPSKEY_RELEASE_COOLDOWN_MS) ? APPSKEY_RELEASE_COOLDOWN_MS : 140
-    debounceMs        := IsSet(APPSKEY_DEBOUNCE_MS) ? APPSKEY_DEBOUNCE_MS : 85
-    shortMs           := IsSet(APPSKEY_SHORT_PRESS_MS) ? APPSKEY_SHORT_PRESS_MS : 250
+    maxHoldMs := IsSet(APPSKEY_MAX_HOLD_MS) ? APPSKEY_MAX_HOLD_MS : 3500
+    ; 若上次按下因系统焦点切换丢失 Up 事件，超时后主动解除挂起锁
+    if (isAppsKeyHeld) {
+        if (g_AppsKeyDownTick > 0 && (A_TickCount - g_AppsKeyDownTick > maxHoldMs)) {
+            isAppsKeyHeld   := false
+            g_IsAppsKeyHeld := false
+        } else {
+            return
+        }
+    }
 
-    if (g_AppsKeyLastUpTick > 0 && (A_TickCount - g_AppsKeyLastUpTick < releaseCooldownMs)) {
+    nowTick           := A_TickCount
+    releaseCooldownMs := IsSet(APPSKEY_RELEASE_COOLDOWN_MS) ? APPSKEY_RELEASE_COOLDOWN_MS : 140
+    comboCooldownMs   := IsSet(APPSKEY_COMBO_COOLDOWN_MS)   ? APPSKEY_COMBO_COOLDOWN_MS   : 450
+    debounceMs        := IsSet(APPSKEY_DEBOUNCE_MS)         ? APPSKEY_DEBOUNCE_MS         : 45
+    shortMs           := IsSet(APPSKEY_SHORT_PRESS_MS)      ? APPSKEY_SHORT_PRESS_MS      : 250
+    trailingGraceMs   := IsSet(APPSKEY_TRAILING_GRACE_MS)   ? APPSKEY_TRAILING_GRACE_MS   : 60
+
+    ; 1. 松开回弹屏蔽冷却期：防止侧键松开瞬间微动机械回弹二次触发短按打开桌面
+    if (g_AppsKeyLastUpTick > 0 && (nowTick - g_AppsKeyLastUpTick < releaseCooldownMs)) {
         return
     }
 
-    downTick             := A_TickCount
-    isAppsKeyHeld        := true
-    appsHoldStartTick    := downTick
-    g_AppsKeyPassthrough := false
-    g_AppsKeyComboUsed   := false
-    g_AppsKeyDownTick    := 0
+    isAppsKeyHeld                  := true
+    g_IsAppsKeyHeld                := true
+    g_IsAppsKeyTrailingGraceActive := false
+    g_AppsKeyTrailingGraceDeadline := 0
+    g_AppsKeyPassthrough           := false
+    g_AppsKeyComboUsed             := false
+    g_AppsKeyDownTick              := nowTick
+
+    ; 2. 并发/抢跑左键容错：若左键/右键已先于侧键按下或刚释放，直接标记为组合意图，杜绝误蹭侧键打开桌面
+    if (GetKeyState("LButton", "P") || GetKeyState("RButton", "P")
+     || (IsSet(g_DragStartTime) && g_DragStartTime > 0 && (nowTick - g_DragStartTime <= 120))
+     || (IsSet(g_LastLButtonUpTime) && g_LastLButtonUpTime > 0 && (nowTick - g_LastLButtonUpTime <= 100))) {
+        g_AppsKeyComboUsed := true
+    }
+
+    ; 3. 刚触发侧键组合操作后的冷却期内，禁止单独触发打开桌面
+    if ((g_LastAppsKeyComboFireTick > 0 && (nowTick - g_LastAppsKeyComboFireTick < comboCooldownMs))
+     || (g_LastAppsKeyLButtonFireTick > 0 && (nowTick - g_LastAppsKeyLButtonFireTick < comboCooldownMs))) {
+        g_AppsKeyComboUsed := true
+    }
 
     try {
-        ; 硬件消抖窗口 (85ms)：过滤点击左键时大拇指轻微误蹭侧键的瞬时脉冲
-        if KeyWait("AppsKey", "T" . (debounceMs / 1000.0)) {
-            g_AppsKeyDownTick   := 0
-            g_AppsKeyLastUpTick := A_TickCount
-            return
-        }
+        if KeyWait("AppsKey", "T" . (shortMs / 1000.0)) {
+            holdDuration := A_TickCount - nowTick
 
-        ; 若在消抖期内左键已被按下，判定为普通左键操作误蹭侧键，放弃拦截
-        if GetKeyState("LButton", "P") {
-            g_AppsKeyDownTick := 0
-            KeyWait("AppsKey", "T" . (maxHoldMs / 1000.0))
-            return
-        }
+            ; 4. 硬件按下消抖：低于阈值 (45ms) 的瞬时毛刺脉冲视为误蹭抖动忽略
+            if (!g_AppsKeyComboUsed && holdDuration >= debounceMs) {
+                ; 5. 松开后组合键宽容窗口：兼容快速连按时侧键先于左/右键几毫秒松开的时序竞态
+                if (trailingGraceMs > 0) {
+                    g_IsAppsKeyTrailingGraceActive := true
+                    g_AppsKeyTrailingGraceDeadline := A_TickCount + trailingGraceMs
+                    while (A_TickCount < g_AppsKeyTrailingGraceDeadline) {
+                        if (g_AppsKeyComboUsed || GetKeyState("LButton", "P") || GetKeyState("RButton", "P") || GetKeyState("AppsKey", "P")) {
+                            g_AppsKeyComboUsed := true
+                            break
+                        }
+                        Sleep(10)
+                    }
+                    g_IsAppsKeyTrailingGraceActive := false
+                    g_AppsKeyTrailingGraceDeadline := 0
+                }
 
-        g_AppsKeyDownTick := downTick
-
-        remainingShortMs := Max(20, shortMs - debounceMs)
-        if KeyWait("AppsKey", "T" . (remainingShortMs / 1000.0)) {
-            if (!g_AppsKeyComboUsed) {
-                OpenDesktopFolderTop()
+                ; 最终双重门控校验：无组合操作且未处于组合冷却期才执行打开桌面
+                if (!g_AppsKeyComboUsed
+                 && (g_LastAppsKeyComboFireTick == 0 || (A_TickCount - g_LastAppsKeyComboFireTick >= comboCooldownMs))
+                 && (g_LastAppsKeyLButtonFireTick == 0 || (A_TickCount - g_LastAppsKeyLButtonFireTick >= comboCooldownMs))) {
+                    OpenDesktopFolderTop()
+                }
             }
         } else {
             ; 带硬超时上限等待松开，彻底杜绝无限挂起
@@ -1443,11 +1497,13 @@ HandleAppsKey(*) {
             KeyWait("AppsKey", "T" . (remainingMaxMs / 1000.0))
         }
     } finally {
-        isAppsKeyHeld       := false
-        appsHoldStartTick   := 0
-        g_AppsKeyDownTick   := 0
-        g_AppsKeyComboUsed  := false
-        g_AppsKeyLastUpTick := A_TickCount
+        isAppsKeyHeld                  := false
+        g_IsAppsKeyHeld                := false
+        g_IsAppsKeyTrailingGraceActive := false
+        g_AppsKeyTrailingGraceDeadline := 0
+        g_AppsKeyDownTick              := 0
+        g_AppsKeyComboUsed             := false
+        g_AppsKeyLastUpTick            := A_TickCount
     }
 }
 
@@ -1996,12 +2052,15 @@ AutoReloadPythonScript(activeTitle) {
             SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`nGoogle Lens 后台服务已自动热重载完成。", -2500)
         } else if (pyFileName = "translator-en.py") {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            Sleep(250)
             SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`n英英词典服务后台已自动热重载完成。", -2500)
         } else if (pyFileName = "translator-cn.py") {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            Sleep(250)
             SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`n中英翻译服务后台已自动热重载完成。", -2500)
         } else if (pyFileName = "replace.py") {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
+            Sleep(250)
             SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`n划词替换翻译服务已自动热重载完成。", -2500)
         } else {
             reloaded := RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir, false)
