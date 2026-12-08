@@ -1,11 +1,44 @@
 ﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\ClipboardWatcher.ahk
-; 说明: 剪贴板变化监听引擎与鼠标划词拖拽智能几何感知 (极速无等待非阻塞版)
+; 说明: 剪贴板变化监听引擎与鼠标划词拖拽智能几何感知 (防重入互斥与侧键/方向键隔离版)
 ; ==============================================================================
 
 class ClipboardWatcher {
     static suppressAutoImageUntil := 0
+    static isCopying              := false
+    static copyLockTick           := 0
+
+    ; --- 剪贴板读写原子互斥锁（带 1000ms 自动超时自愈，防止中断重入清空剪贴板） ---
+    static AcquireCopyLock() {
+        if (this.isCopying && (A_TickCount - this.copyLockTick < 1000))
+            return false
+        this.isCopying    := true
+        this.copyLockTick := A_TickCount
+        return true
+    }
+
+    static ReleaseCopyLock() {
+        this.isCopying    := false
+        this.copyLockTick := 0
+    }
+
+    ; --- 判断当前是否处于侧键/方向键/修饰键组合状态（避免划词监听器抢占或注入 ^c） ---
+    static IsComboModifierHeld() {
+        return GetKeyState("AppsKey", "P")
+            || GetKeyState("Home", "P")
+            || GetKeyState("Left", "P")
+            || GetKeyState("Right", "P")
+            || GetKeyState("Up", "P")
+            || GetKeyState("Down", "P")
+            || GetKeyState("Shift", "P")
+            || GetKeyState("Ctrl", "P")
+            || GetKeyState("Alt", "P")
+            || GetKeyState("LWin", "P")
+            || GetKeyState("RWin", "P")
+            || GetKeyState("F2", "P")
+            || GetKeyState("``", "P")
+    }
 
     ; --- 抑制被动剪贴板图片嗅探（防止主动操作或回写旧剪贴板时误触局部模式） ---
     static SuppressAutoImage(durationMs := 1000) {
@@ -175,59 +208,68 @@ class ClipboardWatcher {
         global g_LastCopiedText, g_IsTextReady, g_IsImageReady, g_SavedImageClip, g_LastImageCopyTime
         global g_PriorClipboardAll, g_PriorClipboardText, g_LastActiveTargetWin
         
-        this.SuppressAutoImage(1000)
+        if !this.AcquireCopyLock() {
+            RadialCluster.ShowAll(4000)
+            return
+        }
 
-        g_LastActiveTargetWin := WinExist("A")
-        g_PriorClipboardText  := SysUtils.SafeGetClipboard()
-        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
-        oldClip := SysUtils.SafeGetClipboardAll()
-        SysUtils.SafeSetClipboard("")
-        
-        SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
-        Sleep(15)
-        SendEvent(keysToSend)
-        Sleep(15)
-        SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
-        
-        ; 极速阈值：有选中词时 15~25ms 立即放行；未选词时最多等待 80ms 绝不盲等 300ms
-        if ClipWait(0.08, 1) {
-            if (DllCall("IsClipboardFormatAvailable", "UInt", 2) 
-             || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
-             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
-                g_LastImageCopyTime := A_TickCount
-                g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
-                g_LastCopiedText    := ""
-                g_IsImageReady      := true
-                g_IsTextReady       := false
-            } else if (DllCall("IsClipboardFormatAvailable", "UInt", 15)) {
-                trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
-                if (trimmedFiles != "") {
+        try {
+            this.SuppressAutoImage(1000)
+
+            g_LastActiveTargetWin := WinExist("A")
+            g_PriorClipboardText  := SysUtils.SafeGetClipboard()
+            g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+            oldClip := g_PriorClipboardAll
+            SysUtils.SafeSetClipboard("")
+            
+            SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
+            Sleep(15)
+            SendEvent(keysToSend)
+            Sleep(15)
+            SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
+            
+            ; 极速阈值：有选中词时 15~25ms 立即放行；未选词时最多等待 80ms 绝不盲等 300ms
+            if ClipWait(0.08, 1) {
+                if (DllCall("IsClipboardFormatAvailable", "UInt", 2) 
+                 || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
+                 || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
                     g_LastImageCopyTime := A_TickCount
                     g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
-                    g_LastCopiedText    := trimmedFiles
-                    g_IsTextReady       := true
+                    g_LastCopiedText    := ""
                     g_IsImageReady      := true
+                    g_IsTextReady       := false
+                } else if (DllCall("IsClipboardFormatAvailable", "UInt", 15)) {
+                    trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+                    if (trimmedFiles != "") {
+                        g_LastImageCopyTime := A_TickCount
+                        g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
+                        g_LastCopiedText    := trimmedFiles
+                        g_IsTextReady       := true
+                        g_IsImageReady      := true
+                    } else {
+                        this.RestorePriorClipboard(oldClip)
+                    }
                 } else {
-                    this.RestorePriorClipboard(oldClip)
+                    trimmedText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+                    if (trimmedText != "") {
+                        g_LastCopiedText := trimmedText
+                        g_IsTextReady    := true
+                        g_IsImageReady   := false
+                    } else {
+                        ; VS Code 等编辑器无选区时按 ^c 会写入纯换行(\r\n)，立即还原原剪贴板
+                        this.RestorePriorClipboard(oldClip)
+                    }
                 }
             } else {
-                trimmedText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
-                if (trimmedText != "") {
-                    g_LastCopiedText := trimmedText
-                    g_IsTextReady    := true
-                    g_IsImageReady   := false
-                } else {
-                    ; 关键修复：VS Code 等编辑器无选区时按 ^c 会写入纯换行(\r\n)，必须立即还原原剪贴板
-                    this.RestorePriorClipboard(oldClip)
-                }
+                this.RestorePriorClipboard(oldClip)
             }
-        } else {
-            this.RestorePriorClipboard(oldClip)
+            
+            ; 主动呼出始终展示完整面板
+            RadialCluster.ShowAll(4000)
+            SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
+        } finally {
+            this.ReleaseCopyLock()
         }
-        
-        ; 主动呼出始终展示完整面板
-        RadialCluster.ShowAll(4000)
-        SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
     }
 }
 
@@ -238,6 +280,18 @@ class ClipboardWatcher {
 ~LButton:: {
     global g_DragStartX, g_DragStartY, g_DragStartTime, g_DragStartWin
     global g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
+    global g_IsScriptPaused
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused || RadialCluster.isDragging) {
+        g_DragStartTime := 0
+        return
+    }
+
+    ; 侧键 / 方向键 / 修饰键组合期间不记录普通划词起点，避免污染状态或误判
+    if ClipboardWatcher.IsComboModifierHeld() {
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
     
     oldCoord := A_CoordModeMouse
     CoordMode("Mouse", "Screen")
@@ -256,13 +310,21 @@ class ClipboardWatcher {
     global g_LastCopiedText, g_ClipLastChangeTime, g_IsTextReady
     global g_PriorClipboardAll, g_PriorClipboardText, g_LastActiveTargetWin
     global g_LastLButtonUpTime, g_LastLButtonHoldDuration
+    global g_IsScriptPaused
     releaseTime := A_TickCount
 
-    ; 实时记录左键松开时间与长按时长
-    g_LastLButtonUpTime := releaseTime
-    g_LastLButtonHoldDuration := (g_DragStartTime > 0) ? (releaseTime - g_DragStartTime) : 0
+    ; 立即消费并清零起点快照，防止任何早退路径残留旧坐标污染后续单击
+    startX   := g_DragStartX
+    startY   := g_DragStartY
+    startT   := g_DragStartTime
+    startWin := g_DragStartWin
+    g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
 
-    if (g_DragStartTime == 0)
+    ; 实时记录左键松开时间与长按时长
+    g_LastLButtonUpTime       := releaseTime
+    g_LastLButtonHoldDuration := (startT > 0) ? (releaseTime - startT) : 0
+
+    if (startT == 0 || g_IsScriptPaused || A_IsSuspended || A_IsPaused || RadialCluster.isDragging)
         return
 
     if WinActive("ahk_class Windows.UI.Core.CoreWindow") 
@@ -271,20 +333,19 @@ class ClipboardWatcher {
         return
     }
 
-    curDpi := SysUtils.GetMonitorDpi(g_DragStartX, g_DragStartY)
-    DPIScale := curDpi / 96.0 
-
-    if (A_Cursor = "Cross") || GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") 
-    || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P") {
+    if (A_Cursor = "Cross") || ClipboardWatcher.IsComboModifierHeld() {
         return
     }
+
+    curDpi := SysUtils.GetMonitorDpi(startX, startY)
+    DPIScale := curDpi / 96.0 
 
     oldCoord := A_CoordModeMouse
     CoordMode("Mouse", "Screen")
     MouseGetPos(&endX, &endY, &endWin)
     CoordMode("Mouse", oldCoord)
 
-    if (!g_DragStartWin || g_DragStartWin != endWin)
+    if (!startWin || startWin != endWin)
         return
 
     try {
@@ -292,7 +353,7 @@ class ClipboardWatcher {
             return
     }
 
-    dragTime := A_TickCount - g_DragStartTime
+    dragTime := releaseTime - startT
     if (dragTime < MIN_DRAG_TIME_MS || dragTime > MAX_DRAG_TIME_MS)
         return
 
@@ -308,11 +369,11 @@ class ClipboardWatcher {
 
     try {
         WinGetPos(&winX, &winY,,, endWin)
-        relStartX := g_DragStartX - winX
-        relStartY := g_DragStartY - winY
+        relStartX := startX - winX
+        relStartY := startY - winY
     } catch {
-        relStartX := g_DragStartX
-        relStartY := g_DragStartY
+        relStartX := startX
+        relStartY := startY
     }
 
     if (WinActive("ahk_exe chrome.exe") || WinActive("ahk_exe msedge.exe")) { 
@@ -323,8 +384,8 @@ class ClipboardWatcher {
         return
     }
 
-    deltaX := Abs(endX - g_DragStartX)
-    deltaY := Abs(endY - g_DragStartY)
+    deltaX := Abs(endX - startX)
+    deltaY := Abs(endY - startY)
 
     if (deltaX > MIN_DRAG_X || deltaY > MIN_DRAG_Y) {
         isBusy := false
@@ -335,55 +396,62 @@ class ClipboardWatcher {
                 break
             }
         }
-        if (isBusy || GetKeyState("Backspace", "P") || GetKeyState("Delete", "P") || GetKeyState("v", "P"))
+        if (isBusy || ClipboardWatcher.IsComboModifierHeld() || GetKeyState("Backspace", "P") || GetKeyState("Delete", "P") || GetKeyState("v", "P"))
             return
 
-        priorText := SysUtils.SafeGetClipboard()
-        
-        g_LastActiveTargetWin := endWin
-        g_PriorClipboardText  := priorText
-        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
-        oldClip := SysUtils.SafeGetClipboardAll()
-        ClipboardWatcher.SuppressAutoImage(1000)
-        SysUtils.SafeSetClipboard("")
+        if !ClipboardWatcher.AcquireCopyLock()
+            return
 
-        if (isTerminal && (WinActive("ahk_exe WindowsTerminal.exe") || WinActive("ahk_exe wt.exe") || WinActive("ahk_class CASCADIA_HOSTING_WINDOW_CLASS"))) {
-            Send("^+c")
-        } else {
-            Send("^c")
-        }
+        try {
+            priorText := SysUtils.SafeGetClipboard()
+            
+            g_LastActiveTargetWin := endWin
+            g_PriorClipboardText  := priorText
+            g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+            oldClip := g_PriorClipboardAll
+            ClipboardWatcher.SuppressAutoImage(1000)
+            SysUtils.SafeSetClipboard("")
 
-        if ClipWait(0.12, 1) {
-            if DllCall("IsClipboardFormatAvailable", "UInt", 15)
-            || DllCall("IsClipboardFormatAvailable", "UInt", 2) 
-            || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
-            || DllCall("IsClipboardFormatAvailable", "UInt", 17) {
-                ClipboardWatcher.RestorePriorClipboard(oldClip)
-                return
+            if (isTerminal && (WinActive("ahk_exe WindowsTerminal.exe") || WinActive("ahk_exe wt.exe") || WinActive("ahk_class CASCADIA_HOSTING_WINDOW_CLASS"))) {
+                Send("^+c")
+            } else {
+                Send("^c")
             }
 
-            clipContent := SysUtils.SafeGetClipboard()
-            trimmedText := Trim(clipContent, " `t`r`n")
-            if (trimmedText == "") {
-                ClipboardWatcher.RestorePriorClipboard(oldClip)
-                return
-            }
+            if ClipWait(0.12, 1) {
+                if DllCall("IsClipboardFormatAvailable", "UInt", 15)
+                || DllCall("IsClipboardFormatAvailable", "UInt", 2) 
+                || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
+                || DllCall("IsClipboardFormatAvailable", "UInt", 17) {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    return
+                }
 
-            if (deltaY < 25 && (InStr(clipContent, "`n") || InStr(clipContent, "`r"))) {
-                ClipboardWatcher.RestorePriorClipboard(oldClip)
-                return
-            }
+                clipContent := SysUtils.SafeGetClipboard()
+                trimmedText := Trim(clipContent, " `t`r`n")
+                if (trimmedText == "") {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    return
+                }
 
-            if (trimmedText != priorText) {
-                g_LastCopiedText := trimmedText
-                g_IsTextReady    := true
-                ; 固定状态下划词复制仅更新剪贴板文本，不移动固定面板位置
-                RadialCluster.ShowAll(2500, false)
+                if (deltaY < 25 && (InStr(clipContent, "`n") || InStr(clipContent, "`r"))) {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    return
+                }
+
+                if (trimmedText != priorText) {
+                    g_LastCopiedText := trimmedText
+                    g_IsTextReady    := true
+                    ; 固定状态下划词复制仅更新剪贴板文本，不移动固定面板位置
+                    RadialCluster.ShowAll(2500, false)
+                } else {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                }
             } else {
                 ClipboardWatcher.RestorePriorClipboard(oldClip)
             }
-        } else {
-            ClipboardWatcher.RestorePriorClipboard(oldClip)
+        } finally {
+            ClipboardWatcher.ReleaseCopyLock()
         }
     }
 }

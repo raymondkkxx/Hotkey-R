@@ -77,24 +77,27 @@ SetTimer(TrackActiveMarkText, 300)
 ; 7. 动态读取并挂载所有 Chrome PWA 应用快捷键
 PWAManager.Init()
 
-; 8. 确保 Google Lens 本地 HTTP 调度服务常驻运行 (127.0.0.1:15056)
+; 8. 静默预热独立通知中心微服务 (127.0.0.1:15057，消除首次弹窗阻塞)
+SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -300)
+
+; 9. 确保 Google Lens 本地 HTTP 调度服务常驻运行 (127.0.0.1:15056)
 EnsureLensServerRunning()
 
-; 9. 挂载 Google Lens 任务栏托盘左键点击触发监听器 (等同于长按 F8 批量归档)
+; 10. 挂载 Google Lens 任务栏托盘左键点击触发监听器 (等同于长按 F8 批量归档)
 InitGoogleLensTrayListener()
 
-; 10. 静默预热桌面窗口列表管理器服务 (127.0.0.1:15058)
+; 11. 静默预热桌面窗口列表管理器服务 (127.0.0.1:15058)
 SetTimer(() => WindowListManager.EnsureServerRunning(), -800)
 
-; 11. 初始化独立提示词管理器消息监听并静默预热本地服务 (127.0.0.1:15059)
+; 12. 初始化独立提示词管理器消息监听并静默预热本地服务 (127.0.0.1:15059)
 PromptManager.Init()
 SetTimer(() => PromptManager.EnsureServerRunning(), -950)
 
-; 12. 初始化固定置顶悬浮图标窗口消息监听并静默预热本地服务 (127.0.0.1:15060)
+; 13. 初始化固定置顶悬浮图标窗口消息监听并静默预热本地服务 (127.0.0.1:15060)
 PinnedClusterManager.Init()
 SetTimer(() => PinnedClusterManager.EnsureServerRunning(), -1050)
 
-; 13. 脚本平滑热重载巡检与反馈浮窗
+; 14. 脚本平滑热重载巡检与反馈浮窗
 if FileExist(PATH_ReloadFlag) {
     try FileDelete(PATH_ReloadFlag)
     SetTimer(() => SysUtils.ShowReloadSuccessGui(), -150)

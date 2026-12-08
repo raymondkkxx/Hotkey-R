@@ -1,12 +1,13 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Lib\SysUtils.ahk
-; 说明: 系统级辅助工具集合 (DPI感测、安全锚点、防死锁剪贴板、置顶、输入法切换、通知服务)
+; 说明: 系统级辅助工具集合 (DPI感测、安全锚点、防死锁剪贴板、置顶、输入法切换、非阻塞通知服务)
 ; ==============================================================================
 
 class SysUtils {
-    static fallbackToastGui := ""
-    static nextTipOverride  := ""
+    static fallbackToastGui     := ""
+    static nextTipOverride      := ""
+    static lastServerLaunchTick := 0
 
     ; --- 设定下一次 ShowTip 的单次覆写参数 (用于短时状态提示与跟随鼠标展示) ---
     static SetNextTipOverride(durationMs, followMouse := true, validWindowMs := 1500) {
@@ -790,11 +791,12 @@ class SysUtils {
         ; 未传入单条定制参数时，100% 沿用原始默认通知载荷与行为
         if !IsObject(options) {
             payload := '{"text": "' . safeText . '", "duration": ' . dur . ', "type": "info"}'
-            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 120)
+            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
             if (res != "" && InStr(res, "OK"))
                 return
 
-            this.EnsureNotificationServerRunning()
+            ; 异步自愈通知微服务，严禁在热键钩子线程中同步 Sleep 阻塞
+            SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -1)
             ToolTip(text)
             SetTimer(() => ToolTip(), -dur)
             return
@@ -892,11 +894,11 @@ class SysUtils {
 
         payload .= '}'
 
-        res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 120)
+        res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
         if (res != "" && InStr(res, "OK"))
             return
 
-        this.EnsureNotificationServerRunning()
+        SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -1)
         this.ShowFallbackToast(text, dur, options)
     }
 
@@ -1007,10 +1009,10 @@ class SysUtils {
         global PORT_Notification
         this.HideFallbackToast()
         port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
-        HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide_toast", "{}", false, 100)
+        HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide_toast", "{}", false, 80)
     }
 
-    ; --- 独立通知服务运行状态自检与唤醒 (127.0.0.1:15057) ---
+    ; --- 独立通知服务运行状态自检与非阻塞唤醒 (127.0.0.1:15057) ---
     static EnsureNotificationServerRunning() {
         global PORT_Notification, APP_NotificationServerPy
         port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
@@ -1018,22 +1020,25 @@ class SysUtils {
         try {
             http := ComObject("WinHttp.WinHttpRequest.5.1")
             http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
-            http.SetTimeouts(60, 60, 60, 100)
+            http.SetTimeouts(50, 50, 50, 80)
             http.Send()
             if (http.Status == 200)
                 return true
         }
 
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < 3000))
+            return false
+
         serverScript := IsSet(APP_NotificationServerPy) ? APP_NotificationServerPy : (A_ScriptDir "\Z-Modules\notification_server.py")
         if !FileExist(serverScript)
             return false
 
+        this.lastServerLaunchTick := A_TickCount
         SplitPath(serverScript,, &workDir)
         pywExe := this.ResolveValidPythonw(workDir)
 
         try {
             Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
-            Sleep(250)
         }
         return true
     }

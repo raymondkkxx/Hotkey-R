@@ -1,7 +1,7 @@
 ﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\Hotkeys.ahk
-; 说明: 全局功能键映射、多击与长按调度、极速单画布右键长按与 Python/AHK 双热重载引擎
+; 说明: 全局功能键映射、多击与长按调度、防卡死侧键/方向键状态机与 Python/AHK 双热重载引擎
 ; ==============================================================================
 
 ; ==============================================================================
@@ -27,7 +27,7 @@ HandleF1Key(*) {
         } else {
             ; 长按 F1：全选再复制，并展示悬浮面板
             SelectAllCopyAndShowIcons()
-            KeyWait("F1")
+            KeyWait("F1", "T3.0")
         }
     } finally {
         isF1Held := false
@@ -37,6 +37,14 @@ HandleF1Key(*) {
 ; ==============================================================================
 ;            【桌面全量分屏与槽位定向移动 (F2 组合键生态 & Windows Zoom)】
 ; ==============================================================================
+
+global g_ArrowPostMoveSuppressUntil := 0
+
+MarkArrowPostMoveSuppress() {
+    global g_ArrowPostMoveSuppressUntil, ARROW_POST_MOVE_SUPPRESS_MS
+    suppressMs := IsSet(ARROW_POST_MOVE_SUPPRESS_MS) ? ARROW_POST_MOVE_SUPPRESS_MS : 220
+    g_ArrowPostMoveSuppressUntil := A_TickCount + suppressMs
+}
 
 #z::WindowTileManager.ToggleWindowsZoom()
 ~#Tab::WindowTileManager.NotifyTaskView()
@@ -48,10 +56,22 @@ F2 & 4::WindowTileManager.Tile(4)
 F2 & 5::WindowTileManager.StackFive()
 F2 & 6::WindowTileManager.Tile(6)
 
-F2 & Left::WindowTileManager.MoveActiveWindow("Left")
-F2 & Right::WindowTileManager.MoveActiveWindow("Right")
-F2 & Up::WindowTileManager.MoveActiveWindow("Up")
-F2 & Down::WindowTileManager.MoveActiveWindow("Down")
+F2 & Left:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Left")
+}
+F2 & Right:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Right")
+}
+F2 & Up:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Up")
+}
+F2 & Down:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Down")
+}
 
 F2 & LButton::WindowTileManager.TogglePinHoverWindow()
 F2 & RButton::WindowTileManager.EvacuateUnderPinnedWindows()
@@ -122,7 +142,7 @@ HandleAltLButton() {
 
     if (isPassthrough) {
         SendEvent("{Blind}{LButton Down}")
-        KeyWait("LButton")
+        KeyWait("LButton", "T10.0")
         SendEvent("{Blind}{LButton Up}")
         g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
         return
@@ -143,11 +163,9 @@ HandleAltLButton() {
 }
 
 ; ==============================================================================
-;           【方向键 (左/右/上/下) + 鼠标左键组合调度】
-;   - Left  + LButton 短击：按槽位逆时针(右->左)移动窗口
-;   - Right + LButton 短击：按槽位顺时针(左->右)移动窗口
-;   - Down  + LButton     ：最小化鼠标所在窗口
-;   - Up    + LButton     ：最大化/还原鼠标所在窗口
+;           【方向键 (左/右/上/下) + 鼠标左键组合调度 (纯原生透传 + 超时自愈版)】
+;   - 彻底移除自建 while 模拟连发循环，完全交由 Windows 原生驱动处理光标移动
+;   - F2/` + 方向键分屏后开启 220ms 残留连发抑制窗，杜绝松键时序差导致多余方向键灌入输入框
 ; ==============================================================================
 
 global g_ArrowHoldState := Map(
@@ -158,16 +176,32 @@ global g_ArrowHoldState := Map(
 )
 
 GetActiveArrowHoldDir() {
-    global g_ArrowHoldState
+    global g_ArrowHoldState, ARROW_MAX_HOLD_MS
+    maxHoldMs := IsSet(ARROW_MAX_HOLD_MS) ? ARROW_MAX_HOLD_MS : 2500
     for dir in ["Left", "Right", "Up", "Down"] {
         st := g_ArrowHoldState[dir]
-        if (st.held && GetKeyState(dir, "P"))
+        if (st.held) {
+            if (!GetKeyState(dir, "P") || (st.downTick > 0 && (A_TickCount - st.downTick > maxHoldMs))) {
+                st.held      := false
+                st.downTick  := 0
+                st.comboUsed := false
+                continue
+            }
             return dir
+        }
     }
     return ""
 }
 
-#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && (GetActiveArrowHoldDir() != "")
+; 分屏移动刚触发且前缀键已松开时，吸收残留硬件连发脉冲，防止光标在目标输入框内偏移
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && (A_TickCount < g_ArrowPostMoveSuppressUntil) && !GetKeyState("F2", "P") && !GetKeyState("``", "P")
+*Left::return
+*Right::return
+*Up::return
+*Down::return
+#HotIf
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && !IsAppsKeySideButtonActive() && !IsHomeSideButtonActive() && (GetActiveArrowHoldDir() != "")
 
 LButton::HandleArrowLButtonCombo()
 
@@ -182,7 +216,7 @@ HandleArrowLButtonCombo() {
     dir := GetActiveArrowHoldDir()
     if (dir == "") {
         SendEvent("{Blind}{LButton Down}")
-        KeyWait("LButton")
+        KeyWait("LButton", "T10.0")
         SendEvent("{Blind}{LButton Up}")
         return
     }
@@ -210,7 +244,7 @@ HandleArrowLButtonCombo() {
     g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
 
     if (!isValidClick) {
-        KeyWait("LButton")
+        KeyWait("LButton", "T10.0")
         return
     }
 
@@ -237,81 +271,58 @@ HandleArrowLButtonCombo() {
     }
 }
 
-~*Left Up:: {
-    global g_ArrowHoldState
-    st := g_ArrowHoldState["Left"]
-    st.held := false, st.downTick := 0, st.comboUsed := false
-}
+~*Left::OnArrowKeyDown("Left")
+~*Right::OnArrowKeyDown("Right")
+~*Up::OnArrowKeyDown("Up")
+~*Down::OnArrowKeyDown("Down")
 
-~*Right Up:: {
-    global g_ArrowHoldState
-    st := g_ArrowHoldState["Right"]
-    st.held := false, st.downTick := 0, st.comboUsed := false
-}
-
-~*Up Up:: {
-    global g_ArrowHoldState
-    st := g_ArrowHoldState["Up"]
-    st.held := false, st.downTick := 0, st.comboUsed := false
-}
-
-~*Down Up:: {
-    global g_ArrowHoldState
-    st := g_ArrowHoldState["Down"]
-    st.held := false, st.downTick := 0, st.comboUsed := false
-}
-
-$Left::HandleArrowKey("Left")
-$Right::HandleArrowKey("Right")
-$Up::HandleArrowKey("Up")
-$Down::HandleArrowKey("Down")
-
-HandleArrowKey(dir) {
+OnArrowKeyDown(dir) {
     global g_IsScriptPaused, g_ArrowHoldState
-    global ARROW_HOLD_REPEAT_DELAY_MS
-
-    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
-        Send("{Blind}{" . dir . "}")
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused)
         return
-    }
-
-    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || GetKeyState("F2", "P") || GetKeyState("``", "P")) {
-        Send("{Blind}{" . dir . "}")
-        return
-    }
 
     st := g_ArrowHoldState[dir]
-    if (st.held)
-        return
-
-    downTick     := A_TickCount
-    repeatDelay  := IsSet(ARROW_HOLD_REPEAT_DELAY_MS) ? ARROW_HOLD_REPEAT_DELAY_MS : 380
-    st.held      := true
-    st.downTick  := downTick
-    st.comboUsed := GetKeyState("LButton", "P") ? true : false
-
-    try {
-        if (!st.comboUsed) {
-            Send("{Blind}{" . dir . "}")
-        }
-
-        while GetKeyState(dir, "P") {
-            if (GetKeyState("LButton", "P")) {
-                st.comboUsed := true
-            }
-
-            if (!st.comboUsed && (A_TickCount - downTick >= repeatDelay)) {
-                Send("{Blind}{" . dir . "}")
-                Sleep(35)
-            } else {
-                Sleep(12)
-            }
-        }
-    } finally {
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || GetKeyState("F2", "P") || GetKeyState("``", "P")) {
         st.held      := false
         st.downTick  := 0
         st.comboUsed := false
+        return
     }
+
+    ; 仅首次按下时记录起点，忽略硬件连发事件
+    if (!st.held) {
+        st.held      := true
+        st.downTick  := A_TickCount
+        st.comboUsed := GetKeyState("LButton", "P") ? true : false
+    }
+}
+
+~*Left Up:: {
+    global g_ArrowHoldState, g_ArrowPostMoveSuppressUntil
+    st := g_ArrowHoldState["Left"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+    g_ArrowPostMoveSuppressUntil := 0
+}
+
+~*Right Up:: {
+    global g_ArrowHoldState, g_ArrowPostMoveSuppressUntil
+    st := g_ArrowHoldState["Right"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+    g_ArrowPostMoveSuppressUntil := 0
+}
+
+~*Up Up:: {
+    global g_ArrowHoldState, g_ArrowPostMoveSuppressUntil
+    st := g_ArrowHoldState["Up"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+    g_ArrowPostMoveSuppressUntil := 0
+}
+
+~*Down Up:: {
+    global g_ArrowHoldState, g_ArrowPostMoveSuppressUntil
+    st := g_ArrowHoldState["Down"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+    g_ArrowPostMoveSuppressUntil := 0
 }
 
 ; ==============================================================================
@@ -341,7 +352,7 @@ HandleF3Key(*) {
             SendEvent("^a")
             Sleep(45)
             SendEvent("^v")
-            KeyWait("F3")
+            KeyWait("F3", "T3.0")
         }
     } finally {
         isF3Held := false
@@ -356,56 +367,65 @@ SelectAllCopyAndShowIcons() {
     global g_LastCopiedText, g_IsTextReady, g_IsImageReady, g_SavedImageClip, g_LastImageCopyTime
     global g_PriorClipboardAll, g_PriorClipboardText, g_LastActiveTargetWin
 
-    ClipboardWatcher.SuppressAutoImage(1000)
-
-    g_LastActiveTargetWin := WinExist("A")
-    g_PriorClipboardText  := SysUtils.SafeGetClipboard()
-    g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
-    oldClip := SysUtils.SafeGetClipboardAll()
-    SysUtils.SafeSetClipboard("")
-
-    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
-    Sleep(15)
-    SendEvent("^a")
-    Sleep(55)
-    SendEvent("^c")
-    Sleep(15)
-
-    if ClipWait(0.08, 1) {
-        if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
-         || DllCall("IsClipboardFormatAvailable", "UInt", 8)
-         || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
-            g_LastImageCopyTime := A_TickCount
-            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
-            g_LastCopiedText    := ""
-            g_IsImageReady      := true
-            g_IsTextReady       := false
-        } else if (DllCall("IsClipboardFormatAvailable", "UInt", 15)) {
-            trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
-            if (trimmedFiles != "") {
-                g_LastImageCopyTime := A_TickCount
-                g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
-                g_LastCopiedText    := trimmedFiles
-                g_IsTextReady       := true
-                g_IsImageReady      := true
-            } else {
-                ClipboardWatcher.RestorePriorClipboard(oldClip)
-            }
-        } else {
-            trimmedText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
-            if (trimmedText != "") {
-                g_LastCopiedText := trimmedText
-                g_IsTextReady    := true
-                g_IsImageReady   := false
-            } else {
-                ClipboardWatcher.RestorePriorClipboard(oldClip)
-            }
-        }
-    } else {
-        ClipboardWatcher.RestorePriorClipboard(oldClip)
+    if !ClipboardWatcher.AcquireCopyLock() {
+        RadialCluster.ShowAll(4000)
+        return
     }
 
-    RadialCluster.ShowAll(4000)
+    try {
+        ClipboardWatcher.SuppressAutoImage(1000)
+
+        g_LastActiveTargetWin := WinExist("A")
+        g_PriorClipboardText  := SysUtils.SafeGetClipboard()
+        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+        oldClip := g_PriorClipboardAll
+        SysUtils.SafeSetClipboard("")
+
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(15)
+        SendEvent("^a")
+        Sleep(55)
+        SendEvent("^c")
+        Sleep(15)
+
+        if ClipWait(0.08, 1) {
+            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+                g_LastImageCopyTime := A_TickCount
+                g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
+                g_LastCopiedText    := ""
+                g_IsImageReady      := true
+                g_IsTextReady       := false
+            } else if (DllCall("IsClipboardFormatAvailable", "UInt", 15)) {
+                trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+                if (trimmedFiles != "") {
+                    g_LastImageCopyTime := A_TickCount
+                    g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
+                    g_LastCopiedText    := trimmedFiles
+                    g_IsTextReady       := true
+                    g_IsImageReady      := true
+                } else {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                }
+            } else {
+                trimmedText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+                if (trimmedText != "") {
+                    g_LastCopiedText := trimmedText
+                    g_IsTextReady    := true
+                    g_IsImageReady   := false
+                } else {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                }
+            }
+        } else {
+            ClipboardWatcher.RestorePriorClipboard(oldClip)
+        }
+
+        RadialCluster.ShowAll(4000)
+    } finally {
+        ClipboardWatcher.ReleaseCopyLock()
+    }
 }
 
 ; ==============================================================================
@@ -433,7 +453,7 @@ HandleF6Key(*) {
             if (g_FloatingGuisActive || g_IsPromptGuiVisible)
                 RadialCluster.HideAll()
             SendInput("^1")
-            KeyWait("F6")
+            KeyWait("F6", "T3.0")
         }
     } finally {
         isF6Held := false
@@ -453,7 +473,7 @@ $`;:: {
         Send("{Blind}{vkBA}")
     } else {
         Send("+{Enter}")
-        KeyWait(";")
+        KeyWait(";", "T3.0")
     }
 }
 
@@ -484,7 +504,7 @@ HandleLongPressKey(vk, holdMs, onLongPress) {
             Send("{Blind}{" . vk . "}")
         } else {
             onLongPress()
-            KeyWait(vk)
+            KeyWait(vk, "T3.0")
         }
     } finally {
         heldKeys[vk] := false
@@ -551,7 +571,7 @@ $F8:: {
     if !KeyWait("F8", "T0.45") {
         RadialCluster.HideAll()
         TriggerBatchGoogleLens()
-        KeyWait("F8")
+        KeyWait("F8", "T3.0")
     } else {
         RadialCluster.HideAll()
         SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}")
@@ -581,7 +601,7 @@ $F12::HandleF12Key()
 
 HandleF12Key(*) {
     global g_F12TapCount
-    KeyWait("F12")
+    KeyWait("F12", "T2.0")
 
     g_F12TapCount++
 
@@ -775,18 +795,18 @@ PgDn:: {
 }
 
 !z:: {
-    KeyWait("z")
+    KeyWait("z", "T2.0")
     SelectAllCopyAndShowIcons()
     SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
 }
 
 !x:: {
-    KeyWait("x")
+    KeyWait("x", "T2.0")
     ManualCopyAndShowIcons("^c")
 }
 
 ; ==============================================================================
-;           【Alt + Left / 侧键 Home 短按：鼠标悬停窗口智能感知回退 (句柄级定向直投版)】
+;           【Alt + Left / 侧键 Home 短按：鼠标悬停窗口智能感知回退 (杜绝裸发 {Left})】
 ; ==============================================================================
 
 $!Left::NavigateBackUnderMouse(false)
@@ -817,13 +837,10 @@ NavigateBackUnderMouse(fromSideButton := false) {
         hoverWin := rawHwnd
 
     actHwnd := WinActive("A")
-    isAltHeld := GetKeyState("Alt", "P")
 
+    ; 严禁使用 {Blind}{Left}，避免 Alt 提前抬起时退化为向输入框发送向左方向键
     if (actHwnd && actHwnd == hoverWin) {
-        if (isAltHeld)
-            SendInput("{Blind}{Left}")
-        else
-            SendInput("!{Left}")
+        SendInput("!{Left}")
         return
     }
 
@@ -838,16 +855,16 @@ NavigateBackUnderMouse(fromSideButton := false) {
         "XamlExplorerHostIslandWindow", true
     )
     if ignoreClasses.Has(class) {
-        if (isAltHeld)
-            SendInput("{Blind}{Left}")
+        if (!fromSideButton)
+            SendInput("!{Left}")
         return
     }
 
     myPID := ProcessExist()
     try {
         if (WinGetPID("ahk_id " . hoverWin) == myPID) {
-            if (isAltHeld)
-                SendInput("{Blind}{Left}")
+            if (!fromSideButton)
+                SendInput("!{Left}")
             return
         }
     } catch {
@@ -1051,7 +1068,7 @@ HandleRButton() {
 
     if (A_IsSuspended || A_IsPaused || g_IsScriptPaused) {
         SendEvent("{Blind}{RButton Down}")
-        KeyWait("RButton")
+        KeyWait("RButton", "T10.0")
         SendEvent("{Blind}{RButton Up}")
         HandlePausedRButtonTap()
         return
@@ -1063,7 +1080,7 @@ HandleRButton() {
     if GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("Shift", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || IsAppsKeySideButtonActive() || IsHomeSideButtonActive()
     || wasLButtonLongPressed {
         SendEvent("{Blind}{RButton Down}")
-        KeyWait("RButton")
+        KeyWait("RButton", "T10.0")
         SendEvent("{Blind}{RButton Up}")
         return
     }
@@ -1071,7 +1088,7 @@ HandleRButton() {
     if WinActive("ahk_exe Snipaste.exe") || WinActive("ahk_exe PixPin.exe")
     || WinActive("ahk_exe SnippingTool.exe") || WinActive("ahk_exe SnippingToolApp.exe") {
         SendEvent("{Blind}{RButton Down}")
-        KeyWait("RButton")
+        KeyWait("RButton", "T10.0")
         SendEvent("{Blind}{RButton Up}")
         return
     }
@@ -1090,7 +1107,7 @@ HandleRButton() {
     while GetKeyState("RButton", "P") {
         if GetKeyState("LButton", "P") || GetKeyState("LButton") {
             SendEvent("{Blind}{RButton Down}")
-            KeyWait("RButton")
+            KeyWait("RButton", "T10.0")
             SendEvent("{Blind}{RButton Up}")
             return
         }
@@ -1104,7 +1121,7 @@ HandleRButton() {
 
         if (dist > dragThreshold) {
             SendEvent("{Blind}{RButton Down}")
-            KeyWait("RButton")
+            KeyWait("RButton", "T10.0")
             SendEvent("{Blind}{RButton Up}")
             return
         }
@@ -1120,7 +1137,7 @@ HandleRButton() {
     if (isLongPressTriggered) {
         g_RButtonTapCount := 0
         ManualCopyAndShowIcons("^c")
-        KeyWait("RButton")
+        KeyWait("RButton", "T3.0")
         return
     }
 
@@ -1191,17 +1208,29 @@ LaunchSymbolInput(page := 0) {
     Run('"' pywExe '" "' scriptPath '" --page ' . page, workDir, "Hide")
 }
 
-` & Left::WindowTileManager.MoveActiveWindow("Left")
-` & Right::WindowTileManager.MoveActiveWindow("Right")
-` & Up::WindowTileManager.MoveActiveWindow("Up")
-` & Down::WindowTileManager.MoveActiveWindow("Down")
+` & Left:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Left")
+}
+` & Right:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Right")
+}
+` & Up:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Up")
+}
+` & Down:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Down")
+}
 
 ` & LButton::WindowTileManager.CycleSlotUnderMouse()
 ` & RButton::WindowCycle.CloseWindowUnderMouse()
 ` & F2::WindowCycle.Cycle()                      
 
 ; ==============================================================================
-;           【鼠标侧键 (AppsKey / Menu) 智能长短按与组合键调度 (硬件防抖 + 彻底屏蔽原生菜单)】
+;           【鼠标侧键 (AppsKey / Menu) 智能长短按与组合键调度 (硬超时自愈 + 防止左键误抢占)】
 ; ==============================================================================
 
 global g_AppsKeyComboUsed           := false
@@ -1211,12 +1240,24 @@ global g_LastAppsKeyLButtonFireTick := 0
 global g_AppsKeyPassthrough         := false
 
 IsAppsKeySideButtonActive() {
-    global g_AppsKeyDownTick, APPSKEY_DEBOUNCE_MS
-    if !GetKeyState("AppsKey", "P")
-        return false
+    global g_AppsKeyDownTick, g_AppsKeyComboUsed, APPSKEY_DEBOUNCE_MS, APPSKEY_MAX_HOLD_MS
     if (g_AppsKeyDownTick <= 0)
         return false
-    debounceMs := IsSet(APPSKEY_DEBOUNCE_MS) ? APPSKEY_DEBOUNCE_MS : 45
+
+    maxHoldMs := IsSet(APPSKEY_MAX_HOLD_MS) ? APPSKEY_MAX_HOLD_MS : 3500
+    ; 若物理状态已释放或超过单次最大按住上限，立即自愈复位锁，彻底杜绝普通单击左键被误劫持
+    if (!GetKeyState("AppsKey", "P") || (A_TickCount - g_AppsKeyDownTick > maxHoldMs)) {
+        g_AppsKeyDownTick  := 0
+        g_AppsKeyComboUsed := false
+        if GetKeyState("AppsKey")
+            SendEvent("{Blind}{AppsKey Up}")
+        return false
+    }
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P"))
+        return false
+
+    debounceMs := IsSet(APPSKEY_DEBOUNCE_MS) ? APPSKEY_DEBOUNCE_MS : 85
     return (A_TickCount - g_AppsKeyDownTick >= debounceMs)
 }
 
@@ -1224,36 +1265,28 @@ IsAppsKeySideButtonActive() {
 
 LButton:: {
     global g_AppsKeyComboUsed, g_AppsKeyDownTick, g_LastAppsKeyLButtonFireTick
-    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0
-    global APPSKEY_LBUTTON_HOLD_MS, APPSKEY_COMBO_COOLDOWN_MS, APPSKEY_LBUTTON_MIN_CLICK_MS
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    global APPSKEY_LBUTTON_HOLD_MS, APPSKEY_COMBO_COOLDOWN_MS, APPSKEY_LBUTTON_MIN_CLICK_MS, APPSKEY_MAX_HOLD_MS
 
     lbtnDownTick := A_TickCount
+    maxHoldMs    := IsSet(APPSKEY_MAX_HOLD_MS) ? APPSKEY_MAX_HOLD_MS : 3500
 
-    if (!GetKeyState("AppsKey", "P") && GetKeyState("AppsKey") && (g_AppsKeyDownTick > 0) && (A_TickCount - g_AppsKeyDownTick >= 4000)) {
-        g_AppsKeyDownTick := 0
-        SendEvent("{Blind}{AppsKey Up}")
+    ; 二次校验侧键状态，超时则立刻清理并透传原生左键
+    if (!GetKeyState("AppsKey", "P") || g_AppsKeyDownTick <= 0 || (lbtnDownTick - g_AppsKeyDownTick > maxHoldMs)) {
+        g_AppsKeyDownTick  := 0
+        g_AppsKeyComboUsed := false
+        if GetKeyState("AppsKey")
+            SendEvent("{Blind}{AppsKey Up}")
         SendEvent("{Blind}{LButton Down}")
-        KeyWait("LButton")
+        KeyWait("LButton", "T10.0")
         SendEvent("{Blind}{LButton Up}")
-        return
-    }
-
-    Sleep(15)
-    if (!GetKeyState("AppsKey", "P") || g_AppsKeyDownTick <= 0) {
-        if GetKeyState("LButton", "P") {
-            SendEvent("{Blind}{LButton Down}")
-            KeyWait("LButton")
-            SendEvent("{Blind}{LButton Up}")
-        } else {
-            SendEvent("{Blind}{LButton}")
-        }
         return
     }
 
     g_AppsKeyComboUsed := true
 
     holdMs     := IsSet(APPSKEY_LBUTTON_HOLD_MS) ? APPSKEY_LBUTTON_HOLD_MS : 260
-    cooldownMs := IsSet(APPSKEY_COMBO_COOLDOWN_MS) ? APPSKEY_COMBO_COOLDOWN_MS : 200
+    cooldownMs := IsSet(APPSKEY_COMBO_COOLDOWN_MS) ? APPSKEY_COMBO_COOLDOWN_MS : 220
     minClickMs := IsSet(APPSKEY_LBUTTON_MIN_CLICK_MS) ? APPSKEY_LBUTTON_MIN_CLICK_MS : 20
 
     if (g_LastAppsKeyLButtonFireTick > 0 && (A_TickCount - g_LastAppsKeyLButtonFireTick < cooldownMs)) {
@@ -1267,7 +1300,7 @@ LButton:: {
     if (!isShortClick) {
         RadialCluster.HideAll()
         WindowListManager.Show()
-        KeyWait("LButton")
+        KeyWait("LButton", "T10.0")
     } else {
         if (lbtnDuration < minClickMs)
             return
@@ -1288,8 +1321,9 @@ RButton:: {
 #HotIf
 
 *AppsKey Up:: {
-    global g_AppsKeyDownTick, g_AppsKeyLastUpTick, g_AppsKeyPassthrough
+    global g_AppsKeyDownTick, g_AppsKeyLastUpTick, g_AppsKeyPassthrough, g_AppsKeyComboUsed
     g_AppsKeyDownTick   := 0
+    g_AppsKeyComboUsed  := false
     g_AppsKeyLastUpTick := A_TickCount
     if (g_AppsKeyPassthrough) {
         g_AppsKeyPassthrough := false
@@ -1336,11 +1370,23 @@ $*AppsKey::HandleAppsKey()
 
 HandleAppsKey(*) {
     global g_AppsKeyComboUsed, g_AppsKeyDownTick, g_AppsKeyLastUpTick, g_AppsKeyPassthrough
-    global APPSKEY_SHORT_PRESS_MS, APPSKEY_DEBOUNCE_MS, APPSKEY_RELEASE_COOLDOWN_MS, g_IsScriptPaused
-    static isAppsKeyHeld := false
+    global APPSKEY_SHORT_PRESS_MS, APPSKEY_DEBOUNCE_MS, APPSKEY_RELEASE_COOLDOWN_MS, APPSKEY_MAX_HOLD_MS, g_IsScriptPaused
+    static isAppsKeyHeld     := false
+    static appsHoldStartTick := 0
 
-    if (isAppsKeyHeld)
-        return
+    maxHoldMs := IsSet(APPSKEY_MAX_HOLD_MS) ? APPSKEY_MAX_HOLD_MS : 3500
+
+    ; 若上次按下因系统焦点切换丢失 Up 事件，超时后主动解除挂起锁
+    if (isAppsKeyHeld) {
+        if (appsHoldStartTick > 0 && (A_TickCount - appsHoldStartTick > maxHoldMs)) {
+            isAppsKeyHeld       := false
+            g_AppsKeyDownTick   := 0
+            g_AppsKeyComboUsed  := false
+            g_AppsKeyLastUpTick := A_TickCount
+        } else {
+            return
+        }
+    }
 
     if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
         g_AppsKeyPassthrough := true
@@ -1354,25 +1400,33 @@ HandleAppsKey(*) {
         return
     }
 
-    releaseCooldownMs := IsSet(APPSKEY_RELEASE_COOLDOWN_MS) ? APPSKEY_RELEASE_COOLDOWN_MS : 120
-    debounceMs        := IsSet(APPSKEY_DEBOUNCE_MS) ? APPSKEY_DEBOUNCE_MS : 45
+    releaseCooldownMs := IsSet(APPSKEY_RELEASE_COOLDOWN_MS) ? APPSKEY_RELEASE_COOLDOWN_MS : 140
+    debounceMs        := IsSet(APPSKEY_DEBOUNCE_MS) ? APPSKEY_DEBOUNCE_MS : 85
     shortMs           := IsSet(APPSKEY_SHORT_PRESS_MS) ? APPSKEY_SHORT_PRESS_MS : 250
 
     if (g_AppsKeyLastUpTick > 0 && (A_TickCount - g_AppsKeyLastUpTick < releaseCooldownMs)) {
         return
     }
 
+    downTick             := A_TickCount
     isAppsKeyHeld        := true
+    appsHoldStartTick    := downTick
     g_AppsKeyPassthrough := false
     g_AppsKeyComboUsed   := false
     g_AppsKeyDownTick    := 0
 
     try {
-        downTick := A_TickCount
-
+        ; 硬件消抖窗口 (85ms)：过滤点击左键时大拇指轻微误蹭侧键的瞬时脉冲
         if KeyWait("AppsKey", "T" . (debounceMs / 1000.0)) {
             g_AppsKeyDownTick   := 0
             g_AppsKeyLastUpTick := A_TickCount
+            return
+        }
+
+        ; 若在消抖期内左键已被按下，判定为普通左键操作误蹭侧键，放弃拦截
+        if GetKeyState("LButton", "P") {
+            g_AppsKeyDownTick := 0
+            KeyWait("AppsKey", "T" . (maxHoldMs / 1000.0))
             return
         }
 
@@ -1384,17 +1438,21 @@ HandleAppsKey(*) {
                 OpenDesktopFolderTop()
             }
         } else {
-            KeyWait("AppsKey")
+            ; 带硬超时上限等待松开，彻底杜绝无限挂起
+            remainingMaxMs := Max(200, maxHoldMs - shortMs)
+            KeyWait("AppsKey", "T" . (remainingMaxMs / 1000.0))
         }
     } finally {
         isAppsKeyHeld       := false
+        appsHoldStartTick   := 0
         g_AppsKeyDownTick   := 0
+        g_AppsKeyComboUsed  := false
         g_AppsKeyLastUpTick := A_TickCount
     }
 }
 
 ; ==============================================================================
-;           【鼠标侧键 (Home) 智能长短按与组合键调度 (硬件防抖 + 组合冷却防误触)】
+;           【鼠标侧键 (Home) 智能长短按与组合键调度 (硬超时自愈 + 组合冷却防误触)】
 ; ==============================================================================
 
 global g_HomeKeyComboUsed          := false
@@ -1416,15 +1474,24 @@ IsScreenshotOverlayActive() {
 }
 
 IsHomeSideButtonActive() {
-    global g_LastHomeDownTick, g_IsHomeKeyHeld, g_IsHomeTrailingGraceActive
-    if (g_IsHomeKeyHeld || g_IsHomeTrailingGraceActive)
+    global g_LastHomeDownTick, g_IsHomeKeyHeld, g_IsHomeTrailingGraceActive, HOME_MAX_HOLD_MS
+    maxHoldMs := IsSet(HOME_MAX_HOLD_MS) ? HOME_MAX_HOLD_MS : 3500
+
+    if (g_LastHomeDownTick > 0 && (A_TickCount - g_LastHomeDownTick > maxHoldMs)) {
+        g_IsHomeKeyHeld             := false
+        g_IsHomeTrailingGraceActive := false
+        g_LastHomeDownTick          := 0
+        if GetKeyState("Home")
+            SendEvent("{Blind}{Home Up}")
+        return false
+    }
+
+    if (g_IsHomeTrailingGraceActive)
+        return true
+    if (g_IsHomeKeyHeld && GetKeyState("Home", "P"))
         return true
     if GetKeyState("Home", "P")
         return true
-    if GetKeyState("Home") {
-        if (g_LastHomeDownTick > 0 && (A_TickCount - g_LastHomeDownTick < 4000))
-            return true
-    }
     return false
 }
 
@@ -1432,13 +1499,15 @@ IsHomeSideButtonActive() {
 
 LButton:: {
     global g_HomeKeyComboUsed, g_HomeCaptureFiredThisHold, g_LastLensCaptureTick, g_LastHomeDownTick
-    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0
-    global HOME_LBUTTON_HOLD_MS, HOME_LENS_TOGGLE_TIP_MS
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    global HOME_LBUTTON_HOLD_MS, HOME_LENS_TOGGLE_TIP_MS, HOME_MAX_HOLD_MS
 
-    if (!GetKeyState("Home", "P") && GetKeyState("Home") && (A_TickCount - g_LastHomeDownTick >= 4000)) {
+    maxHoldMs := IsSet(HOME_MAX_HOLD_MS) ? HOME_MAX_HOLD_MS : 3500
+    if (!GetKeyState("Home", "P") && GetKeyState("Home") && (g_LastHomeDownTick > 0) && (A_TickCount - g_LastHomeDownTick >= maxHoldMs)) {
+        g_LastHomeDownTick := 0
         SendEvent("{Blind}{Home Up}")
         SendEvent("{Blind}{LButton Down}")
-        KeyWait("LButton")
+        KeyWait("LButton", "T10.0")
         SendEvent("{Blind}{LButton Up}")
         return
     }
@@ -1462,7 +1531,7 @@ LButton:: {
                 ToggleGoogleLensPauseMode()
             ), -1)
         }
-        KeyWait("LButton")
+        KeyWait("LButton", "T10.0")
         g_LastLensCaptureTick := A_TickCount
         return
     }
@@ -1479,11 +1548,14 @@ LButton:: {
 RButton:: {
     global g_HomeKeyComboUsed, g_HomePromptFiredThisHold, g_LastHomePromptTick, g_LastHomeDownTick
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_RButtonTapCount := 0
+    global HOME_MAX_HOLD_MS
 
-    if (!GetKeyState("Home", "P") && GetKeyState("Home") && (A_TickCount - g_LastHomeDownTick >= 4000)) {
+    maxHoldMs := IsSet(HOME_MAX_HOLD_MS) ? HOME_MAX_HOLD_MS : 3500
+    if (!GetKeyState("Home", "P") && GetKeyState("Home") && (g_LastHomeDownTick > 0) && (A_TickCount - g_LastHomeDownTick >= maxHoldMs)) {
+        g_LastHomeDownTick := 0
         SendEvent("{Blind}{Home Up}")
         SendEvent("{Blind}{RButton Down}")
-        KeyWait("RButton")
+        KeyWait("RButton", "T10.0")
         SendEvent("{Blind}{RButton Up}")
         return
     }
@@ -1497,7 +1569,7 @@ RButton:: {
 
     isShortClick := KeyWait("RButton", "T0.35")
     if (!isShortClick) {
-        KeyWait("RButton")
+        KeyWait("RButton", "T10.0")
         return
     }
 
@@ -1516,6 +1588,7 @@ RButton:: {
     global g_HomeCaptureFiredThisHold := false
     global g_HomePromptFiredThisHold  := false
     global g_IsHomeKeyHeld            := false
+    global g_LastHomeDownTick         := 0
     global g_LastHomeUpTick           := A_TickCount
 }
 
@@ -1526,7 +1599,7 @@ HandleHomeKey(*) {
     global g_LastHomeDownTick, g_LastHomeUpTick, g_IsHomeKeyHeld, g_IsHomeTrailingGraceActive
     global g_LastLensCaptureTick, g_LastHomePromptTick
     global g_DragStartTime, g_LastLButtonUpTime
-    global HOME_SHORT_PRESS_MS, HOME_DEBOUNCE_MS, HOME_RELEASE_COOLDOWN_MS, HOME_COMBO_COOLDOWN_MS, HOME_TRAILING_GRACE_MS
+    global HOME_SHORT_PRESS_MS, HOME_DEBOUNCE_MS, HOME_RELEASE_COOLDOWN_MS, HOME_COMBO_COOLDOWN_MS, HOME_TRAILING_GRACE_MS, HOME_MAX_HOLD_MS
     global g_IsScriptPaused
     static isHomeKeyHeld := false
 
@@ -1540,13 +1613,20 @@ HandleHomeKey(*) {
         return
     }
 
-    if (isHomeKeyHeld)
-        return
+    maxHoldMs := IsSet(HOME_MAX_HOLD_MS) ? HOME_MAX_HOLD_MS : 3500
+    if (isHomeKeyHeld) {
+        if (g_LastHomeDownTick > 0 && (A_TickCount - g_LastHomeDownTick > maxHoldMs)) {
+            isHomeKeyHeld   := false
+            g_IsHomeKeyHeld := false
+        } else {
+            return
+        }
+    }
 
     nowTick := A_TickCount
     releaseCooldownMs := IsSet(HOME_RELEASE_COOLDOWN_MS) ? HOME_RELEASE_COOLDOWN_MS : 140
     comboCooldownMs   := IsSet(HOME_COMBO_COOLDOWN_MS)   ? HOME_COMBO_COOLDOWN_MS   : 600
-    debounceMs        := IsSet(HOME_DEBOUNCE_MS)         ? HOME_DEBOUNCE_MS         : 45
+    debounceMs        := IsSet(HOME_DEBOUNCE_MS)         ? HOME_DEBOUNCE_MS         : 55
     shortMs           := IsSet(HOME_SHORT_PRESS_MS)      ? HOME_SHORT_PRESS_MS      : 250
     trailingGraceMs   := IsSet(HOME_TRAILING_GRACE_MS)   ? HOME_TRAILING_GRACE_MS   : 50
 
@@ -1580,7 +1660,7 @@ HandleHomeKey(*) {
         if KeyWait("Home", "T" . (shortMs / 1000.0)) {
             holdDuration := A_TickCount - nowTick
 
-            ; 4. 硬件按下消抖：低于阈值 (45ms) 的瞬时毛刺脉冲视为抖动忽略
+            ; 4. 硬件按下消抖：低于阈值 (55ms) 的瞬时毛刺脉冲视为抖动忽略
             if (!g_HomeKeyComboUsed && holdDuration >= debounceMs) {
                 ; 5. 松开后组合键宽容窗口：兼容快速连按时侧键先于左/右键几毫秒松开的时序竞态
                 if (trailingGraceMs > 0) {
@@ -1601,7 +1681,8 @@ HandleHomeKey(*) {
                 }
             }
         } else {
-            KeyWait("Home")
+            remainingMaxMs := Max(200, maxHoldMs - shortMs)
+            KeyWait("Home", "T" . (remainingMaxMs / 1000.0))
         }
     } finally {
         isHomeKeyHeld               := false
@@ -1609,6 +1690,7 @@ HandleHomeKey(*) {
         g_IsHomeTrailingGraceActive := false
         g_HomeCaptureFiredThisHold  := false
         g_HomePromptFiredThisHold   := false
+        g_LastHomeDownTick          := 0
         g_LastHomeUpTick            := A_TickCount
     }
 }

@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-08 04:41:18  
+> **生成时间**：2026-12-08 19:27:40  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**22219** 行 | 总大小：**836.25 KB**  
+> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**22617** 行 | 总大小：**850.68 KB**  
 
 ---
 
@@ -12,7 +12,7 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 4.9 | 130 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.04 | 377 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 17.55 | 332 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 18.59 | 340 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.16 | 129 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
@@ -20,12 +20,12 @@
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
 | 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 58.57 | 1184 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 43.74 | 1109 |
-| 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 27.89 | 751 |
+| 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 27.93 | 750 |
 | 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 15.63 | 392 |
 | 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 31.95 | 1018 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 58.79 | 1786 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 66.7 | 2030 |
 | 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
 | 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
@@ -34,7 +34,7 @@
 | 22 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.81 | 2093 |
 | 23 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 24 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
-| 25 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 100.54 | 2719 |
+| 25 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 105.98 | 2866 |
 | 26 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
 | 27 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
 | 28 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
@@ -591,7 +591,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：332 行
+* **代码行数**：340 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -853,6 +853,14 @@ global HOME_COMBO_COOLDOWN_MS       := 600      ; 侧键(Home)+左键/右键触�
 global HOME_TRAILING_GRACE_MS       := 50       ; 侧键(Home)松开后的组合键宽容窗口 (毫秒，兼容快速连按时侧键先于左键几毫秒松开)
 global HOME_LBUTTON_HOLD_MS         := 1150     ; 侧键(Home)+左键长按切换 Google Lens 暂停状态阈值 (毫秒，原 350ms 延长 800ms -> 1150ms)
 global HOME_LENS_TOGGLE_TIP_MS      := 750      ; 侧键(Home)+左键长按切换 Google Lens 状态时的短时跟随鼠标通知时长 (毫秒)
+global ALT_LBUTTON_SHORT_CLICK_MS   := 260      ; Alt+鼠标左键短击切换槽位窗口判定阈值 (毫秒，超时或拖拽则透传原生左键)
+global ALT_LBUTTON_MIN_CLICK_MS     := 20       ; Alt+鼠标左键有效短击最小时长 (毫秒，过滤微动毛刺)
+global ALT_COMBO_COOLDOWN_MS        := 200      ; Alt+鼠标左键触发后的冷却时间 (毫秒，防止连击二次误触)
+global ARROW_LBUTTON_SHORT_CLICK_MS := 280      ; 方向左/右键+鼠标左键短击判定阈值 (毫秒，超过则视为长按不触发)
+global ARROW_UD_LBUTTON_CLICK_MS    := 450      ; 方向上/下键+鼠标左键触发最大化/最小化允许的按键时长上限 (毫秒)
+global ARROW_LBUTTON_MIN_CLICK_MS   := 15       ; 方向键组合下左键有效点击最小时长 (毫秒，过滤微动毛刺)
+global ARROW_COMBO_COOLDOWN_MS      := 180      ; 方向键+鼠标左键触发后的冷却时间 (毫秒，防止连击误触)
+global ARROW_HOLD_REPEAT_DELAY_MS   := 380      ; 单按方向键长按触发连续移动前的初始延迟 (毫秒)
 
 ; --- 本地网络服务端口配置 ---
 global PORT_Translate           := "15051"
@@ -3761,7 +3769,7 @@ EnsureNotificationServerRunning() => SysUtils.EnsureNotificationServerRunning()
 * **相对路径**：`Z-Lib\WindowCycle.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\WindowCycle.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：751 行
+* **代码行数**：750 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4029,7 +4037,7 @@ class WindowCycle {
         return 0
     }
 
-    ; --- 悬浮图标左键 (maximize.png)：最大化鼠标所在的窗口；若已最大化则恢复正常大小 ---
+    ; --- 悬浮图标左键 (maximize.png) / 方向上键+左键：最大化鼠标所在的窗口；若已最大化则恢复正常大小 ---
     static MaximizeWindowUnderMouse(useFallbackActive := false) {
         global g_LastActiveTargetWin
 
@@ -4164,7 +4172,7 @@ class WindowCycle {
         }
 
         ; 分支 B：鼠标所在屏幕所有窗口均已最小化 -> 合并本屏缓存并按逆 Z 序全部恢复原状
-        if this.lastDesktopMinimized.Has(targetMonHandle) {
+        if (this.lastDesktopMinimized.Has(targetMonHandle)) {
             for cachedHwnd in this.lastDesktopMinimized[targetMonHandle] {
                 if (seenMinMap.Has(cachedHwnd) || !WinExist("ahk_id " . cachedHwnd))
                     continue
@@ -4414,7 +4422,7 @@ class WindowCycle {
         }
     }
 
-    ; --- 鼠标手势 / 悬浮图标右键 (maximize.png)：最小化鼠标所在的窗口 ---
+    ; --- 鼠标手势 / 悬浮图标右键 (maximize.png) / 方向下键+左键：最小化鼠标所在的窗口 ---
     static MinimizeWindowUnderMouse(useFallbackActive := false) {
         global g_LastActiveTargetWin
 
@@ -4488,7 +4496,6 @@ class WindowCycle {
 
 +LButton::WindowCycle.ToggleMaximizeUnderMouse()
 
-!LButton::
 #LButton::WindowCycle.Cycle()
 #`::WindowCycle.Cycle()
 
@@ -6476,7 +6483,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1786 行
+* **代码行数**：2030 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -6550,6 +6557,250 @@ F2 & a::SysUtils.SmartRun(APP_QuickStart)
 F2 & d::OpenDesktopFolderTop()
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
+
+; ==============================================================================
+;           【Alt + 鼠标左键短击：切换鼠标所在槽位的窗口 (与 Menu + 左键短击一致)】
+; ==============================================================================
+
+global g_LastAltLButtonFireTick := 0
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && !IsAppsKeySideButtonActive() && !IsHomeSideButtonActive()
+
+!LButton::HandleAltLButton()
+
+#HotIf
+
+HandleAltLButton() {
+    global g_LastAltLButtonFireTick
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    global ALT_LBUTTON_SHORT_CLICK_MS, ALT_LBUTTON_MIN_CLICK_MS, ALT_COMBO_COOLDOWN_MS
+
+    downTick   := A_TickCount
+    shortMs    := IsSet(ALT_LBUTTON_SHORT_CLICK_MS) ? ALT_LBUTTON_SHORT_CLICK_MS : 260
+    minClickMs := IsSet(ALT_LBUTTON_MIN_CLICK_MS)   ? ALT_LBUTTON_MIN_CLICK_MS   : 20
+    cooldownMs := IsSet(ALT_COMBO_COOLDOWN_MS)      ? ALT_COMBO_COOLDOWN_MS      : 200
+
+    if (g_LastAltLButtonFireTick > 0 && (downTick - g_LastAltLButtonFireTick < cooldownMs)) {
+        KeyWait("LButton", "T0.5")
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
+
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&x0, &y0)
+    CoordMode("Mouse", oldCoord)
+
+    dragThreshold := 6
+    isPassthrough := false
+
+    while GetKeyState("LButton", "P") {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&cx, &cy)
+        CoordMode("Mouse", oldCoord)
+
+        dist := Sqrt(((cx - x0) ** 2) + ((cy - y0) ** 2))
+        if (dist > dragThreshold || (A_TickCount - downTick >= shortMs)) {
+            isPassthrough := true
+            break
+        }
+        Sleep(10)
+    }
+
+    if (isPassthrough) {
+        SendEvent("{Blind}{LButton Down}")
+        KeyWait("LButton")
+        SendEvent("{Blind}{LButton Up}")
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
+
+    lbtnDuration := A_TickCount - downTick
+    g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+    if (lbtnDuration < minClickMs)
+        return
+
+    nowTick := A_TickCount
+    if (g_LastAltLButtonFireTick > 0 && (nowTick - g_LastAltLButtonFireTick < cooldownMs))
+        return
+
+    g_LastAltLButtonFireTick := nowTick
+    CycleOrMinimizeWindowUnderMouse()
+}
+
+; ==============================================================================
+;           【方向键 (左/右/上/下) + 鼠标左键组合调度】
+;   - Left  + LButton 短击：按槽位逆时针(右->左)移动窗口
+;   - Right + LButton 短击：按槽位顺时针(左->右)移动窗口
+;   - Down  + LButton     ：最小化鼠标所在窗口
+;   - Up    + LButton     ：最大化/还原鼠标所在窗口
+; ==============================================================================
+
+global g_ArrowHoldState := Map(
+    "Left",  { held: false, downTick: 0, comboUsed: false, lastFireTick: 0 },
+    "Right", { held: false, downTick: 0, comboUsed: false, lastFireTick: 0 },
+    "Up",    { held: false, downTick: 0, comboUsed: false, lastFireTick: 0 },
+    "Down",  { held: false, downTick: 0, comboUsed: false, lastFireTick: 0 }
+)
+
+GetActiveArrowHoldDir() {
+    global g_ArrowHoldState
+    for dir in ["Left", "Right", "Up", "Down"] {
+        st := g_ArrowHoldState[dir]
+        if (st.held && GetKeyState(dir, "P"))
+            return dir
+    }
+    return ""
+}
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && (GetActiveArrowHoldDir() != "")
+
+LButton::HandleArrowLButtonCombo()
+
+#HotIf
+
+HandleArrowLButtonCombo() {
+    global g_ArrowHoldState
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    global g_FloatingGuisActive
+    global ARROW_LBUTTON_SHORT_CLICK_MS, ARROW_UD_LBUTTON_CLICK_MS, ARROW_LBUTTON_MIN_CLICK_MS, ARROW_COMBO_COOLDOWN_MS
+
+    dir := GetActiveArrowHoldDir()
+    if (dir == "") {
+        SendEvent("{Blind}{LButton Down}")
+        KeyWait("LButton")
+        SendEvent("{Blind}{LButton Up}")
+        return
+    }
+
+    st := g_ArrowHoldState[dir]
+    st.comboUsed := true
+
+    lbtnDownTick := A_TickCount
+    maxClickMs   := (dir == "Left" || dir == "Right")
+        ? (IsSet(ARROW_LBUTTON_SHORT_CLICK_MS) ? ARROW_LBUTTON_SHORT_CLICK_MS : 280)
+        : (IsSet(ARROW_UD_LBUTTON_CLICK_MS)    ? ARROW_UD_LBUTTON_CLICK_MS    : 450)
+    minClickMs   := IsSet(ARROW_LBUTTON_MIN_CLICK_MS) ? ARROW_LBUTTON_MIN_CLICK_MS : 15
+    cooldownMs   := IsSet(ARROW_COMBO_COOLDOWN_MS)    ? ARROW_COMBO_COOLDOWN_MS    : 180
+
+    if (st.lastFireTick > 0 && (lbtnDownTick - st.lastFireTick < cooldownMs)) {
+        KeyWait("LButton", "T0.5")
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
+
+    isValidClick := KeyWait("LButton", "T" . (maxClickMs / 1000.0))
+    lbtnDuration := A_TickCount - lbtnDownTick
+
+    ; 清零划词拖拽追踪状态，避免短击释放时误触发划词弹窗
+    g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+    if (!isValidClick) {
+        KeyWait("LButton")
+        return
+    }
+
+    if (lbtnDuration < minClickMs)
+        return
+
+    nowTick := A_TickCount
+    if (st.lastFireTick > 0 && (nowTick - st.lastFireTick < cooldownMs))
+        return
+
+    st.lastFireTick := nowTick
+    if (g_FloatingGuisActive)
+        RadialCluster.HideAll()
+
+    switch dir {
+        case "Left":
+            WindowTileManager.MoveWindowSlotCounterClockwise()
+        case "Right":
+            WindowTileManager.MoveWindowSlotClockwise()
+        case "Down":
+            WindowCycle.MinimizeWindowUnderMouse(true)
+        case "Up":
+            WindowCycle.MaximizeWindowUnderMouse(true)
+    }
+}
+
+~*Left Up:: {
+    global g_ArrowHoldState
+    st := g_ArrowHoldState["Left"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+}
+
+~*Right Up:: {
+    global g_ArrowHoldState
+    st := g_ArrowHoldState["Right"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+}
+
+~*Up Up:: {
+    global g_ArrowHoldState
+    st := g_ArrowHoldState["Up"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+}
+
+~*Down Up:: {
+    global g_ArrowHoldState
+    st := g_ArrowHoldState["Down"]
+    st.held := false, st.downTick := 0, st.comboUsed := false
+}
+
+$Left::HandleArrowKey("Left")
+$Right::HandleArrowKey("Right")
+$Up::HandleArrowKey("Up")
+$Down::HandleArrowKey("Down")
+
+HandleArrowKey(dir) {
+    global g_IsScriptPaused, g_ArrowHoldState
+    global ARROW_HOLD_REPEAT_DELAY_MS
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        Send("{Blind}{" . dir . "}")
+        return
+    }
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P") || GetKeyState("F2", "P") || GetKeyState("``", "P")) {
+        Send("{Blind}{" . dir . "}")
+        return
+    }
+
+    st := g_ArrowHoldState[dir]
+    if (st.held)
+        return
+
+    downTick     := A_TickCount
+    repeatDelay  := IsSet(ARROW_HOLD_REPEAT_DELAY_MS) ? ARROW_HOLD_REPEAT_DELAY_MS : 380
+    st.held      := true
+    st.downTick  := downTick
+    st.comboUsed := GetKeyState("LButton", "P") ? true : false
+
+    try {
+        if (!st.comboUsed) {
+            Send("{Blind}{" . dir . "}")
+        }
+
+        while GetKeyState(dir, "P") {
+            if (GetKeyState("LButton", "P")) {
+                st.comboUsed := true
+            }
+
+            if (!st.comboUsed && (A_TickCount - downTick >= repeatDelay)) {
+                Send("{Blind}{" . dir . "}")
+                Sleep(35)
+            } else {
+                Sleep(12)
+            }
+        }
+    } finally {
+        st.held      := false
+        st.downTick  := 0
+        st.comboUsed := false
+    }
+}
 
 ; ==============================================================================
 ;           【F3 智能长短按调度：短按粘贴 (^v)，长按全选再粘贴 (^a -> ^v)】
@@ -12866,7 +13117,7 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2719 行
+* **代码行数**：2866 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -12908,6 +13159,153 @@ class WindowTileManager {
     static slotCycleKey              := ""
     static suppressAutoResizeHwnd    := 0
     static suppressAutoResizeUntil   := 0
+
+    ; ==========================================================================
+    ;   【按槽位顺时针(左->右) / 逆时针(右->左)移动目标窗口】
+    ; ==========================================================================
+
+    static MoveWindowSlotCounterClockwise() {
+        this.MoveWindowBySlotStep(-1)
+    }
+
+    static MoveWindowSlotClockwise() {
+        this.MoveWindowBySlotStep(1)
+    }
+
+    static MoveWindowBySlotStep(step := 1) {
+        ; 1. 优先锁定鼠标悬停下的窗口，其次回退到当前活动窗口
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        targetHwnd := 0
+        if (rawHwnd) {
+            rootHwnd := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
+            candHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : rawHwnd
+            if this.IsValidWindowForEvacuate(candHwnd)
+                targetHwnd := candHwnd
+        }
+
+        if (!targetHwnd) {
+            actHwnd := WinActive("A")
+            if (actHwnd && this.IsValidWindowForEvacuate(actHwnd))
+                targetHwnd := actHwnd
+        }
+
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd)) {
+            SysUtils.ShowTip("ℹ 当前无可用移动窗口", 1200)
+            return
+        }
+
+        mon := this.GetWindowMonitor(targetHwnd)
+        slots := this.GetActiveMonitorSlots(mon)
+        slotCount := slots.Length
+        if (slotCount < 2) {
+            SysUtils.ShowTip("ℹ 当前屏幕至少需要 2 个分屏槽位", 1200)
+            return
+        }
+
+        ; 2. 确定当前窗口所在槽位 (若未匹配到具体槽位则从第 1 槽位起算)
+        curSlotIdx := this.GetWindowSlotIndex(targetHwnd, mon)
+        if (curSlotIdx < 1 || curSlotIdx > slotCount)
+            curSlotIdx := 1
+
+        ; 3. 构造槽位循环序：横向布局(2/3/5)天然为从左到右；网格布局(4/6)映射为顺时针环形序
+        order := this.BuildSlotCycleOrder(slotCount)
+        posInOrder := 1
+        for idx, sIdx in order {
+            if (sIdx == curSlotIdx) {
+                posInOrder := idx
+                break
+            }
+        }
+
+        nextPos := posInOrder + (step >= 0 ? 1 : -1)
+        if (nextPos > order.Length)
+            nextPos := 1
+        else if (nextPos < 1)
+            nextPos := order.Length
+
+        targetSlotIdx := order[nextPos]
+        targetSlot := slots[targetSlotIdx]
+
+        ; 4. 若窗口处于最大化/最小化则先恢复正常态，再移动至目标槽位
+        try {
+            if (WinGetMinMax("ahk_id " . targetHwnd) != 0)
+                WinRestore("ahk_id " . targetHwnd)
+
+            WinMove(targetSlot.x, targetSlot.y, targetSlot.w, targetSlot.h, "ahk_id " . targetHwnd)
+            this.slotLastActiveTime[mon . "_" . targetSlotIdx] := A_TickCount
+
+            ; 同步更新置顶(Pin)窗口缓存坐标与槽位
+            if (this.pinnedWindows.Has(targetHwnd)) {
+                p := this.pinnedWindows[targetHwnd]
+                p.mon := mon
+                p.slotIdx := targetSlotIdx
+                p.slot := targetSlot
+                p.w := targetSlot.w
+                p.h := targetSlot.h
+                p.graceTime := A_TickCount + 800
+            }
+
+            SysUtils.BringToTop(targetHwnd)
+            arrowIcon := (step >= 0) ? "➡️ 顺时针/右移至槽位 " : "⬅️ 逆时针/左移至槽位 "
+            SysUtils.ShowTip(arrowIcon . targetSlotIdx . "/" . slotCount, 1000)
+        } catch {
+            SysUtils.ShowTip("❌ 移动窗口槽位失败", 1200)
+        }
+    }
+
+    static BuildSlotCycleOrder(slotCount) {
+        if (slotCount == 4)
+            return [1, 2, 4, 3]       ; 2x2 网格：左上 -> 右上 -> 右下 -> 左下 (顺时针)
+        if (slotCount == 6)
+            return [1, 2, 3, 6, 5, 4] ; 2x3 网格：上排左中右 -> 下排右中左 (顺时针)
+
+        order := []
+        Loop slotCount
+            order.Push(A_Index)
+        return order
+    }
+
+    static GetActiveMonitorSlots(mon) {
+        ; 若 WindowTileManager 内部已缓存当前屏幕槽位表则直接读取；否则按当前屏幕窗口数回退生成 2/3 分屏槽位
+        if (this.HasOwnProp("monitorSlots") && IsObject(this.monitorSlots) && this.monitorSlots.Has(mon)) {
+            cached := this.monitorSlots[mon]
+            if (IsObject(cached) && cached.Length >= 2)
+                return cached
+        }
+
+        MonitorGetWorkArea(mon, &wL, &wT, &wR, &wB)
+        totalW := wR - wL
+        totalH := wB - wT
+
+        ; 检查当前屏幕是否存在已对齐的 3 槽位窗口，否则默认 2 槽位左右分屏
+        count := 2
+        for hwnd in WinGetList() {
+            if !this.IsValidWindowForEvacuate(hwnd)
+                continue
+            if (this.GetWindowMonitor(hwnd) != mon)
+                continue
+            try {
+                WinGetPos(,, &ww, , "ahk_id " . hwnd)
+                if (Abs(ww - (totalW // 3)) <= 35) {
+                    count := 3
+                    break
+                }
+            }
+        }
+
+        slots := []
+        slotW := totalW // count
+        Loop count {
+            sx := wL + (A_Index - 1) * slotW
+            sw := (A_Index == count) ? (wR - sx) : slotW
+            slots.Push({ x: sx, y: wT, w: sw, h: totalH })
+        }
+        return slots
+    }
 
     ; ==============================================================================
     ;           【一、 系统级 ShellHook 监听与自适应 / 焦点避让 / 巡检引擎】
