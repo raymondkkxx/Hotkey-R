@@ -292,7 +292,11 @@ class WindowCycle {
             minMax := WinGetMinMax("ahk_id " . targetHwnd)
             if (minMax == -1) {
                 WinRestore("ahk_id " . targetHwnd)
+                minMax := 0
             }
+
+            SysUtils.BringToTop(targetHwnd)
+
             if (minMax == 1) {
                 WinRestore("ahk_id " . targetHwnd)
                 if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) == 1) {
@@ -302,6 +306,9 @@ class WindowCycle {
                 SysUtils.ShowTip("🔄 已恢复当前窗口至正常大小", 1200)
             } else {
                 WinMaximize("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) != 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+                }
                 SysUtils.BringToTop(targetHwnd)
                 SysUtils.ShowTip("⬜ 已最大化当前窗口", 1200)
             }
@@ -694,19 +701,43 @@ class WindowCycle {
         }
     }
 
-    ; --- 鼠标手势快捷最大化 / 还原窗口 ---
+    ; --- 鼠标手势快捷最大化 / 还原窗口 (未激活后台窗口同步置顶激活) ---
     static ToggleMaximizeUnderMouse() {
-        MouseGetPos(,, &hoverWin)
-        if hoverWin {
-            try {
-                if (WinGetMinMax("ahk_id " hoverWin) == 1) {
-                    WinRestore("ahk_id " hoverWin)
-                } else {
-                    WinMaximize("ahk_id " hoverWin)
-                }
-            } catch {
-                SysUtils.ShowTip("❌ 窗口操作失败")
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        targetHwnd := this.ResolveTargetWindowAtPoint(mX, mY, rawHwnd)
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        try {
+            minMax := WinGetMinMax("ahk_id " . targetHwnd)
+            if (minMax == -1) {
+                WinRestore("ahk_id " . targetHwnd)
+                minMax := 0
             }
+
+            ; 先将后台未激活窗口前置并激活，防止仅在原 Z 序层级最大化导致仍被其他窗口遮挡
+            SysUtils.BringToTop(targetHwnd)
+
+            if (minMax == 1) {
+                WinRestore("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) == 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 9) ; SW_RESTORE 兜底
+                }
+            } else {
+                WinMaximize("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) != 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+                }
+            }
+
+            ; 再次确认窗口处于 Z 序最顶端与前台激活状态
+            SysUtils.BringToTop(targetHwnd)
+        } catch {
+            SysUtils.ShowTip("❌ 窗口操作失败")
         }
     }
 }

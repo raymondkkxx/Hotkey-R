@@ -121,7 +121,7 @@ class SysUtils {
         return out
     }
 
-    ; --- 智能窗口前置与激活 (带跨线程输入绑定) ---
+    ; --- 智能窗口前置与激活 (带双端跨线程输入绑定与 Z 序强制置顶) ---
     static BringToTop(hwnd) {
         if !hwnd || !WinExist("ahk_id " . hwnd)
             return
@@ -131,16 +131,25 @@ class SysUtils {
 
         curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
         fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
-        fgThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt")
+        fgThread := fgHwnd ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
+        targetThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt")
 
-        if (fgThread != curThread)
+        if (fgThread && fgThread != curThread)
             DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1)
+        if (targetThread && targetThread != curThread && targetThread != fgThread)
+            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 1)
 
+        ; HWND_TOP (0) + SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_SHOWWINDOW (0x0040) = 0x0043
+        DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0043)
         DllCall("User32\BringWindowToTop", "Ptr", hwnd)
         DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
-        try WinActivate("ahk_id " . hwnd)
+        if (DllCall("User32\GetForegroundWindow", "Ptr") != hwnd) {
+            try WinActivate("ahk_id " . hwnd)
+        }
 
-        if (fgThread != curThread)
+        if (targetThread && targetThread != curThread && targetThread != fgThread)
+            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 0)
+        if (fgThread && fgThread != curThread)
             DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
     }
 
