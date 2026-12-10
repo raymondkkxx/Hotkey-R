@@ -5,13 +5,14 @@
 ; ==============================================================================
 
 class RadialCluster {
-    ; --- 圆角背景窗口样式与时长配置 ---
+    ; --- 圆角背景窗口样式与默认时长配置 (优先读取 Settings.ahk 中的 CFG_Radial* 全局配置) ---
     static BG_TRANSPARENCY_PERCENT := 95        ; 95% 透明 (Alpha = 13，边缘自然柔和偏淡)
     static BG_COLOR_RGB            := 0x808080  ; 纯灰背景 (RRGGBB)
     static BG_PADDING              := 10        ; 圆角面板相对最外侧图标保留的边缘距离 (px)
     static BG_CORNER_RADIUS        := 16        ; 四周圆角半径 (逻辑 px，随 DPI 缩放)
-    static FULL_DISPLAY_DURATION   := 4000      ; 全量呼出 / 拖拽松手 / 短击空白处统一重置周期 (ms)
-    static BRIEF_DISPLAY_DURATION  := 2500      ; 划词 / 图片模式展示时长 (ms)
+    static FULL_DISPLAY_DURATION   := 5500      ; 全量呼出 / 拖拽松手 / 短击空白处统一重置周期默认值 (ms)
+    static BRIEF_DISPLAY_DURATION  := 4000      ; 划词 / 图片模式展示时长默认值 (ms)
+    static ITEM_DISPLAY_DURATION   := 3500      ; 单个图标展示时长默认值 (ms)
     static BLANK_DBLCLICK_MAX_MS   := 450       ; 空白处快速双击最大时间间隔 (ms)
     static BLANK_DBLCLICK_MAX_DIST := 10        ; 空白处快速双击允许的最大位移 (逻辑 px，随 DPI 缩放)
 
@@ -33,6 +34,21 @@ class RadialCluster {
     static lastBlankClickTime := 0
     static lastBlankClickX    := 0
     static lastBlankClickY    := 0
+
+    static GetFullDisplayDuration() {
+        global CFG_RadialFullDisplayMs
+        return (IsSet(CFG_RadialFullDisplayMs) && CFG_RadialFullDisplayMs > 0) ? CFG_RadialFullDisplayMs : this.FULL_DISPLAY_DURATION
+    }
+
+    static GetBriefDisplayDuration() {
+        global CFG_RadialBriefDisplayMs
+        return (IsSet(CFG_RadialBriefDisplayMs) && CFG_RadialBriefDisplayMs > 0) ? CFG_RadialBriefDisplayMs : this.BRIEF_DISPLAY_DURATION
+    }
+
+    static GetItemDisplayDuration() {
+        global CFG_RadialItemDisplayMs
+        return (IsSet(CFG_RadialItemDisplayMs) && CFG_RadialItemDisplayMs > 0) ? CFG_RadialItemDisplayMs : this.ITEM_DISPLAY_DURATION
+    }
 
     class Item {
         __New(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -60,7 +76,7 @@ class RadialCluster {
 
         ExecuteAction() {
             if (RadialCluster.IsKeepAliveItem(this.id)) {
-                RadialCluster.ExtendDisplay(4000)
+                RadialCluster.ExtendDisplay()
             } else {
                 RadialCluster.HideAll()
             }
@@ -77,7 +93,7 @@ class RadialCluster {
 
         ExecuteRAction() {
             if (RadialCluster.IsKeepAliveItem(this.id)) {
-                RadialCluster.ExtendDisplay(4000)
+                RadialCluster.ExtendDisplay()
             } else {
                 RadialCluster.HideAll()
             }
@@ -180,7 +196,7 @@ class RadialCluster {
         item.customH := h
     }
 
-    ; --- 判断点击后是否需要保留所有图标并延长 4 秒展示 ---
+    ; --- 判断点击后是否需要保留所有图标并延长完整展示周期 ---
     static IsKeepAliveItem(id) {
         static keepAliveMap := Map(
             "copy", true,
@@ -221,11 +237,13 @@ class RadialCluster {
         }
     }
 
-    ; --- 延长当前所有可见悬浮图标的展示时间 (默认 4000ms) ---
-    static ExtendDisplay(durationMs := 4000) {
+    ; --- 延长当前所有可见悬浮图标的展示时间 (默认读取 CFG_RadialFullDisplayMs) ---
+    static ExtendDisplay(durationMs := -1) {
         global g_FloatingGuisActive
         if (!g_FloatingGuisActive || !this.gui)
             return
+        if (durationMs < 0)
+            durationMs := this.GetFullDisplayDuration()
         this.ClearItemTimers()
         this.DisplayCanvas()
         this.ScheduleHide(durationMs)
@@ -610,7 +628,10 @@ class RadialCluster {
     }
 
     ; --- 极速全量显示：若已固定则按 movePinned 决定是否将固定窗口位移至鼠标附近 ---
-    static ShowAll(duration := 4000, movePinned := true) {
+    static ShowAll(duration := -1, movePinned := true) {
+        if (duration < 0)
+            duration := this.GetFullDisplayDuration()
+
         if PinnedClusterManager.IsPinnedVisible() {
             this.HideAll()
             if (movePinned) {
@@ -649,7 +670,15 @@ class RadialCluster {
     }
 
     ; --- 图片/本地文件就绪模式（仅剪贴板被动变化时自动调用）：若已固定则按 movePinned 决定是否位移 ---
-    static ShowImageMode(promptDuration := 2500, geminiDuration := 2500, lensDuration := 2500, isPureFile := false, movePinned := true) {
+    static ShowImageMode(promptDuration := -1, geminiDuration := -1, lensDuration := -1, isPureFile := false, movePinned := true) {
+        briefDur := this.GetBriefDisplayDuration()
+        if (promptDuration < 0)
+            promptDuration := briefDur
+        if (geminiDuration < 0)
+            geminiDuration := briefDur
+        if (lensDuration < 0)
+            lensDuration := briefDur
+
         if PinnedClusterManager.IsPinnedVisible() {
             this.HideAll()
             if (movePinned) {
@@ -687,8 +716,11 @@ class RadialCluster {
         this.ScheduleHide(maxDur)
     }
 
-    ; --- 显示单个图标 (默认 2 秒) ---
-    static ShowItem(id, duration := 2000) {
+    ; --- 显示单个图标 (默认读取 CFG_RadialItemDisplayMs) ---
+    static ShowItem(id, duration := -1) {
+        if (duration < 0)
+            duration := this.GetItemDisplayDuration()
+
         this.Init()
         if !this.items.Has(id)
             return
@@ -978,8 +1010,8 @@ class RadialCluster {
                 } else {
                     this.ResetBlankClickState()
                 }
-                ; 无论拖拽松手还是短击空白处，统一重置为一个完整显示周期 (4000ms)
-                this.ScheduleHide(this.FULL_DISPLAY_DURATION)
+                ; 无论拖拽松手还是短击空白处，统一重置为一个完整显示周期
+                this.ScheduleHide(this.GetFullDisplayDuration())
             } else {
                 this.ResetBlankClickState()
             }
@@ -1064,124 +1096,124 @@ $RButton:: {
 ; ==============================================================================
 ;           【完全向下兼容的全局调度别名】
 ; ==============================================================================
-ShowAllFloatingIcons(duration := 4000, movePinned := true) => RadialCluster.ShowAll(duration, movePinned)
+ShowAllFloatingIcons(duration := -1, movePinned := true) => RadialCluster.ShowAll(duration, movePinned)
 HideAllFloatingGuis(*)                 => RadialCluster.HideAll()
 GetHoveredFloatingGui()                => RadialCluster.GetHovered()
 IsRecordOriginalPending()              => RadialCluster.IsRecordOriginalPending()
 
-ShowPadlockIcon(duration := 2000)      => RadialCluster.ShowItem("padlock", duration)
+ShowPadlockIcon(duration := -1)      => RadialCluster.ShowItem("padlock", duration)
 HidePadlockIcon(*)                     => RadialCluster.HideItem("padlock")
-ShowPromptManagerIcon(duration := 2000)=> RadialCluster.ShowItem("prompt_manager", duration)
+ShowPromptManagerIcon(duration := -1)=> RadialCluster.ShowItem("prompt_manager", duration)
 HidePromptManagerIcon(*)               => RadialCluster.HideItem("prompt_manager")
-ShowPromptIcon(duration := 2000)       => RadialCluster.ShowItem("prompt", duration)
+ShowPromptIcon(duration := -1)       => RadialCluster.ShowItem("prompt", duration)
 HidePromptIcon(*)                      => RadialCluster.HideItem("prompt")
-ShowSnipastePasteIcon(duration := 2000)=> RadialCluster.ShowItem("snipaste_paste", duration)
+ShowSnipastePasteIcon(duration := -1)=> RadialCluster.ShowItem("snipaste_paste", duration)
 HideSnipastePasteIcon(*)               => RadialCluster.HideItem("snipaste_paste")
-ShowOpenAIIcon(duration := 2000)       => RadialCluster.ShowItem("openai", duration)
+ShowOpenAIIcon(duration := -1)       => RadialCluster.ShowItem("openai", duration)
 HideOpenAIIcon(*)                      => RadialCluster.HideItem("openai")
-ShowWeChatIcon(duration := 2000)       => RadialCluster.ShowItem("wechat", duration)
+ShowWeChatIcon(duration := -1)       => RadialCluster.ShowItem("wechat", duration)
 HideWeChatIcon(*)                      => RadialCluster.HideItem("wechat")
-ShowFloatingIcon(duration := 2000)     => RadialCluster.ShowItem("gemini", duration)
+ShowFloatingIcon(duration := -1)     => RadialCluster.ShowItem("gemini", duration)
 HideFloatingIcon(*)                    => RadialCluster.HideItem("gemini")
-ShowQuickAllIcon(duration := 2000)     => RadialCluster.ShowItem("quick-all", duration)
+ShowQuickAllIcon(duration := -1)     => RadialCluster.ShowItem("quick-all", duration)
 HideQuickAllIcon(*)                    => RadialCluster.HideItem("quick-all")
-ShowPixPinIcon(duration := 2000)       => RadialCluster.ShowItem("pixpin", duration)
+ShowPixPinIcon(duration := -1)       => RadialCluster.ShowItem("pixpin", duration)
 HidePixPinIcon(*)                      => RadialCluster.HideItem("pixpin")
-ShowSnipasteIcon(duration := 2000)     => RadialCluster.ShowItem("snipaste", duration)
+ShowSnipasteIcon(duration := -1)     => RadialCluster.ShowItem("snipaste", duration)
 HideSnipasteIcon(*)                    => RadialCluster.HideItem("snipaste")
-ShowOcrIcon(duration := 2000)          => RadialCluster.ShowItem("ocr", duration)
+ShowOcrIcon(duration := -1)          => RadialCluster.ShowItem("ocr", duration)
 HideOcrIcon(*)                         => RadialCluster.HideItem("ocr")
-ShowExcerptIcon(duration := 2000)      => RadialCluster.ShowItem("excerpt", duration)
+ShowExcerptIcon(duration := -1)      => RadialCluster.ShowItem("excerpt", duration)
 HideExcerptIcon(*)                     => RadialCluster.HideItem("excerpt")
-ShowDouYinIcon(duration := 2000)       => RadialCluster.ShowItem("douyin", duration)
+ShowDouYinIcon(duration := -1)       => RadialCluster.ShowItem("douyin", duration)
 HideDouYinIcon(*)                      => RadialCluster.HideItem("douyin")
-ShowTikTokIcon(duration := 2000)       => RadialCluster.ShowItem("tiktok", duration)
+ShowTikTokIcon(duration := -1)       => RadialCluster.ShowItem("tiktok", duration)
 HideTikTokIcon(*)                      => RadialCluster.HideItem("tiktok")
-ShowXIcon(duration := 2000)            => RadialCluster.ShowItem("x", duration)
+ShowXIcon(duration := -1)            => RadialCluster.ShowItem("x", duration)
 HideXIcon(*)                           => RadialCluster.HideItem("x")
-ShowRedditIcon(duration := 2000)       => RadialCluster.ShowItem("reddit", duration)
+ShowRedditIcon(duration := -1)       => RadialCluster.ShowItem("reddit", duration)
 HideRedditIcon(*)                      => RadialCluster.HideItem("reddit")
-ShowZhihuIcon(duration := 2000)        => RadialCluster.ShowItem("zhihu", duration)
+ShowZhihuIcon(duration := -1)        => RadialCluster.ShowItem("zhihu", duration)
 HideZhihuIcon(*)                       => RadialCluster.HideItem("zhihu")
-ShowBilibiliIcon(duration := 2000)     => RadialCluster.ShowItem("bilibili", duration)
+ShowBilibiliIcon(duration := -1)     => RadialCluster.ShowItem("bilibili", duration)
 HideBilibiliIcon(*)                    => RadialCluster.HideItem("bilibili")
-ShowXiaohongshuIcon(duration := 2000)  => RadialCluster.ShowItem("xiaohongshu", duration)
+ShowXiaohongshuIcon(duration := -1)  => RadialCluster.ShowItem("xiaohongshu", duration)
 HideXiaohongshuIcon(*)                 => RadialCluster.HideItem("xiaohongshu")
-ShowYouTubeIcon(duration := 2000)      => RadialCluster.ShowItem("youtube", duration)
+ShowYouTubeIcon(duration := -1)      => RadialCluster.ShowItem("youtube", duration)
 HideYouTubeIcon(*)                     => RadialCluster.HideItem("youtube")
-ShowGithubIcon(duration := 2000)       => RadialCluster.ShowItem("github", duration)
+ShowGithubIcon(duration := -1)       => RadialCluster.ShowItem("github", duration)
 HideGithubIcon(*)                      => RadialCluster.HideItem("github")
-ShowGoogleIcon(duration := 2000)       => RadialCluster.ShowItem("google", duration)
+ShowGoogleIcon(duration := -1)       => RadialCluster.ShowItem("google", duration)
 HideGoogleIcon(*)                      => RadialCluster.HideItem("google")
-ShowGoogleImageIcon(duration := 2000)  => RadialCluster.ShowItem("google_image", duration)
+ShowGoogleImageIcon(duration := -1)  => RadialCluster.ShowItem("google_image", duration)
 HideGoogleImageIcon(*)                 => RadialCluster.HideItem("google_image")
-ShowGoogleLensIcon(duration := 2000)   => RadialCluster.ShowItem("google_lens", duration)
+ShowGoogleLensIcon(duration := -1)   => RadialCluster.ShowItem("google_lens", duration)
 HideGoogleLensIcon(*)                  => RadialCluster.HideItem("google_lens")
-ShowEdgeIcon(duration := 2000)         => RadialCluster.ShowItem("edge", duration)
+ShowEdgeIcon(duration := -1)         => RadialCluster.ShowItem("edge", duration)
 HideEdgeIcon(*)                        => RadialCluster.HideItem("edge")
-ShowFirefoxIcon(duration := 2000)      => RadialCluster.ShowItem("firefox", duration)
+ShowFirefoxIcon(duration := -1)      => RadialCluster.ShowItem("firefox", duration)
 HideFirefoxIcon(*)                     => RadialCluster.HideItem("firefox")
-ShowShoppingIcon(duration := 2000)     => RadialCluster.ShowItem("shopping", duration)
+ShowShoppingIcon(duration := -1)     => RadialCluster.ShowItem("shopping", duration)
 HideShoppingIcon(*)                    => RadialCluster.HideItem("shopping")
-ShowZLibraryIcon(duration := 2000)     => RadialCluster.ShowItem("zlibrary", duration)
+ShowZLibraryIcon(duration := -1)     => RadialCluster.ShowItem("zlibrary", duration)
 HideZLibraryIcon(*)                    => RadialCluster.HideItem("zlibrary")
-ShowAnnaIcon(duration := 2000)         => RadialCluster.ShowItem("anna", duration)
+ShowAnnaIcon(duration := -1)         => RadialCluster.ShowItem("anna", duration)
 HideAnnaIcon(*)                        => RadialCluster.HideItem("anna")
-ShowSemiconductorIcon(duration := 2000)=> RadialCluster.ShowItem("semiconductor", duration)
+ShowSemiconductorIcon(duration := -1)=> RadialCluster.ShowItem("semiconductor", duration)
 HideSemiconductorIcon(*)               => RadialCluster.HideItem("semiconductor")
-ShowTranslateIcon(duration := 2000)    => RadialCluster.ShowItem("translate", duration)
+ShowTranslateIcon(duration := -1)    => RadialCluster.ShowItem("translate", duration)
 HideTranslateIcon(*)                   => RadialCluster.HideItem("translate")
-ShowEnglishDictIcon(duration := 2000)  => RadialCluster.ShowItem("english_dict", duration)
+ShowEnglishDictIcon(duration := -1)  => RadialCluster.ShowItem("english_dict", duration)
 HideEnglishDictIcon(*)                 => RadialCluster.HideItem("english_dict")
-ShowYouGlishIcon(duration := 2000)     => RadialCluster.ShowItem("youglish", duration)
+ShowYouGlishIcon(duration := -1)     => RadialCluster.ShowItem("youglish", duration)
 HideYouGlishIcon(*)                    => RadialCluster.HideItem("youglish")
-ShowKokoroTtsIcon(duration := 2000)    => RadialCluster.ShowItem("kokoro_tts", duration)
+ShowKokoroTtsIcon(duration := -1)    => RadialCluster.ShowItem("kokoro_tts", duration)
 HideKokoroTtsIcon(*)                   => RadialCluster.HideItem("kokoro_tts")
-ShowChatTtsIcon(duration := 2000)      => RadialCluster.ShowItem("chat_tts", duration)
+ShowChatTtsIcon(duration := -1)      => RadialCluster.ShowItem("chat_tts", duration)
 HideChatTtsIcon(*)                     => RadialCluster.HideItem("chat_tts")
-ShowOriginalIcon(duration := 2000)     => RadialCluster.ShowItem("original", duration)
+ShowOriginalIcon(duration := -1)     => RadialCluster.ShowItem("original", duration)
 HideOriginalIcon(*)                    => RadialCluster.HideItem("original")
-ShowEverythingIcon(duration := 2000)   => RadialCluster.ShowItem("everything", duration)
+ShowEverythingIcon(duration := -1)   => RadialCluster.ShowItem("everything", duration)
 HideEverythingIcon(*)                  => RadialCluster.HideItem("everything")
-ShowAnytxtIcon(duration := 2000)       => RadialCluster.ShowItem("anytxt", duration)
+ShowAnytxtIcon(duration := -1)       => RadialCluster.ShowItem("anytxt", duration)
 HideAnytxtIcon(*)                      => RadialCluster.HideItem("anytxt")
-ShowPwaIcon(duration := 2000)          => RadialCluster.ShowItem("pwa", duration)
+ShowPwaIcon(duration := -1)          => RadialCluster.ShowItem("pwa", duration)
 HidePwaIcon(*)                         => RadialCluster.HideItem("pwa")
-ShowWindowsListIcon(duration := 2000)  => RadialCluster.ShowItem("windows_list", duration)
+ShowWindowsListIcon(duration := -1)  => RadialCluster.ShowItem("windows_list", duration)
 HideWindowsListIcon(*)                 => RadialCluster.HideItem("windows_list")
-ShowFindIcon(duration := 2000)         => RadialCluster.ShowItem("find", duration)
+ShowFindIcon(duration := -1)         => RadialCluster.ShowItem("find", duration)
 HideFindIcon(*)                        => RadialCluster.HideItem("find")
-ShowCopyIcon(duration := 2000)         => RadialCluster.ShowItem("copy", duration)
+ShowCopyIcon(duration := -1)         => RadialCluster.ShowItem("copy", duration)
 HideCopyIcon(*)                        => RadialCluster.HideItem("copy")
-ShowPasteIcon(duration := 2000)        => RadialCluster.ShowItem("paste", duration)
+ShowPasteIcon(duration := -1)        => RadialCluster.ShowItem("paste", duration)
 HidePasteIcon(*)                       => RadialCluster.HideItem("paste")
-ShowBackspaceIcon(duration := 2000)    => RadialCluster.ShowItem("backspace", duration)
+ShowBackspaceIcon(duration := -1)    => RadialCluster.ShowItem("backspace", duration)
 HideBackspaceIcon(*)                   => RadialCluster.HideItem("backspace")
-ShowUndoIcon(duration := 2000)         => RadialCluster.ShowItem("undo", duration)
+ShowUndoIcon(duration := -1)         => RadialCluster.ShowItem("undo", duration)
 HideUndoIcon(*)                        => RadialCluster.HideItem("undo")
-ShowCopyQIcon(duration := 2000)        => RadialCluster.ShowItem("copyq", duration)
+ShowCopyQIcon(duration := -1)        => RadialCluster.ShowItem("copyq", duration)
 HideCopyQIcon(*)                       => RadialCluster.HideItem("copyq")
-ShowWeTypeIcon(duration := 2000)       => RadialCluster.ShowItem("wetype", duration)
+ShowWeTypeIcon(duration := -1)       => RadialCluster.ShowItem("wetype", duration)
 HideWeTypeIcon(*)                      => RadialCluster.HideItem("wetype")
-ShowPauseIcon(duration := 2000)        => RadialCluster.ShowItem("pause", duration)
+ShowPauseIcon(duration := -1)        => RadialCluster.ShowItem("pause", duration)
 HidePauseIcon(*)                       => RadialCluster.HideItem("pause")
-ShowMaximizeIcon(duration := 2000)     => RadialCluster.ShowItem("maximize_win", duration)
+ShowMaximizeIcon(duration := -1)     => RadialCluster.ShowItem("maximize_win", duration)
 HideMaximizeIcon(*)                    => RadialCluster.HideItem("maximize_win")
-ShowPinWindowIcon(duration := 2000)    => RadialCluster.ShowItem("pin_window", duration)
+ShowPinWindowIcon(duration := -1)    => RadialCluster.ShowItem("pin_window", duration)
 HidePinWindowIcon(*)                   => RadialCluster.HideItem("pin_window")
-ShowDesktopIcon(duration := 2000)      => RadialCluster.ShowItem("show_desktop", duration)
+ShowDesktopIcon(duration := -1)      => RadialCluster.ShowItem("show_desktop", duration)
 HideDesktopIcon(*)                     => RadialCluster.HideItem("show_desktop")
-ShowTile1Icon(duration := 2000)        => RadialCluster.ShowItem("tile_1", duration)
+ShowTile1Icon(duration := -1)        => RadialCluster.ShowItem("tile_1", duration)
 HideTile1Icon(*)                       => RadialCluster.HideItem("tile_1")
-ShowTile2Icon(duration := 2000)        => RadialCluster.ShowItem("tile_2", duration)
+ShowTile2Icon(duration := -1)        => RadialCluster.ShowItem("tile_2", duration)
 HideTile2Icon(*)                       => RadialCluster.HideItem("tile_2")
-ShowTile3Icon(duration := 2000)        => RadialCluster.ShowItem("tile_3", duration)
+ShowTile3Icon(duration := -1)        => RadialCluster.ShowItem("tile_3", duration)
 HideTile3Icon(*)                       => RadialCluster.HideItem("tile_3")
-ShowTile4Icon(duration := 2000)        => RadialCluster.ShowItem("tile_4", duration)
+ShowTile4Icon(duration := -1)        => RadialCluster.ShowItem("tile_4", duration)
 HideTile4Icon(*)                       => RadialCluster.HideItem("tile_4")
-ShowTile5Icon(duration := 2000)        => RadialCluster.ShowItem("tile_5", duration)
+ShowTile5Icon(duration := -1)        => RadialCluster.ShowItem("tile_5", duration)
 HideTile5Icon(*)                       => RadialCluster.HideItem("tile_5")
-ShowTile6Icon(duration := 2000)        => RadialCluster.ShowItem("tile_6", duration)
+ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duration)
 HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
-ShowVSCodeIcon(duration := 2000)       => RadialCluster.ShowItem("vscode", duration)
+ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")

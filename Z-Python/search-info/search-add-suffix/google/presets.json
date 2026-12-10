@@ -35,6 +35,11 @@
       "name": "无后缀常规搜索",
       "mode": "suffix",
       "content": ""
+    },
+    {
+      "name": "痞客邦",
+      "mode": "suffix",
+      "content": " 痞客邦"
     }
   ]
 }

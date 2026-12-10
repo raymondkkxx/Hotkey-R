@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-10 19:40:47  
+> **生成时间**：2026-12-10 22:54:37  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**22878** 行 | 总大小：**864.83 KB**  
+> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23073** 行 | 总大小：**871.65 KB**  
 
 ---
 
@@ -12,17 +12,17 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.05 | 133 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.04 | 377 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 19.25 | 344 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.16 | 129 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 19.52 | 347 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.22 | 130 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 58.57 | 1184 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 58.96 | 1187 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.35 | 781 |
 | 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.24 | 460 |
-| 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 31.95 | 1018 |
+| 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
 | 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 74.84 | 2171 |
@@ -594,7 +594,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：344 行
+* **代码行数**：347 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -608,7 +608,7 @@ A_MaxHotkeysPerInterval := 99000
 ; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
 
 ; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
-global CFG_PromptManagerOffsetX := -136     ; 独立提示词管理器 (h42)：12点钟偏左外侧，点击直接唤起词库
+global CFG_PromptManagerOffsetX := -182     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
 global CFG_PromptManagerOffsetY := 38
 global CFG_PromptManagerSize    := "h42 w-1"
 global CFG_PromptOffsetX        := -180     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
@@ -751,13 +751,16 @@ global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 
 global CFG_XiaohongshuOffsetY   := -102
 global CFG_XiaohongshuSize      := "h44 w-1"
 
-; [剪贴板极速复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
+; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 85
 global CFG_PwaSize              := "h42 w-1"
 global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
 global CFG_WindowsListOffsetY   := 81
 global CFG_WindowsListSize      := "h48 w-1"
+global CFG_FindOffsetX          := -92      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
+global CFG_FindOffsetY          := 40
+global CFG_FindSize             := "h42 w-1"
 global CFG_CopyOffsetX          := -44      ; 复制图标 (h44)：紧邻中心偏下左侧
 global CFG_CopyOffsetY          := 40
 global CFG_CopySize             := "h42 w-1"
@@ -767,12 +770,12 @@ global CFG_PasteSize            := "h44 w-1"
 global CFG_BackspaceOffsetX     := 58       ; 删除退格图标 (h44)：位于粘贴图标右侧
 global CFG_BackspaceOffsetY     := 41
 global CFG_BackspaceSize        := "h41 w-1"
-global CFG_UndoOffsetX          := -92      ; 撤销/重做图标 (h42)：紧邻删除退格图标右侧，左键Undo / 右键Redo
+global CFG_UndoOffsetX          := -138     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
 global CFG_UndoOffsetY          := 40
 global CFG_UndoSize             := "h42 w-1"
 
 ; [CopyQ 剪贴板历史管理器]
-global CFG_CopyQOffsetX         := -180     ; CopyQ 图标 (h44)：位于中心偏左上内圈空位
+global CFG_CopyQOffsetX         := -226     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
 global CFG_CopyQOffsetY         := 40
 global CFG_CopyQSize            := "h42 w-1"
 
@@ -856,7 +859,7 @@ global HOME_DEBOUNCE_MS             := 55       ; 侧键(Home)按下硬件消抖
 global HOME_MAX_HOLD_MS             := 3500     ; 侧键(Home)单次按住硬超时上限 (毫秒，超时自动复位状态锁彻底杜绝卡死)
 global HOME_RELEASE_COOLDOWN_MS     := 140      ; 侧键(Home)松开后的回弹屏蔽冷却期 (毫秒，防止松开回弹抖动误触发浏览器回退)
 global HOME_COMBO_COOLDOWN_MS       := 600      ; 侧键(Home)+左键/右键触发截图或提示词后的冷却时间 (毫秒，防止微动连击误触发回退)
-global HOME_TRAILING_GRACE_MS       := 50       ; 侧键(Home)松开后的组合键宽容窗口 (毫秒，兼容快速连按时侧键先于左键几毫秒松开)
+global HOME_TRAILING_GRACE_MS       := 50       ; 侧键(Home)松开后的组合键宽容窗口 (毫秒，兼容快速连按时侧键先于左/右键几毫秒松开)
 global HOME_LBUTTON_HOLD_MS         := 1150     ; 侧键(Home)+左键长按切换 Google Lens 暂停状态阈值 (毫秒，原 350ms 延长 800ms -> 1150ms)
 global HOME_LENS_TOGGLE_TIP_MS      := 750      ; 侧键(Home)+左键长按切换 Google Lens 状态时的短时跟随鼠标通知时长 (毫秒)
 global ALT_LBUTTON_SHORT_CLICK_MS   := 260      ; Alt+鼠标左键短击切换槽位窗口判定阈值 (毫秒，超时或拖拽则透传原生左键)
@@ -951,7 +954,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：129 行
+* **代码行数**：130 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1069,6 +1072,7 @@ global ICON_VSCode        := ResolveIconPath("vscode.png")
 global ICON_Pwa           := ResolveIconPath("pwa.png")
 
 ; --- 编辑操作与窗口分屏控制图标 ---
+global ICON_Find          := ResolveIconPath("find.png")
 global ICON_Copy          := ResolveIconPath("copy.png")
 global ICON_Paste         := ResolveIconPath("paste.png")
 global ICON_Backspace     := ResolveIconPath("backspace.png")
@@ -1457,7 +1461,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1184 行
+* **代码行数**：1187 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1783,9 +1787,10 @@ class RadialCluster {
         this.AddItem("everything",   "EverythingLauncher",      ICON_Everything,  CFG_EverythingOffsetX,  CFG_EverythingOffsetY,  "TriggerEverythingSearch",   "",                        "h55 w-1", "ET")
         this.AddItem("anytxt",       "AnytxtLauncher",          ICON_Anytxt,      CFG_AnytxtOffsetX,      CFG_AnytxtOffsetY,      "TriggerAnytxtSearch",       "",                        "h29 w-1", "AT")
 
-        ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板操作与 CopyQ 管理器
+        ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板查找/复制/粘贴/退格/撤销与 CopyQ 管理器
         this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h42 w-1", "PWA")
         this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h48 w-1", "窗口")
+        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
         this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
         this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h44 w-1", "粘贴")
         this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h41 w-1", "删除")
@@ -2610,6 +2615,8 @@ ShowPwaIcon(duration := 2000)          => RadialCluster.ShowItem("pwa", duration
 HidePwaIcon(*)                         => RadialCluster.HideItem("pwa")
 ShowWindowsListIcon(duration := 2000)  => RadialCluster.ShowItem("windows_list", duration)
 HideWindowsListIcon(*)                 => RadialCluster.HideItem("windows_list")
+ShowFindIcon(duration := 2000)         => RadialCluster.ShowItem("find", duration)
+HideFindIcon(*)                        => RadialCluster.HideItem("find")
 ShowCopyIcon(duration := 2000)         => RadialCluster.ShowItem("copy", duration)
 HideCopyIcon(*)                        => RadialCluster.HideItem("copy")
 ShowPasteIcon(duration := 2000)        => RadialCluster.ShowItem("paste", duration)
@@ -5057,7 +5064,7 @@ ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
 * **相对路径**：`Z-Modules\ExternalTools.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ExternalTools.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1018 行
+* **代码行数**：1206 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -6077,6 +6084,194 @@ TriggerWeType(*) {
 TriggerWeChat(*) {
     RadialCluster.HideAll()
     SendEvent("^!w")
+}
+
+; ==============================================================================
+;           【当前激活窗口极速 Ctrl+F 剪贴板内容查询 (find.png)】
+; ==============================================================================
+
+IsValidFindTargetWindow(hwnd, myPID := 0) {
+    if (!hwnd || !WinExist("ahk_id " . hwnd))
+        return false
+
+    if (!myPID)
+        myPID := ProcessExist()
+
+    try {
+        if (WinGetPID("ahk_id " . hwnd) == myPID)
+            return false
+    } catch {
+        return false
+    }
+
+    cls := ""
+    try cls := WinGetClass("ahk_id " . hwnd)
+    static shellClasses := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "XamlExplorerHostIslandWindow", true,
+        "NotifyIconOverflowWindow", true,
+        "MultitaskingViewFrame", true,
+        "ForegroundStaging", true
+    )
+    if (cls == "" || shellClasses.Has(cls))
+        return false
+
+    return true
+}
+
+ResolveFindTargetWindow() {
+    global g_LastActiveTargetWin
+    myPID := ProcessExist()
+
+    ; 1. 优先锁定当前激活窗口（自动穿透子控件至顶层主窗口）
+    actHwnd := WinActive("A")
+    if (actHwnd) {
+        rootHwnd := DllCall("User32\GetAncestor", "Ptr", actHwnd, "UInt", 2, "Ptr")
+        candHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : actHwnd
+        if IsValidFindTargetWindow(candHwnd, myPID)
+            return candHwnd
+    }
+
+    ; 2. 失焦或从托盘呼出时，回退至最近划词/活动目标窗口
+    if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
+        rootLast := DllCall("User32\GetAncestor", "Ptr", g_LastActiveTargetWin, "UInt", 2, "Ptr")
+        candLast := (rootLast && WinExist("ahk_id " . rootLast)) ? rootLast : g_LastActiveTargetWin
+        if IsValidFindTargetWindow(candLast, myPID)
+            return candLast
+    }
+
+    ; 3. 兜底检测鼠标指针所在窗口
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(,, &hoverHwnd)
+    CoordMode("Mouse", oldCoord)
+
+    if (hoverHwnd) {
+        rootHover := DllCall("User32\GetAncestor", "Ptr", hoverHwnd, "UInt", 2, "Ptr")
+        candHover := (rootHover && WinExist("ahk_id " . rootHover)) ? rootHover : hoverHwnd
+        if IsValidFindTargetWindow(candHover, myPID)
+            return candHover
+    }
+
+    return 0
+}
+
+ExtractFindQueryText(&isImageOnly := false) {
+    global g_LastCopiedText
+    isImageOnly := false
+
+    ; 1. 若剪贴板为资源管理器复制的文件 (CF_HDROP: 15)，提取首个有效文件名作为搜索词
+    if DllCall("IsClipboardFormatAvailable", "UInt", 15) {
+        rawPaths := SysUtils.SafeGetClipboard()
+        if (rawPaths != "") {
+            lines := StrSplit(rawPaths, "`n", "`r")
+            for line in lines {
+                cleanPath := Trim(line, ' "`t')
+                if (cleanPath != "" && FileExist(cleanPath)) {
+                    SplitPath(cleanPath, &outFileName)
+                    if (outFileName != "")
+                        return outFileName
+                }
+            }
+        }
+    }
+
+    ; 2. 读取当前剪贴板纯文本
+    rawClip := SysUtils.SafeGetClipboard()
+    trimmed := Trim(rawClip, " `t`r`n")
+
+    if (trimmed == "") {
+        ; 检测是否为纯位图图像 (CF_BITMAP: 2, CF_DIB: 8, CF_DIBV5: 17)
+        if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+            isImageOnly := true
+            return ""
+        }
+        trimmed := Trim(g_LastCopiedText, " `t`r`n")
+    }
+
+    if (trimmed == "")
+        return ""
+
+    ; 3. 多行与连续空白收敛为单空格，并限制最大长度防止撑爆单行搜索框
+    queryText := RegExReplace(trimmed, "[\r\n\t]+", " ")
+    queryText := RegExReplace(queryText, "\s{2,}", " ")
+    queryText := Trim(queryText, " ")
+
+    if (StrLen(queryText) > 200)
+        queryText := SubStr(queryText, 1, 200)
+
+    return queryText
+}
+
+; --- 左键点击 find.png：在目标窗口触发 Ctrl+F 并自动填入剪贴板查询词 ---
+TriggerFindAction(*) {
+    RadialCluster.HideAll()
+
+    isImageOnly := false
+    queryText := ExtractFindQueryText(&isImageOnly)
+    if (queryText == "") {
+        SysUtils.ShowTip(isImageOnly ? "⚠️ 当前剪贴板为图片，无可用查找文本" : "⚠️ 剪贴板中无有效查询文本", 1500)
+        return
+    }
+
+    targetHwnd := ResolveFindTargetWindow()
+    if (targetHwnd) {
+        SysUtils.BringToTop(targetHwnd)
+        WinWaitActive("ahk_id " . targetHwnd, , 0.45)
+        Sleep(25)
+    }
+
+    rawClip := SysUtils.SafeGetClipboard()
+    needRestoreClip := false
+    oldClip := ""
+    if (rawClip !== queryText) {
+        oldClip := SysUtils.SafeGetClipboardAll()
+        ClipboardWatcher.SuppressAutoImage(1200)
+        if SysUtils.SafeSetClipboard(queryText) {
+            needRestoreClip := true
+        }
+    }
+
+    try {
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(20)
+        SendEvent("^f")
+        Sleep(120)
+        SendEvent("^a")
+        Sleep(25)
+        SendEvent("^v")
+        Sleep(45)
+
+        preview := (StrLen(queryText) > 24) ? (SubStr(queryText, 1, 24) . "…") : queryText
+        SysUtils.ShowTip("🔍 已查找：" . preview, 1200)
+    } finally {
+        if (needRestoreClip && IsObject(oldClip)) {
+            ClipboardWatcher.SuppressAutoImage(1200)
+            SysUtils.SafeSetClipboard(oldClip)
+        }
+    }
+}
+
+; --- 右键点击 find.png：在当前激活窗口发送 F3 跳转到下一个匹配项 ---
+TriggerFindNextAction(*) {
+    RadialCluster.HideAll()
+
+    targetHwnd := ResolveFindTargetWindow()
+    if (targetHwnd) {
+        SysUtils.BringToTop(targetHwnd)
+        WinWaitActive("ahk_id " . targetHwnd, , 0.45)
+        Sleep(20)
+    }
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+    Sleep(15)
+    SendEvent("{F3}")
 }
 ````
 

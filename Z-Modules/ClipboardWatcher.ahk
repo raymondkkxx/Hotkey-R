@@ -127,8 +127,9 @@ class ClipboardWatcher {
             g_IsImageReady      := true
             g_IsTextReady       := (g_LastCopiedText != "")
             
-            ; 仅在剪贴板被动出现新图片/本地文件时唤醒局部模式
-            RadialCluster.ShowImageMode(2500, 2500, 2500, isPureFile, false)
+            ; 仅在剪贴板被动出现新图片/本地文件时唤醒局部模式 (读取 CFG_RadialBriefDisplayMs)
+            briefDur := RadialCluster.GetBriefDisplayDuration()
+            RadialCluster.ShowImageMode(briefDur, briefDur, briefDur, isPureFile, false)
         } else if (Trim(SysUtils.SafeGetClipboard(), " `t`r`n") != "") {
             g_IsImageReady      := false
             g_LastImageCopyTime := 0
@@ -175,8 +176,8 @@ class ClipboardWatcher {
             }
         }
 
-        ; 3. 主动呼出一律展示全部图标 (4.0秒)
-        RadialCluster.ShowAll(4000)
+        ; 3. 主动呼出一律展示全部图标 (读取 Settings.ahk 中的 CFG_RadialFullDisplayMs)
+        RadialCluster.ShowAll()
     }
 
     ; --- 还原旧剪贴板并同步状态标记（抑制被动局部弹窗） ---
@@ -209,7 +210,7 @@ class ClipboardWatcher {
         global g_PriorClipboardAll, g_PriorClipboardText, g_LastActiveTargetWin
         
         if !this.AcquireCopyLock() {
-            RadialCluster.ShowAll(4000)
+            RadialCluster.ShowAll()
             return
         }
 
@@ -265,7 +266,7 @@ class ClipboardWatcher {
             }
             
             ; 主动呼出始终展示完整面板
-            RadialCluster.ShowAll(4000)
+            RadialCluster.ShowAll()
             SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
         } finally {
             this.ReleaseCopyLock()
@@ -442,8 +443,8 @@ class ClipboardWatcher {
                 if (trimmedText != priorText) {
                     g_LastCopiedText := trimmedText
                     g_IsTextReady    := true
-                    ; 固定状态下划词复制仅更新剪贴板文本，不移动固定面板位置
-                    RadialCluster.ShowAll(2500, false)
+                    ; 固定状态下划词复制仅更新剪贴板文本，不移动固定面板位置 (读取 CFG_RadialBriefDisplayMs)
+                    RadialCluster.ShowAll(RadialCluster.GetBriefDisplayDuration(), false)
                 } else {
                     ClipboardWatcher.RestorePriorClipboard(oldClip)
                 }
