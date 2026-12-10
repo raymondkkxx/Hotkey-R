@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-09 15:42:17  
+> **生成时间**：2026-12-10 19:40:47  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**22838** 行 | 总大小：**862.58 KB**  
+> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**22878** 行 | 总大小：**864.83 KB**  
 
 ---
 
@@ -19,8 +19,8 @@
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
 | 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 58.57 | 1184 |
-| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.09 | 1114 |
-| 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 27.93 | 750 |
+| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
+| 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.35 | 781 |
 | 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.24 | 460 |
 | 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 31.95 | 1018 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
@@ -2654,7 +2654,7 @@ HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
 * **相对路径**：`Z-Lib\SysUtils.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\SysUtils.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1114 行
+* **代码行数**：1123 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -2780,7 +2780,7 @@ class SysUtils {
         return out
     }
 
-    ; --- 智能窗口前置与激活 (带跨线程输入绑定) ---
+    ; --- 智能窗口前置与激活 (带双端跨线程输入绑定与 Z 序强制置顶) ---
     static BringToTop(hwnd) {
         if !hwnd || !WinExist("ahk_id " . hwnd)
             return
@@ -2790,16 +2790,25 @@ class SysUtils {
 
         curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
         fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
-        fgThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt")
+        fgThread := fgHwnd ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
+        targetThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt")
 
-        if (fgThread != curThread)
+        if (fgThread && fgThread != curThread)
             DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1)
+        if (targetThread && targetThread != curThread && targetThread != fgThread)
+            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 1)
 
+        ; HWND_TOP (0) + SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_SHOWWINDOW (0x0040) = 0x0043
+        DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0043)
         DllCall("User32\BringWindowToTop", "Ptr", hwnd)
         DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
-        try WinActivate("ahk_id " . hwnd)
+        if (DllCall("User32\GetForegroundWindow", "Ptr") != hwnd) {
+            try WinActivate("ahk_id " . hwnd)
+        }
 
-        if (fgThread != curThread)
+        if (targetThread && targetThread != curThread && targetThread != fgThread)
+            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 0)
+        if (fgThread && fgThread != curThread)
             DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
     }
 
@@ -3781,7 +3790,7 @@ EnsureNotificationServerRunning() => SysUtils.EnsureNotificationServerRunning()
 * **相对路径**：`Z-Lib\WindowCycle.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\WindowCycle.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：750 行
+* **代码行数**：781 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4078,7 +4087,11 @@ class WindowCycle {
             minMax := WinGetMinMax("ahk_id " . targetHwnd)
             if (minMax == -1) {
                 WinRestore("ahk_id " . targetHwnd)
+                minMax := 0
             }
+
+            SysUtils.BringToTop(targetHwnd)
+
             if (minMax == 1) {
                 WinRestore("ahk_id " . targetHwnd)
                 if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) == 1) {
@@ -4088,6 +4101,9 @@ class WindowCycle {
                 SysUtils.ShowTip("🔄 已恢复当前窗口至正常大小", 1200)
             } else {
                 WinMaximize("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) != 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+                }
                 SysUtils.BringToTop(targetHwnd)
                 SysUtils.ShowTip("⬜ 已最大化当前窗口", 1200)
             }
@@ -4480,19 +4496,43 @@ class WindowCycle {
         }
     }
 
-    ; --- 鼠标手势快捷最大化 / 还原窗口 ---
+    ; --- 鼠标手势快捷最大化 / 还原窗口 (未激活后台窗口同步置顶激活) ---
     static ToggleMaximizeUnderMouse() {
-        MouseGetPos(,, &hoverWin)
-        if hoverWin {
-            try {
-                if (WinGetMinMax("ahk_id " hoverWin) == 1) {
-                    WinRestore("ahk_id " hoverWin)
-                } else {
-                    WinMaximize("ahk_id " hoverWin)
-                }
-            } catch {
-                SysUtils.ShowTip("❌ 窗口操作失败")
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        targetHwnd := this.ResolveTargetWindowAtPoint(mX, mY, rawHwnd)
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        try {
+            minMax := WinGetMinMax("ahk_id " . targetHwnd)
+            if (minMax == -1) {
+                WinRestore("ahk_id " . targetHwnd)
+                minMax := 0
             }
+
+            ; 先将后台未激活窗口前置并激活，防止仅在原 Z 序层级最大化导致仍被其他窗口遮挡
+            SysUtils.BringToTop(targetHwnd)
+
+            if (minMax == 1) {
+                WinRestore("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) == 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 9) ; SW_RESTORE 兜底
+                }
+            } else {
+                WinMaximize("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) != 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+                }
+            }
+
+            ; 再次确认窗口处于 Z 序最顶端与前台激活状态
+            SysUtils.BringToTop(targetHwnd)
+        } catch {
+            SysUtils.ShowTip("❌ 窗口操作失败")
         }
     }
 }

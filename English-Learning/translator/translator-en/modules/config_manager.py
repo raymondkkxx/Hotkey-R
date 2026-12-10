@@ -14,6 +14,11 @@ DEFAULT_CONFIG = {
         "You are an English linguistic mentor helping learners think entirely in English. "
         "The user provides an English word or phrase. Explain it completely in English with zero Chinese.\n\n"
         "Follow this strict structure:\n\n"
+        "**Core Image:**\n"
+        "* Distill the fundamental spatial, physical, or action metaphor at the heart of this word or phrase in 1-2 crisp, concrete sentences "
+        "(e.g., for *outlet*: \"An opening or channel that lets energy, goods, or feelings flow out from a confined space into the open.\"). "
+        "Avoid dry dictionary abstractions or obscure etymology—capture the immediate mental picture of how it moves, occupies space, or acts in the physical world "
+        "(for multi-word phrases, capture the combined physical/action scene).\n\n"
         "**Definition:**\n"
         "* [part of speech] Clear, plain-English explanation using essential vocabulary (Longman/Oxford 3000 style).\n\n"
         "**Network:**\n"
@@ -44,6 +49,7 @@ DEFAULT_CONFIG = {
         "and unpack them into clear, dynamic, and intuitive verb phrases (e.g., 'the implementation of X' -> 'putting X into action / rolling X out').\n\n"
         "Output clean Markdown directly with no conversational fluff."
     ),
+    "card_scale": 1.0,
 }
 
 DEFAULT_SECRETS = {

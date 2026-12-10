@@ -91,6 +91,7 @@ def main():
             vocab_manager=vocab_mgr,
             tts_player_script=tts_player_script,
             on_close_callback=on_window_closed,
+            config_manager=config_mgr,
         )
         active_windows.append(win)
 

@@ -321,9 +321,10 @@ class RadialCluster {
         this.AddItem("everything",   "EverythingLauncher",      ICON_Everything,  CFG_EverythingOffsetX,  CFG_EverythingOffsetY,  "TriggerEverythingSearch",   "",                        "h55 w-1", "ET")
         this.AddItem("anytxt",       "AnytxtLauncher",          ICON_Anytxt,      CFG_AnytxtOffsetX,      CFG_AnytxtOffsetY,      "TriggerAnytxtSearch",       "",                        "h29 w-1", "AT")
 
-        ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板操作与 CopyQ 管理器
+        ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板查找/复制/粘贴/退格/撤销与 CopyQ 管理器
         this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h42 w-1", "PWA")
         this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h48 w-1", "窗口")
+        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
         this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
         this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h44 w-1", "粘贴")
         this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h41 w-1", "删除")
@@ -1148,6 +1149,8 @@ ShowPwaIcon(duration := 2000)          => RadialCluster.ShowItem("pwa", duration
 HidePwaIcon(*)                         => RadialCluster.HideItem("pwa")
 ShowWindowsListIcon(duration := 2000)  => RadialCluster.ShowItem("windows_list", duration)
 HideWindowsListIcon(*)                 => RadialCluster.HideItem("windows_list")
+ShowFindIcon(duration := 2000)         => RadialCluster.ShowItem("find", duration)
+HideFindIcon(*)                        => RadialCluster.HideItem("find")
 ShowCopyIcon(duration := 2000)         => RadialCluster.ShowItem("copy", duration)
 HideCopyIcon(*)                        => RadialCluster.HideItem("copy")
 ShowPasteIcon(duration := 2000)        => RadialCluster.ShowItem("paste", duration)

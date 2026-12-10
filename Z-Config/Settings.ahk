@@ -9,7 +9,7 @@ A_MaxHotkeysPerInterval := 99000
 ; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
 
 ; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
-global CFG_PromptManagerOffsetX := -136     ; 独立提示词管理器 (h42)：12点钟偏左外侧，点击直接唤起词库
+global CFG_PromptManagerOffsetX := -182     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
 global CFG_PromptManagerOffsetY := 38
 global CFG_PromptManagerSize    := "h42 w-1"
 global CFG_PromptOffsetX        := -180     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
@@ -152,13 +152,16 @@ global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 
 global CFG_XiaohongshuOffsetY   := -102
 global CFG_XiaohongshuSize      := "h44 w-1"
 
-; [剪贴板极速复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
+; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 85
 global CFG_PwaSize              := "h42 w-1"
 global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
 global CFG_WindowsListOffsetY   := 81
 global CFG_WindowsListSize      := "h48 w-1"
+global CFG_FindOffsetX          := -92      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
+global CFG_FindOffsetY          := 40
+global CFG_FindSize             := "h42 w-1"
 global CFG_CopyOffsetX          := -44      ; 复制图标 (h44)：紧邻中心偏下左侧
 global CFG_CopyOffsetY          := 40
 global CFG_CopySize             := "h42 w-1"
@@ -168,12 +171,12 @@ global CFG_PasteSize            := "h44 w-1"
 global CFG_BackspaceOffsetX     := 58       ; 删除退格图标 (h44)：位于粘贴图标右侧
 global CFG_BackspaceOffsetY     := 41
 global CFG_BackspaceSize        := "h41 w-1"
-global CFG_UndoOffsetX          := -92      ; 撤销/重做图标 (h42)：紧邻删除退格图标右侧，左键Undo / 右键Redo
+global CFG_UndoOffsetX          := -138     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
 global CFG_UndoOffsetY          := 40
 global CFG_UndoSize             := "h42 w-1"
 
 ; [CopyQ 剪贴板历史管理器]
-global CFG_CopyQOffsetX         := -180     ; CopyQ 图标 (h44)：位于中心偏左上内圈空位
+global CFG_CopyQOffsetX         := -226     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
 global CFG_CopyQOffsetY         := 40
 global CFG_CopyQSize            := "h42 w-1"
 
@@ -257,7 +260,7 @@ global HOME_DEBOUNCE_MS             := 55       ; 侧键(Home)按下硬件消抖
 global HOME_MAX_HOLD_MS             := 3500     ; 侧键(Home)单次按住硬超时上限 (毫秒，超时自动复位状态锁彻底杜绝卡死)
 global HOME_RELEASE_COOLDOWN_MS     := 140      ; 侧键(Home)松开后的回弹屏蔽冷却期 (毫秒，防止松开回弹抖动误触发浏览器回退)
 global HOME_COMBO_COOLDOWN_MS       := 600      ; 侧键(Home)+左键/右键触发截图或提示词后的冷却时间 (毫秒，防止微动连击误触发回退)
-global HOME_TRAILING_GRACE_MS       := 50       ; 侧键(Home)松开后的组合键宽容窗口 (毫秒，兼容快速连按时侧键先于左键几毫秒松开)
+global HOME_TRAILING_GRACE_MS       := 50       ; 侧键(Home)松开后的组合键宽容窗口 (毫秒，兼容快速连按时侧键先于左/右键几毫秒松开)
 global HOME_LBUTTON_HOLD_MS         := 1150     ; 侧键(Home)+左键长按切换 Google Lens 暂停状态阈值 (毫秒，原 350ms 延长 800ms -> 1150ms)
 global HOME_LENS_TOGGLE_TIP_MS      := 750      ; 侧键(Home)+左键长按切换 Google Lens 状态时的短时跟随鼠标通知时长 (毫秒)
 global ALT_LBUTTON_SHORT_CLICK_MS   := 260      ; Alt+鼠标左键短击切换槽位窗口判定阈值 (毫秒，超时或拖拽则透传原生左键)
