@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-12 08:28:21  
+> **生成时间**：2026-12-12 23:19:26  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23111** 行 | 总大小：**873.8 KB**  
+> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23138** 行 | 总大小：**874.66 KB**  
 
 ---
 
@@ -11,7 +11,7 @@
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.05 | 133 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.04 | 377 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.12 | 378 |
 | 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 20.22 | 352 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.22 | 130 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
@@ -25,7 +25,7 @@
 | 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 74.84 | 2171 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.61 | 2197 |
 | 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
 | 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
@@ -204,7 +204,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：377 行
+* **代码行数**：378 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -501,6 +501,7 @@ global APP_StartWithWindows := A_ScriptDir "\.bat\start-with-windows.bat"
 global APP_StartupQuickAdd  := A_ScriptDir "\all_for_ahk\startup-quick-Add\run.vbs"
 global APP_SymbolInputPy    := A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py"
 global APP_Antigravity      := EnvGet("LOCALAPPDATA") "\Programs\antigravity\Antigravity.exe"
+global APP_XournalPP        := "C:\Program Files\Xournal++\bin\xournalpp-wrapper.exe"
 
 ; --- 动态寻址 Windows 录音机 (自动匹配最新版本号目录) ---
 global APP_VoiceRecorder    := DetectVoiceRecorderPath()
@@ -6836,7 +6837,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2171 行
+* **代码行数**：2197 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -7514,6 +7515,31 @@ RunStartWithWindowsBat() {
     Run('"' batPath '" --locked', workDir)
 }
 
+; ==============================================================================
+;           【F13 快捷键：启动 Xournal++】
+; ==============================================================================
+
+$F13::RunXournalPP()
+
+RunXournalPP(*) {
+    global APP_XournalPP
+    exePath := (IsSet(APP_XournalPP) && APP_XournalPP != "")
+        ? APP_XournalPP
+        : "C:\Program Files\Xournal++\bin\xournalpp-wrapper.exe"
+
+    if !FileExist(exePath) {
+        SysUtils.ShowTip("❌ 找不到文件: " . exePath, -2000)
+        return
+    }
+
+    SplitPath(exePath, , &workDir)
+    try {
+        Run('"' exePath '"', workDir)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 Xournal++ 失败: " . err.Message, -2000)
+    }
+}
+
 TriggerEnglishDictFromClipboard(*) {
     global PORT_EnglishDict, APP_TranslatorEnPy
     RadialCluster.HideAll()
@@ -8033,6 +8059,7 @@ ResetRButtonTapCount() {
 ` & k::SysUtils.SmartRun(APP_KokoroVBS)
 ` & v::OpenExplorerInVSCode()
 ` & s::RunCreateShortcut()
+` & r::RunXournalPP()
 
 ` & vkBC::LaunchSymbolInput(0)
 ` & vkBE::LaunchSymbolInput(1)
