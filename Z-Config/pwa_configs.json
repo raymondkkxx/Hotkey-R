@@ -78,7 +78,7 @@
   },
   {
     "name": "WPS 协作",
-    "prefix": "`",
+    "prefix": "\\",
     "key": "w",
     "url": "https://www.kdocs.cn/?show=all",
     "enabled": true

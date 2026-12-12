@@ -86,7 +86,7 @@ $F2::Send("{F2}")
 
 #e::OpenDesktopFolderTop()
 F2 & a::SysUtils.SmartRun(APP_QuickStart)
-F2 & d::OpenDesktopFolderTop()
+F2 & w::RunChromePWA(URL_WpsSuji)
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 
@@ -936,7 +936,6 @@ RegisterMultiTap("g",       4, QuadGAction)
 RegisterMultiTap("d",       4, QuadDAction, 280, 200, LongPressDAction, D_LONG_PRESS_MS) 
 RegisterMultiTap("c",       4, QuadCAction)         
 RegisterMultiTap("b",       4, QuadBAction)         
-RegisterMultiTap("w",       4, QuadWAction)         
 RegisterMultiTap("s",       4, QuadSAction)         
 RegisterMultiTap("v",       4, QuadVAction)         
 RegisterMultiTap("i",       4, QuadIAction)         
@@ -1026,11 +1025,6 @@ QuadBAction() {
 QuadPAction() {
     Send("{Backspace 4}")
     LaunchAssetsGalleryMd()
-}
-
-QuadWAction() {
-    Send("{Backspace 4}")
-    RunChromePWA(URL_WpsSuji)
 }
 
 QuadSAction() {
@@ -1216,6 +1210,7 @@ ResetRButtonTapCount() {
 ` & a::SysUtils.SmartRun(APP_Antigravity)
 ` & k::SysUtils.SmartRun(APP_KokoroVBS)
 ` & v::OpenExplorerInVSCode()
+` & w::SysUtils.SmartRun(APP_WorkBuddy)
 ` & s::RunCreateShortcut()
 ` & r::RunXournalPP()
 
