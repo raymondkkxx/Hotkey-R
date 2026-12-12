@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-12 23:19:26  
+> **生成时间**：2026-12-13 00:59:30  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23138** 行 | 总大小：**874.66 KB**  
+> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23134** 行 | 总大小：**874.64 KB**  
 
 ---
 
@@ -11,7 +11,7 @@
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.05 | 133 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.12 | 378 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.19 | 379 |
 | 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 20.22 | 352 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.22 | 130 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
@@ -25,7 +25,7 @@
 | 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.61 | 2197 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.52 | 2192 |
 | 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
 | 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
@@ -204,7 +204,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：378 行
+* **代码行数**：379 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -502,6 +502,7 @@ global APP_StartupQuickAdd  := A_ScriptDir "\all_for_ahk\startup-quick-Add\run.v
 global APP_SymbolInputPy    := A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py"
 global APP_Antigravity      := EnvGet("LOCALAPPDATA") "\Programs\antigravity\Antigravity.exe"
 global APP_XournalPP        := "C:\Program Files\Xournal++\bin\xournalpp-wrapper.exe"
+global APP_WorkBuddy        := "C:\Program Files\WorkBuddy\WorkBuddy.exe"
 
 ; --- 动态寻址 Windows 录音机 (自动匹配最新版本号目录) ---
 global APP_VoiceRecorder    := DetectVoiceRecorderPath()
@@ -1241,7 +1242,7 @@ global ICON_Tile6         := ResolveIconPath("6.png")
   },
   {
     "name": "WPS 协作",
-    "prefix": "`",
+    "prefix": "\\",
     "key": "w",
     "url": "https://www.kdocs.cn/?show=all",
     "enabled": true
@@ -6837,7 +6838,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2197 行
+* **代码行数**：2192 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -6928,7 +6929,7 @@ $F2::Send("{F2}")
 
 #e::OpenDesktopFolderTop()
 F2 & a::SysUtils.SmartRun(APP_QuickStart)
-F2 & d::OpenDesktopFolderTop()
+F2 & w::RunChromePWA(URL_WpsSuji)
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 
@@ -7778,7 +7779,6 @@ RegisterMultiTap("g",       4, QuadGAction)
 RegisterMultiTap("d",       4, QuadDAction, 280, 200, LongPressDAction, D_LONG_PRESS_MS) 
 RegisterMultiTap("c",       4, QuadCAction)         
 RegisterMultiTap("b",       4, QuadBAction)         
-RegisterMultiTap("w",       4, QuadWAction)         
 RegisterMultiTap("s",       4, QuadSAction)         
 RegisterMultiTap("v",       4, QuadVAction)         
 RegisterMultiTap("i",       4, QuadIAction)         
@@ -7868,11 +7868,6 @@ QuadBAction() {
 QuadPAction() {
     Send("{Backspace 4}")
     LaunchAssetsGalleryMd()
-}
-
-QuadWAction() {
-    Send("{Backspace 4}")
-    RunChromePWA(URL_WpsSuji)
 }
 
 QuadSAction() {
@@ -8058,6 +8053,7 @@ ResetRButtonTapCount() {
 ` & a::SysUtils.SmartRun(APP_Antigravity)
 ` & k::SysUtils.SmartRun(APP_KokoroVBS)
 ` & v::OpenExplorerInVSCode()
+` & w::SysUtils.SmartRun(APP_WorkBuddy)
 ` & s::RunCreateShortcut()
 ` & r::RunXournalPP()
 

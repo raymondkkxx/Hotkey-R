@@ -935,7 +935,6 @@ RegisterMultiTap("m",       4, QuadMAction)
 RegisterMultiTap("g",       4, QuadGAction)         
 RegisterMultiTap("d",       4, QuadDAction, 280, 200, LongPressDAction, D_LONG_PRESS_MS) 
 RegisterMultiTap("c",       4, QuadCAction)         
-RegisterMultiTap("b",       4, QuadBAction)         
 RegisterMultiTap("s",       4, QuadSAction)         
 RegisterMultiTap("v",       4, QuadVAction)         
 RegisterMultiTap("i",       4, QuadIAction)         
@@ -1015,11 +1014,6 @@ TripleRButtonAction() {
 QuadCAction() {
     Send("{Backspace 4}")
     LaunchCodePacker()
-}
-
-QuadBAction() {
-    Send("{Backspace 4}")
-    LaunchCreateBlank()
 }
 
 QuadPAction() {
@@ -1213,6 +1207,7 @@ ResetRButtonTapCount() {
 ` & w::SysUtils.SmartRun(APP_WorkBuddy)
 ` & s::RunCreateShortcut()
 ` & r::RunXournalPP()
+` & b::LaunchCreateBlank()
 
 ` & vkBC::LaunchSymbolInput(0)
 ` & vkBE::LaunchSymbolInput(1)

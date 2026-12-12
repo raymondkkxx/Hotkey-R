@@ -103,12 +103,5 @@
     "key": "c",
     "url": "https://calendar.google.com/calendar/u/0/r?pli=1",
     "enabled": false
-  },
-  {
-    "name": "bookmark-in-raindrop",
-    "prefix": "`",
-    "key": "b",
-    "url": "https://app.raindrop.io/my/0",
-    "enabled": true
   }
 ]
