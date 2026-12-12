@@ -292,6 +292,7 @@ global APP_StartWithWindows := A_ScriptDir "\.bat\start-with-windows.bat"
 global APP_StartupQuickAdd  := A_ScriptDir "\all_for_ahk\startup-quick-Add\run.vbs"
 global APP_SymbolInputPy    := A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py"
 global APP_Antigravity      := EnvGet("LOCALAPPDATA") "\Programs\antigravity\Antigravity.exe"
+global APP_XournalPP        := "C:\Program Files\Xournal++\bin\xournalpp-wrapper.exe"
 
 ; --- 动态寻址 Windows 录音机 (自动匹配最新版本号目录) ---
 global APP_VoiceRecorder    := DetectVoiceRecorderPath()

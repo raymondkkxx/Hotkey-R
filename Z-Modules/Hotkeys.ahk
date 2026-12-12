@@ -673,6 +673,31 @@ RunStartWithWindowsBat() {
     Run('"' batPath '" --locked', workDir)
 }
 
+; ==============================================================================
+;           【F13 快捷键：启动 Xournal++】
+; ==============================================================================
+
+$F13::RunXournalPP()
+
+RunXournalPP(*) {
+    global APP_XournalPP
+    exePath := (IsSet(APP_XournalPP) && APP_XournalPP != "")
+        ? APP_XournalPP
+        : "C:\Program Files\Xournal++\bin\xournalpp-wrapper.exe"
+
+    if !FileExist(exePath) {
+        SysUtils.ShowTip("❌ 找不到文件: " . exePath, -2000)
+        return
+    }
+
+    SplitPath(exePath, , &workDir)
+    try {
+        Run('"' exePath '"', workDir)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 Xournal++ 失败: " . err.Message, -2000)
+    }
+}
+
 TriggerEnglishDictFromClipboard(*) {
     global PORT_EnglishDict, APP_TranslatorEnPy
     RadialCluster.HideAll()
@@ -1192,6 +1217,7 @@ ResetRButtonTapCount() {
 ` & k::SysUtils.SmartRun(APP_KokoroVBS)
 ` & v::OpenExplorerInVSCode()
 ` & s::RunCreateShortcut()
+` & r::RunXournalPP()
 
 ` & vkBC::LaunchSymbolInput(0)
 ` & vkBE::LaunchSymbolInput(1)
