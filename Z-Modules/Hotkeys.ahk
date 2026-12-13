@@ -1198,7 +1198,6 @@ ResetRButtonTapCount() {
 ` & 0::SysUtils.SmartRun(APP_Shutdown)
 ` & n::SysUtils.SmartRun(APP_Ethernet)
 ` & g::TriggerGoogleOrLensFromClipboard()
-` & d::PromptManager.Show()
 ` & p::OpenPowerShellSmart()
 ` & c::SysUtils.SmartRun(APP_CodePackGeneratorVBS)
 ` & a::SysUtils.SmartRun(APP_Antigravity)

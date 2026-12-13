@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-13 00:59:30  
+> **生成时间**：2026-12-13 21:23:30  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23134** 行 | 总大小：**874.64 KB**  
+> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23122** 行 | 总大小：**874.4 KB**  
 
 ---
 
@@ -15,7 +15,7 @@
 | 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 20.22 | 352 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.22 | 130 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
-| 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
+| 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.19 | 107 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
 | 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 60.21 | 1219 |
@@ -25,7 +25,7 @@
 | 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.52 | 2192 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.42 | 2187 |
 | 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
 | 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
@@ -1159,7 +1159,7 @@ global ICON_Tile6         := ResolveIconPath("6.png")
 * **相对路径**：`Z-Config\pwa_configs.json`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\pwa_configs.json`
 * **文件类型**：JSON 配置文件 (`.json`)
-* **代码行数**：114 行
+* **代码行数**：107 行
 
 ````json
 [
@@ -1267,13 +1267,6 @@ global ICON_Tile6         := ResolveIconPath("6.png")
     "key": "c",
     "url": "https://calendar.google.com/calendar/u/0/r?pli=1",
     "enabled": false
-  },
-  {
-    "name": "bookmark-in-raindrop",
-    "prefix": "`",
-    "key": "b",
-    "url": "https://app.raindrop.io/my/0",
-    "enabled": true
   }
 ]
 ````
@@ -6838,7 +6831,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2192 行
+* **代码行数**：2187 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -7778,7 +7771,6 @@ RegisterMultiTap("m",       4, QuadMAction)
 RegisterMultiTap("g",       4, QuadGAction)         
 RegisterMultiTap("d",       4, QuadDAction, 280, 200, LongPressDAction, D_LONG_PRESS_MS) 
 RegisterMultiTap("c",       4, QuadCAction)         
-RegisterMultiTap("b",       4, QuadBAction)         
 RegisterMultiTap("s",       4, QuadSAction)         
 RegisterMultiTap("v",       4, QuadVAction)         
 RegisterMultiTap("i",       4, QuadIAction)         
@@ -7858,11 +7850,6 @@ TripleRButtonAction() {
 QuadCAction() {
     Send("{Backspace 4}")
     LaunchCodePacker()
-}
-
-QuadBAction() {
-    Send("{Backspace 4}")
-    LaunchCreateBlank()
 }
 
 QuadPAction() {
@@ -8056,6 +8043,7 @@ ResetRButtonTapCount() {
 ` & w::SysUtils.SmartRun(APP_WorkBuddy)
 ` & s::RunCreateShortcut()
 ` & r::RunXournalPP()
+` & b::LaunchCreateBlank()
 
 ` & vkBC::LaunchSymbolInput(0)
 ` & vkBE::LaunchSymbolInput(1)

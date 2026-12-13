@@ -91,6 +91,13 @@
     "enabled": true
   },
   {
+    "name": "Diagrams.net (Draw.io)",
+    "prefix": "`",
+    "key": "d",
+    "url": "https://app.diagrams.net/",
+    "enabled": true
+  },
+  {
     "name": "Reddit",
     "prefix": "\\",
     "key": "r",
