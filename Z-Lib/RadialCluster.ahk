@@ -325,6 +325,9 @@ class RadialCluster {
         ; 6.3 硬件工程师元器件与芯片资料搜索 (半岛小芯 + 立创商城)
         this.AddItem("semiconductor", "SemiconductorSearcher",  ICON_Semiconductor, CFG_SemiconductorOffsetX, CFG_SemiconductorOffsetY, "TriggerSemiconductorSearch", "", "h62 w-1", "芯")
 
+        ; 6.4 3D 数学函数绘图 (CalcPlot3D: gi + 全选 + 粘贴)
+        this.AddItem("math",         "CalcPlot3DLauncher",      ICON_Math,        CFG_MathOffsetX,        CFG_MathOffsetY,        "TriggerCalcPlot3DSearch",   "TriggerCalcPlot3DNewWindow", "h44 w-1", "Math")
+
         ; 7. 翻译、纯英英英词典与生词沉淀
         this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "h46 w-1")
         this.AddItem("english_dict", "EnglishDictLookup",       ICON_EnglishDict, CFG_EnglishDictOffsetX, CFG_EnglishDictOffsetY, "TriggerEnglishDictLookup",  "",                        "h44 w-1", "EN")
@@ -1161,6 +1164,8 @@ ShowAnnaIcon(duration := -1)         => RadialCluster.ShowItem("anna", duration)
 HideAnnaIcon(*)                        => RadialCluster.HideItem("anna")
 ShowSemiconductorIcon(duration := -1)=> RadialCluster.ShowItem("semiconductor", duration)
 HideSemiconductorIcon(*)               => RadialCluster.HideItem("semiconductor")
+ShowMathIcon(duration := -1)         => RadialCluster.ShowItem("math", duration)
+HideMathIcon(*)                        => RadialCluster.HideItem("math")
 ShowTranslateIcon(duration := -1)    => RadialCluster.ShowItem("translate", duration)
 HideTranslateIcon(*)                   => RadialCluster.HideItem("translate")
 ShowEnglishDictIcon(duration := -1)  => RadialCluster.ShowItem("english_dict", duration)

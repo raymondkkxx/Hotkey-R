@@ -22,7 +22,8 @@ global SITE_CONFIGS := Map(
     "shopping",      { dir: "shopping",      vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
     "zlibrary",      { dir: "zlibrary",      vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
     "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "Anna's Archive", url: "https://annas-archive.gl/search?q={q}", app: false },
-    "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false }
+    "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
+    "math",          { dir: "math",          vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false }
 )
 
 ; --- 通用图标多级动态寻踪器 (仅基于相对路径，不依赖任何用户名) ---
@@ -63,6 +64,7 @@ global ICON_Shopping      := ResolveIconPath("shopping.png")
 global ICON_ZLibrary      := ResolveIconPath("zlibrary.png")
 global ICON_Anna          := ResolveIconPath("anna.png")
 global ICON_Semiconductor := ResolveIconPath("semiconductor.png")
+global ICON_Math          := ResolveIconPath("math.png")
 global ICON_PixPin        := ResolveIconPath("pixpin.png")
 global ICON_Snipaste      := ResolveIconPath("snipaste.png")
 global ICON_DouYin        := ResolveIconPath("douyin.png")

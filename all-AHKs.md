@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-13 21:23:30  
+> **生成时间**：2026-12-15 01:47:50  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23122** 行 | 总大小：**874.4 KB**  
+> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23128** 行 | 总大小：**874.51 KB**  
 
 ---
 
@@ -15,7 +15,7 @@
 | 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 20.22 | 352 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.22 | 130 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
-| 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.19 | 107 |
+| 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
 | 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 60.21 | 1219 |
@@ -25,7 +25,7 @@
 | 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
 | 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.42 | 2187 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.39 | 2186 |
 | 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
 | 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
@@ -1159,7 +1159,7 @@ global ICON_Tile6         := ResolveIconPath("6.png")
 * **相对路径**：`Z-Config\pwa_configs.json`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\pwa_configs.json`
 * **文件类型**：JSON 配置文件 (`.json`)
-* **代码行数**：107 行
+* **代码行数**：114 行
 
 ````json
 [
@@ -1252,6 +1252,13 @@ global ICON_Tile6         := ResolveIconPath("6.png")
     "prefix": "`",
     "key": "e",
     "url": "https://en.knowledgefxg.com/",
+    "enabled": true
+  },
+  {
+    "name": "Diagrams.net (Draw.io)",
+    "prefix": "`",
+    "key": "d",
+    "url": "https://app.diagrams.net/",
     "enabled": true
   },
   {
@@ -6831,7 +6838,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2187 行
+* **代码行数**：2186 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -8034,7 +8041,6 @@ ResetRButtonTapCount() {
 ` & 0::SysUtils.SmartRun(APP_Shutdown)
 ` & n::SysUtils.SmartRun(APP_Ethernet)
 ` & g::TriggerGoogleOrLensFromClipboard()
-` & d::PromptManager.Show()
 ` & p::OpenPowerShellSmart()
 ` & c::SysUtils.SmartRun(APP_CodePackGeneratorVBS)
 ` & a::SysUtils.SmartRun(APP_Antigravity)

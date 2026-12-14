@@ -115,6 +115,11 @@ global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Libr
 global CFG_SemiconductorOffsetY := -170
 global CFG_SemiconductorSize    := "h62 w-1"
 
+; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
+global CFG_MathOffsetX          := 216      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
+global CFG_MathOffsetY          := 88
+global CFG_MathSize             := "h44 w-1"
+
 global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
 global CFG_ZhihuOffsetY         := -103
 global CFG_ZhihuSize            := "h44 w-1"
@@ -160,7 +165,7 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 ; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 85
-global CFG_PwaSize              := "h42 w-1"
+global CFG_PwaSize            := "h42 w-1"
 global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
 global CFG_WindowsListOffsetY   := 81
 global CFG_WindowsListSize      := "h48 w-1"
