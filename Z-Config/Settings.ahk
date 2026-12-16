@@ -116,8 +116,8 @@ global CFG_SemiconductorOffsetY := -170
 global CFG_SemiconductorSize    := "h62 w-1"
 
 ; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
-global CFG_MathOffsetX          := 216      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
-global CFG_MathOffsetY          := 88
+global CFG_MathOffsetX          := 209      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
+global CFG_MathOffsetY          := 90
 global CFG_MathSize             := "h44 w-1"
 
 global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
