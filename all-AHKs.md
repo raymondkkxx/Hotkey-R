@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-15 01:47:50  
+> **生成时间**：2026-12-17 01:24:09  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **37** 个模块与脚本 | 总行数：**23128** 行 | 总大小：**874.51 KB**  
+> **归档文件清单**：共 **38** 个模块与脚本 | 总行数：**23405** 行 | 总大小：**885.3 KB**  
 
 ---
 
@@ -10,43 +10,44 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.05 | 133 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.19 | 379 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 20.22 | 352 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.22 | 130 |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.11 | 134 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.27 | 380 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 20.49 | 357 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.45 | 132 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 60.21 | 1219 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 60.64 | 1224 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.35 | 781 |
-| 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.44 | 461 |
-| 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
-| 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
-| 15 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.39 | 2186 |
-| 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
-| 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
-| 19 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
-| 20 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
-| 21 | `SemiconductorSearch.ahk` | `Z-Modules\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 4.11 | 100 |
-| 22 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.81 | 2093 |
-| 23 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
-| 24 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
-| 25 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 105.98 | 2866 |
-| 26 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
-| 27 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
-| 28 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
-| 29 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
-| 30 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
-| 31 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 53.15 | 1386 |
-| 32 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
-| 33 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
-| 34 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
-| 35 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
-| 36 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
-| 37 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
+| 12 | `CalcPlot3DSearch.ahk` | `Z-Modules\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.72 | 263 |
+| 13 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.44 | 461 |
+| 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
+| 15 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
+| 16 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
+| 17 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.39 | 2186 |
+| 18 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
+| 19 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
+| 20 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
+| 21 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
+| 22 | `SemiconductorSearch.ahk` | `Z-Modules\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 4.11 | 100 |
+| 23 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.81 | 2093 |
+| 24 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
+| 25 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
+| 26 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 105.98 | 2866 |
+| 27 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
+| 28 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
+| 29 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
+| 30 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
+| 31 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
+| 32 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 53.15 | 1386 |
+| 33 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
+| 34 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
+| 35 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
+| 36 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
+| 37 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
+| 38 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
 
 ---
 
@@ -58,7 +59,7 @@
 * **相对路径**：`Hotkey-R.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Hotkey-R.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：133 行
+* **代码行数**：134 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -98,11 +99,12 @@ if !A_IsAdmin {
 #Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
 #Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
 
-; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, SemiconductorSearch, ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, SemiconductorSearch, CalcPlot3DSearch, ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
 #Include Z-Modules\ClipboardWatcher.ahk
 #Include Z-Modules\TranslateService.ahk
 #Include Z-Modules\SiteSearch.ahk
 #Include Z-Modules\SemiconductorSearch.ahk
+#Include Z-Modules\CalcPlot3DSearch.ahk
 #Include Z-Modules\ExternalTools.ahk
 #Include Z-Modules\PWAManager.ahk
 #Include Z-Modules\WindowListManager.ahk
@@ -204,7 +206,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：379 行
+* **代码行数**：380 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -413,6 +415,7 @@ global URL_ZLibrary         := "https://1lib.sk/"
 global URL_Anna             := "https://annas-archive.gl/"
 global URL_Semiee           := "https://www.semiee.com/"
 global URL_Szlcsc           := "https://www.szlcsc.com/"
+global URL_CalcPlot3D       := "https://c3d.libretexts.org/CalcPlot3D/index.html"
 
 ; --- 外部软件动态探测 ---
 global APP_Telegram := EnvGet("APPDATA") "\Telegram Desktop\Telegram.exe"
@@ -596,7 +599,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：352 行
+* **代码行数**：357 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -716,6 +719,11 @@ global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Libr
 global CFG_SemiconductorOffsetY := -170
 global CFG_SemiconductorSize    := "h62 w-1"
 
+; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
+global CFG_MathOffsetX          := 209      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
+global CFG_MathOffsetY          := 90
+global CFG_MathSize             := "h44 w-1"
+
 global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
 global CFG_ZhihuOffsetY         := -103
 global CFG_ZhihuSize            := "h44 w-1"
@@ -761,7 +769,7 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 ; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 85
-global CFG_PwaSize              := "h42 w-1"
+global CFG_PwaSize            := "h42 w-1"
 global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
 global CFG_WindowsListOffsetY   := 81
 global CFG_WindowsListSize      := "h48 w-1"
@@ -961,7 +969,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：130 行
+* **代码行数**：132 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -988,7 +996,8 @@ global SITE_CONFIGS := Map(
     "shopping",      { dir: "shopping",      vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
     "zlibrary",      { dir: "zlibrary",      vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
     "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "Anna's Archive", url: "https://annas-archive.gl/search?q={q}", app: false },
-    "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false }
+    "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
+    "math",          { dir: "math",          vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false }
 )
 
 ; --- 通用图标多级动态寻踪器 (仅基于相对路径，不依赖任何用户名) ---
@@ -1029,6 +1038,7 @@ global ICON_Shopping      := ResolveIconPath("shopping.png")
 global ICON_ZLibrary      := ResolveIconPath("zlibrary.png")
 global ICON_Anna          := ResolveIconPath("anna.png")
 global ICON_Semiconductor := ResolveIconPath("semiconductor.png")
+global ICON_Math          := ResolveIconPath("math.png")
 global ICON_PixPin        := ResolveIconPath("pixpin.png")
 global ICON_Snipaste      := ResolveIconPath("snipaste.png")
 global ICON_DouYin        := ResolveIconPath("douyin.png")
@@ -1468,7 +1478,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1219 行
+* **代码行数**：1224 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1797,6 +1807,9 @@ class RadialCluster {
 
         ; 6.3 硬件工程师元器件与芯片资料搜索 (半岛小芯 + 立创商城)
         this.AddItem("semiconductor", "SemiconductorSearcher",  ICON_Semiconductor, CFG_SemiconductorOffsetX, CFG_SemiconductorOffsetY, "TriggerSemiconductorSearch", "", "h62 w-1", "芯")
+
+        ; 6.4 3D 数学函数绘图 (CalcPlot3D: gi + 全选 + 粘贴)
+        this.AddItem("math",         "CalcPlot3DLauncher",      ICON_Math,        CFG_MathOffsetX,        CFG_MathOffsetY,        "TriggerCalcPlot3DSearch",   "TriggerCalcPlot3DNewWindow", "h44 w-1", "Math")
 
         ; 7. 翻译、纯英英英词典与生词沉淀
         this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "h46 w-1")
@@ -2634,6 +2647,8 @@ ShowAnnaIcon(duration := -1)         => RadialCluster.ShowItem("anna", duration)
 HideAnnaIcon(*)                        => RadialCluster.HideItem("anna")
 ShowSemiconductorIcon(duration := -1)=> RadialCluster.ShowItem("semiconductor", duration)
 HideSemiconductorIcon(*)               => RadialCluster.HideItem("semiconductor")
+ShowMathIcon(duration := -1)         => RadialCluster.ShowItem("math", duration)
+HideMathIcon(*)                        => RadialCluster.HideItem("math")
 ShowTranslateIcon(duration := -1)    => RadialCluster.ShowItem("translate", duration)
 HideTranslateIcon(*)                   => RadialCluster.HideItem("translate")
 ShowEnglishDictIcon(duration := -1)  => RadialCluster.ShowItem("english_dict", duration)
@@ -4624,7 +4639,283 @@ TriggerMinimizeMonitorAll(*) {
 
 ---
 
-### 12. `Z-Modules\ClipboardWatcher.ahk`
+### 12. `Z-Modules\CalcPlot3DSearch.ahk`
+
+* **文件名**：`CalcPlot3DSearch.ahk`
+* **相对路径**：`Z-Modules\CalcPlot3DSearch.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\CalcPlot3DSearch.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：263 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\CalcPlot3DSearch.ahk
+; 说明: CalcPlot3D 3D 数学绘图独立普通窗口调度模块
+;       始终新建独立普通 Chrome 窗口 -> 句柄差集锁定新窗口 -> gi 聚焦输入框 -> 全选 -> 粘贴 -> Enter 回车
+; ==============================================================================
+
+class CalcPlot3DSearch {
+    static isBusy := false
+
+    ; --- 提取剪贴板数学表达式文本 (兼容多行表达式收敛与图像拦截) ---
+    static ExtractMathExpression(&isImageOnly := false) {
+        global g_LastCopiedText
+        isImageOnly := false
+
+        rawClip := SysUtils.SafeGetClipboard()
+        trimmed := Trim(rawClip, " `t`r`n")
+
+        if (trimmed == "") {
+            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+                isImageOnly := true
+                return ""
+            }
+            trimmed := Trim(g_LastCopiedText, " `t`r`n")
+        }
+
+        if (trimmed == "")
+            return ""
+
+        ; 将多行表达式收敛为单行（CalcPlot3D 函数输入框为单行 <input>）
+        expr := RegExReplace(trimmed, "[\r\n\t]+", " ")
+        expr := RegExReplace(expr, "\s{2,}", " ")
+        return Trim(expr, " ")
+    }
+
+    ; --- 解析 Chrome 可执行文件路径 ---
+    static ResolveChromeExe() {
+        global PATH_Chrome
+        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+            return PATH_Chrome
+
+        candidates := [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ]
+        for p in candidates {
+            if (p != "" && FileExist(p))
+                return p
+        }
+        return "chrome.exe"
+    }
+
+    ; --- 采集当前所有 Chrome 顶层窗口句柄集合 (用于启动后差集捕获新窗口) ---
+    static GetAllChromeTopWindows() {
+        winMap := Map()
+        for hwnd in WinGetList("ahk_exe chrome.exe") {
+            if !WinExist("ahk_id " . hwnd)
+                continue
+            cls := ""
+            try cls := WinGetClass("ahk_id " . hwnd)
+            if (cls == "Chrome_WidgetWin_1") {
+                winMap[hwnd] := true
+            }
+        }
+        return winMap
+    }
+
+    ; --- 校验是否为合法的新建独立普通浏览器窗口 (排除子弹窗/工具浮窗/已存在PWA) ---
+    static IsValidNewBrowserWindow(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        proc := ""
+        cls  := ""
+        try {
+            proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+            cls  := WinGetClass("ahk_id " . hwnd)
+        } catch {
+            return false
+        }
+
+        if (proc != "chrome.exe" || cls != "Chrome_WidgetWin_1")
+            return false
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            return false
+
+        ; 排除附属子弹窗/扩展浮窗
+        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+        if (owner != 0)
+            return false
+
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            return false
+
+        ww := 0, wh := 0
+        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+        if (ww < 200 || wh < 150)
+            return false
+
+        return true
+    }
+
+    ; --- 轮询等待并返回刚创建的全新 Chrome 窗口句柄 ---
+    static WaitForNewChromeWindow(existingHwnds, timeoutMs := 8000) {
+        startTick := A_TickCount
+        while (A_TickCount - startTick < timeoutMs) {
+            for hwnd in WinGetList("ahk_exe chrome.exe") {
+                if existingHwnds.Has(hwnd)
+                    continue
+                if this.IsValidNewBrowserWindow(hwnd) {
+                    return hwnd
+                }
+            }
+            Sleep(50)
+        }
+        return 0
+    }
+
+    ; --- 等待新窗口完成目标网页导航与标题提交 ---
+    static WaitForPageLoaded(hwnd, timeoutMs := 8000) {
+        startTick := A_TickCount
+        while (A_TickCount - startTick < timeoutMs) {
+            if !WinExist("ahk_id " . hwnd)
+                return false
+
+            title := ""
+            try title := Trim(WinGetTitle("ahk_id " . hwnd))
+
+            ; 排除空白新标签页过渡状态，确认已开始/完成加载目标网页
+            if (title != ""
+             && !RegExMatch(title, "i)^(New Tab|新标签页|Untitled|无标题|about:blank)(\s*-\s*Google Chrome)?$")) {
+                if (InStr(title, "CalcPlot3D") || InStr(title, "LibreTexts") || InStr(title, "c3d.libretexts.org")) {
+                    return true
+                }
+                ; 若标题已更新为具体网页标题且已过 600ms，亦视为页面已提交
+                if (A_TickCount - startTick >= 600) {
+                    return true
+                }
+            }
+            Sleep(80)
+        }
+        return WinExist("ahk_id " . hwnd) ? true : false
+    }
+
+    ; --- 在确认激活的目标新窗口中执行 gi -> Ctrl+A -> Ctrl+V -> Enter ---
+    static FocusInputAndPaste(targetHwnd, exprText) {
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        SysUtils.BringToTop(targetHwnd)
+        WinWaitActive("ahk_id " . targetHwnd, , 2.0)
+
+        ; 严格门控：确保当前前台焦点窗口就是刚打开的新普通网页窗口，绝不误传给其它窗口
+        if (WinActive("A") != targetHwnd) {
+            SysUtils.ShowTip("⚠️ 未能聚焦到新建的 CalcPlot3D 窗口，已取消输入", 1800)
+            return
+        }
+
+        rawClip := SysUtils.SafeGetClipboard()
+        needRestoreClip := false
+        oldClip := ""
+
+        if (rawClip !== exprText) {
+            oldClip := SysUtils.SafeGetClipboardAll()
+            ClipboardWatcher.SuppressAutoImage(1500)
+            if SysUtils.SafeSetClipboard(exprText) {
+                needRestoreClip := true
+            }
+        }
+
+        try {
+            ; 1. 彻底释放粘滞修饰键，防止 g / i 变成组合快捷键
+            SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+            Sleep(35)
+
+            ; 2. 触发 Vimium 快捷键 gi 聚焦页面首个输入框
+            SendEvent("g")
+            Sleep(65)
+            SendEvent("i")
+            Sleep(130)
+
+            ; 3. 全选输入框已有内容 (Ctrl+A) -> 粘贴剪贴板文本 (Ctrl+V) -> 回车确认 ({Enter})
+            SendEvent("^a")
+            Sleep(50)
+            SendEvent("^v")
+            Sleep(70)
+            SendEvent("{Enter}")
+            Sleep(50)
+
+            preview := (StrLen(exprText) > 28) ? (SubStr(exprText, 1, 28) . "…") : exprText
+            SysUtils.ShowTip("📐 已填入并绘制：" . preview, 1500)
+        } finally {
+            if (needRestoreClip && IsObject(oldClip)) {
+                ClipboardWatcher.SuppressAutoImage(1500)
+                SysUtils.SafeSetClipboard(oldClip)
+            }
+        }
+    }
+
+    ; --- 主调度入口：始终使用新的独立普通网页窗口打开并自动填入剪贴板文本 ---
+    static Execute(*) {
+        global URL_CalcPlot3D
+        RadialCluster.HideAll()
+
+        if (this.isBusy)
+            return
+
+        isImageOnly := false
+        exprText := this.ExtractMathExpression(&isImageOnly)
+        if (exprText == "") {
+            SysUtils.ShowTip(isImageOnly ? "⚠️ 当前剪贴板为图片，无可用数学表达式文本" : "⚠️ 剪贴板中无有效文本", 1500)
+            return
+        }
+
+        this.isBusy := true
+        try {
+            targetUrl := (IsSet(URL_CalcPlot3D) && URL_CalcPlot3D != "")
+                ? URL_CalcPlot3D
+                : "https://c3d.libretexts.org/CalcPlot3D/index.html"
+
+            chromeExe := this.ResolveChromeExe()
+
+            ; 1. 启动前记录现有全部 Chrome 顶层句柄，杜绝与 Gemini PWA 等已有窗口混淆
+            existingHwnds := this.GetAllChromeTopWindows()
+
+            ; 2. 强制以新的独立普通浏览器窗口打开目标网址 (--new-window，不加 --app)
+            try {
+                Run('"' . chromeExe . '" --new-window "' . targetUrl . '"')
+            } catch as err {
+                SysUtils.ShowTip("❌ 启动 Chrome 打开 CalcPlot3D 失败：" . err.Message, 2200)
+                return
+            }
+
+            ; 3. 捕获新增的独立普通浏览器窗口句柄
+            newHwnd := this.WaitForNewChromeWindow(existingHwnds, 8000)
+            if (!newHwnd) {
+                SysUtils.ShowTip("⚠️ 等待新建 CalcPlot3D 窗口超时", 1800)
+                return
+            }
+
+            ; 4. 等待网页加载提交并留出前端渲染与 Vimium 注入时间
+            this.WaitForPageLoaded(newHwnd, 8000)
+            Sleep(1200)
+
+            ; 5. 聚焦新窗口并执行 gi + 全选 + 粘贴 + Enter
+            this.FocusInputAndPaste(newHwnd, exprText)
+        } finally {
+            this.isBusy := false
+        }
+    }
+}
+
+; ==============================================================================
+;           【全局悬浮图标回调入口】
+; ==============================================================================
+TriggerCalcPlot3DSearch(*)    => CalcPlot3DSearch.Execute()
+TriggerCalcPlot3DNewWindow(*) => CalcPlot3DSearch.Execute()
+````
+
+---
+
+### 13. `Z-Modules\ClipboardWatcher.ahk`
 
 * **文件名**：`ClipboardWatcher.ahk`
 * **相对路径**：`Z-Modules\ClipboardWatcher.ahk`
@@ -5098,7 +5389,7 @@ ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
 
 ---
 
-### 13. `Z-Modules\ExternalTools.ahk`
+### 14. `Z-Modules\ExternalTools.ahk`
 
 * **文件名**：`ExternalTools.ahk`
 * **相对路径**：`Z-Modules\ExternalTools.ahk`
@@ -6317,7 +6608,7 @@ TriggerFindNextAction(*) {
 
 ---
 
-### 14. `Z-Modules\FastEscCloseMonitorWindows.ahk`
+### 15. `Z-Modules\FastEscCloseMonitorWindows.ahk`
 
 * **文件名**：`FastEscCloseMonitorWindows.ahk`
 * **相对路径**：`Z-Modules\FastEscCloseMonitorWindows.ahk`
@@ -6592,7 +6883,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 
 ---
 
-### 15. `Z-Modules\FastEscCloseMonitorWindows_1.ahk`
+### 16. `Z-Modules\FastEscCloseMonitorWindows_1.ahk`
 
 * **文件名**：`FastEscCloseMonitorWindows_1.ahk`
 * **相对路径**：`Z-Modules\FastEscCloseMonitorWindows_1.ahk`
@@ -6832,7 +7123,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 
 ---
 
-### 16. `Z-Modules\Hotkeys.ahk`
+### 17. `Z-Modules\Hotkeys.ahk`
 
 * **文件名**：`Hotkeys.ahk`
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
@@ -9031,7 +9322,7 @@ RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound 
 
 ---
 
-### 17. `Z-Modules\LauncherManager.ahk`
+### 18. `Z-Modules\LauncherManager.ahk`
 
 * **文件名**：`LauncherManager.ahk`
 * **相对路径**：`Z-Modules\LauncherManager.ahk`
@@ -9236,7 +9527,7 @@ class LauncherManager {
 
 ---
 
-### 18. `Z-Modules\PWAManager.ahk`
+### 19. `Z-Modules\PWAManager.ahk`
 
 * **文件名**：`PWAManager.ahk`
 * **相对路径**：`Z-Modules\PWAManager.ahk`
@@ -10414,7 +10705,7 @@ TriggerToggleChromeAppMode(*) => PWAManager.ToggleChromeAppMode(true)
 
 ---
 
-### 19. `Z-Modules\PinnedClusterManager.ahk`
+### 20. `Z-Modules\PinnedClusterManager.ahk`
 
 * **文件名**：`PinnedClusterManager.ahk`
 * **相对路径**：`Z-Modules\PinnedClusterManager.ahk`
@@ -10690,7 +10981,7 @@ TriggerPinRadialCluster(*) => PinnedClusterManager.ShowFromRadialCluster()
 
 ---
 
-### 20. `Z-Modules\PromptManager.ahk`
+### 21. `Z-Modules\PromptManager.ahk`
 
 * **文件名**：`PromptManager.ahk`
 * **相对路径**：`Z-Modules\PromptManager.ahk`
@@ -11010,7 +11301,7 @@ OpenPromptManagerSetting(*) => PromptManager.Show(true)
 
 ---
 
-### 21. `Z-Modules\SemiconductorSearch.ahk`
+### 22. `Z-Modules\SemiconductorSearch.ahk`
 
 * **文件名**：`SemiconductorSearch.ahk`
 * **相对路径**：`Z-Modules\SemiconductorSearch.ahk`
@@ -11123,7 +11414,7 @@ TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
 
 ---
 
-### 22. `Z-Modules\SiteSearch.ahk`
+### 23. `Z-Modules\SiteSearch.ahk`
 
 * **文件名**：`SiteSearch.ahk`
 * **相对路径**：`Z-Modules\SiteSearch.ahk`
@@ -13230,7 +13521,7 @@ GetClipboardImageFiles() {
 
 ---
 
-### 23. `Z-Modules\TranslateService.ahk`
+### 24. `Z-Modules\TranslateService.ahk`
 
 * **文件名**：`TranslateService.ahk`
 * **相对路径**：`Z-Modules\TranslateService.ahk`
@@ -13537,7 +13828,7 @@ TriggerChatTTS(*) {
 
 ---
 
-### 24. `Z-Modules\WindowListManager.ahk`
+### 25. `Z-Modules\WindowListManager.ahk`
 
 * **文件名**：`WindowListManager.ahk`
 * **相对路径**：`Z-Modules\WindowListManager.ahk`
@@ -13622,7 +13913,7 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 
 ---
 
-### 25. `Z-Modules\WindowTileManager.ahk`
+### 26. `Z-Modules\WindowTileManager.ahk`
 
 * **文件名**：`WindowTileManager.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
@@ -16502,7 +16793,7 @@ TriggerTile6(*) => WindowTileManager.Tile(6)
 
 ---
 
-### 26. `Z-Modules\notification_server.py`
+### 27. `Z-Modules\notification_server.py`
 
 * **文件名**：`notification_server.py`
 * **相对路径**：`Z-Modules\notification_server.py`
@@ -17091,7 +17382,7 @@ if __name__ == "__main__":
 
 ---
 
-### 27. `Z-Modules\pinned_cluster_config.json`
+### 28. `Z-Modules\pinned_cluster_config.json`
 
 * **文件名**：`pinned_cluster_config.json`
 * **相对路径**：`Z-Modules\pinned_cluster_config.json`
@@ -17107,7 +17398,7 @@ if __name__ == "__main__":
 
 ---
 
-### 28. `Z-Modules\pinned_cluster_server.py`
+### 29. `Z-Modules\pinned_cluster_server.py`
 
 * **文件名**：`pinned_cluster_server.py`
 * **相对路径**：`Z-Modules\pinned_cluster_server.py`
@@ -18335,7 +18626,7 @@ if __name__ == "__main__":
 
 ---
 
-### 29. `Z-Modules\window_list_config.json`
+### 30. `Z-Modules\window_list_config.json`
 
 * **文件名**：`window_list_config.json`
 * **相对路径**：`Z-Modules\window_list_config.json`
@@ -18352,7 +18643,7 @@ if __name__ == "__main__":
 
 ---
 
-### 30. `Z-Modules\window_list_server.py`
+### 31. `Z-Modules\window_list_server.py`
 
 * **文件名**：`window_list_server.py`
 * **相对路径**：`Z-Modules\window_list_server.py`
@@ -20763,7 +21054,7 @@ if __name__ == "__main__":
 
 ---
 
-### 31. `Z-Modules\icon_layout\icon_layout.py`
+### 32. `Z-Modules\icon_layout\icon_layout.py`
 
 * **文件名**：`icon_layout.py`
 * **相对路径**：`Z-Modules\icon_layout\icon_layout.py`
@@ -22163,7 +22454,7 @@ if __name__ == "__main__":
 
 ---
 
-### 32. `Z-Modules\icon_layout\icon_layout_config.json`
+### 33. `Z-Modules\icon_layout\icon_layout_config.json`
 
 * **文件名**：`icon_layout_config.json`
 * **相对路径**：`Z-Modules\icon_layout\icon_layout_config.json`
@@ -22184,7 +22475,7 @@ if __name__ == "__main__":
 
 ---
 
-### 33. `Z-Modules\icon_layout\run_test_Python.bat`
+### 34. `Z-Modules\icon_layout\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\icon_layout\run_test_Python.bat`
@@ -22272,7 +22563,7 @@ cmd /k
 
 ---
 
-### 34. `Z-Modules\symbol-input\run_symbol.vbs`
+### 35. `Z-Modules\symbol-input\run_symbol.vbs`
 
 * **文件名**：`run_symbol.vbs`
 * **相对路径**：`Z-Modules\symbol-input\run_symbol.vbs`
@@ -22298,7 +22589,7 @@ WshShell.Run cmd, 0, False
 
 ---
 
-### 35. `Z-Modules\symbol-input\run_test_Python.bat`
+### 36. `Z-Modules\symbol-input\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\symbol-input\run_test_Python.bat`
@@ -22381,7 +22672,7 @@ exit
 
 ---
 
-### 36. `Z-Modules\symbol-input\symbol_input.py`
+### 37. `Z-Modules\symbol-input\symbol_input.py`
 
 * **文件名**：`symbol_input.py`
 * **相对路径**：`Z-Modules\symbol-input\symbol_input.py`
@@ -23505,7 +23796,7 @@ if __name__ == "__main__":
 
 ---
 
-### 37. `Z-Modules\symbol-input\symbols_config.json`
+### 38. `Z-Modules\symbol-input\symbols_config.json`
 
 * **文件名**：`symbols_config.json`
 * **相对路径**：`Z-Modules\symbol-input\symbols_config.json`

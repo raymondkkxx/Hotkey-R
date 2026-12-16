@@ -4,6 +4,8 @@
 ; 说明: 全局功能键映射、多击与长按调度、防卡死侧键/方向键状态机与 Python/AHK 双热重载引擎
 ; ==============================================================================
 
+InstallKeybdHook(true, true)  ; 强制将 AHK 键盘钩子置于最前端，优先于 PowerToys FancyZones 拦截 Win+方向键
+
 ; ==============================================================================
 ;            【一、 基础功能快捷键 (解决 Alt 键粘滞)】
 ; ==============================================================================
@@ -35,7 +37,7 @@ HandleF1Key(*) {
 }
 
 ; ==============================================================================
-;            【桌面全量分屏与槽位定向移动 (F2 组合键生态 & Windows Zoom)】
+;            【桌面全量分屏与槽位定向移动 (F2/Win/` 组合键生态 & Windows Zoom)】
 ; ==============================================================================
 
 global g_ArrowPostMoveSuppressUntil := 0
@@ -72,6 +74,25 @@ F2 & Down:: {
     MarkArrowPostMoveSuppress()
     WindowTileManager.MoveActiveWindow("Down")
 }
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused)
+$#Left:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Left")
+}
+$#Right:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Right")
+}
+$#Up:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Up")
+}
+$#Down:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Down")
+}
+#HotIf
 
 F2 & LButton::WindowTileManager.TogglePinHoverWindow()
 F2 & RButton::WindowTileManager.EvacuateUnderPinnedWindows()
@@ -165,7 +186,7 @@ HandleAltLButton() {
 ; ==============================================================================
 ;           【方向键 (左/右/上/下) + 鼠标左键组合调度 (纯原生透传 + 超时自愈版)】
 ;   - 彻底移除自建 while 模拟连发循环，完全交由 Windows 原生驱动处理光标移动
-;   - F2/` + 方向键分屏后开启 220ms 残留连发抑制窗，杜绝松键时序差导致多余方向键灌入输入框
+;   - F2/Win/` + 方向键分屏后开启 220ms 残留连发抑制窗，杜绝松键时序差导致多余方向键灌入输入框
 ; ==============================================================================
 
 global g_ArrowHoldState := Map(
@@ -194,7 +215,7 @@ GetActiveArrowHoldDir() {
 }
 
 ; 分屏移动刚触发且前缀键已松开时，吸收残留硬件连发脉冲，防止光标在目标输入框内偏移
-#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && (A_TickCount < g_ArrowPostMoveSuppressUntil) && !GetKeyState("F2", "P") && !GetKeyState("``", "P")
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && (A_TickCount < g_ArrowPostMoveSuppressUntil) && !GetKeyState("F2", "P") && !GetKeyState("``", "P") && !GetKeyState("LWin", "P") && !GetKeyState("RWin", "P")
 *Left::return
 *Right::return
 *Up::return
