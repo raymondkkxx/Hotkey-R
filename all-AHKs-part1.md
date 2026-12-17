@@ -1,0 +1,6905 @@
+# Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
+
+> **生成时间**：2026-12-17 10:59:34  
+> **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6668** 行 | 源码大小 **279.35 KB**）  
+> **全局总计**：共 **3** 卷 | **38** 个模块与脚本 | 总行数：**23648** 行 | 源码总大小：**896.65 KB**  
+
+---
+
+## 📦 分卷总览 (Volume Map)
+
+| 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
+| :---: | :--- | :---: | :---: | :---: | :---: |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6668 | 279.35 |
+| 2/3 | `all-AHKs-part2.md` | 16 ~ 26 | 11 | 9975 | 354.26 |
+| 3/3 | `all-AHKs-part3.md` | 27 ~ 38 | 12 | 7005 | 263.04 |
+
+---
+
+## 📑 本卷模块与文件索引 (Part 1/3)
+
+| 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
+| :---: | :--- | :--- | :---: | :---: | :---: |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.16 | 135 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.49 | 382 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 22.17 | 372 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.65 | 134 |
+| 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
+| 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
+| 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
+| 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 61.11 | 1229 |
+| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
+| 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
+| 12 | `CalcPlot3DSearch.ahk` | `Z-Modules\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.72 | 263 |
+| 13 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.5 | 462 |
+| 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
+| 15 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
+
+---
+
+## 💻 本卷代码正文详情 (Part 1/3)
+
+### 01. `Hotkey-R.ahk`
+
+* **文件名**：`Hotkey-R.ahk`
+* **相对路径**：`Hotkey-R.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Hotkey-R.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：135 行
+
+````autohotkey
+﻿#Requires AutoHotkey v2.0
+#SingleInstance Force
+ListLines 0
+A_MenuMaskKey := "vkE8"  ; 彻底防止松开 Win 键时弹出开始菜单
+
+; ==============================================================================
+;                   【零、 系统权限自检与环境提升】
+; ==============================================================================
+if !A_IsAdmin {
+    ahkExe := A_AhkPath
+    try {
+        if A_IsCompiled
+            Run('*RunAs "' A_ScriptFullPath '" /restart')
+        else
+            Run('*RunAs "' ahkExe '" /restart "' A_ScriptFullPath '"')
+    }
+    ExitApp()
+}
+
+; ==============================================================================
+;                   【一、 项目依赖按序包含 (#INCLUDE)】
+; ==============================================================================
+
+; --- 1. 配置层 (Settings, Paths, SiteConfigs) ---
+#Include Z-Config\Settings.ahk
+#Include Z-Config\Paths.ahk
+#Include Z-Config\SiteConfigs.ahk
+
+; --- 2. 核心底层库 (SysUtils, HttpHelper, RadialCluster, MultiTap, WindowCycle) ---
+#Include Z-Lib\SysUtils.ahk
+#Include Z-Lib\HttpHelper.ahk
+#Include Z-Lib\RadialCluster.ahk
+#Include Z-Lib\MultiTap.ahk
+#Include Z-Lib\WindowCycle.ahk
+#Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
+#Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
+
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, SemiconductorSearch, CalcPlot3DSearch, PcbSearch, ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
+#Include Z-Modules\ClipboardWatcher.ahk
+#Include Z-Modules\TranslateService.ahk
+#Include Z-Modules\SiteSearch.ahk
+#Include Z-Modules\SemiconductorSearch.ahk
+#Include Z-Modules\CalcPlot3DSearch.ahk
+#Include Z-Modules\PcbSearch.ahk
+#Include Z-Modules\ExternalTools.ahk
+#Include Z-Modules\PWAManager.ahk
+#Include Z-Modules\WindowListManager.ahk
+#Include Z-Modules\PromptManager.ahk
+#Include Z-Modules\PinnedClusterManager.ahk
+
+; --- 4. 键盘/鼠标与快捷键总表 (Hotkeys) ---
+#Include Z-Modules\Hotkeys.ahk
+
+; ==============================================================================
+;                   【二、 系统初始化与生命周期挂钩】
+; ==============================================================================
+
+; 0. 系统托盘自定义图标与点击事件挂载
+InitTrayIcon()
+
+; 1. 浮窗集群静态组件预挂载
+RadialCluster.Init()
+
+; 2. 注册窗口创建系统级 ShellHook 监听器 (新窗口比例自适应与智能槽位吸附)
+WindowTileManager.InitShellHook()
+
+; 3. 全局剪贴板事件监听器
+OnClipboardChange((DataType) => ClipboardWatcher.OnClipboardChanged(DataType))
+
+; 4. Gemini 管理器即刻触发监听 (150ms 轮询检测旗语文件)
+SetTimer(CheckGeminiTriggerFlag, 150)
+
+; 5. 记事本闲置静默自动保存调度器 (3秒心跳)
+SetTimer(AutoSaveNotepad, 3000)
+
+; 6. MarkText 最近焦点窗口巡检 (300ms)
+SetTimer(TrackActiveMarkText, 300)
+
+; 7. 动态读取并挂载所有 Chrome PWA 应用快捷键
+PWAManager.Init()
+
+; 8. 静默预热独立通知中心微服务 (127.0.0.1:15057，消除首次弹窗阻塞)
+SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -300)
+
+; 9. 确保 Google Lens 本地 HTTP 调度服务常驻运行 (127.0.0.1:15056)
+EnsureLensServerRunning()
+
+; 10. 挂载 Google Lens 任务栏托盘左键点击触发监听器 (等同于长按 F8 批量归档)
+InitGoogleLensTrayListener()
+
+; 11. 静默预热桌面窗口列表管理器服务 (127.0.0.1:15058)
+SetTimer(() => WindowListManager.EnsureServerRunning(), -800)
+
+; 12. 初始化独立提示词管理器消息监听并静默预热本地服务 (127.0.0.1:15059)
+PromptManager.Init()
+SetTimer(() => PromptManager.EnsureServerRunning(), -950)
+
+; 13. 初始化固定置顶悬浮图标窗口消息监听并静默预热本地服务 (127.0.0.1:15060)
+PinnedClusterManager.Init()
+SetTimer(() => PinnedClusterManager.EnsureServerRunning(), -1050)
+
+; 14. 脚本平滑热重载巡检与反馈浮窗
+if FileExist(PATH_ReloadFlag) {
+    try FileDelete(PATH_ReloadFlag)
+    SetTimer(() => SysUtils.ShowReloadSuccessGui(), -150)
+}
+
+; ==============================================================================
+;                   【三、 托盘事件与底层消息回调】
+; ==============================================================================
+
+InitTrayIcon() {
+    global ICON_Tray
+    if (ICON_Tray != "" && FileExist(ICON_Tray)) {
+        try TraySetIcon(ICON_Tray)
+    }
+    A_IconTip := "Hotkey-R - 点击打开工具集群"
+    
+    ; 注册 AHK_NOTIFYICON (0x0404) 消息监听
+    OnMessage(0x0404, OnTrayIconNotify)
+}
+
+OnTrayIconNotify(wParam, lParam, msg, hwnd) {
+    ; 0x0202 = WM_LBUTTONUP (左键弹起，防止拖拽任务栏图标误触)
+    if (lParam == 0x0202) {
+        SetTimer(() => ClipboardWatcher.ShowFromTray(), -1)
+    }
+}
+
+InitGoogleLensTrayListener() {
+    static msgBatchLens := DllCall("User32\RegisterWindowMessage", "Str", "RAYMOND_TRIGGER_BATCH_LENS", "UInt")
+    if (msgBatchLens) {
+        OnMessage(msgBatchLens, (*) => SetTimer(() => TriggerBatchGoogleLens(), -1))
+    }
+}
+````
+
+---
+
+### 02. `Z-Config\Paths.ahk`
+
+* **文件名**：`Paths.ahk`
+* **相对路径**：`Z-Config\Paths.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：382 行
+
+````autohotkey
+﻿#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Config\Paths.ahk
+; 说明: 浏览器、应用软件动态寻踪与本地工具脚本路径解析 (零硬编码版)
+; ==============================================================================
+
+; --- 动态定位 Chrome 或 Edge 路径 ---
+global PATH_Chrome := DetectBrowserPath()
+
+DetectBrowserPath() {
+    candidateRegs := [
+        "HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe",
+        "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\chrome.exe"
+    ]
+    for reg in candidateRegs {
+        try {
+            path := RegRead(reg)
+            if (path != "" && FileExist(path))
+                return path
+        }
+    }
+
+    candidatePaths := [
+        EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+        EnvGet("ProgramFiles") "\Google\Chrome\Application\chrome.exe",
+        EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+    ]
+    for path in candidatePaths {
+        if (path != "" && FileExist(path))
+            return path
+    }
+
+    try {
+        path := RegRead("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe")
+        if (path != "" && FileExist(path))
+            return path
+    }
+    return DetectEdgePath()
+}
+
+; --- Edge 与 Firefox 独立定位 ---
+global PATH_Edge := DetectEdgePath()
+DetectEdgePath() {
+    pf86 := EnvGet("ProgramFiles(x86)")
+    pf   := EnvGet("ProgramFiles")
+    candidatePaths := [
+        (pf86 != "" ? pf86 : A_ProgramFiles) "\Microsoft\Edge\Application\msedge.exe",
+        (pf != "" ? pf : A_ProgramFiles) "\Microsoft\Edge\Application\msedge.exe",
+        EnvGet("LOCALAPPDATA") "\Microsoft\Edge\Application\msedge.exe"
+    ]
+    for path in candidatePaths {
+        if (path != "" && FileExist(path))
+            return path
+    }
+    try {
+        path := RegRead("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\msedge.exe")
+        if (path != "" && FileExist(path))
+            return path
+    }
+    return (pf86 != "" ? pf86 : A_ProgramFiles) "\Microsoft\Edge\Application\msedge.exe"
+}
+
+global PATH_Firefox := DetectFirefoxPath()
+DetectFirefoxPath() {
+    pf   := EnvGet("ProgramFiles")
+    pf86 := EnvGet("ProgramFiles(x86)")
+    candidatePaths := [
+        (pf != "" ? pf : A_ProgramFiles) "\Mozilla Firefox\firefox.exe",
+        (pf86 != "" ? pf86 : A_ProgramFiles) "\Mozilla Firefox\firefox.exe",
+        EnvGet("LOCALAPPDATA") "\Mozilla Firefox\firefox.exe"
+    ]
+    for path in candidatePaths {
+        if (path != "" && FileExist(path))
+            return path
+    }
+    try {
+        path := RegRead("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\firefox.exe")
+        if (path != "" && FileExist(path))
+            return path
+    }
+    return A_ProgramFiles "\Mozilla Firefox\firefox.exe"
+}
+
+; --- 独立搜索与提示词前后缀管理器路径配置 ---
+global PATH_GeminiPromptBat           := A_ScriptDir "\Z-Python\search-info\search-add-suffix\Gemini\run_gemini_manager.bat"
+global PATH_GeminiEditor              := A_ScriptDir "\Z-Python\search-info\search-add-suffix\Gemini\gemini_prompt_manager.py"
+global PATH_ActivePrompt              := A_ScriptDir "\Z-Python\search-info\search-add-suffix\Gemini\active_prompt.txt"
+global PATH_GeminiHistory             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\Gemini\prompt_history.txt"
+global PATH_GeminiTrigger             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\Gemini\trigger_prompt.flag"
+
+global PATH_DouYinPromptBat           := A_ScriptDir "\Z-Python\search-info\search-add-suffix\douyin\run_douyin_manager.bat"
+global PATH_DouYinEditor              := A_ScriptDir "\Z-Python\search-info\search-add-suffix\douyin\douyin_prompt_manager.py"
+global PATH_DouYinActivePrompt        := A_ScriptDir "\Z-Python\search-info\search-add-suffix\douyin\active_prompt.txt"
+
+global PATH_TikTokPromptBat           := A_ScriptDir "\Z-Python\search-info\search-add-suffix\tiktok\run_tiktok_manager.bat"
+global PATH_TikTokEditor              := A_ScriptDir "\Z-Python\search-info\search-add-suffix\tiktok\tiktok_prompt_manager.py"
+global PATH_TikTokActivePrompt        := A_ScriptDir "\Z-Python\search-info\search-add-suffix\tiktok\active_prompt.txt"
+
+global PATH_XPromptBat                := A_ScriptDir "\Z-Python\search-info\search-add-suffix\x\run_x_manager.bat"
+global PATH_XEditor                   := A_ScriptDir "\Z-Python\search-info\search-add-suffix\x\x_prompt_manager.py"
+global PATH_XActivePrompt             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\x\active_prompt.txt"
+
+global PATH_RedditPromptBat           := A_ScriptDir "\Z-Python\search-info\search-add-suffix\reddit\run_reddit_manager.bat"
+global PATH_RedditEditor              := A_ScriptDir "\Z-Python\search-info\search-add-suffix\reddit\reddit_prompt_manager.py"
+global PATH_RedditActivePrompt        := A_ScriptDir "\Z-Python\search-info\search-add-suffix\reddit\active_prompt.txt"
+
+global PATH_BilibiliPromptBat         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\bilibili\run_bilibili_manager.bat"
+global PATH_BilibiliEditor            := A_ScriptDir "\Z-Python\search-info\search-add-suffix\bilibili\bilibili_prompt_manager.py"
+global PATH_BilibiliActivePrompt      := A_ScriptDir "\Z-Python\search-info\search-add-suffix\bilibili\active_prompt.txt"
+
+global PATH_XiaohongshuPromptBat      := A_ScriptDir "\Z-Python\search-info\search-add-suffix\xiaohongshu\run_xiaohongshu_manager.bat"
+global PATH_XiaohongshuEditor         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\xiaohongshu\xiaohongshu_prompt_manager.py"
+global PATH_XiaohongshuActivePrompt   := A_ScriptDir "\Z-Python\search-info\search-add-suffix\xiaohongshu\active_prompt.txt"
+
+global PATH_YouTubePromptBat          := A_ScriptDir "\Z-Python\search-info\search-add-suffix\youtube\run_youtube_manager.bat"
+global PATH_YouTubeEditor             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\youtube\youtube_prompt_manager.py"
+global PATH_YouTubeActivePrompt       := A_ScriptDir "\Z-Python\search-info\search-add-suffix\youtube\active_prompt.txt"
+
+global PATH_GooglePromptBat           := A_ScriptDir "\Z-Python\search-info\search-add-suffix\google\run_google_manager.bat"
+global PATH_GoogleEditor              := A_ScriptDir "\Z-Python\search-info\search-add-suffix\google\google_prompt_manager.py"
+global PATH_GoogleActivePrompt        := A_ScriptDir "\Z-Python\search-info\search-add-suffix\google\active_prompt.txt"
+
+global PATH_ZhihuPromptBat            := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zhihu\run_zhihu_manager.bat"
+global PATH_ZhihuEditor               := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zhihu\zhihu_prompt_manager.py"
+global PATH_ZhihuActivePrompt         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zhihu\active_prompt.txt"
+
+global PATH_GithubPromptBat           := A_ScriptDir "\Z-Python\search-info\search-add-suffix\github\run_github_manager.bat"
+global PATH_GithubEditor              := A_ScriptDir "\Z-Python\search-info\search-add-suffix\github\github_prompt_manager.py"
+global PATH_GithubActivePrompt        := A_ScriptDir "\Z-Python\search-info\search-add-suffix\github\active_prompt.txt"
+
+; --- Edge 与 Firefox VBS 静默调用路径 ---
+global PATH_EdgePromptVbs             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\edge\run_edge_manager.vbs"
+global PATH_EdgePromptBat             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\edge\run_edge_manager.bat"
+global PATH_EdgeEditor                := A_ScriptDir "\Z-Python\search-info\search-add-suffix\edge\edge_prompt_manager.py"
+global PATH_EdgeActivePrompt          := A_ScriptDir "\Z-Python\search-info\search-add-suffix\edge\active_prompt.txt"
+
+global PATH_FirefoxPromptVbs          := A_ScriptDir "\Z-Python\search-info\search-add-suffix\firefox\run_firefox_manager.vbs"
+global PATH_FirefoxPromptBat          := A_ScriptDir "\Z-Python\search-info\search-add-suffix\firefox\run_firefox_manager.bat"
+global PATH_FirefoxEditor             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\firefox\firefox_prompt_manager.py"
+global PATH_FirefoxActivePrompt       := A_ScriptDir "\Z-Python\search-info\search-add-suffix\firefox\active_prompt.txt"
+
+; --- 聚合搜索专属管理器路径配置 ---
+global PATH_QuickAllPromptVbs         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\quick-all\run_quick_all_manager.vbs"
+global PATH_QuickAllPromptBat         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\quick-all\run_quick_all_manager.bat"
+global PATH_QuickAllEditor            := A_ScriptDir "\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py"
+global PATH_QuickAllActivePrompt      := A_ScriptDir "\Z-Python\search-info\search-add-suffix\quick-all\active_prompt.txt"
+global PATH_QuickAllConfig            := A_ScriptDir "\Z-Python\search-info\search-add-suffix\quick-all\config.json"
+
+; --- 国内三大电商平台比价搜索专属管理器路径 ---
+global PATH_ShoppingPromptVbs         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\shopping\run_shopping_manager.vbs"
+global PATH_ShoppingPromptBat         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\shopping\run_shopping_manager.bat"
+global PATH_ShoppingEditor            := A_ScriptDir "\Z-Python\search-info\search-add-suffix\shopping\shopping_prompt_manager.py"
+global PATH_ShoppingActivePrompt      := A_ScriptDir "\Z-Python\search-info\search-add-suffix\shopping\active_prompt.txt"
+
+; --- Z-Library 电子书搜索专属管理器路径 ---
+global PATH_ZLibraryPromptVbs         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zlibrary\run_zlibrary_manager.vbs"
+global PATH_ZLibraryPromptBat         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zlibrary\run_zlibrary_manager.bat"
+global PATH_ZLibraryEditor            := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zlibrary\zlibrary_prompt_manager.py"
+global PATH_ZLibraryActivePrompt      := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zlibrary\active_prompt.txt"
+
+; --- Anna's Archive 电子书搜索专属管理器路径 ---
+global PATH_AnnaPromptVbs             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\run_anna_manager.vbs"
+global PATH_AnnaPromptBat             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\run_anna_manager.bat"
+global PATH_AnnaEditor                := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\anna_prompt_manager.py"
+global PATH_AnnaActivePrompt          := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\active_prompt.txt"
+
+; --- Python 面板快捷更新电子书网址后的热同步旗语 ---
+global PATH_UrlReloadFlag             := A_ScriptDir "\Z-Config\url_reload.flag"
+
+; --- PWA 快捷启动管理器专属路径配置 ---
+global PATH_PWAConfigs                := A_ScriptDir "\Z-Config\pwa_configs.json"
+global PATH_PWAManagerVbs             := A_ScriptDir "\all_for_ahk\pwa_manager\run_pwa_manager.vbs"
+global PATH_PWAManagerPy              := A_ScriptDir "\all_for_ahk\pwa_manager\pwa_manager.py"
+
+; --- 程序与文件夹自定义快捷键启动管理器专属路径配置 ---
+global PATH_LauncherConfigs           := A_ScriptDir "\Z-Config\launcher_configs.json"
+global PATH_LauncherManagerDir        := A_ScriptDir "\all_for_ahk\programNfolder-launcher-manager"
+global PATH_LauncherManagerPy         := A_ScriptDir "\all_for_ahk\programNfolder-launcher-manager\launcher_manager.py"
+global PATH_LauncherManagerVbs        := A_ScriptDir "\all_for_ahk\programNfolder-launcher-manager\run.vbs"
+
+; --- 常用网络服务 URL ---
+global URL_Gemini            := "https://gemini.google.com/app"
+global URL_ChatGPT           := "https://chatgpt.com/"
+global URL_GoogleLens        := "https://lens.google.com/"
+global URL_YouGlish          := "https://youglish.com/"
+global URL_DouYin            := "https://www.douyin.com/"
+global URL_TikTok            := "https://www.tiktok.com/"
+global URL_YouTube           := "https://www.youtube.com/"
+global URL_Bilibili          := "https://www.bilibili.com/"
+global URL_Xiaohongshu       := "https://www.xiaohongshu.com/"
+global URL_Github            := "https://github.com/repos?q=owner%3A%40me+sort%3Aupdated"
+global URL_GithubTrending    := "https://github.com/trending"
+global URL_GiteeProjects     := "https://gitee.com/dashboard/projects"
+global URL_Zhihu             := "https://www.zhihu.com/"
+global URL_Reddit            := "https://www.reddit.com/"
+global URL_GoogleCalendar    := "https://calendar.google.com/calendar/u/0/r?pli=1"
+global URL_Yopu              := "https://yopu.co/explore#view=category&subView=artist"
+global URL_X                 := "https://x.com/explore"
+global URL_Threads           := "https://www.threads.com/?hl=en"
+global URL_WPS               := "https://www.kdocs.cn/?show=all"
+global URL_WpsSuji           := "https://suji.wps.cn/"
+global URL_KnowledgeFXG      := "https://en.knowledgefxg.com/"
+global URL_ZLibrary          := "https://1lib.sk/"
+global URL_Anna              := "https://annas-archive.gl/"
+global URL_Semiee            := "https://www.semiee.com/"
+global URL_Szlcsc            := "https://www.szlcsc.com/"
+global URL_CalcPlot3D        := "https://c3d.libretexts.org/CalcPlot3D/index.html"
+global URL_TiRefDesign       := "https://www.ti.com.cn/cn/reference-designs/index.html"
+global URL_TiRefDesignSearch := "https://www.ti.com.cn/cn/reference-designs/index.html#search?keyword={q}"
+
+; --- 外部软件动态探测 ---
+global APP_Telegram := EnvGet("APPDATA") "\Telegram Desktop\Telegram.exe"
+if !FileExist(APP_Telegram) {
+    try {
+        APP_Telegram := RegRead("HKEY_CURRENT_USER\Software\Classes\tg\shell\open\command")
+        APP_Telegram := StrReplace(APP_Telegram, '" "%1"', '')
+        APP_Telegram := StrReplace(APP_Telegram, '"', '')
+    } catch {
+        APP_Telegram := EnvGet("LOCALAPPDATA") "\Programs\Telegram Desktop\Telegram.exe"
+    }
+}
+
+global APP_Everything := PATH_AppDir "programfiles\Everything\Everything.exe"
+if !FileExist(APP_Everything) {
+    try APP_Everything := RegRead("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\Everything.exe")
+    catch
+        APP_Everything := A_ProgramFiles "\Everything\Everything.exe"
+}
+
+global APP_Anytxt := ""
+try {
+    APP_Anytxt := RegRead("HKEY_LOCAL_MACHINE\SOFTWARE\Classes\Applications\ATGUI.exe\shell\open\command")
+    APP_Anytxt := StrReplace(APP_Anytxt, '" "%1"', '') 
+    APP_Anytxt := StrReplace(APP_Anytxt, '"', '')
+} catch {
+    APP_Anytxt := A_ProgramFiles "\Anytxt Searcher\ATGUI.exe"
+}
+
+global APP_Obsidian := A_ProgramFiles "\Obsidian\Obsidian.exe"
+if !FileExist(APP_Obsidian) {
+    candidatePath := EnvGet("LOCALAPPDATA") "\Programs\Obsidian\Obsidian.exe"
+    if FileExist(candidatePath)
+        APP_Obsidian := candidatePath
+}
+
+global APP_MarkText := A_ProgramFiles "\marktext\marktext.exe"
+if !FileExist(APP_MarkText) {
+    candidateMarkText := [
+        EnvGet("LOCALAPPDATA") "\Programs\marktext\MarkText.exe",
+        EnvGet("LOCALAPPDATA") "\Programs\MarkText\MarkText.exe",
+        EnvGet("ProgramFiles") "\MarkText\MarkText.exe",
+        EnvGet("ProgramFiles(x86)") "\MarkText\MarkText.exe"
+    ]
+    for path in candidateMarkText {
+        if (path != "" && FileExist(path)) {
+            APP_MarkText := path
+            break
+        }
+    }
+}
+
+global APP_VSCode := DetectVSCodePath()
+DetectVSCodePath() {
+    candidatePaths := [
+        EnvGet("LOCALAPPDATA") "\Programs\Microsoft VS Code\Code.exe",
+        EnvGet("ProgramFiles") "\Microsoft VS Code\Code.exe",
+        EnvGet("ProgramFiles(x86)") "\Microsoft VS Code\Code.exe"
+    ]
+    for path in candidatePaths {
+        if (path != "" && FileExist(path))
+            return path
+    }
+    try {
+        reg := RegRead("HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\Code.exe")
+        if FileExist(reg)
+            return reg
+    }
+    try {
+        reg := RegRead("HKEY_CURRENT_USER\Software\Windows\CurrentVersion\App Paths\Code.exe")
+        if FileExist(reg)
+            return reg
+    }
+    return "code"
+}
+
+global APP_Notepad          := A_WinDir "\notepad.exe" 
+global APP_Ethernet         := A_ScriptDir "\.bat\Toggle_Ethernet.bat"
+global APP_Shutdown         := A_ScriptDir "\.bat\shutdown_30second.bat"
+global APP_Restart          := A_ScriptDir "\.bat\restart_30second.bat"
+global APP_SecurityCenter   := A_ScriptDir "\.bat\kill_windows_security_center.bat"
+global APP_KillPython       := A_ScriptDir "\.bat\kill-all-Python.bat"
+global APP_FuckIDM          := A_ScriptDir "\.bat\fuck-IDM.bat"
+global APP_RerunAnki        := A_ScriptDir "\.bat\rerun_anki.bat"
+global APP_StartWithWindows := A_ScriptDir "\.bat\start-with-windows.bat"
+global APP_StartupQuickAdd  := A_ScriptDir "\all_for_ahk\startup-quick-Add\run.vbs"
+global APP_SymbolInputPy    := A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py"
+global APP_Antigravity      := EnvGet("LOCALAPPDATA") "\Programs\antigravity\Antigravity.exe"
+global APP_XournalPP        := "C:\Program Files\Xournal++\bin\xournalpp-wrapper.exe"
+global APP_WorkBuddy        := "C:\Program Files\WorkBuddy\WorkBuddy.exe"
+
+; --- 动态寻址 Windows 录音机 (自动匹配最新版本号目录) ---
+global APP_VoiceRecorder    := DetectVoiceRecorderPath()
+DetectVoiceRecorderPath() {
+    Loop Files, A_ProgramFiles "\WindowsApps\Microsoft.WindowsSoundRecorder_*", "D" {
+        for exeName in ["VoiceRecorder.exe", "SoundRecorder.exe"] {
+            exe := A_LoopFileFullPath "\" exeName
+            if FileExist(exe)
+                return exe
+        }
+    }
+    return ""
+}
+
+global APP_KokoroVBS             := A_ScriptDir "\kokoro_tts\run_tts.vbs"
+global APP_ChatTTSVBS            := A_ScriptDir "\chattts\run_chattts.vbs"
+global APP_QuickOpenURL          := A_ScriptDir "\Z-Python\browser\chrome_quick\run_quickopenURL.vbs"
+global APP_QuickStart            := A_ScriptDir "\aaa_QuickStartAllScript.bat"
+global APP_CreateShortcut        := A_ScriptDir "\Z-Python\project-create\create_shortcuts\make_shortcuts.py"
+global APP_CopyTemplate          := A_ScriptDir "\Z-Python\project-create\copy-developer-template\copy_template.py"
+global APP_TranslatorEnPy        := A_ScriptDir "\English-Learning\translator\translator-en\translator-en.py"
+global APP_TranslatorCnPy        := A_ScriptDir "\English-Learning\translator\translator-cn\translator-cn.py"
+global APP_TranslateReplacePy    := A_ScriptDir "\English-Learning\translator\replace\replace.py"
+
+global APP_AssetsGalleryMd       := A_ScriptDir "\all_for_ahk\pic-md\assets_gallery_md.py"
+global APP_CodePacker            := A_ScriptDir "\Z-Python\codes\codes_pack\codes_pack.py"
+global APP_CodePackGeneratorVBS  := A_ScriptDir "\Z-Python\codes\code-pack-script-generator\run.vbs"
+global APP_CodePackGeneratorPy   := A_ScriptDir "\Z-Python\codes\code-pack-script-generator\code-pack-script-generator.py"
+global APP_BatLauncherBuilderVBS := A_ScriptDir "\Z-Python\launcher\bat_launcher_builder\run.vbs"
+global APP_BatLauncherBuilderPy  := A_ScriptDir "\Z-Python\launcher\bat_launcher_builder\bat_launcher_builder.py"
+global APP_VbsLauncherBuilderVBS := A_ScriptDir "\Z-Python\launcher\vbs_launcher_builder\run.vbs"
+global APP_VbsLauncherBuilderPy  := A_ScriptDir "\Z-Python\launcher\vbs_launcher_builder\vbs_launcher_builder.py"
+global APP_CreateBlank           := A_ScriptDir "\Z-Python\project-create\create_new_blank\create_blank.py"
+
+global APP_PowerShell := EnvGet("LOCALAPPDATA") "\Microsoft\WindowsApps\wt.exe"
+if !FileExist(APP_PowerShell) {
+    APP_PowerShell := A_WinDir "\System32\WindowsPowerShell\v1.0\powershell.exe"
+}
+
+; --- 本地微服务脚本路径 (全部相对 A_ScriptDir 动态定位) ---
+global APP_GoogleLensServerPy    := A_ScriptDir "\English-Learning\image\Google-lens\lens_server.py"
+global APP_NotificationServerPy  := A_ScriptDir "\Z-Modules\notification_server.py"
+global APP_WindowListServerPy    := A_ScriptDir "\Z-Modules\window_list_server.py"
+global APP_PinnedClusterServerPy := A_ScriptDir "\Z-Modules\pinned_cluster_server.py"
+
+global PATH_PromptDir            := A_ScriptDir "\Z-Resources\prompts"
+global APP_PromptServerPy        := A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py"
+
+global ICON_Notification         := PATH_AppDir "photo\notification.png"
+if !FileExist(ICON_Notification)
+    ICON_Notification := A_ScriptDir "\photo\notification.png"
+
+; --- CopyQ 剪贴板管理器路径 ---
+global APP_CopyQ := A_ProgramFiles "\CopyQ\copyq.exe"
+if !FileExist(APP_CopyQ) {
+    candidateCopyQ := [
+        EnvGet("ProgramFiles(x86)") "\CopyQ\copyq.exe",
+        EnvGet("LOCALAPPDATA") "\Programs\CopyQ\copyq.exe",
+        EnvGet("LOCALAPPDATA") "\CopyQ\copyq.exe"
+    ]
+    for path in candidateCopyQ {
+        if (path != "" && FileExist(path)) {
+            APP_CopyQ := path
+            break
+        }
+    }
+}
+
+; --- 微信输入法快捷方式/程序路径 ---
+global APP_WeType := EnvGet("ProgramData") "\Microsoft\Windows\Start Menu\Programs\微信输入法.lnk"
+if !FileExist(APP_WeType) {
+    candidateWeType := [
+        EnvGet("APPDATA") "\Microsoft\Windows\Start Menu\Programs\微信输入法.lnk",
+        EnvGet("ProgramFiles") "\Tencent\WeType\WeType.exe",
+        EnvGet("ProgramFiles(x86)") "\Tencent\WeType\WeType.exe"
+    ]
+    for path in candidateWeType {
+        if (path != "" && FileExist(path)) {
+            APP_WeType := path
+            break
+        }
+    }
+}
+````
+
+---
+
+### 03. `Z-Config\Settings.ahk`
+
+* **文件名**：`Settings.ahk`
+* **相对路径**：`Z-Config\Settings.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：372 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Config\Settings.ahk
+; 说明: 全局常数、悬浮图标消失时长、环形浮窗坐标偏移量、死区阈值、窗口关闭黑名单与全局运行时状态锁
+; ==============================================================================
+
+A_MaxHotkeysPerInterval := 99000
+
+; --- 悬浮图标自动消失时间配置 (单位: 毫秒 ms，修改保存后自动热重载生效) ---
+global CFG_RadialFullDisplayMs      := 5500     ; 完整面板展示时长 (ms)：主动呼出(F1/右键长按/托盘)、拖拽松手、点击空白处或复制/粘贴等保活图标重置周期 (原 4000ms + 1500ms)
+global CFG_RadialBriefDisplayMs     := 4000     ; 局部/划词展示时长 (ms)：鼠标划词选中文本、剪贴板自动识别新图片/文件时的展示时长 (原 2500ms + 1500ms)
+global CFG_RadialItemDisplayMs      := 3500     ; 单个悬浮图标展示时长 (ms)：单独调用 ShowItem / Show*Icon 时的默认展示时长 (原 2000ms + 1500ms)
+
+; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
+
+; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
+global CFG_PromptManagerOffsetX := -182     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
+global CFG_PromptManagerOffsetY := 38
+global CFG_PromptManagerSize    := "h42 w-1"
+global CFG_PromptOffsetX        := -180     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
+global CFG_PromptOffsetY        := -93
+global CFG_PromptSize           := "h30 w-1"
+global CFG_SnipastePasteOffsetX := -100     ; Snipaste 贴图 (h46)：位于 Gemini 左侧紧邻位置
+global CFG_SnipastePasteOffsetY := -168
+global CFG_SnipastePasteSize    := "h46 w-1"
+global CFG_OpenAIOffsetX        := -52      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
+global CFG_OpenAIOffsetY        := -170
+global CFG_OpenAISize           := "h46 w-1"
+global CFG_WeChatOffsetX        := 0        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
+global CFG_WeChatOffsetY        := -169
+global CFG_WeChatSize           := "h46 w-1"
+global CFG_GeminiOffsetX        := -81      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
+global CFG_GeminiOffsetY        := -115
+global CFG_GeminiSize           := "h49 w-1"
+global CFG_PadlockOffsetX       := -210     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -165
+global CFG_PadlockSize          := "h35 w-1"
+
+; [聚合多功能全网搜索中心]
+global CFG_QuickAllOffsetX      := -3       ; 聚合搜索 (h44)：12点钟正上方核心带
+global CFG_QuickAllOffsetY      := -102
+global CFG_QuickAllSize         := "h44 w-1"
+
+; [截屏与贴图组]
+global CFG_PixPinOffsetX        := 79       ; PixPin 截图：11点方向偏内圈
+global CFG_PixPinOffsetY        := 88
+global CFG_PixPinSize           := "h39 w-1"
+global CFG_SnipasteOffsetX      := 38       ; Snipaste 贴图：与 PixPin 相邻呼应
+global CFG_SnipasteOffsetY      := 86
+global CFG_SnipasteSize         := "h42 w-1"
+
+; [OCR 文本识别与 MarkText 摘抄组]
+global CFG_OcrOffsetX           := 210      ; 位于 PixPin(71) 顺时针外侧，避免重叠
+global CFG_OcrOffsetY           := 485
+global CFG_OcrSize              := "h44 w-1"
+global CFG_ExcerptOffsetX       := 120      ; 摘抄图标：位于 OCR(119) 顺时针同轴外侧
+global CFG_ExcerptOffsetY       := 85
+global CFG_ExcerptSize          := "h44 w-1"
+
+; [右上至正右：长/短视频与全网搜索组]
+global CFG_YouTubeOffsetX       := 13       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetY       := -50
+global CFG_YouTubeSize          := "h40 w-1"
+global CFG_GithubOffsetX        := 222      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
+global CFG_GithubOffsetY        := -55
+global CFG_GithubSize           := "h44 w-1"
+global CFG_XOffsetX             := 84       ; X (Twitter) (h44)：12点半方向
+global CFG_XOffsetY             := -98
+global CFG_XSize                := "h36 w-1"
+global CFG_TikTokOffsetX        := 126      ; TikTok (h44)：2点方向
+global CFG_TikTokOffsetY        := -163
+global CFG_TikTokSize           := "h50 w-1"
+global CFG_RedditOffsetX        := 38       ; Reddit (h44)：2点方向外圈
+global CFG_RedditOffsetY        := -99
+global CFG_RedditSize           := "h42 w-1"
+global CFG_DouYinOffsetX        := 80       ; 抖音 (h44)：2点半方向
+global CFG_DouYinOffsetY        := -153
+global CFG_DouYinSize           := "h46 w-1"
+global CFG_GoogleOffsetX        := 162      ; Google 搜索 (37x37)：3点半方向
+global CFG_GoogleOffsetY        := 40
+global CFG_GoogleSize           := "h46 w-1"
+global CFG_GoogleImageOffsetX   := 108      ; Google 图片 (h52)：4点钟方向
+global CFG_GoogleImageOffsetY   := 40
+global CFG_GoogleImageSize      := "h46 w-1"
+
+global CFG_GoogleLensOffsetX    := -155     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
+global CFG_GoogleLensOffsetY    := -146
+global CFG_GoogleLensSize       := "h44 w-1"
+
+; [Edge 与 Firefox 默认引擎浏览器搜索 (紧邻 Google 附近布局)]
+global CFG_EdgeOffsetX          := 216      ; Edge 搜索：位于 Google 顺时针外侧
+global CFG_EdgeOffsetY          := 40
+global CFG_EdgeSize             := "h44 w-1"
+global CFG_FirefoxOffsetX       := 311      ; Firefox 搜索：位于 Edge 下方，与全网搜索组呼应
+global CFG_FirefoxOffsetY       := 640
+global CFG_FirefoxSize          := "h44 w-1"
+
+; [国内三大电商比价搜索：淘宝、闲鱼、京东 (紧邻 Firefox 右侧顺延布局)]
+global CFG_ShoppingOffsetX      := 225      ; 电商搜索 (h44)：紧邻 Firefox(213) 顺延外侧
+global CFG_ShoppingOffsetY      := -100
+global CFG_ShoppingSize         := "h42 w-1"
+
+; [Z-Library 电子书搜索 (紧邻电商搜索右侧顺延布局)]
+global CFG_ZLibraryOffsetX      := 182      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
+global CFG_ZLibraryOffsetY      := -12
+global CFG_ZLibrarySize         := "h49 w-1"
+
+; [Anna's Archive 电子书搜索 (紧邻 Z-Library 右侧水平并排，零重叠)]
+global CFG_AnnaOffsetX          := 58       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
+global CFG_AnnaOffsetY          := -2
+global CFG_AnnaSize             := "h36 w-1"
+
+; [硬件工程师元器件与芯片资料搜索：半岛小芯 + 立创商城]
+global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
+global CFG_SemiconductorOffsetY := -170
+global CFG_SemiconductorSize    := "h62 w-1"
+
+; [TI 参考设计 / PCB 搜索 (pcb.png)：位于悬浮面板右上角，紧邻半导体图标右侧]
+global CFG_PcbOffsetX           := 235      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
+global CFG_PcbOffsetY           := -161
+global CFG_PcbSize              := "h44 w-1"
+
+; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
+global CFG_MathOffsetX          := 209      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
+global CFG_MathOffsetY          := 90
+global CFG_MathSize             := "h44 w-1"
+
+global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
+global CFG_ZhihuOffsetY         := -103
+global CFG_ZhihuSize            := "h44 w-1"
+
+; [右下至正下：翻译、纯英英英词典与生词本沉淀组]
+global CFG_TranslateOffsetX     := -160     ; 中英翻译悬浮窗 (48x48)：5点钟偏外
+global CFG_TranslateOffsetY     := -52
+global CFG_TranslateSize        := "h46 w-1"
+global CFG_EnglishDictOffsetX   := -210     ; 纯英英英词典 (48x48)：紧邻中英翻译左侧，保持黄金交互距
+global CFG_EnglishDictOffsetY   := -52
+global CFG_EnglishDictSize      := "h44 w-1"
+global CFG_OriginalOffsetX      := -265     ; 原句保存 (48x48)：6点钟正下方
+global CFG_OriginalOffsetY      := -55
+global CFG_OriginalSize         := "h48 w-1"
+
+; [左下至正左：双 TTS 与多模态发音组]
+global CFG_KokoroOffsetX        := -208     ; Kokoro TTS (h40)：7点钟方向
+global CFG_KokoroOffsetY        := -7
+global CFG_KokoroSize           := "h47 w-1"
+global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
+global CFG_ChatTTSOffsetY       := 665
+global CFG_ChatTTSSize          := "h38 w-1"
+global CFG_YouGlishOffsetX      := -47      ; YouGlish (h32)：9点钟正左侧
+global CFG_YouGlishOffsetY      := 17
+global CFG_YouGlishSize         := "h34 w-1"
+
+; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
+global CFG_EverythingOffsetX    := -57      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetY    := -56
+global CFG_EverythingSize       := "h55 w-1"
+global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
+global CFG_AnytxtOffsetY        := 670
+global CFG_AnytxtSize           := "h29 w-1"
+
+; [左上/右上内容社区搜索：Bilibili & 小红书]
+global CFG_BilibiliOffsetX      := 112      ; Bilibili (h78)：11点钟方向
+global CFG_BilibiliOffsetY      := -54
+global CFG_BilibiliSize         := "h48 w-1"
+global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
+global CFG_XiaohongshuOffsetY   := -102
+global CFG_XiaohongshuSize      := "h44 w-1"
+
+; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
+global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
+global CFG_PwaOffsetY           := 85
+global CFG_PwaSize              := "h42 w-1"
+global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
+global CFG_WindowsListOffsetY   := 81
+global CFG_WindowsListSize      := "h48 w-1"
+global CFG_FindOffsetX          := -92      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
+global CFG_FindOffsetY          := 40
+global CFG_FindSize             := "h42 w-1"
+global CFG_CopyOffsetX          := -44      ; 复制图标 (h44)：紧邻中心偏下左侧
+global CFG_CopyOffsetY          := 40
+global CFG_CopySize             := "h42 w-1"
+global CFG_PasteOffsetX         := 9        ; 粘贴图标 (h44)：紧邻复制图标右侧
+global CFG_PasteOffsetY         := 39
+global CFG_PasteSize            := "h44 w-1"
+global CFG_BackspaceOffsetX     := 58       ; 删除退格图标 (h44)：位于粘贴图标右侧
+global CFG_BackspaceOffsetY     := 41
+global CFG_BackspaceSize        := "h41 w-1"
+global CFG_UndoOffsetX          := -138     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
+global CFG_UndoOffsetY          := 40
+global CFG_UndoSize             := "h42 w-1"
+
+; [CopyQ 剪贴板历史管理器]
+global CFG_CopyQOffsetX         := -226     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
+global CFG_CopyQOffsetY         := 40
+global CFG_CopyQSize            := "h42 w-1"
+
+; [微信输入法快速启动]
+global CFG_WeTypeOffsetX        := 168      ; 微信输入法图标 (h44)：位于左下 ChatTTS 左侧空位
+global CFG_WeTypeOffsetY        := 662
+global CFG_WeTypeSize           := "h44 w-1"
+
+; [脚本暂停控制]
+global CFG_PauseOffsetX         := 4        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
+global CFG_PauseOffsetY         := 2
+global CFG_PauseSize            := "h28 w-1"
+
+; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
+global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
+global CFG_MaximizeOffsetY      := 86
+global CFG_MaximizeSize         := "h45 w-1"
+
+global CFG_PinWindowOffsetX     := -115
+global CFG_PinWindowOffsetY     := 130
+global CFG_PinWindowSize        := "h44 w-1"
+
+global CFG_DesktopOffsetX       := -113     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
+global CFG_DesktopOffsetY       := 86
+global CFG_DesktopSize          := "h42 w-1"
+
+global CFG_Tile1OffsetX         := -67
+global CFG_Tile1OffsetY         := 130
+global CFG_Tile1Size            := "h44 w-1"
+
+global CFG_Tile2OffsetX         := -25
+global CFG_Tile2OffsetY         := 133
+global CFG_Tile2Size            := "h44 w-1"
+
+global CFG_Tile3OffsetX         := 28
+global CFG_Tile3OffsetY         := 132
+global CFG_Tile3Size            := "h44 w-1"
+
+global CFG_Tile4OffsetX         := 69
+global CFG_Tile4OffsetY         := 132
+global CFG_Tile4Size            := "h44 w-1"
+
+; [1/3 屏宽 5 窗口重叠堆叠 (等同于 F2 + 5)]
+global CFG_Tile5OffsetX         := 110
+global CFG_Tile5OffsetY         := 130
+global CFG_Tile5Size            := "h44 w-1"
+global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
+
+; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
+global CFG_Tile6OffsetX         := 159
+global CFG_Tile6OffsetY         := 130
+global CFG_Tile6Size            := "h44 w-1"
+
+; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
+global CFG_VSCodeOffsetX        := 161
+global CFG_VSCodeOffsetY        := 88
+global CFG_VSCodeSize           := "h44 w-1"
+
+; --- 拖拽与长按阈值 ---
+global MIN_DRAG_X                   := 35
+global MIN_DRAG_Y                   := 45
+global MIN_DRAG_TIME_MS             := 50
+global MAX_DRAG_TIME_MS             := 15000
+global F3_LONG_PRESS_MS             := 280      ; F3 键长按触发全选粘贴判定阈值 (毫秒，短按为普通粘贴)
+global D_LONG_PRESS_MS              := 350      ; d 键长按触发阈值 (毫秒)
+global SEMICOLON_LONG_PRESS_MS      := 220      ; 分号键长按判定阈值 (毫秒)
+global APOSTROPHE_LONG_PRESS_MS     := 240      ; 单引号键 (') 长按切换输入法判定阈值 (毫秒)
+global EQUAL_LONG_PRESS_MS          := 240      ; 等号键 (=) 长按切换输入法判定阈值 (毫秒)
+global LBRACKET_LONG_PRESS_MS       := 240      ; 左方括号键 ([) 长按展示提示词面板判定阈值 (毫秒)
+global RBUTTON_LONG_PRESS_MS        := 300      ; 鼠标右键长按呼出悬浮图标阈值 (毫秒)
+global APPSKEY_SHORT_PRESS_MS       := 250      ; 侧键(AppsKey)短按打开桌面文件夹判定阈值 (毫秒，超过则视为长按不触发)
+global APPSKEY_LBUTTON_HOLD_MS      := 260      ; 侧键(AppsKey)+左键长按呼出桌面窗口列表阈值 (毫秒)
+global APPSKEY_DEBOUNCE_MS          := 45       ; 侧键(AppsKey)单独短按打开桌面的最小有效按压时长 (毫秒，过滤微动毛刺，不阻塞组合左键拦截)
+global APPSKEY_MAX_HOLD_MS          := 3500     ; 侧键(AppsKey)单次按住硬超时上限 (毫秒，超时自动复位状态锁彻底杜绝卡死)
+global APPSKEY_RELEASE_COOLDOWN_MS  := 140      ; 侧键(AppsKey)松开后的回弹屏蔽冷却期 (毫秒，防止松开回弹抖动误触发)
+global APPSKEY_COMBO_COOLDOWN_MS    := 450      ; 侧键(AppsKey)+左键/右键触发后的冷却时间 (毫秒，防止松手瞬间二次误触发打开桌面)
+global APPSKEY_TRAILING_GRACE_MS    := 60       ; 侧键(AppsKey)松开后的组合键宽容窗口 (毫秒，兼容快速连按时侧键先于左/右键几毫秒松开)
+global APPSKEY_LBUTTON_MIN_CLICK_MS := 20       ; 侧键组合下左键有效短击最小时长 (毫秒，过滤左键接触毛刺)
+global HOME_SHORT_PRESS_MS          := 250      ; 侧键(Home)短按触发鼠标所在窗口回退判定阈值 (毫秒，超过则视为长按不触发)
+global HOME_DEBOUNCE_MS             := 55       ; 侧键(Home)按下硬件消抖阈值 (毫秒，低于此值的瞬时脉冲视为微动抖动忽略)
+global HOME_MAX_HOLD_MS             := 3500     ; 侧键(Home)单次按住硬超时上限 (毫秒，超时自动复位状态锁彻底杜绝卡死)
+global HOME_RELEASE_COOLDOWN_MS     := 140      ; 侧键(Home)松开后的回弹屏蔽冷却期 (毫秒，防止松开回弹抖动误触发浏览器回退)
+global HOME_COMBO_COOLDOWN_MS       := 600      ; 侧键(Home)+左键/右键触发截图或提示词后的冷却时间 (毫秒，防止微动连击误触发回退)
+global HOME_TRAILING_GRACE_MS       := 50       ; 侧键(Home)松开后的组合键宽容窗口 (毫秒，兼容快速连按时侧键先于左/右键几毫秒松开)
+global HOME_LBUTTON_HOLD_MS         := 1150     ; 侧键(Home)+左键长按切换 Google Lens 暂停状态阈值 (毫秒，原 350ms 延长 800ms -> 1150ms)
+global HOME_LENS_TOGGLE_TIP_MS      := 750      ; 侧键(Home)+左键长按切换 Google Lens 状态时的短时跟随鼠标通知时长 (毫秒)
+global ALT_LBUTTON_SHORT_CLICK_MS   := 260      ; Alt+鼠标左键短击切换槽位窗口判定阈值 (毫秒，超时或拖拽则透传原生左键)
+global ALT_LBUTTON_MIN_CLICK_MS     := 20       ; Alt+鼠标左键有效短击最小时长 (毫秒，过滤微动毛刺)
+global ALT_COMBO_COOLDOWN_MS        := 200      ; Alt+鼠标左键触发后的冷却时间 (毫秒，防止连击二次误触)
+global WIN_LBUTTON_HOLD_MS          := 260      ; Win+鼠标左键长按呼出桌面窗口列表阈值 (毫秒，与 Menu+左键一致)
+global WIN_LBUTTON_MIN_CLICK_MS     := 20       ; Win+鼠标左键有效短击最小时长 (毫秒，过滤微动毛刺)
+global WIN_COMBO_COOLDOWN_MS        := 200      ; Win+鼠标左键触发后的冷却时间 (毫秒，防止连击二次误触)
+global ESC_SHORT_PRESS_MS           := 350      ; Esc 键短按放行判定阈值 (毫秒，未触发组合键且在此时间内弹起则补发原生 Esc)
+global ESC_COMBO_ARM_MS             := 140      ; 长按 Esc 激活“Esc+左键关闭标签页”的最短按住预热时长 (毫秒，避免短按 Esc 与左键重叠误触)
+global ESC_LBUTTON_SHORT_CLICK_MS   := 300      ; 长按 Esc+鼠标左键短击触发 Ctrl+W 的时长上限 (毫秒，超时视为放弃)
+global ESC_LBUTTON_MIN_CLICK_MS     := 15       ; Esc+鼠标左键有效点击最小时长 (毫秒，过滤微动毛刺)
+global ESC_LBUTTON_DRAG_PX          := 8        ; Esc+鼠标左键允许的最大抖动位移 (px，超过视为拖拽放弃触发)
+global ESC_COMBO_COOLDOWN_MS        := 180      ; Esc+鼠标左键触发 Ctrl+W 后的冷却时间 (毫秒，防止微动连击误关多标签)
+global ESC_MAX_HOLD_MS              := 8000     ; Esc 键组合态硬超时上限 (毫秒，超时自动复位状态锁彻底杜绝卡死)
+global ARROW_LBUTTON_SHORT_CLICK_MS := 280      ; 方向左/右键+鼠标左键短击判定阈值 (毫秒，超过则视为长按不触发)
+global ARROW_UD_LBUTTON_CLICK_MS    := 450      ; 方向上/下键+鼠标左键触发最大化/最小化允许的按键时长上限 (毫秒)
+global ARROW_LBUTTON_MIN_CLICK_MS   := 15       ; 方向键组合下左键有效点击最小时长 (毫秒，过滤微动毛刺)
+global ARROW_COMBO_COOLDOWN_MS      := 180      ; 方向键+鼠标左键触发后的冷却时间 (毫秒，防止连击误触)
+global ARROW_MAX_HOLD_MS            := 2500     ; 方向键组合态最大保持时长 (毫秒，超时自动复位防止丢失 Up 事件后状态粘滞)
+global ARROW_POST_MOVE_SUPPRESS_MS  := 220      ; F2/`+方向键触发分屏移动后屏蔽残留硬件连发的抑制窗口 (毫秒)
+
+; --- 本地网络服务端口配置 ---
+global PORT_Translate           := "15051"
+global PORT_KokoroTTS           := "54322"
+global PORT_ChatTTS             := "54323"
+global PORT_EnglishDict         := "54325"
+global PORT_GoogleLensService   := "15056"  ; Google Lens 本地 HTTP 调度端口
+global PORT_Notification        := "15057"  ; 独立通知中心微服务端口
+global PORT_WindowList          := "15058"  ; 桌面窗口列表管理微服务端口
+global PORT_PromptManager       := "15059"  ; 独立提示词管理微服务端口
+global PORT_PinnedCluster       := "15060"  ; 固定置顶悬浮图标窗口微服务端口
+
+; --- 核心路径与临时标记 ---
+global PATH_AppDir              := A_ScriptDir "\Z-Resources\"
+global PATH_RecordFlag          := A_Temp "\ahk_vocab_record.flag"
+global PATH_RecordFlagEn        := A_Temp "\ahk_vocab_en_record.flag"
+global PATH_ReloadFlag          := A_Temp "\ahk_reload_success.flag"
+
+; --- 鼠标侧键(Menu)+右键 / 手势快捷关闭黑名单配置 ---
+global CFG_CloseBlacklistShowTip := true
+global CFG_CloseWindowBlacklist  := [
+    {
+        processPattern: "i)pecofence",
+        mode: "windowless_only",
+        allowTitlePatterns: ["i)PecoFence\s*(Settings|设置|設定)"]
+    }
+]
+
+; --- 全局运行时原子锁与状态变量 ---
+global g_IsScriptPaused         := false
+global g_SuppressD              := false
+global g_FloatingGuisActive     := false
+global g_TransOriginalText      := ""
+global g_TransTargetHwnd        := 0
+global g_TransIsBusy            := false
+
+global g_IsPromptGuiVisible     := false
+global g_IsImageReady           := false
+global g_IsTextReady            := false
+global g_IsManualShowing        := false
+global g_PromptShowX            := 0, g_PromptShowY := 0
+global g_DragStartX             := 0, g_DragStartY  := 0, g_DragStartTime := 0
+global g_DragStartWin           := 0
+global g_LastActiveTargetWin    := 0
+global g_ClipLastChangeTime     := 0
+global g_LastImageCopyTime      := 0
+global g_SavedImageClip         := ""
+global g_LastCopiedText         := ""
+global g_PriorClipboardAll      := ""
+global g_PriorClipboardText     := ""
+
+global g_AnchorX                := 0
+global g_AnchorY                := 0
+global g_CurrentScale           := 1.0
+
+; --- 鼠标左键长按状态感知标记 (防止长按左键误触发右键长按功能) ---
+global g_LastLButtonUpTime      := 0
+global g_LastLButtonHoldDuration:= 0
+
+; --- 显示器物理边界全局变量 ---
+global g_MonLeft                := 0
+global g_MonTop                 := 0
+global g_MonRight               := 0
+global g_MonBottom              := 0
+
+; MarkText 最近使用窗口句柄缓存
+global g_LastMarkTextHwnd       := 0
+
+; 窗口轮换引擎状态
+global g_CycleWinList           := []
+global g_CycleIndex             := 0
+global g_CycleLastTick          := 0
+global g_CycleMonitor           := 0
+````
+
+---
+
+### 04. `Z-Config\SiteConfigs.ahk`
+
+* **文件名**：`SiteConfigs.ahk`
+* **相对路径**：`Z-Config\SiteConfigs.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：134 行
+
+````autohotkey
+﻿#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Config\SiteConfigs.ahk
+; 说明: 多网站提示词搜索调度字典及图标多级动态寻踪 (零硬编码版)
+; ==============================================================================
+
+global SITE_CONFIGS := Map(
+    "gemini",        { dir: "Gemini",        bat: PATH_GeminiPromptBat,      py: PATH_GeminiEditor,      prompt: PATH_ActivePrompt,            name: "Gemini" },
+    "douyin",        { dir: "douyin",        bat: PATH_DouYinPromptBat,      py: PATH_DouYinEditor,      prompt: PATH_DouYinActivePrompt,      name: "抖音",     url: "https://www.douyin.com/search/{q}",         app: true },
+    "tiktok",        { dir: "tiktok",        bat: PATH_TikTokPromptBat,      py: PATH_TikTokEditor,      prompt: PATH_TikTokActivePrompt,      name: "TikTok",   url: "https://www.tiktok.com/search?q={q}",         app: true },
+    "x",             { dir: "x",             bat: PATH_XPromptBat,           py: PATH_XEditor,           prompt: PATH_XActivePrompt,           name: "X",        url: "https://x.com/search?q={q}",                app: true },
+    "reddit",        { dir: "reddit",        bat: PATH_RedditPromptBat,      py: PATH_RedditEditor,      prompt: PATH_RedditActivePrompt,      name: "Reddit",   url: "https://www.reddit.com/search/?q={q}",      app: true },
+    "bilibili",      { dir: "bilibili",      bat: PATH_BilibiliPromptBat,    py: PATH_BilibiliEditor,    prompt: PATH_BilibiliActivePrompt,    name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}", app: true },
+    "xiaohongshu",   { dir: "xiaohongshu",   bat: PATH_XiaohongshuPromptBat, py: PATH_XiaohongshuEditor, prompt: PATH_XiaohongshuActivePrompt, name: "小红书",   url: "https://www.xiaohongshu.com/search_result?keyword={q}&source=web_search_result_notes", app: true },
+    "youtube",       { dir: "youtube",       bat: PATH_YouTubePromptBat,     py: PATH_YouTubeEditor,     prompt: PATH_YouTubeActivePrompt,     name: "YouTube",  url: "https://www.youtube.com/results?search_query={q}", app: true },
+    "github",        { dir: "github",        bat: PATH_GithubPromptBat,      py: PATH_GithubEditor,      prompt: PATH_GithubActivePrompt,      name: "GitHub",   url: "https://github.com/search?q={q}&type=repositories", app: true },
+    "zhihu",         { dir: "zhihu",         bat: PATH_ZhihuPromptBat,       py: PATH_ZhihuEditor,       prompt: PATH_ZhihuActivePrompt,       name: "知乎",     url: "https://www.zhihu.com/search?type=content&q={q}", app: true },
+    "google",        { dir: "google",        bat: PATH_GooglePromptBat,      py: PATH_GoogleEditor,      prompt: PATH_GoogleActivePrompt,      name: "Google",   url: "https://www.google.com/search?q={q}",       app: false },
+    "edge",          { dir: "edge",          vbs: PATH_EdgePromptVbs,        bat: PATH_EdgePromptBat,        py: PATH_EdgeEditor,        prompt: PATH_EdgeActivePrompt,        name: "Edge",     url: "", app: false },
+    "firefox",       { dir: "firefox",       vbs: PATH_FirefoxPromptVbs,     bat: PATH_FirefoxPromptBat,     py: PATH_FirefoxEditor,     prompt: PATH_FirefoxActivePrompt,     name: "Firefox",  url: "", app: false },
+    "quick-all",     { dir: "quick-all",     vbs: PATH_QuickAllPromptVbs,    bat: PATH_QuickAllPromptBat,    py: PATH_QuickAllEditor,    prompt: PATH_QuickAllActivePrompt,    name: "聚合搜索", url: "", app: false },
+    "shopping",      { dir: "shopping",      vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
+    "zlibrary",      { dir: "zlibrary",      vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
+    "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "Anna's Archive", url: "https://annas-archive.gl/search?q={q}", app: false },
+    "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
+    "math",          { dir: "math",          vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false },
+    "pcb",           { dir: "pcb",           vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false }
+)
+
+; --- 通用图标多级动态寻踪器 (仅基于相对路径，不依赖任何用户名) ---
+ResolveIconPath(fileName, extraPaths*) {
+    global PATH_AppDir
+    candidates := [
+        PATH_AppDir "photo\" fileName,
+        A_ScriptDir "\Z-Resources\photo\" fileName,
+        A_ScriptDir "\photo\" fileName,
+        A_ScriptDir "\" fileName
+    ]
+    for p in extraPaths {
+        if (p != "")
+            candidates.Push(p)
+    }
+    for p in candidates {
+        if (p != "" && FileExist(p))
+            return p
+    }
+    return PATH_AppDir "photo\" fileName
+}
+
+; --- 系统托盘自定义图标 ---
+global ICON_Tray          := ResolveIconPath("raymond.png", PATH_AppDir "photo\tray.png")
+
+; --- AI 生产力与悬浮控制锁图标 ---
+global ICON_Prompt        := ResolveIconPath("gemini_prompt.png")
+global ICON_Gemini        := ResolveIconPath("gemini.png")
+global ICON_Padlock       := ResolveIconPath("padlock.png")
+global ICON_OpenAI        := ResolveIconPath("openai.png")
+global ICON_PromptManager := ResolveIconPath("prompt.png", A_ScriptDir "\Z-Resources\prompts\prompt.png")
+global ICON_SnipastePaste := ResolveIconPath("snipaste-paste.png")
+global ICON_WindowsList   := ResolveIconPath("windows.png")
+
+; --- 聚合搜索与垂直站点图标 ---
+global ICON_QuickAll      := ResolveIconPath("quick-all.png")
+global ICON_Shopping      := ResolveIconPath("shopping.png")
+global ICON_ZLibrary      := ResolveIconPath("zlibrary.png")
+global ICON_Anna          := ResolveIconPath("anna.png")
+global ICON_Semiconductor := ResolveIconPath("semiconductor.png")
+global ICON_Math          := ResolveIconPath("math.png")
+global ICON_Pcb           := ResolveIconPath("pcb.png")
+global ICON_PixPin        := ResolveIconPath("pixpin.png")
+global ICON_Snipaste      := ResolveIconPath("snipaste.png")
+global ICON_DouYin        := ResolveIconPath("douyin.png")
+global ICON_TikTok        := ResolveIconPath("tiktok.png")
+global ICON_Zhihu         := ResolveIconPath("zhihu.png")
+global ICON_X             := ResolveIconPath("x.png")
+global ICON_Reddit        := ResolveIconPath("reddit.png")
+global ICON_Bilibili      := ResolveIconPath("bilibili.png")
+global ICON_Xiaohongshu   := ResolveIconPath("xiaohongshu.png")
+global ICON_Github        := ResolveIconPath("github.png")
+
+global ICON_YouTube := ResolveIconPath("youtube.png")
+if !FileExist(ICON_YouTube) {
+    Loop Files, A_ScriptDir "\*youtube*.png", "R" {
+        ICON_YouTube := A_LoopFileFullPath
+        break
+    }
+}
+
+; --- 搜索引擎与视觉识别图标 ---
+global ICON_Google        := ResolveIconPath("google.png")
+global ICON_GoogleImage   := ResolveIconPath("google_image.png")
+global ICON_GoogleLens    := ResolveIconPath("google-lens.png", PATH_AppDir "photo\google_lens.png")
+global ICON_Edge          := ResolveIconPath("edge.png")
+global ICON_Firefox       := ResolveIconPath("firefox.png")
+
+; --- 翻译、词典与发音图标 ---
+global ICON_Translate     := ResolveIconPath("translator.png")
+global ICON_EnglishDict   := ResolveIconPath(
+    "translator-English.png",
+    A_ScriptDir "\English-Learning\translator\translator-en\photo\translator-English.png",
+    A_ScriptDir "\English-Learning\translator\translator-en\translator-English.png"
+)
+global ICON_YouGlish      := ResolveIconPath("youglish_auto_load.png")
+global ICON_Original      := ResolveIconPath("original.png")
+global ICON_KokoroTTS     := ResolveIconPath("kokoro-tts-player.png", PATH_AppDir "photo\tts.png")
+global ICON_ChatTTS       := ResolveIconPath("chat-tts-player.png", PATH_AppDir "photo\tts.png")
+
+; --- 本地检索与效率工具图标 ---
+global ICON_Everything    := ResolveIconPath("everything.png", PATH_AppDir "photo\search.png")
+global ICON_Anytxt        := ResolveIconPath("anytxt.png", PATH_AppDir "photo\search.png")
+global ICON_Ocr           := ResolveIconPath("ocr.png")
+global ICON_Excerpt       := ResolveIconPath("excerpt.png")
+global ICON_CopyQ         := ResolveIconPath("copyq.png")
+global ICON_WeType        := ResolveIconPath("wetype.png")
+global ICON_WeChat        := ResolveIconPath("wechat.png")
+global ICON_VSCode        := ResolveIconPath("vscode.png")
+global ICON_Pwa           := ResolveIconPath("pwa.png")
+
+; --- 编辑操作与窗口分屏控制图标 ---
+global ICON_Find          := ResolveIconPath("find.png")
+global ICON_Copy          := ResolveIconPath("copy.png")
+global ICON_Paste         := ResolveIconPath("paste.png")
+global ICON_Backspace     := ResolveIconPath("backspace.png")
+global ICON_Undo          := ResolveIconPath("undo.png")
+global ICON_Pause         := ResolveIconPath("ahk-pause.png")
+global ICON_Maximize      := ResolveIconPath("maximize.png")
+global ICON_Desktop       := ResolveIconPath("desktop.png")
+global ICON_PinWindow     := ResolveIconPath("thunbtack.png")
+global ICON_Tile1         := ResolveIconPath("1.png")
+global ICON_Tile2         := ResolveIconPath("2.png")
+global ICON_Tile3         := ResolveIconPath("3.png")
+global ICON_Tile4         := ResolveIconPath("4.png")
+global ICON_Tile5         := ResolveIconPath("5.png")
+global ICON_Tile6         := ResolveIconPath("6.png")
+````
+
+---
+
+### 05. `Z-Config\launcher_configs.json`
+
+* **文件名**：`launcher_configs.json`
+* **相对路径**：`Z-Config\launcher_configs.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\launcher_configs.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：42 行
+
+````json
+[
+  {
+    "name": "Desktop Folder",
+    "prefix": "F2",
+    "key": "d",
+    "type": "folder",
+    "target": "${DESKTOP}",
+    "enabled": true
+  },
+  {
+    "name": "Start Menu Programs",
+    "prefix": "F2",
+    "key": "p",
+    "type": "folder",
+    "target": "${PROGRAMDATA}\\Microsoft\\Windows\\Start Menu\\Programs",
+    "enabled": true
+  },
+  {
+    "name": "Hotkey Project Root",
+    "prefix": "F2",
+    "key": "r",
+    "type": "folder",
+    "target": "${PROJECT_ROOT}",
+    "enabled": true
+  },
+  {
+    "name": "Quick Start All Script",
+    "prefix": "F2",
+    "key": "a",
+    "type": "program",
+    "target": "${PROJECT_ROOT}\\aaa_QuickStartAllScript.bat",
+    "enabled": true
+  },
+  {
+    "name": "Antigravity",
+    "prefix": "`",
+    "key": "a",
+    "type": "program",
+    "target": "${LOCALAPPDATA}\\Programs\\antigravity\\Antigravity.exe",
+    "enabled": true
+  }
+]
+````
+
+---
+
+### 06. `Z-Config\pwa_configs.json`
+
+* **文件名**：`pwa_configs.json`
+* **相对路径**：`Z-Config\pwa_configs.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\pwa_configs.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：114 行
+
+````json
+[
+  {
+    "name": "ChatGPT",
+    "prefix": "`",
+    "key": "o",
+    "url": "https://chatgpt.com/",
+    "enabled": true
+  },
+  {
+    "name": "Gemini",
+    "prefix": "`",
+    "key": "2",
+    "url": "https://gemini.google.com/app",
+    "enabled": true
+  },
+  {
+    "name": "GitHub Repos",
+    "prefix": "`",
+    "key": "3",
+    "url": "https://github.com/repos?q=owner%3A%40me+sort%3Aupdated",
+    "enabled": true
+  },
+  {
+    "name": "Gitee Projects",
+    "prefix": "`",
+    "key": "4",
+    "url": "https://gitee.com/dashboard/projects",
+    "enabled": true
+  },
+  {
+    "name": "YouTube",
+    "prefix": "`",
+    "key": "5",
+    "url": "https://www.youtube.com/",
+    "enabled": true
+  },
+  {
+    "name": "Bilibili",
+    "prefix": "`",
+    "key": "6",
+    "url": "https://www.bilibili.com/",
+    "enabled": true
+  },
+  {
+    "name": "抖音 (DouYin)",
+    "prefix": "`",
+    "key": "7",
+    "url": "https://www.douyin.com/user/self?from_tab_name=main&showSubTab=favorite_folder&showTab=favorite_collection",
+    "enabled": true
+  },
+  {
+    "name": "有谱么 (Yopu)",
+    "prefix": "`",
+    "key": "m",
+    "url": "https://yopu.co/explore#view=category&subView=artist",
+    "enabled": true
+  },
+  {
+    "name": "X (Twitter)",
+    "prefix": "`",
+    "key": "x",
+    "url": "https://x.com/explore",
+    "enabled": true
+  },
+  {
+    "name": "Threads",
+    "prefix": "`",
+    "key": "t",
+    "url": "https://www.threads.com/?hl=en",
+    "enabled": true
+  },
+  {
+    "name": "知乎 (Zhihu)",
+    "prefix": "`",
+    "key": "z",
+    "url": "https://www.zhihu.com/",
+    "enabled": true
+  },
+  {
+    "name": "WPS 协作",
+    "prefix": "\\",
+    "key": "w",
+    "url": "https://www.kdocs.cn/?show=all",
+    "enabled": true
+  },
+  {
+    "name": "FXG Knowledge",
+    "prefix": "`",
+    "key": "e",
+    "url": "https://en.knowledgefxg.com/",
+    "enabled": true
+  },
+  {
+    "name": "Diagrams.net (Draw.io)",
+    "prefix": "`",
+    "key": "d",
+    "url": "https://app.diagrams.net/",
+    "enabled": true
+  },
+  {
+    "name": "Reddit",
+    "prefix": "\\",
+    "key": "r",
+    "url": "https://www.reddit.com/",
+    "enabled": true
+  },
+  {
+    "name": "Google Calendar",
+    "prefix": "F2",
+    "key": "c",
+    "url": "https://calendar.google.com/calendar/u/0/r?pli=1",
+    "enabled": false
+  }
+]
+````
+
+---
+
+### 07. `Z-Lib\HttpHelper.ahk`
+
+* **文件名**：`HttpHelper.ahk`
+* **相对路径**：`Z-Lib\HttpHelper.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\HttpHelper.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：70 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Lib\HttpHelper.ahk
+; 说明: 统一 HTTP 请求工具，将 WinHttp 与内存级 UTF-8 二进制 Array 深度封装
+; ==============================================================================
+
+class HttpHelper {
+    ; --- 发送 POST 请求 (支持纯文本/二进制流与同步/异步) ---
+    static Post(url, payload, contentType := "text/plain;charset=UTF-8", isAsync := false, timeoutMs := 5000) {
+        try {
+            http := ComObject("WinHttp.WinHttpRequest.5.1")
+            http.Open("POST", url, isAsync)
+            http.SetRequestHeader("Content-Type", contentType)
+            if (!isAsync) {
+                http.SetTimeouts(2000, 2000, timeoutMs, timeoutMs)
+            }
+
+            ; 内存 UTF-8 安全安全数组流转换 (彻底规避乱码与字符截断)
+            utf8BytesLen := StrPut(payload, "UTF-8") - 1
+            safeArray := ComObjArray(0x11, utf8BytesLen)
+            buf := Buffer(utf8BytesLen + 1)
+            StrPut(payload, buf, "UTF-8")
+            Loop utf8BytesLen {
+                safeArray[A_Index - 1] := NumGet(buf, A_Index - 1, "UChar")
+            }
+
+            http.Send(safeArray)
+            return isAsync ? true : http.ResponseText
+        } catch {
+            return ""
+        }
+    }
+
+    ; --- 发送 JSON POST 请求 ---
+    static PostJson(url, jsonString, isAsync := false, timeoutMs := 15000) {
+        return this.Post(url, jsonString, "application/json; charset=utf-8", isAsync, timeoutMs)
+    }
+
+    ; --- 字符串安全 JSON 转义 ---
+    static EscapeJson(text) {
+        safeText := StrReplace(text, "\", "\\")
+        safeText := StrReplace(safeText, '"', '\"')
+        safeText := StrReplace(safeText, "`n", "\n")
+        safeText := StrReplace(safeText, "`r", "\r")
+        safeText := StrReplace(safeText, "`t", "\t")
+        safeText := StrReplace(safeText, Chr(8), "\b")
+        safeText := StrReplace(safeText, Chr(12), "\f")
+        return RegExReplace(safeText, "[\x00-\x07\x0B\x0E-\x1F]", "")
+    }
+
+    ; --- JSON 返回解析 (优先 htmlfile，失败时正则回退容错) ---
+    static ParseJsonResult(jsonStr) {
+        try {
+            html := ComObject("htmlfile")
+            html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+            return html.parentWindow.JSON.parse(jsonStr).result
+        } catch {
+            if RegExMatch(jsonStr, 's)"result"\s*:\s*"(.*?)(?<!\\)"', &m) {
+                res := m[1]
+                res := StrReplace(res, "\n", "`n")
+                res := StrReplace(res, "\r", "`r")
+                res := StrReplace(res, "\t", "`t")
+                res := StrReplace(res, '\"', '"')
+                res := StrReplace(res, "\\", "\")
+                return res
+            }
+            return ""
+        }
+    }
+}
+````
+
+---
+
+### 08. `Z-Lib\MultiTap.ahk`
+
+* **文件名**：`MultiTap.ahk`
+* **相对路径**：`Z-Lib\MultiTap.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\MultiTap.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：86 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Lib\MultiTap.ahk
+; 说明: 键盘与鼠标按键多击判定引擎、长按判定与硬件连发拦截状态锁
+; ==============================================================================
+
+class MultiTap {
+    static stateMap := Map()
+
+    static Register(key, targetCount, callback, maxInterval := 280, maxHoldTime := 200, holdCallback := "", holdTriggerTime := 400) {
+        this.stateMap[key] := { count: 0, lastTime: 0, triggered: false }
+
+        Hotkey("~" . key, (*) => this.ProcessTap(key, targetCount, callback, maxInterval, maxHoldTime, holdCallback, holdTriggerTime))
+    }
+
+    static ProcessTap(k, target, cb, maxIntervalMs, maxHoldMs, holdCb, holdTriggerMs) {
+        global g_SuppressD
+        st := this.stateMap[k]
+        pressTime := A_TickCount
+        cleanKey := RegExReplace(k, "^[~$*!^+#]+")
+
+        isReleased := KeyWait(cleanKey, "T" . (maxHoldMs / 1000))
+        if (!isReleased) {
+            st.count := 0          
+            st.lastTime := 0       
+            st.triggered := false
+
+            if (holdCb != "") {
+                if (cleanKey = "d") {
+                    g_SuppressD := true
+                }
+                
+                remainingWait := (holdTriggerMs > maxHoldMs) ? (holdTriggerMs - maxHoldMs) : 0
+                isHoldConfirmed := !KeyWait(cleanKey, "T" . (remainingWait / 1000))
+                
+                if (isHoldConfirmed) {
+                    if (Type(holdCb) == "String")
+                        %holdCb%()
+                    else
+                        holdCb()
+                }
+                
+                KeyWait(cleanKey)  
+                Sleep(50)
+                if (cleanKey = "d") {
+                    g_SuppressD := false
+                }
+            } else {
+                KeyWait(cleanKey)  
+            }
+            return
+        }
+
+        diff := (st.lastTime == 0) ? 0 : (pressTime - st.lastTime)
+        if (st.lastTime == 0 || diff > maxIntervalMs || st.triggered) {
+            st.count := 1
+            st.triggered := false
+        } else {
+            st.count++
+        }
+        st.lastTime := pressTime
+
+        if (st.count >= target) {
+            st.triggered := true
+            st.count := 0
+            st.lastTime := 0
+            
+            if (cb != "") {
+                if (Type(cb) == "String")
+                    %cb%()
+                else
+                    cb()
+            }
+        }
+    }
+}
+
+; --- d 键长按清空剪贴板期间的硬件连发拦截守卫 ---
+#HotIf g_SuppressD
+*d::return
+#HotIf
+
+; 全局别名
+RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 200, holdCallback := "", holdTriggerTime := 400) {
+    MultiTap.Register(key, targetCount, callback, maxInterval, maxHoldTime, holdCallback, holdTriggerTime)
+}
+````
+
+---
+
+### 09. `Z-Lib\RadialCluster.ahk`
+
+* **文件名**：`RadialCluster.ahk`
+* **相对路径**：`Z-Lib\RadialCluster.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：1229 行
+
+````autohotkey
+﻿#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\RadialCluster.ahk
+; 说明: 紧贴可见图标的动态圆角透明悬浮窗管理器 (纯 AHK v2 + GDI+ 95%透明灰底 + 四周圆角 + 空白处拖拽)
+; ==============================================================================
+
+class RadialCluster {
+    ; --- 圆角背景窗口样式与默认时长配置 (优先读取 Settings.ahk 中的 CFG_Radial* 全局配置) ---
+    static BG_TRANSPARENCY_PERCENT := 95        ; 95% 透明 (Alpha = 13，边缘自然柔和偏淡)
+    static BG_COLOR_RGB            := 0x808080  ; 纯灰背景 (RRGGBB)
+    static BG_PADDING              := 10        ; 圆角面板相对最外侧图标保留的边缘距离 (px)
+    static BG_CORNER_RADIUS        := 16        ; 四周圆角半径 (逻辑 px，随 DPI 缩放)
+    static FULL_DISPLAY_DURATION   := 5500      ; 全量呼出 / 拖拽松手 / 短击空白处统一重置周期默认值 (ms)
+    static BRIEF_DISPLAY_DURATION  := 4000      ; 划词 / 图片模式展示时长默认值 (ms)
+    static ITEM_DISPLAY_DURATION   := 3500      ; 单个图标展示时长默认值 (ms)
+    static BLANK_DBLCLICK_MAX_MS   := 450       ; 空白处快速双击最大时间间隔 (ms)
+    static BLANK_DBLCLICK_MAX_DIST := 10        ; 空白处快速双击允许的最大位移 (逻辑 px，随 DPI 缩放)
+
+    static gui           := ""
+    static items         := Map()
+    static isInitialized := false
+    static isDragging    := false
+    static currentMode   := "none"              ; "none" | "image" | "full" | "item"
+    static gdipModule    := 0
+    static gdipToken     := 0
+    static canvasW       := 0
+    static canvasH       := 0
+    static originX       := 0
+    static originY       := 0
+    static canvasX       := 0
+    static canvasY       := 0
+    static hideTimerFn   := ""
+    static itemTimers    := Map()
+    static lastBlankClickTime := 0
+    static lastBlankClickX    := 0
+    static lastBlankClickY    := 0
+
+    static GetFullDisplayDuration() {
+        global CFG_RadialFullDisplayMs
+        return (IsSet(CFG_RadialFullDisplayMs) && CFG_RadialFullDisplayMs > 0) ? CFG_RadialFullDisplayMs : this.FULL_DISPLAY_DURATION
+    }
+
+    static GetBriefDisplayDuration() {
+        global CFG_RadialBriefDisplayMs
+        return (IsSet(CFG_RadialBriefDisplayMs) && CFG_RadialBriefDisplayMs > 0) ? CFG_RadialBriefDisplayMs : this.BRIEF_DISPLAY_DURATION
+    }
+
+    static GetItemDisplayDuration() {
+        global CFG_RadialItemDisplayMs
+        return (IsSet(CFG_RadialItemDisplayMs) && CFG_RadialItemDisplayMs > 0) ? CFG_RadialItemDisplayMs : this.ITEM_DISPLAY_DURATION
+    }
+
+    class Item {
+        __New(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
+            this.id             := id
+            this.title          := title
+            this.iconPath       := iconPath
+            this.offX           := offX
+            this.offY           := offY
+            this.action         := action
+            this.rAction        := rAction
+            this.sizeOpt        := sizeOpt
+            this.fallbackText   := fallbackText
+            this.isSpecialAlign := isSpecialAlign
+            this.pBitmap        := 0
+            this.origW          := 0
+            this.origH          := 0
+            this.customW        := 0
+            this.customH        := 0
+            this.relX           := 0
+            this.relY           := 0
+            this.tmpX           := 0
+            this.tmpY           := 0
+            this.visible        := false
+        }
+
+        ExecuteAction() {
+            if (RadialCluster.IsKeepAliveItem(this.id)) {
+                RadialCluster.ExtendDisplay()
+            } else {
+                RadialCluster.HideAll()
+            }
+
+            if (this.action == "")
+                return
+
+            if (Type(this.action) == "String") {
+                %this.action%()
+            } else {
+                (this.action)()
+            }
+        }
+
+        ExecuteRAction() {
+            if (RadialCluster.IsKeepAliveItem(this.id)) {
+                RadialCluster.ExtendDisplay()
+            } else {
+                RadialCluster.HideAll()
+            }
+
+            if (this.rAction == "")
+                return
+
+            if (Type(this.rAction) == "String") {
+                %this.rAction%()
+            } else {
+                (this.rAction)()
+            }
+        }
+    }
+
+    ; --- 初始化 GDI+ 运行时 ---
+    static InitGdip() {
+        if (this.gdipToken != 0)
+            return true
+
+        this.gdipModule := DllCall("Kernel32\LoadLibraryW", "WStr", "gdiplus.dll", "Ptr")
+        if (!this.gdipModule)
+            return false
+
+        si := Buffer(24, 0)
+        NumPut("UInt", 1, si, 0)
+        token := 0
+        if (DllCall("gdiplus\GdiplusStartup", "UPtr*", &token, "Ptr", si, "Ptr", 0) != 0)
+            return false
+
+        this.gdipToken := token
+        OnExit((*) => RadialCluster.ShutdownGdip())
+        return true
+    }
+
+    static ShutdownGdip() {
+        for id, item in this.items {
+            if (item.pBitmap) {
+                try DllCall("gdiplus\GdipDisposeImage", "Ptr", item.pBitmap)
+                item.pBitmap := 0
+            }
+        }
+        if (this.gdipToken != 0) {
+            try DllCall("gdiplus\GdiplusShutdown", "UPtr", this.gdipToken)
+            this.gdipToken := 0
+        }
+    }
+
+    ; --- 无文件锁加载 PNG 到内存 GDI+ Bitmap ---
+    static LoadBitmapNoLock(filePath, &origW, &origH) {
+        origW := 0
+        origH := 0
+        if (filePath == "" || !FileExist(filePath))
+            return 0
+
+        pBitmap := 0
+        pStream := 0
+        if (DllCall("shlwapi\SHCreateStreamOnFileEx", "WStr", filePath, "UInt", 0, "UInt", 0x80, "Int", 0, "Ptr", 0, "Ptr*", &pStream) == 0 && pStream) {
+            DllCall("gdiplus\GdipLoadImageFromStream", "Ptr", pStream, "Ptr*", &pBitmap)
+            ObjRelease(pStream)
+        }
+        if (!pBitmap) {
+            DllCall("gdiplus\GdipLoadImageFromFile", "WStr", filePath, "Ptr*", &pBitmap)
+        }
+        if (pBitmap) {
+            DllCall("gdiplus\GdipGetImageWidth", "Ptr", pBitmap, "UInt*", &origW)
+            DllCall("gdiplus\GdipGetImageHeight", "Ptr", pBitmap, "UInt*", &origH)
+        }
+        return pBitmap
+    }
+
+    ; --- 按 sizeOpt ("h44 w-1") 与当前 DPI 缩放核算图标尺寸 ---
+    static CalcItemScaledSize(item, scale) {
+        baseH := -1
+        baseW := -1
+        if RegExMatch(item.sizeOpt, "i)\bh(\d+)", &mH)
+            baseH := Integer(mH[1])
+        if RegExMatch(item.sizeOpt, "i)\bw(\d+)", &mW)
+            baseW := Integer(mW[1])
+
+        if (item.origW > 0 && item.origH > 0) {
+            if (baseH > 0 && baseW <= 0) {
+                h := Max(1, Round(baseH * scale))
+                w := Max(1, Round(item.origW * (h / item.origH)))
+            } else if (baseW > 0 && baseH <= 0) {
+                w := Max(1, Round(baseW * scale))
+                h := Max(1, Round(item.origH * (w / item.origW)))
+            } else if (baseW > 0 && baseH > 0) {
+                w := Max(1, Round(baseW * scale))
+                h := Max(1, Round(baseH * scale))
+            } else {
+                h := Max(1, Round(44 * scale))
+                w := Max(1, Round(item.origW * (h / item.origH)))
+            }
+        } else {
+            h := Max(1, Round((baseH > 0 ? baseH : 40) * scale))
+            w := Max(1, Round((baseW > 0 ? baseW : 44) * scale))
+        }
+        item.customW := w
+        item.customH := h
+    }
+
+    ; --- 判断点击后是否需要保留所有图标并延长完整展示周期 ---
+    static IsKeepAliveItem(id) {
+        static keepAliveMap := Map(
+            "copy", true,
+            "paste", true,
+            "backspace", true,
+            "undo", true
+        )
+        return keepAliveMap.Has(id)
+    }
+
+    ; --- 重置空白处双击追踪状态 ---
+    static ResetBlankClickState() {
+        this.lastBlankClickTime := 0
+        this.lastBlankClickX    := 0
+        this.lastBlankClickY    := 0
+    }
+
+    ; --- 取消所有单独图标定时器 ---
+    static ClearItemTimers() {
+        for id, timerObj in this.itemTimers {
+            if (timerObj != "") {
+                SetTimer(timerObj, 0)
+            }
+        }
+        this.itemTimers := Map()
+    }
+
+    ; --- 统一调度自动隐藏定时器 ---
+    static ScheduleHide(durationMs) {
+        if (this.hideTimerFn != "") {
+            SetTimer(this.hideTimerFn, 0)
+        }
+        if (durationMs > 0) {
+            if (this.hideTimerFn == "") {
+                this.hideTimerFn := () => RadialCluster.HideAll()
+            }
+            SetTimer(this.hideTimerFn, -durationMs)
+        }
+    }
+
+    ; --- 延长当前所有可见悬浮图标的展示时间 (默认读取 CFG_RadialFullDisplayMs) ---
+    static ExtendDisplay(durationMs := -1) {
+        global g_FloatingGuisActive
+        if (!g_FloatingGuisActive || !this.gui)
+            return
+        if (durationMs < 0)
+            durationMs := this.GetFullDisplayDuration()
+        this.ClearItemTimers()
+        this.DisplayCanvas()
+        this.ScheduleHide(durationMs)
+    }
+
+    ; --- 静态单例初始化：预加载全部 PNG 位图并创建 WS_EX_LAYERED 分层矩形窗口 ---
+    static Init() {
+        if (this.isInitialized)
+            return
+
+        this.InitGdip()
+        this.hideTimerFn := () => RadialCluster.HideAll()
+
+        ; +E0x80000 (WS_EX_LAYERED) 支持 UpdateLayeredWindow 32位逐像素 Alpha 混合
+        this.gui := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80000", "RadialClusterCanvas")
+
+        this.RegisterAllItems()
+
+        for id, item in this.items {
+            if (item.iconPath != "" && FileExist(item.iconPath)) {
+                origW := 0, origH := 0
+                item.pBitmap := this.LoadBitmapNoLock(item.iconPath, &origW, &origH)
+                item.origW := origW
+                item.origH := origH
+            }
+            this.CalcItemScaledSize(item, 1.0)
+            item.visible := false
+        }
+
+        this.isInitialized := true
+    }
+
+    static RegisterAllItems() {
+        ; 1. AI 生产力三核 & 独立提示词管理器 & Snipaste 贴图快捷入口 & 固定置顶锁
+        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h42 w-1", "词库")
+        this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h30 w-1")
+        this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h46 w-1", "贴图")
+        this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h46 w-1", "GPT")
+        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h46 w-1", "微信")
+        this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h49 w-1")
+        this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h35 w-1", "固定")
+
+        ; 2. 聚合全网多模态搜索核心
+        this.AddItem("quick-all",    "QuickAllSearcher",        ICON_QuickAll,    CFG_QuickAllOffsetX,    CFG_QuickAllOffsetY,    "TriggerQuickAllSearch",     "OpenQuickAllPromptUI",    "h44 w-1", "ALL")
+
+        ; 3. 截屏贴图、OCR 与 MarkText 摘抄
+        this.AddItem("pixpin",       "PixPinLauncher",          ICON_PixPin,      CFG_PixPinOffsetX,      CFG_PixPinOffsetY,      "TriggerPixPin",             "",                        "h39 w-1", "Pin")
+        this.AddItem("snipaste",     "SnipasteLauncher",        ICON_Snipaste,    CFG_SnipasteOffsetX,    CFG_SnipasteOffsetY,    "TriggerSnipasteSnip",       "TriggerSnipastePin",      "h42 w-1", "Snip")
+        this.AddItem("ocr",          "PowerToysOcrLauncher",    ICON_Ocr,         CFG_OcrOffsetX,         CFG_OcrOffsetY,         "TriggerPowerToysOCR",       "",                        "h44 w-1", "OCR")
+        this.AddItem("excerpt",      "ExcerptSaver",            ICON_Excerpt,     CFG_ExcerptOffsetX,     CFG_ExcerptOffsetY,     "TriggerExcerptSave",        "TriggerExcerptSaveNew",   "h44 w-1", "摘")
+
+        ; 4. 长短视频与全网搜索
+        this.AddItem("douyin",       "DouYinSearcher",          ICON_DouYin,      CFG_DouYinOffsetX,      CFG_DouYinOffsetY,      "TriggerDouYinSearch",       "OpenDouYinPromptUI",      "h46 w-1")
+        this.AddItem("tiktok",       "TikTokSearcher",          ICON_TikTok,      CFG_TikTokOffsetX,      CFG_TikTokOffsetY,      "TriggerTikTokSearch",       "OpenTikTokPromptUI",      "h50 w-1", "TT")
+        this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "h36 w-1", "X")
+        this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "h42 w-1", "RD")
+        this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "h44 w-1", "知")
+        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h48 w-1")
+        this.AddItem("xiaohongshu",  "XiaohongshuSearcher",     ICON_Xiaohongshu, CFG_XiaohongshuOffsetX, CFG_XiaohongshuOffsetY, "TriggerXiaohongshuSearch",  "OpenXiaohongshuPromptUI", "h44 w-1", "红书")
+        this.AddItem("youtube",      "YouTubeSearcher",         ICON_YouTube,     CFG_YouTubeOffsetX,     CFG_YouTubeOffsetY,     "TriggerYouTubeSearch",      "OpenYouTubePromptUI",     "h40 w-1", "▶ YT")
+        this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "h44 w-1", "GH")
+        this.AddItem("google",       "GoogleSearcher",          ICON_Google,      CFG_GoogleOffsetX,      CFG_GoogleOffsetY,      "TriggerGoogleSearch",       "OpenGooglePromptUI",      "h46 w-1")
+        this.AddItem("google_image", "GoogleImageSearcher",     ICON_GoogleImage, CFG_GoogleImageOffsetX, CFG_GoogleImageOffsetY, "TriggerGoogleImageSearch", "",                        "h46 w-1")
+        this.AddItem("google_lens",  "GoogleLensSearcher",      ICON_GoogleLens,  CFG_GoogleLensOffsetX,  CFG_GoogleLensOffsetY,  "TriggerGoogleLensPwa",      "TriggerGoogleLensCapture", "h44 w-1", "Lens")
+
+        ; 5. Edge 与 Firefox 悬浮搜索
+        this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "h44 w-1", "Edge")
+        this.AddItem("firefox",      "FirefoxSearcher",         ICON_Firefox,     CFG_FirefoxOffsetX,     CFG_FirefoxOffsetY,     "TriggerFirefoxSearch",      "OpenFirefoxPromptUI",     "h44 w-1", "FF")
+
+        ; 6. 国内三大电商比价搜索
+        this.AddItem("shopping",     "ShoppingSearcher",        ICON_Shopping,    CFG_ShoppingOffsetX,    CFG_ShoppingOffsetY,    "TriggerShoppingSearch",     "OpenShoppingPromptUI",    "h42 w-1", "购")
+
+        ; 6.1 Z-Library 电子书搜索
+        this.AddItem("zlibrary",     "ZLibrarySearcher",        ICON_ZLibrary,    CFG_ZLibraryOffsetX,    CFG_ZLibraryOffsetY,    "TriggerZLibrarySearch",     "OpenZLibraryPromptUI",    "h49 w-1", "ZL")
+
+        ; 6.2 Anna's Archive 电子书搜索
+        this.AddItem("anna",         "AnnaSearcher",            ICON_Anna,        CFG_AnnaOffsetX,        CFG_AnnaOffsetY,        "TriggerAnnaSearch",         "OpenAnnaPromptUI",        "h36 w-1", "Anna")
+
+        ; 6.3 硬件工程师元器件与芯片资料搜索 (半岛小芯 + 立创商城)
+        this.AddItem("semiconductor", "SemiconductorSearcher",  ICON_Semiconductor, CFG_SemiconductorOffsetX, CFG_SemiconductorOffsetY, "TriggerSemiconductorSearch", "", "h62 w-1", "芯")
+
+        ; 6.4 3D 数学函数绘图 (CalcPlot3D: gi + 全选 + 粘贴)
+        this.AddItem("math",         "CalcPlot3DLauncher",      ICON_Math,        CFG_MathOffsetX,        CFG_MathOffsetY,        "TriggerCalcPlot3DSearch",   "TriggerCalcPlot3DNewWindow", "h44 w-1", "Math")
+
+        ; 6.5 TI 参考设计 / PCB 搜索 (左键带 famid 过滤，右键全品类搜索，普通网页窗口打开)
+        this.AddItem("pcb",          "PcbRefDesignSearcher",    ICON_Pcb,         CFG_PcbOffsetX,         CFG_PcbOffsetY,         "TriggerPcbSearch",          "TriggerPcbSearchAll",        "h44 w-1", "PCB")
+
+        ; 7. 翻译、纯英英英词典与生词沉淀
+        this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "h46 w-1")
+        this.AddItem("english_dict", "EnglishDictLookup",       ICON_EnglishDict, CFG_EnglishDictOffsetX, CFG_EnglishDictOffsetY, "TriggerEnglishDictLookup",  "",                        "h44 w-1", "EN")
+        this.AddItem("original",     "OriginalSentenceSaver",   ICON_Original,    CFG_OriginalOffsetX,    CFG_OriginalOffsetY,    "TriggerSaveOriginal",       "",                        "h48 w-1")
+
+        ; 8. 双 TTS 与发音模态
+        this.AddItem("youglish",     "YouGlishUploader",        ICON_YouGlish,    CFG_YouGlishOffsetX,    CFG_YouGlishOffsetY,    "TriggerYouGlish",           "",                        "h34 w-1", "", true)
+        this.AddItem("kokoro_tts",   "KokoroTTSUploader",       ICON_KokoroTTS,   CFG_KokoroOffsetX,      CFG_KokoroOffsetY,      "TriggerKokoroTTS",          "",                        "h47 w-1")
+        this.AddItem("chat_tts",     "ChatTTSUploader",         ICON_ChatTTS,     CFG_ChatTTSOffsetX,     CFG_ChatTTSOffsetY,     "TriggerChatTTS",            "",                        "h38 w-1")
+
+        ; 9. 本地双引擎搜索
+        this.AddItem("everything",   "EverythingLauncher",      ICON_Everything,  CFG_EverythingOffsetX,  CFG_EverythingOffsetY,  "TriggerEverythingSearch",   "",                        "h55 w-1", "ET")
+        this.AddItem("anytxt",       "AnytxtLauncher",          ICON_Anytxt,      CFG_AnytxtOffsetX,      CFG_AnytxtOffsetY,      "TriggerAnytxtSearch",       "",                        "h29 w-1", "AT")
+
+        ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板查找/复制/粘贴/退格/撤销与 CopyQ 管理器
+        this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h42 w-1", "PWA")
+        this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h48 w-1", "窗口")
+        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
+        this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
+        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h44 w-1", "粘贴")
+        this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h41 w-1", "删除")
+        this.AddItem("undo",         "QuickUndoLauncher",       ICON_Undo,        CFG_UndoOffsetX,        CFG_UndoOffsetY,        "TriggerUndoAction",         "TriggerRedoAction",             "h42 w-1", "撤销")
+        this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "h42 w-1", "CopyQ")
+
+        ; 10.1 微信输入法快速启动
+        this.AddItem("wetype",       "WeTypeLauncher",          ICON_WeType,      CFG_WeTypeOffsetX,      CFG_WeTypeOffsetY,      "TriggerWeType",             "",                        "h44 w-1", "微信")
+
+        ; 11. 脚本暂停控制
+        this.AddItem("pause",        "PauseScriptLauncher",     ICON_Pause,       CFG_PauseOffsetX,       CFG_PauseOffsetY,       "TriggerPauseScript",        "",                        "h28 w-1", "暂停")
+
+        ; 12. 桌面全量分屏与窗口控制
+        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "h45 w-1", "最大")
+        this.AddItem("pin_window",   "TogglePinHoverWindow",    ICON_PinWindow,   CFG_PinWindowOffsetX,   CFG_PinWindowOffsetY,   "TriggerTogglePinWindow",    "",                        "h44 w-1", "钉")
+        this.AddItem("show_desktop", "MinimizeMonitorWindows",  ICON_Desktop,     CFG_DesktopOffsetX,     CFG_DesktopOffsetY,     "TriggerMinimizeMonitorAll", "",                        "h42 w-1", "桌面")
+        this.AddItem("tile_1",       "TileMaximizeAll",         ICON_Tile1,       CFG_Tile1OffsetX,       CFG_Tile1OffsetY,       "TriggerTile1",              "",                        "h44 w-1", "1")
+        this.AddItem("tile_2",       "TileSplitTwo",            ICON_Tile2,       CFG_Tile2OffsetX,       CFG_Tile2OffsetY,       "TriggerTile2",              "",                        "h44 w-1", "2")
+        this.AddItem("tile_3",       "TileSplitThree",          ICON_Tile3,       CFG_Tile3OffsetX,       CFG_Tile3OffsetY,       "TriggerTile3",              "",                        "h44 w-1", "3")
+        this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "h44 w-1", "4")
+        this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h44 w-1", "5")
+        this.AddItem("tile_6",       "TileSplitSix",            ICON_Tile6,       CFG_Tile6OffsetX,       CFG_Tile6OffsetY,       "TriggerTile6",              "",                        "h44 w-1", "6")
+
+        ; 13. VS Code 智能唤起
+        this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
+    }
+
+    static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
+        this.items[id] := RadialCluster.Item(id, title, iconPath, offX, offY, action, rAction, sizeOpt, fallbackText, isSpecialAlign)
+    }
+
+    ; --- 动态计算所有可见图标的紧贴外接矩形，四周留出 10px 边距 ---
+    static UpdateLayout() {
+        global g_AnchorX, g_AnchorY, g_CurrentScale
+        global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
+
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        pad   := Round(this.BG_PADDING * scale)
+
+        minX := 999999, minY := 999999
+        maxX := -999999, maxY := -999999
+        hasVisible := false
+
+        for id, item in this.items {
+            if (!item.visible || item.offY >= 230)
+                continue
+
+            this.CalcItemScaledSize(item, scale)
+            relAnchorX := Round(item.offX * scale)
+            relAnchorY := Round(item.offY * scale)
+            if (item.isSpecialAlign && item.customW > 0) {
+                relAnchorX -= item.customW
+                relAnchorY -= (item.customH // 2)
+            }
+
+            item.tmpX := relAnchorX
+            item.tmpY := relAnchorY
+
+            if (relAnchorX < minX)
+                minX := relAnchorX
+            if (relAnchorY < minY)
+                minY := relAnchorY
+            if (relAnchorX + item.customW > maxX)
+                maxX := relAnchorX + item.customW
+            if (relAnchorY + item.customH > maxY)
+                maxY := relAnchorY + item.customH
+
+            hasVisible := true
+        }
+
+        if (!hasVisible) {
+            this.canvasW := 0
+            this.canvasH := 0
+            return
+        }
+
+        boxLeft   := minX - pad
+        boxTop    := minY - pad
+        boxRight  := maxX + pad
+        boxBottom := maxY + pad
+
+        this.canvasW := boxRight - boxLeft
+        this.canvasH := boxBottom - boxTop
+        this.originX := -boxLeft
+        this.originY := -boxTop
+
+        this.canvasX := g_AnchorX + boxLeft
+        this.canvasY := g_AnchorY + boxTop
+
+        if (g_MonRight > g_MonLeft && g_MonBottom > g_MonTop) {
+            this.canvasX := Max(g_MonLeft, Min(this.canvasX, g_MonRight - this.canvasW))
+            this.canvasY := Max(g_MonTop, Min(this.canvasY, g_MonBottom - this.canvasH))
+        }
+
+        for id, item in this.items {
+            if (!item.visible || item.offY >= 230)
+                continue
+            item.relX := item.tmpX - boxLeft
+            item.relY := item.tmpY - boxTop
+        }
+    }
+
+    ; --- 缺失图标时的文字兜底渲染 ---
+    static DrawFallbackLabel(pGraphics, text, x, y, w, h, scale) {
+        if (text == "")
+            return
+
+        pFamily := 0
+        DllCall("gdiplus\GdipCreateFontFamilyFromName", "WStr", "Microsoft YaHei UI", "Ptr", 0, "Ptr*", &pFamily)
+        if (!pFamily)
+            return
+
+        pFont := 0
+        fontPx := Max(10.0, 12.0 * scale)
+        DllCall("gdiplus\GdipCreateFont", "Ptr", pFamily, "Float", fontPx, "Int", 1, "Int", 2, "Ptr*", &pFont)
+
+        pFmt := 0
+        DllCall("gdiplus\GdipCreateStringFormat", "Int", 0, "UShort", 0, "Ptr*", &pFmt)
+        if (pFmt) {
+            DllCall("gdiplus\GdipSetStringFormatAlign", "Ptr", pFmt, "Int", 1)
+            DllCall("gdiplus\GdipSetStringFormatLineAlign", "Ptr", pFmt, "Int", 1)
+        }
+
+        pTxtBrush := 0
+        DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0xFFFFFFFF, "Ptr*", &pTxtBrush)
+
+        if (pFont && pTxtBrush) {
+            rc := Buffer(16, 0)
+            NumPut("Float", x, rc, 0)
+            NumPut("Float", y, rc, 4)
+            NumPut("Float", w, rc, 8)
+            NumPut("Float", h, rc, 12)
+            DllCall("gdiplus\GdipDrawString", "Ptr", pGraphics, "WStr", text, "Int", -1, "Ptr", pFont, "Ptr", rc, "Ptr", pFmt, "Ptr", pTxtBrush)
+        }
+
+        if (pTxtBrush)
+            DllCall("gdiplus\GdipDeleteBrush", "Ptr", pTxtBrush)
+        if (pFmt)
+            DllCall("gdiplus\GdipDeleteStringFormat", "Ptr", pFmt)
+        if (pFont)
+            DllCall("gdiplus\GdipDeleteFont", "Ptr", pFont)
+        DllCall("gdiplus\GdipDeleteFontFamily", "Ptr", pFamily)
+    }
+
+    ; --- 构建 GDI+ 四周圆角矩形路径 ---
+    static CreateRoundedRectPath(x, y, w, h, radius) {
+        pPath := 0
+        if (DllCall("gdiplus\GdipCreatePath", "Int", 0, "Ptr*", &pPath) != 0 || !pPath)
+            return 0
+
+        r := Min(Float(radius), Float(w) / 2.0, Float(h) / 2.0)
+        fx := Float(x), fy := Float(y), fw := Float(w), fh := Float(h)
+
+        if (r <= 0.5) {
+            DllCall("gdiplus\GdipAddPathRectangle", "Ptr", pPath, "Float", fx, "Float", fy, "Float", fw, "Float", fh)
+            return pPath
+        }
+
+        d := r * 2.0
+        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx,          "Float", fy,          "Float", d, "Float", d, "Float", 180.0, "Float", 90.0)
+        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx + fw - d, "Float", fy,          "Float", d, "Float", d, "Float", 270.0, "Float", 90.0)
+        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx + fw - d, "Float", fy + fh - d, "Float", d, "Float", d, "Float", 0.0,   "Float", 90.0)
+        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx,          "Float", fy + fh - d, "Float", d, "Float", d, "Float", 90.0,  "Float", 90.0)
+        DllCall("gdiplus\GdipClosePathFigure", "Ptr", pPath)
+        return pPath
+    }
+
+    ; --- 32位 ARGB 分层画布：绘制 95% 透明灰四周圆角背景（无硬边框，边缘自然淡化）与可见图标 ---
+    static RenderCanvas() {
+        global g_CurrentScale
+        if (!this.gui || this.canvasW <= 0 || this.canvasH <= 0)
+            return
+
+        this.InitGdip()
+
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+
+        ; 计算 95% 透明灰色背景 ARGB (Alpha = 13 => 0x0D808080)
+        transPct := Max(0, Min(100, this.BG_TRANSPARENCY_PERCENT))
+        alphaVal := Round(255 * (100 - transPct) / 100.0)
+        bgArgb   := ((alphaVal & 0xFF) << 24) | (this.BG_COLOR_RGB & 0xFFFFFF)
+        cornerR  := this.BG_CORNER_RADIUS * scale
+
+        hdcScreen := DllCall("User32\GetDC", "Ptr", 0, "Ptr")
+        hdcMem    := DllCall("Gdi32\CreateCompatibleDC", "Ptr", hdcScreen, "Ptr")
+
+        bi := Buffer(40, 0)
+        NumPut("UInt",   40,            bi, 0)
+        NumPut("Int",    this.canvasW,  bi, 4)
+        NumPut("Int",   -this.canvasH,  bi, 8)  ; 负值表示自顶向下 DIB
+        NumPut("UShort", 1,             bi, 12)
+        NumPut("UShort", 32,            bi, 14) ; 32位 ARGB
+        NumPut("UInt",   0,             bi, 16)
+
+        pBits := 0
+        hbm := DllCall("Gdi32\CreateDIBSection", "Ptr", hdcMem, "Ptr", bi, "UInt", 0, "Ptr*", &pBits, "Ptr", 0, "UInt", 0, "Ptr")
+        obm := DllCall("Gdi32\SelectObject", "Ptr", hdcMem, "Ptr", hbm, "Ptr")
+
+        pGraphics := 0
+        DllCall("gdiplus\GdipCreateFromHDC", "Ptr", hdcMem, "Ptr*", &pGraphics)
+        if (pGraphics) {
+            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", pGraphics, "Int", 4)      ; SmoothingModeAntiAlias
+            DllCall("gdiplus\GdipSetInterpolationMode", "Ptr", pGraphics, "Int", 7)  ; HighQualityBicubic
+            DllCall("gdiplus\GdipSetPixelOffsetMode", "Ptr", pGraphics, "Int", 2)    ; HighQuality
+
+            ; 1. 清空画布为完全透明，确保四周圆角外部区域自然穿透
+            DllCall("gdiplus\GdipGraphicsClear", "Ptr", pGraphics, "UInt", 0x00000000)
+
+            ; 2. 绘制 95% 透明灰四周圆角矩形底色（不描硬边，保持边缘柔和偏淡）
+            pPath := this.CreateRoundedRectPath(0, 0, this.canvasW, this.canvasH, cornerR)
+            if (pPath) {
+                pBgBrush := 0
+                DllCall("gdiplus\GdipCreateSolidFill", "UInt", bgArgb, "Ptr*", &pBgBrush)
+                if (pBgBrush) {
+                    DllCall("gdiplus\GdipFillPath", "Ptr", pGraphics, "Ptr", pBgBrush, "Ptr", pPath)
+                    DllCall("gdiplus\GdipDeleteBrush", "Ptr", pBgBrush)
+                }
+                DllCall("gdiplus\GdipDeletePath", "Ptr", pPath)
+            }
+
+            ; 3. 在圆角背景之上绘制所有可见图标
+            for id, item in this.items {
+                if (!item.visible || item.offY >= 230)
+                    continue
+
+                iw := (item.customW > 0) ? item.customW : Round(44 * scale)
+                ih := (item.customH > 0) ? item.customH : Round(44 * scale)
+
+                if (item.pBitmap) {
+                    DllCall("gdiplus\GdipDrawImageRectI", "Ptr", pGraphics, "Ptr", item.pBitmap, "Int", item.relX, "Int", item.relY, "Int", iw, "Int", ih)
+                } else if (item.fallbackText != "") {
+                    this.DrawFallbackLabel(pGraphics, item.fallbackText, item.relX, item.relY, iw, ih, scale)
+                }
+            }
+
+            DllCall("gdiplus\GdipDeleteGraphics", "Ptr", pGraphics)
+        }
+
+        ptDst := Buffer(8, 0)
+        NumPut("Int", this.canvasX, ptDst, 0)
+        NumPut("Int", this.canvasY, ptDst, 4)
+
+        szWnd := Buffer(8, 0)
+        NumPut("Int", this.canvasW, szWnd, 0)
+        NumPut("Int", this.canvasH, szWnd, 4)
+
+        ptSrc := Buffer(8, 0)
+
+        blend := Buffer(4, 0)
+        NumPut("UChar", 0,   blend, 0) ; AC_SRC_OVER
+        NumPut("UChar", 0,   blend, 1)
+        NumPut("UChar", 255, blend, 2) ; SourceConstantAlpha = 255 (启用逐像素 Alpha)
+        NumPut("UChar", 1,   blend, 3) ; AC_SRC_ALPHA
+
+        ; ULW_ALPHA = 0x00000002
+        DllCall("User32\UpdateLayeredWindow"
+            , "Ptr",  this.gui.Hwnd
+            , "Ptr",  hdcScreen
+            , "Ptr",  ptDst
+            , "Ptr",  szWnd
+            , "Ptr",  hdcMem
+            , "Ptr",  ptSrc
+            , "UInt", 0
+            , "Ptr",  blend
+            , "UInt", 0x00000002)
+
+        DllCall("Gdi32\SelectObject", "Ptr", hdcMem, "Ptr", obm)
+        DllCall("Gdi32\DeleteObject", "Ptr", hbm)
+        DllCall("Gdi32\DeleteDC", "Ptr", hdcMem)
+        DllCall("User32\ReleaseDC", "Ptr", 0, "Ptr", hdcScreen)
+    }
+
+    ; --- 物理级强制置顶显示紧贴矩形画布 ---
+    static DisplayCanvas() {
+        this.UpdateLayout()
+        if (this.canvasW <= 0 || this.canvasH <= 0)
+            return
+
+        this.RenderCanvas()
+        this.gui.Show("x" this.canvasX " y" this.canvasY " w" this.canvasW " h" this.canvasH " NoActivate")
+        try WinSetAlwaysOnTop(1, this.gui)
+        DllCall("User32\SetWindowPos", "Ptr", this.gui.Hwnd, "Ptr", -1, "Int", this.canvasX, "Int", this.canvasY, "Int", this.canvasW, "Int", this.canvasH, "UInt", 0x0010)
+    }
+
+    ; --- 极速全量显示：若已固定则按 movePinned 决定是否将固定窗口位移至鼠标附近 ---
+    static ShowAll(duration := -1, movePinned := true) {
+        if (duration < 0)
+            duration := this.GetFullDisplayDuration()
+
+        if PinnedClusterManager.IsPinnedVisible() {
+            this.HideAll()
+            if (movePinned) {
+                PinnedClusterManager.MoveToMouse()
+            }
+            return
+        }
+
+        this.Init()
+        global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
+        g_FloatingGuisActive := true
+        this.isDragging      := false
+        this.currentMode     := "full"
+        this.ResetBlankClickState()
+        this.ClearItemTimers()
+
+        SysUtils.CalcSafeAnchor()
+
+        hasPendingOriginal := this.IsRecordOriginalPending()
+
+        for id, item in this.items {
+            if ((id == "original" && !hasPendingOriginal) || item.offY >= 230) {
+                item.visible := false
+                continue
+            }
+            if (id == "prompt") {
+                g_PromptShowX := g_AnchorX
+                g_PromptShowY := g_AnchorY
+                g_IsPromptGuiVisible := true
+            }
+            item.visible := true
+        }
+
+        this.DisplayCanvas()
+        this.ScheduleHide(duration)
+    }
+
+    ; --- 图片/本地文件就绪模式（仅剪贴板被动变化时自动调用）：若已固定则按 movePinned 决定是否位移 ---
+    static ShowImageMode(promptDuration := -1, geminiDuration := -1, lensDuration := -1, isPureFile := false, movePinned := true) {
+        briefDur := this.GetBriefDisplayDuration()
+        if (promptDuration < 0)
+            promptDuration := briefDur
+        if (geminiDuration < 0)
+            geminiDuration := briefDur
+        if (lensDuration < 0)
+            lensDuration := briefDur
+
+        if PinnedClusterManager.IsPinnedVisible() {
+            this.HideAll()
+            if (movePinned) {
+                PinnedClusterManager.MoveToMouse()
+            }
+            return
+        }
+
+        this.Init()
+        global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
+        g_FloatingGuisActive := true
+        this.isDragging      := false
+        this.currentMode     := "image"
+        this.ResetBlankClickState()
+        this.ClearItemTimers()
+
+        SysUtils.CalcSafeAnchor()
+
+        g_PromptShowX := g_AnchorX
+        g_PromptShowY := g_AnchorY
+        g_IsPromptGuiVisible := true
+
+        for id, item in this.items {
+            if (isPureFile) {
+                isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "padlock")
+            } else {
+                isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
+            }
+            item.visible := (isTarget && item.offY < 230)
+        }
+
+        this.DisplayCanvas()
+
+        maxDur := Max(promptDuration, geminiDuration, lensDuration)
+        this.ScheduleHide(maxDur)
+    }
+
+    ; --- 显示单个图标 (默认读取 CFG_RadialItemDisplayMs) ---
+    static ShowItem(id, duration := -1) {
+        if (duration < 0)
+            duration := this.GetItemDisplayDuration()
+
+        this.Init()
+        if !this.items.Has(id)
+            return
+
+        global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
+        g_FloatingGuisActive := true
+        this.currentMode     := "item"
+        this.ResetBlankClickState()
+
+        SysUtils.CalcSafeAnchor()
+
+        targetItem := this.items[id]
+        if (id == "prompt") {
+            g_PromptShowX := g_AnchorX
+            g_PromptShowY := g_AnchorY
+            g_IsPromptGuiVisible := true
+        }
+        targetItem.visible := true
+
+        this.DisplayCanvas()
+
+        if (this.itemTimers.Has(id) && this.itemTimers[id] != "") {
+            SetTimer(this.itemTimers[id], 0)
+        }
+        if (duration > 0) {
+            timerObj := () => RadialCluster.HideItem(id)
+            this.itemTimers[id] := timerObj
+            SetTimer(timerObj, -duration)
+        }
+    }
+
+    ; --- 隐藏单个图标 ---
+    static HideItem(id) {
+        global g_IsPromptGuiVisible
+        if (id == "prompt")
+            g_IsPromptGuiVisible := false
+
+        if (this.itemTimers.Has(id)) {
+            this.itemTimers.Delete(id)
+        }
+
+        if this.items.Has(id) {
+            item := this.items[id]
+            item.visible := false
+        }
+
+        hasAnyVisible := false
+        for k, it in this.items {
+            if (it.visible && it.offY < 230) {
+                hasAnyVisible := true
+                break
+            }
+        }
+        if (!hasAnyVisible) {
+            this.HideAll()
+        } else {
+            this.DisplayCanvas()
+        }
+    }
+
+    ; --- 隐藏所有浮窗 ---
+    static HideAll(*) {
+        global g_FloatingGuisActive, g_IsPromptGuiVisible
+        wasActive := g_FloatingGuisActive || g_IsPromptGuiVisible
+        g_FloatingGuisActive := false
+        g_IsPromptGuiVisible := false
+        this.isDragging := false
+        this.currentMode := "none"
+        this.ResetBlankClickState()
+        this.canvasW := 0
+        this.canvasH := 0
+
+        if (!wasActive) {
+            if (SysUtils.fallbackToastGui)
+                SysUtils.HideFallbackToast()
+            return
+        }
+
+        this.ClearItemTimers()
+        if (this.hideTimerFn != "") {
+            SetTimer(this.hideTimerFn, 0)
+        }
+
+        if (this.gui) {
+            try this.gui.Hide()
+        }
+        for id, item in this.items {
+            item.visible := false
+        }
+        SysUtils.HideFallbackToast()
+        SetTimer(() => SysUtils.HideLoading(), -1)
+    }
+
+    ; --- 纯内存高速碰撞检测 ---
+    static GetHovered() {
+        global g_FloatingGuisActive
+        if (!g_FloatingGuisActive || !this.gui)
+            return false
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        hasAnyVisible := false
+        for id, item in this.items {
+            if (item.visible && item.offY < 230) {
+                hasAnyVisible := true
+                ix := this.canvasX + item.relX
+                iy := this.canvasY + item.relY
+                iw := (item.customW > 0) ? item.customW : 44
+                ih := (item.customH > 0) ? item.customH : 44
+
+                if (mX >= ix && mX < ix + iw && mY >= iy && mY < iy + ih) {
+                    return item
+                }
+            }
+        }
+
+        if (!hasAnyVisible)
+            g_FloatingGuisActive := false
+
+        return false
+    }
+
+    ; --- 纯内存检测鼠标是否位于圆角面板有效区域内 (包含图标与空白处，剔除透明圆角外切角) ---
+    static IsMouseInPanel() {
+        global g_FloatingGuisActive, g_CurrentScale
+        if (!g_FloatingGuisActive || !this.gui || this.canvasW <= 0 || this.canvasH <= 0)
+            return false
+
+        if (this.isDragging)
+            return true
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        if (mX < this.canvasX || mX >= this.canvasX + this.canvasW || mY < this.canvasY || mY >= this.canvasY + this.canvasH)
+            return false
+
+        ; 命中可见图标直接放行
+        for id, item in this.items {
+            if (item.visible && item.offY < 230) {
+                ix := this.canvasX + item.relX
+                iy := this.canvasY + item.relY
+                iw := (item.customW > 0) ? item.customW : 44
+                ih := (item.customH > 0) ? item.customH : 44
+                if (mX >= ix && mX < ix + iw && mY >= iy && mY < iy + ih)
+                    return true
+            }
+        }
+
+        ; 圆角四角外切透明区域精确剔除
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        r := Min(this.BG_CORNER_RADIUS * scale, this.canvasW / 2.0, this.canvasH / 2.0)
+        if (r > 0) {
+            lx := mX - this.canvasX
+            ly := mY - this.canvasY
+            dx := 0.0, dy := 0.0
+            inCornerBox := false
+
+            if (lx < r && ly < r) {
+                dx := r - lx, dy := r - ly, inCornerBox := true
+            } else if (lx > this.canvasW - r && ly < r) {
+                dx := lx - (this.canvasW - r), dy := r - ly, inCornerBox := true
+            } else if (lx < r && ly > this.canvasH - r) {
+                dx := r - lx, dy := ly - (this.canvasH - r), inCornerBox := true
+            } else if (lx > this.canvasW - r && ly > this.canvasH - r) {
+                dx := lx - (this.canvasW - r), dy := ly - (this.canvasH - r), inCornerBox := true
+            }
+
+            if (inCornerBox && ((dx * dx + dy * dy) > (r * r)))
+                return false
+        }
+
+        return true
+    }
+
+    ; --- 空白处左键：按住直接拖拽（松手急停、限制在当前显示器工作区内、不抢焦点、无额外视觉反馈、不记忆偏移）；单击不关闭并重置完整周期，快速双击空白处直接隐藏 ---
+    static HandleBlankLeftClickOrDrag() {
+        global g_FloatingGuisActive, g_AnchorX, g_AnchorY, g_PromptShowX, g_PromptShowY, g_CurrentScale
+        global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
+        global g_DragStartX, g_DragStartY, g_DragStartTime, g_DragStartWin
+
+        if (this.isDragging || !g_FloatingGuisActive || !this.gui)
+            return
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&startMouseX, &startMouseY)
+
+        clickDownTime := A_TickCount
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        dblDist := Max(8, Round(this.BLANK_DBLCLICK_MAX_DIST * scale))
+        if (this.lastBlankClickTime > 0
+         && (clickDownTime - this.lastBlankClickTime) <= this.BLANK_DBLCLICK_MAX_MS
+         && Abs(startMouseX - this.lastBlankClickX) <= dblDist
+         && Abs(startMouseY - this.lastBlankClickY) <= dblDist) {
+            CoordMode("Mouse", oldCoord)
+            this.ResetBlankClickState()
+            this.HideAll()
+            KeyWait("LButton")
+            g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+            return
+        }
+
+        this.isDragging := true
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+        ; 拖拽期间暂停全部自动隐藏计时器
+        this.ClearItemTimers()
+        if (this.hideTimerFn != "") {
+            SetTimer(this.hideTimerFn, 0)
+        }
+
+        startCanvasX := this.canvasX
+        startCanvasY := this.canvasY
+        lastX := startCanvasX
+        lastY := startCanvasY
+
+        ; 锁定当前显示器工作区边界
+        monL := g_MonLeft, monT := g_MonTop, monR := g_MonRight, monB := g_MonBottom
+        if (monR <= monL || monB <= monT) {
+            midX := startCanvasX + (this.canvasW // 2)
+            midY := startCanvasY + (this.canvasH // 2)
+            monIdx := MonitorGetPrimary()
+            Loop MonitorGetCount() {
+                MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
+                if (midX >= wL && midX < wR && midY >= wT && midY < wB) {
+                    monIdx := A_Index
+                    break
+                }
+            }
+            MonitorGetWorkArea(monIdx, &monL, &monT, &monR, &monB)
+            g_MonLeft := monL, g_MonTop := monT, g_MonRight := monR, g_MonBottom := monB
+        }
+
+        maxCanvasX := Max(monL, monR - this.canvasW)
+        maxCanvasY := Max(monT, monB - this.canvasH)
+        dragThreshold := 4
+        hasMoved := false
+
+        try {
+            while (GetKeyState("LButton", "P") && g_FloatingGuisActive && this.isDragging) {
+                MouseGetPos(&curMouseX, &curMouseY)
+                dx := curMouseX - startMouseX
+                dy := curMouseY - startMouseY
+
+                if (!hasMoved && (Abs(dx) >= dragThreshold || Abs(dy) >= dragThreshold)) {
+                    hasMoved := true
+                }
+
+                if (hasMoved) {
+                    newX := Max(monL, Min(startCanvasX + dx, maxCanvasX))
+                    newY := Max(monT, Min(startCanvasY + dy, maxCanvasY))
+
+                    if (newX != lastX || newY != lastY) {
+                        this.canvasX := newX
+                        this.canvasY := newY
+                        ; SWP_NOSIZE (0x0001) | SWP_NOACTIVATE (0x0010) = 0x0011，硬件级零重绘平移且不抢夺前景焦点
+                        DllCall("User32\SetWindowPos", "Ptr", this.gui.Hwnd, "Ptr", -1, "Int", newX, "Int", newY, "Int", 0, "Int", 0, "UInt", 0x0011)
+                        lastX := newX
+                        lastY := newY
+                    }
+                }
+                Sleep(8)
+            }
+        } finally {
+            CoordMode("Mouse", oldCoord)
+            this.isDragging := false
+            g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+            if (g_FloatingGuisActive && this.gui) {
+                if (hasMoved) {
+                    this.ResetBlankClickState()
+                    ; 同步本次会话的锚点坐标（供保活图标或点击锁固定时保持当前位置；不记忆偏移，下次呼出重新定位）
+                    g_AnchorX := this.canvasX + this.originX
+                    g_AnchorY := this.canvasY + this.originY
+                    g_PromptShowX := g_AnchorX
+                    g_PromptShowY := g_AnchorY
+                } else if ((A_TickCount - clickDownTime) <= 300) {
+                    this.lastBlankClickTime := clickDownTime
+                    this.lastBlankClickX    := startMouseX
+                    this.lastBlankClickY    := startMouseY
+                } else {
+                    this.ResetBlankClickState()
+                }
+                ; 无论拖拽松手还是短击空白处，统一重置为一个完整显示周期
+                this.ScheduleHide(this.GetFullDisplayDuration())
+            } else {
+                this.ResetBlankClickState()
+            }
+        }
+    }
+
+    ; --- 检测生词本原句标记时效性 ---
+    static IsRecordOriginalPending() {
+        global PATH_RecordFlag, PATH_RecordFlagEn
+
+        targetFlag := ""
+        if (IsSet(PATH_RecordFlagEn) && FileExist(PATH_RecordFlagEn))
+            targetFlag := PATH_RecordFlagEn
+        else if (IsSet(PATH_RecordFlag) && FileExist(PATH_RecordFlag))
+            targetFlag := PATH_RecordFlag
+
+        if (targetFlag == "")
+            return false
+
+        try {
+            fileModTime := FileGetTime(targetFlag, "M")
+            if (DateDiff(A_Now, fileModTime, "Seconds") > 600) {
+                FileDelete(targetFlag)
+                return false
+            }
+            return true
+        } catch {
+            return false
+        }
+    }
+}
+
+; ==============================================================================
+;           【镂空防穿透点击拦截器 (零延迟低开销优化)】
+; ==============================================================================
+
+#HotIf g_FloatingGuisActive && RadialCluster.IsMouseInPanel()
+
+$LButton:: {
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    target := RadialCluster.GetHovered()
+    if (target) {
+        RadialCluster.ResetBlankClickState()
+        KeyWait("LButton")
+        global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        target.ExecuteAction()
+    } else if (RadialCluster.IsMouseInPanel()) {
+        RadialCluster.HandleBlankLeftClickOrDrag()
+    } else {
+        RadialCluster.ResetBlankClickState()
+        Send("{Blind}{LButton down}")
+        KeyWait("LButton")
+        Send("{Blind}{LButton up}")
+    }
+}
+
+$RButton:: {
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
+    RadialCluster.ResetBlankClickState()
+    target := RadialCluster.GetHovered()
+    if (target) {
+        KeyWait("RButton")
+        global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
+        if (target.rAction != "") {
+            target.ExecuteRAction()
+        } else {
+            RadialCluster.HideAll()
+        }
+    } else if (RadialCluster.IsMouseInPanel()) {
+        RadialCluster.HideAll()
+        KeyWait("RButton")
+        global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
+    } else {
+        Send("{Blind}{RButton down}")
+        KeyWait("RButton")
+        Send("{Blind}{RButton up}")
+    }
+}
+
+#HotIf
+
+; ==============================================================================
+;           【完全向下兼容的全局调度别名】
+; ==============================================================================
+ShowAllFloatingIcons(duration := -1, movePinned := true) => RadialCluster.ShowAll(duration, movePinned)
+HideAllFloatingGuis(*)                 => RadialCluster.HideAll()
+GetHoveredFloatingGui()                => RadialCluster.GetHovered()
+IsRecordOriginalPending()              => RadialCluster.IsRecordOriginalPending()
+
+ShowPadlockIcon(duration := -1)      => RadialCluster.ShowItem("padlock", duration)
+HidePadlockIcon(*)                     => RadialCluster.HideItem("padlock")
+ShowPromptManagerIcon(duration := -1)=> RadialCluster.ShowItem("prompt_manager", duration)
+HidePromptManagerIcon(*)               => RadialCluster.HideItem("prompt_manager")
+ShowPromptIcon(duration := -1)       => RadialCluster.ShowItem("prompt", duration)
+HidePromptIcon(*)                      => RadialCluster.HideItem("prompt")
+ShowSnipastePasteIcon(duration := -1)=> RadialCluster.ShowItem("snipaste_paste", duration)
+HideSnipastePasteIcon(*)               => RadialCluster.HideItem("snipaste_paste")
+ShowOpenAIIcon(duration := -1)       => RadialCluster.ShowItem("openai", duration)
+HideOpenAIIcon(*)                      => RadialCluster.HideItem("openai")
+ShowWeChatIcon(duration := -1)       => RadialCluster.ShowItem("wechat", duration)
+HideWeChatIcon(*)                      => RadialCluster.HideItem("wechat")
+ShowFloatingIcon(duration := -1)     => RadialCluster.ShowItem("gemini", duration)
+HideFloatingIcon(*)                    => RadialCluster.HideItem("gemini")
+ShowQuickAllIcon(duration := -1)     => RadialCluster.ShowItem("quick-all", duration)
+HideQuickAllIcon(*)                    => RadialCluster.HideItem("quick-all")
+ShowPixPinIcon(duration := -1)       => RadialCluster.ShowItem("pixpin", duration)
+HidePixPinIcon(*)                      => RadialCluster.HideItem("pixpin")
+ShowSnipasteIcon(duration := -1)     => RadialCluster.ShowItem("snipaste", duration)
+HideSnipasteIcon(*)                    => RadialCluster.HideItem("snipaste")
+ShowOcrIcon(duration := -1)          => RadialCluster.ShowItem("ocr", duration)
+HideOcrIcon(*)                         => RadialCluster.HideItem("ocr")
+ShowExcerptIcon(duration := -1)      => RadialCluster.ShowItem("excerpt", duration)
+HideExcerptIcon(*)                     => RadialCluster.HideItem("excerpt")
+ShowDouYinIcon(duration := -1)       => RadialCluster.ShowItem("douyin", duration)
+HideDouYinIcon(*)                      => RadialCluster.HideItem("douyin")
+ShowTikTokIcon(duration := -1)       => RadialCluster.ShowItem("tiktok", duration)
+HideTikTokIcon(*)                      => RadialCluster.HideItem("tiktok")
+ShowXIcon(duration := -1)            => RadialCluster.ShowItem("x", duration)
+HideXIcon(*)                           => RadialCluster.HideItem("x")
+ShowRedditIcon(duration := -1)       => RadialCluster.ShowItem("reddit", duration)
+HideRedditIcon(*)                      => RadialCluster.HideItem("reddit")
+ShowZhihuIcon(duration := -1)        => RadialCluster.ShowItem("zhihu", duration)
+HideZhihuIcon(*)                       => RadialCluster.HideItem("zhihu")
+ShowBilibiliIcon(duration := -1)     => RadialCluster.ShowItem("bilibili", duration)
+HideBilibiliIcon(*)                    => RadialCluster.HideItem("bilibili")
+ShowXiaohongshuIcon(duration := -1)  => RadialCluster.ShowItem("xiaohongshu", duration)
+HideXiaohongshuIcon(*)                 => RadialCluster.HideItem("xiaohongshu")
+ShowYouTubeIcon(duration := -1)      => RadialCluster.ShowItem("youtube", duration)
+HideYouTubeIcon(*)                     => RadialCluster.HideItem("youtube")
+ShowGithubIcon(duration := -1)       => RadialCluster.ShowItem("github", duration)
+HideGithubIcon(*)                      => RadialCluster.HideItem("github")
+ShowGoogleIcon(duration := -1)       => RadialCluster.ShowItem("google", duration)
+HideGoogleIcon(*)                      => RadialCluster.HideItem("google")
+ShowGoogleImageIcon(duration := -1)  => RadialCluster.ShowItem("google_image", duration)
+HideGoogleImageIcon(*)                 => RadialCluster.HideItem("google_image")
+ShowGoogleLensIcon(duration := -1)   => RadialCluster.ShowItem("google_lens", duration)
+HideGoogleLensIcon(*)                  => RadialCluster.HideItem("google_lens")
+ShowEdgeIcon(duration := -1)         => RadialCluster.ShowItem("edge", duration)
+HideEdgeIcon(*)                        => RadialCluster.HideItem("edge")
+ShowFirefoxIcon(duration := -1)      => RadialCluster.ShowItem("firefox", duration)
+HideFirefoxIcon(*)                     => RadialCluster.HideItem("firefox")
+ShowShoppingIcon(duration := -1)     => RadialCluster.ShowItem("shopping", duration)
+HideShoppingIcon(*)                    => RadialCluster.HideItem("shopping")
+ShowZLibraryIcon(duration := -1)     => RadialCluster.ShowItem("zlibrary", duration)
+HideZLibraryIcon(*)                    => RadialCluster.HideItem("zlibrary")
+ShowAnnaIcon(duration := -1)         => RadialCluster.ShowItem("anna", duration)
+HideAnnaIcon(*)                        => RadialCluster.HideItem("anna")
+ShowSemiconductorIcon(duration := -1)=> RadialCluster.ShowItem("semiconductor", duration)
+HideSemiconductorIcon(*)               => RadialCluster.HideItem("semiconductor")
+ShowMathIcon(duration := -1)         => RadialCluster.ShowItem("math", duration)
+HideMathIcon(*)                        => RadialCluster.HideItem("math")
+ShowPcbIcon(duration := -1)          => RadialCluster.ShowItem("pcb", duration)
+HidePcbIcon(*)                         => RadialCluster.HideItem("pcb")
+ShowTranslateIcon(duration := -1)    => RadialCluster.ShowItem("translate", duration)
+HideTranslateIcon(*)                   => RadialCluster.HideItem("translate")
+ShowEnglishDictIcon(duration := -1)  => RadialCluster.ShowItem("english_dict", duration)
+HideEnglishDictIcon(*)                 => RadialCluster.HideItem("english_dict")
+ShowYouGlishIcon(duration := -1)     => RadialCluster.ShowItem("youglish", duration)
+HideYouGlishIcon(*)                    => RadialCluster.HideItem("youglish")
+ShowKokoroTtsIcon(duration := -1)    => RadialCluster.ShowItem("kokoro_tts", duration)
+HideKokoroTtsIcon(*)                   => RadialCluster.HideItem("kokoro_tts")
+ShowChatTtsIcon(duration := -1)      => RadialCluster.ShowItem("chat_tts", duration)
+HideChatTtsIcon(*)                     => RadialCluster.HideItem("chat_tts")
+ShowOriginalIcon(duration := -1)     => RadialCluster.ShowItem("original", duration)
+HideOriginalIcon(*)                    => RadialCluster.HideItem("original")
+ShowEverythingIcon(duration := -1)   => RadialCluster.ShowItem("everything", duration)
+HideEverythingIcon(*)                  => RadialCluster.HideItem("everything")
+ShowAnytxtIcon(duration := -1)       => RadialCluster.ShowItem("anytxt", duration)
+HideAnytxtIcon(*)                      => RadialCluster.HideItem("anytxt")
+ShowPwaIcon(duration := -1)          => RadialCluster.ShowItem("pwa", duration)
+HidePwaIcon(*)                         => RadialCluster.HideItem("pwa")
+ShowWindowsListIcon(duration := -1)  => RadialCluster.ShowItem("windows_list", duration)
+HideWindowsListIcon(*)                 => RadialCluster.HideItem("windows_list")
+ShowFindIcon(duration := -1)         => RadialCluster.ShowItem("find", duration)
+HideFindIcon(*)                        => RadialCluster.HideItem("find")
+ShowCopyIcon(duration := -1)         => RadialCluster.ShowItem("copy", duration)
+HideCopyIcon(*)                        => RadialCluster.HideItem("copy")
+ShowPasteIcon(duration := -1)        => RadialCluster.ShowItem("paste", duration)
+HidePasteIcon(*)                       => RadialCluster.HideItem("paste")
+ShowBackspaceIcon(duration := -1)    => RadialCluster.ShowItem("backspace", duration)
+HideBackspaceIcon(*)                   => RadialCluster.HideItem("backspace")
+ShowUndoIcon(duration := -1)         => RadialCluster.ShowItem("undo", duration)
+HideUndoIcon(*)                        => RadialCluster.HideItem("undo")
+ShowCopyQIcon(duration := -1)        => RadialCluster.ShowItem("copyq", duration)
+HideCopyQIcon(*)                       => RadialCluster.HideItem("copyq")
+ShowWeTypeIcon(duration := -1)       => RadialCluster.ShowItem("wetype", duration)
+HideWeTypeIcon(*)                      => RadialCluster.HideItem("wetype")
+ShowPauseIcon(duration := -1)        => RadialCluster.ShowItem("pause", duration)
+HidePauseIcon(*)                       => RadialCluster.HideItem("pause")
+ShowMaximizeIcon(duration := -1)     => RadialCluster.ShowItem("maximize_win", duration)
+HideMaximizeIcon(*)                    => RadialCluster.HideItem("maximize_win")
+ShowPinWindowIcon(duration := -1)    => RadialCluster.ShowItem("pin_window", duration)
+HidePinWindowIcon(*)                   => RadialCluster.HideItem("pin_window")
+ShowDesktopIcon(duration := -1)      => RadialCluster.ShowItem("show_desktop", duration)
+HideDesktopIcon(*)                     => RadialCluster.HideItem("show_desktop")
+ShowTile1Icon(duration := -1)        => RadialCluster.ShowItem("tile_1", duration)
+HideTile1Icon(*)                       => RadialCluster.HideItem("tile_1")
+ShowTile2Icon(duration := -1)        => RadialCluster.ShowItem("tile_2", duration)
+HideTile2Icon(*)                       => RadialCluster.HideItem("tile_2")
+ShowTile3Icon(duration := -1)        => RadialCluster.ShowItem("tile_3", duration)
+HideTile3Icon(*)                       => RadialCluster.HideItem("tile_3")
+ShowTile4Icon(duration := -1)        => RadialCluster.ShowItem("tile_4", duration)
+HideTile4Icon(*)                       => RadialCluster.HideItem("tile_4")
+ShowTile5Icon(duration := -1)        => RadialCluster.ShowItem("tile_5", duration)
+HideTile5Icon(*)                       => RadialCluster.HideItem("tile_5")
+ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duration)
+HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
+ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
+HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
+````
+
+---
+
+### 10. `Z-Lib\SysUtils.ahk`
+
+* **文件名**：`SysUtils.ahk`
+* **相对路径**：`Z-Lib\SysUtils.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\SysUtils.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：1123 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\SysUtils.ahk
+; 说明: 系统级辅助工具集合 (DPI感测、安全锚点、防死锁剪贴板、置顶、输入法切换、非阻塞通知服务)
+; ==============================================================================
+
+class SysUtils {
+    static fallbackToastGui     := ""
+    static nextTipOverride      := ""
+    static lastServerLaunchTick := 0
+
+    ; --- 设定下一次 ShowTip 的单次覆写参数 (用于短时状态提示与跟随鼠标展示) ---
+    static SetNextTipOverride(durationMs, followMouse := true, validWindowMs := 1500) {
+        this.nextTipOverride := {
+            duration: durationMs,
+            followMouse: followMouse,
+            expireTick: A_TickCount + validWindowMs
+        }
+    }
+
+    ; --- 剪贴板安全操作，彻底规避争用报错 ---
+    static SafeGetClipboard(maxAttempts := 6, delayMs := 35) {
+        Loop maxAttempts {
+            try {
+                return A_Clipboard
+            } catch {
+                Sleep(delayMs)
+            }
+        }
+        return ""
+    }
+
+    static SafeSetClipboard(val, maxAttempts := 6, delayMs := 35) {
+        Loop maxAttempts {
+            try {
+                A_Clipboard := val
+                return true
+            } catch {
+                Sleep(delayMs)
+            }
+        }
+        return false
+    }
+
+    static SafeGetClipboardAll(maxAttempts := 8, delayMs := 35) {
+        Loop maxAttempts {
+            try {
+                return ClipboardAll()
+            } catch {
+                Sleep(delayMs)
+            }
+        }
+        return ""
+    }
+
+    ; --- 鼠标与屏幕多 DPI 自适应计算 ---
+    static GetMonitorDpi(mX, mY) {
+        pt := ((mY & 0xFFFFFFFF) << 32) | (mX & 0xFFFFFFFF)
+        hMon := DllCall("User32\MonitorFromPoint", "Int64", pt, "UInt", 2, "Ptr")
+        if !hMon
+            return A_ScreenDPI
+
+        dpiX := 0, dpiY := 0
+        hr := DllCall("Shcore\GetDpiForMonitor", "Ptr", hMon, "Int", 0, "UInt*", &dpiX, "UInt*", &dpiY, "HRESULT")
+        return (hr == 0 && dpiX > 0) ? dpiX : A_ScreenDPI
+    }
+
+    static CalcSafeAnchor() {
+        global g_AnchorX, g_AnchorY, g_CurrentScale
+        global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        monIndex := 1
+        Loop MonitorGetCount() {
+            MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
+            if (mX >= wL && mX < wR && mY >= wT && mY < wB) {
+                monIndex := A_Index
+                break
+            }
+        }
+        MonitorGetWorkArea(monIndex, &monLeft, &monTop, &monRight, &monBottom)
+
+        g_MonLeft   := monLeft
+        g_MonTop    := monTop
+        g_MonRight  := monRight
+        g_MonBottom := monBottom
+
+        curDpi := this.GetMonitorDpi(mX, mY)
+        g_CurrentScale := curDpi / 96.0
+
+        padLeft   := Round(270 * g_CurrentScale)
+        padRight  := Round(260 * g_CurrentScale)
+        padTop    := Round(210 * g_CurrentScale)
+        padBottom := Round(200 * g_CurrentScale)
+
+        g_AnchorX := Max(monLeft + padLeft, Min(mX, monRight - padRight))
+        g_AnchorY := Max(monTop + padTop, Min(mY, monBottom - padBottom))
+    }
+
+    ; --- 高速内存二进制 URL 编码 ---
+    static UriEncode(str) {
+        if (str == "")
+            return ""
+        static safeChars := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_.~"
+        buf := Buffer(StrPut(str, "UTF-8"))
+        StrPut(str, buf, "UTF-8")
+        
+        out := ""
+        Loop buf.Size - 1 {
+            byte := NumGet(buf, A_Index - 1, "UChar")
+            char := Chr(byte)
+            if InStr(safeChars, char)
+                out .= char
+            else
+                out .= "%" . Format("{:02X}", byte)
+        }
+        return out
+    }
+
+    ; --- 智能窗口前置与激活 (带双端跨线程输入绑定与 Z 序强制置顶) ---
+    static BringToTop(hwnd) {
+        if !hwnd || !WinExist("ahk_id " . hwnd)
+            return
+
+        if (WinGetMinMax("ahk_id " . hwnd) == -1)
+            try WinRestore("ahk_id " . hwnd)
+
+        curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
+        fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
+        fgThread := fgHwnd ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
+        targetThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt")
+
+        if (fgThread && fgThread != curThread)
+            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1)
+        if (targetThread && targetThread != curThread && targetThread != fgThread)
+            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 1)
+
+        ; HWND_TOP (0) + SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_SHOWWINDOW (0x0040) = 0x0043
+        DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0043)
+        DllCall("User32\BringWindowToTop", "Ptr", hwnd)
+        DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
+        if (DllCall("User32\GetForegroundWindow", "Ptr") != hwnd) {
+            try WinActivate("ahk_id " . hwnd)
+        }
+
+        if (targetThread && targetThread != curThread && targetThread != fgThread)
+            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 0)
+        if (fgThread && fgThread != curThread)
+            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
+    }
+
+    ; --- 读取 UIA TextRange 的 SafeArray 矩形 ---
+    static ReadSafeArrayRect(pRange, &caretX, &caretY, &caretW, &caretH) {
+        psa := 0
+        try {
+            ComCall(10, pRange, "Ptr*", &psa) ; IUIAutomationTextRange::GetBoundingRectangles
+        } catch {
+            return false
+        }
+        if !psa
+            return false
+
+        try {
+            lBound := 0, uBound := -1
+            DllCall("OleAut32\SafeArrayGetLBound", "Ptr", psa, "UInt", 1, "Int*", &lBound)
+            DllCall("OleAut32\SafeArrayGetUBound", "Ptr", psa, "UInt", 1, "Int*", &uBound)
+            if (uBound - lBound + 1 >= 4) {
+                pvData := 0
+                if (DllCall("OleAut32\SafeArrayAccessData", "Ptr", psa, "Ptr*", &pvData) == 0 && pvData) {
+                    try {
+                        rL := NumGet(pvData, 0, "Double")
+                        rT := NumGet(pvData, 8, "Double")
+                        rW := NumGet(pvData, 16, "Double")
+                        rH := NumGet(pvData, 24, "Double")
+                        if (rH > 0 && (rL != 0 || rT != 0)) {
+                            caretX := Round(rL)
+                            caretY := Round(rT)
+                            caretW := Max(1, Round(rW))
+                            caretH := Max(12, Round(rH))
+                            return true
+                        }
+                    } finally {
+                        DllCall("OleAut32\SafeArrayUnaccessData", "Ptr", psa)
+                    }
+                }
+            }
+        } finally {
+            DllCall("OleAut32\SafeArrayDestroy", "Ptr", psa)
+        }
+        return false
+    }
+
+    static ExtractTextRangeRect(pRange, &caretX, &caretY, &caretW, &caretH) {
+        if this.ReadSafeArrayRect(pRange, &caretX, &caretY, &caretW, &caretH)
+            return true
+
+        ; 若折叠光标范围返回空矩形，克隆后扩展 1 个字符 (TextUnit_Character = 0) 读取字符位置
+        pClone := 0
+        try {
+            ComCall(3, pRange, "Ptr*", &pClone) ; Clone
+            if pClone {
+                try {
+                    ComCall(6, pClone, "Int", 0) ; ExpandToEnclosingUnit(TextUnit_Character)
+                    if this.ReadSafeArrayRect(pClone, &caretX, &caretY, &caretW, &caretH)
+                        return true
+                } finally {
+                    ObjRelease(pClone)
+                }
+            }
+        }
+        return false
+    }
+
+    ; --- 通过 Windows UI Automation 获取现代应用 (Chrome/Edge/VS Code/Electron/Win11记事本) 光标位置 ---
+    static GetUiaCaretRect(&caretX, &caretY, &caretW, &caretH) {
+        caretX := 0, caretY := 0, caretW := 0, caretH := 0
+        try {
+            uia := ComObject("{ff48dba4-60ef-4201-aa87-54103eef594e}", "{30cbe57d-d9d0-452a-ab13-7ac5ac4825ee}")
+            if !uia
+                return false
+
+            pElem := 0
+            ComCall(8, uia, "Ptr*", &pElem) ; GetFocusedElement
+            if !pElem
+                return false
+
+            try {
+                ; 1. 优先尝试 TextPattern2 (10024) -> GetCaretRange
+                pTextPat2 := 0
+                try ComCall(16, pElem, "Int", 10024, "Ptr*", &pTextPat2)
+                if pTextPat2 {
+                    try {
+                        isActive := 0
+                        pRange := 0
+                        try ComCall(10, pTextPat2, "Int*", &isActive, "Ptr*", &pRange)
+                        if pRange {
+                            try {
+                                if this.ExtractTextRangeRect(pRange, &caretX, &caretY, &caretW, &caretH)
+                                    return true
+                            } finally {
+                                ObjRelease(pRange)
+                            }
+                        }
+                    } finally {
+                        ObjRelease(pTextPat2)
+                    }
+                }
+
+                ; 2. 回退尝试 TextPattern (10014) -> GetSelection
+                pTextPat := 0
+                try ComCall(16, pElem, "Int", 10014, "Ptr*", &pTextPat)
+                if pTextPat {
+                    try {
+                        pRangeArr := 0
+                        try ComCall(5, pTextPat, "Ptr*", &pRangeArr)
+                        if pRangeArr {
+                            try {
+                                len := 0
+                                ComCall(3, pRangeArr, "Int*", &len)
+                                if (len > 0) {
+                                    pRange := 0
+                                    ComCall(4, pRangeArr, "Int", 0, "Ptr*", &pRange)
+                                    if pRange {
+                                        try {
+                                            if this.ExtractTextRangeRect(pRange, &caretX, &caretY, &caretW, &caretH)
+                                                return true
+                                        } finally {
+                                            ObjRelease(pRange)
+                                        }
+                                    }
+                                }
+                            } finally {
+                                ObjRelease(pRangeArr)
+                            }
+                        }
+                    } finally {
+                        ObjRelease(pTextPat)
+                    }
+                }
+
+                ; 3. 若光标矩形为空 (如空搜索框)，回退到聚焦输入框控件本身的屏幕边框
+                rectBuf := Buffer(16, 0)
+                if (ComCall(43, pElem, "Ptr", rectBuf) == 0) {
+                    rL := NumGet(rectBuf, 0, "Int")
+                    rT := NumGet(rectBuf, 4, "Int")
+                    rR := NumGet(rectBuf, 8, "Int")
+                    rB := NumGet(rectBuf, 12, "Int")
+                    rW := rR - rL
+                    rH := rB - rT
+                    if (rW > 10 && rH >= 12 && rH <= 260 && (rL != 0 || rT != 0)) {
+                        caretX := rL + 6
+                        caretY := rT
+                        caretW := 2
+                        caretH := rH
+                        return true
+                    }
+                }
+            } finally {
+                ObjRelease(pElem)
+            }
+        }
+        return false
+    }
+
+    ; --- 四级联动获取当前文本输入光标 (Caret) 的屏幕物理坐标与尺寸 ---
+    static GetCaretScreenRect(&caretX, &caretY, &caretW, &caretH) {
+        caretX := 0, caretY := 0, caretW := 0, caretH := 0
+
+        ; 1. Win32 GetGUIThreadInfo (传统 Win32 编辑框、对话框、资源管理器重命名)
+        fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
+        focusHwnd := fgHwnd
+        if (fgHwnd) {
+            fgThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt")
+            if (fgThread) {
+                gtiSize := 8 + (6 * A_PtrSize) + 16
+                gti := Buffer(gtiSize, 0)
+                NumPut("UInt", gtiSize, gti, 0)
+                if DllCall("User32\GetGUIThreadInfo", "UInt", fgThread, "Ptr", gti) {
+                    fHwnd := NumGet(gti, 8 + A_PtrSize, "Ptr")
+                    if (fHwnd && DllCall("User32\IsWindow", "Ptr", fHwnd))
+                        focusHwnd := fHwnd
+
+                    hwndCaret := NumGet(gti, 8 + (5 * A_PtrSize), "Ptr")
+                    rcOff := 8 + (6 * A_PtrSize)
+                    cL := NumGet(gti, rcOff + 0, "Int")
+                    cT := NumGet(gti, rcOff + 4, "Int")
+                    cR := NumGet(gti, rcOff + 8, "Int")
+                    cB := NumGet(gti, rcOff + 12, "Int")
+                    if (hwndCaret && cB > cT) {
+                        pt := Buffer(8, 0)
+                        NumPut("Int", cL, pt, 0)
+                        NumPut("Int", cT, pt, 4)
+                        if DllCall("User32\ClientToScreen", "Ptr", hwndCaret, "Ptr", pt) {
+                            sx := NumGet(pt, 0, "Int")
+                            sy := NumGet(pt, 4, "Int")
+                            if (sx != 0 || sy != 0) {
+                                caretX := sx
+                                caretY := sy
+                                caretW := Max(1, cR - cL)
+                                caretH := cB - cT
+                                return true
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        ; 2. Windows UI Automation (Chrome / Edge / VS Code / Electron / Office / Win11 记事本)
+        if this.GetUiaCaretRect(&caretX, &caretY, &caretW, &caretH)
+            return true
+
+        ; 3. MSAA IAccessible OBJID_CARET (0xFFFFFFF8)
+        if (focusHwnd) {
+            try {
+                iidAcc := Buffer(16)
+                DllCall("ole32\CLSIDFromString", "Str", "{618736E0-3C3D-11CF-810C-00AA00389B71}", "Ptr", iidAcc)
+                pAcc := 0
+                if (DllCall("oleacc\AccessibleObjectFromWindow", "Ptr", focusHwnd, "UInt", 0xFFFFFFF8, "Ptr", iidAcc, "Ptr*", &pAcc) == 0 && pAcc) {
+                    acc := ComValue(9, pAcc)
+                    px := 0, py := 0, pw := 0, ph := 0
+                    acc.accLocation(&px, &py, &pw, &ph, 0)
+                    if (ph > 0 && (px != 0 || py != 0)) {
+                        caretX := px
+                        caretY := py
+                        caretW := Max(1, pw)
+                        caretH := ph
+                        return true
+                    }
+                }
+            }
+        }
+
+        ; 4. AHK v2 内置 CaretGetPos(&x, &y)
+        cX := 0, cY := 0
+        oldMode := A_CoordModeCaret
+        CoordMode("Caret", "Screen")
+        found := CaretGetPos(&cX, &cY)
+        CoordMode("Caret", oldMode)
+
+        if (found && (cX != 0 || cY != 0)) {
+            dpi := this.GetMonitorDpi(cX, cY)
+            caretX := cX
+            caretY := cY
+            caretW := Max(1, Round(2 * (dpi / 96.0)))
+            caretH := Max(16, Round(22 * (dpi / 96.0)))
+            return true
+        }
+
+        return false
+    }
+
+    ; ==============================================================================
+    ;     【当前输入法名称探测与标准化 (如 English(US) / Chinese(Wetype))】
+    ; ==============================================================================
+
+    static GuidPtrToString(pGuid) {
+        buf := Buffer(80, 0)
+        len := DllCall("ole32\StringFromGUID2", "Ptr", pGuid, "Ptr", buf, "Int", 40, "Int")
+        return (len > 0) ? StrGet(buf, "UTF-16") : ""
+    }
+
+    static LookupTipDescription(clsidStr, langId, guidStr) {
+        if (clsidStr == "" || clsidStr == "{00000000-0000-0000-0000-000000000000}")
+            return ""
+
+        langHex := Format("0x{:08X}", langId)
+        desc := ""
+
+        if (guidStr != "" && guidStr != "{00000000-0000-0000-0000-000000000000}") {
+            tipKey := "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\CTF\TIP\" . clsidStr . "\LanguageProfile\" . langHex . "\" . guidStr
+            try desc := RegRead(tipKey, "Description")
+            if (desc == "") {
+                try {
+                    rawDisp := RegRead(tipKey, "Display Description")
+                    if (rawDisp != "") {
+                        outBuf := Buffer(256, 0)
+                        if (DllCall("Shlwapi\SHLoadIndirectString", "Str", rawDisp, "Ptr", outBuf, "UInt", 128, "Ptr", 0) == 0)
+                            desc := StrGet(outBuf, "UTF-16")
+                    }
+                }
+            }
+        }
+
+        if (desc == "") {
+            try desc := RegRead("HKEY_CLASSES_ROOT\CLSID\" . clsidStr)
+        }
+        return Trim(String(desc))
+    }
+
+    static LookupKeyboardLayoutName(layoutId) {
+        klid := Format("{:08X}", layoutId)
+        try {
+            subKlid := RegRead("HKEY_CURRENT_USER\Keyboard Layout\Substitutes", klid)
+            if (subKlid != "")
+                klid := subKlid
+        }
+
+        keyPath := "HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layouts\" . klid
+        layoutText := ""
+        try {
+            dispName := RegRead(keyPath, "Layout Display Name")
+            if (dispName != "") {
+                outBuf := Buffer(256, 0)
+                if (DllCall("Shlwapi\SHLoadIndirectString", "Str", dispName, "Ptr", outBuf, "UInt", 128, "Ptr", 0) == 0)
+                    layoutText := StrGet(outBuf, "UTF-16")
+            }
+        }
+        if (layoutText == "") {
+            try layoutText := RegRead(keyPath, "Layout Text")
+        }
+        return Trim(String(layoutText))
+    }
+
+    static GetEnglishLanguageName(langId) {
+        primLang := langId & 0x3FF
+        switch primLang {
+            case 0x09: return "English"
+            case 0x04: return "Chinese"
+            case 0x11: return "Japanese"
+            case 0x12: return "Korean"
+            case 0x0C: return "French"
+            case 0x07: return "German"
+            case 0x0A: return "Spanish"
+            case 0x19: return "Russian"
+        }
+
+        buf := Buffer(128, 0)
+        if DllCall("Kernel32\GetLocaleInfoW", "UInt", langId, "UInt", 0x00001001, "Ptr", buf, "Int", 64, "Int") > 0 {
+            name := Trim(StrGet(buf, "UTF-16"))
+            if (name != "")
+                return name
+        }
+        return "Input"
+    }
+
+    static FormatInputMethodLabel(langId, layoutId, rawName) {
+        langName := this.GetEnglishLanguageName(langId)
+        clean := Trim(String(rawName))
+
+        ; 微信输入法 -> Chinese(Wetype)
+        if RegExMatch(clean, "i)(微信|wetype|wechat)") {
+            return langName . "(Wetype)"
+        }
+
+        ; 美式键盘 -> English(US)
+        if (layoutId == 0x0409 && (clean == "" || RegExMatch(clean, "i)^(US|美式键盘|United States)$"))) {
+            return "English(US)"
+        }
+
+        ; 常见第三方/系统输入法英文简称标准化
+        if RegExMatch(clean, "i)(微软拼音|Microsoft Pinyin)")
+            clean := "Microsoft Pinyin"
+        else if RegExMatch(clean, "i)(微软五笔|Microsoft Wubi)")
+            clean := "Microsoft Wubi"
+        else if RegExMatch(clean, "i)(搜狗|Sogou)")
+            clean := "Sogou"
+        else if RegExMatch(clean, "i)(百度|Baidu)")
+            clean := "Baidu"
+        else if RegExMatch(clean, "i)(讯飞|iFly)")
+            clean := "iFlytek"
+        else if RegExMatch(clean, "i)(QQ拼音|QQ五笔|QQ输入法)")
+            clean := "QQ"
+        else if RegExMatch(clean, "i)(小狼毫|Rime|Weasel)")
+            clean := "Rime"
+        else if RegExMatch(clean, "i)(手心|PalmInput)")
+            clean := "PalmInput"
+        else if RegExMatch(clean, "i)(谷歌|Google)")
+            clean := "Google"
+        else if RegExMatch(clean, "i)^(US|美式键盘)$")
+            clean := "US"
+
+        ; 去除冗长的语言前缀 (如 "中文(简体) - " 或 "Chinese (Simplified) - ")
+        clean := RegExReplace(clean, "^.*?\s-\s", "")
+        clean := Trim(clean)
+
+        if (clean == "")
+            return langName
+
+        return langName . "(" . clean . ")"
+    }
+
+    static GetCurrentInputMethodName(fgThread := 0) {
+        if (!fgThread) {
+            fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
+            if (fgHwnd)
+                fgThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt")
+        }
+
+        hkl := DllCall("User32\GetKeyboardLayout", "UInt", fgThread, "UPtr")
+        if (!hkl)
+            hkl := DllCall("User32\GetKeyboardLayout", "UInt", 0, "UPtr")
+
+        langId := hkl & 0xFFFF
+        layoutId := (hkl >> 16) & 0xFFFF
+        rawDesc := ""
+
+        ; 1. 查询 Windows TSF 活跃输入法配置 (ITfInputProcessorProfileMgr::GetActiveProfile)
+        pMgr := 0
+        try {
+            if (DllCall("msctf\TF_CreateInputProcessorProfileMgr", "Ptr*", &pMgr, "HRESULT") == 0 && pMgr) {
+                try {
+                    catid := Buffer(16, 0)
+                    DllCall("ole32\CLSIDFromString", "Str", "{34745C63-B2F0-4784-8B67-5E12C8701A31}", "Ptr", catid)
+                    prof := Buffer(88, 0)
+                    if (ComCall(8, pMgr, "Ptr", catid, "Ptr", prof) == 0) {
+                        profType := NumGet(prof, 0, "UInt")
+                        profLangId := NumGet(prof, 4, "UShort")
+                        if (profType == 1 && (profLangId == langId || langId == 0)) {
+                            if (langId == 0)
+                                langId := profLangId
+                            clsidStr := this.GuidPtrToString(prof.Ptr + 8)
+                            guidStr := this.GuidPtrToString(prof.Ptr + 24)
+                            rawDesc := this.LookupTipDescription(clsidStr, profLangId, guidStr)
+                        }
+                    }
+                } finally {
+                    ObjRelease(pMgr)
+                }
+            }
+        }
+
+        ; 2. 回退读取当前语言在 CTF Assemblies 中的默认活跃 TSF TIP 配置
+        if (rawDesc == "" && langId != 0 && layoutId != 0x0409) {
+            asmKey := "HKEY_CURRENT_USER\Software\Microsoft\CTF\Assemblies\" . Format("0x{:08X}", langId) . "\{34745C63-B2F0-4784-8B67-5E12C8701A31}"
+            clsidStr := "", guidStr := ""
+            try clsidStr := RegRead(asmKey, "Default")
+            try guidStr := RegRead(asmKey, "Profile")
+            if (clsidStr != "" && clsidStr != "{00000000-0000-0000-0000-000000000000}") {
+                rawDesc := this.LookupTipDescription(clsidStr, langId, guidStr)
+            }
+        }
+
+        ; 3. 若为纯键盘布局 (如美式键盘 0x04090409)，读取系统键盘布局名称
+        if (rawDesc == "" && layoutId != 0) {
+            rawDesc := this.LookupKeyboardLayoutName(layoutId)
+        }
+
+        return this.FormatInputMethodLabel(langId, layoutId, rawDesc)
+    }
+
+    ; ==============================================================================
+    ;     【输入法极速切换引擎 (WM_INPUTLANGCHANGEREQUEST 优先 + Win+Space 兜底)】
+    ; ==============================================================================
+
+    static SwitchInputMethod(playSound := false) {
+        static isSwitching := false
+        if (isSwitching)
+            return
+        isSwitching := true
+
+        try {
+            switched := false
+            fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
+            fgThread := 0
+
+            if (fgHwnd) {
+                fgThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt")
+                if (fgThread) {
+                    curHKL := DllCall("User32\GetKeyboardLayout", "UInt", fgThread, "UPtr")
+
+                    targetHwnd := fgHwnd
+                    gtiSize := 8 + (6 * A_PtrSize) + 16
+                    gti := Buffer(gtiSize, 0)
+                    NumPut("UInt", gtiSize, gti, 0)
+                    if DllCall("User32\GetGUIThreadInfo", "UInt", fgThread, "Ptr", gti) {
+                        focusHwnd := NumGet(gti, 8 + A_PtrSize, "Ptr")
+                        if (focusHwnd && DllCall("User32\IsWindow", "Ptr", focusHwnd))
+                            targetHwnd := focusHwnd
+                    }
+
+                    count := DllCall("User32\GetKeyboardLayoutList", "Int", 0, "Ptr", 0, "Int")
+                    if (count >= 2) {
+                        hklBuf := Buffer(count * A_PtrSize, 0)
+                        actual := DllCall("User32\GetKeyboardLayoutList", "Int", count, "Ptr", hklBuf, "Int")
+                        nextHKL := 0
+
+                        Loop actual {
+                            hkl := NumGet(hklBuf, (A_Index - 1) * A_PtrSize, "UPtr")
+                            if (hkl == curHKL) {
+                                nextIdx := (A_Index < actual) ? (A_Index + 1) : 1
+                                nextHKL := NumGet(hklBuf, (nextIdx - 1) * A_PtrSize, "UPtr")
+                                break
+                            }
+                        }
+
+                        if (!nextHKL && actual >= 2) {
+                            firstHKL := NumGet(hklBuf, 0, "UPtr")
+                            secondHKL := NumGet(hklBuf, A_PtrSize, "UPtr")
+                            nextHKL := (firstHKL == curHKL) ? secondHKL : firstHKL
+                        }
+
+                        if (nextHKL && nextHKL != curHKL) {
+                            DllCall("User32\PostMessage", "Ptr", targetHwnd, "UInt", 0x0050, "UPtr", 0, "Ptr", nextHKL)
+                            Sleep(25)
+                            newHKL := DllCall("User32\GetKeyboardLayout", "UInt", fgThread, "UPtr")
+                            if (newHKL != curHKL) {
+                                switched := true
+                            }
+                        }
+                    }
+                }
+            }
+
+            if (!switched) {
+                SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}")
+                Sleep(15)
+                SendEvent("{LWin Down}")
+                Sleep(20)
+                SendEvent("{Space}")
+                Sleep(20)
+                SendEvent("{LWin Up}")
+                Sleep(45)
+            }
+
+            imeLabel := this.GetCurrentInputMethodName(fgThread)
+
+            ; 显示在文本光标下方，持续 1.5 秒，面板与字体保持协调紧凑风格
+            toastOpts := {
+                fontSize: 10.5,
+                paddingX: 11,
+                paddingY: 7,
+                radius: 9,
+                textColor: "#15803D",
+                borderColor: "#BBF7D0"
+            }
+            if (playSound)
+                toastOpts.sound := "ding"
+            caretX := 0, caretY := 0, caretW := 0, caretH := 0
+            if this.GetCaretScreenRect(&caretX, &caretY, &caretW, &caretH) {
+                toastOpts.anchor := "caret"
+                toastOpts.x := caretX
+                toastOpts.y := caretY + caretH
+                toastOpts.caretHeight := caretH
+            }
+            this.ShowTip("⌨️ " . imeLabel, 1500, toastOpts)
+        } finally {
+            isSwitching := false
+        }
+    }
+
+    ; --- 外部软件安全调起执行器 ---
+    static SmartRun(Path) {
+        if !FileExist(Path) {
+            this.ShowTip("找不到文件: " . Path, -2000)
+            return
+        }
+
+        SplitPath(Path, &outFileName, &outDir, &outExt)
+
+        if RegExMatch(outExt, "i)^(bat|cmd)$") {
+            Run('cmd.exe /c start "" "' Path '"', outDir)
+            return
+        } else if RegExMatch(outExt, "i)^vbs$") {
+            Run('wscript.exe "' Path '"', outDir)
+            return
+        }
+
+        if RegExMatch(outExt, "i)^exe$") {
+            targetWin := "ahk_exe " . outFileName
+
+            if WinExist(targetWin) {
+                this.BringToTop(WinExist(targetWin))
+                return
+            }
+
+            try {
+                Run('"' Path '"', outDir)
+                if WinWait(targetWin, , 4) {
+                    Sleep(80)
+                    this.BringToTop(WinExist(targetWin))
+                }
+            } catch as err {
+                this.ShowTip("启动失败: " . err.Message, -2000)
+            }
+            return
+        }
+
+        Run('"' Path '"', outDir)
+    }
+
+    ; ==============================================================================
+    ;     【通知系统：默认保持原样式；传入 options 时仅针对单次调用局部定制】
+    ; ==============================================================================
+
+    static HasToastOption(opts, key) {
+        if !IsObject(opts)
+            return false
+        if (opts is Map)
+            return opts.Has(key)
+        return opts.HasOwnProp(key)
+    }
+
+    static GetToastOption(opts, key, defaultVal) {
+        if !IsObject(opts)
+            return defaultVal
+        if (opts is Map)
+            return opts.Has(key) ? opts[key] : defaultVal
+        return opts.HasOwnProp(key) ? opts.%key% : defaultVal
+    }
+
+    static NormalizeHexColor(rawCol, allowEmpty := true) {
+        col := Trim(String(rawCol), " `t`r`n")
+        if (col == "")
+            return allowEmpty ? "" : "#1E293B"
+        col := RegExReplace(col, "^(#|0x)", "")
+        if RegExMatch(col, "i)^[0-9a-f]{6}$")
+            return "#" . StrUpper(col)
+        return allowEmpty ? "" : "#1E293B"
+    }
+
+    static ShowTip(text, duration := 1500, options := "") {
+        global PORT_Notification
+
+        ; 消费单次通知覆写参数（用于短时状态提示与跟随鼠标展示）
+        if IsObject(this.nextTipOverride) {
+            ov := this.nextTipOverride
+            this.nextTipOverride := ""
+            if (A_TickCount <= ov.expireTick) {
+                if (ov.duration > 0)
+                    duration := ov.duration
+                if (ov.followMouse) {
+                    oldCoord := A_CoordModeMouse
+                    CoordMode("Mouse", "Screen")
+                    MouseGetPos(&mX, &mY)
+                    CoordMode("Mouse", oldCoord)
+
+                    if !IsObject(options) {
+                        options := { anchor: "mouse", x: mX + 16, y: mY + 16 }
+                    } else if (options is Map) {
+                        if !options.Has("anchor")
+                            options["anchor"] := "mouse"
+                        if !options.Has("x")
+                            options["x"] := mX + 16
+                        if !options.Has("y")
+                            options["y"] := mY + 16
+                    } else {
+                        if !options.HasOwnProp("anchor")
+                            options.anchor := "mouse"
+                        if !options.HasOwnProp("x")
+                            options.x := mX + 16
+                        if !options.HasOwnProp("y")
+                            options.y := mY + 16
+                    }
+                }
+            }
+        }
+
+        dur := Abs(duration)
+        if (dur <= 0)
+            dur := 1500
+
+        port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
+        safeText := HttpHelper.EscapeJson(text)
+
+        ; 未传入单条定制参数时，100% 沿用原始默认通知载荷与行为
+        if !IsObject(options) {
+            payload := '{"text": "' . safeText . '", "duration": ' . dur . ', "type": "info"}'
+            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
+            if (res != "" && InStr(res, "OK"))
+                return
+
+            ; 异步自愈通知微服务，严禁在热键钩子线程中同步 Sleep 阻塞
+            SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -1)
+            ToolTip(text)
+            SetTimer(() => ToolTip(), -dur)
+            return
+        }
+
+        ; 仅当显式传入 options 时，附加单条覆盖字段
+        tipType := Trim(String(this.GetToastOption(options, "type", "info")))
+        if (tipType == "")
+            tipType := "info"
+
+        payload := '{"text": "' . safeText . '", "duration": ' . dur . ', "type": "' . HttpHelper.EscapeJson(tipType) . '"'
+
+        if (this.HasToastOption(options, "font")) {
+            fName := Trim(String(this.GetToastOption(options, "font", "")))
+            if (fName != "")
+                payload .= ', "font": "' . HttpHelper.EscapeJson(fName) . '"'
+        }
+        if (this.HasToastOption(options, "fontSize")) {
+            fSize := Number(this.GetToastOption(options, "fontSize", 0))
+            if (fSize > 0)
+                payload .= ', "fontSize": ' . fSize
+        }
+        if (this.HasToastOption(options, "fontBold")) {
+            fBold := this.GetToastOption(options, "fontBold", false) ? "true" : "false"
+            payload .= ', "fontBold": ' . fBold
+        }
+        if (this.HasToastOption(options, "textColor")) {
+            tCol := this.NormalizeHexColor(this.GetToastOption(options, "textColor", ""), true)
+            if (tCol != "")
+                payload .= ', "textColor": "' . tCol . '"'
+        }
+        if (this.HasToastOption(options, "bgColor")) {
+            bCol := this.NormalizeHexColor(this.GetToastOption(options, "bgColor", ""), true)
+            if (bCol != "")
+                payload .= ', "bgColor": "' . bCol . '"'
+        }
+        if (this.HasToastOption(options, "borderColor")) {
+            bdCol := this.NormalizeHexColor(this.GetToastOption(options, "borderColor", ""), true)
+            if (bdCol != "")
+                payload .= ', "borderColor": "' . bdCol . '"'
+        }
+        if (this.HasToastOption(options, "width")) {
+            pW := Integer(this.GetToastOption(options, "width", 0))
+            if (pW > 0)
+                payload .= ', "width": ' . pW
+        }
+        if (this.HasToastOption(options, "height")) {
+            pH := Integer(this.GetToastOption(options, "height", 0))
+            if (pH > 0)
+                payload .= ', "height": ' . pH
+        }
+        if (this.HasToastOption(options, "paddingX")) {
+            padX := Integer(this.GetToastOption(options, "paddingX", -1))
+            if (padX >= 0)
+                payload .= ', "paddingX": ' . padX
+        }
+        if (this.HasToastOption(options, "paddingY")) {
+            padY := Integer(this.GetToastOption(options, "paddingY", -1))
+            if (padY >= 0)
+                payload .= ', "paddingY": ' . padY
+        }
+        if (this.HasToastOption(options, "radius")) {
+            rad := Integer(this.GetToastOption(options, "radius", -1))
+            if (rad >= 0)
+                payload .= ', "radius": ' . rad
+        }
+        if (this.HasToastOption(options, "anchor")) {
+            anc := Trim(String(this.GetToastOption(options, "anchor", "")))
+            if (anc != "")
+                payload .= ', "anchor": "' . HttpHelper.EscapeJson(anc) . '"'
+        }
+        if (this.HasToastOption(options, "x")) {
+            posX := Integer(this.GetToastOption(options, "x", 0))
+            payload .= ', "x": ' . posX
+        }
+        if (this.HasToastOption(options, "y")) {
+            posY := Integer(this.GetToastOption(options, "y", 0))
+            payload .= ', "y": ' . posY
+        }
+        if (this.HasToastOption(options, "caretHeight")) {
+            cH := Integer(this.GetToastOption(options, "caretHeight", 0))
+            if (cH > 0)
+                payload .= ', "caretHeight": ' . cH
+        }
+        if (this.HasToastOption(options, "sound")) {
+            sndVal := this.GetToastOption(options, "sound", "")
+            if (sndVal is Integer && sndVal == 1) {
+                payload .= ', "sound": "ding"'
+            } else {
+                sndName := Trim(String(sndVal))
+                if (sndName != "" && sndName != "0" && StrLower(sndName) != "false" && StrLower(sndName) != "none")
+                    payload .= ', "sound": "' . HttpHelper.EscapeJson(sndName) . '"'
+            }
+        }
+
+        payload .= '}'
+
+        res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
+        if (res != "" && InStr(res, "OK"))
+            return
+
+        SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -1)
+        this.ShowFallbackToast(text, dur, options)
+    }
+
+    static ShowFallbackToast(text, durationMs, options) {
+        this.HideFallbackToast()
+
+        fName  := Trim(String(this.GetToastOption(options, "font", "Microsoft YaHei UI")))
+        fSize  := Number(this.GetToastOption(options, "fontSize", 10))
+        fBold  := this.GetToastOption(options, "fontBold", false) ? "bold" : "norm"
+        tCol   := this.NormalizeHexColor(this.GetToastOption(options, "textColor", "#1E293B"), false)
+        bCol   := this.NormalizeHexColor(this.GetToastOption(options, "bgColor", "#FFFFFF"), false)
+        pW     := Integer(this.GetToastOption(options, "width", 0))
+        pH     := Integer(this.GetToastOption(options, "height", 0))
+        padX   := Integer(this.GetToastOption(options, "paddingX", 16))
+        padY   := Integer(this.GetToastOption(options, "paddingY", 10))
+
+        if (fName == "")
+            fName := "Microsoft YaHei UI"
+        if (fSize <= 0)
+            fSize := 10
+        if (padX < 0)
+            padX := 16
+        if (padY < 0)
+            padY := 10
+
+        g := Gui("+AlwaysOnTop -Caption +ToolWindow +Border +E0x20")
+        g.BackColor := SubStr(bCol, 2)
+        g.MarginX := padX
+        g.MarginY := padY
+        g.SetFont("s" . Round(fSize) . " " . fBold . " c" . SubStr(tCol, 2), fName)
+
+        txtOpts := ""
+        if (pW > 0)
+            txtOpts .= " w" . Max(40, pW - (padX * 2)) . " Center"
+        if (pH > 0)
+            txtOpts .= " h" . Max(20, pH - (padY * 2)) . " +0x200"
+
+        g.Add("Text", Trim(txtOpts), text)
+        g.Show("Hide")
+        gw := 0, gh := 0
+        g.GetPos(,, &gw, &gh)
+
+        refX := 0, refY := 0
+        hasCustomPos := this.HasToastOption(options, "x") && this.HasToastOption(options, "y")
+        if (hasCustomPos) {
+            refX := Integer(this.GetToastOption(options, "x", 0))
+            refY := Integer(this.GetToastOption(options, "y", 0))
+        } else {
+            oldCoord := A_CoordModeMouse
+            CoordMode("Mouse", "Screen")
+            MouseGetPos(&refX, &refY)
+            CoordMode("Mouse", oldCoord)
+        }
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        MonitorGetWorkArea(MonitorGetPrimary(), &wL, &wT, &wR, &wB)
+        Loop MonitorGetCount() {
+            mL := 0, mT := 0, mR := 0, mB := 0
+            MonitorGetWorkArea(A_Index, &mL, &mT, &mR, &mB)
+            if (refX >= mL && refX < mR && refY >= mT && refY < mB) {
+                wL := mL, wT := mT, wR := mR, wB := mB
+                break
+            }
+        }
+
+        if (hasCustomPos) {
+            anchorType := Trim(String(this.GetToastOption(options, "anchor", "")))
+            caretH := Integer(this.GetToastOption(options, "caretHeight", 0))
+            if (anchorType == "caret") {
+                posX := Max(wL + 8, Min(refX, wR - gw - 8))
+                posY := refY + 6
+                if (posY + gh > wB) {
+                    posY := Max(wT + 8, (refY - caretH) - gh - 6)
+                }
+            } else {
+                posX := Max(wL + 8, Min(refX, wR - gw - 8))
+                posY := Max(wT + 8, Min(refY, wB - gh - 8))
+            }
+        } else {
+            posX := refX + 16
+            posY := refY + 16
+            if (posX + gw > wR)
+                posX := refX - gw - 8
+            if (posY + gh > wB)
+                posY := refY - gh - 8
+            posX := Max(wL + 8, Min(posX, wR - gw - 8))
+            posY := Max(wT + 8, Min(posY, wB - gh - 8))
+        }
+
+        g.Show("x" . posX . " y" . posY . " NoActivate")
+        this.fallbackToastGui := g
+        SetTimer(() => SysUtils.HideFallbackToast(), -durationMs)
+    }
+
+    static HideFallbackToast(*) {
+        SetTimer(() => SysUtils.HideFallbackToast(), 0)
+        if (this.fallbackToastGui) {
+            try this.fallbackToastGui.Destroy()
+            this.fallbackToastGui := ""
+        }
+    }
+
+    static ShowLoading(msg := "处理中...", options := "") {
+        this.ShowTip("⏳ " . msg, 3000, options)
+    }
+
+    static HideLoading() {
+        global PORT_Notification
+        this.HideFallbackToast()
+        port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
+        HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide_toast", "{}", false, 80)
+    }
+
+    ; --- 独立通知服务运行状态自检与非阻塞唤醒 (127.0.0.1:15057) ---
+    static EnsureNotificationServerRunning() {
+        global PORT_Notification, APP_NotificationServerPy
+        port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
+
+        try {
+            http := ComObject("WinHttp.WinHttpRequest.5.1")
+            http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+            http.SetTimeouts(50, 50, 50, 80)
+            http.Send()
+            if (http.Status == 200)
+                return true
+        }
+
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < 3000))
+            return false
+
+        serverScript := IsSet(APP_NotificationServerPy) ? APP_NotificationServerPy : (A_ScriptDir "\Z-Modules\notification_server.py")
+        if !FileExist(serverScript)
+            return false
+
+        this.lastServerLaunchTick := A_TickCount
+        SplitPath(serverScript,, &workDir)
+        pywExe := this.ResolveValidPythonw(workDir)
+
+        try {
+            Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+        }
+        return true
+    }
+
+    static ResolveValidPythonw(workDir) {
+        candidates := [
+            workDir "\venv\Scripts\pythonw.exe",
+            A_ScriptDir "\venv\Scripts\pythonw.exe",
+            A_ScriptDir "\.venv\Scripts\pythonw.exe"
+        ]
+        for p in candidates {
+            if FileExist(p)
+                return p
+        }
+
+        Loop Files, EnvGet("LOCALAPPDATA") "\Programs\Python\Python*\pythonw.exe", "D" {
+            if FileExist(A_LoopFileFullPath)
+                return A_LoopFileFullPath
+        }
+        Loop Files, "C:\Python*\pythonw.exe", "D" {
+            if FileExist(A_LoopFileFullPath)
+                return A_LoopFileFullPath
+        }
+        Loop Files, EnvGet("ProgramFiles") "\Python*\pythonw.exe", "D" {
+            if FileExist(A_LoopFileFullPath)
+                return A_LoopFileFullPath
+        }
+        return "pythonw.exe"
+    }
+
+    static GetAhkExe() {
+        ahkExe := A_AhkPath
+        if !FileExist(ahkExe) || InStr(ahkExe, "AutoHotkeyUX.exe") {
+            candidates := [
+                "C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe",
+                "C:\Program Files\AutoHotkey\v2\AutoHotkey32.exe",
+                A_ProgramFiles "\AutoHotkey\v2\AutoHotkey64.exe",
+                A_ProgramFiles "\AutoHotkey\v2\AutoHotkey32.exe"
+            ]
+            for p in candidates {
+                if FileExist(p)
+                    return p
+            }
+        }
+        return ahkExe
+    }
+
+    static ShowReloadSuccessGui() {
+        this.ShowTip("脚本已重载", 1400)
+    }
+
+    static ShowReloadFailedGui(msg) {
+        this.ShowTip("语法错误，重载已取消`n" . msg, 3200)
+    }
+}
+
+; 保持向下兼容的全局包装别名
+SafeGetClipboard(maxAttempts := 6, delayMs := 35) => SysUtils.SafeGetClipboard(maxAttempts, delayMs)
+SafeSetClipboard(val, maxAttempts := 6, delayMs := 35) => SysUtils.SafeSetClipboard(val, maxAttempts, delayMs)
+SafeGetClipboardAll(maxAttempts := 8, delayMs := 35) => SysUtils.SafeGetClipboardAll(maxAttempts, delayMs)
+UriEncode(str) => SysUtils.UriEncode(str)
+BringToTop(hwnd) => SysUtils.BringToTop(hwnd)
+SwitchInputMethod(playSound := false) => SysUtils.SwitchInputMethod(playSound)
+SmartRun(Path) => SysUtils.SmartRun(Path)
+ShowTip(text, duration := 1500, options := "") => SysUtils.ShowTip(text, duration, options)
+GetAhkExe() => SysUtils.GetAhkExe()
+GetMonitorDpi(mX, mY) => SysUtils.GetMonitorDpi(mX, mY)
+CalcSafeAnchor() => SysUtils.CalcSafeAnchor()
+ShowLoading(msg := "处理中...", options := "") => SysUtils.ShowLoading(msg, options)
+HideLoading() => SysUtils.HideLoading()
+ShowReloadSuccessGui() => SysUtils.ShowReloadSuccessGui()
+ShowReloadFailedGui(msg) => SysUtils.ShowReloadFailedGui(msg)
+EnsureNotificationServerRunning() => SysUtils.EnsureNotificationServerRunning()
+````
+
+---
+
+### 11. `Z-Lib\WindowCycle.ahk`
+
+* **文件名**：`WindowCycle.ahk`
+* **相对路径**：`Z-Lib\WindowCycle.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\WindowCycle.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：781 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Lib\WindowCycle.ahk
+; 说明: 多显示器感知、屏幕窗口焦点历史循环轮换游标引擎与窗口手势工具
+; ==============================================================================
+
+class WindowCycle {
+    ; 按 HMONITOR 记录由 desktop.png 最小化的窗口，兜底跨屏最大化窗口 rcNormalPosition 偏移场景
+    static lastDesktopMinimized := Map()
+
+    ; --- 当前显示器内窗口焦点历史循环轮换 ---
+    static Cycle() {
+        global g_CycleWinList, g_CycleIndex, g_CycleLastTick, g_CycleMonitor
+
+        curMon := this.GetCurrentMouseMonitor()
+        now := A_TickCount
+
+        if (now - g_CycleLastTick < 1500 && g_CycleMonitor == curMon && g_CycleWinList.Length > 0) {
+            validList := []
+            for h in g_CycleWinList {
+                if WinExist("ahk_id " . h)
+                    validList.Push(h)
+            }
+            g_CycleWinList := validList
+
+            if (g_CycleWinList.Length > 0) {
+                g_CycleIndex++
+                if (g_CycleIndex > g_CycleWinList.Length)
+                    g_CycleIndex := 1
+
+                targetHwnd := g_CycleWinList[g_CycleIndex]
+                SysUtils.BringToTop(targetHwnd)
+                g_CycleLastTick := A_TickCount
+                SetTimer(() => WindowCycle.ResetState(), -1500)
+                return
+            }
+        }
+
+        candidates := this.GetCandidateWindowsForMonitor(curMon)
+        if (candidates.Length == 0)
+            return
+
+        g_CycleWinList  := candidates
+        g_CycleMonitor  := curMon
+        
+        actHwnd := WinActive("A")
+        if (actHwnd && candidates.Length > 1 && candidates[1] == actHwnd) {
+            g_CycleIndex := 2
+        } else {
+            g_CycleIndex := 1
+        }
+
+        targetHwnd := g_CycleWinList[g_CycleIndex]
+        SysUtils.BringToTop(targetHwnd)
+        g_CycleLastTick := A_TickCount
+        SetTimer(() => WindowCycle.ResetState(), -1500)
+    }
+
+    static ResetState() {
+        global g_CycleWinList, g_CycleIndex, g_CycleLastTick, g_CycleMonitor
+        g_CycleWinList  := []
+        g_CycleIndex    := 0
+        g_CycleLastTick := 0
+        g_CycleMonitor  := 0
+    }
+
+    static GetCurrentMouseMonitor() {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        Loop MonitorGetCount() {
+            MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
+            if (mX >= wL && mX < wR && mY >= wT && mY < wB)
+                return A_Index
+        }
+        return MonitorGetPrimary()
+    }
+
+    static GetCandidateWindowsForMonitor(targetMon) {
+        candidates := []
+        for hwnd in WinGetList() {
+            if !WinExist("ahk_id " . hwnd)
+                continue
+
+            class := WinGetClass("ahk_id " . hwnd)
+            if (class == "Progman" || class == "WorkerW" || class == "Shell_TrayWnd" 
+             || class == "Shell_SecondaryTrayWnd" || class == "Windows.UI.Core.CoreWindow"
+             || InStr(class, "Popup") || class == "XamlExplorerHostIslandWindow")
+                continue
+
+            title := WinGetTitle("ahk_id " . hwnd)
+            if (title == "")
+                continue
+
+            exStyle := WinGetExStyle("ahk_id " . hwnd)
+            if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+                continue
+
+            owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+            if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
+                continue
+
+            if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+                continue
+
+            cloaked := 0
+            DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+            if (cloaked != 0)
+                continue
+
+            if !this.IsWindowOnMonitor(hwnd, targetMon)
+                continue
+
+            candidates.Push(hwnd)
+        }
+        return candidates
+    }
+
+    static IsWindowOnMonitor(hwnd, monIdx) {
+        if !WinExist("ahk_id " . hwnd)
+            return false
+
+        MonitorGet(monIdx, &mL, &mT, &mR, &mB)
+
+        if (WinGetMinMax("ahk_id " . hwnd) != -1) {
+            try {
+                WinGetPos(&wX, &wY, &wW, &wH, "ahk_id " . hwnd)
+                midX := wX + (wW // 2)
+                midY := wY + (wH // 2)
+                return (midX >= mL && midX < mR && midY >= mT && midY < mB)
+            }
+            return false
+        }
+
+        wp := Buffer(44, 0)
+        NumPut("UInt", 44, wp, 0)
+        if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
+            rcL := NumGet(wp, 28, "Int")
+            rcT := NumGet(wp, 32, "Int")
+            rcR := NumGet(wp, 36, "Int")
+            rcB := NumGet(wp, 40, "Int")
+            midX := (rcL + rcR) // 2
+            midY := (rcT + rcB) // 2
+            return (midX >= mL && midX < mR && midY >= mT && midY < mB)
+        }
+        return false
+    }
+
+    ; --- 通过 Win32 API 精准获取窗口所属 HMONITOR (兼容最小化窗口的 rcNormalPosition) ---
+    static GetWindowMonitorHandle(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return 0
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return 0
+
+        if (minMax == -1) {
+            wp := Buffer(44, 0)
+            NumPut("UInt", 44, wp, 0)
+            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
+                rcL := NumGet(wp, 28, "Int")
+                rcT := NumGet(wp, 32, "Int")
+                rcR := NumGet(wp, 36, "Int")
+                rcB := NumGet(wp, 40, "Int")
+
+                if ((rcR - rcL) <= 60 || (rcB - rcT) <= 60)
+                    return 0
+
+                return DllCall("User32\MonitorFromRect", "Ptr", wp.Ptr + 28, "UInt", 2, "Ptr")
+            }
+            return 0
+        }
+
+        ww := 0, wh := 0
+        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+        if (ww <= 60 || wh <= 60)
+            return 0
+
+        return DllCall("User32\MonitorFromWindow", "Ptr", hwnd, "UInt", 2, "Ptr")
+    }
+
+    ; --- 校验是否为可操作的普通可见应用窗口 ---
+    static IsValidNormalWindow(hwnd, myPID := 0) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        if (!myPID)
+            myPID := ProcessExist()
+
+        try {
+            if (WinGetPID("ahk_id " . hwnd) == myPID)
+                return false
+        } catch {
+            return false
+        }
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            return false
+
+        cloaked := 0
+        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+        if (cloaked != 0)
+            return false
+
+        cls := ""
+        try cls := WinGetClass("ahk_id " . hwnd)
+        static ignoreClasses := Map(
+            "Progman", true,
+            "WorkerW", true,
+            "Shell_TrayWnd", true,
+            "Shell_SecondaryTrayWnd", true,
+            "Windows.UI.Core.CoreWindow", true,
+            "Shell_InputSwitchTopLevelWindow", true,
+            "TC6ZYfhyypX7QR23UTd7KNcEo9njw6N8K6d", true,
+            "XamlExplorerHostIslandWindow", true,
+            "MultitaskingViewFrame", true,
+            "ForegroundStaging", true,
+            "NotifyIconOverflowWindow", true,
+            "TaskListThumbnailWnd", true
+        )
+        if (cls == "" || ignoreClasses.Has(cls) || InStr(cls, "Tray"))
+            return false
+
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            return false
+
+        return true
+    }
+
+    ; --- 解析屏幕坐标下方真正的顶层目标窗口 (兼容浮窗刚隐藏瞬间的 Z 序穿透) ---
+    static ResolveTargetWindowAtPoint(mX, mY, rawHwnd := 0) {
+        myPID := ProcessExist()
+
+        if (rawHwnd && WinExist("ahk_id " . rawHwnd)) {
+            rootHwnd := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
+            candHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : rawHwnd
+            if (this.IsValidNormalWindow(candHwnd, myPID))
+                return candHwnd
+
+            candPid := 0
+            try candPid := WinGetPID("ahk_id " . candHwnd)
+            if (candPid != myPID)
+                return 0
+        }
+
+        for hwnd in WinGetList() {
+            if !this.IsValidNormalWindow(hwnd, myPID)
+                continue
+            if (WinGetMinMax("ahk_id " . hwnd) == -1)
+                continue
+            try {
+                WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+                if (mX >= wx && mX < wx + ww && mY >= wy && mY < wy + wh)
+                    return hwnd
+            }
+        }
+        return 0
+    }
+
+    ; --- 悬浮图标左键 (maximize.png) / 方向上键+左键：最大化鼠标所在的窗口；若已最大化则恢复正常大小 ---
+    static MaximizeWindowUnderMouse(useFallbackActive := false) {
+        global g_LastActiveTargetWin
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        targetHwnd := this.ResolveTargetWindowAtPoint(mX, mY, rawHwnd)
+
+        if (!targetHwnd && useFallbackActive && IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
+            curMon := this.GetCurrentMouseMonitor()
+            if (this.IsValidNormalWindow(g_LastActiveTargetWin)
+             && WinGetMinMax("ahk_id " . g_LastActiveTargetWin) != -1
+             && this.IsWindowOnMonitor(g_LastActiveTargetWin, curMon)) {
+                targetHwnd := g_LastActiveTargetWin
+            }
+        }
+
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd)) {
+            SysUtils.ShowTip("ℹ 当前鼠标位置无可用窗口", 1200)
+            return
+        }
+
+        try {
+            minMax := WinGetMinMax("ahk_id " . targetHwnd)
+            if (minMax == -1) {
+                WinRestore("ahk_id " . targetHwnd)
+                minMax := 0
+            }
+
+            SysUtils.BringToTop(targetHwnd)
+
+            if (minMax == 1) {
+                WinRestore("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) == 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 9) ; SW_RESTORE 兜底
+                }
+                SysUtils.BringToTop(targetHwnd)
+                SysUtils.ShowTip("🔄 已恢复当前窗口至正常大小", 1200)
+            } else {
+                WinMaximize("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) != 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+                }
+                SysUtils.BringToTop(targetHwnd)
+                SysUtils.ShowTip("⬜ 已最大化当前窗口", 1200)
+            }
+        } catch {
+            SysUtils.ShowTip("❌ 窗口最大化/恢复失败", 1200)
+        }
+    }
+
+    ; --- 悬浮图标 (desktop.png)：若当前屏幕有可见窗口则全部最小化；若已全部最小化则全部恢复原状 ---
+    static MinimizeAllOnMouseMonitor() {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        ; 使用 Win32 原生 HMONITOR 句柄精准锁定鼠标所在显示器 (MONITOR_DEFAULTTONEAREST = 2)
+        pt := ((mY & 0xFFFFFFFF) << 32) | (mX & 0xFFFFFFFF)
+        targetMonHandle := DllCall("User32\MonitorFromPoint", "Int64", pt, "UInt", 2, "Ptr")
+        if !targetMonHandle
+            return
+
+        myPID := ProcessExist()
+        visibleWins   := []
+        minimizedWins := []
+        seenMinMap    := Map()
+
+        for hwnd in WinGetList() {
+            if !this.IsValidNormalWindow(hwnd, myPID)
+                continue
+
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . hwnd)
+            catch
+                continue
+
+            title := ""
+            try title := WinGetTitle("ahk_id " . hwnd)
+            if (title == "")
+                continue
+
+            ; 跳过隶属于可见主窗口的子对话框 (主窗口最小化/恢复时会自动跟随)
+            owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+            if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
+                continue
+
+            winMonHandle := this.GetWindowMonitorHandle(hwnd)
+            if (winMonHandle != targetMonHandle)
+                continue
+
+            if (minMax == -1) {
+                minimizedWins.Push(hwnd)
+                seenMinMap[hwnd] := true
+            } else {
+                visibleWins.Push(hwnd)
+            }
+        }
+
+        ; 分支 A：鼠标所在屏幕仍有可见窗口 -> 将当前屏幕所有可见窗口最小化
+        if (visibleWins.Length > 0) {
+            minimizedCount := 0
+            newlyMinimized := []
+            newlyMinSet    := Map()
+
+            for hwnd in visibleWins {
+                try {
+                    WinMinimize("ahk_id " . hwnd)
+                    if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) != -1) {
+                        DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 6) ; SW_MINIMIZE 兜底
+                    }
+                    if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) == -1) {
+                        minimizedCount++
+                        newlyMinimized.Push(hwnd)
+                        newlyMinSet[hwnd] := true
+                    }
+                }
+            }
+
+            if (minimizedCount > 0) {
+                ; 从其它显示器缓存中剔除本次在当前屏最小化的窗口，避免跨屏重复恢复
+                for monKey, prevList in this.lastDesktopMinimized {
+                    if (monKey == targetMonHandle)
+                        continue
+                    filtered := []
+                    for h in prevList {
+                        if !newlyMinSet.Has(h)
+                            filtered.Push(h)
+                    }
+                    this.lastDesktopMinimized[monKey] := filtered
+                }
+                this.lastDesktopMinimized[targetMonHandle] := newlyMinimized
+                SysUtils.ShowTip("🖥️ 已最小化当前屏幕的 " . minimizedCount . " 个窗口", 1500)
+                return
+            }
+        }
+
+        ; 分支 B：鼠标所在屏幕所有窗口均已最小化 -> 合并本屏缓存并按逆 Z 序全部恢复原状
+        if (this.lastDesktopMinimized.Has(targetMonHandle)) {
+            for cachedHwnd in this.lastDesktopMinimized[targetMonHandle] {
+                if (seenMinMap.Has(cachedHwnd) || !WinExist("ahk_id " . cachedHwnd))
+                    continue
+                if !this.IsValidNormalWindow(cachedHwnd, myPID)
+                    continue
+                minMax := 0
+                try minMax := WinGetMinMax("ahk_id " . cachedHwnd)
+                if (minMax == -1) {
+                    minimizedWins.Push(cachedHwnd)
+                    seenMinMap[cachedHwnd] := true
+                }
+            }
+        }
+
+        if (minimizedWins.Length > 0) {
+            restoredCount   := 0
+            topRestoredHwnd := 0
+
+            ; 逆序恢复 (从最底层到最顶层)，还原窗口原本的层叠先后顺序
+            idx := minimizedWins.Length
+            while (idx >= 1) {
+                hwnd := minimizedWins[idx]
+                idx--
+                if !WinExist("ahk_id " . hwnd)
+                    continue
+                try {
+                    WinRestore("ahk_id " . hwnd)
+                    if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) == -1) {
+                        DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 9) ; SW_RESTORE 兜底
+                    }
+                    if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) != -1) {
+                        restoredCount++
+                        topRestoredHwnd := hwnd
+                    }
+                }
+            }
+
+            if this.lastDesktopMinimized.Has(targetMonHandle) {
+                this.lastDesktopMinimized.Delete(targetMonHandle)
+            }
+
+            if (topRestoredHwnd && WinExist("ahk_id " . topRestoredHwnd)) {
+                SysUtils.BringToTop(topRestoredHwnd)
+            }
+
+            if (restoredCount > 0) {
+                SysUtils.ShowTip("🔄 已恢复当前屏幕的 " . restoredCount . " 个窗口", 1500)
+                return
+            }
+        }
+
+        SysUtils.ShowTip("ℹ 当前屏幕没有可操作的窗口", 1200)
+    }
+
+    ; --- 唤醒并恢复所有最小化窗口 ---
+    static RestoreAllMinimized() {
+        restoredCount := 0
+        for hwnd in WinGetList() {
+            if (WinGetMinMax(hwnd) == -1) {
+                title   := WinGetTitle(hwnd)
+                class   := WinGetClass(hwnd)
+                exStyle := WinGetExStyle(hwnd)
+                
+                if (title == "" || class == "Progman" || class == "WorkerW")
+                    continue
+                    
+                if (exStyle & 0x00000080)
+                    continue
+
+                try {
+                    WinRestore(hwnd)
+                    restoredCount++
+                }
+            }
+        }
+        if (restoredCount > 0) {
+            SysUtils.ShowTip("🔄 成功唤醒了 " restoredCount " 个最小化窗口")
+        } else {
+            SysUtils.ShowTip("ℹ 当前没有需要恢复的最小化窗口")
+        }
+    }
+
+    ; --- 判断窗口是否为常规有窗口应用 (区别于无边框桌面栅栏/挂件/工具浮层/桌面附着层) ---
+    static IsStandardAppWindow(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        title   := ""
+        style   := 0
+        exStyle := 0
+        try {
+            title   := Trim(WinGetTitle("ahk_id " . hwnd))
+            style   := WinGetStyle("ahk_id " . hwnd)
+            exStyle := WinGetExStyle("ahk_id " . hwnd)
+        } catch {
+            return false
+        }
+
+        ; 1. 无标题窗口视为无窗口组件或后台浮层
+        if (title == "")
+            return false
+
+        ; 2. 子窗口 (WS_CHILD) 或无焦点浮层 (WS_EX_NOACTIVATE)
+        if ((style & 0x40000000) || (exStyle & 0x08000000))
+            return false
+
+        hasAppWindow := (exStyle & 0x00040000) != 0  ; WS_EX_APPWINDOW
+        isToolWindow := (exStyle & 0x00000080) != 0  ; WS_EX_TOOLWINDOW
+
+        ; 3. 工具窗口且未声明为任务栏应用窗口 (常见于桌面栅栏/桌面插件/托盘挂件)
+        if (isToolWindow && !hasAppWindow)
+            return false
+
+        ; 4. 检查父窗口/宿主窗口：附着于桌面 (Progman/WorkerW) 或隐藏宿主的非 APPWINDOW 浮窗
+        parentHwnd := DllCall("User32\GetParent", "Ptr", hwnd, "Ptr")
+        if (parentHwnd) {
+            pCls := ""
+            try pCls := WinGetClass("ahk_id " . parentHwnd)
+            if (pCls == "Progman" || pCls == "WorkerW")
+                return false
+        }
+
+        ownerHwnd := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr") ; GW_OWNER
+        if (ownerHwnd && !hasAppWindow) {
+            oCls := ""
+            try oCls := WinGetClass("ahk_id " . ownerHwnd)
+            if (oCls == "Progman" || oCls == "WorkerW" || !DllCall("User32\IsWindowVisible", "Ptr", ownerHwnd))
+                return false
+        }
+
+        ; 5. 常规应用窗口判定：带标准标题栏与系统菜单，或显式声明为任务栏应用窗口且具备控制按钮
+        hasCaption   := (style & 0x00C00000) == 0x00C00000  ; WS_CAPTION
+        hasSysMenu   := (style & 0x00080000) != 0           ; WS_SYSMENU
+        hasMinMaxBox := ((style & 0x00020000) != 0) || ((style & 0x00010000) != 0) ; WS_MINIMIZEBOX | WS_MAXIMIZEBOX
+
+        if (hasCaption && hasSysMenu)
+            return true
+        if (hasAppWindow && (hasSysMenu || hasMinMaxBox))
+            return true
+
+        return false
+    }
+
+    ; --- 检查窗口是否命中快捷关闭黑名单 ---
+    static IsWindowCloseBlacklisted(hwnd) {
+        global CFG_CloseWindowBlacklist
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+        if (!IsSet(CFG_CloseWindowBlacklist) || !IsObject(CFG_CloseWindowBlacklist))
+            return false
+
+        procName := ""
+        procPath := ""
+        title    := ""
+        cls      := ""
+        try procName := WinGetProcessName("ahk_id " . hwnd)
+        try procPath := WinGetProcessPath("ahk_id " . hwnd)
+        try title    := Trim(WinGetTitle("ahk_id " . hwnd))
+        try cls      := WinGetClass("ahk_id " . hwnd)
+
+        for rule in CFG_CloseWindowBlacklist {
+            if !IsObject(rule)
+                continue
+
+            matched := false
+            if (rule.HasOwnProp("processPattern") && rule.processPattern != "") {
+                if ((procName != "" && RegExMatch(procName, rule.processPattern))
+                 || (procPath != "" && RegExMatch(procPath, rule.processPattern))) {
+                    matched := true
+                }
+            }
+            if (!matched && rule.HasOwnProp("classPattern") && rule.classPattern != "") {
+                if (cls != "" && RegExMatch(cls, rule.classPattern))
+                    matched := true
+            }
+            if (!matched)
+                continue
+
+            ; 命中规则后，先检查显式允许关闭的标题白名单 (例如 PecoFence Settings)
+            if (rule.HasOwnProp("allowTitlePatterns") && IsObject(rule.allowTitlePatterns) && title != "") {
+                for allowPat in rule.allowTitlePatterns {
+                    if (allowPat != "" && RegExMatch(title, allowPat)) {
+                        exStyle := 0
+                        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+                        if !((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+                            return false
+                    }
+                }
+            }
+
+            mode := rule.HasOwnProp("mode") ? StrLower(String(rule.mode)) : "always"
+            if (mode == "always") {
+                return true
+            } else if (mode == "windowless_only") {
+                ; 仅拦截无标准窗口形态的组件，常规有窗口程序放行
+                return !this.IsStandardAppWindow(hwnd)
+            }
+        }
+        return false
+    }
+
+    ; --- 鼠标手势快捷关闭窗口 (支持 Menu+右键 / Win+右键 / Alt+右键 关闭固定悬浮面板) ---
+    static CloseWindowUnderMouse(useBlacklist := true) {
+        global CFG_CloseBlacklistShowTip
+        MouseGetPos(,, &hoverWin)
+        if !hoverWin
+            return
+
+        try {
+            rootHwnd := DllCall("User32\GetAncestor", "Ptr", hoverWin, "UInt", 2, "Ptr")
+            targetHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : hoverWin
+
+            ; 专属放行：固定悬浮图标面板 (RaymondPinnedCluster) 直接关闭取消固定
+            tTitle := ""
+            try tTitle := WinGetTitle("ahk_id " . targetHwnd)
+            if (tTitle == "RaymondPinnedCluster") {
+                WinClose("ahk_id " . targetHwnd)
+                return
+            }
+
+            ; 避免误关脚本自身窗口
+            if (WinGetPID("ahk_id " . targetHwnd) == ProcessExist())
+                return
+
+            ; 桌面与任务栏核心系统类保护 (同时校验原始句柄与顶层根句柄)
+            for checkHwnd in (targetHwnd == hoverWin ? [targetHwnd] : [hoverWin, targetHwnd]) {
+                cls := ""
+                try cls := WinGetClass("ahk_id " . checkHwnd)
+                if (cls == "Progman" || cls == "WorkerW" || cls == "Shell_TrayWnd"
+                 || cls == "Shell_SecondaryTrayWnd" || cls == "Windows.UI.Core.CoreWindow"
+                 || InStr(cls, "Tray") || cls == "XamlExplorerHostIslandWindow")
+                    return
+            }
+
+            ; 黑名单拦截检查 (禁止关闭 PecoFence 无窗口桌面组件等，常规窗口如 PecoFence Settings 放行)
+            if (useBlacklist && (this.IsWindowCloseBlacklisted(targetHwnd)
+             || (hoverWin != targetHwnd && this.IsWindowCloseBlacklisted(hoverWin)))) {
+                if (!IsSet(CFG_CloseBlacklistShowTip) || CFG_CloseBlacklistShowTip) {
+                    SysUtils.ShowTip("🛡️ 已拦截关闭黑名单组件", 1000)
+                }
+                return
+            }
+
+            WinClose("ahk_id " . targetHwnd)
+        } catch {
+            SysUtils.ShowTip("❌ 关闭窗口失败")
+        }
+    }
+
+    ; --- 鼠标手势 / 悬浮图标右键 (maximize.png) / 方向下键+左键：最小化鼠标所在的窗口 ---
+    static MinimizeWindowUnderMouse(useFallbackActive := false) {
+        global g_LastActiveTargetWin
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        targetHwnd := this.ResolveTargetWindowAtPoint(mX, mY, rawHwnd)
+
+        if (!targetHwnd && useFallbackActive && IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
+            curMon := this.GetCurrentMouseMonitor()
+            if (this.IsValidNormalWindow(g_LastActiveTargetWin)
+             && WinGetMinMax("ahk_id " . g_LastActiveTargetWin) != -1
+             && this.IsWindowOnMonitor(g_LastActiveTargetWin, curMon)) {
+                targetHwnd := g_LastActiveTargetWin
+            }
+        }
+
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd)) {
+            if (useFallbackActive)
+                SysUtils.ShowTip("ℹ 当前鼠标位置无可用窗口", 1200)
+            return
+        }
+
+        try {
+            minMax := WinGetMinMax("ahk_id " . targetHwnd)
+            if (minMax == -1) {
+                if (useFallbackActive)
+                    SysUtils.ShowTip("🔽 当前窗口已是最小化状态", 1200)
+                return
+            }
+
+            WinMinimize("ahk_id " . targetHwnd)
+            if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) != -1) {
+                DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 6) ; SW_MINIMIZE 兜底
+            }
+
+            if (useFallbackActive)
+                SysUtils.ShowTip("🔽 已最小化当前窗口", 1200)
+        } catch {
+            SysUtils.ShowTip("❌ 最小化窗口失败", 1200)
+        }
+    }
+
+    ; --- 鼠标手势快捷最大化 / 还原窗口 (未激活后台窗口同步置顶激活) ---
+    static ToggleMaximizeUnderMouse() {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        targetHwnd := this.ResolveTargetWindowAtPoint(mX, mY, rawHwnd)
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        try {
+            minMax := WinGetMinMax("ahk_id " . targetHwnd)
+            if (minMax == -1) {
+                WinRestore("ahk_id " . targetHwnd)
+                minMax := 0
+            }
+
+            ; 先将后台未激活窗口前置并激活，防止仅在原 Z 序层级最大化导致仍被其他窗口遮挡
+            SysUtils.BringToTop(targetHwnd)
+
+            if (minMax == 1) {
+                WinRestore("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) == 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 9) ; SW_RESTORE 兜底
+                }
+            } else {
+                WinMaximize("ahk_id " . targetHwnd)
+                if (WinExist("ahk_id " . targetHwnd) && WinGetMinMax("ahk_id " . targetHwnd) != 1) {
+                    DllCall("User32\ShowWindow", "Ptr", targetHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+                }
+            }
+
+            ; 再次确认窗口处于 Z 序最顶端与前台激活状态
+            SysUtils.BringToTop(targetHwnd)
+        } catch {
+            SysUtils.ShowTip("❌ 窗口操作失败")
+        }
+    }
+}
+
+; ==============================================================================
+;           【鼠标手势与窗口轮换原生热键映射】
+; ==============================================================================
+
+!RButton::
+#RButton::WindowCycle.CloseWindowUnderMouse()
+
++RButton::WindowCycle.MinimizeWindowUnderMouse()
+
++LButton::WindowCycle.ToggleMaximizeUnderMouse()
+
+; #LButton 已迁移至 Z-Modules\Hotkeys.ahk ($#LButton::HandleWinLButton)，实现与 Menu+左键一致的槽位窗口切换与长按窗口列表
+#`::WindowCycle.Cycle()
+
+#j::WindowCycle.RestoreAllMinimized()
+
+; 全局别名与悬浮图标触发入口
+CycleMonitorWindows(*) => WindowCycle.Cycle()
+ResetCycleState()      => WindowCycle.ResetState()
+
+TriggerMaximizeWindow(*) {
+    RadialCluster.HideAll()
+    Sleep(30)
+    WindowCycle.MaximizeWindowUnderMouse(true)
+}
+
+TriggerMinimizeWindow(*) {
+    RadialCluster.HideAll()
+    Sleep(30)
+    WindowCycle.MinimizeWindowUnderMouse(true)
+}
+
+TriggerMinimizeMonitorAll(*) {
+    RadialCluster.HideAll()
+    Sleep(25)
+    WindowCycle.MinimizeAllOnMouseMonitor()
+}
+````
+
+---
+
+### 12. `Z-Modules\CalcPlot3DSearch.ahk`
+
+* **文件名**：`CalcPlot3DSearch.ahk`
+* **相对路径**：`Z-Modules\CalcPlot3DSearch.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\CalcPlot3DSearch.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：263 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\CalcPlot3DSearch.ahk
+; 说明: CalcPlot3D 3D 数学绘图独立普通窗口调度模块
+;       始终新建独立普通 Chrome 窗口 -> 句柄差集锁定新窗口 -> gi 聚焦输入框 -> 全选 -> 粘贴 -> Enter 回车
+; ==============================================================================
+
+class CalcPlot3DSearch {
+    static isBusy := false
+
+    ; --- 提取剪贴板数学表达式文本 (兼容多行表达式收敛与图像拦截) ---
+    static ExtractMathExpression(&isImageOnly := false) {
+        global g_LastCopiedText
+        isImageOnly := false
+
+        rawClip := SysUtils.SafeGetClipboard()
+        trimmed := Trim(rawClip, " `t`r`n")
+
+        if (trimmed == "") {
+            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+                isImageOnly := true
+                return ""
+            }
+            trimmed := Trim(g_LastCopiedText, " `t`r`n")
+        }
+
+        if (trimmed == "")
+            return ""
+
+        ; 将多行表达式收敛为单行（CalcPlot3D 函数输入框为单行 <input>）
+        expr := RegExReplace(trimmed, "[\r\n\t]+", " ")
+        expr := RegExReplace(expr, "\s{2,}", " ")
+        return Trim(expr, " ")
+    }
+
+    ; --- 解析 Chrome 可执行文件路径 ---
+    static ResolveChromeExe() {
+        global PATH_Chrome
+        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+            return PATH_Chrome
+
+        candidates := [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ]
+        for p in candidates {
+            if (p != "" && FileExist(p))
+                return p
+        }
+        return "chrome.exe"
+    }
+
+    ; --- 采集当前所有 Chrome 顶层窗口句柄集合 (用于启动后差集捕获新窗口) ---
+    static GetAllChromeTopWindows() {
+        winMap := Map()
+        for hwnd in WinGetList("ahk_exe chrome.exe") {
+            if !WinExist("ahk_id " . hwnd)
+                continue
+            cls := ""
+            try cls := WinGetClass("ahk_id " . hwnd)
+            if (cls == "Chrome_WidgetWin_1") {
+                winMap[hwnd] := true
+            }
+        }
+        return winMap
+    }
+
+    ; --- 校验是否为合法的新建独立普通浏览器窗口 (排除子弹窗/工具浮窗/已存在PWA) ---
+    static IsValidNewBrowserWindow(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        proc := ""
+        cls  := ""
+        try {
+            proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+            cls  := WinGetClass("ahk_id " . hwnd)
+        } catch {
+            return false
+        }
+
+        if (proc != "chrome.exe" || cls != "Chrome_WidgetWin_1")
+            return false
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            return false
+
+        ; 排除附属子弹窗/扩展浮窗
+        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+        if (owner != 0)
+            return false
+
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            return false
+
+        ww := 0, wh := 0
+        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+        if (ww < 200 || wh < 150)
+            return false
+
+        return true
+    }
+
+    ; --- 轮询等待并返回刚创建的全新 Chrome 窗口句柄 ---
+    static WaitForNewChromeWindow(existingHwnds, timeoutMs := 8000) {
+        startTick := A_TickCount
+        while (A_TickCount - startTick < timeoutMs) {
+            for hwnd in WinGetList("ahk_exe chrome.exe") {
+                if existingHwnds.Has(hwnd)
+                    continue
+                if this.IsValidNewBrowserWindow(hwnd) {
+                    return hwnd
+                }
+            }
+            Sleep(50)
+        }
+        return 0
+    }
+
+    ; --- 等待新窗口完成目标网页导航与标题提交 ---
+    static WaitForPageLoaded(hwnd, timeoutMs := 8000) {
+        startTick := A_TickCount
+        while (A_TickCount - startTick < timeoutMs) {
+            if !WinExist("ahk_id " . hwnd)
+                return false
+
+            title := ""
+            try title := Trim(WinGetTitle("ahk_id " . hwnd))
+
+            ; 排除空白新标签页过渡状态，确认已开始/完成加载目标网页
+            if (title != ""
+             && !RegExMatch(title, "i)^(New Tab|新标签页|Untitled|无标题|about:blank)(\s*-\s*Google Chrome)?$")) {
+                if (InStr(title, "CalcPlot3D") || InStr(title, "LibreTexts") || InStr(title, "c3d.libretexts.org")) {
+                    return true
+                }
+                ; 若标题已更新为具体网页标题且已过 600ms，亦视为页面已提交
+                if (A_TickCount - startTick >= 600) {
+                    return true
+                }
+            }
+            Sleep(80)
+        }
+        return WinExist("ahk_id " . hwnd) ? true : false
+    }
+
+    ; --- 在确认激活的目标新窗口中执行 gi -> Ctrl+A -> Ctrl+V -> Enter ---
+    static FocusInputAndPaste(targetHwnd, exprText) {
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        SysUtils.BringToTop(targetHwnd)
+        WinWaitActive("ahk_id " . targetHwnd, , 2.0)
+
+        ; 严格门控：确保当前前台焦点窗口就是刚打开的新普通网页窗口，绝不误传给其它窗口
+        if (WinActive("A") != targetHwnd) {
+            SysUtils.ShowTip("⚠️ 未能聚焦到新建的 CalcPlot3D 窗口，已取消输入", 1800)
+            return
+        }
+
+        rawClip := SysUtils.SafeGetClipboard()
+        needRestoreClip := false
+        oldClip := ""
+
+        if (rawClip !== exprText) {
+            oldClip := SysUtils.SafeGetClipboardAll()
+            ClipboardWatcher.SuppressAutoImage(1500)
+            if SysUtils.SafeSetClipboard(exprText) {
+                needRestoreClip := true
+            }
+        }
+
+        try {
+            ; 1. 彻底释放粘滞修饰键，防止 g / i 变成组合快捷键
+            SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+            Sleep(35)
+
+            ; 2. 触发 Vimium 快捷键 gi 聚焦页面首个输入框
+            SendEvent("g")
+            Sleep(65)
+            SendEvent("i")
+            Sleep(130)
+
+            ; 3. 全选输入框已有内容 (Ctrl+A) -> 粘贴剪贴板文本 (Ctrl+V) -> 回车确认 ({Enter})
+            SendEvent("^a")
+            Sleep(50)
+            SendEvent("^v")
+            Sleep(70)
+            SendEvent("{Enter}")
+            Sleep(50)
+
+            preview := (StrLen(exprText) > 28) ? (SubStr(exprText, 1, 28) . "…") : exprText
+            SysUtils.ShowTip("📐 已填入并绘制：" . preview, 1500)
+        } finally {
+            if (needRestoreClip && IsObject(oldClip)) {
+                ClipboardWatcher.SuppressAutoImage(1500)
+                SysUtils.SafeSetClipboard(oldClip)
+            }
+        }
+    }
+
+    ; --- 主调度入口：始终使用新的独立普通网页窗口打开并自动填入剪贴板文本 ---
+    static Execute(*) {
+        global URL_CalcPlot3D
+        RadialCluster.HideAll()
+
+        if (this.isBusy)
+            return
+
+        isImageOnly := false
+        exprText := this.ExtractMathExpression(&isImageOnly)
+        if (exprText == "") {
+            SysUtils.ShowTip(isImageOnly ? "⚠️ 当前剪贴板为图片，无可用数学表达式文本" : "⚠️ 剪贴板中无有效文本", 1500)
+            return
+        }
+
+        this.isBusy := true
+        try {
+            targetUrl := (IsSet(URL_CalcPlot3D) && URL_CalcPlot3D != "")
+                ? URL_CalcPlot3D
+                : "https://c3d.libretexts.org/CalcPlot3D/index.html"
+
+            chromeExe := this.ResolveChromeExe()
+
+            ; 1. 启动前记录现有全部 Chrome 顶层句柄，杜绝与 Gemini PWA 等已有窗口混淆
+            existingHwnds := this.GetAllChromeTopWindows()
+
+            ; 2. 强制以新的独立普通浏览器窗口打开目标网址 (--new-window，不加 --app)
+            try {
+                Run('"' . chromeExe . '" --new-window "' . targetUrl . '"')
+            } catch as err {
+                SysUtils.ShowTip("❌ 启动 Chrome 打开 CalcPlot3D 失败：" . err.Message, 2200)
+                return
+            }
+
+            ; 3. 捕获新增的独立普通浏览器窗口句柄
+            newHwnd := this.WaitForNewChromeWindow(existingHwnds, 8000)
+            if (!newHwnd) {
+                SysUtils.ShowTip("⚠️ 等待新建 CalcPlot3D 窗口超时", 1800)
+                return
+            }
+
+            ; 4. 等待网页加载提交并留出前端渲染与 Vimium 注入时间
+            this.WaitForPageLoaded(newHwnd, 8000)
+            Sleep(1200)
+
+            ; 5. 聚焦新窗口并执行 gi + 全选 + 粘贴 + Enter
+            this.FocusInputAndPaste(newHwnd, exprText)
+        } finally {
+            this.isBusy := false
+        }
+    }
+}
+
+; ==============================================================================
+;           【全局悬浮图标回调入口】
+; ==============================================================================
+TriggerCalcPlot3DSearch(*)    => CalcPlot3DSearch.Execute()
+TriggerCalcPlot3DNewWindow(*) => CalcPlot3DSearch.Execute()
+````
+
+---
+
+### 13. `Z-Modules\ClipboardWatcher.ahk`
+
+* **文件名**：`ClipboardWatcher.ahk`
+* **相对路径**：`Z-Modules\ClipboardWatcher.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ClipboardWatcher.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：462 行
+
+````autohotkey
+﻿#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\ClipboardWatcher.ahk
+; 说明: 剪贴板变化监听引擎与鼠标划词拖拽智能几何感知 (防重入互斥与侧键/方向键/Esc隔离版)
+; ==============================================================================
+
+class ClipboardWatcher {
+    static suppressAutoImageUntil := 0
+    static isCopying              := false
+    static copyLockTick           := 0
+
+    ; --- 剪贴板读写原子互斥锁（带 1000ms 自动超时自愈，防止中断重入清空剪贴板） ---
+    static AcquireCopyLock() {
+        if (this.isCopying && (A_TickCount - this.copyLockTick < 1000))
+            return false
+        this.isCopying    := true
+        this.copyLockTick := A_TickCount
+        return true
+    }
+
+    static ReleaseCopyLock() {
+        this.isCopying    := false
+        this.copyLockTick := 0
+    }
+
+    ; --- 判断当前是否处于侧键/Esc/方向键/修饰键组合状态（避免划词监听器抢占或注入 ^c） ---
+    static IsComboModifierHeld() {
+        return GetKeyState("AppsKey", "P")
+            || GetKeyState("Home", "P")
+            || GetKeyState("Esc", "P")
+            || GetKeyState("Left", "P")
+            || GetKeyState("Right", "P")
+            || GetKeyState("Up", "P")
+            || GetKeyState("Down", "P")
+            || GetKeyState("Shift", "P")
+            || GetKeyState("Ctrl", "P")
+            || GetKeyState("Alt", "P")
+            || GetKeyState("LWin", "P")
+            || GetKeyState("RWin", "P")
+            || GetKeyState("F2", "P")
+            || GetKeyState("``", "P")
+    }
+
+    ; --- 抑制被动剪贴板图片嗅探（防止主动操作或回写旧剪贴板时误触局部模式） ---
+    static SuppressAutoImage(durationMs := 1000) {
+        global g_IsManualShowing
+        g_IsManualShowing := true
+        targetTick := A_TickCount + durationMs
+        if (targetTick > this.suppressAutoImageUntil) {
+            this.suppressAutoImageUntil := targetTick
+        }
+        SetTimer(() => ClipboardWatcher.CheckClearManualShowing(), -durationMs)
+    }
+
+    static CheckClearManualShowing() {
+        global g_IsManualShowing
+        if (A_TickCount >= this.suppressAutoImageUntil) {
+            g_IsManualShowing := false
+        }
+    }
+
+    static IsAutoImageSuppressed() {
+        global g_IsManualShowing
+        return g_IsManualShowing || (A_TickCount < this.suppressAutoImageUntil)
+    }
+
+    ; --- 检测剪贴板中是否包含图片或本地文件 (CF_BITMAP/CF_DIB/CF_DIBV5 或 CF_HDROP) ---
+    static DetectClipboardMedia(&isPureFile := false) {
+        isPureFile := false
+
+        ; 1. 检测位图图像格式 (CF_BITMAP: 2, CF_DIB: 8, CF_DIBV5: 17)
+        if (DllCall("IsClipboardFormatAvailable", "UInt", 2) 
+         || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
+         || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+            return true
+        }
+
+        ; 2. 检测本地复制的文件列表 (CF_HDROP: 15)
+        if (DllCall("IsClipboardFormatAvailable", "UInt", 15)) {
+            clipPaths := SysUtils.SafeGetClipboard()
+            if (clipPaths != "") {
+                hasValidFile := false
+                hasImageExt  := false
+                Loop Parse, clipPaths, "`n", "`r" {
+                    cleanPath := Trim(A_LoopField, ' "`t')
+                    if (cleanPath != "" && FileExist(cleanPath)) {
+                        hasValidFile := true
+                        if RegExMatch(cleanPath, "i)\.(png|jpg|jpeg|webp|bmp|gif|jfif|ico|svg)$") {
+                            hasImageExt := true
+                        }
+                    }
+                }
+                if (hasValidFile) {
+                    isPureFile := !hasImageExt
+                    return true
+                }
+            }
+        }
+
+        return false
+    }
+
+    ; --- 剪贴板格式变动总入口（仅被动变动才会触发局部图片模式） ---
+    static OnClipboardChanged(DataType) {
+        global g_ClipLastChangeTime, g_IsScriptPaused
+        if (this.IsAutoImageSuppressed() || g_IsScriptPaused || A_IsSuspended || A_IsPaused)
+            return
+
+        g_ClipLastChangeTime := A_TickCount
+        if (DataType != 0) {
+            SetTimer(() => ClipboardWatcher.CheckClipboardForImage(), -150)
+        }
+    }
+
+    ; --- 剪贴板被动嗅探：区分新图片/本地文件与纯文本 ---
+    static CheckClipboardForImage() {
+        global g_LastImageCopyTime, g_SavedImageClip, g_LastCopiedText
+        global g_IsImageReady, g_IsTextReady, g_IsScriptPaused
+
+        if (this.IsAutoImageSuppressed() || g_IsScriptPaused || A_IsSuspended || A_IsPaused)
+            return
+        
+        isPureFile := false
+        if (this.DetectClipboardMedia(&isPureFile)) {
+            g_LastImageCopyTime := A_TickCount
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
+            g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
+            g_IsImageReady      := true
+            g_IsTextReady       := (g_LastCopiedText != "")
+            
+            ; 仅在剪贴板被动出现新图片/本地文件时唤醒局部模式 (读取 CFG_RadialBriefDisplayMs)
+            briefDur := RadialCluster.GetBriefDisplayDuration()
+            RadialCluster.ShowImageMode(briefDur, briefDur, briefDur, isPureFile, false)
+        } else if (Trim(SysUtils.SafeGetClipboard(), " `t`r`n") != "") {
+            g_IsImageReady      := false
+            g_LastImageCopyTime := 0
+            g_IsTextReady       := true
+        } else if (SysUtils.SafeGetClipboard() == "") {
+            g_IsImageReady      := false
+            g_IsTextReady       := false
+            g_LastImageCopyTime := 0
+            RadialCluster.HideAll()
+        }
+    }
+
+    ; --- 托盘左键点击专用：同步剪贴板媒体/文本状态并始终展示完整面板 ---
+    static ShowFromTray() {
+        global g_LastCopiedText, g_IsTextReady, g_IsImageReady, g_SavedImageClip, g_LastImageCopyTime
+        global g_PriorClipboardAll, g_PriorClipboardText, g_LastActiveTargetWin
+
+        this.SuppressAutoImage(1000)
+
+        g_LastActiveTargetWin := WinExist("A")
+        g_PriorClipboardText  := SysUtils.SafeGetClipboard()
+        g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+
+        ; 1. 同步剪贴板中的图片或本地文件状态（供完整面板中的 Gemini/Lens/贴图直接使用）
+        isPureFile := false
+        if (this.DetectClipboardMedia(&isPureFile)) {
+            g_LastImageCopyTime := A_TickCount
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
+            g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
+            g_IsImageReady      := true
+            g_IsTextReady       := (g_LastCopiedText != "")
+        } else {
+            ; 2. 同步文本格式状态
+            clipContent := SysUtils.SafeGetClipboard()
+            trimmedText := Trim(clipContent, " `t`r`n")
+            if (trimmedText != "") {
+                g_LastCopiedText := trimmedText
+                g_IsTextReady    := true
+                g_IsImageReady   := false
+            } else {
+                g_LastCopiedText := ""
+                g_IsTextReady    := false
+                g_IsImageReady   := false
+            }
+        }
+
+        ; 3. 主动呼出一律展示全部图标 (读取 Settings.ahk 中的 CFG_RadialFullDisplayMs)
+        RadialCluster.ShowAll()
+    }
+
+    ; --- 还原旧剪贴板并同步状态标记（抑制被动局部弹窗） ---
+    static RestorePriorClipboard(oldClip) {
+        global g_IsImageReady, g_IsTextReady, g_SavedImageClip, g_LastImageCopyTime, g_LastCopiedText
+        this.SuppressAutoImage(1000)
+        if !IsObject(oldClip)
+            return
+        SysUtils.SafeSetClipboard(oldClip)
+        isPureFile := false
+        if (this.DetectClipboardMedia(&isPureFile)) {
+            g_IsImageReady      := true
+            g_IsTextReady       := isPureFile
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
+            g_LastImageCopyTime := A_TickCount
+            g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
+        } else {
+            restoredTrimmed := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+            if (restoredTrimmed != "") {
+                g_LastCopiedText := restoredTrimmed
+                g_IsTextReady    := true
+                g_IsImageReady   := false
+            }
+        }
+    }
+
+    ; --- 手动强制复制并呼出完整环形浮窗 (极速非阻塞：80ms 快速超时 + 空行防覆盖保护) ---
+    static ManualCopyAndShow(keysToSend) {
+        global g_LastCopiedText, g_IsTextReady, g_IsImageReady, g_SavedImageClip, g_LastImageCopyTime
+        global g_PriorClipboardAll, g_PriorClipboardText, g_LastActiveTargetWin
+        
+        if !this.AcquireCopyLock() {
+            RadialCluster.ShowAll()
+            return
+        }
+
+        try {
+            this.SuppressAutoImage(1000)
+
+            g_LastActiveTargetWin := WinExist("A")
+            g_PriorClipboardText  := SysUtils.SafeGetClipboard()
+            g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+            oldClip := g_PriorClipboardAll
+            SysUtils.SafeSetClipboard("")
+            
+            SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
+            Sleep(15)
+            SendEvent(keysToSend)
+            Sleep(15)
+            SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
+            
+            ; 极速阈值：有选中词时 15~25ms 立即放行；未选词时最多等待 80ms 绝不盲等 300ms
+            if ClipWait(0.08, 1) {
+                if (DllCall("IsClipboardFormatAvailable", "UInt", 2) 
+                 || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
+                 || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+                    g_LastImageCopyTime := A_TickCount
+                    g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
+                    g_LastCopiedText    := ""
+                    g_IsImageReady      := true
+                    g_IsTextReady       := false
+                } else if (DllCall("IsClipboardFormatAvailable", "UInt", 15)) {
+                    trimmedFiles := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+                    if (trimmedFiles != "") {
+                        g_LastImageCopyTime := A_TickCount
+                        g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
+                        g_LastCopiedText    := trimmedFiles
+                        g_IsTextReady       := true
+                        g_IsImageReady      := true
+                    } else {
+                        this.RestorePriorClipboard(oldClip)
+                    }
+                } else {
+                    trimmedText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+                    if (trimmedText != "") {
+                        g_LastCopiedText := trimmedText
+                        g_IsTextReady    := true
+                        g_IsImageReady   := false
+                    } else {
+                        ; VS Code 等编辑器无选区时按 ^c 会写入纯换行(\r\n)，立即还原原剪贴板
+                        this.RestorePriorClipboard(oldClip)
+                    }
+                }
+            } else {
+                this.RestorePriorClipboard(oldClip)
+            }
+            
+            ; 主动呼出始终展示完整面板
+            RadialCluster.ShowAll()
+            SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
+        } finally {
+            this.ReleaseCopyLock()
+        }
+    }
+}
+
+; ==============================================================================
+;           【鼠标划选拖拽几何感知全局监听】
+; ==============================================================================
+
+~LButton:: {
+    global g_DragStartX, g_DragStartY, g_DragStartTime, g_DragStartWin
+    global g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
+    global g_IsScriptPaused
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused || RadialCluster.isDragging) {
+        g_DragStartTime := 0
+        return
+    }
+
+    ; 侧键 / Esc / 方向键 / 修饰键组合期间不记录普通划词起点，避免污染状态或误判
+    if ClipboardWatcher.IsComboModifierHeld() {
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
+    
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&g_DragStartX, &g_DragStartY, &g_DragStartWin)
+    CoordMode("Mouse", oldCoord)
+    
+    g_DragStartTime := A_TickCount
+    
+    if (g_IsPromptGuiVisible && Sqrt((g_DragStartX - g_PromptShowX)**2 + (g_DragStartY - g_PromptShowY)**2) > 500) {
+        RadialCluster.HideItem("prompt")
+    }
+}
+
+~LButton Up:: {
+    global g_DragStartX, g_DragStartY, g_DragStartTime, g_DragStartWin
+    global g_LastCopiedText, g_ClipLastChangeTime, g_IsTextReady
+    global g_PriorClipboardAll, g_PriorClipboardText, g_LastActiveTargetWin
+    global g_LastLButtonUpTime, g_LastLButtonHoldDuration
+    global g_IsScriptPaused
+    releaseTime := A_TickCount
+
+    ; 立即消费并清零起点快照，防止任何早退路径残留旧坐标污染后续单击
+    startX   := g_DragStartX
+    startY   := g_DragStartY
+    startT   := g_DragStartTime
+    startWin := g_DragStartWin
+    g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+    ; 实时记录左键松开时间与长按时长
+    g_LastLButtonUpTime       := releaseTime
+    g_LastLButtonHoldDuration := (startT > 0) ? (releaseTime - startT) : 0
+
+    if (startT == 0 || g_IsScriptPaused || A_IsSuspended || A_IsPaused || RadialCluster.isDragging)
+        return
+
+    if WinActive("ahk_class Windows.UI.Core.CoreWindow") 
+    || WinActive("ahk_exe SnippingTool.exe") || WinActive("ahk_exe SnippingToolApp.exe")
+    || WinActive("ahk_exe Snipaste.exe") || WinActive("ahk_exe PixPin.exe") {
+        return
+    }
+
+    if (A_Cursor = "Cross") || ClipboardWatcher.IsComboModifierHeld() {
+        return
+    }
+
+    curDpi := SysUtils.GetMonitorDpi(startX, startY)
+    DPIScale := curDpi / 96.0 
+
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&endX, &endY, &endWin)
+    CoordMode("Mouse", oldCoord)
+
+    if (!startWin || startWin != endWin)
+        return
+
+    try {
+        if (WinGetTitle("ahk_id " . endWin) == "RaymondPinnedCluster")
+            return
+    }
+
+    dragTime := releaseTime - startT
+    if (dragTime < MIN_DRAG_TIME_MS || dragTime > MAX_DRAG_TIME_MS)
+        return
+
+    isTerminal := WinActive("ahk_exe powershell.exe") 
+               || WinActive("ahk_exe pwsh.exe") 
+               || WinActive("ahk_exe WindowsTerminal.exe") 
+               || WinActive("ahk_exe wt.exe") 
+               || WinActive("ahk_class ConsoleWindowClass") 
+               || WinActive("ahk_class CASCADIA_HOSTING_WINDOW_CLASS")
+
+    if (isTerminal && A_Cursor != "IBeam")
+        return
+
+    try {
+        WinGetPos(&winX, &winY,,, endWin)
+        relStartX := startX - winX
+        relStartY := startY - winY
+    } catch {
+        relStartX := startX
+        relStartY := startY
+    }
+
+    if (WinActive("ahk_exe chrome.exe") || WinActive("ahk_exe msedge.exe")) { 
+        if (relStartY < 120 * DPIScale)
+            return
+    }
+    if (WinActive("ahk_exe Code.exe") && (relStartX < 80 * DPIScale || relStartY < 70 * DPIScale)) {
+        return
+    }
+
+    deltaX := Abs(endX - startX)
+    deltaY := Abs(endY - startY)
+
+    if (deltaX > MIN_DRAG_X || deltaY > MIN_DRAG_Y) {
+        isBusy := false
+        Loop 2 {
+            Sleep(40)
+            if (g_ClipLastChangeTime > releaseTime) {
+                isBusy := true
+                break
+            }
+        }
+        if (isBusy || ClipboardWatcher.IsComboModifierHeld() || GetKeyState("Backspace", "P") || GetKeyState("Delete", "P") || GetKeyState("v", "P"))
+            return
+
+        if !ClipboardWatcher.AcquireCopyLock()
+            return
+
+        try {
+            priorText := SysUtils.SafeGetClipboard()
+            
+            g_LastActiveTargetWin := endWin
+            g_PriorClipboardText  := priorText
+            g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+            oldClip := g_PriorClipboardAll
+            ClipboardWatcher.SuppressAutoImage(1000)
+            SysUtils.SafeSetClipboard("")
+
+            if (isTerminal && (WinActive("ahk_exe WindowsTerminal.exe") || WinActive("ahk_exe wt.exe") || WinActive("ahk_class CASCADIA_HOSTING_WINDOW_CLASS"))) {
+                Send("^+c")
+            } else {
+                Send("^c")
+            }
+
+            if ClipWait(0.12, 1) {
+                if DllCall("IsClipboardFormatAvailable", "UInt", 15)
+                || DllCall("IsClipboardFormatAvailable", "UInt", 2) 
+                || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
+                || DllCall("IsClipboardFormatAvailable", "UInt", 17) {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    return
+                }
+
+                clipContent := SysUtils.SafeGetClipboard()
+                trimmedText := Trim(clipContent, " `t`r`n")
+                if (trimmedText == "") {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    return
+                }
+
+                if (deltaY < 25 && (InStr(clipContent, "`n") || InStr(clipContent, "`r"))) {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    return
+                }
+
+                if (trimmedText != priorText) {
+                    g_LastCopiedText := trimmedText
+                    g_IsTextReady    := true
+                    ; 固定状态下划词复制仅更新剪贴板文本，不移动固定面板位置 (读取 CFG_RadialBriefDisplayMs)
+                    RadialCluster.ShowAll(RadialCluster.GetBriefDisplayDuration(), false)
+                } else {
+                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                }
+            } else {
+                ClipboardWatcher.RestorePriorClipboard(oldClip)
+            }
+        } finally {
+            ClipboardWatcher.ReleaseCopyLock()
+        }
+    }
+}
+
+ManualCopyAndShowIcons(keysToSend) => ClipboardWatcher.ManualCopyAndShow(keysToSend)
+ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
+````
+
+---
+
+### 14. `Z-Modules\ExternalTools.ahk`
+
+* **文件名**：`ExternalTools.ahk`
+* **相对路径**：`Z-Modules\ExternalTools.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ExternalTools.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：1206 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\ExternalTools.ahk
+; 说明: 开发者专属辅助工具 (MarkText 划词穿透存入、独立新窗口唤起、工程文件工具、PWA强开调度)
+; ==============================================================================
+
+; --- 内部辅助：统一探测可用的 python.exe (优先虚拟环境 -> 用户安装目录 -> 全局 PATH) ---
+ResolvePythonExe(workDir) {
+    candidates := [
+        workDir "\venv\Scripts\python.exe",
+        A_ScriptDir "\venv\Scripts\python.exe",
+        A_ScriptDir "\.venv\Scripts\python.exe"
+    ]
+    for p in candidates {
+        if FileExist(p)
+            return p
+    }
+
+    Loop Files, EnvGet("LOCALAPPDATA") "\Programs\Python\Python*\python.exe", "D" {
+        if FileExist(A_LoopFileFullPath)
+            return A_LoopFileFullPath
+    }
+    Loop Files, A_ProgramFiles "\Python*\python.exe", "D" {
+        if FileExist(A_LoopFileFullPath)
+            return A_LoopFileFullPath
+    }
+    return "python.exe"
+}
+
+; --- 定时记录 MarkText 最近活动窗口 ---
+TrackActiveMarkText() {
+    global g_LastMarkTextHwnd
+    if actHwnd := WinActive("ahk_exe marktext.exe") {
+        if IsValidMarkTextWindow(actHwnd)
+            g_LastMarkTextHwnd := actHwnd
+    }
+}
+
+; --- MarkText 划词摘抄左键入口 (有窗口则追加，无窗口则新建) ---
+TriggerExcerptSave(*) {
+    global g_LastCopiedText, g_LastActiveTargetWin
+    RadialCluster.HideAll()
+
+    rawText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (rawText == "") {
+        SysUtils.ShowTip("⚠️ 未检测到有效摘抄文本", -1500)
+        return
+    }
+
+    ; 1. 记录触发摘抄的源窗口 (如 Chrome 浏览器)
+    sourceHwnd := (g_LastActiveTargetWin && WinExist("ahk_id " . g_LastActiveTargetWin)) ? g_LastActiveTargetWin : WinActive("A")
+    if (sourceHwnd && WinGetProcessName("ahk_id " . sourceHwnd) = "marktext.exe") {
+        sourceHwnd := 0
+    }
+
+    ; 2. 探测 MarkText 顶层真身窗口 (MRU 优先)
+    mruHwnd := GetMruMarkTextHwnd()
+
+    if (!mruHwnd) {
+        CreateAndOpenNewExcerptFile(rawText)
+        return
+    }
+
+    ; 强行穿透前台锁，唤醒目标 MarkText 并追加文本
+    if !ActivateAndFocusMarkText(mruHwnd) {
+        SysUtils.ShowTip("❌ 唤醒并聚焦 MarkText 失败", -1500)
+        return
+    }
+
+    oldClip := SysUtils.SafeGetClipboardAll()
+    SysUtils.SafeSetClipboard(rawText)
+    if !ClipWait(0.5, 1) {
+        SysUtils.SafeSetClipboard(oldClip)
+        SysUtils.ShowTip("❌ 剪贴板设置失败", -1500)
+        return
+    }
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+    Sleep(40)
+
+    ; 3. 移动到文末 -> 单次 Shift+Enter 软换行 (仅加入一个换行符，避免段落空行) -> 粘贴文本
+    SetKeyDelay(20, 20)
+    SendEvent("^{End}")
+    Sleep(50)
+    SendEvent("+{Enter}")
+    Sleep(50)
+    SendEvent("^v")
+    Sleep(250)
+    SetKeyDelay(10, -1)
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+
+    SysUtils.SafeSetClipboard(oldClip)
+    SysUtils.ShowTip("📋 已追加摘抄至 MarkText", -2000)
+
+    ; 4. 平滑恢复到原本的源窗口
+    if (sourceHwnd && WinExist("ahk_id " . sourceHwnd)) {
+        Sleep(60)
+        SysUtils.BringToTop(sourceHwnd)
+    }
+}
+
+; --- MarkText 划词摘抄右键入口 (强制新建独立文件，无视是否已开窗口) ---
+TriggerExcerptSaveNew(*) {
+    global g_LastCopiedText
+    RadialCluster.HideAll()
+
+    rawText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (rawText == "") {
+        SysUtils.ShowTip("⚠️ 未检测到有效摘抄文本", -1500)
+        return
+    }
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+    CreateAndOpenNewExcerptFile(rawText)
+}
+
+; --- 通用：在桌面创建独立 Markdown 文件并使用 MarkText 打开 ---
+CreateAndOpenNewExcerptFile(rawText) {
+    cleanTitle := SubStr(rawText, 1, 20)
+    cleanTitle := RegExReplace(cleanTitle, '[\\/:*?"<>|\r\n\t]+', "_")
+    cleanTitle := Trim(cleanTitle, " _`t`r`n")
+    if (cleanTitle == "") {
+        cleanTitle := "摘抄_" . FormatTime(A_Now, "yyyyMMdd_HHmm")
+    }
+
+    basePath := A_Desktop "\" cleanTitle
+    targetFile := basePath . ".md"
+    if FileExist(targetFile) {
+        idx := 1
+        while FileExist(basePath . "_" . idx . ".md") {
+            idx++
+        }
+        targetFile := basePath . "_" . idx . ".md"
+    }
+
+    try {
+        FileAppend(rawText . "`n", targetFile, "UTF-8")
+    } catch as err {
+        SysUtils.ShowTip("❌ 创建摘抄文件失败: " . err.Message, -2500)
+        return
+    }
+
+    realExe := GetMarkTextExePath()
+    try {
+        Run('"' realExe '" "' targetFile '"')
+        SysUtils.ShowTip("📝 已新建独立摘抄文件：`n" . cleanTitle . ".md", -2000)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 MarkText 失败: " . err.Message, -2500)
+    }
+}
+
+; --- 突破 Windows 前台锁与最小化状态，强行激活并物理聚焦 MarkText 编辑区 ---
+ActivateAndFocusMarkText(hwnd) {
+    if !hwnd || !WinExist("ahk_id " . hwnd)
+        return false
+
+    if (WinGetMinMax("ahk_id " . hwnd) == -1) {
+        DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 9)
+        Sleep(100)
+    }
+
+    hCurWnd := DllCall("User32\GetForegroundWindow", "Ptr")
+    curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
+    fgThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hCurWnd, "Ptr", 0, "UInt")
+    appThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt")
+
+    if (fgThread != 0 && fgThread != curThread)
+        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1)
+    if (appThread != 0 && appThread != curThread)
+        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", appThread, "Int", 1)
+
+    DllCall("User32\keybd_event", "UChar", 0x12, "UChar", 0, "UInt", 0, "UPtr", 0)
+    DllCall("User32\keybd_event", "UChar", 0x12, "UChar", 0, "UInt", 2, "UPtr", 0)
+
+    DllCall("User32\BringWindowToTop", "Ptr", hwnd)
+    DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
+    WinActivate("ahk_id " . hwnd)
+
+    if (fgThread != 0 && fgThread != curThread)
+        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
+    if (appThread != 0 && appThread != curThread)
+        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", appThread, "Int", 0)
+
+    if !WinWaitActive("ahk_id " . hwnd, , 2) {
+        WinActivate("ahk_id " . hwnd)
+        Sleep(100)
+    }
+
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&oldX, &oldY)
+    WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+
+    clickX := wx + Round(ww * 0.5)
+    clickY := wy + Round(wh * 0.4)
+
+    DllCall("User32\SetCursorPos", "Int", clickX, "Int", clickY)
+    DllCall("User32\mouse_event", "UInt", 0x0002, "UInt", 0, "UInt", 0, "UInt", 0, "UPtr", 0)
+    DllCall("User32\mouse_event", "UInt", 0x0004, "UInt", 0, "UInt", 0, "UInt", 0, "UPtr", 0)
+    DllCall("User32\SetCursorPos", "Int", oldX, "Int", oldY)
+
+    Sleep(120)
+    return true
+}
+
+GetMruMarkTextHwnd() {
+    global g_LastMarkTextHwnd
+
+    if (g_LastMarkTextHwnd && WinExist("ahk_id " . g_LastMarkTextHwnd)) {
+        if IsValidMarkTextWindow(g_LastMarkTextHwnd)
+            return g_LastMarkTextHwnd
+    }
+
+    for hwnd in WinGetList("ahk_exe marktext.exe") {
+        if IsValidMarkTextWindow(hwnd) {
+            g_LastMarkTextHwnd := hwnd
+            return hwnd
+        }
+    }
+    return 0
+}
+
+IsValidMarkTextWindow(hwnd) {
+    if !WinExist("ahk_id " . hwnd)
+        return false
+
+    title := WinGetTitle("ahk_id " . hwnd)
+    if (title == "")
+        return false
+
+    exStyle := WinGetExStyle("ahk_id " . hwnd)
+    if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+        return false
+
+    class := WinGetClass("ahk_id " . hwnd)
+    if (class != "Chrome_WidgetWin_1" && !InStr(class, "Widget"))
+        return false
+
+    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+    if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
+        return false
+
+    if (WinGetMinMax("ahk_id " . hwnd) != -1) {
+        WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+        if (w < 200 || h < 200)
+            return false
+    }
+
+    return true
+}
+
+OpenNewMarkTextWindow() {
+    mruHwnd := GetMruMarkTextHwnd()
+
+    if (mruHwnd) {
+        if ActivateAndFocusMarkText(mruHwnd) {
+            SendEvent("{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+            Sleep(60)
+            SetKeyDelay(35, 35)
+            SendEvent("{Ctrl Down}{Shift Down}n{Shift Up}{Ctrl Up}")
+            SetKeyDelay(10, -1)
+            SysUtils.ShowTip("🪟 已打开 MarkText 新窗口", -1500)
+            return
+        }
+    }
+
+    realExe := GetMarkTextExePath()
+    try {
+        Run('"' realExe '"')
+        SysUtils.ShowTip("🚀 正在启动 MarkText 新窗口...", -1500)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 MarkText 失败: " . err.Message, -2500)
+    }
+}
+
+GetMarkTextExePath() {
+    global APP_MarkText
+    if hwnd := WinExist("ahk_exe marktext.exe") {
+        try {
+            procPath := WinGetProcessPath("ahk_id " . hwnd)
+            if FileExist(procPath)
+                return procPath
+        }
+    }
+    if FileExist(APP_MarkText)
+        return APP_MarkText
+
+    candidates := [
+        EnvGet("LOCALAPPDATA") "\Programs\marktext\MarkText.exe",
+        EnvGet("LOCALAPPDATA") "\Programs\MarkText\MarkText.exe",
+        EnvGet("ProgramFiles") "\MarkText\MarkText.exe",
+        EnvGet("ProgramFiles") "\marktext\marktext.exe",
+        EnvGet("ProgramFiles(x86)") "\MarkText\MarkText.exe"
+    ]
+    for p in candidates {
+        if (p != "" && FileExist(p))
+            return p
+    }
+    return "marktext.exe"
+}
+
+QuickCopyLastTemplate() {
+    global APP_CopyTemplate
+    if !FileExist(APP_CopyTemplate) {
+        SysUtils.ShowTip("❌ 未找到模板选择器脚本：`n" . APP_CopyTemplate, -2500)
+        return
+    }
+
+    SplitPath(APP_CopyTemplate,, &workDir)
+    pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+    try {
+        Run('"' pywExe '" "' APP_CopyTemplate '" --last', workDir, "Hide")
+    } catch as err {
+        SysUtils.ShowTip("❌ 快速复制启动失败：" . err.Message, -2500)
+    }
+}
+
+LaunchDeveloperTemplateSelector() {
+    global APP_CopyTemplate
+    if !FileExist(APP_CopyTemplate) {
+        SysUtils.ShowTip("❌ 未找到模板选择器脚本：`n" . APP_CopyTemplate, -2500)
+        return
+    }
+
+    SplitPath(APP_CopyTemplate,, &workDir)
+    pyExe := ResolvePythonExe(workDir)
+
+    try {
+        Run('cmd.exe /c start "Developer Template Selector" "' pyExe '" "' APP_CopyTemplate '"', workDir)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+    }
+}
+
+LaunchCodePacker() {
+    global APP_CodePacker
+    if !FileExist(APP_CodePacker) {
+        SysUtils.ShowTip("❌ 未找到代码打包脚本：`n" . APP_CodePacker, -2500)
+        return
+    }
+
+    SplitPath(APP_CodePacker,, &workDir)
+    pyExe := SysUtils.ResolveValidPythonw(workDir)
+    if (pyExe = "pythonw.exe")
+        pyExe := ResolvePythonExe(workDir)
+
+    targetDir := GetBestExplorerPath()
+
+    try {
+        Run('"' pyExe '" "' APP_CodePacker '" "' targetDir '"', workDir)
+        isDesktop := (targetDir == A_Desktop)
+        tipMsg := isDesktop ? "🚀 代码打包工作台已启动 (默认桌面)" : ("📁 已锁定目录：`n" . targetDir)
+        SysUtils.ShowTip(tipMsg, -2000)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+    }
+}
+
+LaunchAssetsGalleryMd() {
+    global APP_AssetsGalleryMd
+    if !FileExist(APP_AssetsGalleryMd) {
+        SysUtils.ShowTip("❌ 未找到图片表格生成器脚本：`n" . APP_AssetsGalleryMd, -2500)
+        return
+    }
+
+    SplitPath(APP_AssetsGalleryMd,, &workDir)
+    pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+    targetDir := GetBestExplorerPath()
+    cleanTarget := RTrim(targetDir, "\")
+    if (StrLen(cleanTarget) == 2 && SubStr(cleanTarget, 2, 1) == ":")
+        cleanTarget .= "\"
+
+    try {
+        Run('"' pywExe '" "' APP_AssetsGalleryMd '" "' cleanTarget '"', workDir)
+        isDesktop := (RTrim(cleanTarget, "\") == RTrim(A_Desktop, "\"))
+        tipMsg := isDesktop ? "🖼️ 图片表格生成器已启动 (默认桌面)" : ("🖼️ 已锁定目录：`n" . cleanTarget)
+        SysUtils.ShowTip(tipMsg, -2000)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+    }
+}
+
+LaunchCreateBlank() {
+    global APP_CreateBlank, APP_PowerShell
+    if !FileExist(APP_CreateBlank) {
+        SysUtils.ShowTip("❌ 未找到空白文件生成器脚本：`n" . APP_CreateBlank, -2500)
+        return
+    }
+
+    SplitPath(APP_CreateBlank,, &workDir)
+    pyExe := ResolvePythonExe(workDir)
+
+    targetDir := GetBestExplorerPath()
+    cleanTarget := RTrim(targetDir, "\")
+
+    safePy     := StrReplace(pyExe, "'", "''")
+    safeScript := StrReplace(APP_CreateBlank, "'", "''")
+    safeTarget := StrReplace(cleanTarget, "'", "''")
+
+    innerCmd := "& '" safePy "' '" safeScript "' '" safeTarget "'"
+
+    isDesktop := (cleanTarget == RTrim(A_Desktop, "\"))
+    tipMsg := isDesktop ? "📄 已定位【桌面】准备新建空白文件..." : ("📁 已定位当前目录准备新建：`n" . cleanTarget)
+    SysUtils.ShowTip(tipMsg, -1800)
+
+    try {
+        if (FileExist(APP_PowerShell) && InStr(APP_PowerShell, "wt.exe")) {
+            Run('"' APP_PowerShell '" -d "' cleanTarget '" powershell.exe -NoLogo -ExecutionPolicy Bypass -Command "' innerCmd '"', cleanTarget)
+        } else {
+            Run('wt.exe -d "' cleanTarget '" powershell.exe -NoLogo -ExecutionPolicy Bypass -Command "' innerCmd '"', cleanTarget)
+        }
+    } catch {
+        try {
+            Run('powershell.exe -NoLogo -ExecutionPolicy Bypass -Command "' innerCmd '"', cleanTarget)
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+        }
+    }
+}
+
+; ==============================================================================
+;           【资源管理器目录智能感测引擎 (单窗口 / 多窗口MRU / 桌面回退)】
+; ==============================================================================
+
+GetBestExplorerPath() {
+    validExplorers := GetValidExplorerWindows()
+
+    if (validExplorers.Length == 0) {
+        return A_Desktop
+    }
+
+    targetHwnd := validExplorers[1]
+    folderPath := GetExplorerDisplayedPath(targetHwnd)
+
+    if (folderPath != "" && InStr(FileExist(folderPath), "D")) {
+        return folderPath
+    }
+
+    if (validExplorers.Length > 1) {
+        for idx, hwnd in validExplorers {
+            if (idx == 1)
+                continue
+            altPath := GetExplorerDisplayedPath(hwnd)
+            if (altPath != "" && InStr(FileExist(altPath), "D"))
+                return altPath
+        }
+    }
+
+    return A_Desktop
+}
+
+GetValidExplorerWindows() {
+    validList := []
+
+    for hwnd in WinGetList("ahk_class CabinetWClass") {
+        if !WinExist("ahk_id " . hwnd)
+            continue
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            continue
+
+        cloaked := 0
+        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+        if (cloaked != 0)
+            continue
+
+        exStyle := WinGetExStyle("ahk_id " . hwnd)
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            continue
+
+        if (WinGetMinMax("ahk_id " . hwnd) != -1) {
+            WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+            if (w < 100 || h < 100)
+                continue
+        }
+
+        validList.Push(hwnd)
+    }
+
+    return validList
+}
+
+GetExplorerDisplayedPath(targetHwnd) {
+    if !targetHwnd || !WinExist("ahk_id " . targetHwnd)
+        return ""
+
+    try {
+        shell := ComObject("Shell.Application")
+        activeTabPath := ""
+        firstValidPath := ""
+
+        for win in shell.Windows {
+            if !win
+                continue
+
+            wHwnd := 0
+            try wHwnd := win.HWND
+            if (wHwnd != targetHwnd)
+                continue
+
+            curPath := ""
+            try curPath := win.Document.Folder.Self.Path
+            if (curPath == "" || !InStr(FileExist(curPath), "D"))
+                continue
+
+            if (firstValidPath == "")
+                firstValidPath := curPath
+
+            if IsExplorerTabActive(win) {
+                activeTabPath := curPath
+                break
+            }
+        }
+
+        if (activeTabPath != "")
+            return activeTabPath
+        if (firstValidPath != "")
+            return firstValidPath
+    }
+
+    return GetExplorerAddressBarPath(targetHwnd)
+}
+
+IsExplorerTabActive(win) {
+    try {
+        sp := ComObjQuery(win, "{6d5140c1-7436-11ce-8034-00aa00248321}")
+        if !sp
+            return false
+
+        guidService := Buffer(16)
+        DllCall("ole32\CLSIDFromString", "Str", "{4C96BE40-915C-11CF-99D3-00AA004AE837}", "Ptr", guidService)
+        iidSB := Buffer(16)
+        DllCall("ole32\CLSIDFromString", "Str", "{000214E2-0000-0000-C000-000000000046}", "Ptr", iidSB)
+
+        pSB := 0
+        hr := ComCall(3, sp, "Ptr", guidService, "Ptr", iidSB, "Ptr*", &pSB)
+        if (hr == 0 && pSB) {
+            tabHwnd := 0
+            ComCall(3, pSB, "Ptr*", &tabHwnd)
+            ObjRelease(pSB)
+
+            if (tabHwnd && DllCall("User32\IsWindowVisible", "Ptr", tabHwnd))
+                return true
+        }
+    }
+    return false
+}
+
+GetExplorerAddressBarPath(hwnd) {
+    if !hwnd || !WinExist("ahk_id " . hwnd)
+        return ""
+
+    candidateControls := [
+        "Address Band Root",
+        "ToolbarWindow323",
+        "ToolbarWindow322",
+        "Edit1"
+    ]
+    for ctrl in candidateControls {
+        try {
+            txt := ControlGetText(ctrl, "ahk_id " . hwnd)
+            if (txt != "") {
+                cleanTxt := RegExReplace(txt, "^(地址:\s*|Address:\s*)", "")
+                cleanTxt := Trim(cleanTxt, " `t`r`n")
+                if (cleanTxt != "" && InStr(FileExist(cleanTxt), "D"))
+                    return cleanTxt
+            }
+        }
+    }
+    return ""
+}
+
+; ==============================================================================
+;           【脚本源码剪贴板复制、快捷方式与常用工具】
+; ==============================================================================
+
+CopyScriptToClipboard() {
+    targetPath := FindTargetScript()
+    if (targetPath == "") {
+        SysUtils.ShowTip("❌ 未找到 run_test_Python.bat 或 run_test.bat`n请确认文件存在于项目目录中", -3000)
+        return
+    }
+
+    SplitPath(targetPath, &fileName)
+
+    fileText := ""
+    try {
+        fileText := FileRead(targetPath, "UTF-8")
+    } catch {
+        try {
+            fileText := FileRead(targetPath)
+        }
+    }
+
+    success := SetClipboardFileAndText(targetPath, fileText)
+
+    if success {
+        SysUtils.ShowTip("📋 已复制 " . fileName . " 到剪贴板！`n📁 资源管理器中按 Ctrl+V 可直接粘贴文件`n📝 编辑器中按 Ctrl+V 可直接粘贴脚本源码", -3000)
+    } else {
+        SysUtils.SafeSetClipboard(fileText)
+        SysUtils.ShowTip("📋 已复制 " . fileName . " 文本内容到剪贴板！", -2000)
+    }
+}
+
+FindTargetScript() {
+    names := ["run_test_Python.bat", "run_test.bat"]
+
+    quickDirs := [
+        A_ScriptDir "\.bat\",
+        A_ScriptDir "\",
+        A_ScriptDir "\python\",
+        A_ScriptDir "\scripts\"
+    ]
+    for name in names {
+        for dir in quickDirs {
+            checkPath := dir . name
+            if FileExist(checkPath)
+                return checkPath
+        }
+    }
+
+    for name in names {
+        Loop Files, A_ScriptDir "\" name, "R" {
+            return A_LoopFileFullPath
+        }
+    }
+
+    Loop Files, A_ScriptDir "\*run_test*.bat", "R" {
+        return A_LoopFileFullPath
+    }
+
+    for name in names {
+        if FileExist(A_Desktop "\" name)
+            return A_Desktop "\" name
+        if FileExist(A_Desktop "\.bat\" name)
+            return A_Desktop "\.bat\" name
+    }
+
+    return ""
+}
+
+SetClipboardFileAndText(filePath, fileText) {
+    if !FileExist(filePath)
+        return false
+
+    dropSize := 20 + (StrLen(filePath) + 2) * 2
+    hDrop := DllCall("GlobalAlloc", "UInt", 0x0042, "UPtr", dropSize, "Ptr")
+    if (hDrop) {
+        pDrop := DllCall("GlobalLock", "Ptr", hDrop, "Ptr")
+        NumPut("UInt", 20, pDrop, 0)
+        NumPut("UInt", 1, pDrop, 16)
+        StrPut(filePath, pDrop + 20, "UTF-16")
+        DllCall("GlobalUnlock", "Ptr", hDrop)
+    }
+
+    hText := 0
+    if (fileText != "") {
+        textSize := (StrLen(fileText) + 1) * 2
+        hText := DllCall("GlobalAlloc", "UInt", 0x0042, "UPtr", textSize, "Ptr")
+        if (hText) {
+            pText := DllCall("GlobalLock", "Ptr", hText, "Ptr")
+            StrPut(fileText, pText, "UTF-16")
+            DllCall("GlobalUnlock", "Ptr", hText)
+        }
+    }
+
+    opened := false
+    Loop 10 {
+        if DllCall("OpenClipboard", "Ptr", A_ScriptHwnd) {
+            opened := true
+            break
+        }
+        Sleep(20)
+    }
+
+    if (!opened) {
+        if (hDrop)
+            DllCall("GlobalFree", "Ptr", hDrop)
+        if (hText)
+            DllCall("GlobalFree", "Ptr", hText)
+        return false
+    }
+
+    DllCall("EmptyClipboard")
+    if (hDrop)
+        DllCall("SetClipboardData", "UInt", 15, "Ptr", hDrop)
+    if (hText)
+        DllCall("SetClipboardData", "UInt", 13, "Ptr", hText)
+    DllCall("CloseClipboard")
+    return true
+}
+
+RunCreateShortcut() {
+    global APP_CreateShortcut
+    if !FileExist(APP_CreateShortcut) {
+        SysUtils.ShowTip("❌ 未找到脚本文件：`n" . APP_CreateShortcut, -2500)
+        return
+    }
+
+    SplitPath(APP_CreateShortcut,, &workDir)
+    pyExe := ResolvePythonExe(workDir)
+
+    targetPath := GetActiveExplorerPath()
+    paramArg := (targetPath != "") ? (' "' targetPath '"') : ""
+
+    try {
+        Run('cmd.exe /c start "Shortcut Creator" "' pyExe '" "' APP_CreateShortcut '"' paramArg, workDir)
+        if (targetPath != "") {
+            isDir := InStr(FileExist(targetPath), "D")
+            SysUtils.ShowTip((isDir ? "📁 已锁定目录：" : "📄 已锁定文件：") . "`n" . targetPath, -2000)
+        } else {
+            SysUtils.ShowTip("🚀 已启动快捷方式生成器", -1500)
+        }
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+    }
+}
+
+GetActiveExplorerPath() {
+    explorerHwnd := WinActive("ahk_class CabinetWClass")
+    if (!explorerHwnd)
+        return ""
+
+    try {
+        shell := ComObject("Shell.Application")
+        for win in shell.Windows {
+            if (win.HWND == explorerHwnd) {
+                sel := win.Document.SelectedItems()
+                if (sel.Count > 0) {
+                    for item in sel {
+                        return item.Path
+                    }
+                }
+                return win.Document.Folder.Self.Path
+            }
+        }
+    }
+    return ""
+}
+
+OpenPowerShellSmart() {
+    global APP_PowerShell
+    targetDir := GetBestExplorerPath()
+    cleanTarget := RTrim(targetDir, "\")
+
+    if InStr(APP_PowerShell, "wt.exe") {
+        Run('"' APP_PowerShell '" -d "' cleanTarget '"')
+    } else {
+        Run('"' APP_PowerShell '"', cleanTarget)
+    }
+}
+
+OpenDesktopFolderTop() {
+    desktopPath := A_Desktop
+
+    existingWins := Map()
+    try {
+        for hwnd in WinGetList("ahk_class CabinetWClass") {
+            existingWins[hwnd] := true
+        }
+    }
+
+    Run('explorer.exe /n, "' . desktopPath . '"')
+
+    newHwnd := 0
+    startTime := A_TickCount
+    while (A_TickCount - startTime < 3000) {
+        try {
+            for hwnd in WinGetList("ahk_class CabinetWClass") {
+                if !existingWins.Has(hwnd) {
+                    newHwnd := hwnd
+                    break 2
+                }
+            }
+        }
+        Sleep(50)
+    }
+
+    if (newHwnd && WinExist("ahk_id " . newHwnd)) {
+        SysUtils.BringToTop(newHwnd)
+    } else {
+        if WinExist("ahk_class CabinetWClass") {
+            WinActivate("ahk_class CabinetWClass")
+        }
+    }
+}
+
+OpenChromeNewWindow() {
+    global PATH_Chrome
+    targetExe := (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome)) ? PATH_Chrome : ""
+    if (targetExe == "") {
+        for p in [A_ProgramFiles "\Google\Chrome\Application\chrome.exe", EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe"] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 浏览器")
+        return
+    }
+    try {
+        Run('"' targetExe '" --new-window')
+    } catch as err {
+        SysUtils.ShowTip("启动 Chrome 失败: " . err.Message)
+    }
+}
+
+OpenFirefoxNewWindow() {
+    global PATH_Firefox
+    targetExe := (IsSet(PATH_Firefox) && PATH_Firefox != "" && FileExist(PATH_Firefox)) ? PATH_Firefox : ""
+    if (targetExe == "") {
+        for p in [A_ProgramFiles "\Mozilla Firefox\firefox.exe", EnvGet("ProgramFiles(x86)") "\Mozilla Firefox\firefox.exe"] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Firefox 浏览器")
+        return
+    }
+    try {
+        Run('"' targetExe '" -new-window')
+    } catch as err {
+        SysUtils.ShowTip("启动 Firefox 失败: " . err.Message)
+    }
+}
+
+OpenEdgeNewWindow() {
+    global PATH_Edge
+    targetExe := (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge)) ? PATH_Edge : ""
+    if (targetExe == "") {
+        for p in [EnvGet("ProgramFiles(x86)") "\Microsoft\Edge\Application\msedge.exe", A_ProgramFiles "\Microsoft\Edge\Application\msedge.exe"] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Edge 浏览器")
+        return
+    }
+    try {
+        Run('"' targetExe '" --new-window')
+    } catch as err {
+        SysUtils.ShowTip("启动 Edge 失败: " . err.Message)
+    }
+}
+
+; --- 无论按几次，无脑新开独立 PWA 窗口 (--new-window --app) ---
+RunChromePWA(URL) {
+    global PATH_Chrome
+    if (PATH_Chrome != "" && FileExist(PATH_Chrome)) {
+        try {
+            Run('"' PATH_Chrome '" --new-window --app="' URL '"')
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动 PWA 失败: " . err.Message, -2000)
+        }
+    } else {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 浏览器`n" . PATH_Chrome, -2500)
+    }
+}
+
+; --- 调起 Python PWA 可视化管理器 ---
+LaunchPWAManager() {
+    global PATH_PWAManagerVbs, PATH_PWAManagerPy
+    SplitPath(PATH_PWAManagerPy,, &workDir)
+
+    if FileExist(PATH_PWAManagerVbs) {
+        try {
+            Run('wscript.exe "' PATH_PWAManagerVbs '"', workDir)
+            SysUtils.ShowTip("⚙️ 正在打开 PWA 快捷启动管理器...", -1200)
+            return
+        }
+    }
+
+    if FileExist(PATH_PWAManagerPy) {
+        pywExe := SysUtils.ResolveValidPythonw(workDir)
+        try {
+            Run('"' pywExe '" "' PATH_PWAManagerPy '"', workDir)
+            SysUtils.ShowTip("⚙️ 正在打开 PWA 快捷启动管理器...", -1200)
+            return
+        }
+    }
+
+    SysUtils.ShowTip("❌ 未找到 PWA 管理器脚本：`n" . PATH_PWAManagerPy, -2500)
+}
+
+OpenVoiceRecorder() {
+    global APP_VoiceRecorder
+    if (APP_VoiceRecorder != "" && FileExist(APP_VoiceRecorder)) {
+        try {
+            Run('"' APP_VoiceRecorder '"')
+            return
+        }
+    }
+    try {
+        Run("explorer.exe shell:AppsFolder\Microsoft.WindowsSoundRecorder_8wekyb3d8bbwe!App")
+    } catch as err {
+        SysUtils.ShowTip("无法启动录音机：" . err.Message)
+    }
+}
+
+AutoSaveNotepad() {
+    if (!WinActive("ahk_exe Notepad.exe") || (A_TimeIdleKeyboard < 2000)) {
+        return
+    }
+    if (GetKeyState("Ctrl") || GetKeyState("Shift") || GetKeyState("Alt")) {
+        return
+    }
+    title := WinGetTitle("A")
+    if (InStr(title, "•") || InStr(title, "*")) {
+        try {
+            PostMessage(0x0111, 3, 0, , "ahk_exe Notepad.exe")
+        } catch {
+            SendKeyDelay := A_KeyDelay
+            SetKeyDelay(10, 10)
+            ControlSend("{Ctrl down}s{Ctrl up}", , "ahk_exe Notepad.exe")
+            SetKeyDelay(SendKeyDelay)
+        }
+        SysUtils.ShowTip("已自动保存")
+    }
+}
+
+; ==============================================================================
+;           【VS Code 智能唤起联动 (最近资源管理器目录 / 桌面回退)】
+; ==============================================================================
+
+OpenExplorerInVSCode() {
+    global APP_VSCode
+    targetDir := GetBestExplorerPath()
+    cleanTarget := RTrim(targetDir, "\")
+
+    vscodeExe := (IsSet(APP_VSCode) && APP_VSCode != "") ? APP_VSCode : "code"
+
+    try {
+        Run('"' vscodeExe '" "' cleanTarget '"')
+        isDesktop := (cleanTarget == RTrim(A_Desktop, "\"))
+        tipMsg := isDesktop ? "💻 已在 VS Code 打开【桌面】" : ("💻 已在 VS Code 打开目录：`n" . cleanTarget)
+        SysUtils.ShowTip(tipMsg, -2000)
+    } catch {
+        try {
+            Run('cmd.exe /c code "' cleanTarget '"', , "Hide")
+            SysUtils.ShowTip("💻 正在启动 VS Code...", -1500)
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动 VS Code 失败：" . err.Message, -2500)
+        }
+    }
+}
+
+; ==============================================================================
+;           【CopyQ 剪贴板历史管理器快速唤起】
+; ==============================================================================
+
+TriggerCopyQ(*) {
+    global APP_CopyQ
+    RadialCluster.HideAll()
+
+    if !FileExist(APP_CopyQ) {
+        SysUtils.ShowTip("❌ 未找到 CopyQ 程序：`n" . APP_CopyQ, -2500)
+        return
+    }
+
+    if hwnd := WinExist("ahk_exe copyq.exe") {
+        SysUtils.BringToTop(hwnd)
+        return
+    }
+
+    SplitPath(APP_CopyQ,, &workDir)
+    try {
+        Run('"' APP_CopyQ '" show', workDir)
+        if WinWait("ahk_exe copyq.exe", , 3) {
+            Sleep(50)
+            SysUtils.BringToTop(WinExist("ahk_exe copyq.exe"))
+        }
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 CopyQ 失败：" . err.Message, -2500)
+    }
+}
+
+; ==============================================================================
+;           【微信输入法快速启动】
+; ==============================================================================
+
+TriggerWeType(*) {
+    global APP_WeType
+    RadialCluster.HideAll()
+
+    if !FileExist(APP_WeType) {
+        SysUtils.ShowTip("❌ 未找到微信输入法快捷方式：`n" . APP_WeType, -2500)
+        return
+    }
+
+    try {
+        Run('"' APP_WeType '"')
+        SysUtils.ShowTip("⌨️ 正在打开微信输入法...", -1500)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动微信输入法失败：" . err.Message, -2500)
+    }
+}
+
+; ==============================================================================
+;           【微信快速打开 (Ctrl+Alt+W)】
+; ==============================================================================
+
+TriggerWeChat(*) {
+    RadialCluster.HideAll()
+    SendEvent("^!w")
+}
+
+; ==============================================================================
+;           【当前激活窗口极速 Ctrl+F 剪贴板内容查询 (find.png)】
+; ==============================================================================
+
+IsValidFindTargetWindow(hwnd, myPID := 0) {
+    if (!hwnd || !WinExist("ahk_id " . hwnd))
+        return false
+
+    if (!myPID)
+        myPID := ProcessExist()
+
+    try {
+        if (WinGetPID("ahk_id " . hwnd) == myPID)
+            return false
+    } catch {
+        return false
+    }
+
+    cls := ""
+    try cls := WinGetClass("ahk_id " . hwnd)
+    static shellClasses := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "XamlExplorerHostIslandWindow", true,
+        "NotifyIconOverflowWindow", true,
+        "MultitaskingViewFrame", true,
+        "ForegroundStaging", true
+    )
+    if (cls == "" || shellClasses.Has(cls))
+        return false
+
+    return true
+}
+
+ResolveFindTargetWindow() {
+    global g_LastActiveTargetWin
+    myPID := ProcessExist()
+
+    ; 1. 优先锁定当前激活窗口（自动穿透子控件至顶层主窗口）
+    actHwnd := WinActive("A")
+    if (actHwnd) {
+        rootHwnd := DllCall("User32\GetAncestor", "Ptr", actHwnd, "UInt", 2, "Ptr")
+        candHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : actHwnd
+        if IsValidFindTargetWindow(candHwnd, myPID)
+            return candHwnd
+    }
+
+    ; 2. 失焦或从托盘呼出时，回退至最近划词/活动目标窗口
+    if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
+        rootLast := DllCall("User32\GetAncestor", "Ptr", g_LastActiveTargetWin, "UInt", 2, "Ptr")
+        candLast := (rootLast && WinExist("ahk_id " . rootLast)) ? rootLast : g_LastActiveTargetWin
+        if IsValidFindTargetWindow(candLast, myPID)
+            return candLast
+    }
+
+    ; 3. 兜底检测鼠标指针所在窗口
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(,, &hoverHwnd)
+    CoordMode("Mouse", oldCoord)
+
+    if (hoverHwnd) {
+        rootHover := DllCall("User32\GetAncestor", "Ptr", hoverHwnd, "UInt", 2, "Ptr")
+        candHover := (rootHover && WinExist("ahk_id " . rootHover)) ? rootHover : hoverHwnd
+        if IsValidFindTargetWindow(candHover, myPID)
+            return candHover
+    }
+
+    return 0
+}
+
+ExtractFindQueryText(&isImageOnly := false) {
+    global g_LastCopiedText
+    isImageOnly := false
+
+    ; 1. 若剪贴板为资源管理器复制的文件 (CF_HDROP: 15)，提取首个有效文件名作为搜索词
+    if DllCall("IsClipboardFormatAvailable", "UInt", 15) {
+        rawPaths := SysUtils.SafeGetClipboard()
+        if (rawPaths != "") {
+            lines := StrSplit(rawPaths, "`n", "`r")
+            for line in lines {
+                cleanPath := Trim(line, ' "`t')
+                if (cleanPath != "" && FileExist(cleanPath)) {
+                    SplitPath(cleanPath, &outFileName)
+                    if (outFileName != "")
+                        return outFileName
+                }
+            }
+        }
+    }
+
+    ; 2. 读取当前剪贴板纯文本
+    rawClip := SysUtils.SafeGetClipboard()
+    trimmed := Trim(rawClip, " `t`r`n")
+
+    if (trimmed == "") {
+        ; 检测是否为纯位图图像 (CF_BITMAP: 2, CF_DIB: 8, CF_DIBV5: 17)
+        if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+            isImageOnly := true
+            return ""
+        }
+        trimmed := Trim(g_LastCopiedText, " `t`r`n")
+    }
+
+    if (trimmed == "")
+        return ""
+
+    ; 3. 多行与连续空白收敛为单空格，并限制最大长度防止撑爆单行搜索框
+    queryText := RegExReplace(trimmed, "[\r\n\t]+", " ")
+    queryText := RegExReplace(queryText, "\s{2,}", " ")
+    queryText := Trim(queryText, " ")
+
+    if (StrLen(queryText) > 200)
+        queryText := SubStr(queryText, 1, 200)
+
+    return queryText
+}
+
+; --- 左键点击 find.png：在目标窗口触发 Ctrl+F 并自动填入剪贴板查询词 ---
+TriggerFindAction(*) {
+    RadialCluster.HideAll()
+
+    isImageOnly := false
+    queryText := ExtractFindQueryText(&isImageOnly)
+    if (queryText == "") {
+        SysUtils.ShowTip(isImageOnly ? "⚠️ 当前剪贴板为图片，无可用查找文本" : "⚠️ 剪贴板中无有效查询文本", 1500)
+        return
+    }
+
+    targetHwnd := ResolveFindTargetWindow()
+    if (targetHwnd) {
+        SysUtils.BringToTop(targetHwnd)
+        WinWaitActive("ahk_id " . targetHwnd, , 0.45)
+        Sleep(25)
+    }
+
+    rawClip := SysUtils.SafeGetClipboard()
+    needRestoreClip := false
+    oldClip := ""
+    if (rawClip !== queryText) {
+        oldClip := SysUtils.SafeGetClipboardAll()
+        ClipboardWatcher.SuppressAutoImage(1200)
+        if SysUtils.SafeSetClipboard(queryText) {
+            needRestoreClip := true
+        }
+    }
+
+    try {
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(20)
+        SendEvent("^f")
+        Sleep(120)
+        SendEvent("^a")
+        Sleep(25)
+        SendEvent("^v")
+        Sleep(45)
+
+        preview := (StrLen(queryText) > 24) ? (SubStr(queryText, 1, 24) . "…") : queryText
+        SysUtils.ShowTip("🔍 已查找：" . preview, 1200)
+    } finally {
+        if (needRestoreClip && IsObject(oldClip)) {
+            ClipboardWatcher.SuppressAutoImage(1200)
+            SysUtils.SafeSetClipboard(oldClip)
+        }
+    }
+}
+
+; --- 右键点击 find.png：在当前激活窗口发送 F3 跳转到下一个匹配项 ---
+TriggerFindNextAction(*) {
+    RadialCluster.HideAll()
+
+    targetHwnd := ResolveFindTargetWindow()
+    if (targetHwnd) {
+        SysUtils.BringToTop(targetHwnd)
+        WinWaitActive("ahk_id " . targetHwnd, , 0.45)
+        Sleep(20)
+    }
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+    Sleep(15)
+    SendEvent("{F3}")
+}
+````
+
+---
+
+### 15. `Z-Modules\FastEscCloseMonitorWindows.ahk`
+
+* **文件名**：`FastEscCloseMonitorWindows.ahk`
+* **相对路径**：`Z-Modules\FastEscCloseMonitorWindows.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\FastEscCloseMonitorWindows.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：269 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; Hotkey-R - Fast Esc 10x Monitor Window Terminator (多屏精准隔离修复版)
+;
+; 修复说明：
+;   1. 彻底解决跨屏同进程多窗口 (如 Chrome/VS Code) 被 ProcessClose 连坐误杀的 Bug。
+;   2. 采用 Win32 MonitorFromWindow / MonitorFromRect 原生句柄比对，杜绝坐标计算漂移。
+;   3. 对单屏独占进程保持瞬断强杀特性；对跨屏共用进程仅精准 WinClose 目标屏幕窗口。
+;   4. 导出 OnEscTapRelease()，被 Hotkey-R.ahk 引入时交由 Hotkeys.ahk 统一管理 *Esc Up，
+;      避免与“长按 Esc + 左键关闭标签页”产生热键冲突或误计数，独立运行时保持原样。
+; ==============================================================================
+
+#SingleInstance Force
+
+; --- 核心参数配置 ---
+global ESC_TRIGGER_COUNT   := 10      ; 触发所需的连续敲击次数
+global ESC_TAP_TIMEOUT_MS  := 350     ; 单次敲击允许的最大间隔超时 (毫秒)
+global HUD_DURATION_MS     := 1500    ; 悬浮提示窗停留时间 (毫秒)
+global g_FastEscStandalone := (A_ScriptFullPath == A_LineFile)
+
+; --- 内部计数状态 ---
+global g_EscTapCount := 0
+
+; ==============================================================================
+; 1. Esc 连击检测引擎 (物理弹起驱动 + 长按连发免疫 + 兼容 Hotkeys 统一调度)
+; ==============================================================================
+#HotIf g_FastEscStandalone
+~*Esc up::OnEscTapRelease()
+#HotIf
+
+OnEscTapRelease() {
+    global g_EscTapCount, ESC_TRIGGER_COUNT, ESC_TAP_TIMEOUT_MS
+
+    g_EscTapCount++
+
+    if (g_EscTapCount >= ESC_TRIGGER_COUNT) {
+        g_EscTapCount := 0
+        SetTimer(ResetEscTapCount, 0)
+        CloseAllWindowsOnMouseMonitor()
+    } else {
+        SetTimer(ResetEscTapCount, -ESC_TAP_TIMEOUT_MS)
+    }
+}
+
+ResetEscTapCount() {
+    global g_EscTapCount := 0
+    SetTimer(ResetEscTapCount, 0)
+}
+
+; ==============================================================================
+; 2. 屏幕定位与窗口秒杀引擎
+; ==============================================================================
+CloseAllWindowsOnMouseMonitor() {
+    ; --- 步骤 1：获取鼠标所在显示器的物理坐标与 HMONITOR 原生句柄 ---
+    CoordMode "Mouse", "Screen"
+    MouseGetPos(&mouseX, &mouseY)
+
+    ; 打包点坐标并获取鼠标当前所在的 HMONITOR (MONITOR_DEFAULTTONEAREST = 2)
+    pt := ((mouseY & 0xFFFFFFFF) << 32) | (mouseX & 0xFFFFFFFF)
+    targetMonHandle := DllCall("User32\MonitorFromPoint", "Int64", pt, "UInt", 2, "Ptr")
+    if !targetMonHandle
+        return
+
+    ; 获取鼠标所在显示器的几何边界 (用于提示 HUD 居中展示)
+    targetLeft := 0, targetTop := 0, targetRight := 0, targetBottom := 0
+    targetMonIndex := 0
+    monCount := MonitorGetCount()
+
+    loop monCount {
+        if MonitorGet(A_Index, &mLeft, &mTop, &mRight, &mBottom) {
+            if (mouseX >= mLeft && mouseX < mRight && mouseY >= mTop && mouseY < mBottom) {
+                targetMonIndex := A_Index
+                targetLeft := mLeft
+                targetTop := mTop
+                targetRight := mRight
+                targetBottom := mBottom
+                break
+            }
+        }
+    }
+
+    if (targetMonIndex == 0) {
+        targetMonIndex := MonitorGetPrimary()
+        MonitorGet(targetMonIndex, &targetLeft, &targetTop, &targetRight, &targetBottom)
+    }
+
+    ; --- 步骤 2：全桌面有效窗口扫描与跨屏分布画像 ---
+    DetectHiddenWindows False
+    allWindows := WinGetList()
+    myPID := ProcessExist()
+
+    ; 绝对白名单保护：系统桌面核心、任务栏、操作中心宿主
+    ignoreClasses := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "Shell_InputSwitchTopLevelWindow", true,
+        "TopLevelWindowForOverflowXamlIsland", true,
+        "XamlExplorerHostIslandWindow", true,
+        "MultitaskingViewFrame", true,
+        "ForegroundStaging", true
+    )
+
+    targetWindows := []             ; 属于目标显示器的待清理窗口
+    pidHasOtherMonWindows := Map()  ; 记录在“其他显示器”也拥有窗口的 PID
+    pidsToTerminate := Map()        ; 确认仅在当前显示器存在的独占进程 PID
+
+    for hwnd in allWindows {
+        if !DllCall("IsWindowVisible", "Ptr", hwnd)
+            continue
+
+        ; 跳过虚拟桌面 Cloaked 窗口与挂起状态的 UWP 应用
+        isCloaked := 0
+        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &isCloaked, "UInt", 4)
+        if (isCloaked)
+            continue
+
+        className := WinGetClass(hwnd)
+        if ignoreClasses.Has(className)
+            continue
+
+        ; 过滤工具条与辅助浮窗 (WS_EX_TOOLWINDOW)
+        exStyle := WinGetExStyle(hwnd)
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            continue
+
+        ; 跳过隶属于其它窗口的子对话框 (跟随主窗口一并销毁)
+        owner := DllCall("GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr") ; GW_OWNER = 4
+        if (owner != 0 && DllCall("IsWindowVisible", "Ptr", owner))
+            continue
+
+        ; 获取该窗口归属的显示器句柄 HMONITOR
+        winMonHandle := GetWindowMonitorHandle(hwnd)
+        if !winMonHandle
+            continue
+
+        try {
+            targetPID := WinGetPID(hwnd)
+            if (!targetPID || targetPID == myPID)
+                continue
+        } catch {
+            continue
+        }
+
+        procName := ""
+        try procName := StrLower(WinGetProcessName(hwnd))
+
+        ; 分流判定：属于目标显示器还是其他显示器
+        if (winMonHandle == targetMonHandle) {
+            targetWindows.Push({
+                hwnd: hwnd,
+                pid: targetPID,
+                className: className,
+                procName: procName
+            })
+        } else {
+            ; 记录此 PID 在其他显示器有存活窗口，后续绝对不能强杀整个进程
+            pidHasOtherMonWindows[targetPID] := true
+        }
+    }
+
+    ; --- 步骤 3：精细化分级安全关闭 ---
+    for item in targetWindows {
+        ; 1. Windows 资源管理器保护：仅关闭文件夹窗口，绝不杀 explorer.exe 进程
+        if (item.procName == "explorer.exe") {
+            if (item.className == "CabinetWClass" || item.className == "ExploreWClass") {
+                try WinClose(item.hwnd)
+            }
+            continue
+        }
+
+        ; 2. 跨屏共用进程保护 (核心修复)：
+        ; 如果该 PID 在其它屏幕也有窗口 (如 Chrome、VS Code 跨屏多开)，
+        ; 绝对不可 ProcessClose，仅向目标窗口句柄发送安全关闭消息
+        if pidHasOtherMonWindows.Has(item.pid) {
+            try WinClose(item.hwnd)
+            continue
+        }
+
+        ; 3. 屏幕独占进程：
+        ; 该进程所有窗口全都在当前屏幕，安全执行进程强杀，杜绝未保存弹窗
+        pidsToTerminate[item.pid] := true
+        try WinHide(item.hwnd) ; 视觉瞬间消失
+    }
+
+    ; 批量执行独占进程强杀
+    for pid in pidsToTerminate {
+        try ProcessClose(pid)
+    }
+
+    ; --- 步骤 4：在目标显示器中央展示无声全英文悬浮提示 ---
+    ShowDisplayNotification(targetLeft, targetTop, targetRight, targetBottom)
+}
+
+; ==============================================================================
+; 3. 辅助函数：通过 Win32 API 严格获取窗口所属 HMONITOR
+; ==============================================================================
+GetWindowMonitorHandle(hwnd) {
+    ; 针对最小化窗口：系统重定向至 (-32000, -32000)，需解析 WINDOWPLACEMENT 的 rcNormalPosition
+    if (WinGetMinMax(hwnd) == -1) {
+        wp := Buffer(44, 0)
+        NumPut("UInt", 44, wp, 0)
+        if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
+            rcL := NumGet(wp, 28, "Int")
+            rcT := NumGet(wp, 32, "Int")
+            rcR := NumGet(wp, 36, "Int")
+            rcB := NumGet(wp, 40, "Int")
+
+            ; 过滤长宽 <= 60 的无尺寸幽灵窗口
+            if ((rcR - rcL) <= 60 || (rcB - rcT) <= 60)
+                return 0
+
+            ; 通过 Win32 原生 MonitorFromRect 计算相交面积最大的显示器句柄
+            return DllCall("User32\MonitorFromRect", "Ptr", wp.Ptr + 28, "UInt", 2, "Ptr")
+        }
+        return 0
+    }
+
+    ; 针对普通显示/最大化窗口：
+    WinGetPos(,, &ww, &wh, hwnd)
+    if (ww <= 60 || wh <= 60)
+        return 0
+
+    ; 通过 Win32 原生 MonitorFromWindow 获取所属显示器句柄
+    return DllCall("User32\MonitorFromWindow", "Ptr", hwnd, "UInt", 2, "Ptr")
+}
+
+; ==============================================================================
+; 4. 现代化无边框全英文 HUD 悬浮提示 (完全无声、不抢焦点、穿透点击)
+; ==============================================================================
+ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
+    global HUD_DURATION_MS
+    static hud := unset
+
+    if IsSet(hud) && hud {
+        try hud.Destroy()
+    }
+
+    hud := Gui("+AlwaysOnTop -Caption +ToolWindow +Owner +E0x20")
+    hud.BackColor := "181825"
+    hud.MarginX := 24
+    hud.MarginY := 16
+
+    hud.SetFont("s10 bold c89B4FA", "Segoe UI")
+    hud.Add("Text", "Center w360", "ACTIVE DISPLAY")
+
+    hud.SetFont("s11 norm cCDD6F4", "Segoe UI")
+    hud.Add("Text", "Center w360 y+6", "All desktop windows on this display have been closed.")
+
+    hud.Show("Hide")
+    hud.GetPos(,, &guiW, &guiH)
+
+    monWidth := monRight - monLeft
+    monHeight := monBottom - monTop
+    posX := monLeft + ((monWidth - guiW) // 2)
+    posY := monTop + ((monHeight - guiH) // 2)
+
+    hud.Show("x" posX " y" posY " NoActivate")
+
+    SetTimer(DismissHUD, -HUD_DURATION_MS)
+
+    DismissHUD() {
+        if IsSet(hud) && hud {
+            try hud.Destroy()
+        }
+    }
+}
+````
+
+---
