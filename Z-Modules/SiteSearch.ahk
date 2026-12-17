@@ -52,7 +52,7 @@ CheckBookUrlHotReload() {
             if (SITE_CONFIGS.Has("anna")) {
                 SITE_CONFIGS["anna"].url := RTrim(cleanRoot, "/") . "/search?q={q}"
             }
-            updatedMsgs.Push("Anna -> " . cleanRoot)
+            updatedMsgs.Push("WeLib -> " . cleanRoot)
         }
     }
 
@@ -68,7 +68,7 @@ CheckBookUrlHotReload() {
 CheckGeminiTriggerFlag() {
     global SITE_CONFIGS, g_LastCopiedText, g_IsTextReady
 
-    ; 优先检测 Python 面板触发的 Z-Library / Anna 网址热同步旗语
+    ; 优先检测 Python 面板触发的 Z-Library / Anna(WeLib) 网址热同步旗语
     CheckBookUrlHotReload()
 
     for siteKey, cfg in SITE_CONFIGS {
@@ -1056,15 +1056,15 @@ TriggerAnnaSearch(*) {
     clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
     rawText := (clipText != "") ? clipText : Trim(g_LastCopiedText, " `t`r`n")
 
-    baseUrl := (IsSet(URL_Anna) && URL_Anna != "") ? RTrim(URL_Anna, "/") : "https://annas-archive.gl"
+    baseUrl := (IsSet(URL_Anna) && URL_Anna != "") ? RTrim(URL_Anna, "/") : "https://welib.gl"
     browserExe := FileExist(PATH_Chrome) ? ('"' PATH_Chrome '"') : "chrome.exe"
 
     if (rawText == "") {
         try {
             Run(browserExe . ' --new-window "' . baseUrl . '/"')
-            SysUtils.ShowTip("🏛️ 剪贴板为空，已直接打开 Anna's Archive 首页", 1500)
+            SysUtils.ShowTip("🏛️ 剪贴板为空，已直接打开 WeLib 首页", 1500)
         } catch as err {
-            SysUtils.ShowTip("❌ 打开 Anna's Archive 失败: " . err.Message, 2000)
+            SysUtils.ShowTip("❌ 打开 WeLib 失败: " . err.Message, 2000)
         }
         return
     }
@@ -1088,14 +1088,14 @@ TriggerAnnaSearch(*) {
     try {
         Run(browserExe . ' --new-window "' . finalUrl . '"')
     } catch as err {
-        SysUtils.ShowTip("❌ 打开 Anna's Archive 搜索失败: " . err.Message, 2500)
+        SysUtils.ShowTip("❌ 打开 WeLib 搜索失败: " . err.Message, 2500)
     }
 }
 
 OpenAnnaHome(*) {
     global URL_Anna
     RadialCluster.HideAll()
-    targetUrl := (IsSet(URL_Anna) && URL_Anna != "") ? URL_Anna : "https://annas-archive.gl/"
+    targetUrl := (IsSet(URL_Anna) && URL_Anna != "") ? URL_Anna : "https://welib.gl/"
     RunChromePWA(targetUrl)
 }
 

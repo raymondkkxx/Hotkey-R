@@ -21,7 +21,7 @@ global SITE_CONFIGS := Map(
     "quick-all",     { dir: "quick-all",     vbs: PATH_QuickAllPromptVbs,    bat: PATH_QuickAllPromptBat,    py: PATH_QuickAllEditor,    prompt: PATH_QuickAllActivePrompt,    name: "聚合搜索", url: "", app: false },
     "shopping",      { dir: "shopping",      vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
     "zlibrary",      { dir: "zlibrary",      vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
-    "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "Anna's Archive", url: "https://annas-archive.gl/search?q={q}", app: false },
+    "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "WeLib", url: "https://welib.gl/search?q={q}", app: false },
     "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
     "math",          { dir: "math",          vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false },
     "pcb",           { dir: "pcb",           vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false }

@@ -158,7 +158,7 @@ global PATH_ZLibraryPromptBat         := A_ScriptDir "\Z-Python\search-info\sear
 global PATH_ZLibraryEditor            := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zlibrary\zlibrary_prompt_manager.py"
 global PATH_ZLibraryActivePrompt      := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zlibrary\active_prompt.txt"
 
-; --- Anna's Archive 电子书搜索专属管理器路径 ---
+; --- Anna's Archive (已替换为 WeLib) 电子书搜索专属管理器路径配置 ---
 global PATH_AnnaPromptVbs             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\run_anna_manager.vbs"
 global PATH_AnnaPromptBat             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\run_anna_manager.bat"
 global PATH_AnnaEditor                := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\anna_prompt_manager.py"
@@ -201,7 +201,7 @@ global URL_WPS               := "https://www.kdocs.cn/?show=all"
 global URL_WpsSuji           := "https://suji.wps.cn/"
 global URL_KnowledgeFXG      := "https://en.knowledgefxg.com/"
 global URL_ZLibrary          := "https://1lib.sk/"
-global URL_Anna              := "https://annas-archive.gl/"
+global URL_Anna              := "https://welib.gl/" ; 替代原 Anna's Archive
 global URL_Semiee            := "https://www.semiee.com/"
 global URL_Szlcsc            := "https://www.szlcsc.com/"
 global URL_CalcPlot3D        := "https://c3d.libretexts.org/CalcPlot3D/index.html"
