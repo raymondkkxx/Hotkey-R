@@ -1,8 +1,8 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-17 22:30:04  
+> **生成时间**：2026-12-18 02:51:41  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **16 ~ 26** | **11** 个文件 | **9975** 行 | 源码大小 **354.26 KB**）  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **16 ~ 26** | **11** 个文件 | **9975** 行 | 源码大小 **354.23 KB**）  
 > **全局总计**：共 **3** 卷 | **38** 个模块与脚本 | 总行数：**23648** 行 | 源码总大小：**896.65 KB**  
 
 ---
@@ -11,8 +11,8 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 15 | 15 | 6668 | 279.35 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 16 ~ 26 | 11 | 9975 | 354.26 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 15 | 15 | 6668 | 279.38 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 16 ~ 26 | 11 | 9975 | 354.23 |
 | 3/3 | `all-AHKs-part3.md` | 27 ~ 38 | 12 | 7005 | 263.04 |
 
 ---
@@ -28,7 +28,7 @@
 | 20 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
 | 21 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
 | 22 | `SemiconductorSearch.ahk` | `Z-Modules\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 4.11 | 100 |
-| 23 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.81 | 2093 |
+| 23 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.77 | 2093 |
 | 24 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 25 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
 | 26 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 105.98 | 2867 |
@@ -4840,7 +4840,7 @@ CheckBookUrlHotReload() {
             if (SITE_CONFIGS.Has("anna")) {
                 SITE_CONFIGS["anna"].url := RTrim(cleanRoot, "/") . "/search?q={q}"
             }
-            updatedMsgs.Push("Anna -> " . cleanRoot)
+            updatedMsgs.Push("WeLib -> " . cleanRoot)
         }
     }
 
@@ -4856,7 +4856,7 @@ CheckBookUrlHotReload() {
 CheckGeminiTriggerFlag() {
     global SITE_CONFIGS, g_LastCopiedText, g_IsTextReady
 
-    ; 优先检测 Python 面板触发的 Z-Library / Anna 网址热同步旗语
+    ; 优先检测 Python 面板触发的 Z-Library / Anna(WeLib) 网址热同步旗语
     CheckBookUrlHotReload()
 
     for siteKey, cfg in SITE_CONFIGS {
@@ -5844,15 +5844,15 @@ TriggerAnnaSearch(*) {
     clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
     rawText := (clipText != "") ? clipText : Trim(g_LastCopiedText, " `t`r`n")
 
-    baseUrl := (IsSet(URL_Anna) && URL_Anna != "") ? RTrim(URL_Anna, "/") : "https://annas-archive.gl"
+    baseUrl := (IsSet(URL_Anna) && URL_Anna != "") ? RTrim(URL_Anna, "/") : "https://welib.gl"
     browserExe := FileExist(PATH_Chrome) ? ('"' PATH_Chrome '"') : "chrome.exe"
 
     if (rawText == "") {
         try {
             Run(browserExe . ' --new-window "' . baseUrl . '/"')
-            SysUtils.ShowTip("🏛️ 剪贴板为空，已直接打开 Anna's Archive 首页", 1500)
+            SysUtils.ShowTip("🏛️ 剪贴板为空，已直接打开 WeLib 首页", 1500)
         } catch as err {
-            SysUtils.ShowTip("❌ 打开 Anna's Archive 失败: " . err.Message, 2000)
+            SysUtils.ShowTip("❌ 打开 WeLib 失败: " . err.Message, 2000)
         }
         return
     }
@@ -5876,14 +5876,14 @@ TriggerAnnaSearch(*) {
     try {
         Run(browserExe . ' --new-window "' . finalUrl . '"')
     } catch as err {
-        SysUtils.ShowTip("❌ 打开 Anna's Archive 搜索失败: " . err.Message, 2500)
+        SysUtils.ShowTip("❌ 打开 WeLib 搜索失败: " . err.Message, 2500)
     }
 }
 
 OpenAnnaHome(*) {
     global URL_Anna
     RadialCluster.HideAll()
-    targetUrl := (IsSet(URL_Anna) && URL_Anna != "") ? URL_Anna : "https://annas-archive.gl/"
+    targetUrl := (IsSet(URL_Anna) && URL_Anna != "") ? URL_Anna : "https://welib.gl/"
     RunChromePWA(targetUrl)
 }
 
@@ -6879,7 +6879,6 @@ GetClipboardImageFiles() {
     }
     return imgList
 }
-
 ````
 
 ---

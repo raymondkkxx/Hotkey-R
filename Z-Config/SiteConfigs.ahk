@@ -53,6 +53,7 @@ global ICON_Tray          := ResolveIconPath("raymond.png", PATH_AppDir "photo\t
 ; --- AI 生产力与悬浮控制锁图标 ---
 global ICON_Prompt        := ResolveIconPath("gemini_prompt.png")
 global ICON_Gemini        := ResolveIconPath("gemini.png")
+global ICON_Claude        := ResolveIconPath("cladue.png", PATH_AppDir "photo\claude.png")
 global ICON_Padlock       := ResolveIconPath("padlock.png")
 global ICON_OpenAI        := ResolveIconPath("openai.png")
 global ICON_PromptManager := ResolveIconPath("prompt.png", A_ScriptDir "\Z-Resources\prompts\prompt.png")

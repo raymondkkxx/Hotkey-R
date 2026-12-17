@@ -1,8 +1,8 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-17 22:30:04  
+> **生成时间**：2026-12-18 02:51:41  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6668** 行 | 源码大小 **279.35 KB**）  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6668** 行 | 源码大小 **279.38 KB**）  
 > **全局总计**：共 **3** 卷 | **38** 个模块与脚本 | 总行数：**23648** 行 | 源码总大小：**896.65 KB**  
 
 ---
@@ -11,8 +11,8 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6668 | 279.35 |
-| 2/3 | `all-AHKs-part2.md` | 16 ~ 26 | 11 | 9975 | 354.26 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6668 | 279.38 |
+| 2/3 | `all-AHKs-part2.md` | 16 ~ 26 | 11 | 9975 | 354.23 |
 | 3/3 | `all-AHKs-part3.md` | 27 ~ 38 | 12 | 7005 | 263.04 |
 
 ---
@@ -22,9 +22,9 @@
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.16 | 135 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.49 | 382 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.54 | 382 |
 | 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 22.17 | 372 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.65 | 134 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.63 | 134 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
@@ -358,7 +358,7 @@ global PATH_ZLibraryPromptBat         := A_ScriptDir "\Z-Python\search-info\sear
 global PATH_ZLibraryEditor            := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zlibrary\zlibrary_prompt_manager.py"
 global PATH_ZLibraryActivePrompt      := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zlibrary\active_prompt.txt"
 
-; --- Anna's Archive 电子书搜索专属管理器路径 ---
+; --- Anna's Archive (已替换为 WeLib) 电子书搜索专属管理器路径配置 ---
 global PATH_AnnaPromptVbs             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\run_anna_manager.vbs"
 global PATH_AnnaPromptBat             := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\run_anna_manager.bat"
 global PATH_AnnaEditor                := A_ScriptDir "\Z-Python\search-info\search-add-suffix\anna\anna_prompt_manager.py"
@@ -401,7 +401,7 @@ global URL_WPS               := "https://www.kdocs.cn/?show=all"
 global URL_WpsSuji           := "https://suji.wps.cn/"
 global URL_KnowledgeFXG      := "https://en.knowledgefxg.com/"
 global URL_ZLibrary          := "https://1lib.sk/"
-global URL_Anna              := "https://annas-archive.gl/"
+global URL_Anna              := "https://welib.gl/" ; 替代原 Anna's Archive
 global URL_Semiee            := "https://www.semiee.com/"
 global URL_Szlcsc            := "https://www.szlcsc.com/"
 global URL_CalcPlot3D        := "https://c3d.libretexts.org/CalcPlot3D/index.html"
@@ -659,14 +659,14 @@ global CFG_YouTubeSize          := "h40 w-1"
 global CFG_GithubOffsetX        := 222      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
 global CFG_GithubOffsetY        := -55
 global CFG_GithubSize           := "h44 w-1"
-global CFG_XOffsetX             := 84       ; X (Twitter) (h44)：12点半方向
-global CFG_XOffsetY             := -98
-global CFG_XSize                := "h36 w-1"
+global CFG_XOffsetX             := 79       ; X (Twitter) (h44)：12点半方向
+global CFG_XOffsetY             := -104
+global CFG_XSize                := "h45 w-1"
 global CFG_TikTokOffsetX        := 126      ; TikTok (h44)：2点方向
 global CFG_TikTokOffsetY        := -163
 global CFG_TikTokSize           := "h50 w-1"
-global CFG_RedditOffsetX        := 38       ; Reddit (h44)：2点方向外圈
-global CFG_RedditOffsetY        := -99
+global CFG_RedditOffsetX        := 35       ; Reddit (h44)：2点方向外圈
+global CFG_RedditOffsetY        := -102
 global CFG_RedditSize           := "h42 w-1"
 global CFG_DouYinOffsetX        := 80       ; 抖音 (h44)：2点半方向
 global CFG_DouYinOffsetY        := -153
@@ -1001,7 +1001,7 @@ global SITE_CONFIGS := Map(
     "quick-all",     { dir: "quick-all",     vbs: PATH_QuickAllPromptVbs,    bat: PATH_QuickAllPromptBat,    py: PATH_QuickAllEditor,    prompt: PATH_QuickAllActivePrompt,    name: "聚合搜索", url: "", app: false },
     "shopping",      { dir: "shopping",      vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
     "zlibrary",      { dir: "zlibrary",      vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
-    "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "Anna's Archive", url: "https://annas-archive.gl/search?q={q}", app: false },
+    "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "WeLib", url: "https://welib.gl/search?q={q}", app: false },
     "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
     "math",          { dir: "math",          vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false },
     "pcb",           { dir: "pcb",           vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false }
@@ -1789,7 +1789,7 @@ class RadialCluster {
         ; 4. 长短视频与全网搜索
         this.AddItem("douyin",       "DouYinSearcher",          ICON_DouYin,      CFG_DouYinOffsetX,      CFG_DouYinOffsetY,      "TriggerDouYinSearch",       "OpenDouYinPromptUI",      "h46 w-1")
         this.AddItem("tiktok",       "TikTokSearcher",          ICON_TikTok,      CFG_TikTokOffsetX,      CFG_TikTokOffsetY,      "TriggerTikTokSearch",       "OpenTikTokPromptUI",      "h50 w-1", "TT")
-        this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "h36 w-1", "X")
+        this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "h45 w-1", "X")
         this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "h42 w-1", "RD")
         this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "h44 w-1", "知")
         this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h48 w-1")

@@ -180,6 +180,7 @@ global PATH_LauncherManagerVbs        := A_ScriptDir "\all_for_ahk\programNfolde
 
 ; --- 常用网络服务 URL ---
 global URL_Gemini            := "https://gemini.google.com/app"
+global URL_Claude            := "https://claude.ai/new"
 global URL_ChatGPT           := "https://chatgpt.com/"
 global URL_GoogleLens        := "https://lens.google.com/"
 global URL_YouGlish          := "https://youglish.com/"
