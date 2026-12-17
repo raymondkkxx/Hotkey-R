@@ -1,7 +1,7 @@
 ﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\ClipboardWatcher.ahk
-; 说明: 剪贴板变化监听引擎与鼠标划词拖拽智能几何感知 (防重入互斥与侧键/方向键隔离版)
+; 说明: 剪贴板变化监听引擎与鼠标划词拖拽智能几何感知 (防重入互斥与侧键/方向键/Esc隔离版)
 ; ==============================================================================
 
 class ClipboardWatcher {
@@ -23,10 +23,11 @@ class ClipboardWatcher {
         this.copyLockTick := 0
     }
 
-    ; --- 判断当前是否处于侧键/方向键/修饰键组合状态（避免划词监听器抢占或注入 ^c） ---
+    ; --- 判断当前是否处于侧键/Esc/方向键/修饰键组合状态（避免划词监听器抢占或注入 ^c） ---
     static IsComboModifierHeld() {
         return GetKeyState("AppsKey", "P")
             || GetKeyState("Home", "P")
+            || GetKeyState("Esc", "P")
             || GetKeyState("Left", "P")
             || GetKeyState("Right", "P")
             || GetKeyState("Up", "P")
@@ -288,7 +289,7 @@ class ClipboardWatcher {
         return
     }
 
-    ; 侧键 / 方向键 / 修饰键组合期间不记录普通划词起点，避免污染状态或误判
+    ; 侧键 / Esc / 方向键 / 修饰键组合期间不记录普通划词起点，避免污染状态或误判
     if ClipboardWatcher.IsComboModifierHeld() {
         g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
         return

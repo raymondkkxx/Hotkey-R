@@ -1,8 +1,8 @@
 # Hotkey-R Codebase (完整模块化代码归档)
 
-> **生成时间**：2026-12-17 01:24:09  
+> **生成时间**：2026-12-17 08:45:43  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **归档文件清单**：共 **38** 个模块与脚本 | 总行数：**23405** 行 | 总大小：**885.3 KB**  
+> **归档文件清单**：共 **38** 个模块与脚本 | 总行数：**23427** 行 | 总大小：**885.93 KB**  
 
 ---
 
@@ -26,7 +26,7 @@
 | 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
 | 15 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 9.67 | 262 |
 | 16 | `FastEscCloseMonitorWindows_1.ahk` | `Z-Modules\FastEscCloseMonitorWindows_1.ahk` | AutoHotkey 脚本 | 6.93 | 227 |
-| 17 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 75.39 | 2186 |
+| 17 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 76.03 | 2207 |
 | 18 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 19 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 44.65 | 1165 |
 | 20 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
@@ -35,7 +35,7 @@
 | 23 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.81 | 2093 |
 | 24 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 25 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
-| 26 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 105.98 | 2866 |
+| 26 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 105.98 | 2867 |
 | 27 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
 | 28 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
 | 29 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
@@ -7129,7 +7129,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2186 行
+* **代码行数**：2207 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -7137,6 +7137,8 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 ; 文件: Z-Modules\Hotkeys.ahk
 ; 说明: 全局功能键映射、多击与长按调度、防卡死侧键/方向键状态机与 Python/AHK 双热重载引擎
 ; ==============================================================================
+
+InstallKeybdHook(true, true)  ; 强制将 AHK 键盘钩子置于最前端，优先于 PowerToys FancyZones 拦截 Win+方向键
 
 ; ==============================================================================
 ;            【一、 基础功能快捷键 (解决 Alt 键粘滞)】
@@ -7169,7 +7171,7 @@ HandleF1Key(*) {
 }
 
 ; ==============================================================================
-;            【桌面全量分屏与槽位定向移动 (F2 组合键生态 & Windows Zoom)】
+;            【桌面全量分屏与槽位定向移动 (F2/Win/` 组合键生态 & Windows Zoom)】
 ; ==============================================================================
 
 global g_ArrowPostMoveSuppressUntil := 0
@@ -7206,6 +7208,25 @@ F2 & Down:: {
     MarkArrowPostMoveSuppress()
     WindowTileManager.MoveActiveWindow("Down")
 }
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused)
+$#Left:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Left")
+}
+$#Right:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Right")
+}
+$#Up:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Up")
+}
+$#Down:: {
+    MarkArrowPostMoveSuppress()
+    WindowTileManager.MoveActiveWindow("Down")
+}
+#HotIf
 
 F2 & LButton::WindowTileManager.TogglePinHoverWindow()
 F2 & RButton::WindowTileManager.EvacuateUnderPinnedWindows()
@@ -7299,7 +7320,7 @@ HandleAltLButton() {
 ; ==============================================================================
 ;           【方向键 (左/右/上/下) + 鼠标左键组合调度 (纯原生透传 + 超时自愈版)】
 ;   - 彻底移除自建 while 模拟连发循环，完全交由 Windows 原生驱动处理光标移动
-;   - F2/` + 方向键分屏后开启 220ms 残留连发抑制窗，杜绝松键时序差导致多余方向键灌入输入框
+;   - F2/Win/` + 方向键分屏后开启 220ms 残留连发抑制窗，杜绝松键时序差导致多余方向键灌入输入框
 ; ==============================================================================
 
 global g_ArrowHoldState := Map(
@@ -7328,7 +7349,7 @@ GetActiveArrowHoldDir() {
 }
 
 ; 分屏移动刚触发且前缀键已松开时，吸收残留硬件连发脉冲，防止光标在目标输入框内偏移
-#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && (A_TickCount < g_ArrowPostMoveSuppressUntil) && !GetKeyState("F2", "P") && !GetKeyState("``", "P")
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && (A_TickCount < g_ArrowPostMoveSuppressUntil) && !GetKeyState("F2", "P") && !GetKeyState("``", "P") && !GetKeyState("LWin", "P") && !GetKeyState("RWin", "P")
 *Left::return
 *Right::return
 *Up::return
@@ -13919,7 +13940,7 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2866 行
+* **代码行数**：2867 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -15013,6 +15034,7 @@ class WindowTileManager {
                 this.pinnedWindows.Delete(h)
         }
     }
+
     ; ==============================================================================
     ;           【三、 槽位定向移动 (支持置顶槽位平移释放与底层窗口即刻疏散)】
     ; ==============================================================================
@@ -16788,7 +16810,6 @@ TriggerTile3(*) => WindowTileManager.Tile(3)
 TriggerTile4(*) => WindowTileManager.Tile(4)
 TriggerTile5(*) => WindowTileManager.StackFive()
 TriggerTile6(*) => WindowTileManager.Tile(6)
-
 ````
 
 ---
@@ -18636,7 +18657,7 @@ if __name__ == "__main__":
 
 ````json
 {
-  "transparency": 31,
+  "transparency": 15,
   "sort_mode": "app_group"
 }
 ````

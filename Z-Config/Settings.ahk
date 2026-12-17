@@ -58,11 +58,11 @@ global CFG_ExcerptOffsetY       := 85
 global CFG_ExcerptSize          := "h44 w-1"
 
 ; [右上至正右：长/短视频与全网搜索组]
-global CFG_YouTubeOffsetX       := 40       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetX       := 13       ; YouTube (84x84)：11点半至12点方向
 global CFG_YouTubeOffsetY       := -50
 global CFG_YouTubeSize          := "h40 w-1"
-global CFG_GithubOffsetX        := 223      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
-global CFG_GithubOffsetY        := -108
+global CFG_GithubOffsetX        := 222      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
+global CFG_GithubOffsetY        := -55
 global CFG_GithubSize           := "h44 w-1"
 global CFG_XOffsetX             := 84       ; X (Twitter) (h44)：12点半方向
 global CFG_XOffsetY             := -98
@@ -96,9 +96,9 @@ global CFG_FirefoxOffsetY       := 640
 global CFG_FirefoxSize          := "h44 w-1"
 
 ; [国内三大电商比价搜索：淘宝、闲鱼、京东 (紧邻 Firefox 右侧顺延布局)]
-global CFG_ShoppingOffsetX      := 240      ; 电商搜索 (h44)：紧邻 Firefox(213) 顺延外侧
-global CFG_ShoppingOffsetY      := -51
-global CFG_ShoppingSize         := "h38 w-1"
+global CFG_ShoppingOffsetX      := 225      ; 电商搜索 (h44)：紧邻 Firefox(213) 顺延外侧
+global CFG_ShoppingOffsetY      := -100
+global CFG_ShoppingSize         := "h42 w-1"
 
 ; [Z-Library 电子书搜索 (紧邻电商搜索右侧顺延布局)]
 global CFG_ZLibraryOffsetX      := 182      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
@@ -155,9 +155,9 @@ global CFG_AnytxtOffsetY        := 670
 global CFG_AnytxtSize           := "h29 w-1"
 
 ; [左上/右上内容社区搜索：Bilibili & 小红书]
-global CFG_BilibiliOffsetX      := 140      ; Bilibili (h78)：11点钟方向
+global CFG_BilibiliOffsetX      := 112      ; Bilibili (h78)：11点钟方向
 global CFG_BilibiliOffsetY      := -54
-global CFG_BilibiliSize         := "h45 w-1"
+global CFG_BilibiliSize         := "h48 w-1"
 global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
 global CFG_XiaohongshuOffsetY   := -102
 global CFG_XiaohongshuSize      := "h44 w-1"
@@ -165,7 +165,7 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 ; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 85
-global CFG_PwaSize            := "h42 w-1"
+global CFG_PwaSize              := "h42 w-1"
 global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
 global CFG_WindowsListOffsetY   := 81
 global CFG_WindowsListSize      := "h48 w-1"
@@ -276,6 +276,16 @@ global HOME_LENS_TOGGLE_TIP_MS      := 750      ; 侧键(Home)+左键长按切�
 global ALT_LBUTTON_SHORT_CLICK_MS   := 260      ; Alt+鼠标左键短击切换槽位窗口判定阈值 (毫秒，超时或拖拽则透传原生左键)
 global ALT_LBUTTON_MIN_CLICK_MS     := 20       ; Alt+鼠标左键有效短击最小时长 (毫秒，过滤微动毛刺)
 global ALT_COMBO_COOLDOWN_MS        := 200      ; Alt+鼠标左键触发后的冷却时间 (毫秒，防止连击二次误触)
+global WIN_LBUTTON_HOLD_MS          := 260      ; Win+鼠标左键长按呼出桌面窗口列表阈值 (毫秒，与 Menu+左键一致)
+global WIN_LBUTTON_MIN_CLICK_MS     := 20       ; Win+鼠标左键有效短击最小时长 (毫秒，过滤微动毛刺)
+global WIN_COMBO_COOLDOWN_MS        := 200      ; Win+鼠标左键触发后的冷却时间 (毫秒，防止连击二次误触)
+global ESC_SHORT_PRESS_MS           := 350      ; Esc 键短按放行判定阈值 (毫秒，未触发组合键且在此时间内弹起则补发原生 Esc)
+global ESC_COMBO_ARM_MS             := 140      ; 长按 Esc 激活“Esc+左键关闭标签页”的最短按住预热时长 (毫秒，避免短按 Esc 与左键重叠误触)
+global ESC_LBUTTON_SHORT_CLICK_MS   := 300      ; 长按 Esc+鼠标左键短击触发 Ctrl+W 的时长上限 (毫秒，超时视为放弃)
+global ESC_LBUTTON_MIN_CLICK_MS     := 15       ; Esc+鼠标左键有效点击最小时长 (毫秒，过滤微动毛刺)
+global ESC_LBUTTON_DRAG_PX          := 8        ; Esc+鼠标左键允许的最大抖动位移 (px，超过视为拖拽放弃触发)
+global ESC_COMBO_COOLDOWN_MS        := 180      ; Esc+鼠标左键触发 Ctrl+W 后的冷却时间 (毫秒，防止微动连击误关多标签)
+global ESC_MAX_HOLD_MS              := 8000     ; Esc 键组合态硬超时上限 (毫秒，超时自动复位状态锁彻底杜绝卡死)
 global ARROW_LBUTTON_SHORT_CLICK_MS := 280      ; 方向左/右键+鼠标左键短击判定阈值 (毫秒，超过则视为长按不触发)
 global ARROW_UD_LBUTTON_CLICK_MS    := 450      ; 方向上/下键+鼠标左键触发最大化/最小化允许的按键时长上限 (毫秒)
 global ARROW_LBUTTON_MIN_CLICK_MS   := 15       ; 方向键组合下左键有效点击最小时长 (毫秒，过滤微动毛刺)

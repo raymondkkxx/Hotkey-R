@@ -753,7 +753,7 @@ class WindowCycle {
 
 +LButton::WindowCycle.ToggleMaximizeUnderMouse()
 
-#LButton::WindowCycle.Cycle()
+; #LButton 已迁移至 Z-Modules\Hotkeys.ahk ($#LButton::HandleWinLButton)，实现与 Menu+左键一致的槽位窗口切换与长按窗口列表
 #`::WindowCycle.Cycle()
 
 #j::WindowCycle.RestoreAllMinimized()

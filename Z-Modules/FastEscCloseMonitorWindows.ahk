@@ -6,23 +6,29 @@
 ;   1. 彻底解决跨屏同进程多窗口 (如 Chrome/VS Code) 被 ProcessClose 连坐误杀的 Bug。
 ;   2. 采用 Win32 MonitorFromWindow / MonitorFromRect 原生句柄比对，杜绝坐标计算漂移。
 ;   3. 对单屏独占进程保持瞬断强杀特性；对跨屏共用进程仅精准 WinClose 目标屏幕窗口。
+;   4. 导出 OnEscTapRelease()，被 Hotkey-R.ahk 引入时交由 Hotkeys.ahk 统一管理 *Esc Up，
+;      避免与“长按 Esc + 左键关闭标签页”产生热键冲突或误计数，独立运行时保持原样。
 ; ==============================================================================
 
 #SingleInstance Force
 
 ; --- 核心参数配置 ---
-global ESC_TRIGGER_COUNT  := 10      ; 触发所需的连续敲击次数
-global ESC_TAP_TIMEOUT_MS := 350     ; 单次敲击允许的最大间隔超时 (毫秒)
-global HUD_DURATION_MS    := 1500    ; 悬浮提示窗停留时间 (毫秒)
+global ESC_TRIGGER_COUNT   := 10      ; 触发所需的连续敲击次数
+global ESC_TAP_TIMEOUT_MS  := 350     ; 单次敲击允许的最大间隔超时 (毫秒)
+global HUD_DURATION_MS     := 1500    ; 悬浮提示窗停留时间 (毫秒)
+global g_FastEscStandalone := (A_ScriptFullPath == A_LineFile)
 
 ; --- 内部计数状态 ---
 global g_EscTapCount := 0
 
 ; ==============================================================================
-; 1. Esc 连击检测引擎 (物理弹起驱动 + 长按连发免疫)
+; 1. Esc 连击检测引擎 (物理弹起驱动 + 长按连发免疫 + 兼容 Hotkeys 统一调度)
 ; ==============================================================================
-~*Esc up::
-{
+#HotIf g_FastEscStandalone
+~*Esc up::OnEscTapRelease()
+#HotIf
+
+OnEscTapRelease() {
     global g_EscTapCount, ESC_TRIGGER_COUNT, ESC_TAP_TIMEOUT_MS
 
     g_EscTapCount++
@@ -38,6 +44,7 @@ global g_EscTapCount := 0
 
 ResetEscTapCount() {
     global g_EscTapCount := 0
+    SetTimer(ResetEscTapCount, 0)
 }
 
 ; ==============================================================================

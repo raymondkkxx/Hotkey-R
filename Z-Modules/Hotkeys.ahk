@@ -1,7 +1,7 @@
 ﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\Hotkeys.ahk
-; 说明: 全局功能键映射、多击与长按调度、防卡死侧键/方向键状态机与 Python/AHK 双热重载引擎
+; 说明: 全局功能键映射、多击与长按调度、防卡死侧键/Esc/方向键状态机与 Python/AHK 双热重载引擎
 ; ==============================================================================
 
 InstallKeybdHook(true, true)  ; 强制将 AHK 键盘钩子置于最前端，优先于 PowerToys FancyZones 拦截 Win+方向键
@@ -112,6 +112,59 @@ F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Men
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 
 ; ==============================================================================
+;           【Win + 鼠标左键：与 Menu + 鼠标左键一致 (短击切换槽位/最小化，长按窗口列表)】
+; ==============================================================================
+
+global g_LastWinLButtonFireTick := 0
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && !IsAppsKeySideButtonActive() && !IsHomeSideButtonActive()
+
+$#LButton::HandleWinLButton()
+
+#HotIf
+
+HandleWinLButton() {
+    global g_LastWinLButtonFireTick
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    global WIN_LBUTTON_HOLD_MS, WIN_LBUTTON_MIN_CLICK_MS, WIN_COMBO_COOLDOWN_MS
+
+    lbtnDownTick := A_TickCount
+    holdMs       := IsSet(WIN_LBUTTON_HOLD_MS)      ? WIN_LBUTTON_HOLD_MS      : 260
+    minClickMs   := IsSet(WIN_LBUTTON_MIN_CLICK_MS) ? WIN_LBUTTON_MIN_CLICK_MS : 20
+    cooldownMs   := IsSet(WIN_COMBO_COOLDOWN_MS)    ? WIN_COMBO_COOLDOWN_MS    : 200
+
+    if (g_LastWinLButtonFireTick > 0 && (lbtnDownTick - g_LastWinLButtonFireTick < cooldownMs)) {
+        KeyWait("LButton", "T0.5")
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
+
+    isShortClick := KeyWait("LButton", "T" . (holdMs / 1000.0))
+    lbtnDuration := A_TickCount - lbtnDownTick
+
+    g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+    if (!isShortClick) {
+        g_LastWinLButtonFireTick := A_TickCount
+        RadialCluster.HideAll()
+        WindowListManager.Show()
+        KeyWait("LButton", "T10.0")
+        g_LastWinLButtonFireTick := A_TickCount
+        return
+    }
+
+    if (lbtnDuration < minClickMs)
+        return
+
+    nowTick := A_TickCount
+    if (g_LastWinLButtonFireTick > 0 && (nowTick - g_LastWinLButtonFireTick < cooldownMs))
+        return
+
+    g_LastWinLButtonFireTick := nowTick
+    CycleOrMinimizeWindowUnderMouse()
+}
+
+; ==============================================================================
 ;           【Alt + 鼠标左键短击：切换鼠标所在槽位的窗口 (与 Menu + 左键短击一致)】
 ; ==============================================================================
 
@@ -181,6 +234,255 @@ HandleAltLButton() {
 
     g_LastAltLButtonFireTick := nowTick
     CycleOrMinimizeWindowUnderMouse()
+}
+
+; ==============================================================================
+;           【长按 Esc + 鼠标左键单击：模拟 Ctrl+W 关闭当前标签页 (短按与修饰键透传)】
+; ==============================================================================
+
+global g_EscHeld              := false
+global g_EscPassthrough       := false
+global g_EscComboUsed         := false
+global g_EscDownTick          := 0
+global g_EscHoldSeq           := 0
+global g_LastEscComboFireTick := 0
+global g_EscInCloseAction     := false
+
+IsEscHoldComboActive() {
+    global g_EscHeld, g_EscPassthrough, g_EscComboUsed, g_EscDownTick
+    global ESC_COMBO_ARM_MS, ESC_MAX_HOLD_MS
+
+    if (!g_EscHeld || g_EscPassthrough)
+        return false
+
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P") || GetKeyState("LWin", "P") || GetKeyState("RWin", "P"))
+        return false
+
+    ; 若系统切换焦点/UAC 吞掉 Esc Up，检测到物理 Esc 已松开则立即自愈清锁
+    if !GetKeyState("Esc", "P") {
+        g_EscHeld      := false
+        g_EscDownTick  := 0
+        g_EscComboUsed := false
+        return false
+    }
+
+    nowTick   := A_TickCount
+    maxHoldMs := IsSet(ESC_MAX_HOLD_MS) ? ESC_MAX_HOLD_MS : 8000
+    if (g_EscDownTick > 0 && (nowTick - g_EscDownTick > maxHoldMs)) {
+        g_EscHeld      := false
+        g_EscDownTick  := 0
+        g_EscComboUsed := false
+        return false
+    }
+
+    armMs := IsSet(ESC_COMBO_ARM_MS) ? ESC_COMBO_ARM_MS : 140
+    return (g_EscDownTick > 0 && (nowTick - g_EscDownTick >= armMs))
+}
+
+$*Esc::HandleEscKey()
+$*Esc Up::HandleEscKeyUp()
+
+HandleEscKey(*) {
+    global g_IsScriptPaused, g_EscHeld, g_EscPassthrough, g_EscComboUsed
+    global g_EscDownTick, g_EscHoldSeq, ESC_MAX_HOLD_MS
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        g_EscPassthrough := true
+        Send("{Blind}{Esc Down}")
+        return
+    }
+
+    maxHoldMs := IsSet(ESC_MAX_HOLD_MS) ? ESC_MAX_HOLD_MS : 8000
+    nowTick   := A_TickCount
+
+    ; 硬超时自愈：防止丢失 Esc Up 后状态永久粘滞
+    if (g_EscHeld && g_EscDownTick > 0 && (nowTick - g_EscDownTick > maxHoldMs)) {
+        g_EscHeld        := false
+        g_EscPassthrough := false
+        g_EscComboUsed   := false
+        g_EscDownTick    := 0
+    }
+
+    ; 已处于按住状态时忽略非透传硬件连发
+    if (g_EscHeld) {
+        if (g_EscPassthrough) {
+            Send("{Blind}{Esc Down}")
+        }
+        return
+    }
+
+    ; 按下瞬间同步关闭悬浮图标面板 (替代原 ~Esc::)
+    RadialCluster.HideAll()
+
+    ; 存在修饰键或已按住鼠标左/右键 (如 Ctrl+Shift+Esc / 取消拖拽或菜单) 时原样透传
+    if (GetKeyState("Shift", "P") || GetKeyState("Ctrl", "P") || GetKeyState("Alt", "P")
+     || GetKeyState("LWin", "P") || GetKeyState("RWin", "P")
+     || GetKeyState("LButton", "P") || GetKeyState("RButton", "P")) {
+        g_EscHeld        := true
+        g_EscPassthrough := true
+        g_EscComboUsed   := false
+        g_EscDownTick    := nowTick
+        g_EscHoldSeq++
+        Send("{Blind}{Esc Down}")
+        return
+    }
+
+    ; 记录本次独立 Esc 按压会话
+    g_EscHeld        := true
+    g_EscPassthrough := false
+    g_EscComboUsed   := false
+    g_EscDownTick    := nowTick
+    g_EscHoldSeq++
+}
+
+HandleEscKeyUp(*) {
+    global g_IsScriptPaused, g_EscHeld, g_EscPassthrough, g_EscComboUsed
+    global g_EscDownTick, g_EscHoldSeq, ESC_SHORT_PRESS_MS
+
+    wasHeld        := g_EscHeld
+    wasPassthrough := g_EscPassthrough
+    wasComboUsed   := g_EscComboUsed
+    downTick       := g_EscDownTick
+
+    g_EscHeld        := false
+    g_EscPassthrough := false
+    g_EscComboUsed   := false
+    g_EscDownTick    := 0
+    g_EscHoldSeq++
+
+    if (g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+        if (wasPassthrough)
+            Send("{Blind}{Esc Up}")
+        return
+    }
+
+    if (wasPassthrough) {
+        Send("{Blind}{Esc Up}")
+        return
+    }
+
+    ; 已触发 Esc+左键关闭标签页：吞掉弹起，不补发 Esc 也不计入 10 连击
+    if (wasComboUsed)
+        return
+
+    ; 常规短按：补发原生 Esc 并计入 FastEscCloseMonitorWindows 的 10 连击
+    shortMs := IsSet(ESC_SHORT_PRESS_MS) ? ESC_SHORT_PRESS_MS : 350
+    if (wasHeld && downTick > 0 && (A_TickCount - downTick <= shortMs)) {
+        SendEvent("{Esc}")
+        OnEscTapRelease()
+    }
+}
+
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && !IsAppsKeySideButtonActive() && !IsHomeSideButtonActive() && (GetActiveArrowHoldDir() == "") && IsEscHoldComboActive()
+
+LButton::HandleEscLButton()
+
+#HotIf
+
+HandleEscLButton() {
+    global g_EscHoldSeq, g_EscComboUsed, g_LastEscComboFireTick
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    global ESC_LBUTTON_SHORT_CLICK_MS, ESC_LBUTTON_MIN_CLICK_MS, ESC_LBUTTON_DRAG_PX, ESC_COMBO_COOLDOWN_MS
+
+    holdSeq    := g_EscHoldSeq
+    downTick   := A_TickCount
+    shortMs    := IsSet(ESC_LBUTTON_SHORT_CLICK_MS) ? ESC_LBUTTON_SHORT_CLICK_MS : 300
+    minClickMs := IsSet(ESC_LBUTTON_MIN_CLICK_MS)   ? ESC_LBUTTON_MIN_CLICK_MS   : 15
+    dragPx     := IsSet(ESC_LBUTTON_DRAG_PX)        ? ESC_LBUTTON_DRAG_PX        : 8
+    cooldownMs := IsSet(ESC_COMBO_COOLDOWN_MS)      ? ESC_COMBO_COOLDOWN_MS      : 180
+
+    ; 立即锁定组合意图并清零 Esc 10 连击残留计数
+    g_EscComboUsed := true
+    ResetEscTapCount()
+
+    if (g_LastEscComboFireTick > 0 && (downTick - g_LastEscComboFireTick < cooldownMs)) {
+        KeyWait("LButton", "T0.5")
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        return
+    }
+
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&x0, &y0)
+    CoordMode("Mouse", oldCoord)
+
+    isAborted := false
+    while GetKeyState("LButton", "P") {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&cx, &cy)
+        CoordMode("Mouse", oldCoord)
+
+        dist := Sqrt(((cx - x0) ** 2) + ((cy - y0) ** 2))
+        if (dist > dragPx || (A_TickCount - downTick > shortMs)) {
+            isAborted := true
+            break
+        }
+        Sleep(10)
+    }
+
+    lbtnDuration := A_TickCount - downTick
+    g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+    if (isAborted) {
+        KeyWait("LButton", "T10.0")
+        return
+    }
+
+    if (lbtnDuration < minClickMs)
+        return
+
+    nowTick := A_TickCount
+    if (g_LastEscComboFireTick > 0 && (nowTick - g_LastEscComboFireTick < cooldownMs))
+        return
+
+    ; 防止跨会话误触发 (允许点击期间先松开 Esc 产生的 +1 递增)
+    if (g_EscHoldSeq != holdSeq && g_EscHoldSeq != holdSeq + 1)
+        return
+
+    g_LastEscComboFireTick := nowTick
+    CloseTabUnderMouse()
+}
+
+CloseTabUnderMouse() {
+    global g_FloatingGuisActive, g_EscInCloseAction
+    if (g_EscInCloseAction)
+        return
+
+    g_EscInCloseAction := true
+    try {
+        if (g_FloatingGuisActive)
+            RadialCluster.HideAll()
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        targetHwnd := WindowCycle.ResolveTargetWindowAtPoint(mX, mY, rawHwnd)
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        ; 鼠标悬停于非激活窗口时，先前置并确认激活后再发送 Ctrl+W
+        if (WinActive("A") != targetHwnd) {
+            SysUtils.BringToTop(targetHwnd)
+            WinWaitActive("ahk_id " . targetHwnd, , 0.35)
+            if (WinActive("A") != targetHwnd)
+                return
+            Sleep(20)
+        }
+
+        ; 清理残留修饰键并使用虚拟键码 vk57 (W) 确保中英文输入法下均稳定触发 Ctrl+W
+        SendEvent("{Blind}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(10)
+        SendEvent("{Ctrl Down}")
+        Sleep(15)
+        SendEvent("{vk57}")
+        Sleep(15)
+        SendEvent("{Ctrl Up}")
+    } finally {
+        g_EscInCloseAction := false
+    }
 }
 
 ; ==============================================================================
@@ -936,8 +1238,7 @@ NavigateBackUnderMouse(fromSideButton := false) {
 ^+y::TriggerYouGlish()
 
 ~WheelUp::
-~WheelDown::
-~Esc:: {
+~WheelDown:: {
     RadialCluster.HideAll()
 }
 
