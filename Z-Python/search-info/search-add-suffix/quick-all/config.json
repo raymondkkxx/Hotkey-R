@@ -5,7 +5,7 @@
       "name": "抖音搜索",
       "url": "https://www.douyin.com/search/{q}",
       "app": true,
-      "enabled": false,
+      "enabled": true,
       "icon": "douyin.png",
       "is_gemini": false
     },
@@ -23,7 +23,7 @@
       "name": "Bilibili",
       "url": "https://search.bilibili.com/all?keyword={q}",
       "app": true,
-      "enabled": false,
+      "enabled": true,
       "icon": "bilibili.png",
       "is_gemini": false
     },
@@ -41,7 +41,7 @@
       "name": "知乎搜索",
       "url": "https://www.zhihu.com/search?type=content&q={q}",
       "app": true,
-      "enabled": false,
+      "enabled": true,
       "icon": "zhihu.png",
       "is_gemini": false
     },
@@ -87,7 +87,7 @@
       "url": "https://s.taobao.com/search?q={q}",
       "app": true,
       "icon": "shopping.png",
-      "enabled": true,
+      "enabled": false,
       "is_gemini": false
     },
     {
@@ -96,7 +96,7 @@
       "url": "https://www.goofish.com/search?q={q}",
       "app": true,
       "icon": "shopping.png",
-      "enabled": true,
+      "enabled": false,
       "is_gemini": false
     },
     {
@@ -105,6 +105,15 @@
       "url": "https://search.jd.com/Search?keyword={q}",
       "app": true,
       "icon": "shopping.png",
+      "enabled": false,
+      "is_gemini": false
+    },
+    {
+      "id": "custom_14",
+      "name": "小红书",
+      "url": "https://www.xiaohongshu.com/search_result/?keyword={q}",
+      "app": true,
+      "icon": "search.png",
       "enabled": true,
       "is_gemini": false
     },

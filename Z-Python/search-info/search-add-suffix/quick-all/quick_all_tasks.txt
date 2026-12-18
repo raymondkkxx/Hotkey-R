@@ -1,3 +1,4 @@
-app|https://s.taobao.com/search?q={q}
-app|https://www.goofish.com/search?q={q}
-app|https://search.jd.com/Search?keyword={q}
+app|https://www.douyin.com/search/{q}
+app|https://search.bilibili.com/all?keyword={q}
+app|https://www.zhihu.com/search?type=content&q={q}
+app|https://www.xiaohongshu.com/search_result/?keyword={q}
