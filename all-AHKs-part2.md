@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-18 02:51:41  
+> **生成时间**：2026-12-21 03:04:05  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **16 ~ 26** | **11** 个文件 | **9975** 行 | 源码大小 **354.23 KB**）  
-> **全局总计**：共 **3** 卷 | **38** 个模块与脚本 | 总行数：**23648** 行 | 源码总大小：**896.65 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **16 ~ 26** | **11** 个文件 | **10144** 行 | 源码大小 **359.71 KB**）  
+> **全局总计**：共 **3** 卷 | **38** 个模块与脚本 | 总行数：**23825** 行 | 源码总大小：**902.91 KB**  
 
 ---
 
@@ -11,8 +11,8 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 15 | 15 | 6668 | 279.38 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 16 ~ 26 | 11 | 9975 | 354.23 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 15 | 15 | 6676 | 280.16 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 16 ~ 26 | 11 | 10144 | 359.71 |
 | 3/3 | `all-AHKs-part3.md` | 27 ~ 38 | 12 | 7005 | 263.04 |
 
 ---
@@ -28,7 +28,7 @@
 | 20 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
 | 21 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
 | 22 | `SemiconductorSearch.ahk` | `Z-Modules\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 4.11 | 100 |
-| 23 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 69.77 | 2093 |
+| 23 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 75.26 | 2262 |
 | 24 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 25 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
 | 26 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 105.98 | 2867 |
@@ -4783,10 +4783,10 @@ TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
 * **相对路径**：`Z-Modules\SiteSearch.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\SiteSearch.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2093 行
+* **代码行数**：2262 行
 
 ````autohotkey
-﻿#Requires AutoHotkey v2.0
+#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\SiteSearch.ahk
 ; 说明: Gemini 与 ChatGPT 自动投递、全网多平台搜索调度、电商聚合比价、前后缀管理器与本地 Everything/AnyTXT
@@ -5169,6 +5169,175 @@ TriggerUploadNewWindow(customText := "", autoSend := false) {
         SysUtils.SafeSetClipboard(oldClip)
     } else {
         SysUtils.ShowTip("打开 Gemini 新窗口超时，请重试。", 2000)
+    }
+}
+
+; ==============================================================================
+;   【Claude (cladue.png) 悬浮图标：完全复刻 Gemini 左键当前窗口 / 右键新窗口投递】
+; ==============================================================================
+
+TriggerClaudeUpload(*) {
+    global g_IsImageReady, g_IsTextReady, g_SavedImageClip, g_LastImageCopyTime, g_LastCopiedText, URL_Claude, PATH_Chrome
+    RadialCluster.HideAll()
+    g_IsImageReady := false
+    g_IsTextReady  := false
+    
+    try {
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(30)
+
+        oldMode := A_TitleMatchMode
+        SetTitleMatchMode(2)
+        targetTitle := "Claude"
+        
+        if WinActive(targetTitle) {
+            if !IsGeminiInputFocused() {
+                Send("gi")
+                Sleep(150)
+                Send("^{End}")
+                Sleep(60)
+            }
+        } else if WinExist(targetTitle) {
+            WinActivate(targetTitle)
+            WinWaitActive(targetTitle, , 2)
+            Sleep(100)
+            if !IsGeminiInputFocused() {
+                Send("gi")
+                Sleep(150)
+                Send("^{End}")
+                Sleep(60)
+            }
+        } else {
+            browserExe := (PATH_Chrome != "" && FileExist(PATH_Chrome)) ? ('"' PATH_Chrome '"') : "chrome.exe"
+            Run(browserExe ' --app="' URL_Claude '"')
+            if WinWait(targetTitle, , 6) {
+                WinActivate(targetTitle)
+                WinWaitActive(targetTitle, , 2)
+                Sleep(2000)
+                Send("{Esc}")
+                Sleep(60)
+                Send("gi")
+                Sleep(300)
+            } else {
+                Sleep(1000)
+            }
+        }
+        SetTitleMatchMode(oldMode)
+
+        hasRecentImg := (IsSet(g_SavedImageClip) && g_SavedImageClip != "" && (g_LastImageCopyTime > 0 && (A_TickCount - g_LastImageCopyTime < 8000)))
+        if (hasRecentImg) {
+            SysUtils.SafeSetClipboard(g_SavedImageClip)
+            ClipWait(0.5, 1)
+            Sleep(80)
+        } else if (SysUtils.SafeGetClipboard() == "" && IsSet(g_LastCopiedText) && g_LastCopiedText != "") {
+            SysUtils.SafeSetClipboard(g_LastCopiedText)
+            ClipWait(0.5, 1)
+            Sleep(50)
+        }
+
+        SendEvent("{Blind}{Ctrl Down}v{Ctrl Up}")
+        Sleep(200)
+
+    } catch as err {
+        MsgBox("无法启动或投递至 Claude：`n" . err.Message, "启动错误")
+    }
+}
+
+TriggerClaudeUploadNewWindow(customText := "", autoSend := false) {
+    global g_LastCopiedText, g_SavedImageClip, g_LastImageCopyTime, g_IsImageReady, g_IsTextReady, URL_Claude, PATH_Chrome
+    RadialCluster.HideAll()
+    g_IsImageReady := false
+    g_IsTextReady  := false
+
+    srcText := (customText != "") ? customText : ((g_LastCopiedText != "") ? g_LastCopiedText : SysUtils.SafeGetClipboard())
+    hasImg  := (customText == "") && ((g_LastImageCopyTime > 0 && (A_TickCount - g_LastImageCopyTime) < 8000 && g_SavedImageClip != "")
+            || DllCall("IsClipboardFormatAvailable", "UInt", 2)
+            || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+            || DllCall("IsClipboardFormatAvailable", "UInt", 17)
+            || DllCall("IsClipboardFormatAvailable", "UInt", 15))
+
+    if (hasImg && customText == "")
+        srcText := ""
+
+    if (srcText == "" && !hasImg && SysUtils.SafeGetClipboard() == "") {
+        SysUtils.ShowTip("⚠️ 剪贴板中无有效内容", 1500)
+        return
+    }
+
+    existingWins := Map()
+    try {
+        for hwnd in WinGetList("Claude")
+            existingWins[hwnd] := true
+    }
+
+    browserExe := FileExist(PATH_Chrome) ? ('"' PATH_Chrome '"') : "chrome.exe"
+    try {
+        Run(browserExe ' --new-window --app="' URL_Claude '"')
+    } catch as err {
+        MsgBox("无法启动 Claude，请检查路径。`n" . URL_Claude, "启动错误")
+        return
+    }
+
+    newHwnd := 0
+    startTime := A_TickCount
+    while (A_TickCount - startTime < 10000) {
+        try {
+            for hwnd in WinGetList("Claude") {
+                if !existingWins.Has(hwnd) {
+                    newHwnd := hwnd
+                    break 2
+                }
+            }
+        }
+        Sleep(150)
+    }
+
+    if (newHwnd) {
+        WinActivate("ahk_id " newHwnd)
+        WinWaitActive("ahk_id " newHwnd, , 3)
+        Sleep(2500)
+
+        Loop 3 {
+            WinActivate("ahk_id " newHwnd)
+            Send("{Esc}")
+            Sleep(100)
+            Send("gi")
+            Sleep(400)
+        }
+
+        oldClip := SysUtils.SafeGetClipboardAll()
+
+        if (hasImg) {
+            if (g_SavedImageClip != "") {
+                SysUtils.SafeSetClipboard(g_SavedImageClip)
+            }
+            if ClipWait(1, 1) {
+                Sleep(100)
+                Send("^v")
+                Sleep(2000)
+            }
+        }
+
+        if (srcText != "") {
+            SysUtils.SafeSetClipboard(srcText)
+            if ClipWait(1) {
+                Sleep(100)
+                Send("^v")
+                Sleep(800)
+            }
+        } else if (!hasImg && SysUtils.SafeGetClipboard() != "") {
+            Send("^v")
+            Sleep(400)
+        }
+
+        if (autoSend) {
+            SendEvent("{Ctrl down}{Enter}{Ctrl up}")
+            Sleep(400)
+        }
+
+        SysUtils.SafeSetClipboard(oldClip)
+    } else {
+        SysUtils.ShowTip("打开 Claude 新窗口超时，请重试。", 2000)
     }
 }
 
@@ -6879,6 +7048,7 @@ GetClipboardImageFiles() {
     }
     return imgList
 }
+
 ````
 
 ---

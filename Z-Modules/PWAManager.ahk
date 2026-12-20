@@ -1040,9 +1040,7 @@ class PWAManager {
             curWins := this.GetAllChromeTopWindows()
             for hwnd, _ in curWins {
                 if (!existingWins.Has(hwnd) && hwnd != origHwnd) {
-                    WindowTileManager.processedHwnds[hwnd] := A_TickCount
-                    WindowTileManager.suppressAutoResizeHwnd := hwnd
-                    WindowTileManager.suppressAutoResizeUntil := A_TickCount + 3000
+                    WindowTileManager.SuppressAutoTile(hwnd, 3000)
 
                     if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
                         continue
@@ -1069,9 +1067,7 @@ class PWAManager {
         if (!newHwnd || !WinExist("ahk_id " . newHwnd))
             return
 
-        WindowTileManager.processedHwnds[newHwnd] := A_TickCount
-        WindowTileManager.suppressAutoResizeHwnd := newHwnd
-        WindowTileManager.suppressAutoResizeUntil := A_TickCount + 3000
+        WindowTileManager.SuppressAutoTile(newHwnd, 3000)
 
         if (state.wasPinned && IsObject(state.pin)) {
             if (WindowTileManager.pinnedWindows.Has(origHwnd)) {
@@ -1104,12 +1100,23 @@ class PWAManager {
                 try WindowTileManager.EvacuateSlot(state.pin.mon, state.pin.slotIdx, newHwnd)
             }
         } else if (state.minMax == 1) {
-            if (WinGetMinMax("ahk_id " . newHwnd) == 1)
+            curMinMax := 0
+            try curMinMax := WinGetMinMax("ahk_id " . newHwnd)
+            if (curMinMax == -1 || (curMinMax == 1 && state.mon > 0 && WindowTileManager.GetWindowMonitor(newHwnd) != state.mon)) {
                 try WinRestore("ahk_id " . newHwnd)
-
-            try WinMove(state.x + 80, state.y + 80, Max(400, state.w - 160), Max(300, state.h - 160), "ahk_id " . newHwnd)
-            Sleep(25)
+                Sleep(20)
+                curMinMax := 0
+            }
+            mwL := state.x, mwT := state.y, mwR := state.x + state.w, mwB := state.y + state.h
+            if (state.mon > 0)
+                try MonitorGetWorkArea(state.mon, &mwL, &mwT, &mwR, &mwB)
+            if (curMinMax != 1) {
+                try WinMove(mwL, mwT, mwR - mwL, mwB - mwT, "ahk_id " . newHwnd)
+                Sleep(20)
+            }
             try WinMaximize("ahk_id " . newHwnd)
+            if (WinExist("ahk_id " . newHwnd) && WinGetMinMax("ahk_id " . newHwnd) != 1)
+                DllCall("User32\ShowWindow", "Ptr", newHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
         } else {
             if (WinGetMinMax("ahk_id " . newHwnd) != 0)
                 try WinRestore("ahk_id " . newHwnd)
@@ -1132,10 +1139,20 @@ class PWAManager {
         if (state.minMax == 1) {
             curMinMax := 0
             try curMinMax := WinGetMinMax("ahk_id " . newHwnd)
-            if (curMinMax != 1) {
-                try WinMove(state.x + 80, state.y + 80, Max(400, state.w - 160), Max(300, state.h - 160), "ahk_id " . newHwnd)
+            wrongMon := (curMinMax == 1 && state.mon > 0 && WindowTileManager.GetWindowMonitor(newHwnd) != state.mon)
+            if (curMinMax != 1 || wrongMon) {
+                if (curMinMax == -1 || wrongMon) {
+                    try WinRestore("ahk_id " . newHwnd)
+                    Sleep(20)
+                }
+                mwL := state.x, mwT := state.y, mwR := state.x + state.w, mwB := state.y + state.h
+                if (state.mon > 0)
+                    try MonitorGetWorkArea(state.mon, &mwL, &mwT, &mwR, &mwB)
+                try WinMove(mwL, mwT, mwR - mwL, mwB - mwT, "ahk_id " . newHwnd)
                 Sleep(20)
                 try WinMaximize("ahk_id " . newHwnd)
+                if (WinExist("ahk_id " . newHwnd) && WinGetMinMax("ahk_id " . newHwnd) != 1)
+                    DllCall("User32\ShowWindow", "Ptr", newHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
             }
         } else {
             cx := 0, cy := 0, cw := 0, ch := 0

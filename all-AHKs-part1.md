@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-18 02:51:41  
+> **生成时间**：2026-12-21 03:04:05  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6668** 行 | 源码大小 **279.38 KB**）  
-> **全局总计**：共 **3** 卷 | **38** 个模块与脚本 | 总行数：**23648** 行 | 源码总大小：**896.65 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6676** 行 | 源码大小 **280.16 KB**）  
+> **全局总计**：共 **3** 卷 | **38** 个模块与脚本 | 总行数：**23825** 行 | 源码总大小：**902.91 KB**  
 
 ---
 
@@ -11,8 +11,8 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6668 | 279.38 |
-| 2/3 | `all-AHKs-part2.md` | 16 ~ 26 | 11 | 9975 | 354.23 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6676 | 280.16 |
+| 2/3 | `all-AHKs-part2.md` | 16 ~ 26 | 11 | 10144 | 359.71 |
 | 3/3 | `all-AHKs-part3.md` | 27 ~ 38 | 12 | 7005 | 263.04 |
 
 ---
@@ -22,14 +22,14 @@
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.16 | 135 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.54 | 382 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 22.17 | 372 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.63 | 134 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.59 | 383 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 22.39 | 375 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.72 | 135 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 61.11 | 1229 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 61.52 | 1232 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
 | 12 | `CalcPlot3DSearch.ahk` | `Z-Modules\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.72 | 263 |
@@ -195,7 +195,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：382 行
+* **代码行数**：383 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -380,6 +380,7 @@ global PATH_LauncherManagerVbs        := A_ScriptDir "\all_for_ahk\programNfolde
 
 ; --- 常用网络服务 URL ---
 global URL_Gemini            := "https://gemini.google.com/app"
+global URL_Claude            := "https://claude.ai/new"
 global URL_ChatGPT           := "https://chatgpt.com/"
 global URL_GoogleLens        := "https://lens.google.com/"
 global URL_YouGlish          := "https://youglish.com/"
@@ -580,6 +581,7 @@ if !FileExist(APP_WeType) {
         }
     }
 }
+
 ````
 
 ---
@@ -590,7 +592,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：372 行
+* **代码行数**：375 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -612,28 +614,31 @@ global CFG_RadialItemDisplayMs      := 3500     ; 单个悬浮图标展示时长
 global CFG_PromptManagerOffsetX := -182     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
 global CFG_PromptManagerOffsetY := 38
 global CFG_PromptManagerSize    := "h42 w-1"
-global CFG_PromptOffsetX        := -180     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
-global CFG_PromptOffsetY        := -93
+global CFG_PromptOffsetX        := -50     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
+global CFG_PromptOffsetY        := 425
 global CFG_PromptSize           := "h30 w-1"
-global CFG_SnipastePasteOffsetX := -100     ; Snipaste 贴图 (h46)：位于 Gemini 左侧紧邻位置
-global CFG_SnipastePasteOffsetY := -168
+global CFG_SnipastePasteOffsetX := -155     ; Snipaste 贴图 (h46)：位于 Gemini 左侧紧邻位置
+global CFG_SnipastePasteOffsetY := -155
 global CFG_SnipastePasteSize    := "h46 w-1"
-global CFG_OpenAIOffsetX        := -52      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
-global CFG_OpenAIOffsetY        := -170
-global CFG_OpenAISize           := "h46 w-1"
-global CFG_WeChatOffsetX        := 0        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
-global CFG_WeChatOffsetY        := -169
-global CFG_WeChatSize           := "h46 w-1"
-global CFG_GeminiOffsetX        := -81      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
-global CFG_GeminiOffsetY        := -115
-global CFG_GeminiSize           := "h49 w-1"
-global CFG_PadlockOffsetX       := -210     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
-global CFG_PadlockOffsetY       := -165
+global CFG_OpenAIOffsetX        := -208      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
+global CFG_OpenAIOffsetY        := -104
+global CFG_OpenAISize           := "h41 w-1"
+global CFG_WeChatOffsetX        := -110        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
+global CFG_WeChatOffsetY        := -155
+global CFG_WeChatSize           := "h45 w-1"
+global CFG_GeminiOffsetX        := -109      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
+global CFG_GeminiOffsetY        := -106
+global CFG_GeminiSize           := "h44 w-1"
+global CFG_ClaudeOffsetX        := -160     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
+global CFG_ClaudeOffsetY        := -110
+global CFG_ClaudeSize           := "h44 w-1"
+global CFG_PadlockOffsetX       := -150     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := 135
 global CFG_PadlockSize          := "h35 w-1"
 
 ; [聚合多功能全网搜索中心]
-global CFG_QuickAllOffsetX      := -3       ; 聚合搜索 (h44)：12点钟正上方核心带
-global CFG_QuickAllOffsetY      := -102
+global CFG_QuickAllOffsetX      := -100       ; 聚合搜索 (h44)：12点钟正上方核心带
+global CFG_QuickAllOffsetY      := -50
 global CFG_QuickAllSize         := "h44 w-1"
 
 ; [截屏与贴图组]
@@ -678,9 +683,9 @@ global CFG_GoogleImageOffsetX   := 108      ; Google 图片 (h52)：4点钟方�
 global CFG_GoogleImageOffsetY   := 40
 global CFG_GoogleImageSize      := "h46 w-1"
 
-global CFG_GoogleLensOffsetX    := -155     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
-global CFG_GoogleLensOffsetY    := -146
-global CFG_GoogleLensSize       := "h44 w-1"
+global CFG_GoogleLensOffsetX    := -210     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
+global CFG_GoogleLensOffsetY    := -155
+global CFG_GoogleLensSize       := "h45 w-1"
 
 ; [Edge 与 Firefox 默认引擎浏览器搜索 (紧邻 Google 附近布局)]
 global CFG_EdgeOffsetX          := 216      ; Edge 搜索：位于 Google 顺时针外侧
@@ -965,6 +970,7 @@ global g_CycleWinList           := []
 global g_CycleIndex             := 0
 global g_CycleLastTick          := 0
 global g_CycleMonitor           := 0
+
 ````
 
 ---
@@ -975,7 +981,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：134 行
+* **代码行数**：135 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1033,6 +1039,7 @@ global ICON_Tray          := ResolveIconPath("raymond.png", PATH_AppDir "photo\t
 ; --- AI 生产力与悬浮控制锁图标 ---
 global ICON_Prompt        := ResolveIconPath("gemini_prompt.png")
 global ICON_Gemini        := ResolveIconPath("gemini.png")
+global ICON_Claude        := ResolveIconPath("cladue.png", PATH_AppDir "photo\claude.png")
 global ICON_Padlock       := ResolveIconPath("padlock.png")
 global ICON_OpenAI        := ResolveIconPath("openai.png")
 global ICON_PromptManager := ResolveIconPath("prompt.png", A_ScriptDir "\Z-Resources\prompts\prompt.png")
@@ -1112,6 +1119,7 @@ global ICON_Tile3         := ResolveIconPath("3.png")
 global ICON_Tile4         := ResolveIconPath("4.png")
 global ICON_Tile5         := ResolveIconPath("5.png")
 global ICON_Tile6         := ResolveIconPath("6.png")
+
 ````
 
 ---
@@ -1486,7 +1494,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1229 行
+* **代码行数**：1232 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1772,9 +1780,10 @@ class RadialCluster {
         this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h42 w-1", "词库")
         this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h30 w-1")
         this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h46 w-1", "贴图")
-        this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h46 w-1", "GPT")
-        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h46 w-1", "微信")
-        this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h49 w-1")
+        this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h41 w-1", "GPT")
+        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h45 w-1", "微信")
+        this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h44 w-1")
+        this.AddItem("claude",         "ClaudeUploader",          ICON_Claude,        CFG_ClaudeOffsetX,        CFG_ClaudeOffsetY,        "TriggerClaudeUpload",         "TriggerClaudeUploadNewWindow", "h44 w-1", "Claude")
         this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h35 w-1", "固定")
 
         ; 2. 聚合全网多模态搜索核心
@@ -1798,7 +1807,7 @@ class RadialCluster {
         this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "h44 w-1", "GH")
         this.AddItem("google",       "GoogleSearcher",          ICON_Google,      CFG_GoogleOffsetX,      CFG_GoogleOffsetY,      "TriggerGoogleSearch",       "OpenGooglePromptUI",      "h46 w-1")
         this.AddItem("google_image", "GoogleImageSearcher",     ICON_GoogleImage, CFG_GoogleImageOffsetX, CFG_GoogleImageOffsetY, "TriggerGoogleImageSearch", "",                        "h46 w-1")
-        this.AddItem("google_lens",  "GoogleLensSearcher",      ICON_GoogleLens,  CFG_GoogleLensOffsetX,  CFG_GoogleLensOffsetY,  "TriggerGoogleLensPwa",      "TriggerGoogleLensCapture", "h44 w-1", "Lens")
+        this.AddItem("google_lens",  "GoogleLensSearcher",      ICON_GoogleLens,  CFG_GoogleLensOffsetX,  CFG_GoogleLensOffsetY,  "TriggerGoogleLensPwa",      "TriggerGoogleLensCapture", "h45 w-1", "Lens")
 
         ; 5. Edge 与 Firefox 悬浮搜索
         this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "h44 w-1", "Edge")
@@ -2200,9 +2209,9 @@ class RadialCluster {
 
         for id, item in this.items {
             if (isPureFile) {
-                isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "padlock")
+                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "padlock")
             } else {
-                isTarget := (id == "prompt" || id == "gemini" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
+                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
             }
             item.visible := (isTarget && item.offY < 230)
         }
@@ -2612,6 +2621,8 @@ ShowWeChatIcon(duration := -1)       => RadialCluster.ShowItem("wechat", duratio
 HideWeChatIcon(*)                      => RadialCluster.HideItem("wechat")
 ShowFloatingIcon(duration := -1)     => RadialCluster.ShowItem("gemini", duration)
 HideFloatingIcon(*)                    => RadialCluster.HideItem("gemini")
+ShowClaudeIcon(duration := -1)       => RadialCluster.ShowItem("claude", duration)
+HideClaudeIcon(*)                      => RadialCluster.HideItem("claude")
 ShowQuickAllIcon(duration := -1)     => RadialCluster.ShowItem("quick-all", duration)
 HideQuickAllIcon(*)                    => RadialCluster.HideItem("quick-all")
 ShowPixPinIcon(duration := -1)       => RadialCluster.ShowItem("pixpin", duration)
@@ -2718,6 +2729,7 @@ ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duratio
 HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
 ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
+
 ````
 
 ---

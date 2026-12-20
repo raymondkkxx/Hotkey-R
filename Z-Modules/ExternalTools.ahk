@@ -780,6 +780,7 @@ OpenDesktopFolderTop() {
 
     if (newHwnd && WinExist("ahk_id " . newHwnd)) {
         SysUtils.BringToTop(newHwnd)
+        WindowTileManager.ScheduleAutoTile(newHwnd, 40)
     } else {
         if WinExist("ahk_class CabinetWClass") {
             WinActivate("ahk_class CabinetWClass")
