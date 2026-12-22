@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-21 03:04:05  
+> **生成时间**：2026-12-23 02:12:44  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6676** 行 | 源码大小 **280.16 KB**）  
-> **全局总计**：共 **3** 卷 | **38** 个模块与脚本 | 总行数：**23825** 行 | 源码总大小：**902.91 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6677** 行 | 源码大小 **280.22 KB**）  
+> **全局总计**：共 **3** 卷 | **44** 个模块与脚本 | 总行数：**24404** 行 | 源码总大小：**928.69 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6676 | 280.16 |
-| 2/3 | `all-AHKs-part2.md` | 16 ~ 26 | 11 | 10144 | 359.71 |
-| 3/3 | `all-AHKs-part3.md` | 27 ~ 38 | 12 | 7005 | 263.04 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6677 | 280.22 |
+| 2/3 | `all-AHKs-part2.md` | 16 ~ 29 | 14 | 9233 | 332.2 |
+| 3/3 | `all-AHKs-part3.md` | 30 ~ 44 | 15 | 8494 | 316.27 |
 
 ---
 
@@ -34,7 +34,7 @@
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
 | 12 | `CalcPlot3DSearch.ahk` | `Z-Modules\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.72 | 263 |
 | 13 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.5 | 462 |
-| 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.05 | 1206 |
+| 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.11 | 1207 |
 | 15 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
 
 ---
@@ -5421,7 +5421,7 @@ ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
 * **相对路径**：`Z-Modules\ExternalTools.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ExternalTools.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1206 行
+* **代码行数**：1207 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -6206,6 +6206,7 @@ OpenDesktopFolderTop() {
 
     if (newHwnd && WinExist("ahk_id " . newHwnd)) {
         SysUtils.BringToTop(newHwnd)
+        WindowTileManager.ScheduleAutoTile(newHwnd, 40)
     } else {
         if WinExist("ahk_class CabinetWClass") {
             WinActivate("ahk_class CabinetWClass")

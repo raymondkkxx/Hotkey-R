@@ -221,32 +221,32 @@ global CFG_DesktopOffsetX       := -113     ; 最小化鼠标所在屏幕全部�
 global CFG_DesktopOffsetY       := 86
 global CFG_DesktopSize          := "h42 w-1"
 
-global CFG_Tile1OffsetX         := -67
-global CFG_Tile1OffsetY         := 130
-global CFG_Tile1Size            := "h44 w-1"
+global CFG_Tile1OffsetX         := -57
+global CFG_Tile1OffsetY         := 132
+global CFG_Tile1Size            := "h38 w-1"
 
-global CFG_Tile2OffsetX         := -25
-global CFG_Tile2OffsetY         := 133
-global CFG_Tile2Size            := "h44 w-1"
+global CFG_Tile2OffsetX         := -26
+global CFG_Tile2OffsetY         := 132
+global CFG_Tile2Size            := "h37 w-1"
 
-global CFG_Tile3OffsetX         := 28
+global CFG_Tile3OffsetX         := 3
 global CFG_Tile3OffsetY         := 132
-global CFG_Tile3Size            := "h44 w-1"
+global CFG_Tile3Size            := "h38 w-1"
 
-global CFG_Tile4OffsetX         := 69
+global CFG_Tile4OffsetX         := 35
 global CFG_Tile4OffsetY         := 132
-global CFG_Tile4Size            := "h44 w-1"
+global CFG_Tile4Size            := "h40 w-1"
 
 ; [1/3 屏宽 5 窗口重叠堆叠 (等同于 F2 + 5)]
-global CFG_Tile5OffsetX         := 110
-global CFG_Tile5OffsetY         := 130
-global CFG_Tile5Size            := "h44 w-1"
+global CFG_Tile5OffsetX         := 67
+global CFG_Tile5OffsetY         := 132
+global CFG_Tile5Size            := "h39 w-1"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
 
 ; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
-global CFG_Tile6OffsetX         := 159
-global CFG_Tile6OffsetY         := 130
-global CFG_Tile6Size            := "h44 w-1"
+global CFG_Tile6OffsetX         := 99
+global CFG_Tile6OffsetY         := 134
+global CFG_Tile6Size            := "h36 w-1"
 
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
 global CFG_VSCodeOffsetX        := 161
@@ -259,6 +259,7 @@ global MIN_DRAG_Y                   := 45
 global MIN_DRAG_TIME_MS             := 50
 global MAX_DRAG_TIME_MS             := 15000
 global F3_LONG_PRESS_MS             := 280      ; F3 键长按触发全选粘贴判定阈值 (毫秒，短按为普通粘贴)
+global F4_LONG_PRESS_MS             := 240      ; F4 键长按触发切换输入法判定阈值 (毫秒，短按为全选)
 global D_LONG_PRESS_MS              := 350      ; d 键长按触发阈值 (毫秒)
 global SEMICOLON_LONG_PRESS_MS      := 220      ; 分号键长按判定阈值 (毫秒)
 global APOSTROPHE_LONG_PRESS_MS     := 240      ; 单引号键 (') 长按切换输入法判定阈值 (毫秒)

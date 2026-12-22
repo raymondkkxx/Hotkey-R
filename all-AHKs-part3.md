@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-21 03:04:05  
+> **生成时间**：2026-12-23 02:12:44  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **27 ~ 38** | **12** 个文件 | **7005** 行 | 源码大小 **263.04 KB**）  
-> **全局总计**：共 **3** 卷 | **38** 个模块与脚本 | 总行数：**23825** 行 | 源码总大小：**902.91 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **30 ~ 44** | **15** 个文件 | **8494** 行 | 源码大小 **316.27 KB**）  
+> **全局总计**：共 **3** 卷 | **44** 个模块与脚本 | 总行数：**24404** 行 | 源码总大小：**928.69 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 15 | 15 | 6676 | 280.16 |
-| 2/3 | `all-AHKs-part2.md` | 16 ~ 26 | 11 | 10144 | 359.71 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 27 ~ 38 | 12 | 7005 | 263.04 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 15 | 15 | 6677 | 280.22 |
+| 2/3 | `all-AHKs-part2.md` | 16 ~ 29 | 14 | 9233 | 332.2 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 30 ~ 44 | 15 | 8494 | 316.27 |
 
 ---
 
@@ -21,1855 +21,25 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 27 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
-| 28 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
-| 29 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
 | 30 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
 | 31 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
-| 32 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 53.15 | 1386 |
-| 33 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
-| 34 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
-| 35 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
-| 36 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
-| 37 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
-| 38 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
+| 32 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 25.7 | 684 |
+| 33 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 19.98 | 503 |
+| 34 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
+| 35 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
+| 36 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 35.25 | 969 |
+| 37 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 15.99 | 498 |
+| 38 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 53.15 | 1386 |
+| 39 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
+| 40 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
+| 41 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
+| 42 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
+| 43 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
+| 44 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
 
 ---
 
 ## 💻 本卷代码正文详情 (Part 3/3)
-
-### 27. `Z-Modules\notification_server.py`
-
-* **文件名**：`notification_server.py`
-* **相对路径**：`Z-Modules\notification_server.py`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\notification_server.py`
-* **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：576 行
-
-````python
-# -*- coding: utf-8 -*-
-"""
-Independent Notification & Toast Service for Hotkey-R Project
-Path: Z-Modules/notification_server.py
-Port: 127.0.0.1:15057
-"""
-
-import os
-import sys
-import re
-import json
-import math
-import time
-import wave
-import socket
-import struct
-import atexit
-import tempfile
-import winsound
-import subprocess
-import threading
-from pathlib import Path
-from http.server import HTTPServer, BaseHTTPRequestHandler
-
-import ctypes
-from ctypes import wintypes
-
-PORT = 15057
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = SCRIPT_DIR.parent
-LOG_FILE = SCRIPT_DIR / "notification_server.log"
-MUTEX_NAME = "Local\\Raymond_NotificationService_Mutex_15057"
-
-# ------------------------------------------------------------------------------
-# 1. Strictly-typed Win32 API & Pre-emptive Single-Instance Guard
-# ------------------------------------------------------------------------------
-kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-user32 = ctypes.WinDLL("user32", use_last_error=True)
-
-class MONITORINFOEXW(ctypes.Structure):
-    _fields_ = [
-        ("cbSize", wintypes.DWORD),
-        ("rcMonitor", wintypes.RECT),
-        ("rcWork", wintypes.RECT),
-        ("dwFlags", wintypes.DWORD),
-        ("szDevice", wintypes.WCHAR * 32),
-    ]
-
-kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
-kernel32.CreateMutexW.restype = wintypes.HANDLE
-kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
-kernel32.CloseHandle.restype = wintypes.BOOL
-
-user32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.UINT]
-user32.SetWindowPos.restype = wintypes.BOOL
-user32.MonitorFromPoint.argtypes = [wintypes.POINT, wintypes.DWORD]
-user32.MonitorFromPoint.restype = wintypes.HMONITOR
-user32.GetMonitorInfoW.argtypes = [wintypes.HMONITOR, ctypes.POINTER(MONITORINFOEXW)]
-user32.GetMonitorInfoW.restype = wintypes.BOOL
-
-g_mutex = None
-
-def enforce_strict_single_instance():
-    global g_mutex
-    try:
-        with socket.create_connection(("127.0.0.1", PORT), timeout=0.25) as s:
-            s.sendall(b"GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
-            resp = s.recv(512)
-            if b"OK" in resp:
-                sys.exit(0)
-    except Exception:
-        pass
-
-    ERROR_ALREADY_EXISTS = 183
-    g_mutex = kernel32.CreateMutexW(None, True, MUTEX_NAME)
-    if ctypes.get_last_error() == ERROR_ALREADY_EXISTS:
-        sys.exit(0)
-
-enforce_strict_single_instance()
-
-def cleanup_mutex():
-    global g_mutex
-    if g_mutex:
-        kernel32.CloseHandle(g_mutex)
-        g_mutex = None
-
-atexit.register(cleanup_mutex)
-
-# ------------------------------------------------------------------------------
-# 2. Dynamic Qt Framework Detection & Adaptive Import
-# ------------------------------------------------------------------------------
-try:
-    from PySide6 import QtCore, QtGui, QtWidgets
-    from PySide6.QtCore import Qt, QTimer, Signal
-    from PySide6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
-                                   QLabel, QGraphicsDropShadowEffect,
-                                   QSystemTrayIcon, QMenu)
-    from PySide6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush, QPen
-    QT_FRAMEWORK = "PySide6"
-except ImportError:
-    try:
-        from PyQt6 import QtCore, QtGui, QtWidgets
-        from PyQt6.QtCore import Qt, QTimer, pyqtSignal as Signal
-        from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
-                                       QLabel, QGraphicsDropShadowEffect,
-                                       QSystemTrayIcon, QMenu)
-        from PyQt6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush, QPen
-        QT_FRAMEWORK = "PyQt6"
-    except ImportError:
-        try:
-            from PyQt5 import QtCore, QtGui, QtWidgets
-            from PyQt5.QtCore import Qt, QTimer, pyqtSignal as Signal
-            from PyQt5.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
-                                           QLabel, QGraphicsDropShadowEffect,
-                                           QSystemTrayIcon, QMenu)
-            from PyQt5.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush, QPen
-            QT_FRAMEWORK = "PyQt5"
-        except ImportError:
-            sys.exit(1)
-
-if hasattr(Qt, "WindowType"):
-    FLAG_FRAMELESS_TOOL = Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint | Qt.WindowType.Tool
-    WA_TRANSLUCENT = Qt.WidgetAttribute.WA_TranslucentBackground
-    WA_SHOW_NO_ACTIVATE = Qt.WidgetAttribute.WA_ShowWithoutActivating
-    TRAY_TRIGGER = QSystemTrayIcon.ActivationReason.Trigger
-else:
-    FLAG_FRAMELESS_TOOL = Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
-    WA_TRANSLUCENT = Qt.WA_TranslucentBackground
-    WA_SHOW_NO_ACTIVATE = Qt.WA_ShowWithoutActivating
-    TRAY_TRIGGER = QSystemTrayIcon.Trigger
-
-def log(msg: str):
-    ts = time.strftime("%Y-%m-%d %H:%M:%S")
-    line = f"[{ts}] {msg}"
-    try:
-        with open(LOG_FILE, "a", encoding="utf-8") as f:
-            f.write(line + "\n")
-    except Exception:
-        pass
-
-def normalize_hex_color(raw: str) -> str:
-    if not raw or not isinstance(raw, str):
-        return ""
-    val = raw.strip().lstrip("#")
-    if re.fullmatch(r"[0-9a-fA-F]{6}", val):
-        return f"#{val.upper()}"
-    return ""
-
-def resolve_notification_icon() -> QIcon:
-    candidates = [
-        Path(r"C:\Users\raymond\Desktop\Hotkey-R\Z-Resources\photo\notification.png"),
-        PROJECT_DIR / "Z-Resources" / "photo" / "notification.png",
-        PROJECT_DIR / "photo" / "notification.png",
-        SCRIPT_DIR / "notification.png",
-    ]
-    for p in candidates:
-        if p.exists():
-            ico = QIcon(str(p))
-            if not ico.isNull():
-                return ico
-
-    pm = QPixmap(32, 32)
-    pm.fill(Qt.GlobalColor.transparent if hasattr(Qt, "GlobalColor") else Qt.transparent)
-    painter = QPainter(pm)
-    painter.setRenderHint(QPainter.RenderHint.Antialiasing if hasattr(QPainter, "RenderHint") else QPainter.Antialiasing)
-    painter.setBrush(QBrush(QColor("#0EA5E9")))
-    painter.setPen(Qt.PenStyle.NoPen if hasattr(Qt, "PenStyle") else Qt.NoPen)
-    painter.drawEllipse(3, 3, 26, 26)
-    painter.setBrush(QBrush(QColor("#FFFFFF")))
-    painter.drawEllipse(13, 8, 6, 10)
-    painter.drawEllipse(13, 20, 6, 4)
-    painter.end()
-    return QIcon(pm)
-
-# ------------------------------------------------------------------------------
-# 3. Crisp Notification Sound Synthesizer & Non-Blocking Player
-# ------------------------------------------------------------------------------
-class SoundPlayer:
-    WAV_PATH = Path(tempfile.gettempdir()) / "hotkey_r_notification_ding_v3.wav"
-    _lock = threading.Lock()
-
-    @staticmethod
-    def parse_sound_name(raw_sound) -> str:
-        if isinstance(raw_sound, bool):
-            return "ding" if raw_sound else ""
-        if raw_sound is None:
-            return ""
-        name = str(raw_sound).strip().lower()
-        if name in ("", "none", "false", "0"):
-            return ""
-        if name in ("true", "1", "default"):
-            return "ding"
-        return name
-
-    @staticmethod
-    def _synthesize_ding_pcm(sample_rate: int = 44100, duration: float = 0.36) -> bytes:
-        total_samples = int(sample_rate * duration)
-        attack_samples = max(1, int(sample_rate * 0.0022))
-        tail_samples = max(1, int(sample_rate * 0.035))
-        f0 = 1318.51  # E6: crisp, clear, pleasant iOS-style celesta/glass chime
-        two_pi = 2.0 * math.pi
-
-        left_buf = [0.0] * total_samples
-        right_buf = [0.0] * total_samples
-
-        for i in range(total_samples):
-            t = i / sample_rate
-
-            # Smooth raised-cosine strike prevents digital click while keeping crisp attack
-            att = 0.5 * (1.0 - math.cos(math.pi * i / attack_samples)) if i < attack_samples else 1.0
-            tail = 0.5 * (1.0 + math.cos(math.pi * (i - (total_samples - tail_samples)) / tail_samples)) if i >= total_samples - tail_samples else 1.0
-            win = att * tail
-
-            # Dual-stage amplitude envelope: snappy percussive hit + silky crystal tail
-            amp_env = (0.52 * math.exp(-26.0 * t) + 0.48 * math.exp(-9.5 * t)) * win
-
-            # FM modulation index sweeps down rapidly: bright glassy strike -> pure warm ring
-            fm_idx_2 = 1.65 * math.exp(-48.0 * t)
-            fm_idx_1 = 0.55 * math.exp(-28.0 * t)
-
-            # Soft woody/felt mallet body at sub-octave (eliminates harsh electronic beep feel)
-            mallet_body = 0.22 * math.exp(-55.0 * t) * math.sin(two_pi * (f0 * 0.5) * t)
-
-            # Subtle stereo detune (±0.6 Hz) for Apple-like spatial richness
-            f_l = f0 - 0.6
-            f_r = f0 + 0.6
-            mod_l = fm_idx_2 * math.sin(two_pi * (f_l * 2.0) * t) + fm_idx_1 * math.sin(two_pi * f_l * t)
-            mod_r = fm_idx_2 * math.sin(two_pi * (f_r * 2.0) * t) + fm_idx_1 * math.sin(two_pi * f_r * t)
-
-            core_l = 0.78 * math.sin(two_pi * f_l * t + mod_l) + 0.16 * math.exp(-22.0 * t) * math.sin(two_pi * (f_l * 2.0) * t)
-            core_r = 0.78 * math.sin(two_pi * f_r * t + mod_r) + 0.16 * math.exp(-22.0 * t) * math.sin(two_pi * (f_r * 2.0) * t)
-
-            left_buf[i] = (core_l * amp_env) + (mallet_body * win)
-            right_buf[i] = (core_r * amp_env) + (mallet_body * win)
-
-        # Subtle stereo early-reflection ambience (11ms / 17ms)
-        d1 = int(sample_rate * 0.011)
-        d2 = int(sample_rate * 0.017)
-        frames = bytearray(total_samples * 4)
-        gain = 0.44 * 32767.0
-
-        for i in range(total_samples):
-            s_l = left_buf[i] + (0.14 * right_buf[i - d1] if i >= d1 else 0.0) + (0.08 * left_buf[i - d2] if i >= d2 else 0.0)
-            s_r = right_buf[i] + (0.14 * left_buf[i - d1] if i >= d1 else 0.0) + (0.08 * right_buf[i - d2] if i >= d2 else 0.0)
-            val_l = int(max(-32767, min(32767, s_l * gain)))
-            val_r = int(max(-32767, min(32767, s_r * gain)))
-            struct.pack_into("<hh", frames, i * 4, val_l, val_r)
-
-        return bytes(frames)
-
-    @classmethod
-    def ensure_ding_wav(cls) -> Path:
-        with cls._lock:
-            if cls.WAV_PATH.exists() and cls.WAV_PATH.stat().st_size > 44:
-                return cls.WAV_PATH
-            pcm_data = cls._synthesize_ding_pcm()
-            tmp_path = cls.WAV_PATH.with_suffix(".tmp")
-            with wave.open(str(tmp_path), "wb") as wf:
-                wf.setnchannels(2)
-                wf.setsampwidth(2)
-                wf.setframerate(44100)
-                wf.writeframes(pcm_data)
-            os.replace(tmp_path, cls.WAV_PATH)
-            return cls.WAV_PATH
-
-    @classmethod
-    def play(cls, sound_name: str = "ding"):
-        parsed = cls.parse_sound_name(sound_name)
-        if not parsed:
-            return
-        try:
-            wav_path = cls.ensure_ding_wav()
-            flags = winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT
-            winsound.PlaySound(str(wav_path), flags)
-        except Exception as e:
-            log(f"Sound playback failed ({parsed}): {e}")
-            try:
-                winsound.MessageBeep(winsound.MB_OK)
-            except Exception:
-                pass
-
-
-# ------------------------------------------------------------------------------
-# 4. Modern White-Card Toast with Optional Per-Call Style Overrides
-# ------------------------------------------------------------------------------
-class NotificationBridge(QtCore.QObject):
-    show_toast_signal = Signal(dict)
-    hide_toast_signal = Signal()
-    play_sound_signal = Signal(str)
-
-g_bridge = NotificationBridge()
-
-class ModernWhiteToast(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.setWindowFlags(FLAG_FRAMELESS_TOOL)
-        self.setAttribute(WA_TRANSLUCENT)
-        self.setAttribute(WA_SHOW_NO_ACTIVATE)
-
-        self.layout_outer = QVBoxLayout(self)
-        self.layout_outer.setContentsMargins(16, 16, 16, 16)
-
-        self.card = QWidget(self)
-        self.card.setObjectName("toastCard")
-        self.card_layout = QHBoxLayout(self.card)
-        self.card_layout.setContentsMargins(16, 10, 18, 10)
-        self.card_layout.setSpacing(10)
-
-        self.icon_label = QLabel(self.card)
-        self.icon_label.setFont(QFont("Segoe UI Emoji", 12))
-
-        self.text_label = QLabel(self.card)
-        self.text_label.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Medium if hasattr(QFont, "Weight") else 57))
-        self.text_label.setWordWrap(False)
-
-        self.card_layout.addWidget(self.icon_label)
-        self.card_layout.addWidget(self.text_label)
-        self.layout_outer.addWidget(self.card)
-
-        shadow = QGraphicsDropShadowEffect(self)
-        shadow.setBlurRadius(24)
-        shadow.setOffset(0, 6)
-        shadow.setColor(QColor(15, 23, 42, 42))
-        self.card.setGraphicsEffect(shadow)
-
-        self.hide_timer = QTimer(self)
-        self.hide_timer.setSingleShot(True)
-        self.hide_timer.timeout.connect(self.hide_toast)
-
-    def show_toast(self, data: dict):
-        sound_name = SoundPlayer.parse_sound_name(data.get("sound"))
-        if sound_name:
-            SoundPlayer.play(sound_name)
-
-        text = str(data.get("text", "")).strip()
-        if not text:
-            return
-        duration = int(data.get("duration", 1600))
-        if duration <= 0:
-            duration = 1600
-
-        font_name = str(data.get("font", "Microsoft YaHei UI")).strip() or "Microsoft YaHei UI"
-        font_size = float(data.get("fontSize", 10))
-        font_bold = bool(data.get("fontBold", False))
-        weight = (QFont.Weight.Bold if font_bold else QFont.Weight.Medium) if hasattr(QFont, "Weight") else (75 if font_bold else 57)
-
-        text_color = normalize_hex_color(data.get("textColor", "")) or "#1E293B"
-        bg_color = normalize_hex_color(data.get("bgColor", "")) or "#FFFFFF"
-        border_color = normalize_hex_color(data.get("borderColor", "")) or "#E2E8F0"
-        pad_x = int(data.get("paddingX", 16))
-        pad_y = int(data.get("paddingY", 10))
-        radius = int(data.get("radius", 12))
-
-        self.card_layout.setContentsMargins(pad_x, pad_y, pad_x + 2, pad_y)
-        self.card.setStyleSheet(f"""
-            QWidget#toastCard {{
-                background-color: {bg_color};
-                border: 1px solid {border_color};
-                border-radius: {radius}px;
-            }}
-        """)
-
-        self.icon_label.hide()
-        self.text_label.setFont(QFont(font_name, round(font_size), weight))
-        self.text_label.setStyleSheet(f"color: {text_color}; background: transparent;")
-        self.text_label.setText(text)
-
-        self.adjustSize()
-
-        anchor = str(data.get("anchor", "")).strip()
-        if anchor == "caret" and "x" in data and "y" in data:
-            ref_x = int(data["x"])
-            ref_y = int(data["y"])
-            caret_h = int(data.get("caretHeight", 20))
-        else:
-            cur = QCursor.pos()
-            ref_x, ref_y = cur.x(), cur.y()
-            caret_h = 0
-
-        pt = wintypes.POINT(ref_x, ref_y)
-        hmon = user32.MonitorFromPoint(pt, 2)
-        mi = MONITORINFOEXW()
-        mi.cbSize = ctypes.sizeof(MONITORINFOEXW)
-        if user32.GetMonitorInfoW(hmon, ctypes.byref(mi)):
-            wL, wT, wR, wB = mi.rcWork.left, mi.rcWork.top, mi.rcWork.right, mi.rcWork.bottom
-        else:
-            wL, wT, wR, wB = 0, 0, 1920, 1080
-
-        gw, gh = self.width(), self.height()
-        if anchor == "caret":
-            pos_x = max(wL + 8, min(ref_x, wR - gw - 8))
-            pos_y = ref_y + 6
-            if pos_y + gh > wB:
-                pos_y = max(wT + 8, (ref_y - caret_h) - gh - 6)
-        else:
-            pos_x = ref_x + 14
-            pos_y = ref_y + 14
-            if pos_x + gw > wR:
-                pos_x = ref_x - gw - 8
-            if pos_y + gh > wB:
-                pos_y = ref_y - gh - 8
-            pos_x = max(wL + 8, min(pos_x, wR - gw - 8))
-            pos_y = max(wT + 8, min(pos_y, wB - gh - 8))
-
-        self.move(pos_x, pos_y)
-        self.show()
-
-        hwnd = int(self.winId())
-        # HWND_TOPMOST (-1), SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE | SWP_SHOWWINDOW = 0x0053
-        user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x0053)
-
-        self.hide_timer.start(duration)
-
-    def hide_toast(self):
-        self.hide_timer.stop()
-        self.hide()
-
-
-class NotificationTrayController:
-    def __init__(self, app: QApplication, toast: ModernWhiteToast):
-        self.app = app
-        self.toast = toast
-        self.tray = QSystemTrayIcon(resolve_notification_icon(), self.app)
-        self.tray.setToolTip("Raymond 独立通知中心 (端口 15057)")
-
-        self.menu = QMenu()
-        self.menu.setStyleSheet("""
-            QMenu {
-                background-color: #FFFFFF;
-                border: 1px solid #CBD5E1;
-                border-radius: 8px;
-                padding: 4px;
-            }
-            QMenu::item {
-                padding: 6px 18px;
-                border-radius: 5px;
-                color: #1E293B;
-            }
-            QMenu::item:selected {
-                background-color: #EFF6FF;
-                color: #1D4ED8;
-            }
-        """)
-
-        act_test = self.menu.addAction("🔔 测试通知气泡")
-        act_test_ding = self.menu.addAction("🔊 测试提示音 (叮)")
-        act_reload = self.menu.addAction("🔄 重载通知中心")
-        self.menu.addSeparator()
-        act_exit = self.menu.addAction("❌ 退出通知中心")
-
-        act_test.triggered.connect(self.test_toast)
-        act_test_ding.triggered.connect(self.test_ding)
-        act_reload.triggered.connect(self.reload_service)
-        act_exit.triggered.connect(self.exit_service)
-
-        self.tray.setContextMenu(self.menu)
-        self.tray.activated.connect(self.on_tray_activated)
-        self.tray.show()
-
-    def on_tray_activated(self, reason):
-        if reason == TRAY_TRIGGER:
-            self.test_toast()
-
-    def test_toast(self):
-        self.toast.show_toast({
-            "text": "✅ Raymond 独立通知中心 (127.0.0.1:15057) 运行正常！",
-            "duration": 1800,
-            "type": "info"
-        })
-
-    def test_ding(self):
-        self.toast.show_toast({
-            "text": "🔔 提示音测试 (叮)",
-            "duration": 1400,
-            "type": "info",
-            "sound": "ding"
-        })
-
-    def reload_service(self):
-        cleanup_mutex()
-        pyw = sys.executable
-        if pyw.lower().endswith("python.exe"):
-            cand = Path(pyw).with_name("pythonw.exe")
-            if cand.exists():
-                pyw = str(cand)
-        creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
-        subprocess.Popen([pyw, str(Path(__file__).resolve())], cwd=str(SCRIPT_DIR), creationflags=creation_flags)
-        self.tray.hide()
-        self.app.quit()
-
-    def exit_service(self):
-        self.tray.hide()
-        cleanup_mutex()
-        self.app.quit()
-
-
-# ------------------------------------------------------------------------------
-# 5. Local HTTP Control Server (127.0.0.1:15057)
-# ------------------------------------------------------------------------------
-class NotificationHandler(BaseHTTPRequestHandler):
-    def log_message(self, format, *args):
-        pass
-
-    def _send_ok(self, body: str = "OK"):
-        data = body.encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
-    def do_GET(self):
-        if self.path == "/ping":
-            self._send_ok("OK")
-        else:
-            self._send_ok("READY")
-
-    def do_POST(self):
-        content_len = int(self.headers.get("Content-Length", 0))
-        raw = self.rfile.read(content_len).decode("utf-8", errors="ignore") if content_len > 0 else "{}"
-        if self.path == "/toast":
-            try:
-                data = json.loads(raw)
-                if isinstance(data, dict):
-                    g_bridge.show_toast_signal.emit(data)
-            except Exception as e:
-                log(f"Invalid toast json: {e}")
-            self._send_ok("OK")
-        elif self.path == "/sound":
-            sound_name = "ding"
-            try:
-                data = json.loads(raw) if raw.strip() else {}
-                if isinstance(data, dict):
-                    parsed = SoundPlayer.parse_sound_name(data.get("sound", "ding"))
-                    sound_name = parsed or "ding"
-            except Exception as e:
-                log(f"Invalid sound json: {e}")
-            g_bridge.play_sound_signal.emit(sound_name)
-            self._send_ok("OK")
-        elif self.path == "/hide_toast":
-            g_bridge.hide_toast_signal.emit()
-            self._send_ok("OK")
-        else:
-            self._send_ok("OK")
-
-
-def run_http_server():
-    server = HTTPServer(("127.0.0.1", PORT), NotificationHandler)
-    server.serve_forever()
-
-
-def main():
-    try:
-        SoundPlayer.ensure_ding_wav()
-    except Exception as e:
-        log(f"Failed to prebuild ding wav: {e}")
-
-    app = QApplication(sys.argv)
-    app.setQuitOnLastWindowClosed(False)
-    app.setWindowIcon(resolve_notification_icon())
-
-    toast = ModernWhiteToast()
-    g_bridge.show_toast_signal.connect(toast.show_toast)
-    g_bridge.hide_toast_signal.connect(toast.hide_toast)
-    g_bridge.play_sound_signal.connect(SoundPlayer.play)
-
-    tray_ctrl = NotificationTrayController(app, toast)
-
-    t = threading.Thread(target=run_http_server, daemon=True)
-    t.start()
-
-    sys.exit(app.exec())
-
-
-if __name__ == "__main__":
-    main()
-````
-
----
-
-### 28. `Z-Modules\pinned_cluster_config.json`
-
-* **文件名**：`pinned_cluster_config.json`
-* **相对路径**：`Z-Modules\pinned_cluster_config.json`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_config.json`
-* **文件类型**：JSON 配置文件 (`.json`)
-* **代码行数**：3 行
-
-````json
-{
-  "transparency": 95
-}
-````
-
----
-
-### 29. `Z-Modules\pinned_cluster_server.py`
-
-* **文件名**：`pinned_cluster_server.py`
-* **相对路径**：`Z-Modules\pinned_cluster_server.py`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_server.py`
-* **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：1215 行
-
-````python
-# -*- coding: utf-8 -*-
-"""
-Pinned Radial Cluster Window Service for Hotkey-R Project
-Path: Z-Modules/pinned_cluster_server.py
-Port: 127.0.0.1:15060
-"""
-
-import os
-import re
-import sys
-import json
-import time
-import socket
-import atexit
-import subprocess
-import threading
-from pathlib import Path
-from http.server import HTTPServer, BaseHTTPRequestHandler
-
-import ctypes
-from ctypes import wintypes
-
-PORT = 15060
-DEFAULT_TRANSPARENCY = 30      # Default 30% transparency (70% opacity)
-EDGE_PADDING = 10              # Strict 10px padding around icon bounding box
-WINDOW_TITLE = "RaymondPinnedCluster"
-ACTION_MSG_NAME = "RAYMOND_PINNED_CLUSTER_ACTION"
-
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = SCRIPT_DIR.parent
-CONFIG_FILE = SCRIPT_DIR / "pinned_cluster_config.json"
-ACTION_FILE = SCRIPT_DIR / "pinned_action.json"
-MUTEX_NAME = "Local\\Raymond_PinnedClusterService_Mutex_15060"
-
-# ------------------------------------------------------------------------------
-# 1. Win32 API & Single Instance Guard
-# ------------------------------------------------------------------------------
-kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-user32 = ctypes.WinDLL("user32", use_last_error=True)
-
-class MONITORINFOEXW(ctypes.Structure):
-    _fields_ = [
-        ("cbSize", wintypes.DWORD),
-        ("rcMonitor", wintypes.RECT),
-        ("rcWork", wintypes.RECT),
-        ("dwFlags", wintypes.DWORD),
-        ("szDevice", wintypes.WCHAR * 32),
-    ]
-
-kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
-kernel32.CreateMutexW.restype = wintypes.HANDLE
-kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
-kernel32.CloseHandle.restype = wintypes.BOOL
-
-user32.MonitorFromPoint.argtypes = [wintypes.POINT, wintypes.DWORD]
-user32.MonitorFromPoint.restype = wintypes.HMONITOR
-user32.GetMonitorInfoW.argtypes = [wintypes.HMONITOR, ctypes.POINTER(MONITORINFOEXW)]
-user32.GetMonitorInfoW.restype = wintypes.BOOL
-user32.GetCursorPos.argtypes = [ctypes.POINTER(wintypes.POINT)]
-user32.GetCursorPos.restype = wintypes.BOOL
-user32.SetWindowPos.argtypes = [
-    wintypes.HWND, wintypes.HWND,
-    ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
-    wintypes.UINT
-]
-user32.SetWindowPos.restype = wintypes.BOOL
-user32.GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]
-user32.GetWindowLongPtrW.restype = ctypes.c_ssize_t
-user32.SetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_ssize_t]
-user32.SetWindowLongPtrW.restype = ctypes.c_ssize_t
-user32.RegisterWindowMessageW.argtypes = [wintypes.LPCWSTR]
-user32.RegisterWindowMessageW.restype = wintypes.UINT
-user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
-user32.PostMessageW.restype = wintypes.BOOL
-user32.IsWindow.argtypes = [wintypes.HWND]
-user32.IsWindow.restype = wintypes.BOOL
-
-WM_PINNED_ACTION = user32.RegisterWindowMessageW(ACTION_MSG_NAME)
-g_mutex = None
-
-
-def enforce_strict_single_instance():
-    global g_mutex
-    try:
-        with socket.create_connection(("127.0.0.1", PORT), timeout=0.25) as s:
-            s.sendall(b"GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
-            resp = s.recv(512)
-            if b"OK" in resp:
-                sys.exit(0)
-    except Exception:
-        pass
-
-    g_mutex = kernel32.CreateMutexW(None, True, MUTEX_NAME)
-    if ctypes.get_last_error() == 183:
-        sys.exit(0)
-
-
-enforce_strict_single_instance()
-
-
-def cleanup_mutex():
-    global g_mutex
-    if g_mutex:
-        kernel32.CloseHandle(g_mutex)
-        g_mutex = None
-
-
-atexit.register(cleanup_mutex)
-
-
-# ------------------------------------------------------------------------------
-# 2. Qt Adaptive Import (PySide6 / PyQt6 / PyQt5)
-# ------------------------------------------------------------------------------
-try:
-    from PySide6 import QtCore, QtGui, QtWidgets
-    from PySide6.QtCore import Qt, QTimer, Signal, QRect
-    from PySide6.QtWidgets import (
-        QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-        QPushButton, QMenu, QSystemTrayIcon, QSlider, QFrame
-    )
-    from PySide6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush
-except ImportError:
-    try:
-        from PyQt6 import QtCore, QtGui, QtWidgets
-        from PyQt6.QtCore import Qt, QTimer, pyqtSignal as Signal, QRect
-        from PyQt6.QtWidgets import (
-            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-            QPushButton, QMenu, QSystemTrayIcon, QSlider, QFrame
-        )
-        from PyQt6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush
-    except ImportError:
-        from PyQt5 import QtCore, QtGui, QtWidgets
-        from PyQt5.QtCore import Qt, QTimer, pyqtSignal as Signal, QRect
-        from PyQt5.QtWidgets import (
-            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-            QPushButton, QMenu, QSystemTrayIcon, QSlider, QFrame
-        )
-        from PyQt5.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush
-
-if hasattr(Qt, "WindowType"):
-    FLAG_POPUP = (
-        Qt.WindowType.FramelessWindowHint
-        | Qt.WindowType.WindowStaysOnTopHint
-        | Qt.WindowType.Tool
-    )
-    if hasattr(Qt.WindowType, "WindowDoesNotAcceptFocus"):
-        FLAG_POPUP |= Qt.WindowType.WindowDoesNotAcceptFocus
-    WA_TRANSLUCENT = Qt.WidgetAttribute.WA_TranslucentBackground
-    CURSOR_POINTER = Qt.CursorShape.PointingHandCursor
-    CURSOR_SIZEALL = Qt.CursorShape.SizeAllCursor
-    MOUSE_LEFT = Qt.MouseButton.LeftButton
-    MOUSE_RIGHT = Qt.MouseButton.RightButton
-    TRAY_TRIGGER = QSystemTrayIcon.ActivationReason.Trigger
-    ORIENT_HORIZONTAL = Qt.Orientation.Horizontal
-    ALIGN_CENTER = Qt.AlignmentFlag.AlignCenter
-    SMOOTH_TRANSFORM = Qt.TransformationMode.SmoothTransformation
-    KEEP_ASPECT = Qt.AspectRatioMode.KeepAspectRatio
-else:
-    FLAG_POPUP = Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
-    if hasattr(Qt, "WindowDoesNotAcceptFocus"):
-        FLAG_POPUP |= Qt.WindowDoesNotAcceptFocus
-    WA_TRANSLUCENT = Qt.WA_TranslucentBackground
-    CURSOR_POINTER = Qt.PointingHandCursor
-    CURSOR_SIZEALL = Qt.SizeAllCursor
-    MOUSE_LEFT = Qt.LeftButton
-    MOUSE_RIGHT = Qt.RightButton
-    TRAY_TRIGGER = QSystemTrayIcon.Trigger
-    ORIENT_HORIZONTAL = Qt.Horizontal
-    ALIGN_CENTER = Qt.AlignCenter
-    SMOOTH_TRANSFORM = Qt.SmoothTransformation
-    KEEP_ASPECT = Qt.KeepAspectRatio
-
-FONT_STYLE_BASE = 'font-family: "Consolas", "Microsoft YaHei UI", monospace;'
-PALETTE_BLACK = "#18181B"
-PALETTE_ROSE = "#E11D48"
-PALETTE_ROSE_LIGHT = "#FB7185"
-PALETTE_ORANGE = "#C2410C"
-PALETTE_ORANGE_LIGHT = "#FB923C"
-BLOOD_ORANGE = "#FF4500"
-BLOOD_ORANGE_HOVER = "#FF6A33"
-BLOOD_ORANGE_ACTIVE = "#DC2626"
-
-
-def make_ui_font(pt_size: float, bold: bool = False) -> QFont:
-    f = QFont()
-    f.setFamilies(["Consolas", "Microsoft YaHei UI"])
-    f.setPointSizeF(pt_size)
-    if bold:
-        f.setBold(True)
-    return f
-
-
-def clamp_transparency(val: int) -> int:
-    try:
-        v = int(val)
-    except Exception:
-        v = DEFAULT_TRANSPARENCY
-    return max(0, min(95, v))
-
-
-def load_saved_transparency() -> int:
-    if CONFIG_FILE.exists():
-        try:
-            data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-            if isinstance(data, dict) and "transparency" in data:
-                return clamp_transparency(data["transparency"])
-        except Exception:
-            pass
-    return DEFAULT_TRANSPARENCY
-
-
-def save_transparency_config(transparency: int):
-    try:
-        data = {}
-        if CONFIG_FILE.exists():
-            try:
-                old = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-                if isinstance(old, dict):
-                    data = old
-            except Exception:
-                pass
-        data["transparency"] = clamp_transparency(transparency)
-        CONFIG_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    except Exception:
-        pass
-
-
-def resolve_tray_icon() -> QIcon:
-    candidates = [
-        PROJECT_DIR / "Z-Resources" / "photo" / "padlock.png",
-        PROJECT_DIR / "photo" / "padlock.png",
-        PROJECT_DIR / "Z-Resources" / "photo" / "raymond.png",
-    ]
-    for p in candidates:
-        if p.exists():
-            ico = QIcon(str(p))
-            if not ico.isNull():
-                return ico
-
-    pm = QPixmap(32, 32)
-    pm.fill(Qt.GlobalColor.transparent if hasattr(Qt, "GlobalColor") else Qt.transparent)
-    painter = QPainter(pm)
-    painter.setRenderHint(
-        QPainter.RenderHint.Antialiasing if hasattr(QPainter, "RenderHint") else QPainter.Antialiasing
-    )
-    painter.setBrush(QBrush(QColor(PALETTE_BLACK)))
-    painter.setPen(Qt.PenStyle.NoPen if hasattr(Qt, "PenStyle") else Qt.NoPen)
-    painter.drawRoundedRect(4, 12, 24, 16, 4, 4)
-    painter.setBrush(QBrush(QColor(PALETTE_ROSE)))
-    painter.drawRoundedRect(10, 4, 12, 10, 5, 5)
-    painter.end()
-    return QIcon(pm)
-
-
-def _resolve_icon_candidate(raw_token: str) -> str:
-    """Resolve an AHK icon filename or relative path fragment to an existing image file."""
-    cleaned = raw_token.strip().strip('"').strip("'").lstrip("\\/")
-    if not cleaned:
-        return ""
-
-    # Normalize relative fragments such as "Z-Resources\photo\foo.png" or "photo\foo.png"
-    rel_path = Path(cleaned)
-    candidates = []
-    if rel_path.is_absolute():
-        candidates.append(rel_path)
-    else:
-        candidates.append(PROJECT_DIR / rel_path)
-        name_only = rel_path.name
-        candidates.extend([
-            PROJECT_DIR / "Z-Resources" / "photo" / name_only,
-            PROJECT_DIR / "photo" / name_only,
-            PROJECT_DIR / name_only,
-        ])
-
-    for cand in candidates:
-        if cand.is_file():
-            return str(cand)
-    return ""
-
-
-def _parse_ahk_icon_map(site_cfg_path: Path) -> dict:
-    """Parse ICON_* definitions (both ResolveIconPath(...) and direct paths) from SiteConfigs.ahk."""
-    icons_map = {}
-    if not site_cfg_path.exists():
-        return icons_map
-
-    text = site_cfg_path.read_text(encoding="utf-8", errors="ignore")
-    # Strip single-line ';' comments so commented paths don't interfere
-    text_no_comments = re.sub(r'(?m)(?:^|\s);[^\r\n]*', '', text)
-
-    # 1. Match single-line or multi-line ResolveIconPath("a.png", ... "b.png")
-    resolve_pat = re.compile(
-        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*ResolveIconPath\s*\((.*?)\)',
-        re.DOTALL,
-    )
-    for m in resolve_pat.finditer(text_no_comments):
-        var_name = m.group(1)
-        args_body = m.group(2)
-        for qm in re.finditer(r'"([^"\r\n]+)"', args_body):
-            resolved = _resolve_icon_candidate(qm.group(1))
-            if resolved:
-                icons_map[var_name] = resolved
-                break
-
-    # 2. Fallback: direct path assignments containing image filenames (e.g. A_ScriptDir "\...\foo.png")
-    direct_pat = re.compile(
-        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*([^\r\n]+)'
-    )
-    for m in direct_pat.finditer(text_no_comments):
-        var_name = m.group(1)
-        if var_name in icons_map:
-            continue
-        rhs = m.group(2)
-        for qm in re.finditer(r'"([^"\r\n]+\.(?:png|ico|jpg|jpeg|bmp|webp))"', rhs, re.IGNORECASE):
-            resolved = _resolve_icon_candidate(qm.group(1))
-            if resolved:
-                icons_map[var_name] = resolved
-                break
-
-    return icons_map
-
-
-# ------------------------------------------------------------------------------
-# 3. Fallback AHK Cluster Definition Loader (Syncs with Settings/SiteConfigs/RadialCluster)
-# ------------------------------------------------------------------------------
-def load_cluster_items_from_ahk() -> list:
-    settings_path = PROJECT_DIR / "Z-Config" / "Settings.ahk"
-    site_cfg_path = PROJECT_DIR / "Z-Config" / "SiteConfigs.ahk"
-    cluster_path = PROJECT_DIR / "Z-Lib" / "RadialCluster.ahk"
-
-    vars_map = {}
-    if settings_path.exists():
-        text = settings_path.read_text(encoding="utf-8", errors="ignore")
-        for m in re.finditer(r'global\s+(CFG_[A-Za-z0-9_]+)\s*:=\s*([^\r\n;]+)', text):
-            name = m.group(1)
-            raw_val = m.group(2).strip()
-            if raw_val.startswith('"') and raw_val.endswith('"'):
-                vars_map[name] = raw_val.strip('"')
-            else:
-                try:
-                    vars_map[name] = int(raw_val)
-                except ValueError:
-                    vars_map[name] = raw_val
-
-    icons_map = _parse_ahk_icon_map(site_cfg_path)
-
-    items = []
-    if cluster_path.exists():
-        text = cluster_path.read_text(encoding="utf-8", errors="ignore")
-        pattern = re.compile(
-            r'this\.AddItem\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*(ICON_[A-Za-z0-9_]+)\s*,'
-            r'\s*(CFG_[A-Za-z0-9_]+)\s*,\s*(CFG_[A-Za-z0-9_]+)\s*,\s*"([^"]*)"\s*,'
-            r'\s*"([^"]*)"\s*(?:,\s*"([^"]*)")?\s*(?:,\s*"([^"]*)")?\s*(?:,\s*(true|false))?'
-        )
-        for m in pattern.finditer(text):
-            item_id = m.group(1)
-            if item_id == "original":
-                continue
-            title = m.group(2)
-            icon_var = m.group(3)
-            off_x = vars_map.get(m.group(4), 0)
-            off_y = vars_map.get(m.group(5), 0)
-            size_opt = m.group(8) or "h44 w-1"
-            fallback = m.group(9) or item_id
-            is_special = (m.group(10) == "true")
-
-            if not isinstance(off_x, int) or not isinstance(off_y, int):
-                continue
-            if off_y >= 230:
-                continue
-
-            h_match = re.search(r'h(\d+)', size_opt)
-            target_h = int(h_match.group(1)) if h_match else 44
-            icon_path = icons_map.get(icon_var, "")
-
-            w, h = target_h, target_h
-            if icon_path and os.path.exists(icon_path):
-                pm = QPixmap(icon_path)
-                if not pm.isNull() and pm.height() > 0:
-                    w = max(16, int(round(pm.width() * (target_h / pm.height()))))
-                    h = target_h
-
-            rel_x = off_x - w if is_special else off_x
-            rel_y = off_y - (h // 2) if is_special else off_y
-
-            items.append({
-                "id": item_id,
-                "title": title,
-                "icon_path": icon_path,
-                "x": rel_x,
-                "y": rel_y,
-                "w": w,
-                "h": h,
-                "fallback": fallback,
-            })
-
-    if not any(it["id"] == "padlock" for it in items):
-        pad_path = ""
-        for base in (PROJECT_DIR / "Z-Resources" / "photo", PROJECT_DIR / "photo"):
-            cand = base / "padlock.png"
-            if cand.exists():
-                pad_path = str(cand)
-                break
-        items.append({
-            "id": "padlock",
-            "title": "Unpin Cluster",
-            "icon_path": pad_path,
-            "x": 182,
-            "y": -162,
-            "w": 42,
-            "h": 42,
-            "fallback": "Lock",
-        })
-
-    return items
-
-
-# ------------------------------------------------------------------------------
-# 4. Interactive Cluster Icon Widget
-# ------------------------------------------------------------------------------
-class ClusterIconButton(QLabel):
-    clicked = Signal(str, str)  # (item_id, "left" | "right")
-
-    def __init__(self, item: dict, is_dark: bool = True, parent=None):
-        super().__init__(parent)
-        self.item_id = item["id"]
-        self.item_title = item.get("title", self.item_id)
-        self.icon_path = item.get("icon_path", "")
-        self.fallback = item.get("fallback", self.item_id)
-        self.target_w = max(16, int(item.get("w", 44)))
-        self.target_h = max(16, int(item.get("h", 44)))
-        self.is_dark = is_dark
-
-        self.setFixedSize(self.target_w, self.target_h)
-        self.setAlignment(ALIGN_CENTER)
-        self.setCursor(CURSOR_POINTER)
-        self.setToolTip(
-            "取消固定并关闭窗口" if self.item_id == "padlock" else self.item_title
-        )
-
-        self._load_visual()
-        self.update_theme(is_dark)
-
-    def _load_visual(self):
-        resolved_path = self.icon_path
-        if not (resolved_path and os.path.exists(resolved_path)) and resolved_path:
-            resolved_path = _resolve_icon_candidate(os.path.basename(resolved_path))
-
-        if resolved_path and os.path.exists(resolved_path):
-            pm = QPixmap(resolved_path)
-            if not pm.isNull():
-                scaled = pm.scaled(
-                    self.target_w,
-                    self.target_h,
-                    KEEP_ASPECT,
-                    SMOOTH_TRANSFORM,
-                )
-                self.setPixmap(scaled)
-                return
-        self.setText(self.fallback)
-        self.setFont(make_ui_font(8.0, bold=True))
-        self.setMaximumWidth(16777215)
-        self.adjustSize()
-        self.setFixedSize(max(self.target_w, self.width() + 6), self.target_h)
-
-    def update_theme(self, is_dark: bool):
-        self.is_dark = is_dark
-        fg = "#F4F4F5" if is_dark else PALETTE_BLACK
-        hover_bg = (
-            "rgba(244, 63, 94, 48)"
-            if self.item_id == "padlock"
-            else ("rgba(255, 255, 255, 32)" if is_dark else "rgba(24, 24, 27, 20)")
-        )
-        self.setStyleSheet(f"""
-            QLabel {{
-                {FONT_STYLE_BASE}
-                color: {fg};
-                background-color: transparent;
-                border-radius: 7px;
-            }}
-            QLabel:hover {{
-                background-color: {hover_bg};
-            }}
-        """)
-
-    def mousePressEvent(self, event):
-        btn = event.button()
-        if btn in (MOUSE_LEFT, MOUSE_RIGHT):
-            event.accept()
-            return
-        super().mousePressEvent(event)
-
-    def mouseReleaseEvent(self, event):
-        btn = event.button()
-        if btn == MOUSE_LEFT:
-            event.accept()
-            if self.rect().contains(event.pos()):
-                self.clicked.emit(self.item_id, "left")
-            return
-        if btn == MOUSE_RIGHT:
-            event.accept()
-            if self.rect().contains(event.pos()):
-                self.clicked.emit(self.item_id, "right")
-            return
-        super().mouseReleaseEvent(event)
-
-
-# ------------------------------------------------------------------------------
-# 5. Thread-Safe HTTP Bridge & Pinned Cluster Window
-# ------------------------------------------------------------------------------
-class PinnedBridge(QtCore.QObject):
-    show_signal = Signal(dict)
-    move_signal = Signal(dict)
-    hide_signal = Signal()
-    toggle_setting_signal = Signal()
-
-
-g_bridge = PinnedBridge()
-
-
-class PinnedClusterWindow(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.setWindowTitle(WINDOW_TITLE)
-        self.setWindowFlags(FLAG_POPUP)
-        self.setAttribute(WA_TRANSLUCENT)
-        self.setMouseTracking(True)
-
-        self.transparency = load_saved_transparency()
-        self.is_setting_open = False
-        self.ahk_hwnd = 0
-        self.icon_widgets = []
-
-        self._is_dragging = False
-        self._drag_offset = None
-
-        self.save_config_timer = QTimer(self)
-        self.save_config_timer.setSingleShot(True)
-        self.save_config_timer.timeout.connect(
-            lambda: save_transparency_config(self.transparency)
-        )
-
-        self.init_ui()
-        self.apply_transparency_theme(self.transparency, save=False)
-
-    def init_ui(self):
-        outer = QVBoxLayout(self)
-        outer.setContentsMargins(0, 0, 0, 0)
-        outer.setSpacing(0)
-
-        self.card = QWidget(self)
-        self.card.setObjectName("mainCard")
-        self.card.setMouseTracking(True)
-        outer.addWidget(self.card)
-
-        # Top-right borderless "setting" text button in blood-orange color
-        self.setting_btn = QPushButton("setting", self.card)
-        self.setting_btn.setFlat(True)
-        self.setting_btn.setCursor(CURSOR_POINTER)
-        self.setting_btn.setToolTip("Setting (\u900f\u660e\u5ea6\u8c03\u8282)")
-        self.setting_btn.setFont(make_ui_font(8.5, bold=True))
-        self.setting_btn.adjustSize()
-        self.setting_btn.setFixedSize(max(48, self.setting_btn.width() + 2), 20)
-        self.setting_btn.clicked.connect(self.toggle_setting_panel)
-
-        # Collapsible Setting Panel (opens right below the top-right "setting" text)
-        self.setting_panel = QFrame(self.card)
-        self.setting_panel.setObjectName("settingPanel")
-        self.setting_panel.setVisible(False)
-        self.setting_panel.setFixedSize(256, 92)
-
-        cp_layout = QVBoxLayout(self.setting_panel)
-        cp_layout.setContentsMargins(10, 8, 10, 8)
-        cp_layout.setSpacing(6)
-
-        cp_top = QHBoxLayout()
-        cp_top.setContentsMargins(0, 0, 0, 0)
-        cp_top.setSpacing(6)
-
-        self.cp_title_lbl = QLabel("Setting \u00b7 \u900f\u660e\u5ea6", self.setting_panel)
-        self.cp_title_lbl.setFont(make_ui_font(8.5, bold=True))
-
-        self.opacity_val_lbl = QLabel("", self.setting_panel)
-        self.opacity_val_lbl.setFont(make_ui_font(8.0, bold=True))
-
-        cp_top.addWidget(self.cp_title_lbl)
-        cp_top.addStretch(1)
-        cp_top.addWidget(self.opacity_val_lbl)
-        cp_layout.addLayout(cp_top)
-
-        self.opacity_slider = QSlider(ORIENT_HORIZONTAL, self.setting_panel)
-        self.opacity_slider.setRange(0, 95)
-        self.opacity_slider.setSingleStep(1)
-        self.opacity_slider.setPageStep(5)
-        self.opacity_slider.setValue(self.transparency)
-        self.opacity_slider.setCursor(CURSOR_POINTER)
-        self.opacity_slider.valueChanged.connect(self.on_opacity_slider_changed)
-        cp_layout.addWidget(self.opacity_slider)
-
-        preset_row = QHBoxLayout()
-        preset_row.setContentsMargins(0, 0, 0, 0)
-        preset_row.setSpacing(4)
-
-        presets = [
-            ("0%\u767d", 0),
-            ("20%", 20),
-            ("30%", 30),
-            ("50%", 50),
-            ("80%", 80),
-        ]
-        self.preset_buttons = []
-        for label_txt, preset_val in presets:
-            btn = QPushButton(label_txt, self.setting_panel)
-            btn.setCursor(CURSOR_POINTER)
-            btn.setFont(make_ui_font(7.5, bold=True))
-            btn.clicked.connect(
-                lambda checked=False, v=preset_val: self.set_transparency_from_preset(v)
-            )
-            preset_row.addWidget(btn)
-            self.preset_buttons.append((btn, preset_val))
-
-        cp_layout.addLayout(preset_row)
-
-    def _apply_noactivate_topmost(self):
-        hwnd = int(self.winId()) if self.winId() else 0
-        if not hwnd:
-            return
-        GWL_EXSTYLE = -20
-        WS_EX_TOPMOST = 0x00000008
-        WS_EX_TOOLWINDOW = 0x00000080
-        WS_EX_NOACTIVATE = 0x08000000
-        ex_style = user32.GetWindowLongPtrW(hwnd, GWL_EXSTYLE)
-        new_style = ex_style | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
-        if new_style != ex_style:
-            user32.SetWindowLongPtrW(hwnd, GWL_EXSTYLE, new_style)
-        # HWND_TOPMOST (-1), SWP_NOSIZE(0x01) | SWP_NOMOVE(0x02) | SWP_NOACTIVATE(0x10) | SWP_SHOWWINDOW(0x40) = 0x0053
-        user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x0053)
-
-    def _clamp_to_cursor_screen(self, desired_x: int, desired_y: int, card_w: int, card_h: int):
-        """
-        Strictly clamp the window rect within the available work area of the monitor
-        where the mouse cursor is currently located, preventing any edge overflow.
-        """
-        q_pos = QCursor.pos()
-        screen = QApplication.screenAt(q_pos) or QApplication.primaryScreen()
-        if screen is not None:
-            avail = screen.availableGeometry()
-            wL = avail.left()
-            wT = avail.top()
-            wR = avail.left() + avail.width()
-            wB = avail.top() + avail.height()
-        else:
-            pt = wintypes.POINT()
-            user32.GetCursorPos(ctypes.byref(pt))
-            hmon = user32.MonitorFromPoint(pt, 2)
-            mi = MONITORINFOEXW()
-            mi.cbSize = ctypes.sizeof(MONITORINFOEXW)
-            if user32.GetMonitorInfoW(hmon, ctypes.byref(mi)):
-                wL, wT, wR, wB = mi.rcWork.left, mi.rcWork.top, mi.rcWork.right, mi.rcWork.bottom
-            else:
-                wL, wT, wR, wB = 0, 0, 1920, 1080
-
-        margin = 6
-        max_x = max(wL + margin, wR - card_w - margin)
-        max_y = max(wT + margin, wB - card_h - margin)
-        clamped_x = max(wL + margin, min(desired_x, max_x))
-        clamped_y = max(wT + margin, min(desired_y, max_y))
-        return clamped_x, clamped_y
-
-    def rebuild_icons(self, items: list):
-        for w in self.icon_widgets:
-            w.hide()
-            w.deleteLater()
-        self.icon_widgets.clear()
-
-        if not items:
-            items = load_cluster_items_from_ahk()
-
-        valid_items = [
-            it for it in items
-            if int(it.get("w", 0)) > 0 and int(it.get("h", 0)) > 0
-        ]
-        if not valid_items:
-            return None
-
-        min_x = min(int(it["x"]) for it in valid_items)
-        min_y = min(int(it["y"]) for it in valid_items)
-        max_x = max(int(it["x"]) + int(it["w"]) for it in valid_items)
-        max_y = max(int(it["y"]) + int(it["h"]) for it in valid_items)
-
-        content_w = max_x - min_x
-        content_h = max_y - min_y
-
-        card_w = content_w + EDGE_PADDING * 2
-        card_h = content_h + EDGE_PADDING * 2
-
-        is_dark = (self.transparency > 0)
-        placed_rects = []
-
-        for it in valid_items:
-            lx = EDGE_PADDING + (int(it["x"]) - min_x)
-            ly = EDGE_PADDING + (int(it["y"]) - min_y)
-            btn = ClusterIconButton(it, is_dark=is_dark, parent=self.card)
-            btn.move(lx, ly)
-            btn.clicked.connect(self.on_icon_clicked)
-            btn.show()
-            self.icon_widgets.append(btn)
-            placed_rects.append(QRect(lx, ly, btn.width(), btn.height()))
-
-        # Place borderless blood-orange "setting" text in top-right corner (10px from top & right edges)
-        sb_w = self.setting_btn.width()
-        sb_h = self.setting_btn.height()
-        sb_x = card_w - EDGE_PADDING - sb_w
-        sb_y = EDGE_PADDING
-        sb_rect = QRect(sb_x - 3, sb_y - 3, sb_w + 6, sb_h + 6)
-
-        # If top-right corner ever collides with an icon, shift left to nearest free slot
-        if any(sb_rect.intersects(r) for r in placed_rects):
-            for step_x in range(sb_x - 8, EDGE_PADDING, -8):
-                cand_rect = QRect(step_x - 3, sb_y - 3, sb_w + 6, sb_h + 6)
-                if not any(cand_rect.intersects(r) for r in placed_rects):
-                    sb_x = step_x
-                    break
-
-        self.setting_btn.move(sb_x, sb_y)
-        self.setting_btn.raise_()
-
-        # Position collapsible setting panel directly below the top-right "setting" button
-        sp_w = self.setting_panel.width()
-        sp_x = max(EDGE_PADDING, min(card_w - EDGE_PADDING - sp_w, sb_x + sb_w - sp_w))
-        sp_y = sb_y + sb_h + 6
-        self.setting_panel.move(sp_x, sp_y)
-        self.setting_panel.raise_()
-
-        self.card.setFixedSize(card_w, card_h)
-        self.setFixedSize(card_w, card_h)
-
-        return min_x, min_y, card_w, card_h
-
-    def show_cluster(self, payload: dict):
-        if "ahk_hwnd" in payload:
-            try:
-                self.ahk_hwnd = int(payload["ahk_hwnd"])
-            except Exception:
-                pass
-
-        items = payload.get("items") or []
-        anchor_x = int(payload.get("anchor_x", 0))
-        anchor_y = int(payload.get("anchor_y", 0))
-
-        # Toggle off if already visible and user clicks padlock again
-        if payload.get("toggle", False) and self.isVisible():
-            self.hide_cluster()
-            return
-
-        bounds = self.rebuild_icons(items)
-        if not bounds:
-            return
-        min_x, min_y, card_w, card_h = bounds
-
-        if anchor_x == 0 and anchor_y == 0:
-            q_pos = QCursor.pos()
-            desired_x = q_pos.x() - (card_w // 2)
-            desired_y = q_pos.y() - (card_h // 2)
-        else:
-            desired_x = anchor_x + min_x - EDGE_PADDING
-            desired_y = anchor_y + min_y - EDGE_PADDING
-
-        target_x, target_y = self._clamp_to_cursor_screen(desired_x, desired_y, card_w, card_h)
-        self.move(target_x, target_y)
-        self.show()
-        self._apply_noactivate_topmost()
-
-    def move_near_mouse(self, payload: dict):
-        """
-        When already pinned, move the pinned window near the current mouse position
-        and clamp strictly within the mouse's current monitor work area.
-        """
-        if "ahk_hwnd" in payload:
-            try:
-                self.ahk_hwnd = int(payload["ahk_hwnd"])
-            except Exception:
-                pass
-
-        items = payload.get("items") or []
-        if items:
-            bounds = self.rebuild_icons(items)
-            if not bounds:
-                return
-            _, _, card_w, card_h = bounds
-        else:
-            if not self.icon_widgets:
-                bounds = self.rebuild_icons([])
-                if not bounds:
-                    return
-            card_w = self.width()
-            card_h = self.height()
-
-        q_pos = QCursor.pos()
-        desired_x = q_pos.x() - (card_w // 2)
-        desired_y = q_pos.y() - (card_h // 2)
-
-        target_x, target_y = self._clamp_to_cursor_screen(desired_x, desired_y, card_w, card_h)
-        self.move(target_x, target_y)
-        if not self.isVisible():
-            self.show()
-        self._apply_noactivate_topmost()
-
-    def hide_cluster(self):
-        self.is_setting_open = False
-        self.setting_panel.setVisible(False)
-        self._update_setting_btn_style()
-        self.hide()
-
-    def on_icon_clicked(self, item_id: str, button: str):
-        if item_id == "padlock":
-            self.hide_cluster()
-            self._dispatch_to_ahk("padlock", "unpin")
-            return
-
-        # Keep pinned window visible & topmost, execute AHK action in background
-        self._dispatch_to_ahk(item_id, button)
-        QTimer.singleShot(40, self._apply_noactivate_topmost)
-
-    def _dispatch_to_ahk(self, item_id: str, button: str):
-        try:
-            tmp_file = ACTION_FILE.with_suffix(".tmp")
-            data = json.dumps(
-                {"id": item_id, "button": button, "ts": time.time()},
-                ensure_ascii=False,
-            )
-            tmp_file.write_text(data, encoding="utf-8")
-            os.replace(str(tmp_file), str(ACTION_FILE))
-        except Exception:
-            pass
-
-        if WM_PINNED_ACTION:
-            target_hwnd = self.ahk_hwnd if (self.ahk_hwnd and user32.IsWindow(self.ahk_hwnd)) else 0xFFFF
-            user32.PostMessageW(target_hwnd, WM_PINNED_ACTION, 0, 0)
-
-    # --- Setting Panel & Borderless Blood-Orange "setting" Text ---
-    def toggle_setting_panel(self):
-        self.is_setting_open = not self.is_setting_open
-        self.setting_panel.setVisible(self.is_setting_open)
-        if self.is_setting_open:
-            self.setting_panel.raise_()
-        self._update_setting_btn_style()
-
-    def _update_setting_btn_style(self):
-        text_col = BLOOD_ORANGE_ACTIVE if self.is_setting_open else BLOOD_ORANGE
-        self.setting_btn.setStyleSheet(f"""
-            QPushButton {{
-                {FONT_STYLE_BASE}
-                background-color: transparent;
-                color: {text_col};
-                border: none;
-                outline: none;
-                padding: 0px 2px;
-            }}
-            QPushButton:hover {{
-                background-color: transparent;
-                color: {BLOOD_ORANGE_HOVER};
-                border: none;
-            }}
-            QPushButton:pressed {{
-                background-color: transparent;
-                color: {BLOOD_ORANGE_ACTIVE};
-                border: none;
-            }}
-        """)
-
-    def on_opacity_slider_changed(self, value: int):
-        self.apply_transparency_theme(value, save=True)
-
-    def set_transparency_from_preset(self, value: int):
-        clamped = clamp_transparency(value)
-        if self.opacity_slider.value() != clamped:
-            self.opacity_slider.setValue(clamped)
-        else:
-            self.apply_transparency_theme(clamped, save=True)
-
-    def apply_transparency_theme(self, transparency: int, save: bool = True):
-        t = clamp_transparency(transparency)
-        self.transparency = t
-        opacity_pct = 100 - t
-        is_dark = (t > 0)
-
-        if t == 0:
-            self.opacity_val_lbl.setText("0% (\u767d\u5e95)")
-        elif t == 95:
-            self.opacity_val_lbl.setText("95% (\u6700\u4f4e5%)")
-        else:
-            self.opacity_val_lbl.setText(f"{t}% (\u53ef\u89c1{opacity_pct}%)")
-
-        rose_pill_bg = "rgba(255, 69, 0, 34)" if is_dark else "rgba(255, 69, 0, 22)"
-        self.cp_title_lbl.setStyleSheet(
-            f"{FONT_STYLE_BASE} color: {BLOOD_ORANGE}; background: transparent; border: none;"
-        )
-        self.opacity_val_lbl.setStyleSheet(
-            f"{FONT_STYLE_BASE} color: {BLOOD_ORANGE}; background: {rose_pill_bg}; "
-            f"border-radius: 5px; padding: 2px 6px;"
-        )
-
-        groove_bg = "rgba(255, 255, 255, 34)" if is_dark else "rgba(24, 24, 27, 38)"
-        handle_bg = "#18181B" if is_dark else "#FFFFFF"
-        self.opacity_slider.setStyleSheet(f"""
-            QSlider::groove:horizontal {{
-                height: 5px;
-                background: {groove_bg};
-                border-radius: 2px;
-            }}
-            QSlider::sub-page:horizontal {{
-                background: {BLOOD_ORANGE};
-                border-radius: 2px;
-            }}
-            QSlider::handle:horizontal {{
-                background: {handle_bg};
-                border: 2px solid {BLOOD_ORANGE};
-                width: 13px;
-                height: 13px;
-                margin: -4px 0;
-                border-radius: 7px;
-            }}
-            QSlider::handle:horizontal:hover {{
-                border: 2px solid {BLOOD_ORANGE_HOVER};
-            }}
-        """)
-
-        for btn, p_val in self.preset_buttons:
-            is_cur = (p_val == t)
-            if is_cur:
-                btn.setStyleSheet(f"""
-                    QPushButton {{
-                        {FONT_STYLE_BASE}
-                        background-color: {BLOOD_ORANGE};
-                        color: #FFFFFF;
-                        border: none;
-                        border-radius: 5px;
-                        padding: 3px 5px;
-                    }}
-                """)
-            else:
-                p_bg = "rgba(255, 255, 255, 18)" if is_dark else "rgba(24, 24, 27, 14)"
-                p_fg = "#E4E4E7" if is_dark else PALETTE_BLACK
-                p_hv = "rgba(255, 69, 0, 34)" if is_dark else "rgba(255, 69, 0, 22)"
-                btn.setStyleSheet(f"""
-                    QPushButton {{
-                        {FONT_STYLE_BASE}
-                        background-color: {p_bg};
-                        color: {p_fg};
-                        border: none;
-                        border-radius: 5px;
-                        padding: 3px 5px;
-                    }}
-                    QPushButton:hover {{
-                        background-color: {p_hv};
-                        color: {BLOOD_ORANGE};
-                    }}
-                """)
-
-        if not is_dark:
-            # 0% Transparency -> Pure White Solid Background (#FFFFFF)
-            self.card.setStyleSheet(f"""
-                QWidget#mainCard {{
-                    {FONT_STYLE_BASE}
-                    background-color: #FFFFFF;
-                    border: 1px solid #E4E4E7;
-                    border-radius: 12px;
-                }}
-            """)
-            cp_bg = "#FAFAFA"
-            cp_border = "1px solid #E4E4E7"
-        else:
-            # >0% Transparency -> Crystal-Clear Dark Black-Gray Glass (Default 30% -> alpha 179)
-            card_alpha = max(13, int(round(255 * opacity_pct / 100.0)))
-            edge_alpha = max(16, min(52, int(card_alpha * 0.22)))
-            self.card.setStyleSheet(f"""
-                QWidget#mainCard {{
-                    {FONT_STYLE_BASE}
-                    background-color: rgba(18, 20, 24, {card_alpha});
-                    border: 1px solid rgba(255, 255, 255, {edge_alpha});
-                    border-radius: 12px;
-                }}
-            """)
-            cp_bg = "rgba(24, 26, 32, 236)"
-            cp_border = "1px solid rgba(255, 255, 255, 42)"
-
-        self.setting_panel.setStyleSheet(f"""
-            QFrame#settingPanel {{
-                background-color: {cp_bg};
-                border: {cp_border};
-                border-radius: 8px;
-            }}
-        """)
-
-        self._update_setting_btn_style()
-        for w in self.icon_widgets:
-            w.update_theme(is_dark)
-
-        if save:
-            self.save_config_timer.start(220)
-
-    # --- Drag-to-Move & Double-Click Empty Area to Close ---
-    def _is_empty_area_at(self, local_pos) -> bool:
-        child = self.childAt(local_pos)
-        if isinstance(child, (ClusterIconButton, QPushButton, QSlider)):
-            return False
-        if child is not None and (child is self.setting_panel or self.setting_panel.isAncestorOf(child)):
-            return False
-        return True
-
-    def mousePressEvent(self, event):
-        if event.button() == MOUSE_LEFT:
-            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
-            lpos = self.mapFromGlobal(gpos)
-            if self._is_empty_area_at(lpos):
-                self._is_dragging = True
-                self._drag_offset = gpos - self.frameGeometry().topLeft()
-                self.setCursor(CURSOR_SIZEALL)
-                event.accept()
-                return
-        super().mousePressEvent(event)
-
-    def mouseDoubleClickEvent(self, event):
-        if event.button() == MOUSE_LEFT:
-            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
-            lpos = self.mapFromGlobal(gpos)
-            if self._is_empty_area_at(lpos):
-                self._is_dragging = False
-                self._drag_offset = None
-                self.unsetCursor()
-                self.hide_cluster()
-                self._dispatch_to_ahk("padlock", "unpin")
-                event.accept()
-                return
-        super().mouseDoubleClickEvent(event)
-
-    def mouseMoveEvent(self, event):
-        if self._is_dragging and self._drag_offset is not None:
-            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
-            self.move(gpos - self._drag_offset)
-            event.accept()
-            return
-        super().mouseMoveEvent(event)
-
-    def mouseReleaseEvent(self, event):
-        if event.button() == MOUSE_LEFT and self._is_dragging:
-            self._is_dragging = False
-            self._drag_offset = None
-            self.unsetCursor()
-            event.accept()
-            return
-        super().mouseReleaseEvent(event)
-
-    def closeEvent(self, event):
-        event.ignore()
-        self.hide_cluster()
-
-
-# ------------------------------------------------------------------------------
-# 6. System Tray Controller
-# ------------------------------------------------------------------------------
-class PinnedClusterTrayController:
-    def __init__(self, app: QApplication, window: PinnedClusterWindow):
-        self.app = app
-        self.window = window
-        self.tray = QSystemTrayIcon(resolve_tray_icon(), self.app)
-        self.tray.setToolTip("Raymond Pinned Cluster Service (Port 15060)")
-
-        self.menu = QMenu()
-        self.menu.setFont(make_ui_font(9, bold=False))
-        self.menu.setStyleSheet(f"""
-            QMenu {{
-                {FONT_STYLE_BASE}
-                background-color: #181A1F;
-                border: 1px solid rgba(255, 255, 255, 36);
-                border-radius: 8px;
-                padding: 4px;
-            }}
-            QMenu::item {{
-                padding: 6px 18px;
-                border-radius: 5px;
-                color: #F4F4F5;
-            }}
-            QMenu::item:selected {{
-                background-color: rgba(255, 69, 0, 42);
-                color: {BLOOD_ORANGE};
-            }}
-        """)
-
-        act_show = self.menu.addAction("Show Pinned Cluster")
-        act_hide = self.menu.addAction("Hide Pinned Cluster")
-        self.menu.addSeparator()
-        act_reload = self.menu.addAction("Reload Service")
-        act_exit = self.menu.addAction("Exit Service")
-
-        act_show.triggered.connect(lambda: self.window.show_cluster({}))
-        act_hide.triggered.connect(self.window.hide_cluster)
-        act_reload.triggered.connect(self.reload_service)
-        act_exit.triggered.connect(self.exit_service)
-
-        self.tray.setContextMenu(self.menu)
-        self.tray.activated.connect(self.on_tray_activated)
-        self.tray.show()
-
-    def on_tray_activated(self, reason):
-        if reason == TRAY_TRIGGER:
-            if self.window.isVisible():
-                self.window.hide_cluster()
-            else:
-                self.window.show_cluster({})
-
-    def reload_service(self):
-        cleanup_mutex()
-        pyw = sys.executable
-        if pyw.lower().endswith("python.exe"):
-            cand = Path(pyw).with_name("pythonw.exe")
-            if cand.exists():
-                pyw = str(cand)
-        creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
-        subprocess.Popen([pyw, str(Path(__file__).resolve())], cwd=str(SCRIPT_DIR), creationflags=creation_flags)
-        self.tray.hide()
-        self.app.quit()
-
-    def exit_service(self):
-        self.tray.hide()
-        cleanup_mutex()
-        self.app.quit()
-
-
-# ------------------------------------------------------------------------------
-# 7. Local HTTP Control Server (127.0.0.1:15060)
-# ------------------------------------------------------------------------------
-class RequestHandler(BaseHTTPRequestHandler):
-    def log_message(self, format, *args):
-        pass
-
-    def _send_ok(self, body: str = "OK"):
-        data = body.encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
-    def do_GET(self):
-        if self.path == "/ping":
-            self._send_ok("OK")
-        elif self.path == "/show":
-            g_bridge.show_signal.emit({})
-            self._send_ok("OK")
-        elif self.path == "/move":
-            g_bridge.move_signal.emit({})
-            self._send_ok("OK")
-        elif self.path == "/hide":
-            g_bridge.hide_signal.emit()
-            self._send_ok("OK")
-        elif self.path == "/setting":
-            g_bridge.toggle_setting_signal.emit()
-            self._send_ok("OK")
-        else:
-            self._send_ok("READY")
-
-    def do_POST(self):
-        content_len = int(self.headers.get("Content-Length", 0))
-        raw = self.rfile.read(content_len).decode("utf-8", errors="ignore") if content_len > 0 else "{}"
-        try:
-            payload = json.loads(raw)
-            if not isinstance(payload, dict):
-                payload = {}
-        except Exception:
-            payload = {}
-
-        if self.path == "/show":
-            g_bridge.show_signal.emit(payload)
-            self._send_ok("OK")
-        elif self.path == "/move":
-            g_bridge.move_signal.emit(payload)
-            self._send_ok("OK")
-        elif self.path == "/hide":
-            g_bridge.hide_signal.emit()
-            self._send_ok("OK")
-        elif self.path == "/setting":
-            g_bridge.toggle_setting_signal.emit()
-            self._send_ok("OK")
-        else:
-            self._send_ok("OK")
-
-
-def run_http_server():
-    server = HTTPServer(("127.0.0.1", PORT), RequestHandler)
-    server.serve_forever()
-
-
-def main():
-    app = QApplication(sys.argv)
-    app.setQuitOnLastWindowClosed(False)
-    app.setWindowIcon(resolve_tray_icon())
-
-    win = PinnedClusterWindow()
-    g_bridge.show_signal.connect(win.show_cluster)
-    g_bridge.move_signal.connect(win.move_near_mouse)
-    g_bridge.hide_signal.connect(win.hide_cluster)
-    g_bridge.toggle_setting_signal.connect(win.toggle_setting_panel)
-
-    tray_ctrl = PinnedClusterTrayController(app, win)
-
-    t = threading.Thread(target=run_http_server, daemon=True)
-    t.start()
-
-    sys.exit(app.exec())
-
-
-if __name__ == "__main__":
-    main()
-````
-
----
 
 ### 30. `Z-Modules\window_list_config.json`
 
@@ -4299,7 +2469,3368 @@ if __name__ == "__main__":
 
 ---
 
-### 32. `Z-Modules\icon_layout\icon_layout.py`
+### 32. `Z-Modules\WindowTileManager\WtmAutoTile.ahk`
+
+* **文件名**：`WtmAutoTile.ahk`
+* **相对路径**：`Z-Modules\WindowTileManager\WtmAutoTile.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmAutoTile.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：684 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\WindowTileManager\WtmAutoTile.ahk
+; 说明: ShellHook 监听、Explorer 重启重注册、非阻塞重试队列、漏网新窗巡检、
+;       新窗口智能槽位吸附与多阶段防回弹居中校正引擎
+; ==============================================================================
+
+class WtmAutoTile {
+    static InitShellHook() {
+        ; 预设所有物理显示器的默认分屏状态为 4 槽位
+        Loop MonitorGetCount() {
+            WtmState.lastSplitModes[A_Index] := WtmState.DEFAULT_SPLIT_MODE
+        }
+
+        ; 启动/重载时快照所有现存顶层窗口，防止重载后误重排旧窗口
+        this.SnapshotExistingWindows()
+
+        DllCall("User32\RegisterShellHookWindow", "Ptr", A_ScriptHwnd)
+        if (!WtmState.shellHookMsgId) {
+            WtmState.shellHookMsgId := DllCall("User32\RegisterWindowMessage", "Str", "SHELLHOOK", "UInt")
+            OnMessage(WtmState.shellHookMsgId, (wParam, lParam, *) => WtmAutoTile.OnShellHook(wParam, lParam))
+        }
+
+        ; 监听 Explorer 重启 (TaskbarCreated)，自动重新注册 ShellHook
+        if (!WtmState.taskbarCreatedId) {
+            WtmState.taskbarCreatedId := DllCall("User32\RegisterWindowMessage", "Str", "TaskbarCreated", "UInt")
+            OnMessage(WtmState.taskbarCreatedId, (*) => WtmAutoTile.OnTaskbarCreated())
+        }
+
+        ; 高频巡检：监听置顶窗口尺寸是否被手动拖拽改变
+        SetTimer(() => WtmPinManager.TrackPinnedWindows(), 180)
+        ; 轻量兜底巡检：捕获 Win11 资源管理器 / Electron 等绕过 ShellHook 或异步去遮罩的新窗口
+        SetTimer(() => WtmAutoTile.ScanUnseenNewWindows(), 450)
+    }
+
+    static OnTaskbarCreated() {
+        try DllCall("User32\RegisterShellHookWindow", "Ptr", A_ScriptHwnd)
+    }
+
+    static SnapshotExistingWindows() {
+        for hwnd in WinGetList() {
+            if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
+                continue
+            if (!DllCall("User32\IsWindowVisible", "Ptr", hwnd))
+                continue
+            cloaked := 0
+            DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+            ; 登记当前可见窗口与其它虚拟桌面上的已存在窗口 (DWM_CLOAKED_SHELL = 2)
+            if (cloaked == 0 || cloaked == 2) {
+                WtmState.knownHwnds[hwnd] := true
+            }
+        }
+    }
+
+    static ScanUnseenNewWindows() {
+        global g_IsScriptPaused
+        if (g_IsScriptPaused || A_IsSuspended || A_IsPaused)
+            return
+
+        if (WtmState.isTaskViewActive || WinActive("ahk_class MultitaskingViewFrame"))
+            return
+
+        WtmState.PruneProcessedHwnds()
+
+        for hwnd in WinGetList() {
+            if (!hwnd)
+                continue
+
+            if (WtmState.processedHwnds.Has(hwnd)) {
+                WtmState.knownHwnds[hwnd] := true
+                continue
+            }
+            if (WtmState.knownHwnds.Has(hwnd) || WtmState.pendingAutoTile.Has(hwnd))
+                continue
+            if (WtmState.IsAutoTileSuppressed(hwnd) || WtmState.pinnedWindows.Has(hwnd)) {
+                WtmState.knownHwnds[hwnd] := true
+                continue
+            }
+
+            if !WtmWinUtil.IsValidNewWindow(hwnd)
+                continue
+
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . hwnd)
+            catch
+                continue
+
+            ; 若当前屏幕本就是全屏(1)模式且新窗口已自行最大化，直接登记跳过
+            if (minMax == 1) {
+                curMon := WtmWinUtil.GetWindowMonitor(hwnd)
+                curMode := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : WtmState.DEFAULT_SPLIT_MODE
+                if (curMode == 1) {
+                    WtmState.knownHwnds[hwnd] := true
+                    continue
+                }
+            }
+
+            this.ScheduleAutoTile(hwnd, 20)
+        }
+    }
+
+    static NotifyTaskView() {
+        WtmState.isTaskViewActive := true
+        WtmState.taskViewTime := A_TickCount
+
+        actHwnd := WinActive("A")
+        if (actHwnd && WinExist("ahk_id " . actHwnd)) {
+            WtmState.lastActiveHwndBeforeTaskView := actHwnd
+            curMon := WtmWinUtil.GetWindowMonitor(actHwnd)
+            WtmState.lastActiveSlotBeforeTaskView := WtmGeometry.GetWindowSlotIndex(actHwnd, curMon)
+        }
+
+        WtmState.slotTopWinBeforeTaskView := Map()
+        Loop MonitorGetCount() {
+            mon := A_Index
+            candidates := WtmWinUtil.GetCandidateWindows(mon)
+            for h in candidates {
+                if (WtmState.pinnedWindows.Has(h))
+                    continue
+                minMax := 0
+                try minMax := WinGetMinMax("ahk_id " . h)
+                catch
+                    continue
+                if (minMax != 0)
+                    continue
+                sIdx := WtmGeometry.GetWindowSlotIndex(h, mon)
+                if (sIdx == 0)
+                    continue
+                key := mon . "_" . sIdx
+                if !WtmState.slotTopWinBeforeTaskView.Has(key) {
+                    WtmState.slotTopWinBeforeTaskView[key] := h
+                }
+            }
+        }
+    }
+
+    static OnShellHook(wParam, lParam) {
+        global g_IsScriptPaused
+        if (g_IsScriptPaused || A_IsSuspended || A_IsPaused)
+            return
+
+        if (!lParam)
+            return
+
+        if (wParam == 1) {
+            ; 1 = HSHELL_WINDOWCREATED (新窗口创建自适应，进入非阻塞重试队列)
+            this.ScheduleAutoTile(lParam, 40)
+        } else if (wParam == 2) {
+            ; 2 = HSHELL_WINDOWDESTROYED (清理缓存，防止 HWND 复用造成误判)
+            WtmState.OnWindowDestroyed(lParam)
+        } else if (wParam == 4 || wParam == 32772) {
+            ; 4 = HSHELL_WINDOWACTIVATED, 32772 = HSHELL_RUDEAPPACTIVATED
+            cls := ""
+            try cls := WinGetClass("ahk_id " . lParam)
+            if (cls == "MultitaskingViewFrame" || cls == "XamlExplorerHostIslandWindow" || InStr(cls, "TaskView")) {
+                this.NotifyTaskView()
+                return
+            }
+
+            ; 兜底漏发 HSHELL_WINDOWCREATED 的新窗口 (如 Win11 标签页资源管理器 / 复用进程应用)
+            if (!WtmState.knownHwnds.Has(lParam)
+             && !WtmState.processedHwnds.Has(lParam)
+             && !WtmState.pendingAutoTile.Has(lParam)
+             && !WtmState.IsAutoTileSuppressed(lParam)) {
+                this.ScheduleAutoTile(lParam, 35)
+                return
+            }
+
+            SetTimer(() => WtmAutoTile.HandleWindowActivated(lParam), -50)
+        }
+    }
+
+    ; --- 焦点切换监听：保护置顶槽位不被侵入，并支持 Win+Tab 激活底层窗口弹跳 ---
+    static HandleWindowActivated(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return
+
+        WtmState.CleanPinnedWindows()
+        if (WtmState.pinnedWindows.Has(hwnd))
+            return
+
+        if !WtmWinUtil.IsValidWindowForEvacuate(hwnd)
+            return
+
+        if (WtmState.IsAutoTileSuppressed(hwnd))
+            return
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return
+
+        ; 激活窗口处于最大化状态时直接退出
+        if (minMax == 1)
+            return
+
+        ; 唤醒最小化窗口
+        if (minMax == -1) {
+            try WinRestore("ahk_id " . hwnd)
+            Loop 12 {
+                Sleep(25)
+                try minMax := WinGetMinMax("ahk_id " . hwnd)
+                if (minMax != -1)
+                    break
+            }
+        }
+
+        if (minMax == 1)
+            return
+
+        curMon := WtmWinUtil.GetWindowMonitor(hwnd)
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+        splitCount := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : WtmState.DEFAULT_SPLIT_MODE
+        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+        if (slots.Length <= 1)
+            return
+
+        curSlotIdx := WtmGeometry.GetWindowSlotIndex(hwnd, curMon)
+        if (curSlotIdx == 0)
+            return
+
+        pinnedSlotMap := WtmPinManager.GetPinnedSlotMap(curMon)
+
+        isFromWinTab := (WtmState.isTaskViewActive || (WtmState.taskViewTime > 0 && (A_TickCount - WtmState.taskViewTime < 15000)))
+        WtmState.isTaskViewActive := false
+        WtmState.taskViewTime := 0
+
+        slotKey := curMon . "_" . curSlotIdx
+        wasCoveredBeforeTaskView := false
+        if WtmState.slotTopWinBeforeTaskView.Has(slotKey) {
+            topHwndBefore := WtmState.slotTopWinBeforeTaskView[slotKey]
+            if (topHwndBefore != hwnd && WinExist("ahk_id " . topHwndBefore)) {
+                wasCoveredBeforeTaskView := true
+            }
+        }
+
+        ; 核心防护 1：落在已被置顶窗口占用的槽位内时，立即迁往非置顶空闲/最久未使用槽位
+        if (pinnedSlotMap.Has(curSlotIdx)) {
+            bestTargetSlotIdx := WtmGeometry.PickBestNonPinnedSlot(curMon, slots, curSlotIdx, hwnd)
+            if (bestTargetSlotIdx > 0) {
+                WtmState.CancelEnforceForHwnd(hwnd)
+                WtmWinUtil.ApplySlotToWindow(hwnd, slots[bestTargetSlotIdx])
+                try WinSetAlwaysOnTop(0, "ahk_id " . hwnd)
+                WtmWinUtil.BringToTop(hwnd)
+                WtmState.slotLastActiveTime[curMon . "_" . bestTargetSlotIdx] := A_TickCount
+            }
+            return
+        }
+
+        ; 核心防护 2：Win+Tab 激活普通槽位中被覆盖窗口时，弹跳至其他非置顶槽位
+        isInRecentSlot := (curSlotIdx == WtmState.lastActiveSlotBeforeTaskView)
+        if (isFromWinTab && wasCoveredBeforeTaskView && isInRecentSlot) {
+            bestTargetSlotIdx := WtmGeometry.PickBestNonPinnedSlot(curMon, slots, curSlotIdx, hwnd)
+            if (bestTargetSlotIdx > 0) {
+                WtmState.CancelEnforceForHwnd(hwnd)
+                WtmWinUtil.ApplySlotToWindow(hwnd, slots[bestTargetSlotIdx])
+                try WinSetAlwaysOnTop(0, "ahk_id " . hwnd)
+                WtmWinUtil.BringToTop(hwnd)
+                WtmState.slotLastActiveTime[curMon . "_" . bestTargetSlotIdx] := A_TickCount
+                return
+            }
+        }
+
+        WtmState.slotLastActiveTime[curMon . "_" . curSlotIdx] := A_TickCount
+    }
+
+    static HandleAutoTile(hwnd) {
+        this.ScheduleAutoTile(hwnd, 0)
+    }
+
+    ; --- 非阻塞延迟重试调度器：防止因短暂 cloaked/无标题/尺寸未提交而漏吸附 ---
+    static ScheduleAutoTile(hwnd, delayMs := 40) {
+        global g_IsScriptPaused
+        if (!hwnd || g_IsScriptPaused || A_IsSuspended || A_IsPaused)
+            return
+
+        if !DllCall("User32\IsWindow", "Ptr", hwnd)
+            return
+
+        if (WtmState.IsAutoTileSuppressed(hwnd)) {
+            WtmState.knownHwnds[hwnd] := true
+            return
+        }
+
+        if (WtmState.processedHwnds.Has(hwnd) || WtmState.pinnedWindows.Has(hwnd)) {
+            WtmState.knownHwnds[hwnd] := true
+            return
+        }
+
+        if (WtmState.pendingAutoTile.Has(hwnd))
+            return
+
+        timerFn := () => WtmAutoTile.TryAutoTileStep(hwnd)
+        WtmState.pendingAutoTile[hwnd] := {
+            startTick: A_TickCount,
+            attempts: 0,
+            timerFn: timerFn
+        }
+
+        if (delayMs <= 0) {
+            this.TryAutoTileStep(hwnd)
+        } else {
+            SetTimer(timerFn, -delayMs)
+        }
+    }
+
+    static TryAutoTileStep(hwnd) {
+        global g_IsScriptPaused
+        if (!hwnd || g_IsScriptPaused || A_IsSuspended || A_IsPaused) {
+            WtmState.CancelPendingAutoTile(hwnd)
+            return
+        }
+
+        if (!DllCall("User32\IsWindow", "Ptr", hwnd)) {
+            WtmState.CancelPendingAutoTile(hwnd)
+            return
+        }
+
+        if (WtmState.IsAutoTileSuppressed(hwnd) || WtmState.processedHwnds.Has(hwnd) || WtmState.pinnedWindows.Has(hwnd)) {
+            WtmState.knownHwnds[hwnd] := true
+            WtmState.CancelPendingAutoTile(hwnd)
+            return
+        }
+
+        if (!WtmState.pendingAutoTile.Has(hwnd))
+            return
+
+        info := WtmState.pendingAutoTile[hwnd]
+        info.attempts++
+        elapsed := A_TickCount - info.startTick
+
+        ; 永久忽略的系统类或截图工具直接中止并登记，避免无效轮询
+        if (WtmWinUtil.IsPermanentlyIgnoredWindow(hwnd)) {
+            WtmState.knownHwnds[hwnd] := true
+            WtmState.CancelPendingAutoTile(hwnd)
+            return
+        }
+
+        ready := false
+        isVis := DllCall("User32\IsWindowVisible", "Ptr", hwnd) ? true : false
+        cloaked := 0
+        if (isVis) {
+            DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+            if (cloaked == 0) {
+                w := 0, h := 0
+                try WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+                if (w > 120 && h > 120 && WtmWinUtil.IsValidNewWindow(hwnd)) {
+                    ready := true
+                }
+            }
+        }
+
+        if (!ready) {
+            if (elapsed >= WtmState.AUTO_TILE_MAX_WAIT_MS) {
+                ; 若窗口已可见且无遮罩但超时仍未通过校验（如小型浮窗/不可缩放框），标记已见避免反复入队
+                if (isVis && cloaked == 0) {
+                    WtmState.knownHwnds[hwnd] := true
+                }
+                WtmState.CancelPendingAutoTile(hwnd)
+                return
+            }
+            SetTimer(info.timerFn, -WtmState.AUTO_TILE_RETRY_MS)
+            return
+        }
+
+        WtmState.CancelPendingAutoTile(hwnd)
+        this.ExecuteAutoTile(hwnd)
+    }
+
+    ; --- 新窗口智能吸附分屏核心执行 ---
+    static ExecuteAutoTile(hwnd) {
+        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
+            return
+
+        WtmPinManager.SyncPinnedWindowsState()
+
+        if (WtmState.IsAutoTileSuppressed(hwnd) || WtmState.processedHwnds.Has(hwnd) || WtmState.pinnedWindows.Has(hwnd))
+            return
+
+        if (!WtmWinUtil.IsValidNewWindow(hwnd))
+            return
+
+        now := A_TickCount
+        WtmState.processedHwnds[hwnd] := now
+        WtmState.knownHwnds[hwnd] := true
+        WtmState.PruneProcessedHwnds(15000)
+
+        targetMon := WtmWinUtil.GetCurrentMouseMonitor()
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(targetMon, &wL, &wT, &wR, &wB)
+            return
+
+        workW := wR - wL
+        workH := wB - wT
+
+        visibleWins := []
+        dominantMode := WtmGeometry.DetectDominantMode(targetMon, hwnd, &visibleWins)
+        WtmState.lastSplitModes[targetMon] := dominantMode
+
+        if (dominantMode == 1) {
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . hwnd)
+            fullSlot := { x: wL, y: wT, w: workW, h: workH }
+            seq := WtmState.NextAutoTileSeq(hwnd)
+            tiledTick := A_TickCount
+
+            if (minMax == -1 || (minMax == 1 && WtmWinUtil.GetWindowMonitor(hwnd) != targetMon)) {
+                WtmWinUtil.EnsureNormal(hwnd, 25)
+                minMax := 0
+            }
+
+            if (minMax != 1) {
+                ; 先贴合目标显示器完整工作区（不再缩成居中 1/2x1/2），再最大化并附带 SW_MAXIMIZE 兜底
+                WtmWinUtil.ApplySlotToWindow(hwnd, fullSlot)
+                WtmWinUtil.EnsureMaximized(hwnd, 25)
+            }
+
+            WtmWinUtil.BringToTop(hwnd)
+            this.ScheduleEnforceSequence(hwnd, fullSlot, 1, seq, tiledTick)
+            return
+        }
+
+        slots := WtmGeometry.CalculateSlots(dominantMode, wL, wT, workW, workH, (workW < workH))
+        slotCount := slots.Length
+        if (slotCount == 0)
+            return
+
+        pinnedOccupiedSlots := WtmPinManager.GetPinnedSlotMap(targetMon)
+        isOverlappingMode := (dominantMode == 5 || dominantMode == 6)
+
+        slotTopRank := Map()
+        occupiedMap := Map()
+
+        for zIdx, exHwnd in visibleWins {
+            if (WtmState.pinnedWindows.Has(exHwnd))
+                continue
+
+            try {
+                bestSlot := WtmGeometry.GetWindowSlotIndex(exHwnd, targetMon, dominantMode)
+                if (bestSlot == 0)
+                    continue
+
+                ex := 0, ey := 0, ew := 0, eh := 0
+                WinGetPos(&ex, &ey, &ew, &eh, "ahk_id " . exHwnd)
+                tSlot := slots[bestSlot]
+
+                if (isOverlappingMode) {
+                    sMidX := tSlot.x + (tSlot.w // 2)
+                    sMidY := tSlot.y + (tSlot.h // 2)
+                    wMidX := ex + (ew // 2)
+                    wMidY := ey + (eh // 2)
+                    if (Abs(wMidX - sMidX) > 75 || Abs(wMidY - sMidY) > 75) {
+                        if (ew < tSlot.w * 0.65 || eh < tSlot.h * 0.65)
+                            continue
+                    }
+                } else {
+                    if (ew < tSlot.w * 0.70 || eh < tSlot.h * 0.70)
+                        continue
+                }
+
+                occupiedMap[bestSlot] := true
+                if !slotTopRank.Has(bestSlot) {
+                    slotTopRank[bestSlot] := zIdx
+                }
+
+                sKey := targetMon . "_" . bestSlot
+                if !WtmState.slotLastActiveTime.Has(sKey) {
+                    WtmState.slotLastActiveTime[sKey] := now - (zIdx * 100)
+                }
+            }
+        }
+
+        chosenSlotIdx := 0
+
+        ; 规则 1：优先承接刚释放出的旧置顶槽位
+        if (WtmState.recentlyVacatedSlots.Has(targetMon)) {
+            vacatedSlot := WtmState.recentlyVacatedSlots[targetMon]
+            WtmState.recentlyVacatedSlots.Delete(targetMon)
+            if (!pinnedOccupiedSlots.Has(vacatedSlot) && vacatedSlot <= slotCount) {
+                chosenSlotIdx := vacatedSlot
+            }
+        }
+
+        ; 规则 2：分配至未被占领且未置顶的空闲槽位
+        if (chosenSlotIdx == 0) {
+            if (dominantMode == 5) {
+                Loop slotCount {
+                    sIdx := slotCount - A_Index + 1
+                    if (!occupiedMap.Has(sIdx) && !pinnedOccupiedSlots.Has(sIdx)) {
+                        chosenSlotIdx := sIdx
+                        break
+                    }
+                }
+            } else {
+                for sIdx, s in slots {
+                    if (!occupiedMap.Has(sIdx) && !pinnedOccupiedSlots.Has(sIdx)) {
+                        chosenSlotIdx := sIdx
+                        break
+                    }
+                }
+            }
+        }
+
+        ; 规则 3：槽位全满时 (重叠布局按最早激活顺序替换，常规布局按 Z 序 LRU 替换)
+        if (chosenSlotIdx == 0) {
+            if (isOverlappingMode) {
+                oldestActiveTime := 0x7FFFFFFFFFFFFFFF
+                oldestZRank := -1
+                for sIdx, s in slots {
+                    if pinnedOccupiedSlots.Has(sIdx)
+                        continue
+                    sKey := targetMon . "_" . sIdx
+                    actTime := WtmState.slotLastActiveTime.Has(sKey) ? WtmState.slotLastActiveTime[sKey] : 0
+                    zRank := slotTopRank.Has(sIdx) ? slotTopRank[sIdx] : 999999
+                    if (actTime < oldestActiveTime || (actTime == oldestActiveTime && zRank > oldestZRank)) {
+                        oldestActiveTime := actTime
+                        oldestZRank := zRank
+                        chosenSlotIdx := sIdx
+                    }
+                }
+            } else {
+                maxRank := -1
+                for sIdx, s in slots {
+                    if pinnedOccupiedSlots.Has(sIdx)
+                        continue
+                    rank := slotTopRank.Has(sIdx) ? slotTopRank[sIdx] : 999999
+                    if (rank > maxRank) {
+                        maxRank := rank
+                        chosenSlotIdx := sIdx
+                    }
+                }
+            }
+
+            if (chosenSlotIdx == 0) {
+                for sIdx, s in slots {
+                    if !pinnedOccupiedSlots.Has(sIdx) {
+                        chosenSlotIdx := sIdx
+                        break
+                    }
+                }
+            }
+        }
+
+        if (chosenSlotIdx == 0)
+            chosenSlotIdx := slotCount
+
+        WtmWinUtil.EnsureNormal(hwnd, 25)
+
+        targetSlot := slots[chosenSlotIdx]
+        seq := WtmState.NextAutoTileSeq(hwnd)
+        tiledTick := A_TickCount
+
+        WtmWinUtil.ApplySlotToWindow(hwnd, targetSlot)
+        WtmWinUtil.BringToTop(hwnd)
+        WtmState.slotLastActiveTime[targetMon . "_" . chosenSlotIdx] := A_TickCount
+
+        ; 多阶段回弹校正：防止应用在启动后异步恢复居中默认位置/尺寸
+        this.ScheduleEnforceSequence(hwnd, targetSlot, dominantMode, seq, tiledTick)
+    }
+
+    static ScheduleEnforceSequence(hwnd, targetSlot, mode, seq, tiledTick) {
+        timerList := []
+        delays := WtmState.ENFORCE_DELAYS_MS
+        total := delays.Length
+        for idx, delayMs in delays {
+            isFinal := (idx == total)
+            fn := ((h, slotObj, m, s, tTick, fin, *) => WtmAutoTile.EnforcePosition(h, slotObj.x, slotObj.y, slotObj.w, slotObj.h, m, s, true, tTick, fin)).Bind(hwnd, targetSlot, mode, seq, tiledTick, isFinal)
+            timerList.Push(fn)
+            SetTimer(fn, -delayMs)
+        }
+        WtmState.enforceTimers[hwnd] := timerList
+    }
+
+    ; --- 多阶段回弹校正 (带序列令牌验证与左键拖拽让步) ---
+    static EnforcePosition(hwnd, expX, expY, expW, expH, mode, seq := 0, isSlotCoords := true, tiledTick := 0, isFinal := true) {
+        if (isFinal && WtmState.enforceTimers.Has(hwnd)) {
+            if (seq == 0 || (WtmState.autoTileSeq.Has(hwnd) && WtmState.autoTileSeq[hwnd] == seq))
+                WtmState.enforceTimers.Delete(hwnd)
+        }
+
+        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd)) {
+            WtmState.CancelEnforceForHwnd(hwnd)
+            return
+        }
+
+        ; 过期校验令牌直接丢弃，不干扰后续手动操作
+        if (seq > 0 && (!WtmState.autoTileSeq.Has(hwnd) || WtmState.autoTileSeq[hwnd] != seq))
+            return
+
+        if (WtmState.IsAutoTileSuppressed(hwnd) || WtmState.pinnedWindows.Has(hwnd)) {
+            WtmState.CancelEnforceForHwnd(hwnd)
+            return
+        }
+
+        ; 用户正在按住左键拖拽/缩放该窗口时，立刻放弃后续自动回拉
+        if (GetKeyState("LButton", "P")) {
+            actHwnd := WinActive("A")
+            hoverRoot := 0
+            MouseGetPos(,, &mRaw)
+            if (mRaw) {
+                hoverRoot := DllCall("User32\GetAncestor", "Ptr", mRaw, "UInt", 2, "Ptr")
+                if (!hoverRoot)
+                    hoverRoot := mRaw
+            }
+            if (actHwnd == hwnd || hoverRoot == hwnd) {
+                WtmState.CancelEnforceForHwnd(hwnd)
+                return
+            }
+        }
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return
+
+        if (minMax == -1) {
+            WtmState.CancelEnforceForHwnd(hwnd)
+            return
+        }
+
+        if (mode == 1) {
+            needFix := (minMax != 1)
+            if (!needFix && expW > 0 && expH > 0) {
+                ptX := expX + (expW // 2)
+                ptY := expY + (expH // 2)
+                pt := ((ptY & 0xFFFFFFFF) << 32) | (ptX & 0xFFFFFFFF)
+                expMonH := DllCall("User32\MonitorFromPoint", "Int64", pt, "UInt", 2, "Ptr")
+                curMonH := DllCall("User32\MonitorFromWindow", "Ptr", hwnd, "UInt", 2, "Ptr")
+                if (expMonH && curMonH && expMonH != curMonH)
+                    needFix := true
+            }
+
+            if (needFix) {
+                if (minMax == 1)
+                    WtmWinUtil.EnsureNormal(hwnd, 20)
+                if (expW > 0 && expH > 0)
+                    WtmWinUtil.ApplySlotToWindow(hwnd, { x: expX, y: expY, w: expW, h: expH })
+                WtmWinUtil.EnsureMaximized(hwnd, 20)
+            }
+            return
+        }
+
+        ; 分屏模式下若应用在刚创建 1.8 秒内自行最大化，恢复正常态并重新贴合槽位
+        if (minMax == 1) {
+            if (tiledTick > 0 && (A_TickCount - tiledTick) <= 1800) {
+                if !WtmWinUtil.EnsureNormal(hwnd, 20)
+                    return
+            } else {
+                WtmState.CancelEnforceForHwnd(hwnd)
+                return
+            }
+        }
+
+        if (isSlotCoords) {
+            comp := WtmWinUtil.GetDwmFrameCompensation(hwnd)
+            targetX := expX - comp.left
+            targetY := expY - comp.top
+            targetW := expW + comp.left + comp.right
+            targetH := expH + comp.top + comp.bottom
+        } else {
+            targetX := expX
+            targetY := expY
+            targetW := expW
+            targetH := expH
+        }
+
+        tol := WtmState.ENFORCE_TOLERANCE_PX
+        try {
+            cx := 0, cy := 0, cw := 0, ch := 0
+            WinGetPos(&cx, &cy, &cw, &ch, "ahk_id " . hwnd)
+            if (cx <= -10000 || cy <= -10000)
+                return
+            if (Abs(cx - targetX) > tol || Abs(cy - targetY) > tol || Abs(cw - targetW) > tol || Abs(ch - targetH) > tol) {
+                WinMove(targetX, targetY, targetW, targetH, "ahk_id " . hwnd)
+            }
+        }
+    }
+}
+````
+
+---
+
+### 33. `Z-Modules\WindowTileManager\WtmGeometry.ahk`
+
+* **文件名**：`WtmGeometry.ahk`
+* **相对路径**：`Z-Modules\WindowTileManager\WtmGeometry.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmGeometry.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：503 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\WindowTileManager\WtmGeometry.ahk
+; 说明: 槽位网格计算、归槽判定、居中叠加识别、主分屏模式投票与非置顶最优槽位选择
+; ==============================================================================
+
+class WtmGeometry {
+    static CalculateSlots(splitCount, left, top, width, height, isVertical) {
+        slots := []
+        gap := WtmState.NORMAL_GAP
+
+        switch splitCount {
+            case 2:
+                if (!isVertical) {
+                    availW := width - gap
+                    w1 := availW // 2
+                    w2 := availW - w1
+                    slots.Push({ x: left,            y: top, w: w1, h: height })
+                    slots.Push({ x: left + w1 + gap, y: top, w: w2, h: height })
+                } else {
+                    availH := height - gap
+                    h1 := availH // 2
+                    h2 := availH - h1
+                    slots.Push({ x: left, y: top,            w: width, h: h1 })
+                    slots.Push({ x: left, y: top + h1 + gap, w: width, h: h2 })
+                }
+
+            case 3:
+                if (!isVertical) {
+                    availW := width - (gap * 2)
+                    w0 := availW // 3
+                    w3 := availW - (w0 * 2)
+                    slots.Push({ x: left,               y: top, w: w0, h: height })
+                    slots.Push({ x: left + w0 + gap,    y: top, w: w0, h: height })
+                    slots.Push({ x: left + (w0+gap)*2,  y: top, w: w3, h: height })
+                } else {
+                    availH := height - (gap * 2)
+                    h0 := availH // 3
+                    h3 := availH - (h0 * 2)
+                    slots.Push({ x: left, y: top,               w: width, h: h0 })
+                    slots.Push({ x: left, y: top + h0 + gap,    w: width, h: h0 })
+                    slots.Push({ x: left, y: top + (h0+gap)*2,  w: width, h: h3 })
+                }
+
+            case 4:
+                availW := width - gap
+                w1 := availW // 2
+                w2 := availW - w1
+
+                availH := height - gap
+                h1 := availH // 2
+                h2 := availH - h1
+
+                slots.Push({ x: left,            y: top,            w: w1, h: h1 })  ; 1: 左上
+                slots.Push({ x: left + w1 + gap, y: top,            w: w2, h: h1 })  ; 2: 右上
+                slots.Push({ x: left,            y: top + h1 + gap, w: w1, h: h2 })  ; 3: 左下
+                slots.Push({ x: left + w1 + gap, y: top + h1 + gap, w: w2, h: h2 })  ; 4: 右下
+
+            case 5:
+                sideGap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
+                slotW := width / 3
+                winW := Round(slotW - 2 * sideGap)
+                step := (width - winW) / 4
+                Loop 5 {
+                    pos := A_Index - 1
+                    slots.Push({ x: left + Round(step * pos), y: top, w: winW, h: height })
+                }
+
+            case 6:
+                if (!isVertical) {
+                    lrGap := WtmState.SPLIT6_CENTER_GAP
+                    availW := width - lrGap
+                    w1 := availW // 2
+                    w2 := availW - w1
+                    wMid := w1
+
+                    xLeft  := left
+                    xMid   := left + ((width - wMid) // 2)
+                    xRight := left + w1 + lrGap
+
+                    availH := height - gap
+                    h1 := availH // 2
+                    h2 := availH - h1
+                    y2 := top + h1 + gap
+
+                    slots.Push({ x: xLeft,  y: top, w: w1,   h: h1 })  ; 1: 左上 (1/4屏面积)
+                    slots.Push({ x: xMid,   y: top, w: wMid, h: h1 })  ; 2: 中上 (1/4屏面积, 居中叠加)
+                    slots.Push({ x: xRight, y: top, w: w2,   h: h1 })  ; 3: 右上 (1/4屏面积)
+                    slots.Push({ x: xLeft,  y: y2,  w: w1,   h: h2 })  ; 4: 左下 (1/4屏面积)
+                    slots.Push({ x: xMid,   y: y2,  w: wMid, h: h2 })  ; 5: 中下 (1/4屏面积, 居中叠加)
+                    slots.Push({ x: xRight, y: y2,  w: w2,   h: h2 })  ; 6: 右下 (1/4屏面积)
+                } else {
+                    availW := width - gap
+                    w1 := availW // 2
+                    w2 := availW - w1
+                    x2 := left + w1 + gap
+
+                    availH := height - gap
+                    h1 := availH // 2
+                    h2 := availH - h1
+                    hMid := h1
+
+                    yTop := top
+                    yMid := top + ((height - hMid) // 2)
+                    yBot := top + h1 + gap
+
+                    slots.Push({ x: left, y: yTop, w: w1, h: h1 })
+                    slots.Push({ x: x2,   y: yTop, w: w2, h: h1 })
+                    slots.Push({ x: left, y: yMid, w: w1, h: hMid })
+                    slots.Push({ x: x2,   y: yMid, w: w2, h: hMid })
+                    slots.Push({ x: left, y: yBot, w: w1, h: h2 })
+                    slots.Push({ x: x2,   y: yBot, w: w2, h: h2 })
+                }
+        }
+        return slots
+    }
+
+    static GetActiveMonitorSlots(mon) {
+        if (WtmState.HasOwnProp("monitorSlots") && IsObject(WtmState.monitorSlots) && WtmState.monitorSlots.Has(mon)) {
+            cached := WtmState.monitorSlots[mon]
+            if (IsObject(cached) && cached.Length >= 2)
+                return cached
+        }
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(mon, &wL, &wT, &wR, &wB)
+            return []
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+
+        splitCount := WtmState.lastSplitModes.Has(mon) ? WtmState.lastSplitModes[mon] : 0
+        if (splitCount < 2) {
+            visibleWins := []
+            splitCount := this.DetectDominantMode(mon, 0, &visibleWins)
+        }
+        if (splitCount >= 2) {
+            return this.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+        }
+        return []
+    }
+
+    static BuildSlotCycleOrder(slotCount) {
+        if (slotCount == 4)
+            return [1, 2, 4, 3]       ; 2x2 网格：左上 -> 右上 -> 右下 -> 左下 (顺时针)
+        if (slotCount == 6)
+            return [1, 2, 3, 6, 5, 4] ; 2x3 网格：上排左中右 -> 下排右中左 (顺时针)
+
+        order := []
+        Loop slotCount
+            order.Push(A_Index)
+        return order
+    }
+
+    static GetWindowSlotIndex(hwnd, mon, overrideSplitCount := 0) {
+        if !hwnd || !WinExist("ahk_id " . hwnd)
+            return 0
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return 0
+
+        ; 最大化窗口覆盖全屏，绝不属于任何子槽位
+        if (minMax == 1)
+            return 0
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(mon, &wL, &wT, &wR, &wB)
+            return 0
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+        splitCount := (overrideSplitCount > 0) ? overrideSplitCount : (WtmState.lastSplitModes.Has(mon) ? WtmState.lastSplitModes[mon] : WtmState.DEFAULT_SPLIT_MODE)
+        slots := this.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+        if (slots.Length == 0)
+            return 0
+
+        wx := 0, wy := 0, ww := 0, wh := 0
+        if (minMax == -1) {
+            wp := Buffer(44, 0)
+            NumPut("UInt", 44, wp, 0)
+            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
+                rcL := NumGet(wp, 28, "Int")
+                rcT := NumGet(wp, 32, "Int")
+                rcR := NumGet(wp, 36, "Int")
+                rcB := NumGet(wp, 40, "Int")
+                wx := rcL, wy := rcT, ww := rcR - rcL, wh := rcB - rcT
+            }
+        } else {
+            try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+        }
+
+        ; 兼容主屏左侧/上方的负坐标副屏 (仅过滤最小化幽灵坐标 -32000)
+        if (ww <= 0 || wh <= 0 || wx <= -10000 || wy <= -10000)
+            return 0
+
+        midX := wx + (ww // 2)
+        midY := wy + (wh // 2)
+
+        bestSlot := 1
+        minDistSq := 0x7FFFFFFFFFFFFFFF
+        for idx, s in slots {
+            sMidX := s.x + (s.w // 2)
+            sMidY := s.y + (s.h // 2)
+            d := ((midX - sMidX) ** 2) + ((midY - sMidY) ** 2)
+            if (d < minDistSq) {
+                minDistSq := d
+                bestSlot := idx
+            }
+        }
+        return bestSlot
+    }
+
+    static GetSlotAtPoint(ptX, ptY, slots) {
+        if (slots.Length == 0)
+            return 0
+
+        bestIdx := 0
+        minDistSq := 0x7FFFFFFFFFFFFFFF
+        for idx, s in slots {
+            if (ptX >= s.x && ptX < (s.x + s.w) && ptY >= s.y && ptY < (s.y + s.h)) {
+                sMidX := s.x + (s.w // 2)
+                sMidY := s.y + (s.h // 2)
+                d := ((ptX - sMidX) ** 2) + ((ptY - sMidY) ** 2)
+                if (d < minDistSq) {
+                    minDistSq := d
+                    bestIdx := idx
+                }
+            }
+        }
+        if (bestIdx > 0)
+            return bestIdx
+
+        ; 若指针恰好落在缝隙上，匹配中心最近的槽位
+        bestIdx := 1
+        minDistSq := 0x7FFFFFFFFFFFFFFF
+        for idx, s in slots {
+            sMidX := s.x + (s.w // 2)
+            sMidY := s.y + (s.h // 2)
+            d := ((ptX - sMidX) ** 2) + ((ptY - sMidY) ** 2)
+            if (d < minDistSq) {
+                minDistSq := d
+                bestIdx := idx
+            }
+        }
+        return bestIdx
+    }
+
+    ; --- 收紧 6 槽位居中叠加识别：必须匹配 1/4 屏面积比例、居中且贴合上下/左右屏边，防止居中浮窗误判 ---
+    static IsQuarterWindowInMiddle(wx, wy, ww, wh, wL, wT, workW, workH, isVertical) {
+        if (workW <= 0 || workH <= 0)
+            return false
+
+        ratioW := ww / workW
+        ratioH := wh / workH
+        if (Abs(ratioW - 0.5) > 0.06 || Abs(ratioH - 0.5) > 0.06)
+            return false
+
+        edgeTol := 24
+        if (!isVertical) {
+            midX := wx + (ww / 2)
+            centerTolX := Max(36, workW * 0.04)
+            if (Abs(midX - (wL + (workW / 2))) > centerTolX)
+                return false
+
+            nearTop := (Abs(wy - wT) <= edgeTol)
+            nearBot := (Abs((wy + wh) - (wT + workH)) <= edgeTol)
+            return (nearTop || nearBot)
+        } else {
+            midY := wy + (wh / 2)
+            centerTolY := Max(36, workH * 0.04)
+            if (Abs(midY - (wT + (workH / 2))) > centerTolY)
+                return false
+
+            nearLeft  := (Abs(wx - wL) <= edgeTol)
+            nearRight := (Abs((wx + ww) - (wL + workW)) <= edgeTol)
+            return (nearLeft || nearRight)
+        }
+    }
+
+    ; --- 识别主分屏模式：仅让符合标准分屏比例或最大化的窗口参与投票，防止任意居中浮窗污染 lastSplitModes ---
+    static DetectDominantMode(targetMon, newHwnd, &visibleWins) {
+        visibleWins := []
+        rawCandidates := WtmWinUtil.GetCandidateWindows(targetMon)
+
+        countMap := Map(1, 0, 2, 0, 3, 0, 4, 0, 5, 0, 6, 0)
+        matchedTotal := 0
+        hasCenterQuarterWin := false
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(targetMon, &wL, &wT, &wR, &wB)
+            return WtmState.DEFAULT_SPLIT_MODE
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+        stack5Gap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
+        stack5WinW := Round((workW / 3) - 2 * stack5Gap)
+
+        for h in rawCandidates {
+            if (h == newHwnd)
+                continue
+
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . h)
+            catch
+                continue
+            if (minMax != -1) {
+                visibleWins.Push(h)
+            }
+
+            wx := 0, wy := 0, ww := 0, wh := 0, isMax := false
+            if !WtmWinUtil.GetWindowNormalRect(h, &ww, &wh, &isMax, &wx, &wy)
+                continue
+
+            if (isMax) {
+                countMap[1]++
+                matchedTotal++
+                continue
+            }
+
+            ; 仅当窗口贴合上下/左右屏边且水平/垂直居中时才判定为 6 槽位居中叠加
+            if (minMax == 0 && this.IsQuarterWindowInMiddle(wx, wy, ww, wh, wL, wT, workW, workH, isVertical)) {
+                hasCenterQuarterWin := true
+                countMap[6]++
+                matchedTotal++
+                continue
+            }
+
+            ratioW := ww / workW
+            ratioH := wh / workH
+
+            if (!isVertical) {
+                isStd3Col := (Abs(wx - wL) <= 25) || (Abs(wx - (wL + workW / 3)) <= 25) || (Abs(wx - (wL + 2 * workW / 3)) <= 25)
+                if (ratioH >= 0.70 && Abs(ww - stack5WinW) <= 45 && (!isStd3Col || (WtmState.lastSplitModes.Has(targetMon) && WtmState.lastSplitModes[targetMon] == 5))) {
+                    countMap[5]++
+                    matchedTotal++
+                } else if (Abs(ratioW - 0.25) <= 0.08 && Abs(ratioH - 0.5) <= 0.15) {
+                    countMap[6]++
+                    matchedTotal++
+                } else if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioW <= 0.28 && ratioH >= 0.70)) {
+                    countMap[4]++
+                    matchedTotal++
+                } else if (Abs(ratioW - 0.333) <= 0.08 && ratioH >= 0.70) {
+                    countMap[3]++
+                    matchedTotal++
+                } else if (Abs(ratioW - 0.5) <= 0.12 && ratioH >= 0.70) {
+                    countMap[2]++
+                    matchedTotal++
+                } else if (ratioW >= 0.85 && ratioH >= 0.85) {
+                    countMap[1]++
+                    matchedTotal++
+                }
+            } else {
+                if (Abs(ratioH - 0.25) <= 0.08 && Abs(ratioW - 0.5) <= 0.15) {
+                    countMap[6]++
+                    matchedTotal++
+                } else if ((Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) || (ratioH <= 0.28 && ratioW >= 0.70)) {
+                    countMap[4]++
+                    matchedTotal++
+                } else if (Abs(ratioH - 0.333) <= 0.08 && ratioW >= 0.70) {
+                    countMap[3]++
+                    matchedTotal++
+                } else if (Abs(ratioH - 0.5) <= 0.12 && ratioW >= 0.70) {
+                    countMap[2]++
+                    matchedTotal++
+                } else if (ratioW >= 0.85 && ratioH >= 0.85) {
+                    countMap[1]++
+                    matchedTotal++
+                }
+            }
+        }
+
+        if (hasCenterQuarterWin)
+            return 6
+
+        if (matchedTotal == 0)
+            return WtmState.lastSplitModes.Has(targetMon) ? WtmState.lastSplitModes[targetMon] : WtmState.DEFAULT_SPLIT_MODE
+
+        bestMode := WtmState.DEFAULT_SPLIT_MODE
+        maxCount := 0
+        for m in [6, 5, 4, 3, 2, 1] {
+            if (countMap[m] > maxCount) {
+                maxCount := countMap[m]
+                bestMode := m
+            }
+        }
+
+        return (maxCount > 0) ? bestMode : (WtmState.lastSplitModes.Has(targetMon) ? WtmState.lastSplitModes[targetMon] : WtmState.DEFAULT_SPLIT_MODE)
+    }
+
+    ; --- 实时识别当前屏幕与悬停窗口所属的分屏布局模式 (1 / 2 / 3 / 4 / 5 / 6) ---
+    static DetectLayoutForCycle(curMon, hoverWin, hoverMinMax) {
+        if (hoverMinMax == 1)
+            return 1
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return WtmState.DEFAULT_SPLIT_MODE
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+
+        ; 1. 优先识别鼠标正下方窗口的实际几何分屏比例
+        if (hoverWin && WinExist("ahk_id " . hoverWin) && hoverMinMax == 0) {
+            hx := 0, hy := 0, hw := 0, hh := 0
+            try WinGetPos(&hx, &hy, &hw, &hh, "ahk_id " . hoverWin)
+            if (hw > 60 && hh > 60) {
+                if this.IsQuarterWindowInMiddle(hx, hy, hw, hh, wL, wT, workW, workH, isVertical)
+                    return 6
+
+                ratioW := hw / workW
+                ratioH := hh / workH
+
+                if (!isVertical) {
+                    stack5Gap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
+                    stack5WinW := Round((workW / 3) - 2 * stack5Gap)
+                    if (ratioH >= 0.70 && Abs(hw - stack5WinW) <= 45) {
+                        isStd3Col := (Abs(hx - wL) <= 25) || (Abs(hx - (wL + workW / 3)) <= 25) || (Abs(hx - (wL + 2 * workW / 3)) <= 25)
+                        if (!isStd3Col || (WtmState.lastSplitModes.Has(curMon) && WtmState.lastSplitModes[curMon] == 5))
+                            return 5
+                    }
+                    if (Abs(ratioW - 0.25) <= 0.08 && Abs(ratioH - 0.5) <= 0.15)
+                        return 6
+                    if (Abs(ratioW - 0.333) <= 0.08 && ratioH >= 0.70)
+                        return 3
+                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) {
+                        visibleWins := []
+                        return (this.DetectDominantMode(curMon, 0, &visibleWins) == 6) ? 6 : 4
+                    }
+                    if (Abs(ratioW - 0.5) <= 0.12 && ratioH >= 0.70)
+                        return 2
+                    if (ratioW >= 0.85 && ratioH >= 0.85)
+                        return 1
+                } else {
+                    if (Abs(ratioH - 0.25) <= 0.08 && Abs(ratioW - 0.5) <= 0.15)
+                        return 6
+                    if (Abs(ratioH - 0.333) <= 0.08 && ratioW >= 0.70)
+                        return 3
+                    if (Abs(ratioW - 0.5) <= 0.12 && Abs(ratioH - 0.5) <= 0.15) {
+                        visibleWins := []
+                        return (this.DetectDominantMode(curMon, 0, &visibleWins) == 6) ? 6 : 4
+                    }
+                    if (Abs(ratioH - 0.5) <= 0.12 && ratioW >= 0.70)
+                        return 2
+                    if (ratioW >= 0.85 && ratioH >= 0.85)
+                        return 1
+                }
+            }
+        }
+
+        ; 2. 悬停窗口尺寸非标准比例或鼠标位于空白区域时，扫描当前屏幕所有可见窗口自动判定
+        visibleWins := []
+        return this.DetectDominantMode(curMon, 0, &visibleWins)
+    }
+
+    ; --- 从非置顶槽位中选择最优目标槽位 (优先空槽位，其次最久未使用槽位) ---
+    static PickBestNonPinnedSlot(mon, slots, excludeSlotIdx := 0, excludeHwnd := 0) {
+        pinnedSlotMap := WtmPinManager.GetPinnedSlotMap(mon)
+        eligibleSlots := []
+        for sIdx, s in slots {
+            if (sIdx == excludeSlotIdx || pinnedSlotMap.Has(sIdx))
+                continue
+            eligibleSlots.Push(sIdx)
+        }
+
+        if (eligibleSlots.Length == 0)
+            return 0
+
+        candidates := WtmWinUtil.GetCandidateWindows(mon)
+        bestTargetSlotIdx := eligibleSlots[1]
+        oldestTime := 0x7FFFFFFFFFFFFFFF
+
+        for sIdx in eligibleSlots {
+            sKey := mon . "_" . sIdx
+            lastTime := WtmState.slotLastActiveTime.Has(sKey) ? WtmState.slotLastActiveTime[sKey] : 0
+
+            hasAnyWin := false
+            for h in candidates {
+                if (h == excludeHwnd || WtmState.pinnedWindows.Has(h))
+                    continue
+                mState := 0
+                try mState := WinGetMinMax("ahk_id " . h)
+                if (mState == 0 && this.GetWindowSlotIndex(h, mon) == sIdx) {
+                    hasAnyWin := true
+                    break
+                }
+            }
+            if (!hasAnyWin)
+                lastTime := 0
+
+            if (lastTime < oldestTime) {
+                oldestTime := lastTime
+                bestTargetSlotIdx := sIdx
+            }
+        }
+        return bestTargetSlotIdx
+    }
+}
+````
+
+---
+
+### 34. `Z-Modules\WindowTileManager\WtmPinManager.ahk`
+
+* **文件名**：`WtmPinManager.ahk`
+* **相对路径**：`Z-Modules\WindowTileManager\WtmPinManager.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmPinManager.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：433 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\WindowTileManager\WtmPinManager.ahk
+; 说明: 槽位卡片式置顶、解绑、尺寸/位置拖拽巡检同步与置顶槽位底层疏散引擎
+; ==============================================================================
+
+class WtmPinManager {
+    ; --- 获取指定显示器当前所有置顶窗口占用的槽位映射 (slotIdx -> pinnedHwnd) ---
+    static GetPinnedSlotMap(mon) {
+        WtmState.CleanPinnedWindows()
+        pinnedSlotMap := Map()
+        for pHwnd, pData in WtmState.pinnedWindows {
+            if (pData.mon == mon) {
+                pinnedSlotMap[pData.slotIdx] := pHwnd
+            }
+        }
+        return pinnedSlotMap
+    }
+
+    ; --- 巡检定时器入口 ---
+    static TrackPinnedWindows() {
+        global g_IsScriptPaused
+        if (g_IsScriptPaused || A_IsSuspended || A_IsPaused)
+            return
+
+        if (GetKeyState("LButton", "P") || WtmState.isTaskViewActive || WinActive("ahk_class MultitaskingViewFrame"))
+            return
+
+        this.SyncPinnedWindowsState()
+    }
+
+    ; --- 全量同步并纠正置顶窗口状态 (ExecuteAutoTile 前会强制即时调用) ---
+    static SyncPinnedWindowsState() {
+        if (WtmState.pinnedWindows.Count == 0)
+            return
+
+        WtmState.CleanPinnedWindows()
+
+        for pHwnd, pData in WtmState.pinnedWindows.Clone() {
+            if !WinExist("ahk_id " . pHwnd)
+                continue
+
+            if (pData.HasOwnProp("graceTime") && A_TickCount < pData.graceTime)
+                continue
+
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . pHwnd)
+            catch {
+                if WtmState.pinnedWindows.Has(pHwnd)
+                    WtmState.pinnedWindows.Delete(pHwnd)
+                continue
+            }
+
+            if (minMax == -1)
+                continue
+
+            if (minMax == 1) {
+                WtmState.recentlyVacatedSlots[pData.mon] := pData.slotIdx
+                this.UnpinWindow(pHwnd, false)
+                continue
+            }
+
+            try {
+                wx := 0, wy := 0, ww := 0, wh := 0
+                WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . pHwnd)
+                ; 兼容主屏左侧/上方的负坐标副屏 (仅过滤最小化幽灵坐标 -32000)
+                if (wx <= -10000 || wy <= -10000)
+                    continue
+
+                ; 1. 改变置顶窗口大小检测：偏差超过 18px 阈值，立刻解除置顶并记录释放槽位
+                if (pData.HasOwnProp("w") && pData.HasOwnProp("h")) {
+                    if (Abs(ww - pData.w) > 18 || Abs(wh - pData.h) > 18) {
+                        WtmState.recentlyVacatedSlots[pData.mon] := pData.slotIdx
+                        this.UnpinWindow(pHwnd, false)
+                        continue
+                    }
+                }
+
+                ; 2. 检查位置变动
+                curMon := WtmWinUtil.GetWindowMonitor(pHwnd)
+                wL := 0, wT := 0, wR := 0, wB := 0
+                if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+                    continue
+
+                splitCount := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : WtmState.DEFAULT_SPLIT_MODE
+                slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, wR - wL, wB - wT, (wR - wL) < (wB - wT))
+                if (slots.Length == 0)
+                    continue
+
+                midX := wx + (ww // 2)
+                midY := wy + (wh // 2)
+                newSlotIdx := 1
+                minDistSq := 0x7FFFFFFFFFFFFFFF
+                for idx, s in slots {
+                    sMidX := s.x + (s.w // 2)
+                    sMidY := s.y + (s.h // 2)
+                    d := ((midX - sMidX) ** 2) + ((midY - sMidY) ** 2)
+                    if (d < minDistSq) {
+                        minDistSq := d
+                        newSlotIdx := idx
+                    }
+                }
+
+                if (newSlotIdx != pData.slotIdx || curMon != pData.mon) {
+                    WtmState.recentlyVacatedSlots[pData.mon] := pData.slotIdx
+
+                    pData.mon := curMon
+                    pData.slotIdx := newSlotIdx
+                    pData.slot := slots[newSlotIdx]
+                    pData.time := A_TickCount
+                    pData.graceTime := A_TickCount + 800
+
+                    tSlot := slots[newSlotIdx]
+                    cardGap := WtmState.PINNED_GAP
+                    cardSlot := {
+                        x: tSlot.x + cardGap,
+                        y: tSlot.y + cardGap,
+                        w: Max(1, tSlot.w - (cardGap * 2)),
+                        h: Max(1, tSlot.h - (cardGap * 2))
+                    }
+                    WtmWinUtil.ApplySlotToWindow(pHwnd, cardSlot)
+
+                    actW := 0, actH := 0
+                    WinGetPos(,, &actW, &actH, "ahk_id " . pHwnd)
+                    pData.w := actW
+                    pData.h := actH
+
+                    this.EvacuateSlot(curMon, newSlotIdx, pHwnd)
+                }
+            }
+        }
+    }
+
+    static TogglePinHoverWindow() {
+        WtmState.CleanPinnedWindows()
+
+        MouseGetPos(,, &rawHwnd)
+        if !rawHwnd
+            return
+
+        hoverWin := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
+        if (!hoverWin || !WinExist("ahk_id " . hoverWin))
+            hoverWin := rawHwnd
+
+        if !WtmWinUtil.IsValidWindowForEvacuate(hoverWin)
+            return
+
+        WtmState.MarkManuallyManaged(hoverWin)
+
+        if (WtmState.pinnedWindows.Has(hoverWin)) {
+            this.UnpinWindow(hoverWin, true)
+            return
+        }
+
+        targetMon := WtmWinUtil.GetWindowMonitor(hoverWin)
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(targetMon, &wL, &wT, &wR, &wB)
+            return
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+
+        splitCount := WtmState.lastSplitModes.Has(targetMon) ? WtmState.lastSplitModes[targetMon] : 0
+        if (splitCount <= 0) {
+            visibleWins := []
+            splitCount := WtmGeometry.DetectDominantMode(targetMon, hoverWin, &visibleWins)
+            WtmState.lastSplitModes[targetMon] := splitCount
+        }
+
+        maxQuota := (splitCount >= 2) ? (splitCount - 1) : 0
+        if (maxQuota <= 0)
+            return
+
+        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+        if (slots.Length == 0)
+            return
+
+        chosenSlotIdx := WtmGeometry.GetWindowSlotIndex(hoverWin, targetMon)
+        if (chosenSlotIdx == 0)
+            chosenSlotIdx := 1
+
+        pinnedOnMon := []
+        for h, data in WtmState.pinnedWindows {
+            if (data.mon == targetMon)
+                pinnedOnMon.Push({ hwnd: h, data: data })
+        }
+
+        if (pinnedOnMon.Length >= maxQuota) {
+            oldestHwnd := 0
+            oldestTime := 0x7FFFFFFFFFFFFFFF
+            for item in pinnedOnMon {
+                if (item.data.time < oldestTime) {
+                    oldestTime := item.data.time
+                    oldestHwnd := item.hwnd
+                }
+            }
+            if (oldestHwnd)
+                this.UnpinWindow(oldestHwnd, true)
+        } else {
+            for item in pinnedOnMon {
+                if (item.data.slotIdx == chosenSlotIdx) {
+                    this.UnpinWindow(item.hwnd, true)
+                    break
+                }
+            }
+        }
+
+        WtmWinUtil.EnsureNormal(hoverWin, 25)
+
+        targetSlot := slots[chosenSlotIdx]
+        cardGap := WtmState.PINNED_GAP
+        cardSlot := {
+            x: targetSlot.x + cardGap,
+            y: targetSlot.y + cardGap,
+            w: Max(1, targetSlot.w - (cardGap * 2)),
+            h: Max(1, targetSlot.h - (cardGap * 2))
+        }
+
+        WtmWinUtil.ApplySlotToWindow(hoverWin, cardSlot)
+        try WinSetAlwaysOnTop(1, "ahk_id " . hoverWin)
+        WtmWinUtil.BringToTop(hoverWin)
+
+        Sleep(35)
+        actW := cardSlot.w, actH := cardSlot.h
+        try WinGetPos(,, &actW, &actH, "ahk_id " . hoverWin)
+
+        WtmState.pinnedWindows[hoverWin] := {
+            mon: targetMon,
+            slotIdx: chosenSlotIdx,
+            slot: targetSlot,
+            time: A_TickCount,
+            w: actW,
+            h: actH,
+            graceTime: A_TickCount + 600
+        }
+
+        WtmState.slotLastActiveTime[targetMon . "_" . chosenSlotIdx] := A_TickCount
+        this.EvacuateSlot(targetMon, chosenSlotIdx, hoverWin)
+
+        ; 延迟复检一次，防止 Electron/浏览器等异步重绘窗口在首轮疏散后残留在置顶槽位下
+        SetTimer(() => WtmPinManager.EvacuateSlot(targetMon, chosenSlotIdx, hoverWin), -120)
+    }
+
+    static UnpinWindow(hwnd, restoreSlotSize := true) {
+        if !WtmState.pinnedWindows.Has(hwnd)
+            return
+
+        data := WtmState.pinnedWindows[hwnd]
+        WtmState.pinnedWindows.Delete(hwnd)
+
+        if !WinExist("ahk_id " . hwnd)
+            return
+
+        WtmState.CancelEnforceForHwnd(hwnd)
+        try WinSetAlwaysOnTop(0, "ahk_id " . hwnd)
+
+        if (restoreSlotSize && data.HasOwnProp("slot")) {
+            WtmWinUtil.ApplySlotToWindow(hwnd, data.slot)
+        }
+    }
+
+    static EvacuateSlot(targetMon, fromSlotIdx, pinnedHwnd) {
+        if (!pinnedHwnd || !WinExist("ahk_id " . pinnedHwnd) || !WtmState.pinnedWindows.Has(pinnedHwnd))
+            return
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(targetMon, &wL, &wT, &wR, &wB)
+            return
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+        splitCount := WtmState.lastSplitModes.Has(targetMon) ? WtmState.lastSplitModes[targetMon] : WtmState.DEFAULT_SPLIT_MODE
+        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+        if (slots.Length == 0)
+            return
+
+        pinnedSlotMap := this.GetPinnedSlotMap(targetMon)
+
+        freeSlotIndices := []
+        for sIdx, s in slots {
+            if !pinnedSlotMap.Has(sIdx)
+                freeSlotIndices.Push(sIdx)
+        }
+
+        if (freeSlotIndices.Length == 0)
+            return
+
+        candidates := WtmWinUtil.GetCandidateWindows(targetMon)
+        if (candidates.Length == 0)
+            return
+
+        for h in candidates {
+            if (h == pinnedHwnd || WtmState.pinnedWindows.Has(h))
+                continue
+
+            ; 最大化窗口绝对不参与槽位避让挤压
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . h)
+            catch
+                continue
+            if (minMax == 1)
+                continue
+
+            try {
+                bestSlot := WtmGeometry.GetWindowSlotIndex(h, targetMon)
+
+                if (bestSlot == fromSlotIdx) {
+                    targetSlotIdx := freeSlotIndices[1]
+                    minDistSq := 0x7FFFFFFFFFFFFFFF
+                    oMidX := slots[fromSlotIdx].x + (slots[fromSlotIdx].w // 2)
+                    oMidY := slots[fromSlotIdx].y + (slots[fromSlotIdx].h // 2)
+
+                    for candIdx in freeSlotIndices {
+                        tMidX := slots[candIdx].x + (slots[candIdx].w // 2)
+                        tMidY := slots[candIdx].y + (slots[candIdx].h // 2)
+                        d := ((oMidX - tMidX) ** 2) + ((oMidY - tMidY) ** 2)
+                        if (d < minDistSq) {
+                            minDistSq := d
+                            targetSlotIdx := candIdx
+                        }
+                    }
+
+                    WtmState.MarkManuallyManaged(h)
+
+                    if (minMax == -1) {
+                        WtmWinUtil.EnsureNormal(h, 20)
+                    }
+
+                    WtmWinUtil.ApplySlotToWindow(h, slots[targetSlotIdx])
+                    DllCall("User32\SetWindowPos", "Ptr", h, "Ptr", 1, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0013)
+                }
+            }
+        }
+
+        if WinExist("ahk_id " . pinnedHwnd) {
+            try WinSetAlwaysOnTop(1, "ahk_id " . pinnedHwnd)
+            WtmWinUtil.BringToTop(pinnedHwnd)
+        }
+    }
+
+    static EvacuateUnderPinnedWindows() {
+        WtmState.CleanPinnedWindows()
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+
+        pinnedSlotMap := this.GetPinnedSlotMap(curMon)
+        if (pinnedSlotMap.Count == 0) {
+            WtmTileActions.CycleAllSlotsClockwise()
+            return
+        }
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+        splitCount := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : WtmState.DEFAULT_SPLIT_MODE
+        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+        if (slots.Length == 0)
+            return
+
+        candidates := WtmWinUtil.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        freeSlotIndices := []
+        for sIdx, s in slots {
+            if !pinnedSlotMap.Has(sIdx)
+                freeSlotIndices.Push(sIdx)
+        }
+
+        if (freeSlotIndices.Length == 0)
+            return
+
+        evacuateList := []
+        for h in candidates {
+            if WtmState.pinnedWindows.Has(h)
+                continue
+
+            ; 最大化窗口绝对不参与被动避让
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . h)
+            catch
+                continue
+            if (minMax == 1)
+                continue
+
+            try {
+                bestSlot := WtmGeometry.GetWindowSlotIndex(h, curMon)
+                if pinnedSlotMap.Has(bestSlot) {
+                    evacuateList.Push({ hwnd: h, originSlot: bestSlot })
+                }
+            }
+        }
+
+        if (evacuateList.Length == 0)
+            return
+
+        for item in evacuateList {
+            h := item.hwnd
+            oSlot := item.originSlot
+
+            bestTargetSlotIdx := freeSlotIndices[1]
+            minDistSq := 0x7FFFFFFFFFFFFFFF
+            oMidX := slots[oSlot].x + (slots[oSlot].w // 2)
+            oMidY := slots[oSlot].y + (slots[oSlot].h // 2)
+
+            for candIdx in freeSlotIndices {
+                tMidX := slots[candIdx].x + (slots[candIdx].w // 2)
+                tMidY := slots[candIdx].y + (slots[candIdx].h // 2)
+                d := ((oMidX - tMidX) ** 2) + ((oMidY - tMidY) ** 2)
+                if (d < minDistSq) {
+                    minDistSq := d
+                    bestTargetSlotIdx := candIdx
+                }
+            }
+
+            try {
+                WtmState.MarkManuallyManaged(h)
+
+                if (WinGetMinMax("ahk_id " . h) == -1) {
+                    WtmWinUtil.EnsureNormal(h, 20)
+                }
+
+                WtmWinUtil.ApplySlotToWindow(h, slots[bestTargetSlotIdx])
+                DllCall("User32\SetWindowPos", "Ptr", h, "Ptr", 1, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0013)
+            }
+        }
+    }
+}
+````
+
+---
+
+### 35. `Z-Modules\WindowTileManager\WtmState.ahk`
+
+* **文件名**：`WtmState.ahk`
+* **相对路径**：`Z-Modules\WindowTileManager\WtmState.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmState.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：196 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\WindowTileManager\WtmState.ahk
+; 说明: 全局常量、共享运行时状态、抑制控制、令牌/定时器管理与句柄安全清理
+; ==============================================================================
+
+class WtmState {
+    ; --- 核心布局与调优常量 ---
+    static DEFAULT_SPLIT_MODE    := 4
+    static PINNED_GAP            := 12     ; 置顶卡片窗口内缩间距 (像素)
+    static NORMAL_GAP            := 1      ; 普通非置顶窗口之间的物理间距 (像素)
+    static SPLIT6_CENTER_GAP     := 30     ; 6槽位分屏下左右两侧窗口之间的水平间隙 (像素)
+    static AUTO_TILE_MAX_WAIT_MS := 2600   ; 等待慢启动/延迟去遮罩窗口的最大时长 (ms)
+    static AUTO_TILE_RETRY_MS    := 70     ; 非阻塞重试间隔 (ms)
+    static ENFORCE_TOLERANCE_PX  := 12     ; 回弹校验容差 (px)
+    static ENFORCE_DELAYS_MS     := [160, 420, 850, 1450] ; 多阶段回弹校正时间点 (ms)
+    static SLOT_CYCLE_TIMEOUT_MS := 5000   ; 超过5秒未继续点击则重置单槽位轮换快照
+
+    ; --- 显示器布局与置顶窗口状态 ---
+    static lastSplitModes       := Map()   ; mon -> splitCount
+    static processedHwnds       := Map()   ; hwnd -> tick (短期去重缓存)
+    static pinnedWindows        := Map()   ; hwnd -> { mon, slotIdx, slot, time, w, h, graceTime }
+    static recentlyVacatedSlots := Map()   ; mon -> slotIdx (刚释放置顶的槽位记忆)
+
+    ; --- 防漏吸附与防居中回退状态 ---
+    static knownHwnds      := Map()        ; hwnd -> true (启动快照 + 已处理/永久忽略窗口)
+    static pendingAutoTile := Map()        ; hwnd -> { startTick, attempts, timerFn }
+    static autoTileSeq     := Map()        ; hwnd -> 递增序列令牌 (防止过期校正覆盖手动操作)
+    static enforceTimers   := Map()        ; hwnd -> Array<Func>
+    static suppressMap     := Map()        ; hwnd -> expireTick
+    static shellHookMsgId  := 0
+    static taskbarCreatedId := 0
+
+    ; --- Win+Tab / Task View 快照与激活时序 ---
+    static isTaskViewActive             := false
+    static taskViewTime                 := 0
+    static lastActiveHwndBeforeTaskView := 0
+    static lastActiveSlotBeforeTaskView := 0
+    static slotTopWinBeforeTaskView     := Map() ; "mon_slotIdx" -> hwnd
+    static slotLastActiveTime           := Map() ; "mon_slotIdx" -> tick
+
+    ; --- 单槽位被覆盖窗口轮换状态 ---
+    static slotCycleList           := []
+    static slotCycleIndex          := 0
+    static slotCycleLastTick       := 0
+    static slotCycleKey            := ""
+    static suppressAutoResizeHwnd  := 0
+    static suppressAutoResizeUntil := 0
+
+    ; --- 标记窗口为手动接管：取消待吸附/校正定时器并登记 knownHwnds ---
+    static MarkManuallyManaged(hwnd) {
+        if (!hwnd)
+            return
+        this.CancelPendingAutoTile(hwnd)
+        this.CancelEnforceForHwnd(hwnd)
+        this.knownHwnds[hwnd] := true
+    }
+
+    ; --- 供外部模块 (如 PWAManager / 轮换) 统一抑制指定窗口的自动吸附 ---
+    static SuppressAutoTile(hwnd, durationMs := 3000) {
+        if (!hwnd)
+            return
+        expire := A_TickCount + durationMs
+        this.suppressMap[hwnd] := expire
+        this.processedHwnds[hwnd] := A_TickCount
+        this.knownHwnds[hwnd] := true
+        this.suppressAutoResizeHwnd := hwnd
+        this.suppressAutoResizeUntil := expire
+        this.CancelPendingAutoTile(hwnd)
+        this.CancelEnforceForHwnd(hwnd)
+    }
+
+    static IsAutoTileSuppressed(hwnd) {
+        now := A_TickCount
+        if (this.suppressAutoResizeHwnd == hwnd && now <= this.suppressAutoResizeUntil)
+            return true
+        if (this.suppressMap.Has(hwnd)) {
+            if (now <= this.suppressMap[hwnd])
+                return true
+            this.suppressMap.Delete(hwnd)
+        }
+        return false
+    }
+
+    static CancelPendingAutoTile(hwnd) {
+        if (this.pendingAutoTile.Has(hwnd)) {
+            info := this.pendingAutoTile[hwnd]
+            if (info.HasOwnProp("timerFn") && info.timerFn != "") {
+                try SetTimer(info.timerFn, 0)
+            }
+            this.pendingAutoTile.Delete(hwnd)
+        }
+    }
+
+    static CancelEnforceForHwnd(hwnd) {
+        this.autoTileSeq[hwnd] := this.autoTileSeq.Has(hwnd) ? (this.autoTileSeq[hwnd] + 1) : 1
+        if (this.enforceTimers.Has(hwnd)) {
+            for fn in this.enforceTimers[hwnd] {
+                try SetTimer(fn, 0)
+            }
+            this.enforceTimers.Delete(hwnd)
+        }
+    }
+
+    static NextAutoTileSeq(hwnd) {
+        this.CancelEnforceForHwnd(hwnd)
+        return this.autoTileSeq[hwnd]
+    }
+
+    ; --- 窗口销毁时统一清除关联缓存，防止 HWND 复用造成误判 ---
+    static OnWindowDestroyed(hwnd) {
+        if (!hwnd)
+            return
+        this.CancelPendingAutoTile(hwnd)
+        this.CancelEnforceForHwnd(hwnd)
+        if (this.knownHwnds.Has(hwnd))
+            this.knownHwnds.Delete(hwnd)
+        if (this.processedHwnds.Has(hwnd))
+            this.processedHwnds.Delete(hwnd)
+        if (this.suppressMap.Has(hwnd))
+            this.suppressMap.Delete(hwnd)
+        if (this.pinnedWindows.Has(hwnd))
+            this.pinnedWindows.Delete(hwnd)
+    }
+
+    ; --- 两阶段安全删除失效句柄 (避免遍历 Map 时直接 Delete) ---
+    static PruneMapDeadHwnds(targetMap) {
+        dead := []
+        for h, _ in targetMap {
+            if (!h || !DllCall("User32\IsWindow", "Ptr", h))
+                dead.Push(h)
+        }
+        for h in dead {
+            if (targetMap.Has(h))
+                targetMap.Delete(h)
+        }
+    }
+
+    static PruneProcessedHwnds(maxAgeMs := 15000) {
+        now := A_TickCount
+        expired := []
+        for h, t in this.processedHwnds {
+            if (!h || !DllCall("User32\IsWindow", "Ptr", h)) {
+                expired.Push(h)
+            } else {
+                ; 同步登记外部直接写入 processedHwnds 的存活窗口，避免过期后被漏网巡检误判为新窗
+                this.knownHwnds[h] := true
+                if (now - t > maxAgeMs)
+                    expired.Push(h)
+            }
+        }
+        for h in expired {
+            if (this.processedHwnds.Has(h))
+                this.processedHwnds.Delete(h)
+        }
+
+        this.PruneMapDeadHwnds(this.knownHwnds)
+        this.PruneMapDeadHwnds(this.autoTileSeq)
+
+        expiredSup := []
+        for h, expTick in this.suppressMap {
+            if (!h || now > expTick || !DllCall("User32\IsWindow", "Ptr", h))
+                expiredSup.Push(h)
+        }
+        for h in expiredSup {
+            if (this.suppressMap.Has(h))
+                this.suppressMap.Delete(h)
+        }
+    }
+
+    static CleanPinnedWindows() {
+        dead := []
+        for h, _ in this.pinnedWindows {
+            if !WinExist("ahk_id " . h)
+                dead.Push(h)
+        }
+        for h in dead {
+            if this.pinnedWindows.Has(h)
+                this.pinnedWindows.Delete(h)
+        }
+    }
+
+    ; --- 复用同一静态闭包句柄调度或取消单槽位轮换重置定时器 ---
+    static SetSlotCycleResetTimer(timeoutMs) {
+        static timerFn := () => WtmState.ResetSlotCycle()
+        SetTimer(timerFn, timeoutMs)
+    }
+
+    static ResetSlotCycle() {
+        this.SetSlotCycleResetTimer(0)
+        this.slotCycleList     := []
+        this.slotCycleIndex    := 0
+        this.slotCycleLastTick := 0
+        this.slotCycleKey      := ""
+    }
+}
+````
+
+---
+
+### 36. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
+
+* **文件名**：`WtmTileActions.ahk`
+* **相对路径**：`Z-Modules\WindowTileManager\WtmTileActions.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmTileActions.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：969 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\WindowTileManager\WtmTileActions.ahk
+; 说明: 全屏/分屏平铺、五窗重叠堆叠、定向与环形槽位移动、单槽位轮换与跨屏对调
+; ==============================================================================
+
+class WtmTileActions {
+    ; ==========================================================================
+    ;   【一、 按槽位顺时针(左->右) / 逆时针(右->左)移动目标窗口】
+    ; ==========================================================================
+
+    static MoveWindowSlotCounterClockwise() {
+        this.MoveWindowBySlotStep(-1)
+    }
+
+    static MoveWindowSlotClockwise() {
+        this.MoveWindowBySlotStep(1)
+    }
+
+    static MoveWindowBySlotStep(step := 1) {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        targetHwnd := 0
+        if (rawHwnd) {
+            rootHwnd := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
+            candHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : rawHwnd
+            if WtmWinUtil.IsValidWindowForEvacuate(candHwnd)
+                targetHwnd := candHwnd
+        }
+
+        if (!targetHwnd) {
+            actHwnd := WinActive("A")
+            if (actHwnd && WtmWinUtil.IsValidWindowForEvacuate(actHwnd))
+                targetHwnd := actHwnd
+        }
+
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd)) {
+            SysUtils.ShowTip("ℹ 当前无可用移动窗口", 1200)
+            return
+        }
+
+        mon := WtmWinUtil.GetWindowMonitor(targetHwnd)
+        slots := WtmGeometry.GetActiveMonitorSlots(mon)
+        slotCount := slots.Length
+        if (slotCount < 2) {
+            SysUtils.ShowTip("ℹ 当前屏幕至少需要 2 个分屏槽位", 1200)
+            return
+        }
+
+        curSlotIdx := WtmGeometry.GetWindowSlotIndex(targetHwnd, mon)
+        if (curSlotIdx < 1 || curSlotIdx > slotCount)
+            curSlotIdx := 1
+
+        order := WtmGeometry.BuildSlotCycleOrder(slotCount)
+        posInOrder := 1
+        for idx, sIdx in order {
+            if (sIdx == curSlotIdx) {
+                posInOrder := idx
+                break
+            }
+        }
+
+        nextPos := posInOrder + (step >= 0 ? 1 : -1)
+        if (nextPos > order.Length)
+            nextPos := 1
+        else if (nextPos < 1)
+            nextPos := order.Length
+
+        targetSlotIdx := order[nextPos]
+        targetSlot := slots[targetSlotIdx]
+
+        try {
+            WtmState.MarkManuallyManaged(targetHwnd)
+            WtmWinUtil.EnsureNormal(targetHwnd, 20)
+
+            if (WtmState.pinnedWindows.Has(targetHwnd)) {
+                p := WtmState.pinnedWindows[targetHwnd]
+                WtmState.recentlyVacatedSlots[p.mon] := p.slotIdx
+                p.mon := mon
+                p.slotIdx := targetSlotIdx
+                p.slot := targetSlot
+                p.time := A_TickCount
+                p.graceTime := A_TickCount + 800
+
+                cardGap := WtmState.PINNED_GAP
+                cardSlot := {
+                    x: targetSlot.x + cardGap,
+                    y: targetSlot.y + cardGap,
+                    w: Max(1, targetSlot.w - (cardGap * 2)),
+                    h: Max(1, targetSlot.h - (cardGap * 2))
+                }
+                WtmWinUtil.ApplySlotToWindow(targetHwnd, cardSlot)
+                try WinSetAlwaysOnTop(1, "ahk_id " . targetHwnd)
+                WtmWinUtil.BringToTop(targetHwnd)
+
+                actW := 0, actH := 0
+                try WinGetPos(,, &actW, &actH, "ahk_id " . targetHwnd)
+                p.w := actW
+                p.h := actH
+
+                WtmState.slotLastActiveTime[mon . "_" . targetSlotIdx] := A_TickCount
+                WtmPinManager.EvacuateSlot(mon, targetSlotIdx, targetHwnd)
+            } else {
+                WtmWinUtil.ApplySlotToWindow(targetHwnd, targetSlot)
+                WtmState.slotLastActiveTime[mon . "_" . targetSlotIdx] := A_TickCount
+                WtmWinUtil.BringToTop(targetHwnd)
+            }
+
+            arrowIcon := (step >= 0) ? "➡️ 顺时针/右移至槽位 " : "⬅️ 逆时针/左移至槽位 "
+            SysUtils.ShowTip(arrowIcon . targetSlotIdx . "/" . slotCount, 1000)
+        } catch {
+            SysUtils.ShowTip("❌ 移动窗口槽位失败", 1200)
+        }
+    }
+
+    ; ==========================================================================
+    ;   【二、 方向键槽位定向移动 (支持置顶槽位平移释放与底层窗口即刻疏散)】
+    ; ==========================================================================
+
+    static MoveActiveWindow(direction) {
+        actHwnd := WinActive("A")
+        if (!actHwnd || !WinExist("ahk_id " . actHwnd))
+            return
+
+        myPID := ProcessExist()
+        try {
+            if (WinGetPID(actHwnd) == myPID)
+                return
+        } catch {
+            return
+        }
+
+        curMon := WtmWinUtil.GetWindowMonitor(actHwnd)
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+
+        splitCount := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : WtmState.DEFAULT_SPLIT_MODE
+        if (splitCount == 1)
+            return
+
+        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+        if (slots.Length == 0)
+            return
+
+        curSlotIdx := WtmGeometry.GetWindowSlotIndex(actHwnd, curMon)
+        targetSlotIdx := curSlotIdx
+
+        if (curSlotIdx == 0) {
+            if (direction == "Left")
+                targetSlotIdx := 1
+            else if (direction == "Right")
+                targetSlotIdx := 2
+            else if (direction == "Up")
+                targetSlotIdx := 1
+            else if (direction == "Down")
+                targetSlotIdx := (splitCount == 6) ? (isVertical ? 3 : 4) : (splitCount == 5) ? 5 : (splitCount == 4) ? 3 : 2
+        } else {
+            switch splitCount {
+                case 2:
+                    if (!isVertical) {
+                        if (direction == "Left")
+                            targetSlotIdx := 1
+                        else if (direction == "Right")
+                            targetSlotIdx := 2
+                    } else {
+                        if (direction == "Up")
+                            targetSlotIdx := 1
+                        else if (direction == "Down")
+                            targetSlotIdx := 2
+                    }
+
+                case 3:
+                    if (!isVertical) {
+                        if (direction == "Left")
+                            targetSlotIdx := Max(1, curSlotIdx - 1)
+                        else if (direction == "Right")
+                            targetSlotIdx := Min(3, curSlotIdx + 1)
+                    } else {
+                        if (direction == "Up")
+                            targetSlotIdx := Max(1, curSlotIdx - 1)
+                        else if (direction == "Down")
+                            targetSlotIdx := Min(3, curSlotIdx + 1)
+                    }
+
+                case 4:
+                    row := (curSlotIdx > 2) ? 1 : 0
+                    col := Mod(curSlotIdx - 1, 2)
+                    if (direction == "Left")
+                        col := Max(0, col - 1)
+                    else if (direction == "Right")
+                        col := Min(1, col + 1)
+                    else if (direction == "Up")
+                        row := Max(0, row - 1)
+                    else if (direction == "Down")
+                        row := Min(1, row + 1)
+                    targetSlotIdx := (row * 2) + col + 1
+
+                case 5:
+                    if (direction == "Left")
+                        targetSlotIdx := Max(1, curSlotIdx - 1)
+                    else if (direction == "Right")
+                        targetSlotIdx := Min(5, curSlotIdx + 1)
+
+                case 6:
+                    if (!isVertical) {
+                        row := (curSlotIdx > 3) ? 1 : 0
+                        col := Mod(curSlotIdx - 1, 3)
+                        if (direction == "Left")
+                            col := Max(0, col - 1)
+                        else if (direction == "Right")
+                            col := Min(2, col + 1)
+                        else if (direction == "Up")
+                            row := Max(0, row - 1)
+                        else if (direction == "Down")
+                            row := Min(1, row + 1)
+                        targetSlotIdx := (row * 3) + col + 1
+                    } else {
+                        row := (curSlotIdx - 1) // 2
+                        col := Mod(curSlotIdx - 1, 2)
+                        if (direction == "Left")
+                            col := Max(0, col - 1)
+                        else if (direction == "Right")
+                            col := Min(1, col + 1)
+                        else if (direction == "Up")
+                            row := Max(0, row - 1)
+                        else if (direction == "Down")
+                            row := Min(2, row + 1)
+                        targetSlotIdx := (row * 2) + col + 1
+                    }
+            }
+        }
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . actHwnd)
+        catch
+            return
+
+        if (targetSlotIdx == curSlotIdx && minMax == 0)
+            return
+
+        WtmState.MarkManuallyManaged(actHwnd)
+        WtmWinUtil.EnsureNormal(actHwnd, 25)
+
+        targetSlot := slots[targetSlotIdx]
+
+        if (WtmState.pinnedWindows.Has(actHwnd)) {
+            WtmState.recentlyVacatedSlots[curMon] := WtmState.pinnedWindows[actHwnd].slotIdx
+
+            WtmState.pinnedWindows[actHwnd].mon := curMon
+            WtmState.pinnedWindows[actHwnd].slotIdx := targetSlotIdx
+            WtmState.pinnedWindows[actHwnd].slot := targetSlot
+            WtmState.pinnedWindows[actHwnd].time := A_TickCount
+            WtmState.pinnedWindows[actHwnd].graceTime := A_TickCount + 800
+
+            cardGap := WtmState.PINNED_GAP
+            cardSlot := {
+                x: targetSlot.x + cardGap,
+                y: targetSlot.y + cardGap,
+                w: Max(1, targetSlot.w - (cardGap * 2)),
+                h: Max(1, targetSlot.h - (cardGap * 2))
+            }
+
+            WtmWinUtil.ApplySlotToWindow(actHwnd, cardSlot)
+            try WinSetAlwaysOnTop(1, "ahk_id " . actHwnd)
+            WtmWinUtil.BringToTop(actHwnd)
+
+            actW := 0, actH := 0
+            try WinGetPos(,, &actW, &actH, "ahk_id " . actHwnd)
+            WtmState.pinnedWindows[actHwnd].w := actW
+            WtmState.pinnedWindows[actHwnd].h := actH
+
+            WtmState.slotLastActiveTime[curMon . "_" . targetSlotIdx] := A_TickCount
+            WtmPinManager.EvacuateSlot(curMon, targetSlotIdx, actHwnd)
+            return
+        }
+
+        WtmWinUtil.ApplySlotToWindow(actHwnd, targetSlot)
+        WtmWinUtil.BringToTop(actHwnd)
+        WtmState.slotLastActiveTime[curMon . "_" . targetSlotIdx] := A_TickCount
+    }
+
+    ; ==========================================================================
+    ;   【三、 全屏 / 分屏平铺 / 5 窗重叠堆叠】
+    ; ==========================================================================
+
+    static MaximizeAll() {
+        WtmState.ResetSlotCycle()
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+
+        for pHwnd, pData in WtmState.pinnedWindows.Clone() {
+            if (pData.mon == curMon) {
+                WtmPinManager.UnpinWindow(pHwnd, false)
+            }
+        }
+
+        candidates := WtmWinUtil.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        WtmState.lastSplitModes[curMon] := 1
+        winCount := candidates.Length
+
+        Loop winCount {
+            idx := winCount - A_Index + 1
+            hwnd := candidates[idx]
+            WtmState.MarkManuallyManaged(hwnd)
+            try {
+                if (WinGetMinMax("ahk_id " . hwnd) == -1) {
+                    try WinRestore("ahk_id " . hwnd)
+                }
+                WtmWinUtil.EnsureMaximized(hwnd, 0)
+            }
+        }
+
+        if (candidates.Length > 0) {
+            WtmWinUtil.BringToTop(candidates[1])
+        }
+    }
+
+    static Tile(splitCount) {
+        if (splitCount == 1) {
+            this.MaximizeAll()
+            return
+        }
+
+        WtmState.ResetSlotCycle()
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+
+        for pHwnd, pData in WtmState.pinnedWindows.Clone() {
+            if (pData.mon == curMon) {
+                WtmPinManager.UnpinWindow(pHwnd, false)
+            }
+        }
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return
+
+        WtmState.lastSplitModes[curMon] := splitCount
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+
+        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+        if (slots.Length == 0)
+            return
+
+        candidates := WtmWinUtil.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        for hwnd in candidates {
+            WtmState.MarkManuallyManaged(hwnd)
+            WtmWinUtil.EnsureNormal(hwnd, 0)
+        }
+        Sleep(40)
+
+        winCount := candidates.Length
+        slotCount := slots.Length
+        baseTick := A_TickCount
+
+        Loop winCount {
+            idx := winCount - A_Index + 1
+            hwnd := candidates[idx]
+
+            slotIdx := Mod(idx - 1, slotCount) + 1
+            WtmWinUtil.ApplySlotToWindow(hwnd, slots[slotIdx])
+            DllCall("User32\BringWindowToTop", "Ptr", hwnd)
+            if (idx <= slotCount) {
+                WtmState.slotLastActiveTime[curMon . "_" . slotIdx] := baseTick - ((idx - 1) * 10)
+            }
+        }
+
+        if (splitCount == 6) {
+            ; 6槽位中，居中槽位 (横屏为 2/5，竖屏为 3/4) 置于两侧槽位之上
+            midSlotA := isVertical ? 3 : 2
+            midSlotB := isVertical ? 4 : 5
+            if (winCount >= midSlotB)
+                DllCall("User32\BringWindowToTop", "Ptr", candidates[midSlotB])
+            if (winCount >= midSlotA)
+                WtmWinUtil.BringToTop(candidates[midSlotA])
+            else if (winCount > 0)
+                WtmWinUtil.BringToTop(candidates[1])
+        } else if (candidates.Length > 0) {
+            WtmWinUtil.BringToTop(candidates[1])
+        }
+    }
+
+    static StackFive() {
+        WtmState.ResetSlotCycle()
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+
+        for pHwnd, pData in WtmState.pinnedWindows.Clone() {
+            if (pData.mon == curMon)
+                WtmPinManager.UnpinWindow(pHwnd, false)
+        }
+
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return
+
+        WtmState.lastSplitModes[curMon] := 5
+
+        candidates := WtmWinUtil.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        gap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
+        workW := wR - wL
+        workH := wB - wT
+        slotW := workW / 3
+        winW := Round(slotW - 2 * gap)
+        step := (workW - winW) / 4
+
+        for hwnd in candidates {
+            WtmState.MarkManuallyManaged(hwnd)
+            WtmWinUtil.EnsureNormal(hwnd, 0)
+        }
+        Sleep(40)
+
+        winCount := candidates.Length
+        placed := []
+        baseTick := A_TickCount
+        Loop winCount {
+            hwnd := candidates[A_Index]
+            pos := 4 - Mod(A_Index - 1, 5)
+            slotObj := { x: wL + Round(step * pos), y: wT, w: winW, h: workH }
+            WtmWinUtil.ApplySlotToWindow(hwnd, slotObj)
+            placed.Push({ hwnd: hwnd, pos: pos })
+            if (A_Index <= 5) {
+                WtmState.slotLastActiveTime[curMon . "_" . (pos + 1)] := baseTick - ((A_Index - 1) * 10)
+            }
+        }
+
+        Loop 5 {
+            p := A_Index - 1
+            i := placed.Length
+            while (i >= 1) {
+                if (placed[i].pos == p)
+                    DllCall("User32\BringWindowToTop", "Ptr", placed[i].hwnd)
+                i--
+            }
+        }
+        WtmWinUtil.BringToTop(candidates[1])
+    }
+
+    ; ==========================================================================
+    ;   【四、 全槽位顺时针轮转与单槽位被覆盖窗口轮换】
+    ; ==========================================================================
+
+    static CycleAllSlotsClockwise() {
+        WtmState.ResetSlotCycle()
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+
+        splitCount := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : 0
+        if (splitCount <= 1) {
+            visibleWins := []
+            splitCount := WtmGeometry.DetectDominantMode(curMon, 0, &visibleWins)
+            if (splitCount <= 1)
+                splitCount := WtmState.DEFAULT_SPLIT_MODE
+            WtmState.lastSplitModes[curMon] := splitCount
+        }
+
+        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+        if (slots.Length == 0)
+            return
+
+        pinnedSlotMap := WtmPinManager.GetPinnedSlotMap(curMon)
+        candidates := WtmWinUtil.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        slotTopWin := Map()
+        for hwnd in candidates {
+            if (WtmState.pinnedWindows.Has(hwnd))
+                continue
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . hwnd)
+            catch
+                continue
+            if (minMax != 0)
+                continue
+
+            try {
+                bestSlot := WtmGeometry.GetWindowSlotIndex(hwnd, curMon)
+                if (bestSlot > 0 && !pinnedSlotMap.Has(bestSlot) && !slotTopWin.Has(bestSlot)) {
+                    slotTopWin[bestSlot] := hwnd
+                }
+            }
+        }
+
+        if (slotTopWin.Count == 0)
+            return
+
+        clockwiseOrder := (splitCount == 6) ? (isVertical ? [1, 2, 4, 6, 5, 3] : [1, 2, 3, 6, 5, 4])
+                        : (splitCount == 5) ? [1, 2, 3, 4, 5]
+                        : (splitCount == 4) ? [1, 2, 4, 3]
+                        : (splitCount == 3) ? [1, 2, 3]
+                        : [1, 2]
+        freeRing := []
+        for sIdx in clockwiseOrder {
+            if (!pinnedSlotMap.Has(sIdx) && sIdx <= slots.Length)
+                freeRing.Push(sIdx)
+        }
+
+        if (freeRing.Length <= 1)
+            return
+
+        moveTasks := []
+        for idx, curSlotIdx in freeRing {
+            if !slotTopWin.Has(curSlotIdx)
+                continue
+            nextRingIdx := (idx >= freeRing.Length) ? 1 : (idx + 1)
+            targetSlotIdx := freeRing[nextRingIdx]
+            moveTasks.Push({
+                hwnd: slotTopWin[curSlotIdx],
+                targetSlot: slots[targetSlotIdx],
+                slotIdx: targetSlotIdx
+            })
+        }
+
+        for task in moveTasks {
+            h := task.hwnd
+            WtmState.MarkManuallyManaged(h)
+            try {
+                if (WinGetMinMax("ahk_id " . h) == -1) {
+                    WtmWinUtil.EnsureNormal(h, 15)
+                }
+                WtmWinUtil.ApplySlotToWindow(h, task.targetSlot)
+                WtmState.slotLastActiveTime[curMon . "_" . task.slotIdx] := A_TickCount
+            }
+        }
+
+        actHwnd := WinActive("A")
+        if (actHwnd && WinExist("ahk_id " . actHwnd)) {
+            WtmWinUtil.BringToTop(actHwnd)
+        }
+    }
+
+    static CycleSlotUnderMouse(preserveSize := false) {
+        WtmState.CleanPinnedWindows()
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY, &rawHwnd)
+        CoordMode("Mouse", oldCoord)
+
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
+            return
+
+        workW := wR - wL
+        workH := wB - wT
+        isVertical := (workW < workH)
+
+        hoverWin := 0
+        if (rawHwnd) {
+            hoverWin := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
+            if (!hoverWin || !WinExist("ahk_id " . hoverWin))
+                hoverWin := rawHwnd
+        }
+
+        isValidHover := (hoverWin && WinExist("ahk_id " . hoverWin) && WtmWinUtil.IsValidWindowForEvacuate(hoverWin))
+        hoverMinMax := 0
+        if (isValidHover) {
+            try hoverMinMax := WinGetMinMax("ahk_id " . hoverWin)
+        }
+        isHoverCovering := isValidHover && WtmWinUtil.IsWindowCoveringScreen(hoverWin, workW, workH)
+
+        splitCount := WtmGeometry.DetectLayoutForCycle(curMon, (isValidHover && !isHoverCovering) ? hoverWin : 0, isHoverCovering ? 0 : hoverMinMax)
+        if (preserveSize && splitCount <= 1) {
+            prevMode := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : 0
+            splitCount := (prevMode > 1) ? prevMode : WtmState.DEFAULT_SPLIT_MODE
+        }
+        if (!preserveSize || !isHoverCovering) {
+            WtmState.lastSplitModes[curMon] := splitCount
+        }
+
+        isMaximizedMode := (!preserveSize) && (splitCount == 1 || hoverMinMax == 1)
+        slots := []
+        targetSlotIdx := 0
+        cycleKey := ""
+        isGlobalFallback := false
+        candidates := WtmWinUtil.GetCandidateWindows(curMon)
+        pinnedSlotMap := WtmPinManager.GetPinnedSlotMap(curMon)
+        slotWins := []
+
+        if (isMaximizedMode) {
+            cycleKey := curMon . "_max"
+            minimizedWins := []
+            normalWins := []
+            for h in candidates {
+                if (WtmState.pinnedWindows.Has(h))
+                    continue
+                mState := 0
+                try mState := WinGetMinMax("ahk_id " . h)
+                if (mState == -1)
+                    minimizedWins.Push(h)
+                else
+                    normalWins.Push(h)
+            }
+            if (!isValidHover && minimizedWins.Length > 0) {
+                for h in minimizedWins
+                    slotWins.Push(h)
+                for h in normalWins
+                    slotWins.Push(h)
+            } else {
+                for h in candidates {
+                    if (!WtmState.pinnedWindows.Has(h))
+                        slotWins.Push(h)
+                }
+            }
+        } else {
+            slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
+            if (slots.Length == 0)
+                return
+
+            if (isValidHover && hoverMinMax == 0 && !isHoverCovering && !WtmState.pinnedWindows.Has(hoverWin)) {
+                targetSlotIdx := WtmGeometry.GetWindowSlotIndex(hoverWin, curMon, splitCount)
+            }
+            if (targetSlotIdx == 0) {
+                targetSlotIdx := WtmGeometry.GetSlotAtPoint(mX, mY, slots)
+            }
+            if (targetSlotIdx == 0)
+                return
+
+            if (!pinnedSlotMap.Has(targetSlotIdx)) {
+                for h in candidates {
+                    if (WtmState.pinnedWindows.Has(h))
+                        continue
+                    if (WtmWinUtil.IsWindowCoveringScreen(h, workW, workH))
+                        continue
+                    if (WtmGeometry.GetWindowSlotIndex(h, curMon, splitCount) == targetSlotIdx)
+                        slotWins.Push(h)
+                }
+            }
+
+            if (slotWins.Length > 0) {
+                cycleKey := curMon . "_" . targetSlotIdx
+            } else {
+                isGlobalFallback := true
+                cycleKey := curMon . "_global"
+                minimizedWins := []
+                normalWins := []
+                for h in candidates {
+                    if (WtmState.pinnedWindows.Has(h))
+                        continue
+                    mState := 0
+                    try mState := WinGetMinMax("ahk_id " . h)
+                    if (mState == -1)
+                        minimizedWins.Push(h)
+                    else
+                        normalWins.Push(h)
+                }
+                for h in minimizedWins
+                    slotWins.Push(h)
+                for h in normalWins
+                    slotWins.Push(h)
+            }
+        }
+
+        now := A_TickCount
+        isContinuing := (WtmState.slotCycleKey == cycleKey)
+                     && (WtmState.slotCycleLastTick > 0)
+                     && ((now - WtmState.slotCycleLastTick) <= WtmState.SLOT_CYCLE_TIMEOUT_MS)
+                     && (WtmState.slotCycleList.Length > 1)
+
+        if (isContinuing) {
+            validList := []
+            for h in WtmState.slotCycleList {
+                if (WinExist("ahk_id " . h) && !WtmState.pinnedWindows.Has(h))
+                    validList.Push(h)
+            }
+            WtmState.slotCycleList := validList
+
+            if (WtmState.slotCycleList.Length <= 1) {
+                WtmState.ResetSlotCycle()
+                SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
+                return
+            }
+
+            WtmState.slotCycleIndex++
+            if (WtmState.slotCycleIndex > WtmState.slotCycleList.Length)
+                WtmState.slotCycleIndex := 1
+        } else {
+            if (slotWins.Length == 0) {
+                WtmState.ResetSlotCycle()
+                SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
+                return
+            }
+
+            isTopMinimized := false
+            try isTopMinimized := (WinGetMinMax("ahk_id " . slotWins[1]) == -1)
+            isTopCoveredByOther := (!isGlobalFallback && isValidHover && slotWins[1] != hoverWin)
+            startAtFirst := (isTopMinimized || isTopCoveredByOther)
+
+            if (!startAtFirst && slotWins.Length <= 1) {
+                WtmState.ResetSlotCycle()
+                SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
+                return
+            }
+
+            WtmState.slotCycleList  := slotWins
+            WtmState.slotCycleKey   := cycleKey
+            WtmState.slotCycleIndex := startAtFirst ? 1 : 2
+        }
+
+        targetHwnd := WtmState.slotCycleList[WtmState.slotCycleIndex]
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd)) {
+            WtmState.ResetSlotCycle()
+            return
+        }
+
+        WtmState.MarkManuallyManaged(targetHwnd)
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . targetHwnd)
+
+        if (preserveSize) {
+            if (minMax == -1) {
+                try WinRestore("ahk_id " . targetHwnd)
+                Sleep(30)
+            }
+            WtmState.SuppressAutoTile(targetHwnd, 350)
+            WtmWinUtil.BringToTop(targetHwnd)
+            if (!isGlobalFallback && targetSlotIdx > 0) {
+                WtmState.slotLastActiveTime[curMon . "_" . targetSlotIdx] := A_TickCount
+            }
+        } else if (isMaximizedMode) {
+            if (minMax == -1) {
+                try WinRestore("ahk_id " . targetHwnd)
+                Sleep(30)
+            }
+            WtmWinUtil.EnsureMaximized(targetHwnd, 20)
+            WtmWinUtil.BringToTop(targetHwnd)
+        } else {
+            WtmWinUtil.EnsureNormal(targetHwnd, 25)
+
+            alignSlotIdx := targetSlotIdx
+            if (isGlobalFallback) {
+                winSlot := WtmGeometry.GetWindowSlotIndex(targetHwnd, curMon, splitCount)
+                if (winSlot > 0 && winSlot <= slots.Length && !pinnedSlotMap.Has(winSlot)) {
+                    alignSlotIdx := winSlot
+                } else {
+                    bestFree := WtmGeometry.PickBestNonPinnedSlot(curMon, slots, 0, targetHwnd)
+                    if (bestFree > 0)
+                        alignSlotIdx := bestFree
+                }
+            }
+
+            if (pinnedSlotMap.Has(alignSlotIdx)) {
+                bestFree := WtmGeometry.PickBestNonPinnedSlot(curMon, slots, alignSlotIdx, targetHwnd)
+                if (bestFree > 0)
+                    alignSlotIdx := bestFree
+            }
+
+            WtmWinUtil.ApplySlotToWindow(targetHwnd, slots[alignSlotIdx])
+            WtmWinUtil.BringToTop(targetHwnd)
+            WtmState.slotLastActiveTime[curMon . "_" . alignSlotIdx] := A_TickCount
+        }
+
+        WtmState.slotCycleLastTick := A_TickCount
+        WtmState.SetSlotCycleResetTimer(-WtmState.SLOT_CYCLE_TIMEOUT_MS)
+
+        winTitle := ""
+        try winTitle := WinGetTitle("ahk_id " . targetHwnd)
+        if (winTitle == "")
+            winTitle := "未命名窗口"
+        SysUtils.ShowTip("🪟 [" . WtmState.slotCycleIndex . "/" . WtmState.slotCycleList.Length . "] " . winTitle, 1400)
+    }
+
+    ; ==========================================================================
+    ;   【五、 双屏窗口对调与全局最小化 / 恢复】
+    ; ==========================================================================
+
+    static SwapMonitors() {
+        WtmState.ResetSlotCycle()
+        monCount := MonitorGetCount()
+        if (monCount < 2)
+            return
+
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+        monA := curMon
+        monB := (curMon == 1) ? 2 : 1
+
+        aL := 0, aT := 0, aR := 0, aB := 0
+        bL := 0, bT := 0, bR := 0, bB := 0
+        if !MonitorGetWorkArea(monA, &aL, &aT, &aR, &aB) || !MonitorGetWorkArea(monB, &bL, &bT, &bR, &bB)
+            return
+
+        aW := aR - aL, aH := aB - aT
+        bW := bR - bL, bH := bB - bT
+
+        winsA := WtmWinUtil.GetCandidateWindows(monA)
+        winsB := WtmWinUtil.GetCandidateWindows(monB)
+
+        if (winsA.Length == 0 && winsB.Length == 0)
+            return
+
+        activeHwnd := WinActive("A")
+
+        Loop winsA.Length {
+            hwnd := winsA[winsA.Length - A_Index + 1]
+            this.TransferWindow(hwnd, aL, aT, aW, aH, bL, bT, bW, bH, bR, bB)
+        }
+
+        Loop winsB.Length {
+            hwnd := winsB[winsB.Length - A_Index + 1]
+            this.TransferWindow(hwnd, bL, bT, bW, bH, aL, aT, aW, aH, aR, aB)
+        }
+
+        if (activeHwnd && WinExist("ahk_id " . activeHwnd)) {
+            WtmWinUtil.BringToTop(activeHwnd)
+        }
+    }
+
+    static TransferWindow(hwnd, srcL, srcT, srcW, srcH, dstL, dstT, dstW, dstH, dstR, dstB) {
+        if !WinExist("ahk_id " . hwnd)
+            return
+
+        WtmState.MarkManuallyManaged(hwnd)
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return
+
+        if (minMax == 1) {
+            WtmWinUtil.EnsureNormal(hwnd, 25)
+            ; 贴合目标屏幕完整工作区后再最大化，避免停留在居中 1/2x1/2 区域
+            WtmWinUtil.ApplySlotToWindow(hwnd, { x: dstL, y: dstT, w: dstW, h: dstH })
+            WtmWinUtil.EnsureMaximized(hwnd, 25)
+            return
+        }
+
+        if (minMax == -1) {
+            wp := Buffer(44, 0)
+            NumPut("UInt", 44, wp, 0)
+            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
+                rcL := NumGet(wp, 28, "Int")
+                rcT := NumGet(wp, 32, "Int")
+                rcR := NumGet(wp, 36, "Int")
+                rcB := NumGet(wp, 40, "Int")
+                ww := rcR - rcL
+                wh := rcB - rcT
+
+                relX := (rcL - srcL) / srcW
+                relY := (rcT - srcT) / srcH
+                relW := ww / srcW
+                relH := wh / srcH
+
+                newW := Max(200, Min(dstW, Round(relW * dstW)))
+                newH := Max(150, Min(dstH, Round(relH * dstH)))
+                newX := Max(dstL, Min(dstL + Round(relX * dstW), dstR - newW))
+                newY := Max(dstT, Min(dstT + Round(relY * dstH), dstB - newH))
+
+                NumPut("Int", newX, wp, 28)
+                NumPut("Int", newY, wp, 32)
+                NumPut("Int", newX + newW, wp, 36)
+                NumPut("Int", newY + newH, wp, 40)
+                DllCall("User32\SetWindowPlacement", "Ptr", hwnd, "Ptr", wp)
+            }
+            return
+        }
+
+        try {
+            wx := 0, wy := 0, ww := 0, wh := 0
+            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+            relX := (wx - srcL) / srcW
+            relY := (wy - srcT) / srcH
+            relW := ww / srcW
+            relH := wh / srcH
+
+            newW := Max(200, Min(dstW, Round(relW * dstW)))
+            newH := Max(150, Min(dstH, Round(relH * dstH)))
+            newX := Max(dstL, Min(dstL + Round(relX * dstW), dstR - newW))
+            newY := Max(dstT, Min(dstT + Round(relY * dstH), dstB - newH))
+
+            WinMove(newX, newY, newW, newH, "ahk_id " . hwnd)
+        }
+    }
+
+    static ToggleWindowsZoom() {
+        WtmState.ResetSlotCycle()
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+        candidates := WtmWinUtil.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        hasVisible := false
+        for hwnd in candidates {
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . hwnd)
+            catch
+                continue
+            if (minMax != -1) {
+                hasVisible := true
+                break
+            }
+        }
+
+        if (hasVisible)
+            this.MinimizeAll()
+        else
+            this.RestoreAll()
+    }
+
+    static MinimizeAll() {
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+        candidates := WtmWinUtil.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        Loop candidates.Length {
+            hwnd := candidates[A_Index]
+            WtmState.CancelPendingAutoTile(hwnd)
+            WtmState.CancelEnforceForHwnd(hwnd)
+            try {
+                if (WinGetMinMax("ahk_id " . hwnd) != -1) {
+                    WinMinimize("ahk_id " . hwnd)
+                }
+            }
+        }
+    }
+
+    static RestoreAll() {
+        curMon := WtmWinUtil.GetCurrentMouseMonitor()
+        candidates := WtmWinUtil.GetCandidateWindows(curMon)
+        if (candidates.Length == 0)
+            return
+
+        winCount := candidates.Length
+        Loop winCount {
+            idx := winCount - A_Index + 1
+            hwnd := candidates[idx]
+            try {
+                if (WinGetMinMax("ahk_id " . hwnd) == -1) {
+                    WinRestore("ahk_id " . hwnd)
+                }
+            }
+        }
+
+        for hwnd in candidates {
+            try {
+                if WinExist("ahk_id " . hwnd) && (WinGetMinMax("ahk_id " . hwnd) != -1) {
+                    WtmWinUtil.BringToTop(hwnd)
+                    break
+                }
+            }
+        }
+    }
+}
+````
+
+---
+
+### 37. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
+
+* **文件名**：`WtmWinUtil.ahk`
+* **相对路径**：`Z-Modules\WindowTileManager\WtmWinUtil.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmWinUtil.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：498 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\WindowTileManager\WtmWinUtil.ahk
+; 说明: Win32 窗口校验、显示器归属判定、DWM 边框补偿、状态切换兜底与安全置顶
+; ==============================================================================
+
+class WtmWinUtil {
+    static SYSTEM_CLASSES := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "XamlExplorerHostIslandWindow", true,
+        "TPd6k3yfK9GC8Xa2gUWQYDbrJDfVrQmjhWd", true,
+        "MultitaskingViewFrame", true,
+        "ForegroundStaging", true,
+        "Shell_InputSwitchTopLevelWindow", true,
+        "NotifyIconOverflowWindow", true,
+        "TaskListThumbnailWnd", true
+    )
+
+    static IGNORE_PROCS := Map(
+        "snipaste.exe", true,
+        "pixpin.exe", true,
+        "snippingtool.exe", true,
+        "snippingtoolapp.exe", true,
+        "powertoys.exe", true
+    )
+
+    static IsValidWindowForEvacuate(hwnd) {
+        if !hwnd || !WinExist("ahk_id " . hwnd)
+            return false
+
+        myPID := ProcessExist()
+        try {
+            if (WinGetPID("ahk_id " . hwnd) == myPID)
+                return false
+        } catch {
+            return false
+        }
+
+        cls := ""
+        try cls := WinGetClass("ahk_id " . hwnd)
+        catch
+            return false
+        if (this.SYSTEM_CLASSES.Has(cls) || InStr(cls, "Popup"))
+            return false
+
+        title := ""
+        try title := WinGetTitle("ahk_id " . hwnd)
+        catch
+            return false
+        return (title != "")
+    }
+
+    static IsPermanentlyIgnoredWindow(hwnd) {
+        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
+            return true
+
+        myPID := ProcessExist()
+        try {
+            if (WinGetPID("ahk_id " . hwnd) == myPID)
+                return true
+        } catch {
+            return true
+        }
+
+        cls := ""
+        try cls := WinGetClass("ahk_id " . hwnd)
+        if (cls != "" && (this.SYSTEM_CLASSES.Has(cls) || cls == "#32770" || InStr(cls, "Popup")))
+            return true
+
+        procName := ""
+        try procName := StrLower(WinGetProcessName("ahk_id " . hwnd))
+        return (procName != "" && this.IGNORE_PROCS.Has(procName))
+    }
+
+    static IsValidNewWindow(hwnd) {
+        if !hwnd || !WinExist("ahk_id " . hwnd)
+            return false
+
+        myPID := ProcessExist()
+        try {
+            if (WinGetPID("ahk_id " . hwnd) == myPID)
+                return false
+        } catch {
+            return false
+        }
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            return false
+
+        cloaked := 0
+        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+        if (cloaked != 0)
+            return false
+
+        title := ""
+        try title := WinGetTitle("ahk_id " . hwnd)
+        catch
+            return false
+        if (title == "")
+            return false
+
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        catch
+            return false
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            return false
+
+        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+        if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
+            return false
+
+        style := 0
+        try style := WinGetStyle("ahk_id " . hwnd)
+        catch
+            return false
+        if !(style & 0x00010000) || !(style & 0x00040000)
+            return false
+
+        cls := ""
+        try cls := WinGetClass("ahk_id " . hwnd)
+        catch
+            return false
+        if (this.SYSTEM_CLASSES.Has(cls) || cls == "#32770" || InStr(cls, "Popup"))
+            return false
+
+        procName := ""
+        try procName := StrLower(WinGetProcessName("ahk_id " . hwnd))
+        catch
+            return false
+        if (this.IGNORE_PROCS.Has(procName))
+            return false
+
+        return true
+    }
+
+    static GetCurrentMouseMonitor() {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        monCount := MonitorGetCount()
+        Loop monCount {
+            wL := 0, wT := 0, wR := 0, wB := 0
+            MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
+            if (mX >= wL && mX < wR && mY >= wT && mY < wB)
+                return A_Index
+        }
+
+        ; 回退：兼容鼠标停留在副屏任务栏边缘的场景
+        Loop monCount {
+            mL := 0, mT := 0, mR := 0, mB := 0
+            MonitorGet(A_Index, &mL, &mT, &mR, &mB)
+            if (mX >= mL && mX < mR && mY >= mT && mY < mB)
+                return A_Index
+        }
+        return MonitorGetPrimary()
+    }
+
+    static GetWindowMonitor(hwnd) {
+        if !hwnd || !WinExist("ahk_id " . hwnd)
+            return this.GetCurrentMouseMonitor()
+
+        wx := 0, wy := 0, ww := 0, wh := 0
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return this.GetCurrentMouseMonitor()
+
+        if (minMax == -1) {
+            wp := Buffer(44, 0)
+            NumPut("UInt", 44, wp, 0)
+            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
+                rcL := NumGet(wp, 28, "Int")
+                rcT := NumGet(wp, 32, "Int")
+                rcR := NumGet(wp, 36, "Int")
+                rcB := NumGet(wp, 40, "Int")
+                wx := rcL, wy := rcT, ww := rcR - rcL, wh := rcB - rcT
+            }
+        } else {
+            try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+        }
+
+        if (ww > 0 && wh > 0 && wx > -10000 && wy > -10000) {
+            midX := wx + (ww // 2)
+            midY := wy + (wh // 2)
+            monCount := MonitorGetCount()
+
+            Loop monCount {
+                wL := 0, wT := 0, wR := 0, wB := 0
+                MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
+                if (midX >= wL && midX < wR && midY >= wT && midY < wB)
+                    return A_Index
+            }
+
+            ; 回退：兼容中心点落在任务栏区域的窗口
+            Loop monCount {
+                mL := 0, mT := 0, mR := 0, mB := 0
+                MonitorGet(A_Index, &mL, &mT, &mR, &mB)
+                if (midX >= mL && midX < mR && midY >= mT && midY < mB)
+                    return A_Index
+            }
+        }
+        return this.GetCurrentMouseMonitor()
+    }
+
+    static GetCandidateWindows(targetMon) {
+        mL := 0, mT := 0, mR := 0, mB := 0
+        MonitorGet(targetMon, &mL, &mT, &mR, &mB)
+        candidates := []
+        myPID := ProcessExist()
+
+        for hwnd in WinGetList() {
+            if !WinExist("ahk_id " . hwnd)
+                continue
+
+            try {
+                if (WinGetPID(hwnd) == myPID)
+                    continue
+            } catch {
+                continue
+            }
+
+            cls := ""
+            try cls := WinGetClass(hwnd)
+            catch
+                continue
+            if (this.SYSTEM_CLASSES.Has(cls) || InStr(cls, "Popup"))
+                continue
+
+            title := ""
+            try title := WinGetTitle(hwnd)
+            catch
+                continue
+            if (title == "")
+                continue
+
+            exStyle := 0
+            try exStyle := WinGetExStyle(hwnd)
+            catch
+                continue
+            if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+                continue
+
+            owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+            if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
+                continue
+
+            if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+                continue
+
+            cloaked := 0
+            DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+            if (cloaked != 0)
+                continue
+
+            if !this.IsWindowBelongToMonitor(hwnd, mL, mT, mR, mB)
+                continue
+
+            candidates.Push(hwnd)
+        }
+        return candidates
+    }
+
+    static IsWindowBelongToMonitor(hwnd, mL, mT, mR, mB) {
+        minMax := 0
+        try minMax := WinGetMinMax(hwnd)
+        catch
+            return false
+
+        if (minMax == -1) {
+            wp := Buffer(44, 0)
+            NumPut("UInt", 44, wp, 0)
+            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
+                rcL := NumGet(wp, 28, "Int")
+                rcT := NumGet(wp, 32, "Int")
+                rcR := NumGet(wp, 36, "Int")
+                rcB := NumGet(wp, 40, "Int")
+
+                if ((rcR - rcL) < 60 || (rcB - rcT) < 60)
+                    return false
+
+                midX := (rcL + rcR) // 2
+                midY := (rcT + rcB) // 2
+                return (midX >= mL && midX < mR && midY >= mT && midY < mB)
+            }
+            return false
+        }
+
+        try {
+            wx := 0, wy := 0, ww := 0, wh := 0
+            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+            if (ww < 60 || wh < 60 || wx <= -10000 || wy <= -10000)
+                return false
+
+            midX := wx + (ww // 2)
+            midY := wy + (wh // 2)
+            return (midX >= mL && midX < mR && midY >= mT && midY < mB)
+        }
+        return false
+    }
+
+    static GetWindowNormalRect(hwnd, &ww, &wh, &isMaximized, &wx := 0, &wy := 0) {
+        wx := 0, wy := 0, ww := 0, wh := 0, isMaximized := false
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return false
+
+        if (minMax == 1) {
+            isMaximized := true
+            return true
+        }
+
+        if (minMax == -1) {
+            wp := Buffer(44, 0)
+            NumPut("UInt", 44, wp, 0)
+            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
+                flags := NumGet(wp, 4, "UInt")
+                if (flags & 0x0002) {
+                    isMaximized := true
+                    return true
+                }
+                rcL := NumGet(wp, 28, "Int")
+                rcT := NumGet(wp, 32, "Int")
+                rcR := NumGet(wp, 36, "Int")
+                rcB := NumGet(wp, 40, "Int")
+                wx := rcL, wy := rcT
+                ww := rcR - rcL
+                wh := rcB - rcT
+                if (ww > 60 && wh > 60)
+                    return true
+            }
+            return false
+        }
+
+        try {
+            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+            return (ww > 60 && wh > 60)
+        }
+        return false
+    }
+
+    ; --- 判断窗口是否处于最大化或占满屏幕 (如 F11 全屏) 状态 ---
+    static IsWindowCoveringScreen(hwnd, workW, workH) {
+        if !hwnd || !WinExist("ahk_id " . hwnd)
+            return false
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return false
+
+        if (minMax == 1)
+            return true
+        if (minMax == -1)
+            return false
+
+        ww := 0, wh := 0
+        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+        return (ww >= workW * 0.85 && wh >= workH * 0.85)
+    }
+
+    static GetDwmFrameCompensation(hwnd) {
+        comp := { left: 0, top: 0, right: 0, bottom: 0 }
+        rectBuf := Buffer(16, 0)
+        if (DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 9, "Ptr", rectBuf, "UInt", 16) == 0) {
+            fL := NumGet(rectBuf, 0, "Int")
+            fT := NumGet(rectBuf, 4, "Int")
+            fR := NumGet(rectBuf, 8, "Int")
+            fB := NumGet(rectBuf, 12, "Int")
+
+            try {
+                wx := 0, wy := 0, ww := 0, wh := 0
+                WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+                ; 兼容主屏左侧/上方的负坐标副屏 (仅过滤最小化幽灵坐标 -32000)
+                if (wx > -10000 && wy > -10000 && ww > 50 && wh > 50) {
+                    comp.left   := Max(0, Min(25, fL - wx))
+                    comp.top    := Max(0, Min(25, fT - wy))
+                    comp.right  := Max(0, Min(25, (wx + ww) - fR))
+                    comp.bottom := Max(0, Min(25, (wy + wh) - fB))
+                }
+            }
+        }
+        return comp
+    }
+
+    static ApplySlotToWindow(hwnd, targetSlot) {
+        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
+            return false
+
+        comp := this.GetDwmFrameCompensation(hwnd)
+        finalX := targetSlot.x - comp.left
+        finalY := targetSlot.y - comp.top
+        finalW := targetSlot.w + comp.left + comp.right
+        finalH := targetSlot.h + comp.top + comp.bottom
+
+        try {
+            WinMove(finalX, finalY, finalW, finalH, "ahk_id " . hwnd)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    ; --- 确保窗口恢复为普通非最小化/非最大化状态 (两轮重试兼容 -1 -> 1 -> 0) ---
+    static EnsureNormal(hwnd, waitMs := 25) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return false
+        if (minMax == 0)
+            return true
+
+        Loop 2 {
+            try WinRestore("ahk_id " . hwnd)
+            if (waitMs > 0)
+                Sleep(waitMs)
+            if (!WinExist("ahk_id " . hwnd))
+                return false
+            try minMax := WinGetMinMax("ahk_id " . hwnd)
+            catch
+                return false
+            if (minMax == 0)
+                return true
+
+            DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 9) ; SW_RESTORE 兜底
+            Sleep(20)
+            try minMax := WinGetMinMax("ahk_id " . hwnd)
+            catch
+                return false
+            if (minMax == 0)
+                return true
+        }
+        return false
+    }
+
+    ; --- 确保窗口最大化 (附带 SW_MAXIMIZE 兜底) ---
+    static EnsureMaximized(hwnd, waitMs := 25) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+        try {
+            if (WinGetMinMax("ahk_id " . hwnd) != 1) {
+                WinMaximize("ahk_id " . hwnd)
+                if (waitMs > 0)
+                    Sleep(waitMs)
+                if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) != 1)
+                    DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+            }
+            return (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) == 1)
+        } catch {
+            return false
+        }
+    }
+
+    ; --- 安全前置激活窗口，仅恢复最小化窗口，不误伤最大化状态 ---
+    static BringToTop(hwnd) {
+        if !hwnd || !WinExist("ahk_id " . hwnd)
+            return
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return
+
+        if (minMax == -1) {
+            try WinRestore("ahk_id " . hwnd)
+            Sleep(30)
+        }
+
+        curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
+        fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
+        fgThread := fgHwnd ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
+
+        attached := false
+        if (fgThread != 0 && fgThread != curThread) {
+            attached := DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1) ? true : false
+        }
+
+        try {
+            DllCall("User32\BringWindowToTop", "Ptr", hwnd)
+            DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
+            try WinActivate("ahk_id " . hwnd)
+        } finally {
+            if (attached)
+                DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
+        }
+    }
+}
+````
+
+---
+
+### 38. `Z-Modules\icon_layout\icon_layout.py`
 
 * **文件名**：`icon_layout.py`
 * **相对路径**：`Z-Modules\icon_layout\icon_layout.py`
@@ -5699,7 +7230,7 @@ if __name__ == "__main__":
 
 ---
 
-### 33. `Z-Modules\icon_layout\icon_layout_config.json`
+### 39. `Z-Modules\icon_layout\icon_layout_config.json`
 
 * **文件名**：`icon_layout_config.json`
 * **相对路径**：`Z-Modules\icon_layout\icon_layout_config.json`
@@ -5720,7 +7251,7 @@ if __name__ == "__main__":
 
 ---
 
-### 34. `Z-Modules\icon_layout\run_test_Python.bat`
+### 40. `Z-Modules\icon_layout\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\icon_layout\run_test_Python.bat`
@@ -5808,7 +7339,7 @@ cmd /k
 
 ---
 
-### 35. `Z-Modules\symbol-input\run_symbol.vbs`
+### 41. `Z-Modules\symbol-input\run_symbol.vbs`
 
 * **文件名**：`run_symbol.vbs`
 * **相对路径**：`Z-Modules\symbol-input\run_symbol.vbs`
@@ -5834,7 +7365,7 @@ WshShell.Run cmd, 0, False
 
 ---
 
-### 36. `Z-Modules\symbol-input\run_test_Python.bat`
+### 42. `Z-Modules\symbol-input\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\symbol-input\run_test_Python.bat`
@@ -5917,7 +7448,7 @@ exit
 
 ---
 
-### 37. `Z-Modules\symbol-input\symbol_input.py`
+### 43. `Z-Modules\symbol-input\symbol_input.py`
 
 * **文件名**：`symbol_input.py`
 * **相对路径**：`Z-Modules\symbol-input\symbol_input.py`
@@ -7041,7 +8572,7 @@ if __name__ == "__main__":
 
 ---
 
-### 38. `Z-Modules\symbol-input\symbols_config.json`
+### 44. `Z-Modules\symbol-input\symbols_config.json`
 
 * **文件名**：`symbols_config.json`
 * **相对路径**：`Z-Modules\symbol-input\symbols_config.json`

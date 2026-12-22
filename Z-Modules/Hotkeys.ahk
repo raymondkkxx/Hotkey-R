@@ -682,7 +682,35 @@ HandleF3Key(*) {
     }
 }
 
-F4::Send("^a")
+; ==============================================================================
+;           【F4 智能长短按调度：短按全选 (^a)，长按极速切换输入法】
+; ==============================================================================
+
+$F4::HandleF4Key()
+
+HandleF4Key(*) {
+    global F4_LONG_PRESS_MS
+    static isF4Held := false
+
+    if (isF4Held)
+        return
+
+    isF4Held := true
+    holdMs := IsSet(F4_LONG_PRESS_MS) ? F4_LONG_PRESS_MS : 240
+
+    try {
+        if KeyWait("F4", "T" . (holdMs / 1000.0)) {
+            ; 短按 F4：全选
+            Send("^a")
+        } else {
+            ; 长按 F4：极速切换输入法 (与长按 ' 和 = 一致)
+            SysUtils.SwitchInputMethod(true)
+            KeyWait("F4", "T3.0")
+        }
+    } finally {
+        isF4Held := false
+    }
+}
 
 F5::Send("^z")
 
