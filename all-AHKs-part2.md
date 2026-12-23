@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-23 02:12:44  
+> **生成时间**：2026-12-24 00:27:42  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **16 ~ 29** | **14** 个文件 | **9233** 行 | 源码大小 **332.2 KB**）  
-> **全局总计**：共 **3** 卷 | **44** 个模块与脚本 | 总行数：**24404** 行 | 源码总大小：**928.69 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **16 ~ 29** | **14** 个文件 | **9261** 行 | 源码大小 **333.01 KB**）  
+> **全局总计**：共 **3** 卷 | **44** 个模块与脚本 | 总行数：**24433** 行 | 源码总大小：**929.62 KB**  
 
 ---
 
@@ -11,8 +11,8 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 15 | 15 | 6677 | 280.22 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 16 ~ 29 | 14 | 9233 | 332.2 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 15 | 15 | 6678 | 280.33 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 16 ~ 29 | 14 | 9261 | 333.01 |
 | 3/3 | `all-AHKs-part3.md` | 30 ~ 44 | 15 | 8494 | 316.27 |
 
 ---
@@ -21,7 +21,7 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 86.12 | 2508 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 86.94 | 2536 |
 | 17 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 18 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 45.61 | 1182 |
 | 19 | `PcbSearch.ahk` | `Z-Modules\PcbSearch.ahk` | AutoHotkey 脚本 | 4.35 | 114 |
@@ -46,7 +46,7 @@
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：2508 行
+* **代码行数**：2536 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -733,7 +733,35 @@ HandleF3Key(*) {
     }
 }
 
-F4::Send("^a")
+; ==============================================================================
+;           【F4 智能长短按调度：短按全选 (^a)，长按极速切换输入法】
+; ==============================================================================
+
+$F4::HandleF4Key()
+
+HandleF4Key(*) {
+    global F4_LONG_PRESS_MS
+    static isF4Held := false
+
+    if (isF4Held)
+        return
+
+    isF4Held := true
+    holdMs := IsSet(F4_LONG_PRESS_MS) ? F4_LONG_PRESS_MS : 240
+
+    try {
+        if KeyWait("F4", "T" . (holdMs / 1000.0)) {
+            ; 短按 F4：全选
+            Send("^a")
+        } else {
+            ; 长按 F4：极速切换输入法 (与长按 ' 和 = 一致)
+            SysUtils.SwitchInputMethod(true)
+            KeyWait("F4", "T3.0")
+        }
+    } finally {
+        isF4Held := false
+    }
+}
 
 F5::Send("^z")
 

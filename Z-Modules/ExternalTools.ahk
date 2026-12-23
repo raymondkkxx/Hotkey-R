@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\ExternalTools.ahk
-; 说明: 开发者专属辅助工具 (MarkText 划词穿透存入、独立新窗口唤起、工程文件工具、PWA强开调度)
+; 说明: 开发者专属辅助工具 (MarkText 划词穿透存入、独立新窗口唤起、工程文件工具、PWA强开调度、浏览器标签页快捷关闭/恢复)
 ; ==============================================================================
 
 ; --- 内部辅助：统一探测可用的 python.exe (优先虚拟环境 -> 用户安装目录 -> 全局 PATH) ---
@@ -1205,3 +1205,266 @@ TriggerFindNextAction(*) {
     Sleep(15)
     SendEvent("{F3}")
 }
+
+; ==============================================================================
+;           【浏览器标签页快捷关闭 / 恢复 (close-session.png)】
+;   - 支持 Chrome / Edge / Firefox 及 Chrome --app PWA 独立窗口
+;   - 空间位置优先：以唤起悬浮面板时的初始鼠标坐标为参考点精准定位浏览器窗口
+;   - 静默执行无 Toast 提示，完成后刷新 3s 专属保活延时并恢复面板置顶
+; ==============================================================================
+
+IsValidBrowserTabTargetWindow(hwnd, myPID := 0) {
+    if (!hwnd || !WinExist("ahk_id " . hwnd))
+        return false
+
+    if (!myPID)
+        myPID := ProcessExist()
+
+    try {
+        if (WinGetPID("ahk_id " . hwnd) == myPID)
+            return false
+    } catch {
+        return false
+    }
+
+    title := ""
+    try title := Trim(WinGetTitle("ahk_id " . hwnd))
+    catch
+        return false
+    if (title == "" || title == "RaymondPinnedCluster")
+        return false
+
+    if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+        return false
+
+    minMax := 0
+    try minMax := WinGetMinMax("ahk_id " . hwnd)
+    catch
+        return false
+    if (minMax == -1)
+        return false
+
+    cloaked := 0
+    DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+    if (cloaked != 0)
+        return false
+
+    exStyle := 0
+    try exStyle := WinGetExStyle("ahk_id " . hwnd)
+    catch
+        return false
+    if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+        return false
+
+    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+    if (owner != 0)
+        return false
+
+    ww := 0, wh := 0
+    try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+    catch
+        return false
+    if (ww < 150 || wh < 120)
+        return false
+
+    proc := ""
+    cls  := ""
+    try {
+        proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+        cls  := WinGetClass("ahk_id " . hwnd)
+    } catch {
+        return false
+    }
+
+    isBrowser := ((proc == "chrome.exe" || proc == "msedge.exe") && cls == "Chrome_WidgetWin_1")
+              || (proc == "firefox.exe" && cls == "MozillaWindowClass")
+    if (!isBrowser)
+        return false
+
+    ; 排除开发者工具 (DevTools) 与画中画 (Picture-in-Picture)，允许普通窗口与 PWA 独立窗口
+    if RegExMatch(title, "i)^(DevTools|开发者工具)(\s|-|$)")
+        return false
+    if RegExMatch(title, "i)^(Picture in picture|Picture-in-Picture|画中画)(\s|$)")
+        return false
+
+    return true
+}
+
+ResolveBrowserTabTargetWindow() {
+    global g_LastActiveTargetWin
+    myPID := ProcessExist()
+
+    ; 优先使用鼠标唤起悬浮面板时的初始位置作为空间参考点；从固定面板触发时回退到当前鼠标位置
+    refX := 0, refY := 0
+    if (RadialCluster.hasInvokePos) {
+        refX := RadialCluster.invokeMouseX
+        refY := RadialCluster.invokeMouseY
+    } else {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&refX, &refY)
+        CoordMode("Mouse", oldCoord)
+    }
+
+    static skipClasses := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "XamlExplorerHostIslandWindow", true,
+        "Shell_InputSwitchTopLevelWindow", true,
+        "NotifyIconOverflowWindow", true,
+        "TaskListThumbnailWnd", true,
+        "MultitaskingViewFrame", true,
+        "ForegroundStaging", true
+    )
+
+    ; 1. 空间位置优先：沿 Z 序检查参考点正下方最顶层的常规应用窗口；同时记录其后方的浏览器作兜底
+    sawTopAppWindow := false
+    underlyingBrowser := 0
+
+    for hwnd in WinGetList() {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            continue
+
+        try {
+            if (WinGetPID("ahk_id " . hwnd) == myPID)
+                continue
+        } catch {
+            continue
+        }
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            continue
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            continue
+        if (minMax == -1)
+            continue
+
+        cloaked := 0
+        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+        if (cloaked != 0)
+            continue
+
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        catch
+            continue
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            continue
+
+        cls := ""
+        try cls := WinGetClass("ahk_id " . hwnd)
+        catch
+            continue
+        if (cls == "" || skipClasses.Has(cls))
+            continue
+
+        title := ""
+        try title := Trim(WinGetTitle("ahk_id " . hwnd))
+        catch
+            continue
+        if (title == "" || title == "RaymondPinnedCluster")
+            continue
+
+        wx := 0, wy := 0, ww := 0, wh := 0
+        try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+        catch
+            continue
+        if (ww <= 0 || wh <= 0)
+            continue
+
+        if (refX >= wx && refX < (wx + ww) && refY >= wy && refY < (wy + wh)) {
+            if (IsValidBrowserTabTargetWindow(hwnd, myPID)) {
+                if (!sawTopAppWindow)
+                    return hwnd
+                if (!underlyingBrowser)
+                    underlyingBrowser := hwnd
+            }
+            sawTopAppWindow := true
+        }
+    }
+
+    ; 2. 参考点正顶层不是浏览器时，回退至当前前景窗口
+    actHwnd := WinActive("A")
+    if (actHwnd) {
+        rootAct := DllCall("User32\GetAncestor", "Ptr", actHwnd, "UInt", 2, "Ptr")
+        candAct := (rootAct && WinExist("ahk_id " . rootAct)) ? rootAct : actHwnd
+        if (IsValidBrowserTabTargetWindow(candAct, myPID))
+            return candAct
+    }
+
+    ; 3. 回退至最近活动目标窗口
+    if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
+        rootLast := DllCall("User32\GetAncestor", "Ptr", g_LastActiveTargetWin, "UInt", 2, "Ptr")
+        candLast := (rootLast && WinExist("ahk_id " . rootLast)) ? rootLast : g_LastActiveTargetWin
+        if (IsValidBrowserTabTargetWindow(candLast, myPID))
+            return candLast
+    }
+
+    ; 4. 最后回退至参考点下方被遮挡的最顶层浏览器窗口
+    if (underlyingBrowser && IsValidBrowserTabTargetWindow(underlyingBrowser, myPID))
+        return underlyingBrowser
+
+    return 0
+}
+
+SendBrowserTabShortcut(actionType := "close") {
+    global g_FloatingGuisActive
+    static isBusy := false
+
+    if (isBusy)
+        return
+
+    isBusy := true
+    try {
+        targetHwnd := ResolveBrowserTabTargetWindow()
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        wasActive := (WinActive("A") == targetHwnd)
+        if (!wasActive) {
+            SysUtils.BringToTop(targetHwnd)
+            WinWaitActive("ahk_id " . targetHwnd, , 0.35)
+        }
+
+        ; 严格焦点门控：仅当前台窗口确实是已校验的浏览器窗口时才发送快捷键
+        if (!WinExist("ahk_id " . targetHwnd) || WinActive("A") != targetHwnd || !IsValidBrowserTabTargetWindow(targetHwnd))
+            return
+
+        Sleep(wasActive ? 15 : 25)
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(10)
+
+        if (actionType == "restore") {
+            ; vk54 = T，确保中英文输入法下均稳定触发 Ctrl+Shift+T
+            SendEvent("{Ctrl Down}{Shift Down}")
+            Sleep(15)
+            SendEvent("{vk54}")
+            Sleep(15)
+            SendEvent("{Shift Up}{Ctrl Up}")
+        } else {
+            ; vk57 = W，确保中英文输入法下均稳定触发 Ctrl+W
+            SendEvent("{Ctrl Down}")
+            Sleep(15)
+            SendEvent("{vk57}")
+            Sleep(15)
+            SendEvent("{Ctrl Up}")
+        }
+    } finally {
+        isBusy := false
+        if (g_FloatingGuisActive) {
+            RadialCluster.ExtendDisplay(RadialCluster.GetCloseSessionDuration())
+        }
+    }
+}
+
+; 左键：精准关闭浏览器标签页 / PWA 窗口 (Ctrl+W)
+TriggerCloseBrowserTab(*) => SendBrowserTabShortcut("close")
+
+; 右键：精准恢复刚关闭的浏览器标签页 / 窗口 (Ctrl+Shift+T)
+TriggerRestoreBrowserTab(*) => SendBrowserTabShortcut("restore")

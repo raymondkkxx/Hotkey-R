@@ -13,6 +13,7 @@ class RadialCluster {
     static FULL_DISPLAY_DURATION   := 5500      ; 全量呼出 / 拖拽松手 / 短击空白处统一重置周期默认值 (ms)
     static BRIEF_DISPLAY_DURATION  := 4000      ; 划词 / 图片模式展示时长默认值 (ms)
     static ITEM_DISPLAY_DURATION   := 3500      ; 单个图标展示时长默认值 (ms)
+    static CLOSE_SESSION_DURATION  := 3000      ; close-session.png 专属保活延时默认值 (ms)
     static BLANK_DBLCLICK_MAX_MS   := 450       ; 空白处快速双击最大时间间隔 (ms)
     static BLANK_DBLCLICK_MAX_DIST := 10        ; 空白处快速双击允许的最大位移 (逻辑 px，随 DPI 缩放)
 
@@ -34,6 +35,9 @@ class RadialCluster {
     static lastBlankClickTime := 0
     static lastBlankClickX    := 0
     static lastBlankClickY    := 0
+    static invokeMouseX       := 0
+    static invokeMouseY       := 0
+    static hasInvokePos       := false
 
     static GetFullDisplayDuration() {
         global CFG_RadialFullDisplayMs
@@ -48,6 +52,27 @@ class RadialCluster {
     static GetItemDisplayDuration() {
         global CFG_RadialItemDisplayMs
         return (IsSet(CFG_RadialItemDisplayMs) && CFG_RadialItemDisplayMs > 0) ? CFG_RadialItemDisplayMs : this.ITEM_DISPLAY_DURATION
+    }
+
+    static GetCloseSessionDuration() {
+        global CFG_CloseSessionDisplayMs
+        return (IsSet(CFG_CloseSessionDisplayMs) && CFG_CloseSessionDisplayMs > 0) ? CFG_CloseSessionDisplayMs : this.CLOSE_SESSION_DURATION
+    }
+
+    static GetKeepAliveDuration(id) {
+        if (id == "close_session")
+            return this.GetCloseSessionDuration()
+        return this.GetFullDisplayDuration()
+    }
+
+    static CaptureInvokeMousePos() {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+        this.invokeMouseX := mX
+        this.invokeMouseY := mY
+        this.hasInvokePos := true
     }
 
     class Item {
@@ -76,7 +101,7 @@ class RadialCluster {
 
         ExecuteAction() {
             if (RadialCluster.IsKeepAliveItem(this.id)) {
-                RadialCluster.ExtendDisplay()
+                RadialCluster.ExtendDisplay(RadialCluster.GetKeepAliveDuration(this.id))
             } else {
                 RadialCluster.HideAll()
             }
@@ -93,7 +118,7 @@ class RadialCluster {
 
         ExecuteRAction() {
             if (RadialCluster.IsKeepAliveItem(this.id)) {
-                RadialCluster.ExtendDisplay()
+                RadialCluster.ExtendDisplay(RadialCluster.GetKeepAliveDuration(this.id))
             } else {
                 RadialCluster.HideAll()
             }
@@ -196,13 +221,14 @@ class RadialCluster {
         item.customH := h
     }
 
-    ; --- 判断点击后是否需要保留所有图标并延长完整展示周期 ---
+    ; --- 判断点击后是否需要保留所有图标并延长展示周期 ---
     static IsKeepAliveItem(id) {
         static keepAliveMap := Map(
             "copy", true,
             "paste", true,
             "backspace", true,
-            "undo", true
+            "undo", true,
+            "close_session", true
         )
         return keepAliveMap.Has(id)
     }
@@ -278,14 +304,14 @@ class RadialCluster {
 
     static RegisterAllItems() {
         ; 1. AI 生产力三核 & 独立提示词管理器 & Snipaste 贴图快捷入口 & 固定置顶锁
-        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h42 w-1", "词库")
+        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h38 w-1", "词库")
         this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h30 w-1")
         this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h46 w-1", "贴图")
         this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h41 w-1", "GPT")
-        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h45 w-1", "微信")
+        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h43 w-1", "微信")
         this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h44 w-1")
         this.AddItem("claude",         "ClaudeUploader",          ICON_Claude,        CFG_ClaudeOffsetX,        CFG_ClaudeOffsetY,        "TriggerClaudeUpload",         "TriggerClaudeUploadNewWindow", "h44 w-1", "Claude")
-        this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h35 w-1", "固定")
+        this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h43 w-1", "固定")
 
         ; 2. 聚合全网多模态搜索核心
         this.AddItem("quick-all",    "QuickAllSearcher",        ICON_QuickAll,    CFG_QuickAllOffsetX,    CFG_QuickAllOffsetY,    "TriggerQuickAllSearch",     "OpenQuickAllPromptUI",    "h44 w-1", "ALL")
@@ -302,7 +328,7 @@ class RadialCluster {
         this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "h45 w-1", "X")
         this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "h42 w-1", "RD")
         this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "h44 w-1", "知")
-        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h48 w-1")
+        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h41 w-1")
         this.AddItem("xiaohongshu",  "XiaohongshuSearcher",     ICON_Xiaohongshu, CFG_XiaohongshuOffsetX, CFG_XiaohongshuOffsetY, "TriggerXiaohongshuSearch",  "OpenXiaohongshuPromptUI", "h44 w-1", "红书")
         this.AddItem("youtube",      "YouTubeSearcher",         ICON_YouTube,     CFG_YouTubeOffsetX,     CFG_YouTubeOffsetY,     "TriggerYouTubeSearch",      "OpenYouTubePromptUI",     "h40 w-1", "▶ YT")
         this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "h44 w-1", "GH")
@@ -318,7 +344,7 @@ class RadialCluster {
         this.AddItem("shopping",     "ShoppingSearcher",        ICON_Shopping,    CFG_ShoppingOffsetX,    CFG_ShoppingOffsetY,    "TriggerShoppingSearch",     "OpenShoppingPromptUI",    "h42 w-1", "购")
 
         ; 6.1 Z-Library 电子书搜索
-        this.AddItem("zlibrary",     "ZLibrarySearcher",        ICON_ZLibrary,    CFG_ZLibraryOffsetX,    CFG_ZLibraryOffsetY,    "TriggerZLibrarySearch",     "OpenZLibraryPromptUI",    "h49 w-1", "ZL")
+        this.AddItem("zlibrary",     "ZLibrarySearcher",        ICON_ZLibrary,    CFG_ZLibraryOffsetX,    CFG_ZLibraryOffsetY,    "TriggerZLibrarySearch",     "OpenZLibraryPromptUI",    "h36 w-1", "ZL")
 
         ; 6.2 Anna's Archive 电子书搜索
         this.AddItem("anna",         "AnnaSearcher",            ICON_Anna,        CFG_AnnaOffsetX,        CFG_AnnaOffsetY,        "TriggerAnnaSearch",         "OpenAnnaPromptUI",        "h36 w-1", "Anna")
@@ -351,10 +377,10 @@ class RadialCluster {
         this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h48 w-1", "窗口")
         this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
         this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
-        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h44 w-1", "粘贴")
-        this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h41 w-1", "删除")
-        this.AddItem("undo",         "QuickUndoLauncher",       ICON_Undo,        CFG_UndoOffsetX,        CFG_UndoOffsetY,        "TriggerUndoAction",         "TriggerRedoAction",             "h42 w-1", "撤销")
-        this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "h42 w-1", "CopyQ")
+        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h43 w-1", "粘贴")
+        this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h47 w-1", "删除")
+        this.AddItem("undo",         "QuickUndoLauncher",       ICON_Undo,        CFG_UndoOffsetX,        CFG_UndoOffsetY,        "TriggerUndoAction",         "TriggerRedoAction",             "h34 w-1", "撤销")
+        this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "h39 w-1", "CopyQ")
 
         ; 10.1 微信输入法快速启动
         this.AddItem("wetype",       "WeTypeLauncher",          ICON_WeType,      CFG_WeTypeOffsetX,      CFG_WeTypeOffsetY,      "TriggerWeType",             "",                        "h44 w-1", "微信")
@@ -375,6 +401,9 @@ class RadialCluster {
 
         ; 13. VS Code 智能唤起
         this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
+
+        ; 14. 浏览器标签页快捷关闭/恢复 (支持 PWA 窗口，左键 Ctrl+W / 右键 Ctrl+Shift+T，独立 3s 保活)
+        this.AddItem("close_session", "CloseBrowserTab",        ICON_CloseSession, CFG_CloseSessionOffsetX, CFG_CloseSessionOffsetY, "TriggerCloseBrowserTab", "TriggerRestoreBrowserTab", "h39 w-1", "关闭")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -655,6 +684,7 @@ class RadialCluster {
         this.ResetBlankClickState()
         this.ClearItemTimers()
 
+        this.CaptureInvokeMousePos()
         SysUtils.CalcSafeAnchor()
 
         hasPendingOriginal := this.IsRecordOriginalPending()
@@ -702,6 +732,7 @@ class RadialCluster {
         this.ResetBlankClickState()
         this.ClearItemTimers()
 
+        this.CaptureInvokeMousePos()
         SysUtils.CalcSafeAnchor()
 
         g_PromptShowX := g_AnchorX
@@ -733,9 +764,14 @@ class RadialCluster {
             return
 
         global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
+        wasActive := g_FloatingGuisActive
         g_FloatingGuisActive := true
         this.currentMode     := "item"
         this.ResetBlankClickState()
+
+        if (!wasActive || !this.hasInvokePos) {
+            this.CaptureInvokeMousePos()
+        }
 
         SysUtils.CalcSafeAnchor()
 
@@ -797,6 +833,9 @@ class RadialCluster {
         this.isDragging := false
         this.currentMode := "none"
         this.ResetBlankClickState()
+        this.invokeMouseX := 0
+        this.invokeMouseY := 0
+        this.hasInvokePos := false
         this.canvasW := 0
         this.canvasH := 0
 
@@ -1230,3 +1269,5 @@ ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duratio
 HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
 ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
+ShowCloseSessionIcon(duration := -1) => RadialCluster.ShowItem("close_session", duration)
+HideCloseSessionIcon(*)              => RadialCluster.HideItem("close_session")

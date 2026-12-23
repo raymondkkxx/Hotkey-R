@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-23 02:12:44  
+> **生成时间**：2026-12-24 00:27:42  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6677** 行 | 源码大小 **280.22 KB**）  
-> **全局总计**：共 **3** 卷 | **44** 个模块与脚本 | 总行数：**24404** 行 | 源码总大小：**928.69 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6678** 行 | 源码大小 **280.33 KB**）  
+> **全局总计**：共 **3** 卷 | **44** 个模块与脚本 | 总行数：**24433** 行 | 源码总大小：**929.62 KB**  
 
 ---
 
@@ -11,8 +11,8 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6677 | 280.22 |
-| 2/3 | `all-AHKs-part2.md` | 16 ~ 29 | 14 | 9233 | 332.2 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6678 | 280.33 |
+| 2/3 | `all-AHKs-part2.md` | 16 ~ 29 | 14 | 9261 | 333.01 |
 | 3/3 | `all-AHKs-part3.md` | 30 ~ 44 | 15 | 8494 | 316.27 |
 
 ---
@@ -23,7 +23,7 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.16 | 135 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.59 | 383 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 22.39 | 375 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 22.5 | 376 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.72 | 135 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
@@ -592,7 +592,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：375 行
+* **代码行数**：376 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -818,32 +818,32 @@ global CFG_DesktopOffsetX       := -113     ; 最小化鼠标所在屏幕全部�
 global CFG_DesktopOffsetY       := 86
 global CFG_DesktopSize          := "h42 w-1"
 
-global CFG_Tile1OffsetX         := -67
-global CFG_Tile1OffsetY         := 130
-global CFG_Tile1Size            := "h44 w-1"
+global CFG_Tile1OffsetX         := -57
+global CFG_Tile1OffsetY         := 132
+global CFG_Tile1Size            := "h38 w-1"
 
-global CFG_Tile2OffsetX         := -25
-global CFG_Tile2OffsetY         := 133
-global CFG_Tile2Size            := "h44 w-1"
+global CFG_Tile2OffsetX         := -26
+global CFG_Tile2OffsetY         := 132
+global CFG_Tile2Size            := "h37 w-1"
 
-global CFG_Tile3OffsetX         := 28
+global CFG_Tile3OffsetX         := 3
 global CFG_Tile3OffsetY         := 132
-global CFG_Tile3Size            := "h44 w-1"
+global CFG_Tile3Size            := "h38 w-1"
 
-global CFG_Tile4OffsetX         := 69
+global CFG_Tile4OffsetX         := 35
 global CFG_Tile4OffsetY         := 132
-global CFG_Tile4Size            := "h44 w-1"
+global CFG_Tile4Size            := "h40 w-1"
 
 ; [1/3 屏宽 5 窗口重叠堆叠 (等同于 F2 + 5)]
-global CFG_Tile5OffsetX         := 110
-global CFG_Tile5OffsetY         := 130
-global CFG_Tile5Size            := "h44 w-1"
+global CFG_Tile5OffsetX         := 67
+global CFG_Tile5OffsetY         := 132
+global CFG_Tile5Size            := "h39 w-1"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
 
 ; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
-global CFG_Tile6OffsetX         := 159
-global CFG_Tile6OffsetY         := 130
-global CFG_Tile6Size            := "h44 w-1"
+global CFG_Tile6OffsetX         := 99
+global CFG_Tile6OffsetY         := 134
+global CFG_Tile6Size            := "h36 w-1"
 
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
 global CFG_VSCodeOffsetX        := 161
@@ -856,6 +856,7 @@ global MIN_DRAG_Y                   := 45
 global MIN_DRAG_TIME_MS             := 50
 global MAX_DRAG_TIME_MS             := 15000
 global F3_LONG_PRESS_MS             := 280      ; F3 键长按触发全选粘贴判定阈值 (毫秒，短按为普通粘贴)
+global F4_LONG_PRESS_MS             := 240      ; F4 键长按触发切换输入法判定阈值 (毫秒，短按为全选)
 global D_LONG_PRESS_MS              := 350      ; d 键长按触发阈值 (毫秒)
 global SEMICOLON_LONG_PRESS_MS      := 220      ; 分号键长按判定阈值 (毫秒)
 global APOSTROPHE_LONG_PRESS_MS     := 240      ; 单引号键 (') 长按切换输入法判定阈值 (毫秒)
@@ -970,7 +971,6 @@ global g_CycleWinList           := []
 global g_CycleIndex             := 0
 global g_CycleLastTick          := 0
 global g_CycleMonitor           := 0
-
 ````
 
 ---
@@ -1865,12 +1865,12 @@ class RadialCluster {
         this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "h45 w-1", "最大")
         this.AddItem("pin_window",   "TogglePinHoverWindow",    ICON_PinWindow,   CFG_PinWindowOffsetX,   CFG_PinWindowOffsetY,   "TriggerTogglePinWindow",    "",                        "h44 w-1", "钉")
         this.AddItem("show_desktop", "MinimizeMonitorWindows",  ICON_Desktop,     CFG_DesktopOffsetX,     CFG_DesktopOffsetY,     "TriggerMinimizeMonitorAll", "",                        "h42 w-1", "桌面")
-        this.AddItem("tile_1",       "TileMaximizeAll",         ICON_Tile1,       CFG_Tile1OffsetX,       CFG_Tile1OffsetY,       "TriggerTile1",              "",                        "h44 w-1", "1")
-        this.AddItem("tile_2",       "TileSplitTwo",            ICON_Tile2,       CFG_Tile2OffsetX,       CFG_Tile2OffsetY,       "TriggerTile2",              "",                        "h44 w-1", "2")
-        this.AddItem("tile_3",       "TileSplitThree",          ICON_Tile3,       CFG_Tile3OffsetX,       CFG_Tile3OffsetY,       "TriggerTile3",              "",                        "h44 w-1", "3")
-        this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "h44 w-1", "4")
-        this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h44 w-1", "5")
-        this.AddItem("tile_6",       "TileSplitSix",            ICON_Tile6,       CFG_Tile6OffsetX,       CFG_Tile6OffsetY,       "TriggerTile6",              "",                        "h44 w-1", "6")
+        this.AddItem("tile_1",       "TileMaximizeAll",         ICON_Tile1,       CFG_Tile1OffsetX,       CFG_Tile1OffsetY,       "TriggerTile1",              "",                        "h38 w-1", "1")
+        this.AddItem("tile_2",       "TileSplitTwo",            ICON_Tile2,       CFG_Tile2OffsetX,       CFG_Tile2OffsetY,       "TriggerTile2",              "",                        "h37 w-1", "2")
+        this.AddItem("tile_3",       "TileSplitThree",          ICON_Tile3,       CFG_Tile3OffsetX,       CFG_Tile3OffsetY,       "TriggerTile3",              "",                        "h38 w-1", "3")
+        this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "h40 w-1", "4")
+        this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h39 w-1", "5")
+        this.AddItem("tile_6",       "TileSplitSix",            ICON_Tile6,       CFG_Tile6OffsetX,       CFG_Tile6OffsetY,       "TriggerTile6",              "",                        "h36 w-1", "6")
 
         ; 13. VS Code 智能唤起
         this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
