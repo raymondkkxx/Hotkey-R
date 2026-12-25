@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-24 00:27:42  
+> **生成时间**：2026-12-26 04:54:25  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6678** 行 | 源码大小 **280.33 KB**）  
-> **全局总计**：共 **3** 卷 | **44** 个模块与脚本 | 总行数：**24433** 行 | 源码总大小：**929.62 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6989** 行 | 源码大小 **291.17 KB**）  
+> **全局总计**：共 **3** 卷 | **44** 个模块与脚本 | 总行数：**24744** 行 | 源码总大小：**940.45 KB**  
 
 ---
 
@@ -11,7 +11,7 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6678 | 280.33 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6989 | 291.17 |
 | 2/3 | `all-AHKs-part2.md` | 16 ~ 29 | 14 | 9261 | 333.01 |
 | 3/3 | `all-AHKs-part3.md` | 30 ~ 44 | 15 | 8494 | 316.27 |
 
@@ -23,18 +23,18 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.16 | 135 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.59 | 383 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 22.5 | 376 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.72 | 135 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 22.98 | 382 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.79 | 136 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 61.52 | 1232 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 63.35 | 1273 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
 | 12 | `CalcPlot3DSearch.ahk` | `Z-Modules\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.72 | 263 |
 | 13 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.5 | 462 |
-| 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 38.11 | 1207 |
+| 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 46.58 | 1470 |
 | 15 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
 
 ---
@@ -592,7 +592,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：376 行
+* **代码行数**：382 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -607,13 +607,14 @@ A_MaxHotkeysPerInterval := 99000
 global CFG_RadialFullDisplayMs      := 5500     ; 完整面板展示时长 (ms)：主动呼出(F1/右键长按/托盘)、拖拽松手、点击空白处或复制/粘贴等保活图标重置周期 (原 4000ms + 1500ms)
 global CFG_RadialBriefDisplayMs     := 4000     ; 局部/划词展示时长 (ms)：鼠标划词选中文本、剪贴板自动识别新图片/文件时的展示时长 (原 2500ms + 1500ms)
 global CFG_RadialItemDisplayMs      := 3500     ; 单个悬浮图标展示时长 (ms)：单独调用 ShowItem / Show*Icon 时的默认展示时长 (原 2000ms + 1500ms)
+global CFG_CloseSessionDisplayMs    := 3000     ; 关闭/恢复浏览器标签页图标 (close-session.png) 专属保活延时 (ms)：点击后 3 秒无操作自动隐藏面板
 
 ; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
 
 ; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
-global CFG_PromptManagerOffsetX := -182     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
-global CFG_PromptManagerOffsetY := 38
-global CFG_PromptManagerSize    := "h42 w-1"
+global CFG_PromptManagerOffsetX := -190     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
+global CFG_PromptManagerOffsetY := 40
+global CFG_PromptManagerSize    := "h38 w-1"
 global CFG_PromptOffsetX        := -50     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
 global CFG_PromptOffsetY        := 425
 global CFG_PromptSize           := "h30 w-1"
@@ -624,17 +625,17 @@ global CFG_OpenAIOffsetX        := -208      ; OpenAI ChatGPT (h46)：紧邻 Sni
 global CFG_OpenAIOffsetY        := -104
 global CFG_OpenAISize           := "h41 w-1"
 global CFG_WeChatOffsetX        := -110        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
-global CFG_WeChatOffsetY        := -155
-global CFG_WeChatSize           := "h45 w-1"
+global CFG_WeChatOffsetY        := -154
+global CFG_WeChatSize           := "h43 w-1"
 global CFG_GeminiOffsetX        := -109      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
 global CFG_GeminiOffsetY        := -106
 global CFG_GeminiSize           := "h44 w-1"
 global CFG_ClaudeOffsetX        := -160     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
 global CFG_ClaudeOffsetY        := -110
 global CFG_ClaudeSize           := "h44 w-1"
-global CFG_PadlockOffsetX       := -150     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
-global CFG_PadlockOffsetY       := 135
-global CFG_PadlockSize          := "h35 w-1"
+global CFG_PadlockOffsetX       := -59     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -106
+global CFG_PadlockSize          := "h43 w-1"
 
 ; [聚合多功能全网搜索中心]
 global CFG_QuickAllOffsetX      := -100       ; 聚合搜索 (h44)：12点钟正上方核心带
@@ -658,11 +659,11 @@ global CFG_ExcerptOffsetY       := 85
 global CFG_ExcerptSize          := "h44 w-1"
 
 ; [右上至正右：长/短视频与全网搜索组]
-global CFG_YouTubeOffsetX       := 13       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetX       := 80       ; YouTube (84x84)：11点半至12点方向
 global CFG_YouTubeOffsetY       := -50
 global CFG_YouTubeSize          := "h40 w-1"
-global CFG_GithubOffsetX        := 222      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
-global CFG_GithubOffsetY        := -55
+global CFG_GithubOffsetX        := -15      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
+global CFG_GithubOffsetY        := -105
 global CFG_GithubSize           := "h44 w-1"
 global CFG_XOffsetX             := 79       ; X (Twitter) (h44)：12点半方向
 global CFG_XOffsetY             := -104
@@ -676,11 +677,11 @@ global CFG_RedditSize           := "h42 w-1"
 global CFG_DouYinOffsetX        := 80       ; 抖音 (h44)：2点半方向
 global CFG_DouYinOffsetY        := -153
 global CFG_DouYinSize           := "h46 w-1"
-global CFG_GoogleOffsetX        := 162      ; Google 搜索 (37x37)：3点半方向
-global CFG_GoogleOffsetY        := 40
+global CFG_GoogleOffsetX        := 149      ; Google 搜索 (37x37)：3点半方向
+global CFG_GoogleOffsetY        := 35
 global CFG_GoogleSize           := "h46 w-1"
-global CFG_GoogleImageOffsetX   := 108      ; Google 图片 (h52)：4点钟方向
-global CFG_GoogleImageOffsetY   := 40
+global CFG_GoogleImageOffsetX   := 99      ; Google 图片 (h52)：4点钟方向
+global CFG_GoogleImageOffsetY   := 35
 global CFG_GoogleImageSize      := "h46 w-1"
 
 global CFG_GoogleLensOffsetX    := -210     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
@@ -688,8 +689,8 @@ global CFG_GoogleLensOffsetY    := -155
 global CFG_GoogleLensSize       := "h45 w-1"
 
 ; [Edge 与 Firefox 默认引擎浏览器搜索 (紧邻 Google 附近布局)]
-global CFG_EdgeOffsetX          := 216      ; Edge 搜索：位于 Google 顺时针外侧
-global CFG_EdgeOffsetY          := 40
+global CFG_EdgeOffsetX          := 200      ; Edge 搜索：位于 Google 顺时针外侧
+global CFG_EdgeOffsetY          := 36
 global CFG_EdgeSize             := "h44 w-1"
 global CFG_FirefoxOffsetX       := 311      ; Firefox 搜索：位于 Edge 下方，与全网搜索组呼应
 global CFG_FirefoxOffsetY       := 640
@@ -701,9 +702,9 @@ global CFG_ShoppingOffsetY      := -100
 global CFG_ShoppingSize         := "h42 w-1"
 
 ; [Z-Library 电子书搜索 (紧邻电商搜索右侧顺延布局)]
-global CFG_ZLibraryOffsetX      := 182      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
-global CFG_ZLibraryOffsetY      := -12
-global CFG_ZLibrarySize         := "h49 w-1"
+global CFG_ZLibraryOffsetX      := 179      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
+global CFG_ZLibraryOffsetY      := -7
+global CFG_ZLibrarySize         := "h36 w-1"
 
 ; [Anna's Archive 电子书搜索 (紧邻 Z-Library 右侧水平并排，零重叠)]
 global CFG_AnnaOffsetX          := 58       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
@@ -722,7 +723,7 @@ global CFG_PcbSize              := "h44 w-1"
 
 ; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
 global CFG_MathOffsetX          := 209      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
-global CFG_MathOffsetY          := 90
+global CFG_MathOffsetY          := 87
 global CFG_MathSize             := "h44 w-1"
 
 global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
@@ -760,9 +761,9 @@ global CFG_AnytxtOffsetY        := 670
 global CFG_AnytxtSize           := "h29 w-1"
 
 ; [左上/右上内容社区搜索：Bilibili & 小红书]
-global CFG_BilibiliOffsetX      := 112      ; Bilibili (h78)：11点钟方向
-global CFG_BilibiliOffsetY      := -54
-global CFG_BilibiliSize         := "h48 w-1"
+global CFG_BilibiliOffsetX      := 175      ; Bilibili (h78)：11点钟方向
+global CFG_BilibiliOffsetY      := -50
+global CFG_BilibiliSize         := "h41 w-1"
 global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
 global CFG_XiaohongshuOffsetY   := -102
 global CFG_XiaohongshuSize      := "h44 w-1"
@@ -774,26 +775,26 @@ global CFG_PwaSize              := "h42 w-1"
 global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
 global CFG_WindowsListOffsetY   := 81
 global CFG_WindowsListSize      := "h48 w-1"
-global CFG_FindOffsetX          := -92      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
-global CFG_FindOffsetY          := 40
+global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
+global CFG_FindOffsetY          := -5
 global CFG_FindSize             := "h42 w-1"
-global CFG_CopyOffsetX          := -44      ; 复制图标 (h44)：紧邻中心偏下左侧
-global CFG_CopyOffsetY          := 40
+global CFG_CopyOffsetX          := -37      ; 复制图标 (h44)：紧邻中心偏下左侧
+global CFG_CopyOffsetY          := 39
 global CFG_CopySize             := "h42 w-1"
-global CFG_PasteOffsetX         := 9        ; 粘贴图标 (h44)：紧邻复制图标右侧
-global CFG_PasteOffsetY         := 39
-global CFG_PasteSize            := "h44 w-1"
-global CFG_BackspaceOffsetX     := 58       ; 删除退格图标 (h44)：位于粘贴图标右侧
-global CFG_BackspaceOffsetY     := 41
-global CFG_BackspaceSize        := "h41 w-1"
-global CFG_UndoOffsetX          := -138     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
-global CFG_UndoOffsetY          := 40
-global CFG_UndoSize             := "h42 w-1"
+global CFG_PasteOffsetX         := 10        ; 粘贴图标 (h44)：紧邻复制图标右侧
+global CFG_PasteOffsetY         := 37
+global CFG_PasteSize            := "h43 w-1"
+global CFG_BackspaceOffsetX     := 50       ; 删除退格图标 (h44)：位于粘贴图标右侧
+global CFG_BackspaceOffsetY     := 33
+global CFG_BackspaceSize        := "h47 w-1"
+global CFG_UndoOffsetX          := -113     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
+global CFG_UndoOffsetY          := 42
+global CFG_UndoSize             := "h34 w-1"
 
 ; [CopyQ 剪贴板历史管理器]
-global CFG_CopyQOffsetX         := -226     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
-global CFG_CopyQOffsetY         := 40
-global CFG_CopyQSize            := "h42 w-1"
+global CFG_CopyQOffsetX         := -150     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
+global CFG_CopyQOffsetY         := 39
+global CFG_CopyQSize            := "h39 w-1"
 
 ; [微信输入法快速启动]
 global CFG_WeTypeOffsetX        := 168      ; 微信输入法图标 (h44)：位于左下 ChatTTS 左侧空位
@@ -850,6 +851,11 @@ global CFG_VSCodeOffsetX        := 161
 global CFG_VSCodeOffsetY        := 88
 global CFG_VSCodeSize           := "h44 w-1"
 
+; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
+global CFG_CloseSessionOffsetX  := -75
+global CFG_CloseSessionOffsetY  := 40
+global CFG_CloseSessionSize     := "h39 w-1"
+
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
 global MIN_DRAG_Y                   := 45
@@ -888,9 +894,9 @@ global WIN_COMBO_COOLDOWN_MS        := 200      ; Win+鼠标左键触发后的�
 global ESC_SHORT_PRESS_MS           := 350      ; Esc 键短按放行判定阈值 (毫秒，未触发组合键且在此时间内弹起则补发原生 Esc)
 global ESC_COMBO_ARM_MS             := 140      ; 长按 Esc 激活“Esc+左键关闭标签页”的最短按住预热时长 (毫秒，避免短按 Esc 与左键重叠误触)
 global ESC_LBUTTON_SHORT_CLICK_MS   := 300      ; 长按 Esc+鼠标左键短击触发 Ctrl+W 的时长上限 (毫秒，超时视为放弃)
-global ESC_LBUTTON_MIN_CLICK_MS     := 15       ; Esc+鼠标左键有效点击最小时长 (毫秒，过滤微动毛刺)
-global ESC_LBUTTON_DRAG_PX          := 8        ; Esc+鼠标左键允许的最大抖动位移 (px，超过视为拖拽放弃触发)
-global ESC_COMBO_COOLDOWN_MS        := 180      ; Esc+鼠标左键触发 Ctrl+W 后的冷却时间 (毫秒，防止微动连击误关多标签)
+global ESC_LBUTTON_MIN_CLICK_MS     := 15       ; 长按 Esc+鼠标左键有效点击最小时长 (毫秒，过滤微动毛刺)
+global ESC_LBUTTON_DRAG_PX          := 8        ; 长按 Esc+鼠标左键允许的最大抖动位移 (px，超过视为拖拽放弃触发)
+global ESC_COMBO_COOLDOWN_MS        := 180      ; 长按 Esc+鼠标左键触发 Ctrl+W 后的冷却时间 (毫秒，防止微动连击误关多标签)
 global ESC_MAX_HOLD_MS              := 8000     ; Esc 键组合态硬超时上限 (毫秒，超时自动复位状态锁彻底杜绝卡死)
 global ARROW_LBUTTON_SHORT_CLICK_MS := 280      ; 方向左/右键+鼠标左键短击判定阈值 (毫秒，超过则视为长按不触发)
 global ARROW_UD_LBUTTON_CLICK_MS    := 450      ; 方向上/下键+鼠标左键触发最大化/最小化允许的按键时长上限 (毫秒)
@@ -981,7 +987,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：135 行
+* **代码行数**：136 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1119,7 +1125,7 @@ global ICON_Tile3         := ResolveIconPath("3.png")
 global ICON_Tile4         := ResolveIconPath("4.png")
 global ICON_Tile5         := ResolveIconPath("5.png")
 global ICON_Tile6         := ResolveIconPath("6.png")
-
+global ICON_CloseSession  := ResolveIconPath("close-session.png")
 ````
 
 ---
@@ -1494,7 +1500,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1232 行
+* **代码行数**：1273 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1512,6 +1518,7 @@ class RadialCluster {
     static FULL_DISPLAY_DURATION   := 5500      ; 全量呼出 / 拖拽松手 / 短击空白处统一重置周期默认值 (ms)
     static BRIEF_DISPLAY_DURATION  := 4000      ; 划词 / 图片模式展示时长默认值 (ms)
     static ITEM_DISPLAY_DURATION   := 3500      ; 单个图标展示时长默认值 (ms)
+    static CLOSE_SESSION_DURATION  := 3000      ; close-session.png 专属保活延时默认值 (ms)
     static BLANK_DBLCLICK_MAX_MS   := 450       ; 空白处快速双击最大时间间隔 (ms)
     static BLANK_DBLCLICK_MAX_DIST := 10        ; 空白处快速双击允许的最大位移 (逻辑 px，随 DPI 缩放)
 
@@ -1533,6 +1540,9 @@ class RadialCluster {
     static lastBlankClickTime := 0
     static lastBlankClickX    := 0
     static lastBlankClickY    := 0
+    static invokeMouseX       := 0
+    static invokeMouseY       := 0
+    static hasInvokePos       := false
 
     static GetFullDisplayDuration() {
         global CFG_RadialFullDisplayMs
@@ -1547,6 +1557,27 @@ class RadialCluster {
     static GetItemDisplayDuration() {
         global CFG_RadialItemDisplayMs
         return (IsSet(CFG_RadialItemDisplayMs) && CFG_RadialItemDisplayMs > 0) ? CFG_RadialItemDisplayMs : this.ITEM_DISPLAY_DURATION
+    }
+
+    static GetCloseSessionDuration() {
+        global CFG_CloseSessionDisplayMs
+        return (IsSet(CFG_CloseSessionDisplayMs) && CFG_CloseSessionDisplayMs > 0) ? CFG_CloseSessionDisplayMs : this.CLOSE_SESSION_DURATION
+    }
+
+    static GetKeepAliveDuration(id) {
+        if (id == "close_session")
+            return this.GetCloseSessionDuration()
+        return this.GetFullDisplayDuration()
+    }
+
+    static CaptureInvokeMousePos() {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+        this.invokeMouseX := mX
+        this.invokeMouseY := mY
+        this.hasInvokePos := true
     }
 
     class Item {
@@ -1575,7 +1606,7 @@ class RadialCluster {
 
         ExecuteAction() {
             if (RadialCluster.IsKeepAliveItem(this.id)) {
-                RadialCluster.ExtendDisplay()
+                RadialCluster.ExtendDisplay(RadialCluster.GetKeepAliveDuration(this.id))
             } else {
                 RadialCluster.HideAll()
             }
@@ -1592,7 +1623,7 @@ class RadialCluster {
 
         ExecuteRAction() {
             if (RadialCluster.IsKeepAliveItem(this.id)) {
-                RadialCluster.ExtendDisplay()
+                RadialCluster.ExtendDisplay(RadialCluster.GetKeepAliveDuration(this.id))
             } else {
                 RadialCluster.HideAll()
             }
@@ -1695,13 +1726,14 @@ class RadialCluster {
         item.customH := h
     }
 
-    ; --- 判断点击后是否需要保留所有图标并延长完整展示周期 ---
+    ; --- 判断点击后是否需要保留所有图标并延长展示周期 ---
     static IsKeepAliveItem(id) {
         static keepAliveMap := Map(
             "copy", true,
             "paste", true,
             "backspace", true,
-            "undo", true
+            "undo", true,
+            "close_session", true
         )
         return keepAliveMap.Has(id)
     }
@@ -1777,14 +1809,14 @@ class RadialCluster {
 
     static RegisterAllItems() {
         ; 1. AI 生产力三核 & 独立提示词管理器 & Snipaste 贴图快捷入口 & 固定置顶锁
-        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h42 w-1", "词库")
+        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h38 w-1", "词库")
         this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h30 w-1")
         this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h46 w-1", "贴图")
         this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h41 w-1", "GPT")
-        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h45 w-1", "微信")
+        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h43 w-1", "微信")
         this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h44 w-1")
         this.AddItem("claude",         "ClaudeUploader",          ICON_Claude,        CFG_ClaudeOffsetX,        CFG_ClaudeOffsetY,        "TriggerClaudeUpload",         "TriggerClaudeUploadNewWindow", "h44 w-1", "Claude")
-        this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h35 w-1", "固定")
+        this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h43 w-1", "固定")
 
         ; 2. 聚合全网多模态搜索核心
         this.AddItem("quick-all",    "QuickAllSearcher",        ICON_QuickAll,    CFG_QuickAllOffsetX,    CFG_QuickAllOffsetY,    "TriggerQuickAllSearch",     "OpenQuickAllPromptUI",    "h44 w-1", "ALL")
@@ -1801,7 +1833,7 @@ class RadialCluster {
         this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "h45 w-1", "X")
         this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "h42 w-1", "RD")
         this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "h44 w-1", "知")
-        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h48 w-1")
+        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h41 w-1")
         this.AddItem("xiaohongshu",  "XiaohongshuSearcher",     ICON_Xiaohongshu, CFG_XiaohongshuOffsetX, CFG_XiaohongshuOffsetY, "TriggerXiaohongshuSearch",  "OpenXiaohongshuPromptUI", "h44 w-1", "红书")
         this.AddItem("youtube",      "YouTubeSearcher",         ICON_YouTube,     CFG_YouTubeOffsetX,     CFG_YouTubeOffsetY,     "TriggerYouTubeSearch",      "OpenYouTubePromptUI",     "h40 w-1", "▶ YT")
         this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "h44 w-1", "GH")
@@ -1817,7 +1849,7 @@ class RadialCluster {
         this.AddItem("shopping",     "ShoppingSearcher",        ICON_Shopping,    CFG_ShoppingOffsetX,    CFG_ShoppingOffsetY,    "TriggerShoppingSearch",     "OpenShoppingPromptUI",    "h42 w-1", "购")
 
         ; 6.1 Z-Library 电子书搜索
-        this.AddItem("zlibrary",     "ZLibrarySearcher",        ICON_ZLibrary,    CFG_ZLibraryOffsetX,    CFG_ZLibraryOffsetY,    "TriggerZLibrarySearch",     "OpenZLibraryPromptUI",    "h49 w-1", "ZL")
+        this.AddItem("zlibrary",     "ZLibrarySearcher",        ICON_ZLibrary,    CFG_ZLibraryOffsetX,    CFG_ZLibraryOffsetY,    "TriggerZLibrarySearch",     "OpenZLibraryPromptUI",    "h36 w-1", "ZL")
 
         ; 6.2 Anna's Archive 电子书搜索
         this.AddItem("anna",         "AnnaSearcher",            ICON_Anna,        CFG_AnnaOffsetX,        CFG_AnnaOffsetY,        "TriggerAnnaSearch",         "OpenAnnaPromptUI",        "h36 w-1", "Anna")
@@ -1850,10 +1882,10 @@ class RadialCluster {
         this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h48 w-1", "窗口")
         this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
         this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
-        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h44 w-1", "粘贴")
-        this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h41 w-1", "删除")
-        this.AddItem("undo",         "QuickUndoLauncher",       ICON_Undo,        CFG_UndoOffsetX,        CFG_UndoOffsetY,        "TriggerUndoAction",         "TriggerRedoAction",             "h42 w-1", "撤销")
-        this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "h42 w-1", "CopyQ")
+        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h43 w-1", "粘贴")
+        this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h47 w-1", "删除")
+        this.AddItem("undo",         "QuickUndoLauncher",       ICON_Undo,        CFG_UndoOffsetX,        CFG_UndoOffsetY,        "TriggerUndoAction",         "TriggerRedoAction",             "h34 w-1", "撤销")
+        this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "h39 w-1", "CopyQ")
 
         ; 10.1 微信输入法快速启动
         this.AddItem("wetype",       "WeTypeLauncher",          ICON_WeType,      CFG_WeTypeOffsetX,      CFG_WeTypeOffsetY,      "TriggerWeType",             "",                        "h44 w-1", "微信")
@@ -1874,6 +1906,9 @@ class RadialCluster {
 
         ; 13. VS Code 智能唤起
         this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
+
+        ; 14. 浏览器标签页快捷关闭/恢复 (支持 PWA 窗口，左键 Ctrl+W / 右键 Ctrl+Shift+T，独立 3s 保活)
+        this.AddItem("close_session", "CloseBrowserTab",        ICON_CloseSession, CFG_CloseSessionOffsetX, CFG_CloseSessionOffsetY, "TriggerCloseBrowserTab", "TriggerRestoreBrowserTab", "h39 w-1", "关闭")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -2154,6 +2189,7 @@ class RadialCluster {
         this.ResetBlankClickState()
         this.ClearItemTimers()
 
+        this.CaptureInvokeMousePos()
         SysUtils.CalcSafeAnchor()
 
         hasPendingOriginal := this.IsRecordOriginalPending()
@@ -2201,6 +2237,7 @@ class RadialCluster {
         this.ResetBlankClickState()
         this.ClearItemTimers()
 
+        this.CaptureInvokeMousePos()
         SysUtils.CalcSafeAnchor()
 
         g_PromptShowX := g_AnchorX
@@ -2232,9 +2269,14 @@ class RadialCluster {
             return
 
         global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
+        wasActive := g_FloatingGuisActive
         g_FloatingGuisActive := true
         this.currentMode     := "item"
         this.ResetBlankClickState()
+
+        if (!wasActive || !this.hasInvokePos) {
+            this.CaptureInvokeMousePos()
+        }
 
         SysUtils.CalcSafeAnchor()
 
@@ -2296,6 +2338,9 @@ class RadialCluster {
         this.isDragging := false
         this.currentMode := "none"
         this.ResetBlankClickState()
+        this.invokeMouseX := 0
+        this.invokeMouseY := 0
+        this.hasInvokePos := false
         this.canvasW := 0
         this.canvasH := 0
 
@@ -2729,7 +2774,8 @@ ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duratio
 HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
 ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
-
+ShowCloseSessionIcon(duration := -1) => RadialCluster.ShowItem("close_session", duration)
+HideCloseSessionIcon(*)              => RadialCluster.HideItem("close_session")
 ````
 
 ---
@@ -5421,13 +5467,13 @@ ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
 * **相对路径**：`Z-Modules\ExternalTools.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ExternalTools.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1207 行
+* **代码行数**：1470 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\ExternalTools.ahk
-; 说明: 开发者专属辅助工具 (MarkText 划词穿透存入、独立新窗口唤起、工程文件工具、PWA强开调度)
+; 说明: 开发者专属辅助工具 (MarkText 划词穿透存入、独立新窗口唤起、工程文件工具、PWA强开调度、浏览器标签页快捷关闭/恢复)
 ; ==============================================================================
 
 ; --- 内部辅助：统一探测可用的 python.exe (优先虚拟环境 -> 用户安装目录 -> 全局 PATH) ---
@@ -6631,6 +6677,269 @@ TriggerFindNextAction(*) {
     Sleep(15)
     SendEvent("{F3}")
 }
+
+; ==============================================================================
+;           【浏览器标签页快捷关闭 / 恢复 (close-session.png)】
+;   - 支持 Chrome / Edge / Firefox 及 Chrome --app PWA 独立窗口
+;   - 空间位置优先：以唤起悬浮面板时的初始鼠标坐标为参考点精准定位浏览器窗口
+;   - 静默执行无 Toast 提示，完成后刷新 3s 专属保活延时并恢复面板置顶
+; ==============================================================================
+
+IsValidBrowserTabTargetWindow(hwnd, myPID := 0) {
+    if (!hwnd || !WinExist("ahk_id " . hwnd))
+        return false
+
+    if (!myPID)
+        myPID := ProcessExist()
+
+    try {
+        if (WinGetPID("ahk_id " . hwnd) == myPID)
+            return false
+    } catch {
+        return false
+    }
+
+    title := ""
+    try title := Trim(WinGetTitle("ahk_id " . hwnd))
+    catch
+        return false
+    if (title == "" || title == "RaymondPinnedCluster")
+        return false
+
+    if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+        return false
+
+    minMax := 0
+    try minMax := WinGetMinMax("ahk_id " . hwnd)
+    catch
+        return false
+    if (minMax == -1)
+        return false
+
+    cloaked := 0
+    DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+    if (cloaked != 0)
+        return false
+
+    exStyle := 0
+    try exStyle := WinGetExStyle("ahk_id " . hwnd)
+    catch
+        return false
+    if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+        return false
+
+    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+    if (owner != 0)
+        return false
+
+    ww := 0, wh := 0
+    try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+    catch
+        return false
+    if (ww < 150 || wh < 120)
+        return false
+
+    proc := ""
+    cls  := ""
+    try {
+        proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+        cls  := WinGetClass("ahk_id " . hwnd)
+    } catch {
+        return false
+    }
+
+    isBrowser := ((proc == "chrome.exe" || proc == "msedge.exe") && cls == "Chrome_WidgetWin_1")
+              || (proc == "firefox.exe" && cls == "MozillaWindowClass")
+    if (!isBrowser)
+        return false
+
+    ; 排除开发者工具 (DevTools) 与画中画 (Picture-in-Picture)，允许普通窗口与 PWA 独立窗口
+    if RegExMatch(title, "i)^(DevTools|开发者工具)(\s|-|$)")
+        return false
+    if RegExMatch(title, "i)^(Picture in picture|Picture-in-Picture|画中画)(\s|$)")
+        return false
+
+    return true
+}
+
+ResolveBrowserTabTargetWindow() {
+    global g_LastActiveTargetWin
+    myPID := ProcessExist()
+
+    ; 优先使用鼠标唤起悬浮面板时的初始位置作为空间参考点；从固定面板触发时回退到当前鼠标位置
+    refX := 0, refY := 0
+    if (RadialCluster.hasInvokePos) {
+        refX := RadialCluster.invokeMouseX
+        refY := RadialCluster.invokeMouseY
+    } else {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&refX, &refY)
+        CoordMode("Mouse", oldCoord)
+    }
+
+    static skipClasses := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "XamlExplorerHostIslandWindow", true,
+        "Shell_InputSwitchTopLevelWindow", true,
+        "NotifyIconOverflowWindow", true,
+        "TaskListThumbnailWnd", true,
+        "MultitaskingViewFrame", true,
+        "ForegroundStaging", true
+    )
+
+    ; 1. 空间位置优先：沿 Z 序检查参考点正下方最顶层的常规应用窗口；同时记录其后方的浏览器作兜底
+    sawTopAppWindow := false
+    underlyingBrowser := 0
+
+    for hwnd in WinGetList() {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            continue
+
+        try {
+            if (WinGetPID("ahk_id " . hwnd) == myPID)
+                continue
+        } catch {
+            continue
+        }
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            continue
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            continue
+        if (minMax == -1)
+            continue
+
+        cloaked := 0
+        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+        if (cloaked != 0)
+            continue
+
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        catch
+            continue
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            continue
+
+        cls := ""
+        try cls := WinGetClass("ahk_id " . hwnd)
+        catch
+            continue
+        if (cls == "" || skipClasses.Has(cls))
+            continue
+
+        title := ""
+        try title := Trim(WinGetTitle("ahk_id " . hwnd))
+        catch
+            continue
+        if (title == "" || title == "RaymondPinnedCluster")
+            continue
+
+        wx := 0, wy := 0, ww := 0, wh := 0
+        try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+        catch
+            continue
+        if (ww <= 0 || wh <= 0)
+            continue
+
+        if (refX >= wx && refX < (wx + ww) && refY >= wy && refY < (wy + wh)) {
+            if (IsValidBrowserTabTargetWindow(hwnd, myPID)) {
+                if (!sawTopAppWindow)
+                    return hwnd
+                if (!underlyingBrowser)
+                    underlyingBrowser := hwnd
+            }
+            sawTopAppWindow := true
+        }
+    }
+
+    ; 2. 参考点正顶层不是浏览器时，回退至当前前景窗口
+    actHwnd := WinActive("A")
+    if (actHwnd) {
+        rootAct := DllCall("User32\GetAncestor", "Ptr", actHwnd, "UInt", 2, "Ptr")
+        candAct := (rootAct && WinExist("ahk_id " . rootAct)) ? rootAct : actHwnd
+        if (IsValidBrowserTabTargetWindow(candAct, myPID))
+            return candAct
+    }
+
+    ; 3. 回退至最近活动目标窗口
+    if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
+        rootLast := DllCall("User32\GetAncestor", "Ptr", g_LastActiveTargetWin, "UInt", 2, "Ptr")
+        candLast := (rootLast && WinExist("ahk_id " . rootLast)) ? rootLast : g_LastActiveTargetWin
+        if (IsValidBrowserTabTargetWindow(candLast, myPID))
+            return candLast
+    }
+
+    ; 4. 最后回退至参考点下方被遮挡的最顶层浏览器窗口
+    if (underlyingBrowser && IsValidBrowserTabTargetWindow(underlyingBrowser, myPID))
+        return underlyingBrowser
+
+    return 0
+}
+
+SendBrowserTabShortcut(actionType := "close") {
+    global g_FloatingGuisActive
+    static isBusy := false
+
+    if (isBusy)
+        return
+
+    isBusy := true
+    try {
+        targetHwnd := ResolveBrowserTabTargetWindow()
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        wasActive := (WinActive("A") == targetHwnd)
+        if (!wasActive) {
+            SysUtils.BringToTop(targetHwnd)
+            WinWaitActive("ahk_id " . targetHwnd, , 0.35)
+        }
+
+        ; 严格焦点门控：仅当前台窗口确实是已校验的浏览器窗口时才发送快捷键
+        if (!WinExist("ahk_id " . targetHwnd) || WinActive("A") != targetHwnd || !IsValidBrowserTabTargetWindow(targetHwnd))
+            return
+
+        Sleep(wasActive ? 15 : 25)
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(10)
+
+        if (actionType == "restore") {
+            ; vk54 = T，确保中英文输入法下均稳定触发 Ctrl+Shift+T
+            SendEvent("{Ctrl Down}{Shift Down}")
+            Sleep(15)
+            SendEvent("{vk54}")
+            Sleep(15)
+            SendEvent("{Shift Up}{Ctrl Up}")
+        } else {
+            ; vk57 = W，确保中英文输入法下均稳定触发 Ctrl+W
+            SendEvent("{Ctrl Down}")
+            Sleep(15)
+            SendEvent("{vk57}")
+            Sleep(15)
+            SendEvent("{Ctrl Up}")
+        }
+    } finally {
+        isBusy := false
+        if (g_FloatingGuisActive) {
+            RadialCluster.ExtendDisplay(RadialCluster.GetCloseSessionDuration())
+        }
+    }
+}
+
+; 左键：精准关闭浏览器标签页 / PWA 窗口 (Ctrl+W)
+TriggerCloseBrowserTab(*) => SendBrowserTabShortcut("close")
+
+; 右键：精准恢复刚关闭的浏览器标签页 / 窗口 (Ctrl+Shift+T)
+TriggerRestoreBrowserTab(*) => SendBrowserTabShortcut("restore")
 ````
 
 ---

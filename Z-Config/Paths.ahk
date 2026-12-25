@@ -208,6 +208,7 @@ global URL_Szlcsc            := "https://www.szlcsc.com/"
 global URL_CalcPlot3D        := "https://c3d.libretexts.org/CalcPlot3D/index.html"
 global URL_TiRefDesign       := "https://www.ti.com.cn/cn/reference-designs/index.html"
 global URL_TiRefDesignSearch := "https://www.ti.com.cn/cn/reference-designs/index.html#search?keyword={q}"
+global URL_BaiduNetdisk      := "https://pan.baidu.com/disk/main#/index?category=all"
 
 ; --- 外部软件动态探测 ---
 global APP_Telegram := EnvGet("APPDATA") "\Telegram Desktop\Telegram.exe"

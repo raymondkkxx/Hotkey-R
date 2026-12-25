@@ -110,5 +110,12 @@
     "key": "c",
     "url": "https://calendar.google.com/calendar/u/0/r?pli=1",
     "enabled": false
+  },
+  {
+    "name": "百度网盘 (Baidu Netdisk)",
+    "prefix": "\\",
+    "key": "b",
+    "url": "https://pan.baidu.com/disk/main#/index?category=all",
+    "enabled": true
   }
 ]

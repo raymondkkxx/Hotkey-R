@@ -404,6 +404,9 @@ class RadialCluster {
 
         ; 14. 浏览器标签页快捷关闭/恢复 (支持 PWA 窗口，左键 Ctrl+W / 右键 Ctrl+Shift+T，独立 3s 保活)
         this.AddItem("close_session", "CloseBrowserTab",        ICON_CloseSession, CFG_CloseSessionOffsetX, CFG_CloseSessionOffsetY, "TriggerCloseBrowserTab", "TriggerRestoreBrowserTab", "h39 w-1", "关闭")
+
+        ; 15. 百度网盘 PWA 独立网页窗口 (baidunetdisk.png / \ + b)
+        this.AddItem("baidunetdisk", "BaiduNetdiskPWA",         ICON_BaiduNetdisk, CFG_BaiduNetdiskOffsetX, CFG_BaiduNetdiskOffsetY, "TriggerBaiduNetdiskPwa", "", "h42 w-1", "网盘")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -1271,3 +1274,5 @@ ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duratio
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
 ShowCloseSessionIcon(duration := -1) => RadialCluster.ShowItem("close_session", duration)
 HideCloseSessionIcon(*)              => RadialCluster.HideItem("close_session")
+ShowBaiduNetdiskIcon(duration := -1) => RadialCluster.ShowItem("baidunetdisk", duration)
+HideBaiduNetdiskIcon(*)              => RadialCluster.HideItem("baidunetdisk")

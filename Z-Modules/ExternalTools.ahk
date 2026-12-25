@@ -1468,3 +1468,16 @@ TriggerCloseBrowserTab(*) => SendBrowserTabShortcut("close")
 
 ; 右键：精准恢复刚关闭的浏览器标签页 / 窗口 (Ctrl+Shift+T)
 TriggerRestoreBrowserTab(*) => SendBrowserTabShortcut("restore")
+
+; ==============================================================================
+;           【百度网盘 PWA 独立网页窗口 (baidunetdisk.png / \ + b)】
+; ==============================================================================
+
+TriggerBaiduNetdiskPwa(*) {
+    global URL_BaiduNetdisk
+    RadialCluster.HideAll()
+    targetUrl := (IsSet(URL_BaiduNetdisk) && URL_BaiduNetdisk != "")
+        ? URL_BaiduNetdisk
+        : "https://pan.baidu.com/disk/main#/index?category=all"
+    RunChromePWA(targetUrl)
+}
