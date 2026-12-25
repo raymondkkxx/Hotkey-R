@@ -260,9 +260,9 @@ global CFG_CloseSessionOffsetY  := 40
 global CFG_CloseSessionSize     := "h39 w-1"
 
 ; [百度网盘 PWA 独立网页窗口 (baidunetdisk.png)：位于顶部 WeChat 与 DouYin 之间、Github 上方空位，可通过 icon_layout.py 拖动微调]
-global CFG_BaiduNetdiskOffsetX  := -15
-global CFG_BaiduNetdiskOffsetY  := -158
-global CFG_BaiduNetdiskSize     := "h42 w-1"
+global CFG_BaiduNetdiskOffsetX  := -61
+global CFG_BaiduNetdiskOffsetY  := -151
+global CFG_BaiduNetdiskSize     := "h37 w-1"
 
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
