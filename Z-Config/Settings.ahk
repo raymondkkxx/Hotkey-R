@@ -125,7 +125,7 @@ global CFG_PcbOffsetY           := -161
 global CFG_PcbSize              := "h44 w-1"
 
 ; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
-global CFG_MathOffsetX          := 209      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
+global CFG_MathOffsetX          := 204      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
 global CFG_MathOffsetY          := 87
 global CFG_MathSize             := "h44 w-1"
 
@@ -214,7 +214,7 @@ global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maxim
 global CFG_MaximizeOffsetY      := 86
 global CFG_MaximizeSize         := "h45 w-1"
 
-global CFG_PinWindowOffsetX     := -115
+global CFG_PinWindowOffsetX     := -105
 global CFG_PinWindowOffsetY     := 130
 global CFG_PinWindowSize        := "h44 w-1"
 
@@ -250,7 +250,7 @@ global CFG_Tile6OffsetY         := 134
 global CFG_Tile6Size            := "h36 w-1"
 
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
-global CFG_VSCodeOffsetX        := 161
+global CFG_VSCodeOffsetX        := 158
 global CFG_VSCodeOffsetY        := 88
 global CFG_VSCodeSize           := "h44 w-1"
 

@@ -4,5 +4,7 @@
   "auto_save": true,
   "auto_reload_ahk": true,
   "show_polar_grid": true,
-  "snap_guides": true
+  "snap_guides": true,
+  "show_panel_bounds": true,
+  "preview_mode": "full"
 }

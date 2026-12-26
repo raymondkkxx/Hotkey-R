@@ -228,7 +228,7 @@ ResolvePythonScriptPath(pyName, fullTitle) {
         IsSet(APP_LauncherManagerPy) ? APP_LauncherManagerPy : "",
         IsSet(APP_SymbolInputPy) ? APP_SymbolInputPy : "",
         A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py",
-        A_ScriptDir "\Z-Modules\icon_layout\icon_layout.py",
+        A_ScriptDir "\Z-Modules\icon-layout\icon-layout.py",
         IsSet(APP_AssetsGalleryMd) ? APP_AssetsGalleryMd : "",
         IsSet(APP_CodePacker) ? APP_CodePacker : "",
         A_ScriptDir "\Z-Python\codes\codes_pack\codes_pack.py",
