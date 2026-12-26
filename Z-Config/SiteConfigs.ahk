@@ -24,7 +24,8 @@ global SITE_CONFIGS := Map(
     "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "WeLib", url: "https://welib.gl/search?q={q}", app: false },
     "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
     "math",          { dir: "math",          vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false },
-    "pcb",           { dir: "pcb",           vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false }
+    "pcb",           { dir: "pcb",           vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false },
+    "kubo",          { dir: "kubo",          vbs: "", bat: "", py: "", prompt: "", name: "酷播", url: URL_KuboSearch, app: false }
 )
 
 ; --- 通用图标多级动态寻踪器 (仅基于相对路径，不依赖任何用户名) ---
@@ -68,6 +69,7 @@ global ICON_Anna          := ResolveIconPath("anna.png")
 global ICON_Semiconductor := ResolveIconPath("semiconductor.png")
 global ICON_Math          := ResolveIconPath("math.png")
 global ICON_Pcb           := ResolveIconPath("pcb.png")
+global ICON_Kubo          := ResolveIconPath("kubo.png")
 global ICON_PixPin        := ResolveIconPath("pixpin.png")
 global ICON_Snipaste      := ResolveIconPath("snipaste.png")
 global ICON_DouYin        := ResolveIconPath("douyin.png")

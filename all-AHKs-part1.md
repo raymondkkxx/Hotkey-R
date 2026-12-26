@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-26 04:54:25  
+> **生成时间**：2026-12-26 14:21:15  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 15** | **15** 个文件 | **6989** 行 | 源码大小 **291.17 KB**）  
-> **全局总计**：共 **3** 卷 | **44** 个模块与脚本 | 总行数：**24744** 行 | 源码总大小：**940.45 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 18** | **18** 个文件 | **7424** 行 | 源码大小 **307.86 KB**）  
+> **全局总计**：共 **3** 卷 | **52** 个模块与脚本 | 总行数：**24893** 行 | 源码总大小：**943.45 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 15 | 15 | 6989 | 291.17 |
-| 2/3 | `all-AHKs-part2.md` | 16 ~ 29 | 14 | 9261 | 333.01 |
-| 3/3 | `all-AHKs-part3.md` | 30 ~ 44 | 15 | 8494 | 316.27 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 18 | 18 | 7424 | 307.86 |
+| 2/3 | `all-AHKs-part2.md` | 19 ~ 32 | 14 | 8935 | 333.49 |
+| 3/3 | `all-AHKs-part3.md` | 33 ~ 52 | 20 | 8534 | 302.1 |
 
 ---
 
@@ -21,21 +21,24 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.16 | 135 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.59 | 383 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 22.98 | 382 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 9.79 | 136 |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.2 | 136 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.93 | 388 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 23.51 | 392 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.04 | 139 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
-| 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.34 | 114 |
+| 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 63.35 | 1273 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 64.28 | 1283 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
 | 12 | `CalcPlot3DSearch.ahk` | `Z-Modules\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.72 | 263 |
 | 13 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.5 | 462 |
-| 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 46.58 | 1470 |
+| 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 47.09 | 1483 |
 | 15 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
+| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 0.86 | 17 |
+| 17 | `KuboSearch.ahk` | `Z-Modules\KuboSearch.ahk` | AutoHotkey 脚本 | 6.47 | 177 |
+| 18 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 
 ---
 
@@ -47,7 +50,7 @@
 * **相对路径**：`Hotkey-R.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Hotkey-R.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：135 行
+* **代码行数**：136 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -87,13 +90,14 @@ if !A_IsAdmin {
 #Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
 #Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
 
-; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, SemiconductorSearch, CalcPlot3DSearch, PcbSearch, ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
 #Include Z-Modules\ClipboardWatcher.ahk
 #Include Z-Modules\TranslateService.ahk
 #Include Z-Modules\SiteSearch.ahk
 #Include Z-Modules\SemiconductorSearch.ahk
 #Include Z-Modules\CalcPlot3DSearch.ahk
 #Include Z-Modules\PcbSearch.ahk
+#Include Z-Modules\KuboSearch.ahk
 #Include Z-Modules\ExternalTools.ahk
 #Include Z-Modules\PWAManager.ahk
 #Include Z-Modules\WindowListManager.ahk
@@ -195,7 +199,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：383 行
+* **代码行数**：388 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -408,6 +412,11 @@ global URL_Szlcsc            := "https://www.szlcsc.com/"
 global URL_CalcPlot3D        := "https://c3d.libretexts.org/CalcPlot3D/index.html"
 global URL_TiRefDesign       := "https://www.ti.com.cn/cn/reference-designs/index.html"
 global URL_TiRefDesignSearch := "https://www.ti.com.cn/cn/reference-designs/index.html#search?keyword={q}"
+global URL_BaiduNetdisk      := "https://pan.baidu.com/disk/main#/index?category=all"
+global URL_Kubo              := "https://kubb.tv/"
+global URL_KuboSearch        := "https://kubb.tv/search/{q}"
+global URL_Vidhub            := "https://vidhub.cc/"
+global URL_VidhubSearch      := "https://vidhub.cc/vodsearch/-------------.html?wd={q}"
 
 ; --- 外部软件动态探测 ---
 global APP_Telegram := EnvGet("APPDATA") "\Telegram Desktop\Telegram.exe"
@@ -581,7 +590,6 @@ if !FileExist(APP_WeType) {
         }
     }
 }
-
 ````
 
 ---
@@ -592,7 +600,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：382 行
+* **代码行数**：392 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -659,24 +667,24 @@ global CFG_ExcerptOffsetY       := 85
 global CFG_ExcerptSize          := "h44 w-1"
 
 ; [右上至正右：长/短视频与全网搜索组]
-global CFG_YouTubeOffsetX       := 80       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetX       := 96       ; YouTube (84x84)：11点半至12点方向
 global CFG_YouTubeOffsetY       := -50
-global CFG_YouTubeSize          := "h40 w-1"
+global CFG_YouTubeSize          := "h37 w-1"
 global CFG_GithubOffsetX        := -15      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
 global CFG_GithubOffsetY        := -105
 global CFG_GithubSize           := "h44 w-1"
 global CFG_XOffsetX             := 79       ; X (Twitter) (h44)：12点半方向
 global CFG_XOffsetY             := -104
 global CFG_XSize                := "h45 w-1"
-global CFG_TikTokOffsetX        := 126      ; TikTok (h44)：2点方向
-global CFG_TikTokOffsetY        := -163
+global CFG_TikTokOffsetX        := 40      ; TikTok (h44)：2点方向
+global CFG_TikTokOffsetY        := 310
 global CFG_TikTokSize           := "h50 w-1"
 global CFG_RedditOffsetX        := 35       ; Reddit (h44)：2点方向外圈
 global CFG_RedditOffsetY        := -102
 global CFG_RedditSize           := "h42 w-1"
-global CFG_DouYinOffsetX        := 80       ; 抖音 (h44)：2点半方向
-global CFG_DouYinOffsetY        := -153
-global CFG_DouYinSize           := "h46 w-1"
+global CFG_DouYinOffsetX        := 51       ; 抖音 (h44)：2点半方向
+global CFG_DouYinOffsetY        := -55
+global CFG_DouYinSize           := "h42 w-1"
 global CFG_GoogleOffsetX        := 149      ; Google 搜索 (37x37)：3点半方向
 global CFG_GoogleOffsetY        := 35
 global CFG_GoogleSize           := "h46 w-1"
@@ -753,17 +761,17 @@ global CFG_YouGlishOffsetY      := 17
 global CFG_YouGlishSize         := "h34 w-1"
 
 ; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
-global CFG_EverythingOffsetX    := -57      ; Everything 悬浮窗 (h40)
-global CFG_EverythingOffsetY    := -56
+global CFG_EverythingOffsetX    := -70      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetY    := -55
 global CFG_EverythingSize       := "h55 w-1"
 global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
 global CFG_AnytxtOffsetY        := 670
 global CFG_AnytxtSize           := "h29 w-1"
 
 ; [左上/右上内容社区搜索：Bilibili & 小红书]
-global CFG_BilibiliOffsetX      := 175      ; Bilibili (h78)：11点钟方向
+global CFG_BilibiliOffsetX      := 187      ; Bilibili (h78)：11点钟方向
 global CFG_BilibiliOffsetY      := -50
-global CFG_BilibiliSize         := "h41 w-1"
+global CFG_BilibiliSize         := "h37 w-1"
 global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
 global CFG_XiaohongshuOffsetY   := -102
 global CFG_XiaohongshuSize      := "h44 w-1"
@@ -778,14 +786,14 @@ global CFG_WindowsListSize      := "h48 w-1"
 global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -5
 global CFG_FindSize             := "h42 w-1"
-global CFG_CopyOffsetX          := -37      ; 复制图标 (h44)：紧邻中心偏下左侧
-global CFG_CopyOffsetY          := 39
+global CFG_CopyOffsetX          := -35      ; 复制图标 (h44)：紧邻中心偏下左侧
+global CFG_CopyOffsetY          := 38
 global CFG_CopySize             := "h42 w-1"
-global CFG_PasteOffsetX         := 10        ; 粘贴图标 (h44)：紧邻复制图标右侧
-global CFG_PasteOffsetY         := 37
-global CFG_PasteSize            := "h43 w-1"
-global CFG_BackspaceOffsetX     := 50       ; 删除退格图标 (h44)：位于粘贴图标右侧
-global CFG_BackspaceOffsetY     := 33
+global CFG_PasteOffsetX         := -73        ; 粘贴图标 (h44)：紧邻复制图标右侧
+global CFG_PasteOffsetY         := 39
+global CFG_PasteSize            := "h40 w-1"
+global CFG_BackspaceOffsetX     := 10       ; 删除退格图标 (h44)：位于粘贴图标右侧
+global CFG_BackspaceOffsetY     := 35
 global CFG_BackspaceSize        := "h47 w-1"
 global CFG_UndoOffsetX          := -113     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
 global CFG_UndoOffsetY          := 42
@@ -852,9 +860,19 @@ global CFG_VSCodeOffsetY        := 88
 global CFG_VSCodeSize           := "h44 w-1"
 
 ; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
-global CFG_CloseSessionOffsetX  := -75
+global CFG_CloseSessionOffsetX  := 55
 global CFG_CloseSessionOffsetY  := 40
 global CFG_CloseSessionSize     := "h39 w-1"
+
+; [百度网盘 PWA 独立网页窗口 (baidunetdisk.png)：位于顶部 WeChat 与 DouYin 之间、Github 上方空位，可通过 icon_layout.py 拖动微调]
+global CFG_BaiduNetdiskOffsetX  := -61
+global CFG_BaiduNetdiskOffsetY  := -151
+global CFG_BaiduNetdiskSize     := "h37 w-1"
+
+; [酷播影视搜索 (kubo.png)：位于顶部 DouYin 左侧、Reddit 上方空位，可通过 icon_layout.py 拖动微调]
+global CFG_KuboOffsetX          := -4
+global CFG_KuboOffsetY          := -50
+global CFG_KuboSize             := "h36 w-1"
 
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
@@ -987,7 +1005,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：136 行
+* **代码行数**：139 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1016,7 +1034,8 @@ global SITE_CONFIGS := Map(
     "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "WeLib", url: "https://welib.gl/search?q={q}", app: false },
     "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
     "math",          { dir: "math",          vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false },
-    "pcb",           { dir: "pcb",           vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false }
+    "pcb",           { dir: "pcb",           vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false },
+    "kubo",          { dir: "kubo",          vbs: "", bat: "", py: "", prompt: "", name: "酷播", url: URL_KuboSearch, app: false }
 )
 
 ; --- 通用图标多级动态寻踪器 (仅基于相对路径，不依赖任何用户名) ---
@@ -1060,6 +1079,7 @@ global ICON_Anna          := ResolveIconPath("anna.png")
 global ICON_Semiconductor := ResolveIconPath("semiconductor.png")
 global ICON_Math          := ResolveIconPath("math.png")
 global ICON_Pcb           := ResolveIconPath("pcb.png")
+global ICON_Kubo          := ResolveIconPath("kubo.png")
 global ICON_PixPin        := ResolveIconPath("pixpin.png")
 global ICON_Snipaste      := ResolveIconPath("snipaste.png")
 global ICON_DouYin        := ResolveIconPath("douyin.png")
@@ -1108,6 +1128,7 @@ global ICON_WeType        := ResolveIconPath("wetype.png")
 global ICON_WeChat        := ResolveIconPath("wechat.png")
 global ICON_VSCode        := ResolveIconPath("vscode.png")
 global ICON_Pwa           := ResolveIconPath("pwa.png")
+global ICON_BaiduNetdisk  := ResolveIconPath("baidunetdisk.png")
 
 ; --- 编辑操作与窗口分屏控制图标 ---
 global ICON_Find          := ResolveIconPath("find.png")
@@ -1191,7 +1212,7 @@ global ICON_CloseSession  := ResolveIconPath("close-session.png")
 * **相对路径**：`Z-Config\pwa_configs.json`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\pwa_configs.json`
 * **文件类型**：JSON 配置文件 (`.json`)
-* **代码行数**：114 行
+* **代码行数**：121 行
 
 ````json
 [
@@ -1306,6 +1327,13 @@ global ICON_CloseSession  := ResolveIconPath("close-session.png")
     "key": "c",
     "url": "https://calendar.google.com/calendar/u/0/r?pli=1",
     "enabled": false
+  },
+  {
+    "name": "百度网盘 (Baidu Netdisk)",
+    "prefix": "\\",
+    "key": "b",
+    "url": "https://pan.baidu.com/disk/main#/index?category=all",
+    "enabled": true
   }
 ]
 ````
@@ -1500,7 +1528,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1273 行
+* **代码行数**：1283 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1828,14 +1856,14 @@ class RadialCluster {
         this.AddItem("excerpt",      "ExcerptSaver",            ICON_Excerpt,     CFG_ExcerptOffsetX,     CFG_ExcerptOffsetY,     "TriggerExcerptSave",        "TriggerExcerptSaveNew",   "h44 w-1", "摘")
 
         ; 4. 长短视频与全网搜索
-        this.AddItem("douyin",       "DouYinSearcher",          ICON_DouYin,      CFG_DouYinOffsetX,      CFG_DouYinOffsetY,      "TriggerDouYinSearch",       "OpenDouYinPromptUI",      "h46 w-1")
+        this.AddItem("douyin",       "DouYinSearcher",          ICON_DouYin,      CFG_DouYinOffsetX,      CFG_DouYinOffsetY,      "TriggerDouYinSearch",       "OpenDouYinPromptUI",      "h42 w-1")
         this.AddItem("tiktok",       "TikTokSearcher",          ICON_TikTok,      CFG_TikTokOffsetX,      CFG_TikTokOffsetY,      "TriggerTikTokSearch",       "OpenTikTokPromptUI",      "h50 w-1", "TT")
         this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "h45 w-1", "X")
         this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "h42 w-1", "RD")
         this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "h44 w-1", "知")
-        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h41 w-1")
+        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h37 w-1")
         this.AddItem("xiaohongshu",  "XiaohongshuSearcher",     ICON_Xiaohongshu, CFG_XiaohongshuOffsetX, CFG_XiaohongshuOffsetY, "TriggerXiaohongshuSearch",  "OpenXiaohongshuPromptUI", "h44 w-1", "红书")
-        this.AddItem("youtube",      "YouTubeSearcher",         ICON_YouTube,     CFG_YouTubeOffsetX,     CFG_YouTubeOffsetY,     "TriggerYouTubeSearch",      "OpenYouTubePromptUI",     "h40 w-1", "▶ YT")
+        this.AddItem("youtube",      "YouTubeSearcher",         ICON_YouTube,     CFG_YouTubeOffsetX,     CFG_YouTubeOffsetY,     "TriggerYouTubeSearch",      "OpenYouTubePromptUI",     "h37 w-1", "▶ YT")
         this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "h44 w-1", "GH")
         this.AddItem("google",       "GoogleSearcher",          ICON_Google,      CFG_GoogleOffsetX,      CFG_GoogleOffsetY,      "TriggerGoogleSearch",       "OpenGooglePromptUI",      "h46 w-1")
         this.AddItem("google_image", "GoogleImageSearcher",     ICON_GoogleImage, CFG_GoogleImageOffsetX, CFG_GoogleImageOffsetY, "TriggerGoogleImageSearch", "",                        "h46 w-1")
@@ -1882,7 +1910,7 @@ class RadialCluster {
         this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h48 w-1", "窗口")
         this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
         this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
-        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h43 w-1", "粘贴")
+        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h40 w-1", "粘贴")
         this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h47 w-1", "删除")
         this.AddItem("undo",         "QuickUndoLauncher",       ICON_Undo,        CFG_UndoOffsetX,        CFG_UndoOffsetY,        "TriggerUndoAction",         "TriggerRedoAction",             "h34 w-1", "撤销")
         this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "h39 w-1", "CopyQ")
@@ -1909,6 +1937,12 @@ class RadialCluster {
 
         ; 14. 浏览器标签页快捷关闭/恢复 (支持 PWA 窗口，左键 Ctrl+W / 右键 Ctrl+Shift+T，独立 3s 保活)
         this.AddItem("close_session", "CloseBrowserTab",        ICON_CloseSession, CFG_CloseSessionOffsetX, CFG_CloseSessionOffsetY, "TriggerCloseBrowserTab", "TriggerRestoreBrowserTab", "h39 w-1", "关闭")
+
+        ; 15. 百度网盘 PWA 独立网页窗口 (baidunetdisk.png / \ + b)
+        this.AddItem("baidunetdisk", "BaiduNetdiskPWA",         ICON_BaiduNetdisk, CFG_BaiduNetdiskOffsetX, CFG_BaiduNetdiskOffsetY, "TriggerBaiduNetdiskPwa", "", "h37 w-1", "网盘")
+
+        ; 16. 酷播影视搜索 (kubo.png：左键搜索剪贴板影视名称/为空打开首页，右键打开首页，普通浏览器新窗口)
+        this.AddItem("kubo",         "KuboSearcher",            ICON_Kubo,        CFG_KuboOffsetX,        CFG_KuboOffsetY,        "TriggerKuboSearch",         "TriggerKuboHome",            "h36 w-1", "酷播")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -2776,6 +2810,10 @@ ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duratio
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
 ShowCloseSessionIcon(duration := -1) => RadialCluster.ShowItem("close_session", duration)
 HideCloseSessionIcon(*)              => RadialCluster.HideItem("close_session")
+ShowBaiduNetdiskIcon(duration := -1) => RadialCluster.ShowItem("baidunetdisk", duration)
+HideBaiduNetdiskIcon(*)              => RadialCluster.HideItem("baidunetdisk")
+ShowKuboIcon(duration := -1)         => RadialCluster.ShowItem("kubo", duration)
+HideKuboIcon(*)                      => RadialCluster.HideItem("kubo")
 ````
 
 ---
@@ -5467,7 +5505,7 @@ ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
 * **相对路径**：`Z-Modules\ExternalTools.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ExternalTools.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1470 行
+* **代码行数**：1483 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -6940,6 +6978,19 @@ TriggerCloseBrowserTab(*) => SendBrowserTabShortcut("close")
 
 ; 右键：精准恢复刚关闭的浏览器标签页 / 窗口 (Ctrl+Shift+T)
 TriggerRestoreBrowserTab(*) => SendBrowserTabShortcut("restore")
+
+; ==============================================================================
+;           【百度网盘 PWA 独立网页窗口 (baidunetdisk.png / \ + b)】
+; ==============================================================================
+
+TriggerBaiduNetdiskPwa(*) {
+    global URL_BaiduNetdisk
+    RadialCluster.HideAll()
+    targetUrl := (IsSet(URL_BaiduNetdisk) && URL_BaiduNetdisk != "")
+        ? URL_BaiduNetdisk
+        : "https://pan.baidu.com/disk/main#/index?category=all"
+    RunChromePWA(targetUrl)
+}
 ````
 
 ---
@@ -7223,5 +7274,430 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
     }
 }
 ````
+
+---
+
+### 16. `Z-Modules\Hotkeys.ahk`
+
+* **文件名**：`Hotkeys.ahk`
+* **相对路径**：`Z-Modules\Hotkeys.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：17 行
+
+````autohotkey
+﻿#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\Hotkeys.ahk
+; 说明: Hotkeys 模块化重构统一门面入口 (Facade)
+;       子模块目录: Z-Modules\Hotkeys\
+;       保持对 Hotkey-R.ahk 零改动完全兼容
+; ==============================================================================
+
+InstallKeybdHook(true, true)  ; 强制将 AHK 键盘钩子置于最前端，优先于 PowerToys FancyZones 拦截 Win+方向键
+
+#Include %A_LineFile%\..\Hotkeys\HkState.ahk
+#Include %A_LineFile%\..\Hotkeys\HkFunctionKeys.ahk
+#Include %A_LineFile%\..\Hotkeys\HkWindowAndTile.ahk
+#Include %A_LineFile%\..\Hotkeys\HkMouseAndSideButtons.ahk
+#Include %A_LineFile%\..\Hotkeys\HkMultiTap.ahk
+#Include %A_LineFile%\..\Hotkeys\HkPrefixLayers.ahk
+#Include %A_LineFile%\..\Hotkeys\HkAutoReload.ahk
+````
+
+---
+
+### 17. `Z-Modules\KuboSearch.ahk`
+
+* **文件名**：`KuboSearch.ahk`
+* **相对路径**：`Z-Modules\KuboSearch.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\KuboSearch.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：177 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\KuboSearch.ahk
+; 说明: 影视多站点聚合搜索 (kubo.png) 独立普通浏览器窗口调度模块
+;       同一个普通浏览器新窗口 (--new-window) 同时打开酷播 + Vidhub：
+;       - 左键：搜索剪贴板/最近划词影视名称，为空时打开两个站点首页
+;       - 右键：直接打开两个站点首页
+; ==============================================================================
+
+class KuboSearch {
+    static isBusy := false
+
+    ; --- 返回需要在同一个普通浏览器窗口中同时打开的影视站点列表 ---
+    ; {q} 会被替换为 UTF-8 URL 编码后的关键词；为空时打开 homeUrl
+    static GetSites() {
+        global URL_Kubo, URL_KuboSearch, URL_Vidhub, URL_VidhubSearch
+
+        kuboHome := (IsSet(URL_Kubo) && URL_Kubo != "") ? URL_Kubo : "https://kubb.tv/"
+        kuboSearch := (IsSet(URL_KuboSearch) && URL_KuboSearch != "")
+            ? URL_KuboSearch
+            : (RTrim(kuboHome, "/") . "/search/{q}")
+
+        vidhubHome := (IsSet(URL_Vidhub) && URL_Vidhub != "") ? URL_Vidhub : "https://vidhub.cc/"
+        vidhubSearch := (IsSet(URL_VidhubSearch) && URL_VidhubSearch != "")
+            ? URL_VidhubSearch
+            : (RTrim(vidhubHome, "/") . "/vodsearch/-------------.html?wd={q}")
+
+        return [
+            {
+                name: "酷播",
+                searchUrl: kuboSearch,
+                homeUrl: kuboHome
+            },
+            {
+                name: "Vidhub",
+                searchUrl: vidhubSearch,
+                homeUrl: vidhubHome
+            }
+        ]
+    }
+
+    ; --- 提取剪贴板 / 最近划词文本 (兼容多行收敛与图片剪贴板拦截) ---
+    static ExtractSearchKeyword(&isImageOnly := false) {
+        global g_LastCopiedText
+        isImageOnly := false
+
+        rawClip := SysUtils.SafeGetClipboard()
+        trimmed := Trim(rawClip, " `t`r`n")
+
+        if (trimmed == "") {
+            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+                isImageOnly := true
+                return ""
+            }
+            trimmed := Trim(g_LastCopiedText, " `t`r`n")
+        }
+
+        if (trimmed == "")
+            return ""
+
+        keyword := RegExReplace(trimmed, "[\r\n\t]+", " ")
+        keyword := RegExReplace(keyword, "\s{2,}", " ")
+        keyword := Trim(keyword, " ")
+
+        if (StrLen(keyword) > 200)
+            keyword := SubStr(keyword, 1, 200)
+
+        return keyword
+    }
+
+    ; --- 解析用于普通网页窗口打开的浏览器可执行路径 (Chrome 优先，Edge 兜底) ---
+    static ResolveBrowserExe() {
+        global PATH_Chrome, PATH_Edge
+        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+            return PATH_Chrome
+
+        chromeCandidates := [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ]
+        for p in chromeCandidates {
+            if (p != "" && FileExist(p))
+                return p
+        }
+
+        if (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge))
+            return PATH_Edge
+
+        return "chrome.exe"
+    }
+
+    ; --- 拼接多站点命令行 URL 参数 (同一个窗口多标签打开) ---
+    static BuildUrlArgs(encodedQuery := "") {
+        urlArgs := ""
+        for site in this.GetSites() {
+            targetUrl := (encodedQuery != "")
+                ? StrReplace(site.searchUrl, "{q}", encodedQuery)
+                : site.homeUrl
+            urlArgs .= ' "' . targetUrl . '"'
+        }
+        return urlArgs
+    }
+
+    ; --- 内部方法：使用普通浏览器新窗口 (--new-window，不加 --app) 同时打开全部站点 ---
+    static OpenSitesWindow(encodedQuery := "", keyword := "", fromEmptyClip := false) {
+        browserExe := this.ResolveBrowserExe()
+        urlArgs := this.BuildUrlArgs(encodedQuery)
+        newWinFlag := InStr(browserExe, "firefox.exe") ? "-new-window" : "--new-window"
+
+        try {
+            Run('"' . browserExe . '" ' . newWinFlag . urlArgs)
+            if (encodedQuery != "") {
+                preview := (StrLen(keyword) > 28) ? (SubStr(keyword, 1, 28) . "…") : keyword
+                SysUtils.ShowTip("🎬 影视搜索（酷播 + Vidhub）：" . preview, 1600)
+            } else {
+                tipMsg := fromEmptyClip
+                    ? "🎬 剪贴板为空，已打开酷播 & Vidhub 首页"
+                    : "🎬 已打开酷播 & Vidhub 首页"
+                SysUtils.ShowTip(tipMsg, 1600)
+            }
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动浏览器打开影视站点失败：" . err.Message, 2200)
+        }
+    }
+
+    ; --- 右键入口：直接打开酷播 & Vidhub 首页 ---
+    static OpenHome(*) {
+        RadialCluster.HideAll()
+
+        if (this.isBusy)
+            return
+
+        this.isBusy := true
+        try {
+            this.OpenSitesWindow("", "", false)
+        } finally {
+            this.isBusy := false
+        }
+    }
+
+    ; --- 左键主调度入口：在同一个普通浏览器新窗口同时搜索酷播 + Vidhub ---
+    static Execute(*) {
+        RadialCluster.HideAll()
+
+        if (this.isBusy)
+            return
+
+        isImageOnly := false
+        keyword := this.ExtractSearchKeyword(&isImageOnly)
+        if (keyword == "" && isImageOnly) {
+            SysUtils.ShowTip("⚠️ 当前剪贴板为图片，无可用搜索文本", 1500)
+            return
+        }
+
+        this.isBusy := true
+        try {
+            if (keyword == "") {
+                this.OpenSitesWindow("", "", true)
+                return
+            }
+
+            encoded := SysUtils.UriEncode(keyword)
+            this.OpenSitesWindow(encoded, keyword, false)
+        } finally {
+            this.isBusy := false
+        }
+    }
+}
+
+; ==============================================================================
+;           【全局悬浮图标回调入口】
+; ==============================================================================
+TriggerKuboSearch(*) => KuboSearch.Execute()
+TriggerKuboHome(*)   => KuboSearch.OpenHome()
+````
+
+---
+
+### 18. `Z-Modules\LauncherManager.ahk`
+
+* **文件名**：`LauncherManager.ahk`
+* **相对路径**：`Z-Modules\LauncherManager.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\LauncherManager.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：192 行
+
+`````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\LauncherManager.ahk
+; 说明: 程序与文件夹自定义快捷键动态挂载引擎 (支持动态路径占位符与环境变量展开)
+; ==============================================================================
+
+class LauncherManager {
+    static registeredHotkeys := []
+
+    ; --- 启动时初始化并挂载所有已启用的自定义快捷键 ---
+    static Init() {
+        global PATH_LauncherConfigs
+        configs := this.LoadConfigs(PATH_LauncherConfigs)
+        this.RegisterAll(configs)
+    }
+
+    ; --- 动态展开 ${PROJECT_ROOT} / ${DESKTOP} /${LOCALAPPDATA} 及 %ENV% 路径变量 ---
+    static ExpandPathVars(rawPath) {
+        res := Trim(String(rawPath), " `t`r`n")
+        if (res == "")
+            return ""
+
+        tokens := Map(
+            "${PROJECT_ROOT}",      A_ScriptDir,
+            "${DESKTOP}",           A_Desktop,
+            "${USERPROFILE}",       EnvGet("USERPROFILE"),
+            "${LOCALAPPDATA}",      EnvGet("LOCALAPPDATA"),
+            "${APPDATA}",           EnvGet("APPDATA"),
+            "${PROGRAMDATA}",       EnvGet("ProgramData"),
+            "${PROGRAMFILES}",      A_ProgramFiles,
+            "${PROGRAMFILES(X86)}", EnvGet("ProgramFiles(x86)"),
+            "${WINDIR}",            A_WinDir
+        )
+
+        for token, val in tokens {
+            if (val != "" && InStr(res, token)) {
+                res := StrReplace(res, token, val)
+            }
+        }
+
+        ; 兼容标准 Windows %VAR% 环境变量写法
+        pos := 1
+        while RegExMatch(res, "%([A-Za-z0-9_()-]+)%", &m, pos) {
+            envVal := EnvGet(m[1])
+            if (envVal != "") {
+                res := StrReplace(res, m[0], envVal)
+                pos := 1
+            } else {
+                pos := m.Pos + m.Len
+            }
+        }
+
+        return res
+    }
+
+    ; --- 读取并解析 launcher_configs.json ---
+    static LoadConfigs(cfgPath) {
+        configs := []
+        if !FileExist(cfgPath)
+            return configs
+
+        content := ""
+        try content := FileRead(cfgPath, "UTF-8")
+        if (content == "")
+            return configs
+
+        ; 1. 优先使用 Windows htmlfile COM 原生 JSON.parse
+        try {
+            html := ComObject("htmlfile")
+            html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+            jsObj := html.parentWindow.JSON.parse(content)
+            len := jsObj.length
+            Loop len {
+                item := jsObj[A_Index - 1]
+                name := String(item.name)
+                prefix := String(item.prefix)
+                key := String(item.key)
+                type := String(item.type)
+                target := this.ExpandPathVars(String(item.target))
+                enabled := (item.enabled == true)
+
+                if (prefix != "" && key != "" && target != "") {
+                    configs.Push({
+                        name: name,
+                        prefix: prefix,
+                        key: key,
+                        type: type,
+                        target: target,
+                        enabled: enabled
+                    })
+                }
+            }
+            if (configs.Length > 0)
+                return configs
+        }
+
+        ; 2. 兜底回退：正则健壮容错解析器
+        return this.ParseJsonFallback(content)
+    }
+
+    ; --- 正则容错解析 ---
+    static ParseJsonFallback(content) {
+        configs := []
+        pos := 1
+        while RegExMatch(content, 's)\{([^{}]+)\}', &blockMatch, pos) {
+            block := blockMatch[1]
+            pos := blockMatch.Pos + blockMatch.Len
+
+            name := "", prefix := "", key := "", type := "folder", target := "", enabled := true
+            if RegExMatch(block, '"name"\s*:\s*"([^"]+)"', &m)
+                name := m[1]
+            if RegExMatch(block, '"prefix"\s*:\s*"([^"]+)"', &m)
+                prefix := StrReplace(m[1], "\\", "\")
+            if RegExMatch(block, '"key"\s*:\s*"([^"]+)"', &m)
+                key := m[1]
+            if RegExMatch(block, '"type"\s*:\s*"([^"]+)"', &m)
+                type := m[1]
+            if RegExMatch(block, '"target"\s*:\s*"([^"]+)"', &m) {
+                target := this.ExpandPathVars(StrReplace(m[1], "\\", "\"))
+            }
+            if RegExMatch(block, '"enabled"\s*:\s*(true|false)', &m)
+                enabled := (StrLower(m[1]) == "true")
+
+            if (prefix != "" && key != "" && target != "") {
+                configs.Push({
+                    name: name,
+                    prefix: prefix,
+                    key: key,
+                    type: type,
+                    target: target,
+                    enabled: enabled
+                })
+            }
+        }
+        return configs
+    }
+
+    ; --- 批量动态注册热键 (严格限定 F2 / ` / \ 三种前缀) ---
+    static RegisterAll(configs) {
+        this.registeredHotkeys := []
+
+        for item in configs {
+            if (!item.enabled)
+                continue
+
+            prefix := item.prefix
+
+            if (StrLower(prefix) == "f2") {
+                prefix := "F2"
+            } else if (prefix == "``" || prefix == "````") {
+                prefix := "``"
+            } else if (prefix == "\") {
+                prefix := "\"
+            } else {
+                continue
+            }
+
+            hotkeyStr := prefix . " & " . item.key
+
+            try {
+                Hotkey(hotkeyStr, ((taskItem, *) => LauncherManager.LaunchItem(taskItem)).Bind(item), "On")
+                this.registeredHotkeys.Push(hotkeyStr)
+            } catch {
+                ; 忽略单个按键注册异常，保障其它快捷键正常使用
+            }
+        }
+    }
+
+    ; --- 核心执行路由：区分文件夹资源管理器与程序调起 ---
+    static LaunchItem(item) {
+        target := this.ExpandPathVars(item.target)
+        if (target == "")
+            return
+
+        isFolder := (StrLower(item.type) == "folder") || InStr(FileExist(target), "D")
+
+        if (isFolder) {
+            if !FileExist(target) {
+                SysUtils.ShowTip("Folder does not exist:`n" . target, -2000)
+                return
+            }
+            try {
+                Run('explorer.exe "' . target . '"')
+            } catch as err {
+                SysUtils.ShowTip("Failed to open folder: " . err.Message, -2000)
+            }
+            return
+        }
+
+        SysUtils.SmartRun(target)
+    }
+}
+`````
 
 ---

@@ -209,6 +209,10 @@ global URL_CalcPlot3D        := "https://c3d.libretexts.org/CalcPlot3D/index.htm
 global URL_TiRefDesign       := "https://www.ti.com.cn/cn/reference-designs/index.html"
 global URL_TiRefDesignSearch := "https://www.ti.com.cn/cn/reference-designs/index.html#search?keyword={q}"
 global URL_BaiduNetdisk      := "https://pan.baidu.com/disk/main#/index?category=all"
+global URL_Kubo              := "https://kubb.tv/"
+global URL_KuboSearch        := "https://kubb.tv/search/{q}"
+global URL_Vidhub            := "https://vidhub.cc/"
+global URL_VidhubSearch      := "https://vidhub.cc/vodsearch/-------------.html?wd={q}"
 
 ; --- 外部软件动态探测 ---
 global APP_Telegram := EnvGet("APPDATA") "\Telegram Desktop\Telegram.exe"

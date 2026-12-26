@@ -62,24 +62,24 @@ global CFG_ExcerptOffsetY       := 85
 global CFG_ExcerptSize          := "h44 w-1"
 
 ; [右上至正右：长/短视频与全网搜索组]
-global CFG_YouTubeOffsetX       := 80       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetX       := 96       ; YouTube (84x84)：11点半至12点方向
 global CFG_YouTubeOffsetY       := -50
-global CFG_YouTubeSize          := "h40 w-1"
+global CFG_YouTubeSize          := "h37 w-1"
 global CFG_GithubOffsetX        := -15      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
 global CFG_GithubOffsetY        := -105
 global CFG_GithubSize           := "h44 w-1"
 global CFG_XOffsetX             := 79       ; X (Twitter) (h44)：12点半方向
 global CFG_XOffsetY             := -104
 global CFG_XSize                := "h45 w-1"
-global CFG_TikTokOffsetX        := 126      ; TikTok (h44)：2点方向
-global CFG_TikTokOffsetY        := -163
+global CFG_TikTokOffsetX        := 40      ; TikTok (h44)：2点方向
+global CFG_TikTokOffsetY        := 310
 global CFG_TikTokSize           := "h50 w-1"
 global CFG_RedditOffsetX        := 35       ; Reddit (h44)：2点方向外圈
 global CFG_RedditOffsetY        := -102
 global CFG_RedditSize           := "h42 w-1"
-global CFG_DouYinOffsetX        := 80       ; 抖音 (h44)：2点半方向
-global CFG_DouYinOffsetY        := -153
-global CFG_DouYinSize           := "h46 w-1"
+global CFG_DouYinOffsetX        := 51       ; 抖音 (h44)：2点半方向
+global CFG_DouYinOffsetY        := -55
+global CFG_DouYinSize           := "h42 w-1"
 global CFG_GoogleOffsetX        := 149      ; Google 搜索 (37x37)：3点半方向
 global CFG_GoogleOffsetY        := 35
 global CFG_GoogleSize           := "h46 w-1"
@@ -156,17 +156,17 @@ global CFG_YouGlishOffsetY      := 17
 global CFG_YouGlishSize         := "h34 w-1"
 
 ; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
-global CFG_EverythingOffsetX    := -57      ; Everything 悬浮窗 (h40)
-global CFG_EverythingOffsetY    := -56
+global CFG_EverythingOffsetX    := -70      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetY    := -55
 global CFG_EverythingSize       := "h55 w-1"
 global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
 global CFG_AnytxtOffsetY        := 670
 global CFG_AnytxtSize           := "h29 w-1"
 
 ; [左上/右上内容社区搜索：Bilibili & 小红书]
-global CFG_BilibiliOffsetX      := 175      ; Bilibili (h78)：11点钟方向
+global CFG_BilibiliOffsetX      := 187      ; Bilibili (h78)：11点钟方向
 global CFG_BilibiliOffsetY      := -50
-global CFG_BilibiliSize         := "h41 w-1"
+global CFG_BilibiliSize         := "h37 w-1"
 global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
 global CFG_XiaohongshuOffsetY   := -102
 global CFG_XiaohongshuSize      := "h44 w-1"
@@ -181,14 +181,14 @@ global CFG_WindowsListSize      := "h48 w-1"
 global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -5
 global CFG_FindSize             := "h42 w-1"
-global CFG_CopyOffsetX          := -37      ; 复制图标 (h44)：紧邻中心偏下左侧
-global CFG_CopyOffsetY          := 39
+global CFG_CopyOffsetX          := -35      ; 复制图标 (h44)：紧邻中心偏下左侧
+global CFG_CopyOffsetY          := 38
 global CFG_CopySize             := "h42 w-1"
-global CFG_PasteOffsetX         := 10        ; 粘贴图标 (h44)：紧邻复制图标右侧
-global CFG_PasteOffsetY         := 37
-global CFG_PasteSize            := "h43 w-1"
-global CFG_BackspaceOffsetX     := 50       ; 删除退格图标 (h44)：位于粘贴图标右侧
-global CFG_BackspaceOffsetY     := 33
+global CFG_PasteOffsetX         := -73        ; 粘贴图标 (h44)：紧邻复制图标右侧
+global CFG_PasteOffsetY         := 39
+global CFG_PasteSize            := "h40 w-1"
+global CFG_BackspaceOffsetX     := 10       ; 删除退格图标 (h44)：位于粘贴图标右侧
+global CFG_BackspaceOffsetY     := 35
 global CFG_BackspaceSize        := "h47 w-1"
 global CFG_UndoOffsetX          := -113     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
 global CFG_UndoOffsetY          := 42
@@ -255,7 +255,7 @@ global CFG_VSCodeOffsetY        := 88
 global CFG_VSCodeSize           := "h44 w-1"
 
 ; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
-global CFG_CloseSessionOffsetX  := -75
+global CFG_CloseSessionOffsetX  := 55
 global CFG_CloseSessionOffsetY  := 40
 global CFG_CloseSessionSize     := "h39 w-1"
 
@@ -263,6 +263,11 @@ global CFG_CloseSessionSize     := "h39 w-1"
 global CFG_BaiduNetdiskOffsetX  := -61
 global CFG_BaiduNetdiskOffsetY  := -151
 global CFG_BaiduNetdiskSize     := "h37 w-1"
+
+; [酷播影视搜索 (kubo.png)：位于顶部 DouYin 左侧、Reddit 上方空位，可通过 icon_layout.py 拖动微调]
+global CFG_KuboOffsetX          := -4
+global CFG_KuboOffsetY          := -50
+global CFG_KuboSize             := "h36 w-1"
 
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
