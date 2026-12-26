@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-26 16:03:49  
+> **生成时间**：2026-12-26 16:24:11  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **39 ~ 64** | **26** 个文件 | **8910** 行 | 源码大小 **311.1 KB**）  
-> **全局总计**：共 **3** 卷 | **64** 个模块与脚本 | 总行数：**24961** 行 | 源码总大小：**947.84 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **41 ~ 70** | **30** 个文件 | **8970** 行 | 源码大小 **314.52 KB**）  
+> **全局总计**：共 **3** 卷 | **70** 个模块与脚本 | 总行数：**25076** 行 | 源码总大小：**953.08 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 21 | 21 | 7576 | 322.04 |
-| 2/3 | `all-AHKs-part2.md` | 22 ~ 38 | 17 | 8475 | 314.7 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 39 ~ 64 | 26 | 8910 | 311.1 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 25 | 25 | 7262 | 316.4 |
+| 2/3 | `all-AHKs-part2.md` | 26 ~ 40 | 15 | 8844 | 322.15 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 41 ~ 70 | 30 | 8970 | 314.52 |
 
 ---
 
@@ -21,8 +21,6 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 39 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
-| 40 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 35.25 | 969 |
 | 41 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 15.99 | 498 |
 | 42 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
 | 43 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
@@ -37,1211 +35,26 @@
 | 52 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 53.15 | 1386 |
 | 53 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
 | 54 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
-| 55 | `SsAiUpload.ahk` | `Z-Modules\sitesearch\SsAiUpload.ahk` | AutoHotkey 脚本 | 22.88 | 711 |
-| 56 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
-| 57 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
-| 58 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 16.95 | 506 |
-| 59 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 5.84 | 157 |
-| 60 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 16.84 | 481 |
-| 61 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
-| 62 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
-| 63 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
-| 64 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
+| 55 | `PwaConfig.ahk` | `Z-Modules\pwa-manager\PwaConfig.ahk` | AutoHotkey 脚本 | 4.52 | 132 |
+| 56 | `PwaModeConverter.ahk` | `Z-Modules\pwa-manager\PwaModeConverter.ahk` | AutoHotkey 脚本 | 4.8 | 117 |
+| 57 | `PwaSlotTransfer.ahk` | `Z-Modules\pwa-manager\PwaSlotTransfer.ahk` | AutoHotkey 脚本 | 7.41 | 189 |
+| 58 | `PwaUiaHelper.ahk` | `Z-Modules\pwa-manager\PwaUiaHelper.ahk` | AutoHotkey 脚本 | 5.54 | 140 |
+| 59 | `PwaUrlExtractor.ahk` | `Z-Modules\pwa-manager\PwaUrlExtractor.ahk` | AutoHotkey 脚本 | 17.4 | 451 |
+| 60 | `PwaWindowGuard.ahk` | `Z-Modules\pwa-manager\PwaWindowGuard.ahk` | AutoHotkey 脚本 | 6.63 | 196 |
+| 61 | `SsAiUpload.ahk` | `Z-Modules\sitesearch\SsAiUpload.ahk` | AutoHotkey 脚本 | 22.88 | 711 |
+| 62 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
+| 63 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
+| 64 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 16.95 | 506 |
+| 65 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 5.84 | 157 |
+| 66 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 16.84 | 481 |
+| 67 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
+| 68 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
+| 69 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
+| 70 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
 
 ---
 
 ## 💻 本卷代码正文详情 (Part 3/3)
-
-### 39. `Z-Modules\WindowTileManager\WtmState.ahk`
-
-* **文件名**：`WtmState.ahk`
-* **相对路径**：`Z-Modules\WindowTileManager\WtmState.ahk`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmState.ahk`
-* **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：196 行
-
-````autohotkey
-#Requires AutoHotkey v2.0
-; ==============================================================================
-; 文件: Z-Modules\WindowTileManager\WtmState.ahk
-; 说明: 全局常量、共享运行时状态、抑制控制、令牌/定时器管理与句柄安全清理
-; ==============================================================================
-
-class WtmState {
-    ; --- 核心布局与调优常量 ---
-    static DEFAULT_SPLIT_MODE    := 4
-    static PINNED_GAP            := 12     ; 置顶卡片窗口内缩间距 (像素)
-    static NORMAL_GAP            := 1      ; 普通非置顶窗口之间的物理间距 (像素)
-    static SPLIT6_CENTER_GAP     := 30     ; 6槽位分屏下左右两侧窗口之间的水平间隙 (像素)
-    static AUTO_TILE_MAX_WAIT_MS := 2600   ; 等待慢启动/延迟去遮罩窗口的最大时长 (ms)
-    static AUTO_TILE_RETRY_MS    := 70     ; 非阻塞重试间隔 (ms)
-    static ENFORCE_TOLERANCE_PX  := 12     ; 回弹校验容差 (px)
-    static ENFORCE_DELAYS_MS     := [160, 420, 850, 1450] ; 多阶段回弹校正时间点 (ms)
-    static SLOT_CYCLE_TIMEOUT_MS := 5000   ; 超过5秒未继续点击则重置单槽位轮换快照
-
-    ; --- 显示器布局与置顶窗口状态 ---
-    static lastSplitModes       := Map()   ; mon -> splitCount
-    static processedHwnds       := Map()   ; hwnd -> tick (短期去重缓存)
-    static pinnedWindows        := Map()   ; hwnd -> { mon, slotIdx, slot, time, w, h, graceTime }
-    static recentlyVacatedSlots := Map()   ; mon -> slotIdx (刚释放置顶的槽位记忆)
-
-    ; --- 防漏吸附与防居中回退状态 ---
-    static knownHwnds      := Map()        ; hwnd -> true (启动快照 + 已处理/永久忽略窗口)
-    static pendingAutoTile := Map()        ; hwnd -> { startTick, attempts, timerFn }
-    static autoTileSeq     := Map()        ; hwnd -> 递增序列令牌 (防止过期校正覆盖手动操作)
-    static enforceTimers   := Map()        ; hwnd -> Array<Func>
-    static suppressMap     := Map()        ; hwnd -> expireTick
-    static shellHookMsgId  := 0
-    static taskbarCreatedId := 0
-
-    ; --- Win+Tab / Task View 快照与激活时序 ---
-    static isTaskViewActive             := false
-    static taskViewTime                 := 0
-    static lastActiveHwndBeforeTaskView := 0
-    static lastActiveSlotBeforeTaskView := 0
-    static slotTopWinBeforeTaskView     := Map() ; "mon_slotIdx" -> hwnd
-    static slotLastActiveTime           := Map() ; "mon_slotIdx" -> tick
-
-    ; --- 单槽位被覆盖窗口轮换状态 ---
-    static slotCycleList           := []
-    static slotCycleIndex          := 0
-    static slotCycleLastTick       := 0
-    static slotCycleKey            := ""
-    static suppressAutoResizeHwnd  := 0
-    static suppressAutoResizeUntil := 0
-
-    ; --- 标记窗口为手动接管：取消待吸附/校正定时器并登记 knownHwnds ---
-    static MarkManuallyManaged(hwnd) {
-        if (!hwnd)
-            return
-        this.CancelPendingAutoTile(hwnd)
-        this.CancelEnforceForHwnd(hwnd)
-        this.knownHwnds[hwnd] := true
-    }
-
-    ; --- 供外部模块 (如 PWAManager / 轮换) 统一抑制指定窗口的自动吸附 ---
-    static SuppressAutoTile(hwnd, durationMs := 3000) {
-        if (!hwnd)
-            return
-        expire := A_TickCount + durationMs
-        this.suppressMap[hwnd] := expire
-        this.processedHwnds[hwnd] := A_TickCount
-        this.knownHwnds[hwnd] := true
-        this.suppressAutoResizeHwnd := hwnd
-        this.suppressAutoResizeUntil := expire
-        this.CancelPendingAutoTile(hwnd)
-        this.CancelEnforceForHwnd(hwnd)
-    }
-
-    static IsAutoTileSuppressed(hwnd) {
-        now := A_TickCount
-        if (this.suppressAutoResizeHwnd == hwnd && now <= this.suppressAutoResizeUntil)
-            return true
-        if (this.suppressMap.Has(hwnd)) {
-            if (now <= this.suppressMap[hwnd])
-                return true
-            this.suppressMap.Delete(hwnd)
-        }
-        return false
-    }
-
-    static CancelPendingAutoTile(hwnd) {
-        if (this.pendingAutoTile.Has(hwnd)) {
-            info := this.pendingAutoTile[hwnd]
-            if (info.HasOwnProp("timerFn") && info.timerFn != "") {
-                try SetTimer(info.timerFn, 0)
-            }
-            this.pendingAutoTile.Delete(hwnd)
-        }
-    }
-
-    static CancelEnforceForHwnd(hwnd) {
-        this.autoTileSeq[hwnd] := this.autoTileSeq.Has(hwnd) ? (this.autoTileSeq[hwnd] + 1) : 1
-        if (this.enforceTimers.Has(hwnd)) {
-            for fn in this.enforceTimers[hwnd] {
-                try SetTimer(fn, 0)
-            }
-            this.enforceTimers.Delete(hwnd)
-        }
-    }
-
-    static NextAutoTileSeq(hwnd) {
-        this.CancelEnforceForHwnd(hwnd)
-        return this.autoTileSeq[hwnd]
-    }
-
-    ; --- 窗口销毁时统一清除关联缓存，防止 HWND 复用造成误判 ---
-    static OnWindowDestroyed(hwnd) {
-        if (!hwnd)
-            return
-        this.CancelPendingAutoTile(hwnd)
-        this.CancelEnforceForHwnd(hwnd)
-        if (this.knownHwnds.Has(hwnd))
-            this.knownHwnds.Delete(hwnd)
-        if (this.processedHwnds.Has(hwnd))
-            this.processedHwnds.Delete(hwnd)
-        if (this.suppressMap.Has(hwnd))
-            this.suppressMap.Delete(hwnd)
-        if (this.pinnedWindows.Has(hwnd))
-            this.pinnedWindows.Delete(hwnd)
-    }
-
-    ; --- 两阶段安全删除失效句柄 (避免遍历 Map 时直接 Delete) ---
-    static PruneMapDeadHwnds(targetMap) {
-        dead := []
-        for h, _ in targetMap {
-            if (!h || !DllCall("User32\IsWindow", "Ptr", h))
-                dead.Push(h)
-        }
-        for h in dead {
-            if (targetMap.Has(h))
-                targetMap.Delete(h)
-        }
-    }
-
-    static PruneProcessedHwnds(maxAgeMs := 15000) {
-        now := A_TickCount
-        expired := []
-        for h, t in this.processedHwnds {
-            if (!h || !DllCall("User32\IsWindow", "Ptr", h)) {
-                expired.Push(h)
-            } else {
-                ; 同步登记外部直接写入 processedHwnds 的存活窗口，避免过期后被漏网巡检误判为新窗
-                this.knownHwnds[h] := true
-                if (now - t > maxAgeMs)
-                    expired.Push(h)
-            }
-        }
-        for h in expired {
-            if (this.processedHwnds.Has(h))
-                this.processedHwnds.Delete(h)
-        }
-
-        this.PruneMapDeadHwnds(this.knownHwnds)
-        this.PruneMapDeadHwnds(this.autoTileSeq)
-
-        expiredSup := []
-        for h, expTick in this.suppressMap {
-            if (!h || now > expTick || !DllCall("User32\IsWindow", "Ptr", h))
-                expiredSup.Push(h)
-        }
-        for h in expiredSup {
-            if (this.suppressMap.Has(h))
-                this.suppressMap.Delete(h)
-        }
-    }
-
-    static CleanPinnedWindows() {
-        dead := []
-        for h, _ in this.pinnedWindows {
-            if !WinExist("ahk_id " . h)
-                dead.Push(h)
-        }
-        for h in dead {
-            if this.pinnedWindows.Has(h)
-                this.pinnedWindows.Delete(h)
-        }
-    }
-
-    ; --- 复用同一静态闭包句柄调度或取消单槽位轮换重置定时器 ---
-    static SetSlotCycleResetTimer(timeoutMs) {
-        static timerFn := () => WtmState.ResetSlotCycle()
-        SetTimer(timerFn, timeoutMs)
-    }
-
-    static ResetSlotCycle() {
-        this.SetSlotCycleResetTimer(0)
-        this.slotCycleList     := []
-        this.slotCycleIndex    := 0
-        this.slotCycleLastTick := 0
-        this.slotCycleKey      := ""
-    }
-}
-````
-
----
-
-### 40. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
-
-* **文件名**：`WtmTileActions.ahk`
-* **相对路径**：`Z-Modules\WindowTileManager\WtmTileActions.ahk`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmTileActions.ahk`
-* **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：969 行
-
-````autohotkey
-#Requires AutoHotkey v2.0
-; ==============================================================================
-; 文件: Z-Modules\WindowTileManager\WtmTileActions.ahk
-; 说明: 全屏/分屏平铺、五窗重叠堆叠、定向与环形槽位移动、单槽位轮换与跨屏对调
-; ==============================================================================
-
-class WtmTileActions {
-    ; ==========================================================================
-    ;   【一、 按槽位顺时针(左->右) / 逆时针(右->左)移动目标窗口】
-    ; ==========================================================================
-
-    static MoveWindowSlotCounterClockwise() {
-        this.MoveWindowBySlotStep(-1)
-    }
-
-    static MoveWindowSlotClockwise() {
-        this.MoveWindowBySlotStep(1)
-    }
-
-    static MoveWindowBySlotStep(step := 1) {
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&mX, &mY, &rawHwnd)
-        CoordMode("Mouse", oldCoord)
-
-        targetHwnd := 0
-        if (rawHwnd) {
-            rootHwnd := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
-            candHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : rawHwnd
-            if WtmWinUtil.IsValidWindowForEvacuate(candHwnd)
-                targetHwnd := candHwnd
-        }
-
-        if (!targetHwnd) {
-            actHwnd := WinActive("A")
-            if (actHwnd && WtmWinUtil.IsValidWindowForEvacuate(actHwnd))
-                targetHwnd := actHwnd
-        }
-
-        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd)) {
-            SysUtils.ShowTip("ℹ 当前无可用移动窗口", 1200)
-            return
-        }
-
-        mon := WtmWinUtil.GetWindowMonitor(targetHwnd)
-        slots := WtmGeometry.GetActiveMonitorSlots(mon)
-        slotCount := slots.Length
-        if (slotCount < 2) {
-            SysUtils.ShowTip("ℹ 当前屏幕至少需要 2 个分屏槽位", 1200)
-            return
-        }
-
-        curSlotIdx := WtmGeometry.GetWindowSlotIndex(targetHwnd, mon)
-        if (curSlotIdx < 1 || curSlotIdx > slotCount)
-            curSlotIdx := 1
-
-        order := WtmGeometry.BuildSlotCycleOrder(slotCount)
-        posInOrder := 1
-        for idx, sIdx in order {
-            if (sIdx == curSlotIdx) {
-                posInOrder := idx
-                break
-            }
-        }
-
-        nextPos := posInOrder + (step >= 0 ? 1 : -1)
-        if (nextPos > order.Length)
-            nextPos := 1
-        else if (nextPos < 1)
-            nextPos := order.Length
-
-        targetSlotIdx := order[nextPos]
-        targetSlot := slots[targetSlotIdx]
-
-        try {
-            WtmState.MarkManuallyManaged(targetHwnd)
-            WtmWinUtil.EnsureNormal(targetHwnd, 20)
-
-            if (WtmState.pinnedWindows.Has(targetHwnd)) {
-                p := WtmState.pinnedWindows[targetHwnd]
-                WtmState.recentlyVacatedSlots[p.mon] := p.slotIdx
-                p.mon := mon
-                p.slotIdx := targetSlotIdx
-                p.slot := targetSlot
-                p.time := A_TickCount
-                p.graceTime := A_TickCount + 800
-
-                cardGap := WtmState.PINNED_GAP
-                cardSlot := {
-                    x: targetSlot.x + cardGap,
-                    y: targetSlot.y + cardGap,
-                    w: Max(1, targetSlot.w - (cardGap * 2)),
-                    h: Max(1, targetSlot.h - (cardGap * 2))
-                }
-                WtmWinUtil.ApplySlotToWindow(targetHwnd, cardSlot)
-                try WinSetAlwaysOnTop(1, "ahk_id " . targetHwnd)
-                WtmWinUtil.BringToTop(targetHwnd)
-
-                actW := 0, actH := 0
-                try WinGetPos(,, &actW, &actH, "ahk_id " . targetHwnd)
-                p.w := actW
-                p.h := actH
-
-                WtmState.slotLastActiveTime[mon . "_" . targetSlotIdx] := A_TickCount
-                WtmPinManager.EvacuateSlot(mon, targetSlotIdx, targetHwnd)
-            } else {
-                WtmWinUtil.ApplySlotToWindow(targetHwnd, targetSlot)
-                WtmState.slotLastActiveTime[mon . "_" . targetSlotIdx] := A_TickCount
-                WtmWinUtil.BringToTop(targetHwnd)
-            }
-
-            arrowIcon := (step >= 0) ? "➡️ 顺时针/右移至槽位 " : "⬅️ 逆时针/左移至槽位 "
-            SysUtils.ShowTip(arrowIcon . targetSlotIdx . "/" . slotCount, 1000)
-        } catch {
-            SysUtils.ShowTip("❌ 移动窗口槽位失败", 1200)
-        }
-    }
-
-    ; ==========================================================================
-    ;   【二、 方向键槽位定向移动 (支持置顶槽位平移释放与底层窗口即刻疏散)】
-    ; ==========================================================================
-
-    static MoveActiveWindow(direction) {
-        actHwnd := WinActive("A")
-        if (!actHwnd || !WinExist("ahk_id " . actHwnd))
-            return
-
-        myPID := ProcessExist()
-        try {
-            if (WinGetPID(actHwnd) == myPID)
-                return
-        } catch {
-            return
-        }
-
-        curMon := WtmWinUtil.GetWindowMonitor(actHwnd)
-        wL := 0, wT := 0, wR := 0, wB := 0
-        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
-            return
-
-        workW := wR - wL
-        workH := wB - wT
-        isVertical := (workW < workH)
-
-        splitCount := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : WtmState.DEFAULT_SPLIT_MODE
-        if (splitCount == 1)
-            return
-
-        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
-        if (slots.Length == 0)
-            return
-
-        curSlotIdx := WtmGeometry.GetWindowSlotIndex(actHwnd, curMon)
-        targetSlotIdx := curSlotIdx
-
-        if (curSlotIdx == 0) {
-            if (direction == "Left")
-                targetSlotIdx := 1
-            else if (direction == "Right")
-                targetSlotIdx := 2
-            else if (direction == "Up")
-                targetSlotIdx := 1
-            else if (direction == "Down")
-                targetSlotIdx := (splitCount == 6) ? (isVertical ? 3 : 4) : (splitCount == 5) ? 5 : (splitCount == 4) ? 3 : 2
-        } else {
-            switch splitCount {
-                case 2:
-                    if (!isVertical) {
-                        if (direction == "Left")
-                            targetSlotIdx := 1
-                        else if (direction == "Right")
-                            targetSlotIdx := 2
-                    } else {
-                        if (direction == "Up")
-                            targetSlotIdx := 1
-                        else if (direction == "Down")
-                            targetSlotIdx := 2
-                    }
-
-                case 3:
-                    if (!isVertical) {
-                        if (direction == "Left")
-                            targetSlotIdx := Max(1, curSlotIdx - 1)
-                        else if (direction == "Right")
-                            targetSlotIdx := Min(3, curSlotIdx + 1)
-                    } else {
-                        if (direction == "Up")
-                            targetSlotIdx := Max(1, curSlotIdx - 1)
-                        else if (direction == "Down")
-                            targetSlotIdx := Min(3, curSlotIdx + 1)
-                    }
-
-                case 4:
-                    row := (curSlotIdx > 2) ? 1 : 0
-                    col := Mod(curSlotIdx - 1, 2)
-                    if (direction == "Left")
-                        col := Max(0, col - 1)
-                    else if (direction == "Right")
-                        col := Min(1, col + 1)
-                    else if (direction == "Up")
-                        row := Max(0, row - 1)
-                    else if (direction == "Down")
-                        row := Min(1, row + 1)
-                    targetSlotIdx := (row * 2) + col + 1
-
-                case 5:
-                    if (direction == "Left")
-                        targetSlotIdx := Max(1, curSlotIdx - 1)
-                    else if (direction == "Right")
-                        targetSlotIdx := Min(5, curSlotIdx + 1)
-
-                case 6:
-                    if (!isVertical) {
-                        row := (curSlotIdx > 3) ? 1 : 0
-                        col := Mod(curSlotIdx - 1, 3)
-                        if (direction == "Left")
-                            col := Max(0, col - 1)
-                        else if (direction == "Right")
-                            col := Min(2, col + 1)
-                        else if (direction == "Up")
-                            row := Max(0, row - 1)
-                        else if (direction == "Down")
-                            row := Min(1, row + 1)
-                        targetSlotIdx := (row * 3) + col + 1
-                    } else {
-                        row := (curSlotIdx - 1) // 2
-                        col := Mod(curSlotIdx - 1, 2)
-                        if (direction == "Left")
-                            col := Max(0, col - 1)
-                        else if (direction == "Right")
-                            col := Min(1, col + 1)
-                        else if (direction == "Up")
-                            row := Max(0, row - 1)
-                        else if (direction == "Down")
-                            row := Min(2, row + 1)
-                        targetSlotIdx := (row * 2) + col + 1
-                    }
-            }
-        }
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . actHwnd)
-        catch
-            return
-
-        if (targetSlotIdx == curSlotIdx && minMax == 0)
-            return
-
-        WtmState.MarkManuallyManaged(actHwnd)
-        WtmWinUtil.EnsureNormal(actHwnd, 25)
-
-        targetSlot := slots[targetSlotIdx]
-
-        if (WtmState.pinnedWindows.Has(actHwnd)) {
-            WtmState.recentlyVacatedSlots[curMon] := WtmState.pinnedWindows[actHwnd].slotIdx
-
-            WtmState.pinnedWindows[actHwnd].mon := curMon
-            WtmState.pinnedWindows[actHwnd].slotIdx := targetSlotIdx
-            WtmState.pinnedWindows[actHwnd].slot := targetSlot
-            WtmState.pinnedWindows[actHwnd].time := A_TickCount
-            WtmState.pinnedWindows[actHwnd].graceTime := A_TickCount + 800
-
-            cardGap := WtmState.PINNED_GAP
-            cardSlot := {
-                x: targetSlot.x + cardGap,
-                y: targetSlot.y + cardGap,
-                w: Max(1, targetSlot.w - (cardGap * 2)),
-                h: Max(1, targetSlot.h - (cardGap * 2))
-            }
-
-            WtmWinUtil.ApplySlotToWindow(actHwnd, cardSlot)
-            try WinSetAlwaysOnTop(1, "ahk_id " . actHwnd)
-            WtmWinUtil.BringToTop(actHwnd)
-
-            actW := 0, actH := 0
-            try WinGetPos(,, &actW, &actH, "ahk_id " . actHwnd)
-            WtmState.pinnedWindows[actHwnd].w := actW
-            WtmState.pinnedWindows[actHwnd].h := actH
-
-            WtmState.slotLastActiveTime[curMon . "_" . targetSlotIdx] := A_TickCount
-            WtmPinManager.EvacuateSlot(curMon, targetSlotIdx, actHwnd)
-            return
-        }
-
-        WtmWinUtil.ApplySlotToWindow(actHwnd, targetSlot)
-        WtmWinUtil.BringToTop(actHwnd)
-        WtmState.slotLastActiveTime[curMon . "_" . targetSlotIdx] := A_TickCount
-    }
-
-    ; ==========================================================================
-    ;   【三、 全屏 / 分屏平铺 / 5 窗重叠堆叠】
-    ; ==========================================================================
-
-    static MaximizeAll() {
-        WtmState.ResetSlotCycle()
-        curMon := WtmWinUtil.GetCurrentMouseMonitor()
-
-        for pHwnd, pData in WtmState.pinnedWindows.Clone() {
-            if (pData.mon == curMon) {
-                WtmPinManager.UnpinWindow(pHwnd, false)
-            }
-        }
-
-        candidates := WtmWinUtil.GetCandidateWindows(curMon)
-        if (candidates.Length == 0)
-            return
-
-        WtmState.lastSplitModes[curMon] := 1
-        winCount := candidates.Length
-
-        Loop winCount {
-            idx := winCount - A_Index + 1
-            hwnd := candidates[idx]
-            WtmState.MarkManuallyManaged(hwnd)
-            try {
-                if (WinGetMinMax("ahk_id " . hwnd) == -1) {
-                    try WinRestore("ahk_id " . hwnd)
-                }
-                WtmWinUtil.EnsureMaximized(hwnd, 0)
-            }
-        }
-
-        if (candidates.Length > 0) {
-            WtmWinUtil.BringToTop(candidates[1])
-        }
-    }
-
-    static Tile(splitCount) {
-        if (splitCount == 1) {
-            this.MaximizeAll()
-            return
-        }
-
-        WtmState.ResetSlotCycle()
-        curMon := WtmWinUtil.GetCurrentMouseMonitor()
-
-        for pHwnd, pData in WtmState.pinnedWindows.Clone() {
-            if (pData.mon == curMon) {
-                WtmPinManager.UnpinWindow(pHwnd, false)
-            }
-        }
-
-        wL := 0, wT := 0, wR := 0, wB := 0
-        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
-            return
-
-        WtmState.lastSplitModes[curMon] := splitCount
-
-        workW := wR - wL
-        workH := wB - wT
-        isVertical := (workW < workH)
-
-        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
-        if (slots.Length == 0)
-            return
-
-        candidates := WtmWinUtil.GetCandidateWindows(curMon)
-        if (candidates.Length == 0)
-            return
-
-        for hwnd in candidates {
-            WtmState.MarkManuallyManaged(hwnd)
-            WtmWinUtil.EnsureNormal(hwnd, 0)
-        }
-        Sleep(40)
-
-        winCount := candidates.Length
-        slotCount := slots.Length
-        baseTick := A_TickCount
-
-        Loop winCount {
-            idx := winCount - A_Index + 1
-            hwnd := candidates[idx]
-
-            slotIdx := Mod(idx - 1, slotCount) + 1
-            WtmWinUtil.ApplySlotToWindow(hwnd, slots[slotIdx])
-            DllCall("User32\BringWindowToTop", "Ptr", hwnd)
-            if (idx <= slotCount) {
-                WtmState.slotLastActiveTime[curMon . "_" . slotIdx] := baseTick - ((idx - 1) * 10)
-            }
-        }
-
-        if (splitCount == 6) {
-            ; 6槽位中，居中槽位 (横屏为 2/5，竖屏为 3/4) 置于两侧槽位之上
-            midSlotA := isVertical ? 3 : 2
-            midSlotB := isVertical ? 4 : 5
-            if (winCount >= midSlotB)
-                DllCall("User32\BringWindowToTop", "Ptr", candidates[midSlotB])
-            if (winCount >= midSlotA)
-                WtmWinUtil.BringToTop(candidates[midSlotA])
-            else if (winCount > 0)
-                WtmWinUtil.BringToTop(candidates[1])
-        } else if (candidates.Length > 0) {
-            WtmWinUtil.BringToTop(candidates[1])
-        }
-    }
-
-    static StackFive() {
-        WtmState.ResetSlotCycle()
-        curMon := WtmWinUtil.GetCurrentMouseMonitor()
-
-        for pHwnd, pData in WtmState.pinnedWindows.Clone() {
-            if (pData.mon == curMon)
-                WtmPinManager.UnpinWindow(pHwnd, false)
-        }
-
-        wL := 0, wT := 0, wR := 0, wB := 0
-        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
-            return
-
-        WtmState.lastSplitModes[curMon] := 5
-
-        candidates := WtmWinUtil.GetCandidateWindows(curMon)
-        if (candidates.Length == 0)
-            return
-
-        gap := IsSet(CFG_Stack5SideGap) ? CFG_Stack5SideGap : 15
-        workW := wR - wL
-        workH := wB - wT
-        slotW := workW / 3
-        winW := Round(slotW - 2 * gap)
-        step := (workW - winW) / 4
-
-        for hwnd in candidates {
-            WtmState.MarkManuallyManaged(hwnd)
-            WtmWinUtil.EnsureNormal(hwnd, 0)
-        }
-        Sleep(40)
-
-        winCount := candidates.Length
-        placed := []
-        baseTick := A_TickCount
-        Loop winCount {
-            hwnd := candidates[A_Index]
-            pos := 4 - Mod(A_Index - 1, 5)
-            slotObj := { x: wL + Round(step * pos), y: wT, w: winW, h: workH }
-            WtmWinUtil.ApplySlotToWindow(hwnd, slotObj)
-            placed.Push({ hwnd: hwnd, pos: pos })
-            if (A_Index <= 5) {
-                WtmState.slotLastActiveTime[curMon . "_" . (pos + 1)] := baseTick - ((A_Index - 1) * 10)
-            }
-        }
-
-        Loop 5 {
-            p := A_Index - 1
-            i := placed.Length
-            while (i >= 1) {
-                if (placed[i].pos == p)
-                    DllCall("User32\BringWindowToTop", "Ptr", placed[i].hwnd)
-                i--
-            }
-        }
-        WtmWinUtil.BringToTop(candidates[1])
-    }
-
-    ; ==========================================================================
-    ;   【四、 全槽位顺时针轮转与单槽位被覆盖窗口轮换】
-    ; ==========================================================================
-
-    static CycleAllSlotsClockwise() {
-        WtmState.ResetSlotCycle()
-        curMon := WtmWinUtil.GetCurrentMouseMonitor()
-        wL := 0, wT := 0, wR := 0, wB := 0
-        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
-            return
-
-        workW := wR - wL
-        workH := wB - wT
-        isVertical := (workW < workH)
-
-        splitCount := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : 0
-        if (splitCount <= 1) {
-            visibleWins := []
-            splitCount := WtmGeometry.DetectDominantMode(curMon, 0, &visibleWins)
-            if (splitCount <= 1)
-                splitCount := WtmState.DEFAULT_SPLIT_MODE
-            WtmState.lastSplitModes[curMon] := splitCount
-        }
-
-        slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
-        if (slots.Length == 0)
-            return
-
-        pinnedSlotMap := WtmPinManager.GetPinnedSlotMap(curMon)
-        candidates := WtmWinUtil.GetCandidateWindows(curMon)
-        if (candidates.Length == 0)
-            return
-
-        slotTopWin := Map()
-        for hwnd in candidates {
-            if (WtmState.pinnedWindows.Has(hwnd))
-                continue
-            minMax := 0
-            try minMax := WinGetMinMax("ahk_id " . hwnd)
-            catch
-                continue
-            if (minMax != 0)
-                continue
-
-            try {
-                bestSlot := WtmGeometry.GetWindowSlotIndex(hwnd, curMon)
-                if (bestSlot > 0 && !pinnedSlotMap.Has(bestSlot) && !slotTopWin.Has(bestSlot)) {
-                    slotTopWin[bestSlot] := hwnd
-                }
-            }
-        }
-
-        if (slotTopWin.Count == 0)
-            return
-
-        clockwiseOrder := (splitCount == 6) ? (isVertical ? [1, 2, 4, 6, 5, 3] : [1, 2, 3, 6, 5, 4])
-                        : (splitCount == 5) ? [1, 2, 3, 4, 5]
-                        : (splitCount == 4) ? [1, 2, 4, 3]
-                        : (splitCount == 3) ? [1, 2, 3]
-                        : [1, 2]
-        freeRing := []
-        for sIdx in clockwiseOrder {
-            if (!pinnedSlotMap.Has(sIdx) && sIdx <= slots.Length)
-                freeRing.Push(sIdx)
-        }
-
-        if (freeRing.Length <= 1)
-            return
-
-        moveTasks := []
-        for idx, curSlotIdx in freeRing {
-            if !slotTopWin.Has(curSlotIdx)
-                continue
-            nextRingIdx := (idx >= freeRing.Length) ? 1 : (idx + 1)
-            targetSlotIdx := freeRing[nextRingIdx]
-            moveTasks.Push({
-                hwnd: slotTopWin[curSlotIdx],
-                targetSlot: slots[targetSlotIdx],
-                slotIdx: targetSlotIdx
-            })
-        }
-
-        for task in moveTasks {
-            h := task.hwnd
-            WtmState.MarkManuallyManaged(h)
-            try {
-                if (WinGetMinMax("ahk_id " . h) == -1) {
-                    WtmWinUtil.EnsureNormal(h, 15)
-                }
-                WtmWinUtil.ApplySlotToWindow(h, task.targetSlot)
-                WtmState.slotLastActiveTime[curMon . "_" . task.slotIdx] := A_TickCount
-            }
-        }
-
-        actHwnd := WinActive("A")
-        if (actHwnd && WinExist("ahk_id " . actHwnd)) {
-            WtmWinUtil.BringToTop(actHwnd)
-        }
-    }
-
-    static CycleSlotUnderMouse(preserveSize := false) {
-        WtmState.CleanPinnedWindows()
-
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&mX, &mY, &rawHwnd)
-        CoordMode("Mouse", oldCoord)
-
-        curMon := WtmWinUtil.GetCurrentMouseMonitor()
-        wL := 0, wT := 0, wR := 0, wB := 0
-        if !MonitorGetWorkArea(curMon, &wL, &wT, &wR, &wB)
-            return
-
-        workW := wR - wL
-        workH := wB - wT
-        isVertical := (workW < workH)
-
-        hoverWin := 0
-        if (rawHwnd) {
-            hoverWin := DllCall("User32\GetAncestor", "Ptr", rawHwnd, "UInt", 2, "Ptr")
-            if (!hoverWin || !WinExist("ahk_id " . hoverWin))
-                hoverWin := rawHwnd
-        }
-
-        isValidHover := (hoverWin && WinExist("ahk_id " . hoverWin) && WtmWinUtil.IsValidWindowForEvacuate(hoverWin))
-        hoverMinMax := 0
-        if (isValidHover) {
-            try hoverMinMax := WinGetMinMax("ahk_id " . hoverWin)
-        }
-        isHoverCovering := isValidHover && WtmWinUtil.IsWindowCoveringScreen(hoverWin, workW, workH)
-
-        splitCount := WtmGeometry.DetectLayoutForCycle(curMon, (isValidHover && !isHoverCovering) ? hoverWin : 0, isHoverCovering ? 0 : hoverMinMax)
-        if (preserveSize && splitCount <= 1) {
-            prevMode := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : 0
-            splitCount := (prevMode > 1) ? prevMode : WtmState.DEFAULT_SPLIT_MODE
-        }
-        if (!preserveSize || !isHoverCovering) {
-            WtmState.lastSplitModes[curMon] := splitCount
-        }
-
-        isMaximizedMode := (!preserveSize) && (splitCount == 1 || hoverMinMax == 1)
-        slots := []
-        targetSlotIdx := 0
-        cycleKey := ""
-        isGlobalFallback := false
-        candidates := WtmWinUtil.GetCandidateWindows(curMon)
-        pinnedSlotMap := WtmPinManager.GetPinnedSlotMap(curMon)
-        slotWins := []
-
-        if (isMaximizedMode) {
-            cycleKey := curMon . "_max"
-            minimizedWins := []
-            normalWins := []
-            for h in candidates {
-                if (WtmState.pinnedWindows.Has(h))
-                    continue
-                mState := 0
-                try mState := WinGetMinMax("ahk_id " . h)
-                if (mState == -1)
-                    minimizedWins.Push(h)
-                else
-                    normalWins.Push(h)
-            }
-            if (!isValidHover && minimizedWins.Length > 0) {
-                for h in minimizedWins
-                    slotWins.Push(h)
-                for h in normalWins
-                    slotWins.Push(h)
-            } else {
-                for h in candidates {
-                    if (!WtmState.pinnedWindows.Has(h))
-                        slotWins.Push(h)
-                }
-            }
-        } else {
-            slots := WtmGeometry.CalculateSlots(splitCount, wL, wT, workW, workH, isVertical)
-            if (slots.Length == 0)
-                return
-
-            if (isValidHover && hoverMinMax == 0 && !isHoverCovering && !WtmState.pinnedWindows.Has(hoverWin)) {
-                targetSlotIdx := WtmGeometry.GetWindowSlotIndex(hoverWin, curMon, splitCount)
-            }
-            if (targetSlotIdx == 0) {
-                targetSlotIdx := WtmGeometry.GetSlotAtPoint(mX, mY, slots)
-            }
-            if (targetSlotIdx == 0)
-                return
-
-            if (!pinnedSlotMap.Has(targetSlotIdx)) {
-                for h in candidates {
-                    if (WtmState.pinnedWindows.Has(h))
-                        continue
-                    if (WtmWinUtil.IsWindowCoveringScreen(h, workW, workH))
-                        continue
-                    if (WtmGeometry.GetWindowSlotIndex(h, curMon, splitCount) == targetSlotIdx)
-                        slotWins.Push(h)
-                }
-            }
-
-            if (slotWins.Length > 0) {
-                cycleKey := curMon . "_" . targetSlotIdx
-            } else {
-                isGlobalFallback := true
-                cycleKey := curMon . "_global"
-                minimizedWins := []
-                normalWins := []
-                for h in candidates {
-                    if (WtmState.pinnedWindows.Has(h))
-                        continue
-                    mState := 0
-                    try mState := WinGetMinMax("ahk_id " . h)
-                    if (mState == -1)
-                        minimizedWins.Push(h)
-                    else
-                        normalWins.Push(h)
-                }
-                for h in minimizedWins
-                    slotWins.Push(h)
-                for h in normalWins
-                    slotWins.Push(h)
-            }
-        }
-
-        now := A_TickCount
-        isContinuing := (WtmState.slotCycleKey == cycleKey)
-                     && (WtmState.slotCycleLastTick > 0)
-                     && ((now - WtmState.slotCycleLastTick) <= WtmState.SLOT_CYCLE_TIMEOUT_MS)
-                     && (WtmState.slotCycleList.Length > 1)
-
-        if (isContinuing) {
-            validList := []
-            for h in WtmState.slotCycleList {
-                if (WinExist("ahk_id " . h) && !WtmState.pinnedWindows.Has(h))
-                    validList.Push(h)
-            }
-            WtmState.slotCycleList := validList
-
-            if (WtmState.slotCycleList.Length <= 1) {
-                WtmState.ResetSlotCycle()
-                SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
-                return
-            }
-
-            WtmState.slotCycleIndex++
-            if (WtmState.slotCycleIndex > WtmState.slotCycleList.Length)
-                WtmState.slotCycleIndex := 1
-        } else {
-            if (slotWins.Length == 0) {
-                WtmState.ResetSlotCycle()
-                SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
-                return
-            }
-
-            isTopMinimized := false
-            try isTopMinimized := (WinGetMinMax("ahk_id " . slotWins[1]) == -1)
-            isTopCoveredByOther := (!isGlobalFallback && isValidHover && slotWins[1] != hoverWin)
-            startAtFirst := (isTopMinimized || isTopCoveredByOther)
-
-            if (!startAtFirst && slotWins.Length <= 1) {
-                WtmState.ResetSlotCycle()
-                SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
-                return
-            }
-
-            WtmState.slotCycleList  := slotWins
-            WtmState.slotCycleKey   := cycleKey
-            WtmState.slotCycleIndex := startAtFirst ? 1 : 2
-        }
-
-        targetHwnd := WtmState.slotCycleList[WtmState.slotCycleIndex]
-        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd)) {
-            WtmState.ResetSlotCycle()
-            return
-        }
-
-        WtmState.MarkManuallyManaged(targetHwnd)
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . targetHwnd)
-
-        if (preserveSize) {
-            if (minMax == -1) {
-                try WinRestore("ahk_id " . targetHwnd)
-                Sleep(30)
-            }
-            WtmState.SuppressAutoTile(targetHwnd, 350)
-            WtmWinUtil.BringToTop(targetHwnd)
-            if (!isGlobalFallback && targetSlotIdx > 0) {
-                WtmState.slotLastActiveTime[curMon . "_" . targetSlotIdx] := A_TickCount
-            }
-        } else if (isMaximizedMode) {
-            if (minMax == -1) {
-                try WinRestore("ahk_id " . targetHwnd)
-                Sleep(30)
-            }
-            WtmWinUtil.EnsureMaximized(targetHwnd, 20)
-            WtmWinUtil.BringToTop(targetHwnd)
-        } else {
-            WtmWinUtil.EnsureNormal(targetHwnd, 25)
-
-            alignSlotIdx := targetSlotIdx
-            if (isGlobalFallback) {
-                winSlot := WtmGeometry.GetWindowSlotIndex(targetHwnd, curMon, splitCount)
-                if (winSlot > 0 && winSlot <= slots.Length && !pinnedSlotMap.Has(winSlot)) {
-                    alignSlotIdx := winSlot
-                } else {
-                    bestFree := WtmGeometry.PickBestNonPinnedSlot(curMon, slots, 0, targetHwnd)
-                    if (bestFree > 0)
-                        alignSlotIdx := bestFree
-                }
-            }
-
-            if (pinnedSlotMap.Has(alignSlotIdx)) {
-                bestFree := WtmGeometry.PickBestNonPinnedSlot(curMon, slots, alignSlotIdx, targetHwnd)
-                if (bestFree > 0)
-                    alignSlotIdx := bestFree
-            }
-
-            WtmWinUtil.ApplySlotToWindow(targetHwnd, slots[alignSlotIdx])
-            WtmWinUtil.BringToTop(targetHwnd)
-            WtmState.slotLastActiveTime[curMon . "_" . alignSlotIdx] := A_TickCount
-        }
-
-        WtmState.slotCycleLastTick := A_TickCount
-        WtmState.SetSlotCycleResetTimer(-WtmState.SLOT_CYCLE_TIMEOUT_MS)
-
-        winTitle := ""
-        try winTitle := WinGetTitle("ahk_id " . targetHwnd)
-        if (winTitle == "")
-            winTitle := "未命名窗口"
-        SysUtils.ShowTip("🪟 [" . WtmState.slotCycleIndex . "/" . WtmState.slotCycleList.Length . "] " . winTitle, 1400)
-    }
-
-    ; ==========================================================================
-    ;   【五、 双屏窗口对调与全局最小化 / 恢复】
-    ; ==========================================================================
-
-    static SwapMonitors() {
-        WtmState.ResetSlotCycle()
-        monCount := MonitorGetCount()
-        if (monCount < 2)
-            return
-
-        curMon := WtmWinUtil.GetCurrentMouseMonitor()
-        monA := curMon
-        monB := (curMon == 1) ? 2 : 1
-
-        aL := 0, aT := 0, aR := 0, aB := 0
-        bL := 0, bT := 0, bR := 0, bB := 0
-        if !MonitorGetWorkArea(monA, &aL, &aT, &aR, &aB) || !MonitorGetWorkArea(monB, &bL, &bT, &bR, &bB)
-            return
-
-        aW := aR - aL, aH := aB - aT
-        bW := bR - bL, bH := bB - bT
-
-        winsA := WtmWinUtil.GetCandidateWindows(monA)
-        winsB := WtmWinUtil.GetCandidateWindows(monB)
-
-        if (winsA.Length == 0 && winsB.Length == 0)
-            return
-
-        activeHwnd := WinActive("A")
-
-        Loop winsA.Length {
-            hwnd := winsA[winsA.Length - A_Index + 1]
-            this.TransferWindow(hwnd, aL, aT, aW, aH, bL, bT, bW, bH, bR, bB)
-        }
-
-        Loop winsB.Length {
-            hwnd := winsB[winsB.Length - A_Index + 1]
-            this.TransferWindow(hwnd, bL, bT, bW, bH, aL, aT, aW, aH, aR, aB)
-        }
-
-        if (activeHwnd && WinExist("ahk_id " . activeHwnd)) {
-            WtmWinUtil.BringToTop(activeHwnd)
-        }
-    }
-
-    static TransferWindow(hwnd, srcL, srcT, srcW, srcH, dstL, dstT, dstW, dstH, dstR, dstB) {
-        if !WinExist("ahk_id " . hwnd)
-            return
-
-        WtmState.MarkManuallyManaged(hwnd)
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return
-
-        if (minMax == 1) {
-            WtmWinUtil.EnsureNormal(hwnd, 25)
-            ; 贴合目标屏幕完整工作区后再最大化，避免停留在居中 1/2x1/2 区域
-            WtmWinUtil.ApplySlotToWindow(hwnd, { x: dstL, y: dstT, w: dstW, h: dstH })
-            WtmWinUtil.EnsureMaximized(hwnd, 25)
-            return
-        }
-
-        if (minMax == -1) {
-            wp := Buffer(44, 0)
-            NumPut("UInt", 44, wp, 0)
-            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
-                rcL := NumGet(wp, 28, "Int")
-                rcT := NumGet(wp, 32, "Int")
-                rcR := NumGet(wp, 36, "Int")
-                rcB := NumGet(wp, 40, "Int")
-                ww := rcR - rcL
-                wh := rcB - rcT
-
-                relX := (rcL - srcL) / srcW
-                relY := (rcT - srcT) / srcH
-                relW := ww / srcW
-                relH := wh / srcH
-
-                newW := Max(200, Min(dstW, Round(relW * dstW)))
-                newH := Max(150, Min(dstH, Round(relH * dstH)))
-                newX := Max(dstL, Min(dstL + Round(relX * dstW), dstR - newW))
-                newY := Max(dstT, Min(dstT + Round(relY * dstH), dstB - newH))
-
-                NumPut("Int", newX, wp, 28)
-                NumPut("Int", newY, wp, 32)
-                NumPut("Int", newX + newW, wp, 36)
-                NumPut("Int", newY + newH, wp, 40)
-                DllCall("User32\SetWindowPlacement", "Ptr", hwnd, "Ptr", wp)
-            }
-            return
-        }
-
-        try {
-            wx := 0, wy := 0, ww := 0, wh := 0
-            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-            relX := (wx - srcL) / srcW
-            relY := (wy - srcT) / srcH
-            relW := ww / srcW
-            relH := wh / srcH
-
-            newW := Max(200, Min(dstW, Round(relW * dstW)))
-            newH := Max(150, Min(dstH, Round(relH * dstH)))
-            newX := Max(dstL, Min(dstL + Round(relX * dstW), dstR - newW))
-            newY := Max(dstT, Min(dstT + Round(relY * dstH), dstB - newH))
-
-            WinMove(newX, newY, newW, newH, "ahk_id " . hwnd)
-        }
-    }
-
-    static ToggleWindowsZoom() {
-        WtmState.ResetSlotCycle()
-        curMon := WtmWinUtil.GetCurrentMouseMonitor()
-        candidates := WtmWinUtil.GetCandidateWindows(curMon)
-        if (candidates.Length == 0)
-            return
-
-        hasVisible := false
-        for hwnd in candidates {
-            minMax := 0
-            try minMax := WinGetMinMax("ahk_id " . hwnd)
-            catch
-                continue
-            if (minMax != -1) {
-                hasVisible := true
-                break
-            }
-        }
-
-        if (hasVisible)
-            this.MinimizeAll()
-        else
-            this.RestoreAll()
-    }
-
-    static MinimizeAll() {
-        curMon := WtmWinUtil.GetCurrentMouseMonitor()
-        candidates := WtmWinUtil.GetCandidateWindows(curMon)
-        if (candidates.Length == 0)
-            return
-
-        Loop candidates.Length {
-            hwnd := candidates[A_Index]
-            WtmState.CancelPendingAutoTile(hwnd)
-            WtmState.CancelEnforceForHwnd(hwnd)
-            try {
-                if (WinGetMinMax("ahk_id " . hwnd) != -1) {
-                    WinMinimize("ahk_id " . hwnd)
-                }
-            }
-        }
-    }
-
-    static RestoreAll() {
-        curMon := WtmWinUtil.GetCurrentMouseMonitor()
-        candidates := WtmWinUtil.GetCandidateWindows(curMon)
-        if (candidates.Length == 0)
-            return
-
-        winCount := candidates.Length
-        Loop winCount {
-            idx := winCount - A_Index + 1
-            hwnd := candidates[idx]
-            try {
-                if (WinGetMinMax("ahk_id " . hwnd) == -1) {
-                    WinRestore("ahk_id " . hwnd)
-                }
-            }
-        }
-
-        for hwnd in candidates {
-            try {
-                if WinExist("ahk_id " . hwnd) && (WinGetMinMax("ahk_id " . hwnd) != -1) {
-                    WtmWinUtil.BringToTop(hwnd)
-                    break
-                }
-            }
-        }
-    }
-}
-````
-
----
 
 ### 41. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
 
@@ -5553,7 +4366,1310 @@ cmd /k
 
 ---
 
-### 55. `Z-Modules\sitesearch\SsAiUpload.ahk`
+### 55. `Z-Modules\pwa-manager\PwaConfig.ahk`
+
+* **文件名**：`PwaConfig.ahk`
+* **相对路径**：`Z-Modules\pwa-manager\PwaConfig.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pwa-manager\PwaConfig.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：132 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\pwa-manager\PwaConfig.ahk
+; 说明: PWA 配置读取解析 (htmlfile JSON.parse + 正则兜底) 与自定义/F2+c 热键动态注册
+; ==============================================================================
+
+class PwaConfig {
+    static registeredHotkeys := []
+
+    ; --- 启动时初始化并挂载所有已启用的 PWA 快捷键与 F2 + c 双向转换热键 ---
+    static Init() {
+        global PATH_PWAConfigs
+        configs := this.LoadConfigs(PATH_PWAConfigs)
+        this.RegisterAll(configs)
+
+        ; 固定挂载 F2 + c 为 Chrome 标签页 <-> 应用窗口双向互转热键 (高优先级防覆盖)
+        try {
+            Hotkey("F2 & c", (*) => PwaModeConverter.ToggleChromeAppMode(false), "On")
+            this.registeredHotkeys.Push("F2 & c")
+        }
+    }
+
+    ; --- 读取并解析 pwa_configs.json ---
+    static LoadConfigs(cfgPath) {
+        configs := []
+        if !FileExist(cfgPath)
+            return configs
+
+        content := ""
+        try content := FileRead(cfgPath, "UTF-8")
+        if (content == "")
+            return configs
+
+        ; 1. 优先使用 Windows htmlfile COM 原生 JSON.parse
+        try {
+            html := ComObject("htmlfile")
+            html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+            jsObj := html.parentWindow.JSON.parse(content)
+            len := jsObj.length
+            Loop len {
+                item := jsObj[A_Index - 1]
+                p  := String(item.prefix)
+                k  := String(item.key)
+                u  := String(item.url)
+                n  := String(item.name)
+                en := (item.enabled == true)
+
+                if (p != "" && k != "" && u != "") {
+                    configs.Push({
+                        name: n,
+                        prefix: p,
+                        key: k,
+                        url: u,
+                        enabled: en
+                    })
+                }
+            }
+            if (configs.Length > 0)
+                return configs
+        }
+
+        ; 2. 兜底回退：正则健壮容错解析器 (杜绝系统环境/COM 缺失异常)
+        return this.ParseJsonFallback(content)
+    }
+
+    ; --- 正则容错解析 ---
+    static ParseJsonFallback(content) {
+        configs := []
+        pos := 1
+        while RegExMatch(content, 's)\{([^{}]+)\}', &blockMatch, pos) {
+            block := blockMatch[1]
+            pos := blockMatch.Pos + blockMatch.Len
+
+            name := "", prefix := "", key := "", url := "", enabled := true
+            if RegExMatch(block, '"name"\s*:\s*"([^"]+)"', &m)
+                name := m[1]
+            if RegExMatch(block, '"prefix"\s*:\s*"([^"]+)"', &m)
+                prefix := StrReplace(m[1], "\\", "\")
+            if RegExMatch(block, '"key"\s*:\s*"([^"]+)"', &m)
+                key := m[1]
+            if RegExMatch(block, '"url"\s*:\s*"([^"]+)"', &m)
+                url := m[1]
+            if RegExMatch(block, '"enabled"\s*:\s*(true|false)', &m)
+                enabled := (StrLower(m[1]) == "true")
+
+            if (prefix != "" && key != "" && url != "") {
+                configs.Push({
+                    name: name,
+                    prefix: prefix,
+                    key: key,
+                    url: url,
+                    enabled: enabled
+                })
+            }
+        }
+        return configs
+    }
+
+    ; --- 批量动态注册热键 ---
+    static RegisterAll(configs) {
+        this.registeredHotkeys := []
+
+        for item in configs {
+            if (!item.enabled)
+                continue
+
+            prefix := item.prefix
+            if (StrLower(prefix) == "f2") {
+                prefix := "F2"
+            }
+
+            if (prefix != "``" && prefix != "\" && prefix != "F2") {
+                continue
+            }
+
+            ; 保留 F2 & c 专用于 Chrome 标签页/应用窗口双向转换
+            if (prefix == "F2" && StrLower(item.key) == "c") {
+                continue
+            }
+
+            hotkeyStr := prefix . " & " . item.key
+            url := item.url
+
+            try {
+                Hotkey(hotkeyStr, ((targetUrl, *) => RunChromePWA(targetUrl)).Bind(url), "On")
+                this.registeredHotkeys.Push(hotkeyStr)
+            } catch as err {
+                ; 忽略单个非法按键，保证其他应用正常注册
+            }
+        }
+    }
+}
+````
+
+---
+
+### 56. `Z-Modules\pwa-manager\PwaModeConverter.ahk`
+
+* **文件名**：`PwaModeConverter.ahk`
+* **相对路径**：`Z-Modules\pwa-manager\PwaModeConverter.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pwa-manager\PwaModeConverter.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：117 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\pwa-manager\PwaModeConverter.ahk
+; 说明: Chrome 标签页 <-> 独立应用窗口 (--app) 双向互转主流程调度器
+; ==============================================================================
+
+class PwaModeConverter {
+    static isConverting := false
+
+    ; --- 双向互转主入口 (支持 F2 + c 与悬浮图标 pwa.png 触发) ---
+    static ToggleChromeAppMode(fromFloatingIcon := false) {
+        if (this.isConverting)
+            return
+
+        this.isConverting := true
+        try {
+            if (fromFloatingIcon) {
+                RadialCluster.HideAll()
+                Sleep(30)
+            } else if GetKeyState("F2", "P") {
+                KeyWait("F2", "T0.25")
+            }
+
+            ; 1. 定位并校验目标 Chrome 窗口
+            origHwnd := PwaWindowGuard.ResolveTargetChromeHwnd(fromFloatingIcon)
+            errMsg := ""
+            if !PwaWindowGuard.ValidateChromeWindow(&origHwnd, &errMsg) {
+                SysUtils.ShowTip(errMsg, 1800)
+                return
+            }
+
+            ; 2. 判定窗口形态 (标准窗口 vs 应用窗口) 并多通道提取当前页面 URL
+            isAppWindow := false
+            url := PwaUrlExtractor.DetectModeAndGetUrl(origHwnd, &isAppWindow)
+            if !PwaWindowGuard.ValidateTargetUrl(url, &errMsg) {
+                SysUtils.ShowTip(errMsg, 2000)
+                return
+            }
+
+            safeUrl := StrReplace(Trim(url, " `t`r`n"), '"', "%22")
+
+            ; 3. 完整采集原窗口所属显示器、槽位、几何尺寸、最大化与置顶状态
+            slotState := PwaSlotTransfer.CaptureWindowSlotState(origHwnd)
+            chromeExe := PwaWindowGuard.ResolveChromeExe()
+
+            ; 4. 启动前记录现有全部 Chrome 顶层句柄用于毫秒级差集捕获
+            existingWins := PwaWindowGuard.GetAllChromeTopWindows()
+
+            if (isAppWindow) {
+                this.ConvertAppToStandard(chromeExe, safeUrl, existingWins, origHwnd, slotState)
+            } else {
+                this.ConvertStandardToApp(chromeExe, safeUrl, existingWins, origHwnd, slotState)
+            }
+        } finally {
+            this.isConverting := false
+        }
+    }
+
+    ; --- 方向 A：应用窗口 (--app) -> 反向还原为带标签栏的标准单标签窗口 ---
+    static ConvertAppToStandard(chromeExe, safeUrl, existingWins, origHwnd, slotState) {
+        try {
+            Run('"' . chromeExe . '" --new-window "' . safeUrl . '"')
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动 Chrome 标准窗口失败：" . err.Message, 2200)
+            return
+        }
+
+        newHwnd := PwaSlotTransfer.WaitAndClaimNewChromeWindow(existingWins, origHwnd, 6000)
+        if (!newHwnd) {
+            SysUtils.ShowTip("⚠️ 等待新标准窗口超时", 1800)
+            return
+        }
+
+        ; 继承原槽位并无缝剥离关闭原应用窗口
+        PwaSlotTransfer.ApplyInheritedSlotState(newHwnd, origHwnd, slotState, true)
+        if WinExist("ahk_id " . origHwnd) {
+            try WinClose("ahk_id " . origHwnd)
+        }
+
+        SetTimer(() => PwaSlotTransfer.ReassertInheritedSlotState(newHwnd, slotState), -220)
+        SysUtils.ShowTip("🌐 已还原为带标签栏的标准窗口", 1600)
+    }
+
+    ; --- 方向 B：标准窗口当前标签页 -> 剥离原标签并在原槽位转为独立应用窗口 ---
+    static ConvertStandardToApp(chromeExe, safeUrl, existingWins, origHwnd, slotState) {
+        if (WinActive("A") != origHwnd) {
+            SysUtils.BringToTop(origHwnd)
+            WinWaitActive("ahk_id " . origHwnd, , 0.6)
+            Sleep(30)
+        }
+
+        ; 剥离原标签页（多标签时仅关当前标签，单标签时原窗口自动关闭）
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(15)
+        SendEvent("{Ctrl Down}w{Ctrl Up}")
+        Sleep(45)
+
+        try {
+            Run('"' . chromeExe . '" --new-window --app="' . safeUrl . '"')
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动 Chrome 应用窗口失败：" . err.Message, 2200)
+            return
+        }
+
+        newHwnd := PwaSlotTransfer.WaitAndClaimNewChromeWindow(existingWins, origHwnd, 6000)
+        if (!newHwnd) {
+            SysUtils.ShowTip("⚠️ 等待新应用窗口超时", 1800)
+            return
+        }
+
+        ; 继承原窗口的槽位/尺寸/最大化/置顶状态
+        PwaSlotTransfer.ApplyInheritedSlotState(newHwnd, origHwnd, slotState, false)
+
+        SetTimer(() => PwaSlotTransfer.ReassertInheritedSlotState(newHwnd, slotState), -220)
+        SysUtils.ShowTip("📱 已转换为独立应用窗口", 1600)
+    }
+}
+````
+
+---
+
+### 57. `Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
+
+* **文件名**：`PwaSlotTransfer.ahk`
+* **相对路径**：`Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：189 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\pwa-manager\PwaSlotTransfer.ahk
+; 说明: 原窗口槽位/显示器/置顶状态快照、新建窗口差集抢占与状态继承/延迟复检
+; ==============================================================================
+
+class PwaSlotTransfer {
+    ; --- 采集原窗口完整槽位与布局快照 ---
+    static CaptureWindowSlotState(hwnd) {
+        minMax := 0
+        wx := 0, wy := 0, ww := 0, wh := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+
+        mon := 1
+        slotIdx := 0
+        try mon := WindowTileManager.GetWindowMonitor(hwnd)
+        try slotIdx := WindowTileManager.GetWindowSlotIndex(hwnd, mon)
+
+        wasPinned := WindowTileManager.pinnedWindows.Has(hwnd)
+        pinSnapshot := ""
+        if (wasPinned) {
+            p := WindowTileManager.pinnedWindows[hwnd]
+            pinSnapshot := {
+                mon: p.mon,
+                slotIdx: p.slotIdx,
+                slot: p.slot,
+                w: p.HasOwnProp("w") ? p.w : ww,
+                h: p.HasOwnProp("h") ? p.h : wh
+            }
+        }
+
+        return {
+            minMax: minMax,
+            x: wx,
+            y: wy,
+            w: ww,
+            h: wh,
+            mon: mon,
+            slotIdx: slotIdx,
+            wasPinned: wasPinned,
+            pin: pinSnapshot
+        }
+    }
+
+    ; --- 高频轮询锁定刚创建的新 Chrome 窗口并第一时间阻止 WindowTileManager 自动分屏改槽 ---
+    static WaitAndClaimNewChromeWindow(existingWins, origHwnd, timeoutMs := 6000) {
+        newHwnd := 0
+        startTime := A_TickCount
+
+        while (A_TickCount - startTime < timeoutMs) {
+            curWins := PwaWindowGuard.GetAllChromeTopWindows()
+            for hwnd, _ in curWins {
+                if (!existingWins.Has(hwnd) && hwnd != origHwnd) {
+                    WindowTileManager.SuppressAutoTile(hwnd, 3000)
+
+                    if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+                        continue
+
+                    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+                    if (owner != 0)
+                        continue
+
+                    w := 0, h := 0
+                    try WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+                    if (w > 120 && h > 120) {
+                        newHwnd := hwnd
+                        break 2
+                    }
+                }
+            }
+            Sleep(15)
+        }
+        return newHwnd
+    }
+
+    ; --- 复用逻辑：在原窗口所属显示器工作区最大化目标窗口 (附带 SW_MAXIMIZE 兜底) ---
+    static MaximizeOnStateMonitor(hwnd, state, forceRestore := false) {
+        curMinMax := 0
+        try curMinMax := WinGetMinMax("ahk_id " . hwnd)
+        wrongMon := (curMinMax == 1 && state.mon > 0 && WindowTileManager.GetWindowMonitor(hwnd) != state.mon)
+
+        if (curMinMax == -1 || wrongMon || (forceRestore && curMinMax != 0)) {
+            try WinRestore("ahk_id " . hwnd)
+            Sleep(20)
+            curMinMax := 0
+        }
+
+        if (curMinMax != 1) {
+            mwL := state.x, mwT := state.y, mwR := state.x + state.w, mwB := state.y + state.h
+            if (state.mon > 0)
+                try MonitorGetWorkArea(state.mon, &mwL, &mwT, &mwR, &mwB)
+            try WinMove(mwL, mwT, mwR - mwL, mwB - mwT, "ahk_id " . hwnd)
+            Sleep(20)
+        }
+
+        try WinMaximize("ahk_id " . hwnd)
+        if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) != 1)
+            DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+    }
+
+    ; --- 将新窗口精准定位至原窗口继承的显示器、槽位、最大化或置顶状态 ---
+    static ApplyInheritedSlotState(newHwnd, origHwnd, state, isClosingOrig := false) {
+        if (!newHwnd || !WinExist("ahk_id " . newHwnd))
+            return
+
+        WindowTileManager.SuppressAutoTile(newHwnd, 3000)
+
+        if (state.wasPinned && IsObject(state.pin)) {
+            if (WindowTileManager.pinnedWindows.Has(origHwnd)) {
+                WindowTileManager.pinnedWindows.Delete(origHwnd)
+                if WinExist("ahk_id " . origHwnd) {
+                    try WinSetAlwaysOnTop(0, "ahk_id " . origHwnd)
+                }
+            }
+
+            if (WinGetMinMax("ahk_id " . newHwnd) != 0)
+                try WinRestore("ahk_id " . newHwnd)
+
+            try WinMove(state.x, state.y, state.w, state.h, "ahk_id " . newHwnd)
+            try WinSetAlwaysOnTop(1, "ahk_id " . newHwnd)
+
+            actW := 0, actH := 0
+            try WinGetPos(,, &actW, &actH, "ahk_id " . newHwnd)
+
+            WindowTileManager.pinnedWindows[newHwnd] := {
+                mon: state.pin.mon,
+                slotIdx: state.pin.slotIdx,
+                slot: state.pin.slot,
+                time: A_TickCount,
+                w: (actW > 0 ? actW : state.w),
+                h: (actH > 0 ? actH : state.h),
+                graceTime: A_TickCount + 1500
+            }
+
+            if (!isClosingOrig && origHwnd && WinExist("ahk_id " . origHwnd)) {
+                try WindowTileManager.EvacuateSlot(state.pin.mon, state.pin.slotIdx, newHwnd)
+            }
+        } else if (state.minMax == 1) {
+            this.MaximizeOnStateMonitor(newHwnd, state)
+        } else {
+            if (WinGetMinMax("ahk_id " . newHwnd) != 0)
+                try WinRestore("ahk_id " . newHwnd)
+
+            try WinMove(state.x, state.y, state.w, state.h, "ahk_id " . newHwnd)
+        }
+
+        if (state.mon > 0 && state.slotIdx > 0) {
+            WindowTileManager.slotLastActiveTime[state.mon . "_" . state.slotIdx] := A_TickCount
+        }
+
+        SysUtils.BringToTop(newHwnd)
+    }
+
+    ; --- 延迟复检：防止 Chrome 首帧自绘时回写上次默认窗口坐标覆盖继承槽位 ---
+    static ReassertInheritedSlotState(newHwnd, state) {
+        if (!newHwnd || !WinExist("ahk_id " . newHwnd))
+            return
+
+        if (state.minMax == 1) {
+            curMinMax := 0
+            try curMinMax := WinGetMinMax("ahk_id " . newHwnd)
+            wrongMon := (curMinMax == 1 && state.mon > 0 && WindowTileManager.GetWindowMonitor(newHwnd) != state.mon)
+            if (curMinMax != 1 || wrongMon) {
+                this.MaximizeOnStateMonitor(newHwnd, state)
+            }
+        } else {
+            cx := 0, cy := 0, cw := 0, ch := 0
+            try WinGetPos(&cx, &cy, &cw, &ch, "ahk_id " . newHwnd)
+            if (Abs(cx - state.x) > 8 || Abs(cy - state.y) > 8 || Abs(cw - state.w) > 8 || Abs(ch - state.h) > 8) {
+                if (WinGetMinMax("ahk_id " . newHwnd) != 0)
+                    try WinRestore("ahk_id " . newHwnd)
+                try WinMove(state.x, state.y, state.w, state.h, "ahk_id " . newHwnd)
+            }
+
+            if (state.wasPinned && WindowTileManager.pinnedWindows.Has(newHwnd)) {
+                actW := 0, actH := 0
+                try WinGetPos(,, &actW, &actH, "ahk_id " . newHwnd)
+                pData := WindowTileManager.pinnedWindows[newHwnd]
+                if (actW > 0 && actH > 0) {
+                    pData.w := actW
+                    pData.h := actH
+                }
+                pData.graceTime := A_TickCount + 1000
+            }
+        }
+        SysUtils.BringToTop(newHwnd)
+    }
+}
+````
+
+---
+
+### 58. `Z-Modules\pwa-manager\PwaUiaHelper.ahk`
+
+* **文件名**：`PwaUiaHelper.ahk`
+* **相对路径**：`Z-Modules\pwa-manager\PwaUiaHelper.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pwa-manager\PwaUiaHelper.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：140 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\pwa-manager\PwaUiaHelper.ahk
+; 说明: Chromium 渲染子窗口探测、无障碍树唤醒与 Windows UIA 底层 COM 辅助工具
+; ==============================================================================
+
+class PwaUiaHelper {
+    static UIA_CLSID := "{ff48dba4-60ef-4201-aa87-54103eef594e}"
+    static UIA_IID   := "{30cbe57d-d9d0-452a-ab13-7ac5ac4825ee}"
+
+    ; --- 创建 IUIAutomation COM 实例 ---
+    static CreateUia() {
+        return ComObject(this.UIA_CLSID, this.UIA_IID)
+    }
+
+    ; --- 构造 VT_I4 整型属性检索条件 ---
+    static CreateIntCondition(uia, propId, intVal) {
+        varType := Buffer(24, 0)
+        NumPut("UShort", 3, varType, 0)     ; VT_I4
+        NumPut("Int", intVal, varType, 8)
+        pCond := 0
+        ComCall(23, uia, "Int", propId, "Ptr", varType, "Ptr*", &pCond)
+        return pCond
+    }
+
+    ; --- 查找所有 Chrome_RenderWidgetHostHWND 渲染子窗口 ---
+    static GetChromeRenderHwnds(hwnd) {
+        list := []
+        child := 0
+        Loop 8 {
+            child := DllCall("User32\FindWindowExW", "Ptr", hwnd, "Ptr", child, "Str", "Chrome_RenderWidgetHostHWND", "Ptr", 0, "Ptr")
+            if (!child)
+                break
+            list.Push(child)
+        }
+        return list
+    }
+
+    ; --- 发送非阻塞 WM_GETOBJECT 唤醒 Chromium 渲染器网页无障碍树 (kWebContents) ---
+    static WakeChromiumAccessibility(hwnd, renderHwnds) {
+        ; WM_GETOBJECT = 0x003D, SMTO_ABORTIFHUNG = 0x0002
+        ; lParam = 1 (Chromium MSAA 唤醒信号), -4 (OBJID_CLIENT), -25 (UiaRootObjectId)
+        res := 0
+        for rh in renderHwnds {
+            try DllCall("User32\SendMessageTimeoutW", "Ptr", rh, "UInt", 0x003D, "UPtr", 0, "Ptr", 1, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+            try DllCall("User32\SendMessageTimeoutW", "Ptr", rh, "UInt", 0x003D, "UPtr", 0, "Ptr", -4, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+            try DllCall("User32\SendMessageTimeoutW", "Ptr", rh, "UInt", 0x003D, "UPtr", 0, "Ptr", -25, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+        }
+        try DllCall("User32\SendMessageTimeoutW", "Ptr", hwnd, "UInt", 0x003D, "UPtr", 0, "Ptr", 1, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+        try DllCall("User32\SendMessageTimeoutW", "Ptr", hwnd, "UInt", 0x003D, "UPtr", 0, "Ptr", -4, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+    }
+
+    ; --- 校验 UIA 控件是否在屏幕上真实可见且非零尺寸 ---
+    static IsUiaElementVisibleOnScreen(pElem) {
+        if (!pElem)
+            return false
+
+        ; 1. 检查 UIA_IsOffscreenPropertyId (30022)
+        outVar := Buffer(24, 0)
+        if (ComCall(10, pElem, "Int", 30022, "Ptr", outVar) == 0) {
+            isOffscreen := false
+            if (NumGet(outVar, 0, "UShort") == 11) { ; VT_BOOL
+                isOffscreen := (NumGet(outVar, 8, "Short") != 0)
+            }
+            DllCall("OleAut32\VariantClear", "Ptr", outVar)
+            if (isOffscreen)
+                return false
+        }
+
+        ; 2. 检查 BoundingRectangle 宽高必须 > 5px (过滤折叠/零尺寸占位控件)
+        rectBuf := Buffer(16, 0)
+        if (ComCall(43, pElem, "Ptr", rectBuf) == 0) {
+            rL := NumGet(rectBuf, 0, "Int")
+            rT := NumGet(rectBuf, 4, "Int")
+            rR := NumGet(rectBuf, 8, "Int")
+            rB := NumGet(rectBuf, 12, "Int")
+            if ((rR - rL) > 5 && (rB - rT) > 5)
+                return true
+        }
+        return false
+    }
+
+    ; --- 按 UIA ClassName 查找首个后代节点 ---
+    static FindUiaElementByClassName(uia, pRoot, clsName) {
+        bstr := DllCall("OleAut32\SysAllocString", "WStr", clsName, "Ptr")
+        if !bstr
+            return 0
+
+        pFound := 0
+        try {
+            varCls := Buffer(24, 0)
+            NumPut("UShort", 8, varCls, 0) ; VT_BSTR
+            NumPut("Ptr", bstr, varCls, 8)
+
+            pCond := 0
+            ComCall(23, uia, "Int", 30012, "Ptr", varCls, "Ptr*", &pCond) ; UIA_ClassNamePropertyId
+            if (pCond) {
+                try {
+                    ComCall(5, pRoot, "Int", 4, "Ptr", pCond, "Ptr*", &pFound) ; FindFirst(Descendants)
+                } finally {
+                    ObjRelease(pCond)
+                }
+            }
+        } finally {
+            DllCall("OleAut32\SysFreeString", "Ptr", bstr)
+        }
+        return pFound
+    }
+
+    ; --- 安全读取 UIA 字符串属性并释放 VARIANT ---
+    static ReadUiaStringProp(pElem, propId) {
+        val := ""
+        outVar := Buffer(24, 0)
+        if (ComCall(10, pElem, "Int", propId, "Ptr", outVar) == 0) {
+            try {
+                if (NumGet(outVar, 0, "UShort") == 8) { ; VT_BSTR
+                    bstr := NumGet(outVar, 8, "Ptr")
+                    if (bstr) {
+                        val := StrGet(bstr, "UTF-16")
+                    }
+                }
+            } finally {
+                DllCall("OleAut32\VariantClear", "Ptr", outVar)
+            }
+        }
+        return val
+    }
+
+    ; --- 依次尝试 UIA Value / LegacyIAccessibleValue 提取合法协议 URL ---
+    static ExtractUrlFromUiaElement(pElem) {
+        if !pElem
+            return ""
+        for propId in [30045, 30093] {
+            val := Trim(this.ReadUiaStringProp(pElem, propId), " `t`r`n")
+            if (val != "" && RegExMatch(val, "i)^[a-zA-Z][a-zA-Z0-9+\-.]*:"))
+                return val
+        }
+        return ""
+    }
+}
+````
+
+---
+
+### 59. `Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
+
+* **文件名**：`PwaUrlExtractor.ahk`
+* **相对路径**：`Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：451 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\pwa-manager\PwaUrlExtractor.ahk
+; 说明: 窗口形态精准识别 (标准 vs --app) 与三级 URL 提取引擎
+;       通道 1: UIA Document 节点扫描 (30045 + 30093)
+;       通道 2: MSAA IAccessible accValue(0)
+;       通道 3: 标准窗口地址栏无痕复制 / PWA 应用菜单「复制网址」兜底
+; ==============================================================================
+
+class PwaUrlExtractor {
+    ; --- 判定窗口形态并多通道提取当前页面 URL ---
+    static DetectModeAndGetUrl(hwnd, &isAppWindow) {
+        hasVisibleBrowserChrome := false
+        hasWebAppToolbar := false
+        omniboxUrl := ""
+
+        ; 1. 先检查顶层框架控件 (严格校验可见性与非零尺寸，防止隐藏节点误判)
+        this.InspectBrowserFrameUia(hwnd, &hasVisibleBrowserChrome, &hasWebAppToolbar, &omniboxUrl)
+
+        title := ""
+        try title := Trim(WinGetTitle("ahk_id " . hwnd))
+        hasChromeTitleSuffix := RegExMatch(title, "i)\s-\sGoogle Chrome$") ? true : false
+
+        if (hasVisibleBrowserChrome) {
+            isAppWindow := false
+        } else if (hasWebAppToolbar) {
+            isAppWindow := true
+        } else {
+            isAppWindow := !hasChromeTitleSuffix
+        }
+
+        ; 2. 查找渲染子窗口并立即主动唤醒 Chromium 网页无障碍树
+        renderHwnds := PwaUiaHelper.GetChromeRenderHwnds(hwnd)
+        PwaUiaHelper.WakeChromiumAccessibility(hwnd, renderHwnds)
+
+        ; 3. 通道 1 & 2：轮询 UIA 全量 Document 节点与 MSAA accValue(0)
+        ;    首次唤醒 Chromium AXTree 为异步过程，最多给 ~950ms 缓冲（通常 1~2 轮即命中）
+        bestSpecialUrl := ""
+        maxLoops := isAppWindow ? 12 : 4
+        Loop maxLoops {
+            docUrl := this.ReadDocumentUrlViaUia(hwnd, renderHwnds)
+            if (docUrl != "") {
+                if RegExMatch(docUrl, "i)^https?://")
+                    return docUrl
+                if (bestSpecialUrl == "")
+                    bestSpecialUrl := docUrl
+            }
+
+            msaaUrl := this.ReadUrlViaMsaa(hwnd, renderHwnds)
+            if (msaaUrl != "") {
+                if RegExMatch(msaaUrl, "i)^https?://")
+                    return msaaUrl
+                if (bestSpecialUrl == "")
+                    bestSpecialUrl := msaaUrl
+            }
+
+            if (A_Index == 2 || A_Index == 5) {
+                PwaUiaHelper.WakeChromiumAccessibility(hwnd, renderHwnds)
+            }
+            if (A_Index < maxLoops)
+                Sleep(80)
+        }
+
+        if (bestSpecialUrl != "")
+            return bestSpecialUrl
+
+        ; 4. 通道 3：按窗口形态走专属兜底
+        if (!isAppWindow) {
+            if (omniboxUrl != "" && RegExMatch(omniboxUrl, "i)^[a-zA-Z][a-zA-Z0-9+\-.]*:")) {
+                return Trim(omniboxUrl, " `t`r`n")
+            }
+            return this.ReadUrlViaAddressBarFallback(hwnd)
+        } else {
+            return this.ReadPwaUrlViaAppMenuFallback(hwnd)
+        }
+    }
+
+    ; --- 探测 Chrome 顶层框架：区分标准窗口控件与 PWA 应用工具栏 ---
+    static InspectBrowserFrameUia(hwnd, &hasVisibleBrowserChrome, &hasWebAppToolbar, &omniboxUrl) {
+        hasVisibleBrowserChrome := false
+        hasWebAppToolbar := false
+        omniboxUrl := ""
+
+        try {
+            uia := PwaUiaHelper.CreateUia()
+            if !uia
+                return
+
+            pRoot := 0
+            ComCall(6, uia, "Ptr", hwnd, "Ptr*", &pRoot)
+            if !pRoot
+                return
+
+            try {
+                ; 1. 检查可见的地址栏 (OmniboxViewViews)
+                pOmni := PwaUiaHelper.FindUiaElementByClassName(uia, pRoot, "OmniboxViewViews")
+                if (pOmni) {
+                    try {
+                        if PwaUiaHelper.IsUiaElementVisibleOnScreen(pOmni) {
+                            hasVisibleBrowserChrome := true
+                            omniboxUrl := PwaUiaHelper.ReadUiaStringProp(pOmni, 30045)
+                            if (omniboxUrl == "")
+                                omniboxUrl := PwaUiaHelper.ReadUiaStringProp(pOmni, 30093)
+                        }
+                    } finally {
+                        ObjRelease(pOmni)
+                    }
+                }
+
+                ; 2. 检查可见的标签栏 (TabStrip)
+                if (!hasVisibleBrowserChrome) {
+                    pTabStrip := PwaUiaHelper.FindUiaElementByClassName(uia, pRoot, "TabStrip")
+                    if (pTabStrip) {
+                        try {
+                            if PwaUiaHelper.IsUiaElementVisibleOnScreen(pTabStrip) {
+                                hasVisibleBrowserChrome := true
+                            }
+                        } finally {
+                            ObjRelease(pTabStrip)
+                        }
+                    }
+                }
+
+                ; 3. 检查 PWA / --app 专属工具栏或应用菜单按钮
+                if (!hasVisibleBrowserChrome) {
+                    for appCls in ["WebAppFrameToolbarView", "WebAppMenuButton"] {
+                        pAppCtrl := PwaUiaHelper.FindUiaElementByClassName(uia, pRoot, appCls)
+                        if (pAppCtrl) {
+                            try {
+                                if PwaUiaHelper.IsUiaElementVisibleOnScreen(pAppCtrl) {
+                                    hasWebAppToolbar := true
+                                    break
+                                }
+                            } finally {
+                                ObjRelease(pAppCtrl)
+                            }
+                        }
+                    }
+                }
+            } finally {
+                ObjRelease(pRoot)
+            }
+        }
+    }
+
+    ; --- 通道 1：通过 UIA 遍历渲染子窗口及顶层窗口的所有 Document 节点提取 URL ---
+    static ReadDocumentUrlViaUia(hwnd, renderHwnds) {
+        bestSpecial := ""
+        try {
+            uia := PwaUiaHelper.CreateUia()
+            if !uia
+                return ""
+
+            ; UIA_ControlTypePropertyId (30003) == UIA_DocumentControlTypeId (50030)
+            pCondDoc := PwaUiaHelper.CreateIntCondition(uia, 30003, 50030)
+            if !pCondDoc
+                return ""
+
+            try {
+                targets := []
+                for rh in renderHwnds
+                    targets.Push(rh)
+                targets.Push(hwnd)
+
+                for target in targets {
+                    pRoot := 0
+                    try ComCall(6, uia, "Ptr", target, "Ptr*", &pRoot)
+                    if !pRoot
+                        continue
+
+                    try {
+                        rootUrl := PwaUiaHelper.ExtractUrlFromUiaElement(pRoot)
+                        if (rootUrl != "") {
+                            if RegExMatch(rootUrl, "i)^https?://")
+                                return rootUrl
+                            if (bestSpecial == "")
+                                bestSpecial := rootUrl
+                        }
+
+                        ; 使用 TreeScope_Subtree (7) + FindAll 扫描所有 Document 节点，避免命中空白 iframe
+                        pArr := 0
+                        try ComCall(6, pRoot, "Int", 7, "Ptr", pCondDoc, "Ptr*", &pArr)
+                        if (pArr) {
+                            try {
+                                arrLen := 0
+                                ComCall(3, pArr, "Int*", &arrLen)
+                                Loop Min(arrLen, 16) {
+                                    pDoc := 0
+                                    ComCall(4, pArr, "Int", A_Index - 1, "Ptr*", &pDoc)
+                                    if !pDoc
+                                        continue
+                                    try {
+                                        u := PwaUiaHelper.ExtractUrlFromUiaElement(pDoc)
+                                        if (u != "") {
+                                            if RegExMatch(u, "i)^https?://")
+                                                return u
+                                            if (bestSpecial == "" && !RegExMatch(u, "i)^about:blank$"))
+                                                bestSpecial := u
+                                        }
+                                    } finally {
+                                        ObjRelease(pDoc)
+                                    }
+                                }
+                            } finally {
+                                ObjRelease(pArr)
+                            }
+                        }
+                    } finally {
+                        ObjRelease(pRoot)
+                    }
+                }
+            } finally {
+                ObjRelease(pCondDoc)
+            }
+        }
+        return bestSpecial
+    }
+
+    ; --- 通道 2：通过 MSAA IAccessible 直读 Chrome_RenderWidgetHostHWND 根文档 URL ---
+    static ReadUrlViaMsaa(hwnd, renderHwnds) {
+        bestSpecial := ""
+        try {
+            iidAcc := Buffer(16)
+            DllCall("ole32\CLSIDFromString", "Str", "{618736E0-3C3D-11CF-810C-00AA00389B71}", "Ptr", iidAcc)
+
+            targets := []
+            for rh in renderHwnds
+                targets.Push(rh)
+            targets.Push(hwnd)
+
+            for target in targets {
+                pAcc := 0
+                if (DllCall("oleacc\AccessibleObjectFromWindow", "Ptr", target, "UInt", 0xFFFFFFFC, "Ptr", iidAcc, "Ptr*", &pAcc) == 0 && pAcc) {
+                    try {
+                        acc := ComValue(9, pAcc)
+                        try _ := acc.accName(0)
+                        val := ""
+                        try val := Trim(String(acc.accValue(0)), " `t`r`n")
+                        if (val != "" && RegExMatch(val, "i)^[a-zA-Z][a-zA-Z0-9+\-.]*:")) {
+                            if RegExMatch(val, "i)^https?://")
+                                return val
+                            if (bestSpecial == "" && !RegExMatch(val, "i)^about:blank$"))
+                                bestSpecial := val
+                        }
+                    }
+                }
+            }
+        }
+        return bestSpecial
+    }
+
+    ; --- 通道 3（PWA 专属兜底）：通过 UIA 触发右上角应用菜单中的「复制网址 / Copy URL」 ---
+    static ReadPwaUrlViaAppMenuFallback(hwnd) {
+        url := ""
+
+        try {
+            uia := PwaUiaHelper.CreateUia()
+            if !uia
+                return ""
+
+            pRoot := 0
+            ComCall(6, uia, "Ptr", hwnd, "Ptr*", &pRoot)
+            if !pRoot
+                return ""
+
+            pMenuBtn := 0
+            try {
+                for btnCls in ["WebAppMenuButton", "BrowserAppMenuButton", "AppMenuButton"] {
+                    pCand := PwaUiaHelper.FindUiaElementByClassName(uia, pRoot, btnCls)
+                    if (pCand) {
+                        if PwaUiaHelper.IsUiaElementVisibleOnScreen(pCand) {
+                            pMenuBtn := pCand
+                            break
+                        }
+                        ObjRelease(pCand)
+                    }
+                }
+            } finally {
+                ObjRelease(pRoot)
+            }
+
+            if !pMenuBtn
+                return ""
+
+            ClipboardWatcher.SuppressAutoImage(1200)
+            oldClip := SysUtils.SafeGetClipboardAll()
+
+            menuOpened := false
+            try {
+                if (WinActive("A") != hwnd) {
+                    SysUtils.BringToTop(hwnd)
+                    WinWaitActive("ahk_id " . hwnd, , 0.6)
+                    Sleep(30)
+                }
+
+                SysUtils.SafeSetClipboard("")
+
+                ; 优先通过 InvokePattern (10000) 打开应用菜单
+                pInvoke := 0
+                try ComCall(16, pMenuBtn, "Int", 10000, "Ptr*", &pInvoke)
+                if (pInvoke) {
+                    try {
+                        if (ComCall(3, pInvoke) == 0)
+                            menuOpened := true
+                    } finally {
+                        ObjRelease(pInvoke)
+                    }
+                }
+
+                ; 回退：使用 ExpandCollapsePattern (10005)
+                if (!menuOpened) {
+                    pExpand := 0
+                    try ComCall(16, pMenuBtn, "Int", 10005, "Ptr*", &pExpand)
+                    if (pExpand) {
+                        try {
+                            if (ComCall(3, pExpand) == 0)
+                                menuOpened := true
+                        } finally {
+                            ObjRelease(pExpand)
+                        }
+                    }
+                }
+
+                if (menuOpened) {
+                    Sleep(140)
+                    clicked := false
+                    Loop 5 {
+                        if this.ClickChromeMenuCopyUrlItem(uia) {
+                            clicked := true
+                            break
+                        }
+                        Sleep(70)
+                    }
+
+                    if (clicked) {
+                        if ClipWait(0.5, 1) {
+                            url := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+                        }
+                    } else {
+                        SendEvent("{Esc}")
+                        Sleep(30)
+                    }
+                }
+            } finally {
+                ObjRelease(pMenuBtn)
+                SysUtils.SafeSetClipboard(oldClip)
+            }
+        }
+        return url
+    }
+
+    ; --- 在当前可见的 Chrome 弹出菜单中定位并触发「复制网址 / Copy URL」 ---
+    static ClickChromeMenuCopyUrlItem(uia) {
+        ; UIA_ControlTypePropertyId (30003) == UIA_MenuItemControlTypeId (50011)
+        pCondItem := PwaUiaHelper.CreateIntCondition(uia, 30003, 50011)
+        if !pCondItem
+            return false
+
+        try {
+            for winHwnd in WinGetList("ahk_exe chrome.exe") {
+                if !WinExist("ahk_id " . winHwnd)
+                    continue
+                if !DllCall("User32\IsWindowVisible", "Ptr", winHwnd)
+                    continue
+
+                cls := ""
+                try cls := WinGetClass("ahk_id " . winHwnd)
+                if !InStr(cls, "Chrome_WidgetWin_")
+                    continue
+
+                pWinRoot := 0
+                try ComCall(6, uia, "Ptr", winHwnd, "Ptr*", &pWinRoot)
+                if !pWinRoot
+                    continue
+
+                try {
+                    pArr := 0
+                    try ComCall(6, pWinRoot, "Int", 4, "Ptr", pCondItem, "Ptr*", &pArr)
+                    if !pArr
+                        continue
+
+                    try {
+                        arrLen := 0
+                        ComCall(3, pArr, "Int*", &arrLen)
+                        Loop arrLen {
+                            pItem := 0
+                            ComCall(4, pArr, "Int", A_Index - 1, "Ptr*", &pItem)
+                            if !pItem
+                                continue
+                            try {
+                                itemName := Trim(PwaUiaHelper.ReadUiaStringProp(pItem, 30005))
+                                if RegExMatch(itemName, "i)^(复制网址|复制链接|Copy URL)(\s|$|\()|复制网址|Copy URL") {
+                                    pInvoke := 0
+                                    try ComCall(16, pItem, "Int", 10000, "Ptr*", &pInvoke)
+                                    if (pInvoke) {
+                                        try {
+                                            ComCall(3, pInvoke)
+                                            return true
+                                        } finally {
+                                            ObjRelease(pInvoke)
+                                        }
+                                    }
+                                }
+                            } finally {
+                                ObjRelease(pItem)
+                            }
+                        }
+                    } finally {
+                        ObjRelease(pArr)
+                    }
+                } finally {
+                    ObjRelease(pWinRoot)
+                }
+            }
+        } finally {
+            ObjRelease(pCondItem)
+        }
+        return false
+    }
+
+    ; --- 标准窗口地址栏无痕兜底读 URL (临时屏蔽 ClipboardWatcher，读完恢复原剪贴板) ---
+    static ReadUrlViaAddressBarFallback(hwnd) {
+        url := ""
+
+        ClipboardWatcher.SuppressAutoImage(750)
+        oldClip := SysUtils.SafeGetClipboardAll()
+        try {
+            if (WinActive("A") != hwnd) {
+                SysUtils.BringToTop(hwnd)
+                WinWaitActive("ahk_id " . hwnd, , 0.6)
+                Sleep(30)
+            }
+
+            SysUtils.SafeSetClipboard("")
+            SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+            Sleep(20)
+            SendEvent("{Ctrl Down}l{Ctrl Up}")
+            Sleep(65)
+            SendEvent("{Ctrl Down}c{Ctrl Up}")
+
+            if ClipWait(0.35, 1) {
+                url := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+            }
+            SendEvent("{Esc}")
+            Sleep(20)
+        } finally {
+            SysUtils.SafeSetClipboard(oldClip)
+        }
+        return url
+    }
+}
+````
+
+---
+
+### 60. `Z-Modules\pwa-manager\PwaWindowGuard.ahk`
+
+* **文件名**：`PwaWindowGuard.ahk`
+* **相对路径**：`Z-Modules\pwa-manager\PwaWindowGuard.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pwa-manager\PwaWindowGuard.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：196 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\pwa-manager\PwaWindowGuard.ahk
+; 说明: Chrome 路径解析、目标顶层窗口定位、窗口合法性拦截与目标 URL 协议校验
+; ==============================================================================
+
+class PwaWindowGuard {
+    ; --- 解析 Chrome 可执行文件路径 ---
+    static ResolveChromeExe() {
+        global PATH_Chrome
+        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+            return PATH_Chrome
+
+        defaultChrome := "C:\Program Files\Google\Chrome\Application\chrome.exe"
+        if FileExist(defaultChrome)
+            return defaultChrome
+
+        return "chrome.exe"
+    }
+
+    ; --- 穿透子控件获取顶层根窗口句柄 ---
+    static GetRootHwnd(hwnd) {
+        rootHwnd := DllCall("User32\GetAncestor", "Ptr", hwnd, "UInt", 2, "Ptr")
+        return (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : hwnd
+    }
+
+    ; --- 解析目标 Chrome 窗口 (快捷键取前台；悬浮图标支持前台 -> 最近焦点 -> 鼠标下方) ---
+    static ResolveTargetChromeHwnd(fromFloatingIcon := false) {
+        global g_LastActiveTargetWin
+
+        actHwnd := WinActive("A")
+        if (!fromFloatingIcon) {
+            return actHwnd
+        }
+
+        if this.IsChromeTopWindow(actHwnd)
+            return actHwnd
+
+        if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin && this.IsChromeTopWindow(g_LastActiveTargetWin))
+            return g_LastActiveTargetWin
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        hoverHwnd := GetTargetWindowUnderMouse(mX, mY)
+        if this.IsChromeTopWindow(hoverHwnd)
+            return hoverHwnd
+
+        return actHwnd
+    }
+
+    static IsChromeTopWindow(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        hwnd := this.GetRootHwnd(hwnd)
+        try {
+            if (StrLower(WinGetProcessName("ahk_id " . hwnd)) != "chrome.exe")
+                return false
+            return (WinGetClass("ahk_id " . hwnd) == "Chrome_WidgetWin_1")
+        }
+        return false
+    }
+
+    ; --- 严格校验窗口合法性并拦截特殊 Chrome 窗口 ---
+    static ValidateChromeWindow(&hwnd, &errMsg) {
+        errMsg := ""
+        if (!hwnd || !WinExist("ahk_id " . hwnd)) {
+            errMsg := "⚠️ 未检测到可转换的窗口"
+            return false
+        }
+
+        hwnd := this.GetRootHwnd(hwnd)
+
+        proc := ""
+        cls  := ""
+        try {
+            proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+            cls  := WinGetClass("ahk_id " . hwnd)
+        } catch {
+            errMsg := "⚠️ 读取窗口信息失败"
+            return false
+        }
+
+        if (proc != "chrome.exe") {
+            errMsg := "⚠️ 当前窗口不是 Chrome 浏览器"
+            return false
+        }
+
+        if (cls != "Chrome_WidgetWin_1") {
+            errMsg := "🚫 已拦截：非 Chrome 主窗口"
+            return false
+        }
+
+        ; 拦截子弹窗、扩展浮窗与工具条窗口
+        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+        if (owner != 0) {
+            errMsg := "🚫 已拦截：子弹窗/扩展浮窗不支持转换"
+            return false
+        }
+
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000)) {
+            errMsg := "🚫 已拦截：工具浮窗不支持转换"
+            return false
+        }
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        if (minMax == -1) {
+            errMsg := "⚠️ 窗口已最小化，请先恢复后再转换"
+            return false
+        }
+
+        ww := 0, wh := 0
+        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+        if (ww < 200 || wh < 150) {
+            errMsg := "🚫 已拦截：微型浮窗不支持转换"
+            return false
+        }
+
+        title := ""
+        try title := Trim(WinGetTitle("ahk_id " . hwnd))
+        if (title == "") {
+            errMsg := "🚫 已拦截：无效空白窗口"
+            return false
+        }
+
+        ; 拦截开发者工具 (DevTools)
+        if RegExMatch(title, "i)^(DevTools|开发者工具)(\s|-|$)") {
+            errMsg := "🚫 已拦截：开发者工具窗口不支持转换"
+            return false
+        }
+
+        ; 拦截画中画 (Picture-in-Picture)
+        if RegExMatch(title, "i)^(Picture in picture|Picture-in-Picture|画中画)(\s|$)") {
+            errMsg := "🚫 已拦截：画中画窗口不支持转换"
+            return false
+        }
+
+        ; 拦截无痕模式与访客模式窗口
+        if RegExMatch(title, "i)(Incognito|无痕|\(Guest\)|（访客）|\s-\sGuest$|\s-\s访客$)") {
+            errMsg := "🚫 已拦截：无痕/访客窗口不支持转换"
+            return false
+        }
+
+        return true
+    }
+
+    ; --- 校验目标 URL，拦截浏览器内置页面与非法协议 ---
+    static ValidateTargetUrl(url, &errMsg) {
+        errMsg := ""
+        cleanUrl := Trim(url, " `t`r`n")
+        if (cleanUrl == "") {
+            errMsg := "🚫 已拦截：当前为空白页或无法读取网页地址"
+            return false
+        }
+
+        if RegExMatch(cleanUrl, "i)^(chrome|chrome-extension|chrome-search|chrome-untrusted|devtools|edge|about|view-source|javascript|data|blob):") {
+            errMsg := "🚫 已拦截：浏览器内置/特殊页面不支持转换"
+            return false
+        }
+
+        if RegExMatch(cleanUrl, "i)^file://") {
+            errMsg := "🚫 已拦截：本地文件页面不支持转换"
+            return false
+        }
+
+        if !RegExMatch(cleanUrl, "i)^https?://") {
+            errMsg := "🚫 已拦截：仅支持普通网页 (http/https) 转换"
+            return false
+        }
+
+        return true
+    }
+
+    ; --- 采集当前全部 Chrome 顶层主窗口句柄 ---
+    static GetAllChromeTopWindows() {
+        winMap := Map()
+        try {
+            for hwnd in WinGetList("ahk_class Chrome_WidgetWin_1") {
+                if !WinExist("ahk_id " . hwnd)
+                    continue
+                proc := ""
+                try proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+                if (proc == "chrome.exe") {
+                    winMap[hwnd] := true
+                }
+            }
+        }
+        return winMap
+    }
+}
+````
+
+---
+
+### 61. `Z-Modules\sitesearch\SsAiUpload.ahk`
 
 * **文件名**：`SsAiUpload.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsAiUpload.ahk`
@@ -6277,7 +6393,7 @@ TriggerOpenAIUploadNewWindow(customText := "", autoSend := false) {
 
 ---
 
-### 56. `Z-Modules\sitesearch\SsDesktopTools.ahk`
+### 62. `Z-Modules\sitesearch\SsDesktopTools.ahk`
 
 * **文件名**：`SsDesktopTools.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsDesktopTools.ahk`
@@ -6388,7 +6504,7 @@ SearchAnytxtWithClipboard() {
 
 ---
 
-### 57. `Z-Modules\sitesearch\SsEditorActions.ahk`
+### 63. `Z-Modules\sitesearch\SsEditorActions.ahk`
 
 * **文件名**：`SsEditorActions.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsEditorActions.ahk`
@@ -6726,7 +6842,7 @@ GetTargetWindowUnderMouse(screenX, screenY) {
 
 ---
 
-### 58. `Z-Modules\sitesearch\SsGoogleLens.ahk`
+### 64. `Z-Modules\sitesearch\SsGoogleLens.ahk`
 
 * **文件名**：`SsGoogleLens.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsGoogleLens.ahk`
@@ -7245,7 +7361,7 @@ GetClipboardImageFiles() {
 
 ---
 
-### 59. `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
+### 65. `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
 
 * **文件名**：`SsTriggerAndPrompt.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
@@ -7415,7 +7531,7 @@ OpenPromptUI(*)            => OpenSitePromptManager("gemini")
 
 ---
 
-### 60. `Z-Modules\sitesearch\SsWebSearch.ahk`
+### 66. `Z-Modules\sitesearch\SsWebSearch.ahk`
 
 * **文件名**：`SsWebSearch.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsWebSearch.ahk`
@@ -7909,7 +8025,7 @@ TriggerYouGlish(*) {
 
 ---
 
-### 61. `Z-Modules\symbol-input\run_symbol.vbs`
+### 67. `Z-Modules\symbol-input\run_symbol.vbs`
 
 * **文件名**：`run_symbol.vbs`
 * **相对路径**：`Z-Modules\symbol-input\run_symbol.vbs`
@@ -7935,7 +8051,7 @@ WshShell.Run cmd, 0, False
 
 ---
 
-### 62. `Z-Modules\symbol-input\run_test_Python.bat`
+### 68. `Z-Modules\symbol-input\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\symbol-input\run_test_Python.bat`
@@ -8018,7 +8134,7 @@ exit
 
 ---
 
-### 63. `Z-Modules\symbol-input\symbol_input.py`
+### 69. `Z-Modules\symbol-input\symbol_input.py`
 
 * **文件名**：`symbol_input.py`
 * **相对路径**：`Z-Modules\symbol-input\symbol_input.py`
@@ -9142,7 +9258,7 @@ if __name__ == "__main__":
 
 ---
 
-### 64. `Z-Modules\symbol-input\symbols_config.json`
+### 70. `Z-Modules\symbol-input\symbols_config.json`
 
 * **文件名**：`symbols_config.json`
 * **相对路径**：`Z-Modules\symbol-input\symbols_config.json`
