@@ -36,7 +36,7 @@ global CFG_GeminiSize           := "h44 w-1"
 global CFG_ClaudeOffsetX        := -160     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
 global CFG_ClaudeOffsetY        := -110
 global CFG_ClaudeSize           := "h44 w-1"
-global CFG_PadlockOffsetX       := -59     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetX       := -63     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
 global CFG_PadlockOffsetY       := -106
 global CFG_PadlockSize          := "h43 w-1"
 
@@ -145,7 +145,7 @@ global CFG_OriginalOffsetY      := -55
 global CFG_OriginalSize         := "h48 w-1"
 
 ; [左下至正左：双 TTS 与多模态发音组]
-global CFG_KokoroOffsetX        := -208     ; Kokoro TTS (h40)：7点钟方向
+global CFG_KokoroOffsetX        := -210     ; Kokoro TTS (h40)：7点钟方向
 global CFG_KokoroOffsetY        := -7
 global CFG_KokoroSize           := "h47 w-1"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
@@ -175,9 +175,9 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 85
 global CFG_PwaSize              := "h42 w-1"
-global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
-global CFG_WindowsListOffsetY   := 81
-global CFG_WindowsListSize      := "h48 w-1"
+global CFG_WindowsListOffsetX   := -156     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
+global CFG_WindowsListOffsetY   := 79
+global CFG_WindowsListSize      := "h43 w-1"
 global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -5
 global CFG_FindSize             := "h42 w-1"
@@ -218,8 +218,8 @@ global CFG_PinWindowOffsetX     := -115
 global CFG_PinWindowOffsetY     := 130
 global CFG_PinWindowSize        := "h44 w-1"
 
-global CFG_DesktopOffsetX       := -113     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
-global CFG_DesktopOffsetY       := 86
+global CFG_DesktopOffsetX       := -106     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
+global CFG_DesktopOffsetY       := 83
 global CFG_DesktopSize          := "h42 w-1"
 
 global CFG_Tile1OffsetX         := -57

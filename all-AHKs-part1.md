@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-26 14:56:55  
+> **生成时间**：2026-12-26 16:03:49  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 18** | **18** 个文件 | **7424** 行 | 源码大小 **307.86 KB**）  
-> **全局总计**：共 **3** 卷 | **52** 个模块与脚本 | 总行数：**24893** 行 | 源码总大小：**943.45 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 21** | **21** 个文件 | **7576** 行 | 源码大小 **322.04 KB**）  
+> **全局总计**：共 **3** 卷 | **64** 个模块与脚本 | 总行数：**24961** 行 | 源码总大小：**947.84 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 18 | 18 | 7424 | 307.86 |
-| 2/3 | `all-AHKs-part2.md` | 19 ~ 32 | 14 | 8935 | 333.49 |
-| 3/3 | `all-AHKs-part3.md` | 33 ~ 52 | 20 | 8534 | 302.1 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 21 | 21 | 7576 | 322.04 |
+| 2/3 | `all-AHKs-part2.md` | 22 ~ 38 | 17 | 8475 | 314.7 |
+| 3/3 | `all-AHKs-part3.md` | 39 ~ 64 | 26 | 8910 | 311.1 |
 
 ---
 
@@ -21,7 +21,7 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.2 | 136 |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.24 | 136 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.93 | 388 |
 | 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 23.51 | 392 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.04 | 139 |
@@ -32,13 +32,16 @@
 | 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 64.28 | 1283 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
-| 12 | `CalcPlot3DSearch.ahk` | `Z-Modules\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.72 | 263 |
-| 13 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.5 | 462 |
-| 14 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 47.09 | 1483 |
-| 15 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
-| 16 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 0.86 | 17 |
-| 17 | `KuboSearch.ahk` | `Z-Modules\KuboSearch.ahk` | AutoHotkey 脚本 | 6.47 | 177 |
-| 18 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
+| 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.5 | 462 |
+| 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 0.79 | 14 |
+| 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
+| 15 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 0.86 | 17 |
+| 16 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
+| 17 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 45.61 | 1182 |
+| 18 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
+| 19 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
+| 20 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
+| 21 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 
 ---
 
@@ -90,14 +93,14 @@ if !A_IsAdmin {
 #Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
 #Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
 
-; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
 #Include Z-Modules\ClipboardWatcher.ahk
 #Include Z-Modules\TranslateService.ahk
 #Include Z-Modules\SiteSearch.ahk
-#Include Z-Modules\SemiconductorSearch.ahk
-#Include Z-Modules\CalcPlot3DSearch.ahk
-#Include Z-Modules\PcbSearch.ahk
-#Include Z-Modules\KuboSearch.ahk
+#Include Z-Modules\browser\SemiconductorSearch.ahk
+#Include Z-Modules\browser\CalcPlot3DSearch.ahk
+#Include Z-Modules\browser\PcbSearch.ahk
+#Include Z-Modules\browser\KuboSearch.ahk
 #Include Z-Modules\ExternalTools.ahk
 #Include Z-Modules\PWAManager.ahk
 #Include Z-Modules\WindowListManager.ahk
@@ -641,7 +644,7 @@ global CFG_GeminiSize           := "h44 w-1"
 global CFG_ClaudeOffsetX        := -160     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
 global CFG_ClaudeOffsetY        := -110
 global CFG_ClaudeSize           := "h44 w-1"
-global CFG_PadlockOffsetX       := -59     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetX       := -63     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
 global CFG_PadlockOffsetY       := -106
 global CFG_PadlockSize          := "h43 w-1"
 
@@ -750,7 +753,7 @@ global CFG_OriginalOffsetY      := -55
 global CFG_OriginalSize         := "h48 w-1"
 
 ; [左下至正左：双 TTS 与多模态发音组]
-global CFG_KokoroOffsetX        := -208     ; Kokoro TTS (h40)：7点钟方向
+global CFG_KokoroOffsetX        := -210     ; Kokoro TTS (h40)：7点钟方向
 global CFG_KokoroOffsetY        := -7
 global CFG_KokoroSize           := "h47 w-1"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
@@ -780,9 +783,9 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 85
 global CFG_PwaSize              := "h42 w-1"
-global CFG_WindowsListOffsetX   := -169     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
-global CFG_WindowsListOffsetY   := 81
-global CFG_WindowsListSize      := "h48 w-1"
+global CFG_WindowsListOffsetX   := -156     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
+global CFG_WindowsListOffsetY   := 79
+global CFG_WindowsListSize      := "h43 w-1"
 global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -5
 global CFG_FindSize             := "h42 w-1"
@@ -823,8 +826,8 @@ global CFG_PinWindowOffsetX     := -115
 global CFG_PinWindowOffsetY     := 130
 global CFG_PinWindowSize        := "h44 w-1"
 
-global CFG_DesktopOffsetX       := -113     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
-global CFG_DesktopOffsetY       := 86
+global CFG_DesktopOffsetX       := -106     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
+global CFG_DesktopOffsetY       := 83
 global CFG_DesktopSize          := "h42 w-1"
 
 global CFG_Tile1OffsetX         := -57
@@ -1907,7 +1910,7 @@ class RadialCluster {
 
         ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板查找/复制/粘贴/退格/撤销与 CopyQ 管理器
         this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h42 w-1", "PWA")
-        this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h48 w-1", "窗口")
+        this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h43 w-1", "窗口")
         this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
         this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
         this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h40 w-1", "粘贴")
@@ -4748,283 +4751,7 @@ TriggerMinimizeMonitorAll(*) {
 
 ---
 
-### 12. `Z-Modules\CalcPlot3DSearch.ahk`
-
-* **文件名**：`CalcPlot3DSearch.ahk`
-* **相对路径**：`Z-Modules\CalcPlot3DSearch.ahk`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\CalcPlot3DSearch.ahk`
-* **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：263 行
-
-````autohotkey
-#Requires AutoHotkey v2.0
-; ==============================================================================
-; 文件: Z-Modules\CalcPlot3DSearch.ahk
-; 说明: CalcPlot3D 3D 数学绘图独立普通窗口调度模块
-;       始终新建独立普通 Chrome 窗口 -> 句柄差集锁定新窗口 -> gi 聚焦输入框 -> 全选 -> 粘贴 -> Enter 回车
-; ==============================================================================
-
-class CalcPlot3DSearch {
-    static isBusy := false
-
-    ; --- 提取剪贴板数学表达式文本 (兼容多行表达式收敛与图像拦截) ---
-    static ExtractMathExpression(&isImageOnly := false) {
-        global g_LastCopiedText
-        isImageOnly := false
-
-        rawClip := SysUtils.SafeGetClipboard()
-        trimmed := Trim(rawClip, " `t`r`n")
-
-        if (trimmed == "") {
-            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
-             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
-             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
-                isImageOnly := true
-                return ""
-            }
-            trimmed := Trim(g_LastCopiedText, " `t`r`n")
-        }
-
-        if (trimmed == "")
-            return ""
-
-        ; 将多行表达式收敛为单行（CalcPlot3D 函数输入框为单行 <input>）
-        expr := RegExReplace(trimmed, "[\r\n\t]+", " ")
-        expr := RegExReplace(expr, "\s{2,}", " ")
-        return Trim(expr, " ")
-    }
-
-    ; --- 解析 Chrome 可执行文件路径 ---
-    static ResolveChromeExe() {
-        global PATH_Chrome
-        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
-            return PATH_Chrome
-
-        candidates := [
-            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
-            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
-            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
-        ]
-        for p in candidates {
-            if (p != "" && FileExist(p))
-                return p
-        }
-        return "chrome.exe"
-    }
-
-    ; --- 采集当前所有 Chrome 顶层窗口句柄集合 (用于启动后差集捕获新窗口) ---
-    static GetAllChromeTopWindows() {
-        winMap := Map()
-        for hwnd in WinGetList("ahk_exe chrome.exe") {
-            if !WinExist("ahk_id " . hwnd)
-                continue
-            cls := ""
-            try cls := WinGetClass("ahk_id " . hwnd)
-            if (cls == "Chrome_WidgetWin_1") {
-                winMap[hwnd] := true
-            }
-        }
-        return winMap
-    }
-
-    ; --- 校验是否为合法的新建独立普通浏览器窗口 (排除子弹窗/工具浮窗/已存在PWA) ---
-    static IsValidNewBrowserWindow(hwnd) {
-        if (!hwnd || !WinExist("ahk_id " . hwnd))
-            return false
-
-        proc := ""
-        cls  := ""
-        try {
-            proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
-            cls  := WinGetClass("ahk_id " . hwnd)
-        } catch {
-            return false
-        }
-
-        if (proc != "chrome.exe" || cls != "Chrome_WidgetWin_1")
-            return false
-
-        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
-            return false
-
-        ; 排除附属子弹窗/扩展浮窗
-        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
-        if (owner != 0)
-            return false
-
-        exStyle := 0
-        try exStyle := WinGetExStyle("ahk_id " . hwnd)
-        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-            return false
-
-        ww := 0, wh := 0
-        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
-        if (ww < 200 || wh < 150)
-            return false
-
-        return true
-    }
-
-    ; --- 轮询等待并返回刚创建的全新 Chrome 窗口句柄 ---
-    static WaitForNewChromeWindow(existingHwnds, timeoutMs := 8000) {
-        startTick := A_TickCount
-        while (A_TickCount - startTick < timeoutMs) {
-            for hwnd in WinGetList("ahk_exe chrome.exe") {
-                if existingHwnds.Has(hwnd)
-                    continue
-                if this.IsValidNewBrowserWindow(hwnd) {
-                    return hwnd
-                }
-            }
-            Sleep(50)
-        }
-        return 0
-    }
-
-    ; --- 等待新窗口完成目标网页导航与标题提交 ---
-    static WaitForPageLoaded(hwnd, timeoutMs := 8000) {
-        startTick := A_TickCount
-        while (A_TickCount - startTick < timeoutMs) {
-            if !WinExist("ahk_id " . hwnd)
-                return false
-
-            title := ""
-            try title := Trim(WinGetTitle("ahk_id " . hwnd))
-
-            ; 排除空白新标签页过渡状态，确认已开始/完成加载目标网页
-            if (title != ""
-             && !RegExMatch(title, "i)^(New Tab|新标签页|Untitled|无标题|about:blank)(\s*-\s*Google Chrome)?$")) {
-                if (InStr(title, "CalcPlot3D") || InStr(title, "LibreTexts") || InStr(title, "c3d.libretexts.org")) {
-                    return true
-                }
-                ; 若标题已更新为具体网页标题且已过 600ms，亦视为页面已提交
-                if (A_TickCount - startTick >= 600) {
-                    return true
-                }
-            }
-            Sleep(80)
-        }
-        return WinExist("ahk_id " . hwnd) ? true : false
-    }
-
-    ; --- 在确认激活的目标新窗口中执行 gi -> Ctrl+A -> Ctrl+V -> Enter ---
-    static FocusInputAndPaste(targetHwnd, exprText) {
-        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
-            return
-
-        SysUtils.BringToTop(targetHwnd)
-        WinWaitActive("ahk_id " . targetHwnd, , 2.0)
-
-        ; 严格门控：确保当前前台焦点窗口就是刚打开的新普通网页窗口，绝不误传给其它窗口
-        if (WinActive("A") != targetHwnd) {
-            SysUtils.ShowTip("⚠️ 未能聚焦到新建的 CalcPlot3D 窗口，已取消输入", 1800)
-            return
-        }
-
-        rawClip := SysUtils.SafeGetClipboard()
-        needRestoreClip := false
-        oldClip := ""
-
-        if (rawClip !== exprText) {
-            oldClip := SysUtils.SafeGetClipboardAll()
-            ClipboardWatcher.SuppressAutoImage(1500)
-            if SysUtils.SafeSetClipboard(exprText) {
-                needRestoreClip := true
-            }
-        }
-
-        try {
-            ; 1. 彻底释放粘滞修饰键，防止 g / i 变成组合快捷键
-            SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
-            Sleep(35)
-
-            ; 2. 触发 Vimium 快捷键 gi 聚焦页面首个输入框
-            SendEvent("g")
-            Sleep(65)
-            SendEvent("i")
-            Sleep(130)
-
-            ; 3. 全选输入框已有内容 (Ctrl+A) -> 粘贴剪贴板文本 (Ctrl+V) -> 回车确认 ({Enter})
-            SendEvent("^a")
-            Sleep(50)
-            SendEvent("^v")
-            Sleep(70)
-            SendEvent("{Enter}")
-            Sleep(50)
-
-            preview := (StrLen(exprText) > 28) ? (SubStr(exprText, 1, 28) . "…") : exprText
-            SysUtils.ShowTip("📐 已填入并绘制：" . preview, 1500)
-        } finally {
-            if (needRestoreClip && IsObject(oldClip)) {
-                ClipboardWatcher.SuppressAutoImage(1500)
-                SysUtils.SafeSetClipboard(oldClip)
-            }
-        }
-    }
-
-    ; --- 主调度入口：始终使用新的独立普通网页窗口打开并自动填入剪贴板文本 ---
-    static Execute(*) {
-        global URL_CalcPlot3D
-        RadialCluster.HideAll()
-
-        if (this.isBusy)
-            return
-
-        isImageOnly := false
-        exprText := this.ExtractMathExpression(&isImageOnly)
-        if (exprText == "") {
-            SysUtils.ShowTip(isImageOnly ? "⚠️ 当前剪贴板为图片，无可用数学表达式文本" : "⚠️ 剪贴板中无有效文本", 1500)
-            return
-        }
-
-        this.isBusy := true
-        try {
-            targetUrl := (IsSet(URL_CalcPlot3D) && URL_CalcPlot3D != "")
-                ? URL_CalcPlot3D
-                : "https://c3d.libretexts.org/CalcPlot3D/index.html"
-
-            chromeExe := this.ResolveChromeExe()
-
-            ; 1. 启动前记录现有全部 Chrome 顶层句柄，杜绝与 Gemini PWA 等已有窗口混淆
-            existingHwnds := this.GetAllChromeTopWindows()
-
-            ; 2. 强制以新的独立普通浏览器窗口打开目标网址 (--new-window，不加 --app)
-            try {
-                Run('"' . chromeExe . '" --new-window "' . targetUrl . '"')
-            } catch as err {
-                SysUtils.ShowTip("❌ 启动 Chrome 打开 CalcPlot3D 失败：" . err.Message, 2200)
-                return
-            }
-
-            ; 3. 捕获新增的独立普通浏览器窗口句柄
-            newHwnd := this.WaitForNewChromeWindow(existingHwnds, 8000)
-            if (!newHwnd) {
-                SysUtils.ShowTip("⚠️ 等待新建 CalcPlot3D 窗口超时", 1800)
-                return
-            }
-
-            ; 4. 等待网页加载提交并留出前端渲染与 Vimium 注入时间
-            this.WaitForPageLoaded(newHwnd, 8000)
-            Sleep(1200)
-
-            ; 5. 聚焦新窗口并执行 gi + 全选 + 粘贴 + Enter
-            this.FocusInputAndPaste(newHwnd, exprText)
-        } finally {
-            this.isBusy := false
-        }
-    }
-}
-
-; ==============================================================================
-;           【全局悬浮图标回调入口】
-; ==============================================================================
-TriggerCalcPlot3DSearch(*)    => CalcPlot3DSearch.Execute()
-TriggerCalcPlot3DNewWindow(*) => CalcPlot3DSearch.Execute()
-````
-
----
-
-### 13. `Z-Modules\ClipboardWatcher.ahk`
+### 12. `Z-Modules\ClipboardWatcher.ahk`
 
 * **文件名**：`ClipboardWatcher.ahk`
 * **相对路径**：`Z-Modules\ClipboardWatcher.ahk`
@@ -5499,1503 +5226,34 @@ ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
 
 ---
 
-### 14. `Z-Modules\ExternalTools.ahk`
+### 13. `Z-Modules\ExternalTools.ahk`
 
 * **文件名**：`ExternalTools.ahk`
 * **相对路径**：`Z-Modules\ExternalTools.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ExternalTools.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1483 行
+* **代码行数**：14 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\ExternalTools.ahk
-; 说明: 开发者专属辅助工具 (MarkText 划词穿透存入、独立新窗口唤起、工程文件工具、PWA强开调度、浏览器标签页快捷关闭/恢复)
+; 说明: ExternalTools 模块化重构统一门面入口 (Facade)
+;       子模块目录: Z-Modules\externaltools\
+;       保持对 Hotkey-R.ahk / RadialCluster.ahk / PWAManager.ahk / SiteSearch.ahk / Hotkeys\ 的兼容
 ; ==============================================================================
 
-; --- 内部辅助：统一探测可用的 python.exe (优先虚拟环境 -> 用户安装目录 -> 全局 PATH) ---
-ResolvePythonExe(workDir) {
-    candidates := [
-        workDir "\venv\Scripts\python.exe",
-        A_ScriptDir "\venv\Scripts\python.exe",
-        A_ScriptDir "\.venv\Scripts\python.exe"
-    ]
-    for p in candidates {
-        if FileExist(p)
-            return p
-    }
-
-    Loop Files, EnvGet("LOCALAPPDATA") "\Programs\Python\Python*\python.exe", "D" {
-        if FileExist(A_LoopFileFullPath)
-            return A_LoopFileFullPath
-    }
-    Loop Files, A_ProgramFiles "\Python*\python.exe", "D" {
-        if FileExist(A_LoopFileFullPath)
-            return A_LoopFileFullPath
-    }
-    return "python.exe"
-}
-
-; --- 定时记录 MarkText 最近活动窗口 ---
-TrackActiveMarkText() {
-    global g_LastMarkTextHwnd
-    if actHwnd := WinActive("ahk_exe marktext.exe") {
-        if IsValidMarkTextWindow(actHwnd)
-            g_LastMarkTextHwnd := actHwnd
-    }
-}
-
-; --- MarkText 划词摘抄左键入口 (有窗口则追加，无窗口则新建) ---
-TriggerExcerptSave(*) {
-    global g_LastCopiedText, g_LastActiveTargetWin
-    RadialCluster.HideAll()
-
-    rawText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
-    if (rawText == "") {
-        SysUtils.ShowTip("⚠️ 未检测到有效摘抄文本", -1500)
-        return
-    }
-
-    ; 1. 记录触发摘抄的源窗口 (如 Chrome 浏览器)
-    sourceHwnd := (g_LastActiveTargetWin && WinExist("ahk_id " . g_LastActiveTargetWin)) ? g_LastActiveTargetWin : WinActive("A")
-    if (sourceHwnd && WinGetProcessName("ahk_id " . sourceHwnd) = "marktext.exe") {
-        sourceHwnd := 0
-    }
-
-    ; 2. 探测 MarkText 顶层真身窗口 (MRU 优先)
-    mruHwnd := GetMruMarkTextHwnd()
-
-    if (!mruHwnd) {
-        CreateAndOpenNewExcerptFile(rawText)
-        return
-    }
-
-    ; 强行穿透前台锁，唤醒目标 MarkText 并追加文本
-    if !ActivateAndFocusMarkText(mruHwnd) {
-        SysUtils.ShowTip("❌ 唤醒并聚焦 MarkText 失败", -1500)
-        return
-    }
-
-    oldClip := SysUtils.SafeGetClipboardAll()
-    SysUtils.SafeSetClipboard(rawText)
-    if !ClipWait(0.5, 1) {
-        SysUtils.SafeSetClipboard(oldClip)
-        SysUtils.ShowTip("❌ 剪贴板设置失败", -1500)
-        return
-    }
-
-    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
-    Sleep(40)
-
-    ; 3. 移动到文末 -> 单次 Shift+Enter 软换行 (仅加入一个换行符，避免段落空行) -> 粘贴文本
-    SetKeyDelay(20, 20)
-    SendEvent("^{End}")
-    Sleep(50)
-    SendEvent("+{Enter}")
-    Sleep(50)
-    SendEvent("^v")
-    Sleep(250)
-    SetKeyDelay(10, -1)
-
-    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
-
-    SysUtils.SafeSetClipboard(oldClip)
-    SysUtils.ShowTip("📋 已追加摘抄至 MarkText", -2000)
-
-    ; 4. 平滑恢复到原本的源窗口
-    if (sourceHwnd && WinExist("ahk_id " . sourceHwnd)) {
-        Sleep(60)
-        SysUtils.BringToTop(sourceHwnd)
-    }
-}
-
-; --- MarkText 划词摘抄右键入口 (强制新建独立文件，无视是否已开窗口) ---
-TriggerExcerptSaveNew(*) {
-    global g_LastCopiedText
-    RadialCluster.HideAll()
-
-    rawText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
-    if (rawText == "") {
-        SysUtils.ShowTip("⚠️ 未检测到有效摘抄文本", -1500)
-        return
-    }
-
-    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
-    CreateAndOpenNewExcerptFile(rawText)
-}
-
-; --- 通用：在桌面创建独立 Markdown 文件并使用 MarkText 打开 ---
-CreateAndOpenNewExcerptFile(rawText) {
-    cleanTitle := SubStr(rawText, 1, 20)
-    cleanTitle := RegExReplace(cleanTitle, '[\\/:*?"<>|\r\n\t]+', "_")
-    cleanTitle := Trim(cleanTitle, " _`t`r`n")
-    if (cleanTitle == "") {
-        cleanTitle := "摘抄_" . FormatTime(A_Now, "yyyyMMdd_HHmm")
-    }
-
-    basePath := A_Desktop "\" cleanTitle
-    targetFile := basePath . ".md"
-    if FileExist(targetFile) {
-        idx := 1
-        while FileExist(basePath . "_" . idx . ".md") {
-            idx++
-        }
-        targetFile := basePath . "_" . idx . ".md"
-    }
-
-    try {
-        FileAppend(rawText . "`n", targetFile, "UTF-8")
-    } catch as err {
-        SysUtils.ShowTip("❌ 创建摘抄文件失败: " . err.Message, -2500)
-        return
-    }
-
-    realExe := GetMarkTextExePath()
-    try {
-        Run('"' realExe '" "' targetFile '"')
-        SysUtils.ShowTip("📝 已新建独立摘抄文件：`n" . cleanTitle . ".md", -2000)
-    } catch as err {
-        SysUtils.ShowTip("❌ 启动 MarkText 失败: " . err.Message, -2500)
-    }
-}
-
-; --- 突破 Windows 前台锁与最小化状态，强行激活并物理聚焦 MarkText 编辑区 ---
-ActivateAndFocusMarkText(hwnd) {
-    if !hwnd || !WinExist("ahk_id " . hwnd)
-        return false
-
-    if (WinGetMinMax("ahk_id " . hwnd) == -1) {
-        DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 9)
-        Sleep(100)
-    }
-
-    hCurWnd := DllCall("User32\GetForegroundWindow", "Ptr")
-    curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
-    fgThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hCurWnd, "Ptr", 0, "UInt")
-    appThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt")
-
-    if (fgThread != 0 && fgThread != curThread)
-        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1)
-    if (appThread != 0 && appThread != curThread)
-        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", appThread, "Int", 1)
-
-    DllCall("User32\keybd_event", "UChar", 0x12, "UChar", 0, "UInt", 0, "UPtr", 0)
-    DllCall("User32\keybd_event", "UChar", 0x12, "UChar", 0, "UInt", 2, "UPtr", 0)
-
-    DllCall("User32\BringWindowToTop", "Ptr", hwnd)
-    DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
-    WinActivate("ahk_id " . hwnd)
-
-    if (fgThread != 0 && fgThread != curThread)
-        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
-    if (appThread != 0 && appThread != curThread)
-        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", appThread, "Int", 0)
-
-    if !WinWaitActive("ahk_id " . hwnd, , 2) {
-        WinActivate("ahk_id " . hwnd)
-        Sleep(100)
-    }
-
-    CoordMode("Mouse", "Screen")
-    MouseGetPos(&oldX, &oldY)
-    WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-
-    clickX := wx + Round(ww * 0.5)
-    clickY := wy + Round(wh * 0.4)
-
-    DllCall("User32\SetCursorPos", "Int", clickX, "Int", clickY)
-    DllCall("User32\mouse_event", "UInt", 0x0002, "UInt", 0, "UInt", 0, "UInt", 0, "UPtr", 0)
-    DllCall("User32\mouse_event", "UInt", 0x0004, "UInt", 0, "UInt", 0, "UInt", 0, "UPtr", 0)
-    DllCall("User32\SetCursorPos", "Int", oldX, "Int", oldY)
-
-    Sleep(120)
-    return true
-}
-
-GetMruMarkTextHwnd() {
-    global g_LastMarkTextHwnd
-
-    if (g_LastMarkTextHwnd && WinExist("ahk_id " . g_LastMarkTextHwnd)) {
-        if IsValidMarkTextWindow(g_LastMarkTextHwnd)
-            return g_LastMarkTextHwnd
-    }
-
-    for hwnd in WinGetList("ahk_exe marktext.exe") {
-        if IsValidMarkTextWindow(hwnd) {
-            g_LastMarkTextHwnd := hwnd
-            return hwnd
-        }
-    }
-    return 0
-}
-
-IsValidMarkTextWindow(hwnd) {
-    if !WinExist("ahk_id " . hwnd)
-        return false
-
-    title := WinGetTitle("ahk_id " . hwnd)
-    if (title == "")
-        return false
-
-    exStyle := WinGetExStyle("ahk_id " . hwnd)
-    if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-        return false
-
-    class := WinGetClass("ahk_id " . hwnd)
-    if (class != "Chrome_WidgetWin_1" && !InStr(class, "Widget"))
-        return false
-
-    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
-    if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
-        return false
-
-    if (WinGetMinMax("ahk_id " . hwnd) != -1) {
-        WinGetPos(,, &w, &h, "ahk_id " . hwnd)
-        if (w < 200 || h < 200)
-            return false
-    }
-
-    return true
-}
-
-OpenNewMarkTextWindow() {
-    mruHwnd := GetMruMarkTextHwnd()
-
-    if (mruHwnd) {
-        if ActivateAndFocusMarkText(mruHwnd) {
-            SendEvent("{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
-            Sleep(60)
-            SetKeyDelay(35, 35)
-            SendEvent("{Ctrl Down}{Shift Down}n{Shift Up}{Ctrl Up}")
-            SetKeyDelay(10, -1)
-            SysUtils.ShowTip("🪟 已打开 MarkText 新窗口", -1500)
-            return
-        }
-    }
-
-    realExe := GetMarkTextExePath()
-    try {
-        Run('"' realExe '"')
-        SysUtils.ShowTip("🚀 正在启动 MarkText 新窗口...", -1500)
-    } catch as err {
-        SysUtils.ShowTip("❌ 启动 MarkText 失败: " . err.Message, -2500)
-    }
-}
-
-GetMarkTextExePath() {
-    global APP_MarkText
-    if hwnd := WinExist("ahk_exe marktext.exe") {
-        try {
-            procPath := WinGetProcessPath("ahk_id " . hwnd)
-            if FileExist(procPath)
-                return procPath
-        }
-    }
-    if FileExist(APP_MarkText)
-        return APP_MarkText
-
-    candidates := [
-        EnvGet("LOCALAPPDATA") "\Programs\marktext\MarkText.exe",
-        EnvGet("LOCALAPPDATA") "\Programs\MarkText\MarkText.exe",
-        EnvGet("ProgramFiles") "\MarkText\MarkText.exe",
-        EnvGet("ProgramFiles") "\marktext\marktext.exe",
-        EnvGet("ProgramFiles(x86)") "\MarkText\MarkText.exe"
-    ]
-    for p in candidates {
-        if (p != "" && FileExist(p))
-            return p
-    }
-    return "marktext.exe"
-}
-
-QuickCopyLastTemplate() {
-    global APP_CopyTemplate
-    if !FileExist(APP_CopyTemplate) {
-        SysUtils.ShowTip("❌ 未找到模板选择器脚本：`n" . APP_CopyTemplate, -2500)
-        return
-    }
-
-    SplitPath(APP_CopyTemplate,, &workDir)
-    pywExe := SysUtils.ResolveValidPythonw(workDir)
-
-    try {
-        Run('"' pywExe '" "' APP_CopyTemplate '" --last', workDir, "Hide")
-    } catch as err {
-        SysUtils.ShowTip("❌ 快速复制启动失败：" . err.Message, -2500)
-    }
-}
-
-LaunchDeveloperTemplateSelector() {
-    global APP_CopyTemplate
-    if !FileExist(APP_CopyTemplate) {
-        SysUtils.ShowTip("❌ 未找到模板选择器脚本：`n" . APP_CopyTemplate, -2500)
-        return
-    }
-
-    SplitPath(APP_CopyTemplate,, &workDir)
-    pyExe := ResolvePythonExe(workDir)
-
-    try {
-        Run('cmd.exe /c start "Developer Template Selector" "' pyExe '" "' APP_CopyTemplate '"', workDir)
-    } catch as err {
-        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
-    }
-}
-
-LaunchCodePacker() {
-    global APP_CodePacker
-    if !FileExist(APP_CodePacker) {
-        SysUtils.ShowTip("❌ 未找到代码打包脚本：`n" . APP_CodePacker, -2500)
-        return
-    }
-
-    SplitPath(APP_CodePacker,, &workDir)
-    pyExe := SysUtils.ResolveValidPythonw(workDir)
-    if (pyExe = "pythonw.exe")
-        pyExe := ResolvePythonExe(workDir)
-
-    targetDir := GetBestExplorerPath()
-
-    try {
-        Run('"' pyExe '" "' APP_CodePacker '" "' targetDir '"', workDir)
-        isDesktop := (targetDir == A_Desktop)
-        tipMsg := isDesktop ? "🚀 代码打包工作台已启动 (默认桌面)" : ("📁 已锁定目录：`n" . targetDir)
-        SysUtils.ShowTip(tipMsg, -2000)
-    } catch as err {
-        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
-    }
-}
-
-LaunchAssetsGalleryMd() {
-    global APP_AssetsGalleryMd
-    if !FileExist(APP_AssetsGalleryMd) {
-        SysUtils.ShowTip("❌ 未找到图片表格生成器脚本：`n" . APP_AssetsGalleryMd, -2500)
-        return
-    }
-
-    SplitPath(APP_AssetsGalleryMd,, &workDir)
-    pywExe := SysUtils.ResolveValidPythonw(workDir)
-
-    targetDir := GetBestExplorerPath()
-    cleanTarget := RTrim(targetDir, "\")
-    if (StrLen(cleanTarget) == 2 && SubStr(cleanTarget, 2, 1) == ":")
-        cleanTarget .= "\"
-
-    try {
-        Run('"' pywExe '" "' APP_AssetsGalleryMd '" "' cleanTarget '"', workDir)
-        isDesktop := (RTrim(cleanTarget, "\") == RTrim(A_Desktop, "\"))
-        tipMsg := isDesktop ? "🖼️ 图片表格生成器已启动 (默认桌面)" : ("🖼️ 已锁定目录：`n" . cleanTarget)
-        SysUtils.ShowTip(tipMsg, -2000)
-    } catch as err {
-        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
-    }
-}
-
-LaunchCreateBlank() {
-    global APP_CreateBlank, APP_PowerShell
-    if !FileExist(APP_CreateBlank) {
-        SysUtils.ShowTip("❌ 未找到空白文件生成器脚本：`n" . APP_CreateBlank, -2500)
-        return
-    }
-
-    SplitPath(APP_CreateBlank,, &workDir)
-    pyExe := ResolvePythonExe(workDir)
-
-    targetDir := GetBestExplorerPath()
-    cleanTarget := RTrim(targetDir, "\")
-
-    safePy     := StrReplace(pyExe, "'", "''")
-    safeScript := StrReplace(APP_CreateBlank, "'", "''")
-    safeTarget := StrReplace(cleanTarget, "'", "''")
-
-    innerCmd := "& '" safePy "' '" safeScript "' '" safeTarget "'"
-
-    isDesktop := (cleanTarget == RTrim(A_Desktop, "\"))
-    tipMsg := isDesktop ? "📄 已定位【桌面】准备新建空白文件..." : ("📁 已定位当前目录准备新建：`n" . cleanTarget)
-    SysUtils.ShowTip(tipMsg, -1800)
-
-    try {
-        if (FileExist(APP_PowerShell) && InStr(APP_PowerShell, "wt.exe")) {
-            Run('"' APP_PowerShell '" -d "' cleanTarget '" powershell.exe -NoLogo -ExecutionPolicy Bypass -Command "' innerCmd '"', cleanTarget)
-        } else {
-            Run('wt.exe -d "' cleanTarget '" powershell.exe -NoLogo -ExecutionPolicy Bypass -Command "' innerCmd '"', cleanTarget)
-        }
-    } catch {
-        try {
-            Run('powershell.exe -NoLogo -ExecutionPolicy Bypass -Command "' innerCmd '"', cleanTarget)
-        } catch as err {
-            SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
-        }
-    }
-}
-
-; ==============================================================================
-;           【资源管理器目录智能感测引擎 (单窗口 / 多窗口MRU / 桌面回退)】
-; ==============================================================================
-
-GetBestExplorerPath() {
-    validExplorers := GetValidExplorerWindows()
-
-    if (validExplorers.Length == 0) {
-        return A_Desktop
-    }
-
-    targetHwnd := validExplorers[1]
-    folderPath := GetExplorerDisplayedPath(targetHwnd)
-
-    if (folderPath != "" && InStr(FileExist(folderPath), "D")) {
-        return folderPath
-    }
-
-    if (validExplorers.Length > 1) {
-        for idx, hwnd in validExplorers {
-            if (idx == 1)
-                continue
-            altPath := GetExplorerDisplayedPath(hwnd)
-            if (altPath != "" && InStr(FileExist(altPath), "D"))
-                return altPath
-        }
-    }
-
-    return A_Desktop
-}
-
-GetValidExplorerWindows() {
-    validList := []
-
-    for hwnd in WinGetList("ahk_class CabinetWClass") {
-        if !WinExist("ahk_id " . hwnd)
-            continue
-
-        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
-            continue
-
-        cloaked := 0
-        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
-        if (cloaked != 0)
-            continue
-
-        exStyle := WinGetExStyle("ahk_id " . hwnd)
-        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-            continue
-
-        if (WinGetMinMax("ahk_id " . hwnd) != -1) {
-            WinGetPos(,, &w, &h, "ahk_id " . hwnd)
-            if (w < 100 || h < 100)
-                continue
-        }
-
-        validList.Push(hwnd)
-    }
-
-    return validList
-}
-
-GetExplorerDisplayedPath(targetHwnd) {
-    if !targetHwnd || !WinExist("ahk_id " . targetHwnd)
-        return ""
-
-    try {
-        shell := ComObject("Shell.Application")
-        activeTabPath := ""
-        firstValidPath := ""
-
-        for win in shell.Windows {
-            if !win
-                continue
-
-            wHwnd := 0
-            try wHwnd := win.HWND
-            if (wHwnd != targetHwnd)
-                continue
-
-            curPath := ""
-            try curPath := win.Document.Folder.Self.Path
-            if (curPath == "" || !InStr(FileExist(curPath), "D"))
-                continue
-
-            if (firstValidPath == "")
-                firstValidPath := curPath
-
-            if IsExplorerTabActive(win) {
-                activeTabPath := curPath
-                break
-            }
-        }
-
-        if (activeTabPath != "")
-            return activeTabPath
-        if (firstValidPath != "")
-            return firstValidPath
-    }
-
-    return GetExplorerAddressBarPath(targetHwnd)
-}
-
-IsExplorerTabActive(win) {
-    try {
-        sp := ComObjQuery(win, "{6d5140c1-7436-11ce-8034-00aa00248321}")
-        if !sp
-            return false
-
-        guidService := Buffer(16)
-        DllCall("ole32\CLSIDFromString", "Str", "{4C96BE40-915C-11CF-99D3-00AA004AE837}", "Ptr", guidService)
-        iidSB := Buffer(16)
-        DllCall("ole32\CLSIDFromString", "Str", "{000214E2-0000-0000-C000-000000000046}", "Ptr", iidSB)
-
-        pSB := 0
-        hr := ComCall(3, sp, "Ptr", guidService, "Ptr", iidSB, "Ptr*", &pSB)
-        if (hr == 0 && pSB) {
-            tabHwnd := 0
-            ComCall(3, pSB, "Ptr*", &tabHwnd)
-            ObjRelease(pSB)
-
-            if (tabHwnd && DllCall("User32\IsWindowVisible", "Ptr", tabHwnd))
-                return true
-        }
-    }
-    return false
-}
-
-GetExplorerAddressBarPath(hwnd) {
-    if !hwnd || !WinExist("ahk_id " . hwnd)
-        return ""
-
-    candidateControls := [
-        "Address Band Root",
-        "ToolbarWindow323",
-        "ToolbarWindow322",
-        "Edit1"
-    ]
-    for ctrl in candidateControls {
-        try {
-            txt := ControlGetText(ctrl, "ahk_id " . hwnd)
-            if (txt != "") {
-                cleanTxt := RegExReplace(txt, "^(地址:\s*|Address:\s*)", "")
-                cleanTxt := Trim(cleanTxt, " `t`r`n")
-                if (cleanTxt != "" && InStr(FileExist(cleanTxt), "D"))
-                    return cleanTxt
-            }
-        }
-    }
-    return ""
-}
-
-; ==============================================================================
-;           【脚本源码剪贴板复制、快捷方式与常用工具】
-; ==============================================================================
-
-CopyScriptToClipboard() {
-    targetPath := FindTargetScript()
-    if (targetPath == "") {
-        SysUtils.ShowTip("❌ 未找到 run_test_Python.bat 或 run_test.bat`n请确认文件存在于项目目录中", -3000)
-        return
-    }
-
-    SplitPath(targetPath, &fileName)
-
-    fileText := ""
-    try {
-        fileText := FileRead(targetPath, "UTF-8")
-    } catch {
-        try {
-            fileText := FileRead(targetPath)
-        }
-    }
-
-    success := SetClipboardFileAndText(targetPath, fileText)
-
-    if success {
-        SysUtils.ShowTip("📋 已复制 " . fileName . " 到剪贴板！`n📁 资源管理器中按 Ctrl+V 可直接粘贴文件`n📝 编辑器中按 Ctrl+V 可直接粘贴脚本源码", -3000)
-    } else {
-        SysUtils.SafeSetClipboard(fileText)
-        SysUtils.ShowTip("📋 已复制 " . fileName . " 文本内容到剪贴板！", -2000)
-    }
-}
-
-FindTargetScript() {
-    names := ["run_test_Python.bat", "run_test.bat"]
-
-    quickDirs := [
-        A_ScriptDir "\.bat\",
-        A_ScriptDir "\",
-        A_ScriptDir "\python\",
-        A_ScriptDir "\scripts\"
-    ]
-    for name in names {
-        for dir in quickDirs {
-            checkPath := dir . name
-            if FileExist(checkPath)
-                return checkPath
-        }
-    }
-
-    for name in names {
-        Loop Files, A_ScriptDir "\" name, "R" {
-            return A_LoopFileFullPath
-        }
-    }
-
-    Loop Files, A_ScriptDir "\*run_test*.bat", "R" {
-        return A_LoopFileFullPath
-    }
-
-    for name in names {
-        if FileExist(A_Desktop "\" name)
-            return A_Desktop "\" name
-        if FileExist(A_Desktop "\.bat\" name)
-            return A_Desktop "\.bat\" name
-    }
-
-    return ""
-}
-
-SetClipboardFileAndText(filePath, fileText) {
-    if !FileExist(filePath)
-        return false
-
-    dropSize := 20 + (StrLen(filePath) + 2) * 2
-    hDrop := DllCall("GlobalAlloc", "UInt", 0x0042, "UPtr", dropSize, "Ptr")
-    if (hDrop) {
-        pDrop := DllCall("GlobalLock", "Ptr", hDrop, "Ptr")
-        NumPut("UInt", 20, pDrop, 0)
-        NumPut("UInt", 1, pDrop, 16)
-        StrPut(filePath, pDrop + 20, "UTF-16")
-        DllCall("GlobalUnlock", "Ptr", hDrop)
-    }
-
-    hText := 0
-    if (fileText != "") {
-        textSize := (StrLen(fileText) + 1) * 2
-        hText := DllCall("GlobalAlloc", "UInt", 0x0042, "UPtr", textSize, "Ptr")
-        if (hText) {
-            pText := DllCall("GlobalLock", "Ptr", hText, "Ptr")
-            StrPut(fileText, pText, "UTF-16")
-            DllCall("GlobalUnlock", "Ptr", hText)
-        }
-    }
-
-    opened := false
-    Loop 10 {
-        if DllCall("OpenClipboard", "Ptr", A_ScriptHwnd) {
-            opened := true
-            break
-        }
-        Sleep(20)
-    }
-
-    if (!opened) {
-        if (hDrop)
-            DllCall("GlobalFree", "Ptr", hDrop)
-        if (hText)
-            DllCall("GlobalFree", "Ptr", hText)
-        return false
-    }
-
-    DllCall("EmptyClipboard")
-    if (hDrop)
-        DllCall("SetClipboardData", "UInt", 15, "Ptr", hDrop)
-    if (hText)
-        DllCall("SetClipboardData", "UInt", 13, "Ptr", hText)
-    DllCall("CloseClipboard")
-    return true
-}
-
-RunCreateShortcut() {
-    global APP_CreateShortcut
-    if !FileExist(APP_CreateShortcut) {
-        SysUtils.ShowTip("❌ 未找到脚本文件：`n" . APP_CreateShortcut, -2500)
-        return
-    }
-
-    SplitPath(APP_CreateShortcut,, &workDir)
-    pyExe := ResolvePythonExe(workDir)
-
-    targetPath := GetActiveExplorerPath()
-    paramArg := (targetPath != "") ? (' "' targetPath '"') : ""
-
-    try {
-        Run('cmd.exe /c start "Shortcut Creator" "' pyExe '" "' APP_CreateShortcut '"' paramArg, workDir)
-        if (targetPath != "") {
-            isDir := InStr(FileExist(targetPath), "D")
-            SysUtils.ShowTip((isDir ? "📁 已锁定目录：" : "📄 已锁定文件：") . "`n" . targetPath, -2000)
-        } else {
-            SysUtils.ShowTip("🚀 已启动快捷方式生成器", -1500)
-        }
-    } catch as err {
-        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
-    }
-}
-
-GetActiveExplorerPath() {
-    explorerHwnd := WinActive("ahk_class CabinetWClass")
-    if (!explorerHwnd)
-        return ""
-
-    try {
-        shell := ComObject("Shell.Application")
-        for win in shell.Windows {
-            if (win.HWND == explorerHwnd) {
-                sel := win.Document.SelectedItems()
-                if (sel.Count > 0) {
-                    for item in sel {
-                        return item.Path
-                    }
-                }
-                return win.Document.Folder.Self.Path
-            }
-        }
-    }
-    return ""
-}
-
-OpenPowerShellSmart() {
-    global APP_PowerShell
-    targetDir := GetBestExplorerPath()
-    cleanTarget := RTrim(targetDir, "\")
-
-    if InStr(APP_PowerShell, "wt.exe") {
-        Run('"' APP_PowerShell '" -d "' cleanTarget '"')
-    } else {
-        Run('"' APP_PowerShell '"', cleanTarget)
-    }
-}
-
-OpenDesktopFolderTop() {
-    desktopPath := A_Desktop
-
-    existingWins := Map()
-    try {
-        for hwnd in WinGetList("ahk_class CabinetWClass") {
-            existingWins[hwnd] := true
-        }
-    }
-
-    Run('explorer.exe /n, "' . desktopPath . '"')
-
-    newHwnd := 0
-    startTime := A_TickCount
-    while (A_TickCount - startTime < 3000) {
-        try {
-            for hwnd in WinGetList("ahk_class CabinetWClass") {
-                if !existingWins.Has(hwnd) {
-                    newHwnd := hwnd
-                    break 2
-                }
-            }
-        }
-        Sleep(50)
-    }
-
-    if (newHwnd && WinExist("ahk_id " . newHwnd)) {
-        SysUtils.BringToTop(newHwnd)
-        WindowTileManager.ScheduleAutoTile(newHwnd, 40)
-    } else {
-        if WinExist("ahk_class CabinetWClass") {
-            WinActivate("ahk_class CabinetWClass")
-        }
-    }
-}
-
-OpenChromeNewWindow() {
-    global PATH_Chrome
-    targetExe := (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome)) ? PATH_Chrome : ""
-    if (targetExe == "") {
-        for p in [A_ProgramFiles "\Google\Chrome\Application\chrome.exe", EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe"] {
-            if (p != "" && FileExist(p)) {
-                targetExe := p
-                break
-            }
-        }
-    }
-
-    if (targetExe == "" || !FileExist(targetExe)) {
-        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 浏览器")
-        return
-    }
-    try {
-        Run('"' targetExe '" --new-window')
-    } catch as err {
-        SysUtils.ShowTip("启动 Chrome 失败: " . err.Message)
-    }
-}
-
-OpenFirefoxNewWindow() {
-    global PATH_Firefox
-    targetExe := (IsSet(PATH_Firefox) && PATH_Firefox != "" && FileExist(PATH_Firefox)) ? PATH_Firefox : ""
-    if (targetExe == "") {
-        for p in [A_ProgramFiles "\Mozilla Firefox\firefox.exe", EnvGet("ProgramFiles(x86)") "\Mozilla Firefox\firefox.exe"] {
-            if (p != "" && FileExist(p)) {
-                targetExe := p
-                break
-            }
-        }
-    }
-
-    if (targetExe == "" || !FileExist(targetExe)) {
-        SysUtils.ShowTip("无法启动：未在系统中找到 Firefox 浏览器")
-        return
-    }
-    try {
-        Run('"' targetExe '" -new-window')
-    } catch as err {
-        SysUtils.ShowTip("启动 Firefox 失败: " . err.Message)
-    }
-}
-
-OpenEdgeNewWindow() {
-    global PATH_Edge
-    targetExe := (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge)) ? PATH_Edge : ""
-    if (targetExe == "") {
-        for p in [EnvGet("ProgramFiles(x86)") "\Microsoft\Edge\Application\msedge.exe", A_ProgramFiles "\Microsoft\Edge\Application\msedge.exe"] {
-            if (p != "" && FileExist(p)) {
-                targetExe := p
-                break
-            }
-        }
-    }
-
-    if (targetExe == "" || !FileExist(targetExe)) {
-        SysUtils.ShowTip("无法启动：未在系统中找到 Edge 浏览器")
-        return
-    }
-    try {
-        Run('"' targetExe '" --new-window')
-    } catch as err {
-        SysUtils.ShowTip("启动 Edge 失败: " . err.Message)
-    }
-}
-
-; --- 无论按几次，无脑新开独立 PWA 窗口 (--new-window --app) ---
-RunChromePWA(URL) {
-    global PATH_Chrome
-    if (PATH_Chrome != "" && FileExist(PATH_Chrome)) {
-        try {
-            Run('"' PATH_Chrome '" --new-window --app="' URL '"')
-        } catch as err {
-            SysUtils.ShowTip("❌ 启动 PWA 失败: " . err.Message, -2000)
-        }
-    } else {
-        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 浏览器`n" . PATH_Chrome, -2500)
-    }
-}
-
-; --- 调起 Python PWA 可视化管理器 ---
-LaunchPWAManager() {
-    global PATH_PWAManagerVbs, PATH_PWAManagerPy
-    SplitPath(PATH_PWAManagerPy,, &workDir)
-
-    if FileExist(PATH_PWAManagerVbs) {
-        try {
-            Run('wscript.exe "' PATH_PWAManagerVbs '"', workDir)
-            SysUtils.ShowTip("⚙️ 正在打开 PWA 快捷启动管理器...", -1200)
-            return
-        }
-    }
-
-    if FileExist(PATH_PWAManagerPy) {
-        pywExe := SysUtils.ResolveValidPythonw(workDir)
-        try {
-            Run('"' pywExe '" "' PATH_PWAManagerPy '"', workDir)
-            SysUtils.ShowTip("⚙️ 正在打开 PWA 快捷启动管理器...", -1200)
-            return
-        }
-    }
-
-    SysUtils.ShowTip("❌ 未找到 PWA 管理器脚本：`n" . PATH_PWAManagerPy, -2500)
-}
-
-OpenVoiceRecorder() {
-    global APP_VoiceRecorder
-    if (APP_VoiceRecorder != "" && FileExist(APP_VoiceRecorder)) {
-        try {
-            Run('"' APP_VoiceRecorder '"')
-            return
-        }
-    }
-    try {
-        Run("explorer.exe shell:AppsFolder\Microsoft.WindowsSoundRecorder_8wekyb3d8bbwe!App")
-    } catch as err {
-        SysUtils.ShowTip("无法启动录音机：" . err.Message)
-    }
-}
-
-AutoSaveNotepad() {
-    if (!WinActive("ahk_exe Notepad.exe") || (A_TimeIdleKeyboard < 2000)) {
-        return
-    }
-    if (GetKeyState("Ctrl") || GetKeyState("Shift") || GetKeyState("Alt")) {
-        return
-    }
-    title := WinGetTitle("A")
-    if (InStr(title, "•") || InStr(title, "*")) {
-        try {
-            PostMessage(0x0111, 3, 0, , "ahk_exe Notepad.exe")
-        } catch {
-            SendKeyDelay := A_KeyDelay
-            SetKeyDelay(10, 10)
-            ControlSend("{Ctrl down}s{Ctrl up}", , "ahk_exe Notepad.exe")
-            SetKeyDelay(SendKeyDelay)
-        }
-        SysUtils.ShowTip("已自动保存")
-    }
-}
-
-; ==============================================================================
-;           【VS Code 智能唤起联动 (最近资源管理器目录 / 桌面回退)】
-; ==============================================================================
-
-OpenExplorerInVSCode() {
-    global APP_VSCode
-    targetDir := GetBestExplorerPath()
-    cleanTarget := RTrim(targetDir, "\")
-
-    vscodeExe := (IsSet(APP_VSCode) && APP_VSCode != "") ? APP_VSCode : "code"
-
-    try {
-        Run('"' vscodeExe '" "' cleanTarget '"')
-        isDesktop := (cleanTarget == RTrim(A_Desktop, "\"))
-        tipMsg := isDesktop ? "💻 已在 VS Code 打开【桌面】" : ("💻 已在 VS Code 打开目录：`n" . cleanTarget)
-        SysUtils.ShowTip(tipMsg, -2000)
-    } catch {
-        try {
-            Run('cmd.exe /c code "' cleanTarget '"', , "Hide")
-            SysUtils.ShowTip("💻 正在启动 VS Code...", -1500)
-        } catch as err {
-            SysUtils.ShowTip("❌ 启动 VS Code 失败：" . err.Message, -2500)
-        }
-    }
-}
-
-; ==============================================================================
-;           【CopyQ 剪贴板历史管理器快速唤起】
-; ==============================================================================
-
-TriggerCopyQ(*) {
-    global APP_CopyQ
-    RadialCluster.HideAll()
-
-    if !FileExist(APP_CopyQ) {
-        SysUtils.ShowTip("❌ 未找到 CopyQ 程序：`n" . APP_CopyQ, -2500)
-        return
-    }
-
-    if hwnd := WinExist("ahk_exe copyq.exe") {
-        SysUtils.BringToTop(hwnd)
-        return
-    }
-
-    SplitPath(APP_CopyQ,, &workDir)
-    try {
-        Run('"' APP_CopyQ '" show', workDir)
-        if WinWait("ahk_exe copyq.exe", , 3) {
-            Sleep(50)
-            SysUtils.BringToTop(WinExist("ahk_exe copyq.exe"))
-        }
-    } catch as err {
-        SysUtils.ShowTip("❌ 启动 CopyQ 失败：" . err.Message, -2500)
-    }
-}
-
-; ==============================================================================
-;           【微信输入法快速启动】
-; ==============================================================================
-
-TriggerWeType(*) {
-    global APP_WeType
-    RadialCluster.HideAll()
-
-    if !FileExist(APP_WeType) {
-        SysUtils.ShowTip("❌ 未找到微信输入法快捷方式：`n" . APP_WeType, -2500)
-        return
-    }
-
-    try {
-        Run('"' APP_WeType '"')
-        SysUtils.ShowTip("⌨️ 正在打开微信输入法...", -1500)
-    } catch as err {
-        SysUtils.ShowTip("❌ 启动微信输入法失败：" . err.Message, -2500)
-    }
-}
-
-; ==============================================================================
-;           【微信快速打开 (Ctrl+Alt+W)】
-; ==============================================================================
-
-TriggerWeChat(*) {
-    RadialCluster.HideAll()
-    SendEvent("^!w")
-}
-
-; ==============================================================================
-;           【当前激活窗口极速 Ctrl+F 剪贴板内容查询 (find.png)】
-; ==============================================================================
-
-IsValidFindTargetWindow(hwnd, myPID := 0) {
-    if (!hwnd || !WinExist("ahk_id " . hwnd))
-        return false
-
-    if (!myPID)
-        myPID := ProcessExist()
-
-    try {
-        if (WinGetPID("ahk_id " . hwnd) == myPID)
-            return false
-    } catch {
-        return false
-    }
-
-    cls := ""
-    try cls := WinGetClass("ahk_id " . hwnd)
-    static shellClasses := Map(
-        "Progman", true,
-        "WorkerW", true,
-        "Shell_TrayWnd", true,
-        "Shell_SecondaryTrayWnd", true,
-        "Windows.UI.Core.CoreWindow", true,
-        "XamlExplorerHostIslandWindow", true,
-        "NotifyIconOverflowWindow", true,
-        "MultitaskingViewFrame", true,
-        "ForegroundStaging", true
-    )
-    if (cls == "" || shellClasses.Has(cls))
-        return false
-
-    return true
-}
-
-ResolveFindTargetWindow() {
-    global g_LastActiveTargetWin
-    myPID := ProcessExist()
-
-    ; 1. 优先锁定当前激活窗口（自动穿透子控件至顶层主窗口）
-    actHwnd := WinActive("A")
-    if (actHwnd) {
-        rootHwnd := DllCall("User32\GetAncestor", "Ptr", actHwnd, "UInt", 2, "Ptr")
-        candHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : actHwnd
-        if IsValidFindTargetWindow(candHwnd, myPID)
-            return candHwnd
-    }
-
-    ; 2. 失焦或从托盘呼出时，回退至最近划词/活动目标窗口
-    if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
-        rootLast := DllCall("User32\GetAncestor", "Ptr", g_LastActiveTargetWin, "UInt", 2, "Ptr")
-        candLast := (rootLast && WinExist("ahk_id " . rootLast)) ? rootLast : g_LastActiveTargetWin
-        if IsValidFindTargetWindow(candLast, myPID)
-            return candLast
-    }
-
-    ; 3. 兜底检测鼠标指针所在窗口
-    oldCoord := A_CoordModeMouse
-    CoordMode("Mouse", "Screen")
-    MouseGetPos(,, &hoverHwnd)
-    CoordMode("Mouse", oldCoord)
-
-    if (hoverHwnd) {
-        rootHover := DllCall("User32\GetAncestor", "Ptr", hoverHwnd, "UInt", 2, "Ptr")
-        candHover := (rootHover && WinExist("ahk_id " . rootHover)) ? rootHover : hoverHwnd
-        if IsValidFindTargetWindow(candHover, myPID)
-            return candHover
-    }
-
-    return 0
-}
-
-ExtractFindQueryText(&isImageOnly := false) {
-    global g_LastCopiedText
-    isImageOnly := false
-
-    ; 1. 若剪贴板为资源管理器复制的文件 (CF_HDROP: 15)，提取首个有效文件名作为搜索词
-    if DllCall("IsClipboardFormatAvailable", "UInt", 15) {
-        rawPaths := SysUtils.SafeGetClipboard()
-        if (rawPaths != "") {
-            lines := StrSplit(rawPaths, "`n", "`r")
-            for line in lines {
-                cleanPath := Trim(line, ' "`t')
-                if (cleanPath != "" && FileExist(cleanPath)) {
-                    SplitPath(cleanPath, &outFileName)
-                    if (outFileName != "")
-                        return outFileName
-                }
-            }
-        }
-    }
-
-    ; 2. 读取当前剪贴板纯文本
-    rawClip := SysUtils.SafeGetClipboard()
-    trimmed := Trim(rawClip, " `t`r`n")
-
-    if (trimmed == "") {
-        ; 检测是否为纯位图图像 (CF_BITMAP: 2, CF_DIB: 8, CF_DIBV5: 17)
-        if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
-         || DllCall("IsClipboardFormatAvailable", "UInt", 8)
-         || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
-            isImageOnly := true
-            return ""
-        }
-        trimmed := Trim(g_LastCopiedText, " `t`r`n")
-    }
-
-    if (trimmed == "")
-        return ""
-
-    ; 3. 多行与连续空白收敛为单空格，并限制最大长度防止撑爆单行搜索框
-    queryText := RegExReplace(trimmed, "[\r\n\t]+", " ")
-    queryText := RegExReplace(queryText, "\s{2,}", " ")
-    queryText := Trim(queryText, " ")
-
-    if (StrLen(queryText) > 200)
-        queryText := SubStr(queryText, 1, 200)
-
-    return queryText
-}
-
-; --- 左键点击 find.png：在目标窗口触发 Ctrl+F 并自动填入剪贴板查询词 ---
-TriggerFindAction(*) {
-    RadialCluster.HideAll()
-
-    isImageOnly := false
-    queryText := ExtractFindQueryText(&isImageOnly)
-    if (queryText == "") {
-        SysUtils.ShowTip(isImageOnly ? "⚠️ 当前剪贴板为图片，无可用查找文本" : "⚠️ 剪贴板中无有效查询文本", 1500)
-        return
-    }
-
-    targetHwnd := ResolveFindTargetWindow()
-    if (targetHwnd) {
-        SysUtils.BringToTop(targetHwnd)
-        WinWaitActive("ahk_id " . targetHwnd, , 0.45)
-        Sleep(25)
-    }
-
-    rawClip := SysUtils.SafeGetClipboard()
-    needRestoreClip := false
-    oldClip := ""
-    if (rawClip !== queryText) {
-        oldClip := SysUtils.SafeGetClipboardAll()
-        ClipboardWatcher.SuppressAutoImage(1200)
-        if SysUtils.SafeSetClipboard(queryText) {
-            needRestoreClip := true
-        }
-    }
-
-    try {
-        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
-        Sleep(20)
-        SendEvent("^f")
-        Sleep(120)
-        SendEvent("^a")
-        Sleep(25)
-        SendEvent("^v")
-        Sleep(45)
-
-        preview := (StrLen(queryText) > 24) ? (SubStr(queryText, 1, 24) . "…") : queryText
-        SysUtils.ShowTip("🔍 已查找：" . preview, 1200)
-    } finally {
-        if (needRestoreClip && IsObject(oldClip)) {
-            ClipboardWatcher.SuppressAutoImage(1200)
-            SysUtils.SafeSetClipboard(oldClip)
-        }
-    }
-}
-
-; --- 右键点击 find.png：在当前激活窗口发送 F3 跳转到下一个匹配项 ---
-TriggerFindNextAction(*) {
-    RadialCluster.HideAll()
-
-    targetHwnd := ResolveFindTargetWindow()
-    if (targetHwnd) {
-        SysUtils.BringToTop(targetHwnd)
-        WinWaitActive("ahk_id " . targetHwnd, , 0.45)
-        Sleep(20)
-    }
-
-    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
-    Sleep(15)
-    SendEvent("{F3}")
-}
-
-; ==============================================================================
-;           【浏览器标签页快捷关闭 / 恢复 (close-session.png)】
-;   - 支持 Chrome / Edge / Firefox 及 Chrome --app PWA 独立窗口
-;   - 空间位置优先：以唤起悬浮面板时的初始鼠标坐标为参考点精准定位浏览器窗口
-;   - 静默执行无 Toast 提示，完成后刷新 3s 专属保活延时并恢复面板置顶
-; ==============================================================================
-
-IsValidBrowserTabTargetWindow(hwnd, myPID := 0) {
-    if (!hwnd || !WinExist("ahk_id " . hwnd))
-        return false
-
-    if (!myPID)
-        myPID := ProcessExist()
-
-    try {
-        if (WinGetPID("ahk_id " . hwnd) == myPID)
-            return false
-    } catch {
-        return false
-    }
-
-    title := ""
-    try title := Trim(WinGetTitle("ahk_id " . hwnd))
-    catch
-        return false
-    if (title == "" || title == "RaymondPinnedCluster")
-        return false
-
-    if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
-        return false
-
-    minMax := 0
-    try minMax := WinGetMinMax("ahk_id " . hwnd)
-    catch
-        return false
-    if (minMax == -1)
-        return false
-
-    cloaked := 0
-    DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
-    if (cloaked != 0)
-        return false
-
-    exStyle := 0
-    try exStyle := WinGetExStyle("ahk_id " . hwnd)
-    catch
-        return false
-    if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-        return false
-
-    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
-    if (owner != 0)
-        return false
-
-    ww := 0, wh := 0
-    try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
-    catch
-        return false
-    if (ww < 150 || wh < 120)
-        return false
-
-    proc := ""
-    cls  := ""
-    try {
-        proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
-        cls  := WinGetClass("ahk_id " . hwnd)
-    } catch {
-        return false
-    }
-
-    isBrowser := ((proc == "chrome.exe" || proc == "msedge.exe") && cls == "Chrome_WidgetWin_1")
-              || (proc == "firefox.exe" && cls == "MozillaWindowClass")
-    if (!isBrowser)
-        return false
-
-    ; 排除开发者工具 (DevTools) 与画中画 (Picture-in-Picture)，允许普通窗口与 PWA 独立窗口
-    if RegExMatch(title, "i)^(DevTools|开发者工具)(\s|-|$)")
-        return false
-    if RegExMatch(title, "i)^(Picture in picture|Picture-in-Picture|画中画)(\s|$)")
-        return false
-
-    return true
-}
-
-ResolveBrowserTabTargetWindow() {
-    global g_LastActiveTargetWin
-    myPID := ProcessExist()
-
-    ; 优先使用鼠标唤起悬浮面板时的初始位置作为空间参考点；从固定面板触发时回退到当前鼠标位置
-    refX := 0, refY := 0
-    if (RadialCluster.hasInvokePos) {
-        refX := RadialCluster.invokeMouseX
-        refY := RadialCluster.invokeMouseY
-    } else {
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&refX, &refY)
-        CoordMode("Mouse", oldCoord)
-    }
-
-    static skipClasses := Map(
-        "Progman", true,
-        "WorkerW", true,
-        "Shell_TrayWnd", true,
-        "Shell_SecondaryTrayWnd", true,
-        "Windows.UI.Core.CoreWindow", true,
-        "XamlExplorerHostIslandWindow", true,
-        "Shell_InputSwitchTopLevelWindow", true,
-        "NotifyIconOverflowWindow", true,
-        "TaskListThumbnailWnd", true,
-        "MultitaskingViewFrame", true,
-        "ForegroundStaging", true
-    )
-
-    ; 1. 空间位置优先：沿 Z 序检查参考点正下方最顶层的常规应用窗口；同时记录其后方的浏览器作兜底
-    sawTopAppWindow := false
-    underlyingBrowser := 0
-
-    for hwnd in WinGetList() {
-        if (!hwnd || !WinExist("ahk_id " . hwnd))
-            continue
-
-        try {
-            if (WinGetPID("ahk_id " . hwnd) == myPID)
-                continue
-        } catch {
-            continue
-        }
-
-        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
-            continue
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            continue
-        if (minMax == -1)
-            continue
-
-        cloaked := 0
-        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
-        if (cloaked != 0)
-            continue
-
-        exStyle := 0
-        try exStyle := WinGetExStyle("ahk_id " . hwnd)
-        catch
-            continue
-        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-            continue
-
-        cls := ""
-        try cls := WinGetClass("ahk_id " . hwnd)
-        catch
-            continue
-        if (cls == "" || skipClasses.Has(cls))
-            continue
-
-        title := ""
-        try title := Trim(WinGetTitle("ahk_id " . hwnd))
-        catch
-            continue
-        if (title == "" || title == "RaymondPinnedCluster")
-            continue
-
-        wx := 0, wy := 0, ww := 0, wh := 0
-        try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-        catch
-            continue
-        if (ww <= 0 || wh <= 0)
-            continue
-
-        if (refX >= wx && refX < (wx + ww) && refY >= wy && refY < (wy + wh)) {
-            if (IsValidBrowserTabTargetWindow(hwnd, myPID)) {
-                if (!sawTopAppWindow)
-                    return hwnd
-                if (!underlyingBrowser)
-                    underlyingBrowser := hwnd
-            }
-            sawTopAppWindow := true
-        }
-    }
-
-    ; 2. 参考点正顶层不是浏览器时，回退至当前前景窗口
-    actHwnd := WinActive("A")
-    if (actHwnd) {
-        rootAct := DllCall("User32\GetAncestor", "Ptr", actHwnd, "UInt", 2, "Ptr")
-        candAct := (rootAct && WinExist("ahk_id " . rootAct)) ? rootAct : actHwnd
-        if (IsValidBrowserTabTargetWindow(candAct, myPID))
-            return candAct
-    }
-
-    ; 3. 回退至最近活动目标窗口
-    if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
-        rootLast := DllCall("User32\GetAncestor", "Ptr", g_LastActiveTargetWin, "UInt", 2, "Ptr")
-        candLast := (rootLast && WinExist("ahk_id " . rootLast)) ? rootLast : g_LastActiveTargetWin
-        if (IsValidBrowserTabTargetWindow(candLast, myPID))
-            return candLast
-    }
-
-    ; 4. 最后回退至参考点下方被遮挡的最顶层浏览器窗口
-    if (underlyingBrowser && IsValidBrowserTabTargetWindow(underlyingBrowser, myPID))
-        return underlyingBrowser
-
-    return 0
-}
-
-SendBrowserTabShortcut(actionType := "close") {
-    global g_FloatingGuisActive
-    static isBusy := false
-
-    if (isBusy)
-        return
-
-    isBusy := true
-    try {
-        targetHwnd := ResolveBrowserTabTargetWindow()
-        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
-            return
-
-        wasActive := (WinActive("A") == targetHwnd)
-        if (!wasActive) {
-            SysUtils.BringToTop(targetHwnd)
-            WinWaitActive("ahk_id " . targetHwnd, , 0.35)
-        }
-
-        ; 严格焦点门控：仅当前台窗口确实是已校验的浏览器窗口时才发送快捷键
-        if (!WinExist("ahk_id " . targetHwnd) || WinActive("A") != targetHwnd || !IsValidBrowserTabTargetWindow(targetHwnd))
-            return
-
-        Sleep(wasActive ? 15 : 25)
-        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
-        Sleep(10)
-
-        if (actionType == "restore") {
-            ; vk54 = T，确保中英文输入法下均稳定触发 Ctrl+Shift+T
-            SendEvent("{Ctrl Down}{Shift Down}")
-            Sleep(15)
-            SendEvent("{vk54}")
-            Sleep(15)
-            SendEvent("{Shift Up}{Ctrl Up}")
-        } else {
-            ; vk57 = W，确保中英文输入法下均稳定触发 Ctrl+W
-            SendEvent("{Ctrl Down}")
-            Sleep(15)
-            SendEvent("{vk57}")
-            Sleep(15)
-            SendEvent("{Ctrl Up}")
-        }
-    } finally {
-        isBusy := false
-        if (g_FloatingGuisActive) {
-            RadialCluster.ExtendDisplay(RadialCluster.GetCloseSessionDuration())
-        }
-    }
-}
-
-; 左键：精准关闭浏览器标签页 / PWA 窗口 (Ctrl+W)
-TriggerCloseBrowserTab(*) => SendBrowserTabShortcut("close")
-
-; 右键：精准恢复刚关闭的浏览器标签页 / 窗口 (Ctrl+Shift+T)
-TriggerRestoreBrowserTab(*) => SendBrowserTabShortcut("restore")
-
-; ==============================================================================
-;           【百度网盘 PWA 独立网页窗口 (baidunetdisk.png / \ + b)】
-; ==============================================================================
-
-TriggerBaiduNetdiskPwa(*) {
-    global URL_BaiduNetdisk
-    RadialCluster.HideAll()
-    targetUrl := (IsSet(URL_BaiduNetdisk) && URL_BaiduNetdisk != "")
-        ? URL_BaiduNetdisk
-        : "https://pan.baidu.com/disk/main#/index?category=all"
-    RunChromePWA(targetUrl)
-}
+#Include %A_LineFile%\..\externaltools\EtExplorerAndCommon.ahk
+#Include %A_LineFile%\..\externaltools\EtMarkText.ahk
+#Include %A_LineFile%\..\externaltools\EtDevTools.ahk
+#Include %A_LineFile%\..\externaltools\EtAppLaunchers.ahk
+#Include %A_LineFile%\..\externaltools\EtQuickFind.ahk
+#Include %A_LineFile%\..\externaltools\EtBrowserAndPwa.ahk
 ````
 
 ---
 
-### 15. `Z-Modules\FastEscCloseMonitorWindows.ahk`
+### 14. `Z-Modules\FastEscCloseMonitorWindows.ahk`
 
 * **文件名**：`FastEscCloseMonitorWindows.ahk`
 * **相对路径**：`Z-Modules\FastEscCloseMonitorWindows.ahk`
@@ -7277,7 +5535,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 
 ---
 
-### 16. `Z-Modules\Hotkeys.ahk`
+### 15. `Z-Modules\Hotkeys.ahk`
 
 * **文件名**：`Hotkeys.ahk`
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
@@ -7307,197 +5565,7 @@ InstallKeybdHook(true, true)  ; 强制将 AHK 键盘钩子置于最前端，优�
 
 ---
 
-### 17. `Z-Modules\KuboSearch.ahk`
-
-* **文件名**：`KuboSearch.ahk`
-* **相对路径**：`Z-Modules\KuboSearch.ahk`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\KuboSearch.ahk`
-* **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：177 行
-
-````autohotkey
-#Requires AutoHotkey v2.0
-; ==============================================================================
-; 文件: Z-Modules\KuboSearch.ahk
-; 说明: 影视多站点聚合搜索 (kubo.png) 独立普通浏览器窗口调度模块
-;       同一个普通浏览器新窗口 (--new-window) 同时打开酷播 + Vidhub：
-;       - 左键：搜索剪贴板/最近划词影视名称，为空时打开两个站点首页
-;       - 右键：直接打开两个站点首页
-; ==============================================================================
-
-class KuboSearch {
-    static isBusy := false
-
-    ; --- 返回需要在同一个普通浏览器窗口中同时打开的影视站点列表 ---
-    ; {q} 会被替换为 UTF-8 URL 编码后的关键词；为空时打开 homeUrl
-    static GetSites() {
-        global URL_Kubo, URL_KuboSearch, URL_Vidhub, URL_VidhubSearch
-
-        kuboHome := (IsSet(URL_Kubo) && URL_Kubo != "") ? URL_Kubo : "https://kubb.tv/"
-        kuboSearch := (IsSet(URL_KuboSearch) && URL_KuboSearch != "")
-            ? URL_KuboSearch
-            : (RTrim(kuboHome, "/") . "/search/{q}")
-
-        vidhubHome := (IsSet(URL_Vidhub) && URL_Vidhub != "") ? URL_Vidhub : "https://vidhub.cc/"
-        vidhubSearch := (IsSet(URL_VidhubSearch) && URL_VidhubSearch != "")
-            ? URL_VidhubSearch
-            : (RTrim(vidhubHome, "/") . "/vodsearch/-------------.html?wd={q}")
-
-        return [
-            {
-                name: "酷播",
-                searchUrl: kuboSearch,
-                homeUrl: kuboHome
-            },
-            {
-                name: "Vidhub",
-                searchUrl: vidhubSearch,
-                homeUrl: vidhubHome
-            }
-        ]
-    }
-
-    ; --- 提取剪贴板 / 最近划词文本 (兼容多行收敛与图片剪贴板拦截) ---
-    static ExtractSearchKeyword(&isImageOnly := false) {
-        global g_LastCopiedText
-        isImageOnly := false
-
-        rawClip := SysUtils.SafeGetClipboard()
-        trimmed := Trim(rawClip, " `t`r`n")
-
-        if (trimmed == "") {
-            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
-             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
-             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
-                isImageOnly := true
-                return ""
-            }
-            trimmed := Trim(g_LastCopiedText, " `t`r`n")
-        }
-
-        if (trimmed == "")
-            return ""
-
-        keyword := RegExReplace(trimmed, "[\r\n\t]+", " ")
-        keyword := RegExReplace(keyword, "\s{2,}", " ")
-        keyword := Trim(keyword, " ")
-
-        if (StrLen(keyword) > 200)
-            keyword := SubStr(keyword, 1, 200)
-
-        return keyword
-    }
-
-    ; --- 解析用于普通网页窗口打开的浏览器可执行路径 (Chrome 优先，Edge 兜底) ---
-    static ResolveBrowserExe() {
-        global PATH_Chrome, PATH_Edge
-        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
-            return PATH_Chrome
-
-        chromeCandidates := [
-            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
-            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
-            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
-        ]
-        for p in chromeCandidates {
-            if (p != "" && FileExist(p))
-                return p
-        }
-
-        if (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge))
-            return PATH_Edge
-
-        return "chrome.exe"
-    }
-
-    ; --- 拼接多站点命令行 URL 参数 (同一个窗口多标签打开) ---
-    static BuildUrlArgs(encodedQuery := "") {
-        urlArgs := ""
-        for site in this.GetSites() {
-            targetUrl := (encodedQuery != "")
-                ? StrReplace(site.searchUrl, "{q}", encodedQuery)
-                : site.homeUrl
-            urlArgs .= ' "' . targetUrl . '"'
-        }
-        return urlArgs
-    }
-
-    ; --- 内部方法：使用普通浏览器新窗口 (--new-window，不加 --app) 同时打开全部站点 ---
-    static OpenSitesWindow(encodedQuery := "", keyword := "", fromEmptyClip := false) {
-        browserExe := this.ResolveBrowserExe()
-        urlArgs := this.BuildUrlArgs(encodedQuery)
-        newWinFlag := InStr(browserExe, "firefox.exe") ? "-new-window" : "--new-window"
-
-        try {
-            Run('"' . browserExe . '" ' . newWinFlag . urlArgs)
-            if (encodedQuery != "") {
-                preview := (StrLen(keyword) > 28) ? (SubStr(keyword, 1, 28) . "…") : keyword
-                SysUtils.ShowTip("🎬 影视搜索（酷播 + Vidhub）：" . preview, 1600)
-            } else {
-                tipMsg := fromEmptyClip
-                    ? "🎬 剪贴板为空，已打开酷播 & Vidhub 首页"
-                    : "🎬 已打开酷播 & Vidhub 首页"
-                SysUtils.ShowTip(tipMsg, 1600)
-            }
-        } catch as err {
-            SysUtils.ShowTip("❌ 启动浏览器打开影视站点失败：" . err.Message, 2200)
-        }
-    }
-
-    ; --- 右键入口：直接打开酷播 & Vidhub 首页 ---
-    static OpenHome(*) {
-        RadialCluster.HideAll()
-
-        if (this.isBusy)
-            return
-
-        this.isBusy := true
-        try {
-            this.OpenSitesWindow("", "", false)
-        } finally {
-            this.isBusy := false
-        }
-    }
-
-    ; --- 左键主调度入口：在同一个普通浏览器新窗口同时搜索酷播 + Vidhub ---
-    static Execute(*) {
-        RadialCluster.HideAll()
-
-        if (this.isBusy)
-            return
-
-        isImageOnly := false
-        keyword := this.ExtractSearchKeyword(&isImageOnly)
-        if (keyword == "" && isImageOnly) {
-            SysUtils.ShowTip("⚠️ 当前剪贴板为图片，无可用搜索文本", 1500)
-            return
-        }
-
-        this.isBusy := true
-        try {
-            if (keyword == "") {
-                this.OpenSitesWindow("", "", true)
-                return
-            }
-
-            encoded := SysUtils.UriEncode(keyword)
-            this.OpenSitesWindow(encoded, keyword, false)
-        } finally {
-            this.isBusy := false
-        }
-    }
-}
-
-; ==============================================================================
-;           【全局悬浮图标回调入口】
-; ==============================================================================
-TriggerKuboSearch(*) => KuboSearch.Execute()
-TriggerKuboHome(*)   => KuboSearch.OpenHome()
-````
-
----
-
-### 18. `Z-Modules\LauncherManager.ahk`
+### 16. `Z-Modules\LauncherManager.ahk`
 
 * **文件名**：`LauncherManager.ahk`
 * **相对路径**：`Z-Modules\LauncherManager.ahk`
@@ -7699,5 +5767,2131 @@ class LauncherManager {
     }
 }
 `````
+
+---
+
+### 17. `Z-Modules\PWAManager.ahk`
+
+* **文件名**：`PWAManager.ahk`
+* **相对路径**：`Z-Modules\PWAManager.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\PWAManager.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：1182 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\PWAManager.ahk
+; 说明: Chrome PWA 自定义快捷键动态挂载引擎 + Chrome 标签页/应用窗口双向互转引擎
+;       支持 F2 + c 与悬浮图标 (pwa.png) 触发：
+;         - 标准窗口标签页 -> 剥离原标签并在原槽位转为独立应用窗口 (--app)
+;         - 应用窗口 (--app) -> 剥离原窗口并在原槽位还原为带标签栏的标准单标签窗口
+;         - 主动唤醒 Chromium 渲染器无障碍树 + UIA/MSAA/PWA菜单三级提取 URL
+;         - 精准拦截非 Chrome、无痕/访客、DevTools、画中画及内置特殊页面
+;         - 完整继承原窗口显示器、分屏槽位、最大化与置顶(Pin)状态
+; ==============================================================================
+
+class PWAManager {
+    static registeredHotkeys := []
+    static isConverting      := false
+
+    ; --- 启动时初始化并挂载所有已启用的 PWA 快捷键与 F2 + c 双向转换热键 ---
+    static Init() {
+        global PATH_PWAConfigs
+        configs := this.LoadConfigs(PATH_PWAConfigs)
+        this.RegisterAll(configs)
+
+        ; 固定挂载 F2 + c 为 Chrome 标签页 <-> 应用窗口双向互转热键 (高优先级防覆盖)
+        try {
+            Hotkey("F2 & c", (*) => PWAManager.ToggleChromeAppMode(false), "On")
+            this.registeredHotkeys.Push("F2 & c")
+        }
+    }
+
+    ; --- 读取并解析 pwa_configs.json ---
+    static LoadConfigs(cfgPath) {
+        configs := []
+        if !FileExist(cfgPath)
+            return configs
+
+        content := ""
+        try content := FileRead(cfgPath, "UTF-8")
+        if (content == "")
+            return configs
+
+        ; 1. 优先使用 Windows htmlfile COM 原生 JSON.parse
+        try {
+            html := ComObject("htmlfile")
+            html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+            jsObj := html.parentWindow.JSON.parse(content)
+            len := jsObj.length
+            Loop len {
+                item := jsObj[A_Index - 1]
+                p := String(item.prefix)
+                k := String(item.key)
+                u := String(item.url)
+                n := String(item.name)
+                en := (item.enabled == true)
+
+                if (p != "" && k != "" && u != "") {
+                    configs.Push({
+                        name: n,
+                        prefix: p,
+                        key: k,
+                        url: u,
+                        enabled: en
+                    })
+                }
+            }
+            if (configs.Length > 0)
+                return configs
+        }
+
+        ; 2. 兜底回退：正则健壮容错解析器 (彻底杜绝系统环境/COM 缺失异常)
+        return this.ParseJsonFallback(content)
+    }
+
+    ; --- 正则容错解析 ---
+    static ParseJsonFallback(content) {
+        configs := []
+        pos := 1
+        while RegExMatch(content, 's)\{([^{}]+)\}', &blockMatch, pos) {
+            block := blockMatch[1]
+            pos := blockMatch.Pos + blockMatch.Len
+
+            name := "", prefix := "", key := "", url := "", enabled := true
+            if RegExMatch(block, '"name"\s*:\s*"([^"]+)"', &m)
+                name := m[1]
+            if RegExMatch(block, '"prefix"\s*:\s*"([^"]+)"', &m)
+                prefix := StrReplace(m[1], "\\", "\")
+            if RegExMatch(block, '"key"\s*:\s*"([^"]+)"', &m)
+                key := m[1]
+            if RegExMatch(block, '"url"\s*:\s*"([^"]+)"', &m)
+                url := m[1]
+            if RegExMatch(block, '"enabled"\s*:\s*(true|false)', &m)
+                enabled := (StrLower(m[1]) == "true")
+
+            if (prefix != "" && key != "" && url != "") {
+                configs.Push({
+                    name: name,
+                    prefix: prefix,
+                    key: key,
+                    url: url,
+                    enabled: enabled
+                })
+            }
+        }
+        return configs
+    }
+
+    ; --- 批量动态注册热键 ---
+    static RegisterAll(configs) {
+        this.registeredHotkeys := []
+
+        for item in configs {
+            if (!item.enabled)
+                continue
+
+            prefix := item.prefix
+            if (StrLower(prefix) == "f2") {
+                prefix := "F2"
+            }
+
+            if (prefix != "``" && prefix != "\" && prefix != "F2") {
+                continue
+            }
+
+            ; 保留 F2 & c 专用于 Chrome 标签页/应用窗口双向转换
+            if (prefix == "F2" && StrLower(item.key) == "c") {
+                continue
+            }
+
+            hotkeyStr := prefix . " & " . item.key
+            url := item.url
+
+            try {
+                Hotkey(hotkeyStr, ((targetUrl, *) => RunChromePWA(targetUrl)).Bind(url), "On")
+                this.registeredHotkeys.Push(hotkeyStr)
+            } catch as err {
+                ; 忽略单个非法按键，保证其他应用正常注册
+            }
+        }
+    }
+
+    ; ==========================================================================
+    ;       【Chrome 标签页 <-> 独立应用窗口 (--app) 双向互转引擎】
+    ; ==========================================================================
+
+    static ToggleChromeAppMode(fromFloatingIcon := false) {
+        global PATH_Chrome
+        if (this.isConverting)
+            return
+
+        this.isConverting := true
+        try {
+            if (fromFloatingIcon) {
+                RadialCluster.HideAll()
+                Sleep(30)
+            } else if GetKeyState("F2", "P") {
+                KeyWait("F2", "T0.25")
+            }
+
+            ; 1. 定位目标 Chrome 窗口
+            origHwnd := this.ResolveTargetChromeHwnd(fromFloatingIcon)
+            errMsg := ""
+            if !this.ValidateChromeWindow(&origHwnd, &errMsg) {
+                SysUtils.ShowTip(errMsg, 1800)
+                return
+            }
+
+            ; 2. 判定窗口形态 (标准窗口 vs 应用窗口) 并多通道提取当前页面 URL
+            isAppWindow := false
+            url := this.DetectModeAndGetUrl(origHwnd, &isAppWindow)
+
+            if !this.ValidateTargetUrl(url, &errMsg) {
+                SysUtils.ShowTip(errMsg, 2000)
+                return
+            }
+
+            safeUrl := StrReplace(Trim(url, " `t`r`n"), '"', "%22")
+
+            ; 3. 完整采集原窗口所属显示器、槽位、几何尺寸、最大化与置顶状态
+            slotState := this.CaptureWindowSlotState(origHwnd)
+
+            chromeExe := (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+                ? PATH_Chrome
+                : "C:\Program Files\Google\Chrome\Application\chrome.exe"
+            if !FileExist(chromeExe)
+                chromeExe := "chrome.exe"
+
+            ; 4. 启动前记录现有全部 Chrome 顶层句柄用于毫秒级差集捕获
+            existingWins := this.GetAllChromeTopWindows()
+
+            if (isAppWindow) {
+                ; --- 方向 A：应用窗口 (--app) -> 反向还原为带标签栏的标准单标签窗口 ---
+                try {
+                    Run('"' . chromeExe . '" --new-window "' . safeUrl . '"')
+                } catch as err {
+                    SysUtils.ShowTip("❌ 启动 Chrome 标准窗口失败：" . err.Message, 2200)
+                    return
+                }
+
+                newHwnd := this.WaitAndClaimNewChromeWindow(existingWins, origHwnd, 6000)
+                if (!newHwnd) {
+                    SysUtils.ShowTip("⚠️ 等待新标准窗口超时", 1800)
+                    return
+                }
+
+                ; 继承原槽位并无缝剥离关闭原应用窗口
+                this.ApplyInheritedSlotState(newHwnd, origHwnd, slotState, true)
+                if WinExist("ahk_id " . origHwnd) {
+                    try WinClose("ahk_id " . origHwnd)
+                }
+
+                SetTimer(() => PWAManager.ReassertInheritedSlotState(newHwnd, slotState), -220)
+                SysUtils.ShowTip("🌐 已还原为带标签栏的标准窗口", 1600)
+            } else {
+                ; --- 方向 B：标准窗口当前标签页 -> 剥离原标签并在原槽位转为独立应用窗口 ---
+                if (WinActive("A") != origHwnd) {
+                    SysUtils.BringToTop(origHwnd)
+                    WinWaitActive("ahk_id " . origHwnd, , 0.6)
+                    Sleep(30)
+                }
+
+                ; 剥离原标签页（多标签时仅关当前标签，单标签时原窗口自动关闭）
+                SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+                Sleep(15)
+                SendEvent("{Ctrl Down}w{Ctrl Up}")
+                Sleep(45)
+
+                try {
+                    Run('"' . chromeExe . '" --new-window --app="' . safeUrl . '"')
+                } catch as err {
+                    SysUtils.ShowTip("❌ 启动 Chrome 应用窗口失败：" . err.Message, 2200)
+                    return
+                }
+
+                newHwnd := this.WaitAndClaimNewChromeWindow(existingWins, origHwnd, 6000)
+                if (!newHwnd) {
+                    SysUtils.ShowTip("⚠️ 等待新应用窗口超时", 1800)
+                    return
+                }
+
+                ; 继承原窗口的槽位/尺寸/最大化/置顶状态
+                this.ApplyInheritedSlotState(newHwnd, origHwnd, slotState, false)
+
+                SetTimer(() => PWAManager.ReassertInheritedSlotState(newHwnd, slotState), -220)
+                SysUtils.ShowTip("📱 已转换为独立应用窗口", 1600)
+            }
+        } finally {
+            this.isConverting := false
+        }
+    }
+
+    ; --- 解析目标 Chrome 窗口 (快捷键取前台；悬浮图标支持前台 -> 最近焦点 -> 鼠标下方) ---
+    static ResolveTargetChromeHwnd(fromFloatingIcon := false) {
+        global g_LastActiveTargetWin
+
+        actHwnd := WinActive("A")
+        if (!fromFloatingIcon) {
+            return actHwnd
+        }
+
+        if this.IsChromeTopWindow(actHwnd)
+            return actHwnd
+
+        if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin && this.IsChromeTopWindow(g_LastActiveTargetWin))
+            return g_LastActiveTargetWin
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        hoverHwnd := GetTargetWindowUnderMouse(mX, mY)
+        if this.IsChromeTopWindow(hoverHwnd)
+            return hoverHwnd
+
+        return actHwnd
+    }
+
+    static IsChromeTopWindow(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+        rootHwnd := DllCall("User32\GetAncestor", "Ptr", hwnd, "UInt", 2, "Ptr")
+        if (rootHwnd && WinExist("ahk_id " . rootHwnd))
+            hwnd := rootHwnd
+        try {
+            if (StrLower(WinGetProcessName("ahk_id " . hwnd)) != "chrome.exe")
+                return false
+            return (WinGetClass("ahk_id " . hwnd) == "Chrome_WidgetWin_1")
+        }
+        return false
+    }
+
+    ; --- 严格校验窗口合法性并拦截特殊 Chrome 窗口 ---
+    static ValidateChromeWindow(&hwnd, &errMsg) {
+        errMsg := ""
+        if (!hwnd || !WinExist("ahk_id " . hwnd)) {
+            errMsg := "⚠️ 未检测到可转换的窗口"
+            return false
+        }
+
+        rootHwnd := DllCall("User32\GetAncestor", "Ptr", hwnd, "UInt", 2, "Ptr")
+        if (rootHwnd && WinExist("ahk_id " . rootHwnd))
+            hwnd := rootHwnd
+
+        proc := ""
+        cls  := ""
+        try {
+            proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+            cls  := WinGetClass("ahk_id " . hwnd)
+        } catch {
+            errMsg := "⚠️ 读取窗口信息失败"
+            return false
+        }
+
+        if (proc != "chrome.exe") {
+            errMsg := "⚠️ 当前窗口不是 Chrome 浏览器"
+            return false
+        }
+
+        if (cls != "Chrome_WidgetWin_1") {
+            errMsg := "🚫 已拦截：非 Chrome 主窗口"
+            return false
+        }
+
+        ; 拦截子弹窗、扩展浮窗与工具条窗口
+        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+        if (owner != 0) {
+            errMsg := "🚫 已拦截：子弹窗/扩展浮窗不支持转换"
+            return false
+        }
+
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000)) {
+            errMsg := "🚫 已拦截：工具浮窗不支持转换"
+            return false
+        }
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        if (minMax == -1) {
+            errMsg := "⚠️ 窗口已最小化，请先恢复后再转换"
+            return false
+        }
+
+        ww := 0, wh := 0
+        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+        if (ww < 200 || wh < 150) {
+            errMsg := "🚫 已拦截：微型浮窗不支持转换"
+            return false
+        }
+
+        title := ""
+        try title := Trim(WinGetTitle("ahk_id " . hwnd))
+        if (title == "") {
+            errMsg := "🚫 已拦截：无效空白窗口"
+            return false
+        }
+
+        ; 拦截开发者工具 (DevTools)
+        if RegExMatch(title, "i)^(DevTools|开发者工具)(\s|-|$)") {
+            errMsg := "🚫 已拦截：开发者工具窗口不支持转换"
+            return false
+        }
+
+        ; 拦截画中画 (Picture-in-Picture)
+        if RegExMatch(title, "i)^(Picture in picture|Picture-in-Picture|画中画)(\s|$)") {
+            errMsg := "🚫 已拦截：画中画窗口不支持转换"
+            return false
+        }
+
+        ; 拦截无痕模式与访客模式窗口
+        if RegExMatch(title, "i)(Incognito|无痕|\(Guest\)|（访客）|\s-\sGuest$|\s-\s访客$)") {
+            errMsg := "🚫 已拦截：无痕/访客窗口不支持转换"
+            return false
+        }
+
+        return true
+    }
+
+    ; ==========================================================================
+    ;   【窗口形态精准识别 + 三级 URL 提取 (Chromium 无障碍唤醒 / UIA / MSAA / PWA菜单)】
+    ; ==========================================================================
+
+    static DetectModeAndGetUrl(hwnd, &isAppWindow) {
+        hasVisibleBrowserChrome := false
+        hasWebAppToolbar := false
+        omniboxUrl := ""
+
+        ; 1. 先检查顶层框架控件 (严格校验可见性与非零尺寸，防止隐藏节点误判)
+        this.InspectBrowserFrameUia(hwnd, &hasVisibleBrowserChrome, &hasWebAppToolbar, &omniboxUrl)
+
+        title := ""
+        try title := Trim(WinGetTitle("ahk_id " . hwnd))
+        hasChromeTitleSuffix := RegExMatch(title, "i)\s-\sGoogle Chrome$") ? true : false
+
+        if (hasVisibleBrowserChrome) {
+            isAppWindow := false
+        } else if (hasWebAppToolbar) {
+            isAppWindow := true
+        } else {
+            isAppWindow := !hasChromeTitleSuffix
+        }
+
+        ; 2. 查找渲染子窗口并立即主动唤醒 Chromium 网页无障碍树
+        renderHwnds := this.GetChromeRenderHwnds(hwnd)
+        this.WakeChromiumAccessibility(hwnd, renderHwnds)
+
+        ; 3. 通道 1 & 2：轮询 UIA 全量 Document 节点 (30045 + 30093) 与 MSAA accValue(0)
+        ;    首次唤醒 Chromium AXTree 为异步过程，最多给 ~950ms 缓冲（通常 1~2 轮即命中）
+        bestSpecialUrl := ""
+        maxLoops := isAppWindow ? 12 : 4
+        Loop maxLoops {
+            ; 通道 1：UIA 遍历渲染子窗口 + 顶层窗口全部 Document 节点
+            docUrl := this.ReadDocumentUrlViaUia(hwnd, renderHwnds)
+            if (docUrl != "") {
+                if RegExMatch(docUrl, "i)^https?://")
+                    return docUrl
+                if (bestSpecialUrl == "")
+                    bestSpecialUrl := docUrl
+            }
+
+            ; 通道 2：MSAA 直接读取 Chrome_RenderWidgetHostHWND 根文档 accValue(0)
+            msaaUrl := this.ReadUrlViaMsaa(hwnd, renderHwnds)
+            if (msaaUrl != "") {
+                if RegExMatch(msaaUrl, "i)^https?://")
+                    return msaaUrl
+                if (bestSpecialUrl == "")
+                    bestSpecialUrl := msaaUrl
+            }
+
+            if (A_Index == 2 || A_Index == 5) {
+                this.WakeChromiumAccessibility(hwnd, renderHwnds)
+            }
+            if (A_Index < maxLoops)
+                Sleep(80)
+        }
+
+        if (bestSpecialUrl != "")
+            return bestSpecialUrl
+
+        ; 4. 通道 3：按窗口形态走专属兜底
+        if (!isAppWindow) {
+            if (omniboxUrl != "" && RegExMatch(omniboxUrl, "i)^[a-zA-Z][a-zA-Z0-9+\-.]*:")) {
+                return Trim(omniboxUrl, " `t`r`n")
+            }
+            return this.ReadUrlViaAddressBarFallback(hwnd)
+        } else {
+            ; PWA / --app 窗口专属兜底：触发右上角应用菜单中的「复制网址 / Copy URL」
+            return this.ReadPwaUrlViaAppMenuFallback(hwnd)
+        }
+    }
+
+    ; --- 查找所有 Chrome_RenderWidgetHostHWND 渲染子窗口 ---
+    static GetChromeRenderHwnds(hwnd) {
+        list := []
+        child := 0
+        Loop 8 {
+            child := DllCall("User32\FindWindowExW", "Ptr", hwnd, "Ptr", child, "Str", "Chrome_RenderWidgetHostHWND", "Ptr", 0, "Ptr")
+            if (!child)
+                break
+            list.Push(child)
+        }
+        return list
+    }
+
+    ; --- 发送非阻塞 WM_GETOBJECT 唤醒 Chromium 渲染器网页无障碍树 (kWebContents) ---
+    static WakeChromiumAccessibility(hwnd, renderHwnds) {
+        ; WM_GETOBJECT = 0x003D, SMTO_ABORTIFHUNG = 0x0002
+        ; lParam = 1 (Chromium MSAA 唤醒信号), -4 (OBJID_CLIENT), -25 (UiaRootObjectId)
+        res := 0
+        for rh in renderHwnds {
+            try DllCall("User32\SendMessageTimeoutW", "Ptr", rh, "UInt", 0x003D, "UPtr", 0, "Ptr", 1, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+            try DllCall("User32\SendMessageTimeoutW", "Ptr", rh, "UInt", 0x003D, "UPtr", 0, "Ptr", -4, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+            try DllCall("User32\SendMessageTimeoutW", "Ptr", rh, "UInt", 0x003D, "UPtr", 0, "Ptr", -25, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+        }
+        try DllCall("User32\SendMessageTimeoutW", "Ptr", hwnd, "UInt", 0x003D, "UPtr", 0, "Ptr", 1, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+        try DllCall("User32\SendMessageTimeoutW", "Ptr", hwnd, "UInt", 0x003D, "UPtr", 0, "Ptr", -4, "UInt", 0x0002, "UInt", 150, "UPtr*", &res)
+    }
+
+    ; --- 探测 Chrome 顶层框架：区分标准窗口控件与 PWA 应用工具栏 ---
+    static InspectBrowserFrameUia(hwnd, &hasVisibleBrowserChrome, &hasWebAppToolbar, &omniboxUrl) {
+        hasVisibleBrowserChrome := false
+        hasWebAppToolbar := false
+        omniboxUrl := ""
+
+        try {
+            uia := ComObject("{ff48dba4-60ef-4201-aa87-54103eef594e}", "{30cbe57d-d9d0-452a-ab13-7ac5ac4825ee}")
+            if !uia
+                return
+
+            pRoot := 0
+            ComCall(6, uia, "Ptr", hwnd, "Ptr*", &pRoot)
+            if !pRoot
+                return
+
+            try {
+                ; 1. 检查可见的地址栏 (OmniboxViewViews)
+                pOmni := this.FindUiaElementByClassName(uia, pRoot, "OmniboxViewViews")
+                if (pOmni) {
+                    try {
+                        if this.IsUiaElementVisibleOnScreen(pOmni) {
+                            hasVisibleBrowserChrome := true
+                            omniboxUrl := this.ReadUiaStringProp(pOmni, 30045)
+                            if (omniboxUrl == "")
+                                omniboxUrl := this.ReadUiaStringProp(pOmni, 30093)
+                        }
+                    } finally {
+                        ObjRelease(pOmni)
+                    }
+                }
+
+                ; 2. 检查可见的标签栏 (TabStrip)
+                if (!hasVisibleBrowserChrome) {
+                    pTabStrip := this.FindUiaElementByClassName(uia, pRoot, "TabStrip")
+                    if (pTabStrip) {
+                        try {
+                            if this.IsUiaElementVisibleOnScreen(pTabStrip) {
+                                hasVisibleBrowserChrome := true
+                            }
+                        } finally {
+                            ObjRelease(pTabStrip)
+                        }
+                    }
+                }
+
+                ; 3. 检查 PWA / --app 专属工具栏或应用菜单按钮
+                if (!hasVisibleBrowserChrome) {
+                    for appCls in ["WebAppFrameToolbarView", "WebAppMenuButton"] {
+                        pAppCtrl := this.FindUiaElementByClassName(uia, pRoot, appCls)
+                        if (pAppCtrl) {
+                            try {
+                                if this.IsUiaElementVisibleOnScreen(pAppCtrl) {
+                                    hasWebAppToolbar := true
+                                    break
+                                }
+                            } finally {
+                                ObjRelease(pAppCtrl)
+                            }
+                        }
+                    }
+                }
+            } finally {
+                ObjRelease(pRoot)
+            }
+        }
+    }
+
+    ; --- 通道 1：通过 UIA 遍历渲染子窗口及顶层窗口的所有 Document 节点提取 URL ---
+    static ReadDocumentUrlViaUia(hwnd, renderHwnds) {
+        bestSpecial := ""
+        try {
+            uia := ComObject("{ff48dba4-60ef-4201-aa87-54103eef594e}", "{30cbe57d-d9d0-452a-ab13-7ac5ac4825ee}")
+            if !uia
+                return ""
+
+            ; 构造 ControlType == UIA_DocumentControlTypeId (50030) 条件
+            varType := Buffer(24, 0)
+            NumPut("UShort", 3, varType, 0)     ; VT_I4
+            NumPut("Int", 50030, varType, 8)    ; UIA_DocumentControlTypeId
+            pCondDoc := 0
+            ComCall(23, uia, "Int", 30003, "Ptr", varType, "Ptr*", &pCondDoc)
+            if !pCondDoc
+                return ""
+
+            try {
+                ; 优先扫描 Chrome_RenderWidgetHostHWND，再扫描顶层 hwnd
+                targets := []
+                for rh in renderHwnds
+                    targets.Push(rh)
+                targets.Push(hwnd)
+
+                for target in targets {
+                    pRoot := 0
+                    try ComCall(6, uia, "Ptr", target, "Ptr*", &pRoot)
+                    if !pRoot
+                        continue
+
+                    try {
+                        ; 先直接检查 pRoot 本身是否暴露 URL
+                        rootUrl := this.ExtractUrlFromUiaElement(pRoot)
+                        if (rootUrl != "") {
+                            if RegExMatch(rootUrl, "i)^https?://")
+                                return rootUrl
+                            if (bestSpecial == "")
+                                bestSpecial := rootUrl
+                        }
+
+                        ; 使用 TreeScope_Subtree (7) + FindAll 扫描所有 Document 节点，避免命中空白 iframe
+                        pArr := 0
+                        try ComCall(6, pRoot, "Int", 7, "Ptr", pCondDoc, "Ptr*", &pArr)
+                        if (pArr) {
+                            try {
+                                arrLen := 0
+                                ComCall(3, pArr, "Int*", &arrLen)
+                                Loop Min(arrLen, 16) {
+                                    pDoc := 0
+                                    ComCall(4, pArr, "Int", A_Index - 1, "Ptr*", &pDoc)
+                                    if !pDoc
+                                        continue
+                                    try {
+                                        u := this.ExtractUrlFromUiaElement(pDoc)
+                                        if (u != "") {
+                                            if RegExMatch(u, "i)^https?://")
+                                                return u
+                                            if (bestSpecial == "" && !RegExMatch(u, "i)^about:blank$"))
+                                                bestSpecial := u
+                                        }
+                                    } finally {
+                                        ObjRelease(pDoc)
+                                    }
+                                }
+                            } finally {
+                                ObjRelease(pArr)
+                            }
+                        }
+                    } finally {
+                        ObjRelease(pRoot)
+                    }
+                }
+            } finally {
+                ObjRelease(pCondDoc)
+            }
+        }
+        return bestSpecial
+    }
+
+    static ExtractUrlFromUiaElement(pElem) {
+        if !pElem
+            return ""
+        ; 依次尝试 UIA_ValueValuePropertyId (30045) 与 UIA_LegacyIAccessibleValuePropertyId (30093)
+        for propId in [30045, 30093] {
+            val := Trim(this.ReadUiaStringProp(pElem, propId), " `t`r`n")
+            if (val != "" && RegExMatch(val, "i)^[a-zA-Z][a-zA-Z0-9+\-.]*:"))
+                return val
+        }
+        return ""
+    }
+
+    ; --- 通道 2：通过 MSAA IAccessible 直读 Chrome_RenderWidgetHostHWND 根文档 URL ---
+    static ReadUrlViaMsaa(hwnd, renderHwnds) {
+        bestSpecial := ""
+        try {
+            iidAcc := Buffer(16)
+            DllCall("ole32\CLSIDFromString", "Str", "{618736E0-3C3D-11CF-810C-00AA00389B71}", "Ptr", iidAcc)
+
+            targets := []
+            for rh in renderHwnds
+                targets.Push(rh)
+            targets.Push(hwnd)
+
+            for target in targets {
+                pAcc := 0
+                if (DllCall("oleacc\AccessibleObjectFromWindow", "Ptr", target, "UInt", 0xFFFFFFFC, "Ptr", iidAcc, "Ptr*", &pAcc) == 0 && pAcc) {
+                    try {
+                        acc := ComValue(9, pAcc)
+                        try _ := acc.accName(0)
+                        val := ""
+                        try val := Trim(String(acc.accValue(0)), " `t`r`n")
+                        if (val != "" && RegExMatch(val, "i)^[a-zA-Z][a-zA-Z0-9+\-.]*:")) {
+                            if RegExMatch(val, "i)^https?://")
+                                return val
+                            if (bestSpecial == "" && !RegExMatch(val, "i)^about:blank$"))
+                                bestSpecial := val
+                        }
+                    }
+                }
+            }
+        }
+        return bestSpecial
+    }
+
+    ; --- 通道 3（PWA 专属兜底）：通过 UIA 触发右上角应用菜单中的「复制网址 / Copy URL」 ---
+    static ReadPwaUrlViaAppMenuFallback(hwnd) {
+        global g_IsManualShowing
+        url := ""
+
+        try {
+            uia := ComObject("{ff48dba4-60ef-4201-aa87-54103eef594e}", "{30cbe57d-d9d0-452a-ab13-7ac5ac4825ee}")
+            if !uia
+                return ""
+
+            pRoot := 0
+            ComCall(6, uia, "Ptr", hwnd, "Ptr*", &pRoot)
+            if !pRoot
+                return ""
+
+            pMenuBtn := 0
+            try {
+                for btnCls in ["WebAppMenuButton", "BrowserAppMenuButton", "AppMenuButton"] {
+                    pCand := this.FindUiaElementByClassName(uia, pRoot, btnCls)
+                    if (pCand) {
+                        if this.IsUiaElementVisibleOnScreen(pCand) {
+                            pMenuBtn := pCand
+                            break
+                        }
+                        ObjRelease(pCand)
+                    }
+                }
+            } finally {
+                ObjRelease(pRoot)
+            }
+
+            if !pMenuBtn
+                return ""
+
+            g_IsManualShowing := true
+            SetTimer(() => (g_IsManualShowing := false), -1200)
+            oldClip := SysUtils.SafeGetClipboardAll()
+
+            menuOpened := false
+            try {
+                if (WinActive("A") != hwnd) {
+                    SysUtils.BringToTop(hwnd)
+                    WinWaitActive("ahk_id " . hwnd, , 0.6)
+                    Sleep(30)
+                }
+
+                SysUtils.SafeSetClipboard("")
+
+                ; 优先通过 InvokePattern (10000) 打开应用菜单
+                pInvoke := 0
+                try ComCall(16, pMenuBtn, "Int", 10000, "Ptr*", &pInvoke)
+                if (pInvoke) {
+                    try {
+                        if (ComCall(3, pInvoke) == 0)
+                            menuOpened := true
+                    } finally {
+                        ObjRelease(pInvoke)
+                    }
+                }
+
+                ; 回退：使用 ExpandCollapsePattern (10005)
+                if (!menuOpened) {
+                    pExpand := 0
+                    try ComCall(16, pMenuBtn, "Int", 10005, "Ptr*", &pExpand)
+                    if (pExpand) {
+                        try {
+                            if (ComCall(3, pExpand) == 0)
+                                menuOpened := true
+                        } finally {
+                            ObjRelease(pExpand)
+                        }
+                    }
+                }
+
+                if (menuOpened) {
+                    Sleep(140)
+                    clicked := false
+                    Loop 5 {
+                        if this.ClickChromeMenuCopyUrlItem(uia) {
+                            clicked := true
+                            break
+                        }
+                        Sleep(70)
+                    }
+
+                    if (clicked) {
+                        if ClipWait(0.5, 1) {
+                            url := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+                        }
+                    } else {
+                        SendEvent("{Esc}")
+                        Sleep(30)
+                    }
+                }
+            } finally {
+                ObjRelease(pMenuBtn)
+                SysUtils.SafeSetClipboard(oldClip)
+            }
+        }
+        return url
+    }
+
+    ; --- 在当前可见的 Chrome 弹出菜单中定位并触发「复制网址 / Copy URL」 ---
+    static ClickChromeMenuCopyUrlItem(uia) {
+        varType := Buffer(24, 0)
+        NumPut("UShort", 3, varType, 0)     ; VT_I4
+        NumPut("Int", 50011, varType, 8)    ; UIA_MenuItemControlTypeId
+        pCondItem := 0
+        ComCall(23, uia, "Int", 30003, "Ptr", varType, "Ptr*", &pCondItem)
+        if !pCondItem
+            return false
+
+        try {
+            for winHwnd in WinGetList("ahk_exe chrome.exe") {
+                if !WinExist("ahk_id " . winHwnd)
+                    continue
+                if !DllCall("User32\IsWindowVisible", "Ptr", winHwnd)
+                    continue
+
+                cls := ""
+                try cls := WinGetClass("ahk_id " . winHwnd)
+                if !InStr(cls, "Chrome_WidgetWin_")
+                    continue
+
+                pWinRoot := 0
+                try ComCall(6, uia, "Ptr", winHwnd, "Ptr*", &pWinRoot)
+                if !pWinRoot
+                    continue
+
+                try {
+                    pArr := 0
+                    try ComCall(6, pWinRoot, "Int", 4, "Ptr", pCondItem, "Ptr*", &pArr)
+                    if !pArr
+                        continue
+
+                    try {
+                        arrLen := 0
+                        ComCall(3, pArr, "Int*", &arrLen)
+                        Loop arrLen {
+                            pItem := 0
+                            ComCall(4, pArr, "Int", A_Index - 1, "Ptr*", &pItem)
+                            if !pItem
+                                continue
+                            try {
+                                itemName := Trim(this.ReadUiaStringProp(pItem, 30005))
+                                if RegExMatch(itemName, "i)^(复制网址|复制链接|Copy URL)(\s|$|\()|复制网址|Copy URL") {
+                                    pInvoke := 0
+                                    try ComCall(16, pItem, "Int", 10000, "Ptr*", &pInvoke)
+                                    if (pInvoke) {
+                                        try {
+                                            ComCall(3, pInvoke)
+                                            return true
+                                        } finally {
+                                            ObjRelease(pInvoke)
+                                        }
+                                    }
+                                }
+                            } finally {
+                                ObjRelease(pItem)
+                            }
+                        }
+                    } finally {
+                        ObjRelease(pArr)
+                    }
+                } finally {
+                    ObjRelease(pWinRoot)
+                }
+            }
+        } finally {
+            ObjRelease(pCondItem)
+        }
+        return false
+    }
+
+    static IsUiaElementVisibleOnScreen(pElem) {
+        if (!pElem)
+            return false
+
+        ; 1. 检查 UIA_IsOffscreenPropertyId (30022)
+        outVar := Buffer(24, 0)
+        if (ComCall(10, pElem, "Int", 30022, "Ptr", outVar) == 0) {
+            isOffscreen := false
+            if (NumGet(outVar, 0, "UShort") == 11) { ; VT_BOOL
+                isOffscreen := (NumGet(outVar, 8, "Short") != 0)
+            }
+            DllCall("OleAut32\VariantClear", "Ptr", outVar)
+            if (isOffscreen)
+                return false
+        }
+
+        ; 2. 检查 BoundingRectangle 宽高必须 > 5px (过滤折叠/零尺寸占位控件)
+        rectBuf := Buffer(16, 0)
+        if (ComCall(43, pElem, "Ptr", rectBuf) == 0) {
+            rL := NumGet(rectBuf, 0, "Int")
+            rT := NumGet(rectBuf, 4, "Int")
+            rR := NumGet(rectBuf, 8, "Int")
+            rB := NumGet(rectBuf, 12, "Int")
+            if ((rR - rL) > 5 && (rB - rT) > 5)
+                return true
+        }
+        return false
+    }
+
+    static FindUiaElementByClassName(uia, pRoot, clsName) {
+        bstr := DllCall("OleAut32\SysAllocString", "WStr", clsName, "Ptr")
+        if !bstr
+            return 0
+
+        pFound := 0
+        try {
+            varCls := Buffer(24, 0)
+            NumPut("UShort", 8, varCls, 0) ; VT_BSTR
+            NumPut("Ptr", bstr, varCls, 8)
+
+            pCond := 0
+            ComCall(23, uia, "Int", 30012, "Ptr", varCls, "Ptr*", &pCond) ; UIA_ClassNamePropertyId
+            if (pCond) {
+                try {
+                    ComCall(5, pRoot, "Int", 4, "Ptr", pCond, "Ptr*", &pFound) ; FindFirst(Descendants)
+                } finally {
+                    ObjRelease(pCond)
+                }
+            }
+        } finally {
+            DllCall("OleAut32\SysFreeString", "Ptr", bstr)
+        }
+        return pFound
+    }
+
+    static ReadUiaStringProp(pElem, propId) {
+        val := ""
+        outVar := Buffer(24, 0)
+        if (ComCall(10, pElem, "Int", propId, "Ptr", outVar) == 0) {
+            try {
+                if (NumGet(outVar, 0, "UShort") == 8) { ; VT_BSTR
+                    bstr := NumGet(outVar, 8, "Ptr")
+                    if (bstr) {
+                        val := StrGet(bstr, "UTF-16")
+                    }
+                }
+            } finally {
+                DllCall("OleAut32\VariantClear", "Ptr", outVar)
+            }
+        }
+        return val
+    }
+
+    ; --- 标准窗口地址栏无痕兜底读 URL (临时屏蔽 ClipboardWatcher，读完恢复原剪贴板) ---
+    static ReadUrlViaAddressBarFallback(hwnd) {
+        global g_IsManualShowing
+        url := ""
+
+        g_IsManualShowing := true
+        SetTimer(() => (g_IsManualShowing := false), -750)
+
+        oldClip := SysUtils.SafeGetClipboardAll()
+        try {
+            if (WinActive("A") != hwnd) {
+                SysUtils.BringToTop(hwnd)
+                WinWaitActive("ahk_id " . hwnd, , 0.6)
+                Sleep(30)
+            }
+
+            SysUtils.SafeSetClipboard("")
+            SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+            Sleep(20)
+            SendEvent("{Ctrl Down}l{Ctrl Up}")
+            Sleep(65)
+            SendEvent("{Ctrl Down}c{Ctrl Up}")
+
+            if ClipWait(0.35, 1) {
+                url := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+            }
+            SendEvent("{Esc}")
+            Sleep(20)
+        } finally {
+            SysUtils.SafeSetClipboard(oldClip)
+        }
+        return url
+    }
+
+    ; --- 校验目标 URL，拦截浏览器内置页面与非法协议 ---
+    static ValidateTargetUrl(url, &errMsg) {
+        errMsg := ""
+        cleanUrl := Trim(url, " `t`r`n")
+        if (cleanUrl == "") {
+            errMsg := "🚫 已拦截：当前为空白页或无法读取网页地址"
+            return false
+        }
+
+        if RegExMatch(cleanUrl, "i)^(chrome|chrome-extension|chrome-search|chrome-untrusted|devtools|edge|about|view-source|javascript|data|blob):") {
+            errMsg := "🚫 已拦截：浏览器内置/特殊页面不支持转换"
+            return false
+        }
+
+        if RegExMatch(cleanUrl, "i)^file://") {
+            errMsg := "🚫 已拦截：本地文件页面不支持转换"
+            return false
+        }
+
+        if !RegExMatch(cleanUrl, "i)^https?://") {
+            errMsg := "🚫 已拦截：仅支持普通网页 (http/https) 转换"
+            return false
+        }
+
+        return true
+    }
+
+    ; --- 采集原窗口完整槽位与布局快照 ---
+    static CaptureWindowSlotState(hwnd) {
+        minMax := 0
+        wx := 0, wy := 0, ww := 0, wh := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+
+        mon := 1
+        slotIdx := 0
+        try mon := WindowTileManager.GetWindowMonitor(hwnd)
+        try slotIdx := WindowTileManager.GetWindowSlotIndex(hwnd, mon)
+
+        wasPinned := WindowTileManager.pinnedWindows.Has(hwnd)
+        pinSnapshot := ""
+        if (wasPinned) {
+            p := WindowTileManager.pinnedWindows[hwnd]
+            pinSnapshot := {
+                mon: p.mon,
+                slotIdx: p.slotIdx,
+                slot: p.slot,
+                w: p.HasOwnProp("w") ? p.w : ww,
+                h: p.HasOwnProp("h") ? p.h : wh
+            }
+        }
+
+        return {
+            minMax: minMax,
+            x: wx,
+            y: wy,
+            w: ww,
+            h: wh,
+            mon: mon,
+            slotIdx: slotIdx,
+            wasPinned: wasPinned,
+            pin: pinSnapshot
+        }
+    }
+
+    ; --- 采集当前全部 Chrome 顶层主窗口句柄 ---
+    static GetAllChromeTopWindows() {
+        winMap := Map()
+        try {
+            for hwnd in WinGetList("ahk_class Chrome_WidgetWin_1") {
+                if !WinExist("ahk_id " . hwnd)
+                    continue
+                proc := ""
+                try proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+                if (proc == "chrome.exe") {
+                    winMap[hwnd] := true
+                }
+            }
+        }
+        return winMap
+    }
+
+    ; --- 高频轮询锁定刚创建的新 Chrome 窗口并第一时间阻止 WindowTileManager 自动分屏改槽 ---
+    static WaitAndClaimNewChromeWindow(existingWins, origHwnd, timeoutMs := 6000) {
+        newHwnd := 0
+        startTime := A_TickCount
+
+        while (A_TickCount - startTime < timeoutMs) {
+            curWins := this.GetAllChromeTopWindows()
+            for hwnd, _ in curWins {
+                if (!existingWins.Has(hwnd) && hwnd != origHwnd) {
+                    WindowTileManager.SuppressAutoTile(hwnd, 3000)
+
+                    if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+                        continue
+
+                    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+                    if (owner != 0)
+                        continue
+
+                    w := 0, h := 0
+                    try WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+                    if (w > 120 && h > 120) {
+                        newHwnd := hwnd
+                        break 2
+                    }
+                }
+            }
+            Sleep(15)
+        }
+        return newHwnd
+    }
+
+    ; --- 将新窗口精准定位至原窗口继承的显示器、槽位、最大化或置顶状态 ---
+    static ApplyInheritedSlotState(newHwnd, origHwnd, state, isClosingOrig := false) {
+        if (!newHwnd || !WinExist("ahk_id " . newHwnd))
+            return
+
+        WindowTileManager.SuppressAutoTile(newHwnd, 3000)
+
+        if (state.wasPinned && IsObject(state.pin)) {
+            if (WindowTileManager.pinnedWindows.Has(origHwnd)) {
+                WindowTileManager.pinnedWindows.Delete(origHwnd)
+                if WinExist("ahk_id " . origHwnd) {
+                    try WinSetAlwaysOnTop(0, "ahk_id " . origHwnd)
+                }
+            }
+
+            if (WinGetMinMax("ahk_id " . newHwnd) != 0)
+                try WinRestore("ahk_id " . newHwnd)
+
+            try WinMove(state.x, state.y, state.w, state.h, "ahk_id " . newHwnd)
+            try WinSetAlwaysOnTop(1, "ahk_id " . newHwnd)
+
+            actW := 0, actH := 0
+            try WinGetPos(,, &actW, &actH, "ahk_id " . newHwnd)
+
+            WindowTileManager.pinnedWindows[newHwnd] := {
+                mon: state.pin.mon,
+                slotIdx: state.pin.slotIdx,
+                slot: state.pin.slot,
+                time: A_TickCount,
+                w: (actW > 0 ? actW : state.w),
+                h: (actH > 0 ? actH : state.h),
+                graceTime: A_TickCount + 1500
+            }
+
+            if (!isClosingOrig && origHwnd && WinExist("ahk_id " . origHwnd)) {
+                try WindowTileManager.EvacuateSlot(state.pin.mon, state.pin.slotIdx, newHwnd)
+            }
+        } else if (state.minMax == 1) {
+            curMinMax := 0
+            try curMinMax := WinGetMinMax("ahk_id " . newHwnd)
+            if (curMinMax == -1 || (curMinMax == 1 && state.mon > 0 && WindowTileManager.GetWindowMonitor(newHwnd) != state.mon)) {
+                try WinRestore("ahk_id " . newHwnd)
+                Sleep(20)
+                curMinMax := 0
+            }
+            mwL := state.x, mwT := state.y, mwR := state.x + state.w, mwB := state.y + state.h
+            if (state.mon > 0)
+                try MonitorGetWorkArea(state.mon, &mwL, &mwT, &mwR, &mwB)
+            if (curMinMax != 1) {
+                try WinMove(mwL, mwT, mwR - mwL, mwB - mwT, "ahk_id " . newHwnd)
+                Sleep(20)
+            }
+            try WinMaximize("ahk_id " . newHwnd)
+            if (WinExist("ahk_id " . newHwnd) && WinGetMinMax("ahk_id " . newHwnd) != 1)
+                DllCall("User32\ShowWindow", "Ptr", newHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+        } else {
+            if (WinGetMinMax("ahk_id " . newHwnd) != 0)
+                try WinRestore("ahk_id " . newHwnd)
+
+            try WinMove(state.x, state.y, state.w, state.h, "ahk_id " . newHwnd)
+        }
+
+        if (state.mon > 0 && state.slotIdx > 0) {
+            WindowTileManager.slotLastActiveTime[state.mon . "_" . state.slotIdx] := A_TickCount
+        }
+
+        SysUtils.BringToTop(newHwnd)
+    }
+
+    ; --- 延迟复检：防止 Chrome 首帧自绘时回写上次默认窗口坐标覆盖继承槽位 ---
+    static ReassertInheritedSlotState(newHwnd, state) {
+        if (!newHwnd || !WinExist("ahk_id " . newHwnd))
+            return
+
+        if (state.minMax == 1) {
+            curMinMax := 0
+            try curMinMax := WinGetMinMax("ahk_id " . newHwnd)
+            wrongMon := (curMinMax == 1 && state.mon > 0 && WindowTileManager.GetWindowMonitor(newHwnd) != state.mon)
+            if (curMinMax != 1 || wrongMon) {
+                if (curMinMax == -1 || wrongMon) {
+                    try WinRestore("ahk_id " . newHwnd)
+                    Sleep(20)
+                }
+                mwL := state.x, mwT := state.y, mwR := state.x + state.w, mwB := state.y + state.h
+                if (state.mon > 0)
+                    try MonitorGetWorkArea(state.mon, &mwL, &mwT, &mwR, &mwB)
+                try WinMove(mwL, mwT, mwR - mwL, mwB - mwT, "ahk_id " . newHwnd)
+                Sleep(20)
+                try WinMaximize("ahk_id " . newHwnd)
+                if (WinExist("ahk_id " . newHwnd) && WinGetMinMax("ahk_id " . newHwnd) != 1)
+                    DllCall("User32\ShowWindow", "Ptr", newHwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+            }
+        } else {
+            cx := 0, cy := 0, cw := 0, ch := 0
+            try WinGetPos(&cx, &cy, &cw, &ch, "ahk_id " . newHwnd)
+            if (Abs(cx - state.x) > 8 || Abs(cy - state.y) > 8 || Abs(cw - state.w) > 8 || Abs(ch - state.h) > 8) {
+                if (WinGetMinMax("ahk_id " . newHwnd) != 0)
+                    try WinRestore("ahk_id " . newHwnd)
+                try WinMove(state.x, state.y, state.w, state.h, "ahk_id " . newHwnd)
+            }
+
+            if (state.wasPinned && WindowTileManager.pinnedWindows.Has(newHwnd)) {
+                actW := 0, actH := 0
+                try WinGetPos(,, &actW, &actH, "ahk_id " . newHwnd)
+                pData := WindowTileManager.pinnedWindows[newHwnd]
+                if (actW > 0 && actH > 0) {
+                    pData.w := actW
+                    pData.h := actH
+                }
+                pData.graceTime := A_TickCount + 1000
+            }
+        }
+        SysUtils.BringToTop(newHwnd)
+    }
+}
+
+; 全局别名供 RadialCluster 悬浮图标 (pwa.png) 调用
+TriggerToggleChromeAppMode(*) => PWAManager.ToggleChromeAppMode(true)
+````
+
+---
+
+### 18. `Z-Modules\PinnedClusterManager.ahk`
+
+* **文件名**：`PinnedClusterManager.ahk`
+* **相对路径**：`Z-Modules\PinnedClusterManager.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\PinnedClusterManager.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：263 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\PinnedClusterManager.ahk
+; 说明: 固定置顶悬浮图标窗口管理桥接引擎 (端口 127.0.0.1:15060)
+; ==============================================================================
+
+class PinnedClusterManager {
+    static isBusy      := false
+    static pollTimerFn := ""
+
+    ; --- 初始化：注册 Win32 动作回调消息监听 ---
+    static Init() {
+        static msgAction := DllCall("User32\RegisterWindowMessage", "Str", "RAYMOND_PINNED_CLUSTER_ACTION", "UInt")
+        if (msgAction) {
+            OnMessage(msgAction, (*) => SetTimer(() => PinnedClusterManager.ProcessAction(), -1))
+        }
+        this.pollTimerFn := () => PinnedClusterManager.ProcessAction()
+    }
+
+    ; --- 检测当前是否已处于固定窗口展示状态 ---
+    static IsPinnedVisible() {
+        hwnd := WinExist("RaymondPinnedCluster")
+        if (!hwnd)
+            return false
+        return DllCall("User32\IsWindowVisible", "Ptr", hwnd) ? true : false
+    }
+
+    ; --- 构建当前所有启用图标的 JSON 数组 ---
+    static BuildItemsJson() {
+        global g_CurrentScale
+        RadialCluster.Init()
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+
+        hasPendingOriginal := RadialCluster.IsRecordOriginalPending()
+        itemsJson := "["
+        first := true
+
+        for id, item in RadialCluster.items {
+            if (id == "original" && !hasPendingOriginal)
+                continue
+            if (item.offY >= 230)
+                continue
+
+            iw := (item.customW > 0) ? item.customW : Round(44 * scale)
+            ih := (item.customH > 0) ? item.customH : Round(44 * scale)
+            ix := Round(item.offX * scale)
+            iy := Round(item.offY * scale)
+            if (item.isSpecialAlign && iw > 0) {
+                ix -= iw
+                iy -= (ih // 2)
+            }
+
+            if (!first)
+                itemsJson .= ","
+            first := false
+
+            itemsJson .= '{'
+                . '"id":"' . HttpHelper.EscapeJson(item.id) . '",'
+                . '"title":"' . HttpHelper.EscapeJson(item.title) . '",'
+                . '"icon_path":"' . HttpHelper.EscapeJson(item.iconPath) . '",'
+                . '"x":' . ix . ','
+                . '"y":' . iy . ','
+                . '"w":' . iw . ','
+                . '"h":' . ih . ','
+                . '"fallback":"' . HttpHelper.EscapeJson(item.fallbackText) . '"'
+                . '}'
+        }
+        itemsJson .= "]"
+        return itemsJson
+    }
+
+    ; --- 已固定状态下：将固定窗口位移至鼠标附近并保证不溢出鼠标所在屏幕 ---
+    static MoveToMouse() {
+        global PORT_PinnedCluster, g_AnchorX, g_AnchorY
+
+        SysUtils.CalcSafeAnchor()
+        itemsJson := this.BuildItemsJson()
+        payload := '{"anchor_x":' . g_AnchorX
+            . ',"anchor_y":' . g_AnchorY
+            . ',"ahk_hwnd":' . A_ScriptHwnd
+            . ',"items":' . itemsJson . '}'
+
+        port := IsSet(PORT_PinnedCluster) ? PORT_PinnedCluster : "15060"
+        res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/move", payload, false, 200)
+        if (res != "" && InStr(res, "OK")) {
+            this.StartFallbackPoll()
+            return true
+        }
+        return false
+    }
+
+    ; --- 点击 padlock.png：将当前所有可见悬浮图标固定为置顶可拖拽透明窗口 ---
+    static ShowFromRadialCluster(*) {
+        global PORT_PinnedCluster, g_AnchorX, g_AnchorY, g_LastActiveTargetWin
+
+        RadialCluster.Init()
+
+        ; 记录触发前的有效前台窗口
+        actHwnd := WinActive("A")
+        if (actHwnd && WinExist("ahk_id " . actHwnd)) {
+            tTitle := ""
+            try tTitle := WinGetTitle("ahk_id " . actHwnd)
+            if (tTitle != "RaymondPinnedCluster" && WinGetPID("ahk_id " . actHwnd) != ProcessExist()) {
+                g_LastActiveTargetWin := actHwnd
+            }
+        }
+
+        anchorX := g_AnchorX
+        anchorY := g_AnchorY
+
+        ; 立即隐藏临时 AHK 环形画布，无缝切换为 Python 独立置顶窗口
+        RadialCluster.HideAll()
+
+        itemsJson := this.BuildItemsJson()
+        payload := '{"anchor_x":' . anchorX
+            . ',"anchor_y":' . anchorY
+            . ',"ahk_hwnd":' . A_ScriptHwnd
+            . ',"toggle":true'
+            . ',"items":' . itemsJson . '}'
+
+        port := IsSet(PORT_PinnedCluster) ? PORT_PinnedCluster : "15060"
+        res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show", payload, false, 250)
+        if (res != "" && InStr(res, "OK")) {
+            this.StartFallbackPoll()
+            return
+        }
+
+        if this.EnsureServerRunning() {
+            res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show", payload, false, 600)
+            if (res2 != "" && InStr(res2, "OK")) {
+                this.StartFallbackPoll()
+                return
+            }
+        }
+
+        SysUtils.ShowTip("⚠️ 固定悬浮窗口服务未响应 (端口 " . port . ")", -2000)
+    }
+
+    ; --- 隐藏固定窗口 ---
+    static Hide(*) {
+        global PORT_PinnedCluster
+        port := IsSet(PORT_PinnedCluster) ? PORT_PinnedCluster : "15060"
+        HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide", "{}", false, 150)
+    }
+
+    ; --- 轻量兜底轮询 (固定窗口可见期间每 150ms 检查一次动作文件) ---
+    static StartFallbackPoll() {
+        if (this.pollTimerFn == "")
+            this.pollTimerFn := () => PinnedClusterManager.ProcessAction()
+        SetTimer(this.pollTimerFn, 150)
+    }
+
+    static StopFallbackPoll() {
+        if (this.pollTimerFn != "")
+            SetTimer(this.pollTimerFn, 0)
+    }
+
+    ; --- 执行 Python 固定面板传回的图标点击动作 (不关闭固定面板) ---
+    static ProcessAction() {
+        global g_LastActiveTargetWin
+
+        if (!WinExist("RaymondPinnedCluster") && !FileExist(A_ScriptDir "\Z-Modules\pinned_action.json")) {
+            this.StopFallbackPoll()
+            return
+        }
+
+        if (this.isBusy)
+            return
+
+        actionFile := A_ScriptDir "\Z-Modules\pinned_action.json"
+        if !FileExist(actionFile)
+            return
+
+        this.isBusy := true
+        try {
+            rawJson := ""
+            try rawJson := FileRead(actionFile, "UTF-8")
+            try FileDelete(actionFile)
+
+            if (rawJson == "")
+                return
+
+            itemId := ""
+            btnType := "left"
+            if RegExMatch(rawJson, '"id"\s*:\s*"([^"]+)"', &mId)
+                itemId := mId[1]
+            if RegExMatch(rawJson, '"button"\s*:\s*"([^"]+)"', &mBtn)
+                btnType := mBtn[1]
+
+            if (itemId == "" || itemId == "padlock" || btnType == "unpin") {
+                this.StopFallbackPoll()
+                return
+            }
+
+            actHwnd := WinActive("A")
+            if (actHwnd && WinExist("ahk_id " . actHwnd)) {
+                tTitle := ""
+                try tTitle := WinGetTitle("ahk_id " . actHwnd)
+                if (tTitle != "RaymondPinnedCluster" && WinGetPID("ahk_id " . actHwnd) != ProcessExist()) {
+                    g_LastActiveTargetWin := actHwnd
+                }
+            }
+
+            RadialCluster.Init()
+            if !RadialCluster.items.Has(itemId)
+                return
+
+            item := RadialCluster.items[itemId]
+            fnToCall := (btnType == "right" && item.rAction != "") ? item.rAction : item.action
+            if (fnToCall == "")
+                return
+
+            if (Type(fnToCall) == "String") {
+                %fnToCall%()
+            } else {
+                (fnToCall)()
+            }
+        } finally {
+            this.isBusy := false
+        }
+    }
+
+    ; --- 确保本地 Python 固定悬浮窗微服务常驻运行 (127.0.0.1:15060) ---
+    static EnsureServerRunning() {
+        global PORT_PinnedCluster, APP_PinnedClusterServerPy
+        port := IsSet(PORT_PinnedCluster) ? PORT_PinnedCluster : "15060"
+
+        try {
+            http := ComObject("WinHttp.WinHttpRequest.5.1")
+            http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+            http.SetTimeouts(80, 80, 80, 120)
+            http.Send()
+            if (http.Status == 200)
+                return true
+        }
+
+        serverScript := IsSet(APP_PinnedClusterServerPy) ? APP_PinnedClusterServerPy : (A_ScriptDir "\Z-Modules\pinned_cluster_server.py")
+        if !FileExist(serverScript)
+            return false
+
+        SplitPath(serverScript,, &workDir)
+        pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+        try {
+            Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            Loop 18 {
+                Sleep(100)
+                try {
+                    http := ComObject("WinHttp.WinHttpRequest.5.1")
+                    http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+                    http.SetTimeouts(80, 80, 80, 120)
+                    http.Send()
+                    if (http.Status == 200)
+                        return true
+                }
+            }
+        }
+        return false
+    }
+}
+
+; --- 全局别名供 RadialCluster 悬浮图标 (padlock.png) 调用 ---
+TriggerPinRadialCluster(*) => PinnedClusterManager.ShowFromRadialCluster()
+````
+
+---
+
+### 19. `Z-Modules\PromptManager.ahk`
+
+* **文件名**：`PromptManager.ahk`
+* **相对路径**：`Z-Modules\PromptManager.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\PromptManager.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：307 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\PromptManager.ahk
+; 说明: 独立提示词管理器 AHK 桥接引擎 (服务自启、前景窗口锁定、自动粘贴与剪贴板保底)
+; ==============================================================================
+
+class PromptManager {
+    static lastTargetHwnd   := 0
+    static pollCount        := 0
+    static isPasting        := false
+    static pollTimerFn      := ""
+
+    ; --- 初始化：注册 Win32 广播消息监听 ---
+    static Init() {
+        static msgPaste := DllCall("User32\RegisterWindowMessage", "Str", "RAYMOND_PROMPT_PASTE_TRIGGER", "UInt")
+        if (msgPaste) {
+            OnMessage(msgPaste, (wParam, lParam, msg, hwnd) => SetTimer(() => PromptManager.ProcessSelectedPrompt(wParam), -10))
+        }
+        this.pollTimerFn := () => PromptManager.PollSelectedPromptFile()
+    }
+
+    ; --- 呼出提示词管理器主面板 (` + d 或点击 prompt.png 悬浮图标) ---
+    static Show(openSetting := false) {
+        global PORT_PromptManager, g_LastActiveTargetWin
+        RadialCluster.HideAll()
+
+        port := IsSet(PORT_PromptManager) ? PORT_PromptManager : "15059"
+
+        ; 1. 锁定触发前的目标前景窗口句柄，用于确认后自动回填粘贴
+        actHwnd := WinExist("A")
+        myPID := ProcessExist()
+        if (actHwnd) {
+            try {
+                if (WinGetPID("ahk_id " . actHwnd) != myPID && !this.IsPromptServerWindow(actHwnd)) {
+                    this.lastTargetHwnd := actHwnd
+                }
+            }
+        }
+        if (!this.lastTargetHwnd && IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin && WinExist("ahk_id " . g_LastActiveTargetWin)) {
+            this.lastTargetHwnd := g_LastActiveTargetWin
+        }
+
+        ; 2. 获取鼠标当前屏幕物理坐标
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        ; 3. 清理残留的旧选择旗语文件并启动短时轮询兜底
+        selFile := A_ScriptDir "\Z-Resources\prompts\selected_prompt.json"
+        if FileExist(selFile) {
+            try FileDelete(selFile)
+        }
+        this.StartFallbackPoll()
+
+        endpoint := openSetting ? "/setting" : "/show"
+        payload := '{"x": ' . mX . ', "y": ' . mY . ', "target_hwnd": ' . this.lastTargetHwnd . '}'
+
+        DllCall("User32\AllowSetForegroundWindow", "Int", -1)
+        res := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 200)
+        if (res != "" && InStr(res, "OK"))
+            return
+
+        if this.EnsureServerRunning() {
+            res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 450)
+            if (res2 != "" && InStr(res2, "OK"))
+                return
+        }
+
+        SysUtils.ShowTip("⚠️ 提示词管理器服务未响应 (端口 " . port . ")", -2000)
+    }
+
+    ; --- 兜底轮询：面板打开期间每 120ms 检查一次 selected_prompt.json (最多持续 60 秒) ---
+    static StartFallbackPoll() {
+        this.pollCount := 0
+        if (this.pollTimerFn == "")
+            this.pollTimerFn := () => PromptManager.PollSelectedPromptFile()
+        SetTimer(this.pollTimerFn, 120)
+    }
+
+    static StopFallbackPoll() {
+        if (this.pollTimerFn != "")
+            SetTimer(this.pollTimerFn, 0)
+        this.pollCount := 0
+    }
+
+    static PollSelectedPromptFile() {
+        this.pollCount++
+        if (this.pollCount > 500) {
+            this.StopFallbackPoll()
+            return
+        }
+        selFile := A_ScriptDir "\Z-Resources\prompts\selected_prompt.json"
+        if FileExist(selFile) {
+            this.ProcessSelectedPrompt(this.lastTargetHwnd)
+        }
+    }
+
+    ; --- 核心执行：读取选中的提示词 -> 写入剪贴板保底 -> 尝试原地自动粘贴 ---
+    static ProcessSelectedPrompt(wParamHwnd := 0) {
+        if (this.isPasting)
+            return
+
+        selFile := A_ScriptDir "\Z-Resources\prompts\selected_prompt.json"
+        if !FileExist(selFile)
+            return
+
+        this.isPasting := true
+        this.StopFallbackPoll()
+
+        try {
+            rawJson := ""
+            try rawJson := FileRead(selFile, "UTF-8")
+            try FileDelete(selFile)
+
+            if (rawJson == "")
+                return
+
+            parsed := this.ParseSelectionJson(rawJson)
+            content := parsed.content
+            title   := parsed.title
+            targetHwnd := (parsed.targetHwnd > 0) ? parsed.targetHwnd : (wParamHwnd > 0 ? wParamHwnd : this.lastTargetHwnd)
+
+            if (content == "")
+                return
+
+            ; 1. 强制将提示词写入系统剪贴板并保留（即使后续粘贴失败，用户也可直接 Ctrl+V 粘贴）
+            clipOk := SysUtils.SafeSetClipboard(content)
+            if (clipOk) {
+                ClipWait(0.4, 1)
+            }
+
+            ; 2. 校验目标窗口是否适合接收自动粘贴
+            if (!this.IsValidPasteTarget(targetHwnd)) {
+                SysUtils.ShowTip("📋 已复制到剪贴板（可直接 Ctrl+V 粘贴）：" . title, 2200)
+                return
+            }
+
+            ; 3. 激活目标窗口并校验是否成功获得焦点
+            SysUtils.BringToTop(targetHwnd)
+            if !WinWaitActive("ahk_id " . targetHwnd, , 0.6) {
+                SysUtils.ShowTip("📋 未聚焦目标窗口，已保存至剪贴板（可直接 Ctrl+V）：" . title, 2400)
+                return
+            }
+
+            ; 针对 Electron / 浏览器 / 现代编辑器给予充足焦点稳定缓冲
+            procName := ""
+            try procName := StrLower(WinGetProcessName("ahk_id " . targetHwnd))
+            if (procName == "chrome.exe" || procName == "msedge.exe" || procName == "firefox.exe"
+             || procName == "code.exe" || procName == "cursor.exe" || procName == "windsurf.exe"
+             || procName == "marktext.exe" || procName == "obsidian.exe" || procName == "antigravity.exe") {
+                Sleep(85)
+            } else {
+                Sleep(40)
+            }
+
+            ; 4. 释放可能粘滞的修饰键并执行粘贴
+            oldDelay := A_KeyDelay
+            oldDur   := A_KeyDuration
+            SetKeyDelay(25, 25)
+            try {
+                SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+                Sleep(20)
+                SendEvent("{Ctrl Down}v{Ctrl Up}")
+            } finally {
+                SetKeyDelay(oldDelay, oldDur)
+            }
+
+            ; 5. 保留剪贴板内容不覆盖，提示用户已粘贴且剪贴板可用
+            SysUtils.ShowTip("✅ 已插入提示词（剪贴板已同步保留）：" . title, 1800)
+        } finally {
+            this.isPasting := false
+        }
+    }
+
+    ; --- 解析 selected_prompt.json ---
+    static ParseSelectionJson(rawJson) {
+        res := { title: "", content: "", targetHwnd: 0 }
+
+        try {
+            html := ComObject("htmlfile")
+            html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+            obj := html.parentWindow.JSON.parse(rawJson)
+            res.title := String(obj.title)
+            res.content := String(obj.content)
+            res.targetHwnd := Integer(obj.target_hwnd)
+            if (res.content != "")
+                return res
+        }
+
+        ; 兜底正则解析
+        if RegExMatch(rawJson, 's)"title"\s*:\s*"(.*?)(?<!\\)"', &mT)
+            res.title := this.UnescapeJsonStr(mT[1])
+        if RegExMatch(rawJson, 's)"content"\s*:\s*"(.*?)(?<!\\)"', &mC)
+            res.content := this.UnescapeJsonStr(mC[1])
+        if RegExMatch(rawJson, '"target_hwnd"\s*:\s*(\d+)', &mH)
+            res.targetHwnd := Integer(mH[1])
+
+        return res
+    }
+
+    static UnescapeJsonStr(str) {
+        str := StrReplace(str, "\r\n", "`r`n")
+        str := StrReplace(str, "\n", "`n")
+        str := StrReplace(str, "\r", "`r")
+        str := StrReplace(str, "\t", "`t")
+        str := StrReplace(str, '\"', '"')
+        str := StrReplace(str, "\\", "\")
+        return str
+    }
+
+    ; --- 校验目标窗口是否可接受自动粘贴 ---
+    static IsValidPasteTarget(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        myPID := ProcessExist()
+        try {
+            if (WinGetPID("ahk_id " . hwnd) == myPID)
+                return false
+        } catch {
+            return false
+        }
+
+        if (this.IsPromptServerWindow(hwnd))
+            return false
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            return false
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return false
+        if (minMax == -1)
+            return false
+
+        cls := ""
+        try cls := WinGetClass("ahk_id " . hwnd)
+        static invalidClasses := Map(
+            "Progman", true,
+            "WorkerW", true,
+            "Shell_TrayWnd", true,
+            "Shell_SecondaryTrayWnd", true,
+            "Windows.UI.Core.CoreWindow", true,
+            "XamlExplorerHostIslandWindow", true,
+            "MultitaskingViewFrame", true,
+            "CabinetWClass", true,
+            "ExploreWClass", true
+        )
+        if invalidClasses.Has(cls)
+            return false
+
+        return true
+    }
+
+    static IsPromptServerWindow(hwnd) {
+        try {
+            title := WinGetTitle("ahk_id " . hwnd)
+            if InStr(title, "prompt_server")
+                return true
+        }
+        return false
+    }
+
+    ; --- 确保本地 Python 提示词服务常驻运行 (127.0.0.1:15059) ---
+    static EnsureServerRunning() {
+        global PORT_PromptManager, APP_PromptServerPy
+        port := IsSet(PORT_PromptManager) ? PORT_PromptManager : "15059"
+
+        try {
+            http := ComObject("WinHttp.WinHttpRequest.5.1")
+            http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+            http.SetTimeouts(80, 80, 80, 120)
+            http.Send()
+            if (http.Status == 200)
+                return true
+        }
+
+        serverScript := IsSet(APP_PromptServerPy) ? APP_PromptServerPy : (A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py")
+        if !FileExist(serverScript)
+            return false
+
+        SplitPath(serverScript,, &workDir)
+        pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+        try {
+            Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            Loop 18 {
+                Sleep(100)
+                try {
+                    http := ComObject("WinHttp.WinHttpRequest.5.1")
+                    http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+                    http.SetTimeouts(80, 80, 80, 120)
+                    http.Send()
+                    if (http.Status == 200)
+                        return true
+                }
+            }
+        }
+        return false
+    }
+}
+
+; --- 全局别名供 RadialCluster 悬浮图标左键/右键调用 ---
+TriggerPromptManager(*)     => PromptManager.Show(false)
+OpenPromptManagerSetting(*) => PromptManager.Show(true)
+````
+
+---
+
+### 20. `Z-Modules\SiteSearch.ahk`
+
+* **文件名**：`SiteSearch.ahk`
+* **相对路径**：`Z-Modules\SiteSearch.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\SiteSearch.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：15 行
+
+````autohotkey
+﻿#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\SiteSearch.ahk
+; 说明: SiteSearch 模块化重构统一门面入口 (Facade)
+;       子模块目录: Z-Modules\sitesearch\
+;       保持对 Hotkey-R.ahk / RadialCluster.ahk / PWAManager.ahk / Hotkeys\ 的零改动完全兼容
+;       升级: Google Lens 统一采用方案 C (每次新建带标签页的独立 Chrome 窗口 --new-window + 精准 HWND 差集锁定)
+; ==============================================================================
+
+#Include %A_LineFile%\..\sitesearch\SsTriggerAndPrompt.ahk
+#Include %A_LineFile%\..\sitesearch\SsAiUpload.ahk
+#Include %A_LineFile%\..\sitesearch\SsWebSearch.ahk
+#Include %A_LineFile%\..\sitesearch\SsGoogleLens.ahk
+#Include %A_LineFile%\..\sitesearch\SsEditorActions.ahk
+#Include %A_LineFile%\..\sitesearch\SsDesktopTools.ahk
+````
+
+---
+
+### 21. `Z-Modules\TranslateService.ahk`
+
+* **文件名**：`TranslateService.ahk`
+* **相对路径**：`Z-Modules\TranslateService.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\TranslateService.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：294 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\TranslateService.ahk
+; 说明: DeepSeek 翻译与原地替换引擎、纯英词典联动、TTS 播报与生词本原句沉淀
+; ==============================================================================
+
+; --- 划词直接翻译并替换 ---
+TranslateSelected() {
+    global g_TransIsBusy, g_TransTargetHwnd
+    if (g_TransIsBusy)
+        return
+    g_TransIsBusy := true
+
+    try {
+        g_TransTargetHwnd := WinExist("A")
+        text := GetSelectedTextSafely()
+        if (text != "")
+            DoTranslateAndReplace(text)
+    } finally {
+        g_TransIsBusy := false
+    }
+}
+
+; --- 全文 (Ctrl+A) 翻译并替换 ---
+TranslateAll() {
+    global g_TransIsBusy, g_TransTargetHwnd
+    if (g_TransIsBusy)
+        return
+    g_TransIsBusy := true
+
+    try {
+        g_TransTargetHwnd := WinExist("A")
+
+        if GetKeyState("Shift", "P")
+            KeyWait("Shift", "T0.4")
+        if GetKeyState("Ctrl", "P")
+            KeyWait("Ctrl", "T0.4")
+
+        Send("{Ctrl Up}{Shift Up}{Alt Up}")
+        Sleep(40)
+        Send("^a")
+        Sleep(150)
+
+        text := GetSelectedTextSafely()
+        if (text != "")
+            DoTranslateAndReplace(text)
+    } finally {
+        g_TransIsBusy := false
+    }
+}
+
+GetSelectedTextSafely() {
+    if GetKeyState("Shift", "P")
+        KeyWait("Shift", "T0.4")
+    if GetKeyState("Ctrl", "P")
+        KeyWait("Ctrl", "T0.4")
+
+    Send("{Ctrl Up}{Shift Up}{Alt Up}")
+    Sleep(30)
+
+    ClipSaved := SysUtils.SafeGetClipboardAll()
+    SysUtils.SafeSetClipboard("")
+
+    Send("^c")
+
+    if !ClipWait(0.8, 1) {
+        SysUtils.SafeSetClipboard(ClipSaved)
+        SysUtils.ShowTip("⚠ 未选中文本", -1500)
+        return ""
+    }
+
+    return SysUtils.SafeGetClipboard()
+}
+
+DoTranslateAndReplace(text) {
+    global g_TransOriginalText, g_TransTargetHwnd
+    g_TransOriginalText := text
+
+    leadWs := ""
+    trailWs := ""
+    if RegExMatch(text, "^([ \t\r\n]+)", &mLead)
+        leadWs := mLead[1]
+    if RegExMatch(text, "([ \t\r\n]+)$", &mTrail)
+        trailWs := mTrail[1]
+
+    cleanText := Trim(text, " `t`r`n")
+    if (cleanText == "")
+        return
+
+    SysUtils.ShowLoading("⏳ 正在翻译...")
+    resp := SendTranslateRequest("/translate", cleanText)
+    SysUtils.HideLoading()
+
+    if (resp == "") {
+        SysUtils.ShowTip("❌ 连接翻译后端失败", -2500)
+        return
+    }
+
+    translatedText := HttpHelper.ParseJsonResult(resp)
+    if (translatedText != "") {
+        finalText := leadWs . Trim(translatedText, " `t`r`n") . trailWs
+
+        ClipSaved := SysUtils.SafeGetClipboardAll()
+        SysUtils.SafeSetClipboard("")
+        SysUtils.SafeSetClipboard(finalText)
+        if !ClipWait(1, 1) {
+            SysUtils.ShowTip("❌ 剪贴板载入失败", -2000)
+            return
+        }
+
+        if (g_TransTargetHwnd && WinExist("ahk_id " . g_TransTargetHwnd)) {
+            if (WinActive("A") != g_TransTargetHwnd) {
+                WinActivate("ahk_id " . g_TransTargetHwnd)
+                WinWaitActive("ahk_id " . g_TransTargetHwnd, , 1)
+            }
+        }
+
+        Send("{Ctrl Up}{Shift Up}{Alt Up}")
+        Sleep(30)
+        Send("^v")
+
+        Sleep(600)
+        SysUtils.SafeSetClipboard(ClipSaved) 
+        EnableUndoHook()
+
+        SysUtils.ShowTip("✅ 已翻译并替换 (Ctrl+Z 可撤销)", -2500)
+    } else {
+        MsgBox("【抓到报错了】Python 后端返回信息如下：`n`n" . resp, "后端报错日志", 16)
+        SysUtils.ShowTip("❌ 翻译失败: API 返回异常", -2500)
+    }
+}
+
+SendTranslateRequest(endpoint, text) {
+    global PORT_Translate
+    safeText := HttpHelper.EscapeJson(text)
+    jsonString := '{"text": "' . safeText . '"}'
+    return HttpHelper.PostJson("http://127.0.0.1:" . PORT_Translate . endpoint, jsonString, false, 15000)
+}
+
+; --- Ctrl+Z 临时撤销钩子 ---
+EnableUndoHook() {
+    global g_TransTargetHwnd
+    HotIfWinActive("ahk_id " . g_TransTargetHwnd)
+    Hotkey("^z", UndoAction, "On")
+    SetTimer(DisableUndoHook, -12000)
+}
+
+DisableUndoHook() {
+    global g_TransTargetHwnd
+    SetTimer(DisableUndoHook, 0)
+    try {
+        HotIfWinActive("ahk_id " . g_TransTargetHwnd)
+        Hotkey("^z", "Off")
+    }
+}
+
+UndoAction(ThisHotkey) {
+    global g_TransTargetHwnd
+    DisableUndoHook()
+    
+    if (g_TransTargetHwnd && WinActive("A") != g_TransTargetHwnd)
+        WinActivate("ahk_id " . g_TransTargetHwnd)
+
+    Send("{Ctrl Up}{Shift Up}{Alt Up}")
+    Sleep(30)
+    Send("^z")
+    SysUtils.ShowTip("↩️ 已撤销并还原文本", -2000)
+}
+
+; --- DeepSeek 直接翻译悬浮窗调用 (端口 54321) ---
+TriggerDeepSeekTranslate(*) {
+    global g_LastCopiedText
+    RadialCluster.HideAll()
+    
+    targetText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (targetText == "")
+        return
+    
+    res := HttpHelper.Post("http://127.0.0.1:54321", targetText)
+    if (res == "") {
+        SysUtils.ShowTip("⚠️ 呼叫翻译失败，请检查 Python 后台是否已启动！")
+    }
+}
+
+; --- 纯英英英词典悬浮窗调用 (端口 54325) ---
+TriggerEnglishDictLookup(*) {
+    global g_LastCopiedText, PORT_EnglishDict, APP_TranslatorEnPy
+    RadialCluster.HideAll()
+    
+    targetText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (targetText == "")
+        return
+    
+    res := HttpHelper.Post("http://127.0.0.1:" . PORT_EnglishDict, targetText)
+    if (res == "") {
+        ; 后台未启动时静默尝试拉起 translator-en.py
+        if (IsSet(APP_TranslatorEnPy) && FileExist(APP_TranslatorEnPy)) {
+            try {
+                SplitPath(APP_TranslatorEnPy,, &workDir)
+                pywExe := SysUtils.ResolveValidPythonw(workDir)
+                Run('"' pywExe '" "' APP_TranslatorEnPy '"', workDir, "Hide")
+                SysUtils.ShowTip("🚀 正在唤醒英英词典后端服务，请稍候...", -2500)
+                return
+            }
+        }
+        SysUtils.ShowTip("⚠️ 呼叫英英词典失败，请确认 translator-en.py 已运行于端口 " . PORT_EnglishDict, -2500)
+    }
+}
+
+; --- 划选文本直接呼叫英英词典 (配合快捷键) ---
+EnglishDictSelected() {
+    text := GetSelectedTextSafely()
+    if (text != "") {
+        global g_LastCopiedText := text
+        TriggerEnglishDictLookup()
+    }
+}
+
+; --- 保存原句至生词本 (自动智能分流：中文生词本 or 纯英语境本) ---
+TriggerSaveOriginal(*) {
+    global g_LastCopiedText, PATH_RecordFlag, PATH_RecordFlagEn, PORT_EnglishDict
+    RadialCluster.HideAll()
+    
+    targetSentence := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (targetSentence == "") {
+        SysUtils.ShowTip("⚠ 划选文本为空，未保存", -1500)
+        return
+    }
+
+    targetPort := "54321"
+    activeFlag := ""
+    isEnglish := false
+
+    if (IsSet(PATH_RecordFlagEn) && FileExist(PATH_RecordFlagEn)) {
+        targetPort := PORT_EnglishDict
+        activeFlag := PATH_RecordFlagEn
+        isEnglish := true
+    } else if (IsSet(PATH_RecordFlag) && FileExist(PATH_RecordFlag)) {
+        targetPort := "54321"
+        activeFlag := PATH_RecordFlag
+        isEnglish := false
+    } else {
+        targetPort := "54321"
+    }
+
+    resp := HttpHelper.Post("http://127.0.0.1:" . targetPort . "/save_original", targetSentence, "text/plain;charset=UTF-8", false, 5000)
+    if (resp != "") {
+        if (InStr(resp, "OK") || InStr(resp, "SUCCESS")) {
+            tipMsg := isEnglish ? "✅ Context saved to English Notebook!" : "✅ 原句已成功记录至生词本！"
+            SysUtils.ShowTip(tipMsg, -2500)
+            if (activeFlag != "" && FileExist(activeFlag)) {
+                try FileDelete(activeFlag)
+            }
+        } else {
+            SysUtils.ShowTip(resp, -2500)
+        }
+    } else {
+        tipErr := isEnglish ? "⚠ 呼叫保存失败，请检查英英助手后台是否启动！" : "⚠ 呼叫保存失败，请检查 Python 翻译后台是否已启动！"
+        SysUtils.ShowTip(tipErr, -2500)
+    }
+}
+
+; --- Kokoro 与 ChatTTS 语音播报 ---
+TriggerKokoroTTS(*) {
+    global g_LastCopiedText, PORT_KokoroTTS
+    RadialCluster.HideAll()
+    
+    targetText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (targetText == "")
+        return
+    
+    resp := HttpHelper.Post("http://127.0.0.1:" . PORT_KokoroTTS . "/tts", targetText, "text/plain;charset=UTF-8", false, 5000)
+    if (resp != "") {
+        SysUtils.ShowTip("▶️ 已精准推送至 Kokoro TTS (端口 " . PORT_KokoroTTS . ")", -2000)
+    } else {
+        SysUtils.ShowTip("⚠️ 呼叫 Kokoro TTS 失败，请检查播放器是否启动！", -2500)
+    }
+}
+
+TriggerChatTTS(*) {
+    global g_LastCopiedText, PORT_ChatTTS
+    RadialCluster.HideAll()
+    
+    targetText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (targetText == "")
+        return
+    
+    resp := HttpHelper.Post("http://127.0.0.1:" . PORT_ChatTTS . "/tts", targetText, "text/plain;charset=UTF-8", false, 5000)
+    if (resp != "") {
+        SysUtils.ShowTip("▶️ 已精准推送至 ChatTTS (端口 " . PORT_ChatTTS . ")", -2000)
+    } else {
+        SysUtils.ShowTip("⚠️ 呼叫 ChatTTS 失败，请检查播放器是否启动！", -2500)
+    }
+}
+````
 
 ---
