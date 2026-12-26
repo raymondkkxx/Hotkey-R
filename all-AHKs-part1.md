@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-26 16:24:11  
+> **生成时间**：2026-12-26 20:02:05  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 25** | **25** 个文件 | **7262** 行 | 源码大小 **316.4 KB**）  
-> **全局总计**：共 **3** 卷 | **70** 个模块与脚本 | 总行数：**25076** 行 | 源码总大小：**953.08 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7444** 行 | 源码大小 **325.34 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**25740** 行 | 源码总大小：**977.46 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 25 | 25 | 7262 | 316.4 |
-| 2/3 | `all-AHKs-part2.md` | 26 ~ 40 | 15 | 8844 | 322.15 |
-| 3/3 | `all-AHKs-part3.md` | 41 ~ 70 | 30 | 8970 | 314.52 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7444 | 325.34 |
+| 2/3 | `all-AHKs-part2.md` | 33 ~ 48 | 16 | 8847 | 322.18 |
+| 3/3 | `all-AHKs-part3.md` | 49 ~ 86 | 38 | 9449 | 329.95 |
 
 ---
 
@@ -23,29 +23,36 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.24 | 136 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.93 | 388 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 23.51 | 392 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 23.49 | 392 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.04 | 139 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 64.28 | 1283 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 21.67 | 273 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
-| 12 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.5 | 462 |
-| 13 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 0.79 | 14 |
-| 14 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
-| 15 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 0.86 | 17 |
-| 16 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
-| 17 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 4.55 | 72 |
-| 18 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
-| 19 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
-| 20 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
-| 21 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
-| 22 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
-| 23 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.03 | 145 |
-| 24 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
-| 25 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
+| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 10.77 | 139 |
+| 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.34 | 247 |
+| 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 11.69 | 276 |
+| 15 | `RcHotkeys.ahk` | `Z-Lib\radialcluster\RcHotkeys.ahk` | AutoHotkey 脚本 | 1.84 | 50 |
+| 16 | `RcInteraction.ahk` | `Z-Lib\radialcluster\RcInteraction.ahk` | AutoHotkey 脚本 | 8.88 | 210 |
+| 17 | `RcItem.ahk` | `Z-Lib\radialcluster\RcItem.ahk` | AutoHotkey 脚本 | 1.66 | 50 |
+| 18 | `RcLayout.ahk` | `Z-Lib\radialcluster\RcLayout.ahk` | AutoHotkey 脚本 | 2.75 | 78 |
+| 19 | `RcState.ahk` | `Z-Lib\radialcluster\RcState.ahk` | AutoHotkey 脚本 | 5.64 | 145 |
+| 20 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.5 | 462 |
+| 21 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 0.79 | 14 |
+| 22 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
+| 23 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 0.86 | 17 |
+| 24 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
+| 25 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 4.55 | 72 |
+| 26 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
+| 27 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
+| 28 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
+| 29 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
+| 30 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
+| 31 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.03 | 145 |
+| 32 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
 
 ---
 
@@ -627,189 +634,189 @@ global CFG_CloseSessionDisplayMs    := 3000     ; 关闭/恢复浏览器标签�
 ; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
 
 ; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
-global CFG_PromptManagerOffsetX := -190     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
-global CFG_PromptManagerOffsetY := 40
-global CFG_PromptManagerSize    := "h38 w-1"
-global CFG_PromptOffsetX        := -50     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
-global CFG_PromptOffsetY        := 425
-global CFG_PromptSize           := "h30 w-1"
-global CFG_SnipastePasteOffsetX := -155     ; Snipaste 贴图 (h46)：位于 Gemini 左侧紧邻位置
-global CFG_SnipastePasteOffsetY := -155
-global CFG_SnipastePasteSize    := "h46 w-1"
-global CFG_OpenAIOffsetX        := -208      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
-global CFG_OpenAIOffsetY        := -104
-global CFG_OpenAISize           := "h41 w-1"
-global CFG_WeChatOffsetX        := -110        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
-global CFG_WeChatOffsetY        := -154
-global CFG_WeChatSize           := "h43 w-1"
-global CFG_GeminiOffsetX        := -109      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
-global CFG_GeminiOffsetY        := -106
-global CFG_GeminiSize           := "h44 w-1"
-global CFG_ClaudeOffsetX        := -160     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
-global CFG_ClaudeOffsetY        := -110
-global CFG_ClaudeSize           := "h44 w-1"
-global CFG_PadlockOffsetX       := -63     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
-global CFG_PadlockOffsetY       := -106
+global CFG_PromptManagerOffsetX := -175     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
+global CFG_PromptManagerOffsetY := 34
+global CFG_PromptManagerSize    := "h36 w-1"
+global CFG_PromptOffsetX        := 199     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
+global CFG_PromptOffsetY        := -165
+global CFG_PromptSize           := "h16 w-1"
+global CFG_SnipastePasteOffsetX := -135     ; Snipaste 贴图 (h46)：位于 Gemini 左侧紧邻位置
+global CFG_SnipastePasteOffsetY := -130
+global CFG_SnipastePasteSize    := "h40 w-1"
+global CFG_OpenAIOffsetX        := -180      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
+global CFG_OpenAIOffsetY        := -85
+global CFG_OpenAISize           := "h40 w-1"
+global CFG_WeChatOffsetX        := -95        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
+global CFG_WeChatOffsetY        := -130
+global CFG_WeChatSize           := "h40 w-1"
+global CFG_GeminiOffsetX        := -95      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
+global CFG_GeminiOffsetY        := -85
+global CFG_GeminiSize           := "h40 w-1"
+global CFG_ClaudeOffsetX        := -137     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
+global CFG_ClaudeOffsetY        := -85
+global CFG_ClaudeSize           := "h40 w-1"
+global CFG_PadlockOffsetX       := -55     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -85
 global CFG_PadlockSize          := "h43 w-1"
 
 ; [聚合多功能全网搜索中心]
-global CFG_QuickAllOffsetX      := -100       ; 聚合搜索 (h44)：12点钟正上方核心带
-global CFG_QuickAllOffsetY      := -50
-global CFG_QuickAllSize         := "h44 w-1"
+global CFG_QuickAllOffsetX      := 180       ; 聚合搜索 (h44)：12点钟正上方核心带
+global CFG_QuickAllOffsetY      := -129
+global CFG_QuickAllSize         := "h37 w-1"
 
 ; [截屏与贴图组]
-global CFG_PixPinOffsetX        := 79       ; PixPin 截图：11点方向偏内圈
-global CFG_PixPinOffsetY        := 88
+global CFG_PixPinOffsetX        := 35       ; PixPin 截图：11点方向偏内圈
+global CFG_PixPinOffsetY        := 70
 global CFG_PixPinSize           := "h39 w-1"
-global CFG_SnipasteOffsetX      := 38       ; Snipaste 贴图：与 PixPin 相邻呼应
-global CFG_SnipasteOffsetY      := 86
-global CFG_SnipasteSize         := "h42 w-1"
+global CFG_SnipasteOffsetX      := 0       ; Snipaste 贴图：与 PixPin 相邻呼应
+global CFG_SnipasteOffsetY      := 75
+global CFG_SnipasteSize         := "h36 w-1"
 
 ; [OCR 文本识别与 MarkText 摘抄组]
 global CFG_OcrOffsetX           := 210      ; 位于 PixPin(71) 顺时针外侧，避免重叠
 global CFG_OcrOffsetY           := 485
 global CFG_OcrSize              := "h44 w-1"
-global CFG_ExcerptOffsetX       := 120      ; 摘抄图标：位于 OCR(119) 顺时针同轴外侧
-global CFG_ExcerptOffsetY       := 85
-global CFG_ExcerptSize          := "h44 w-1"
+global CFG_ExcerptOffsetX       := 75      ; 摘抄图标：位于 OCR(119) 顺时针同轴外侧
+global CFG_ExcerptOffsetY       := 72
+global CFG_ExcerptSize          := "h37 w-1"
 
 ; [右上至正右：长/短视频与全网搜索组]
-global CFG_YouTubeOffsetX       := 96       ; YouTube (84x84)：11点半至12点方向
-global CFG_YouTubeOffsetY       := -50
+global CFG_YouTubeOffsetX       := 0       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetY       := -41
 global CFG_YouTubeSize          := "h37 w-1"
-global CFG_GithubOffsetX        := -15      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
-global CFG_GithubOffsetY        := -105
-global CFG_GithubSize           := "h44 w-1"
-global CFG_XOffsetX             := 79       ; X (Twitter) (h44)：12点半方向
-global CFG_XOffsetY             := -104
-global CFG_XSize                := "h45 w-1"
+global CFG_GithubOffsetX        := 0      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
+global CFG_GithubOffsetY        := -85
+global CFG_GithubSize           := "h40 w-1"
+global CFG_XOffsetX             := 135       ; X (Twitter) (h44)：12点半方向
+global CFG_XOffsetY             := -129
+global CFG_XSize                := "h41 w-1"
 global CFG_TikTokOffsetX        := 40      ; TikTok (h44)：2点方向
 global CFG_TikTokOffsetY        := 310
 global CFG_TikTokSize           := "h50 w-1"
-global CFG_RedditOffsetX        := 35       ; Reddit (h44)：2点方向外圈
-global CFG_RedditOffsetY        := -102
-global CFG_RedditSize           := "h42 w-1"
-global CFG_DouYinOffsetX        := 51       ; 抖音 (h44)：2点半方向
-global CFG_DouYinOffsetY        := -55
-global CFG_DouYinSize           := "h42 w-1"
-global CFG_GoogleOffsetX        := 149      ; Google 搜索 (37x37)：3点半方向
-global CFG_GoogleOffsetY        := 35
-global CFG_GoogleSize           := "h46 w-1"
-global CFG_GoogleImageOffsetX   := 99      ; Google 图片 (h52)：4点钟方向
-global CFG_GoogleImageOffsetY   := 35
-global CFG_GoogleImageSize      := "h46 w-1"
+global CFG_RedditOffsetX        := 43       ; Reddit (h44)：2点方向外圈
+global CFG_RedditOffsetY        := -84
+global CFG_RedditSize           := "h38 w-1"
+global CFG_DouYinOffsetX        := 90       ; 抖音 (h44)：2点半方向
+global CFG_DouYinOffsetY        := -85
+global CFG_DouYinSize           := "h38 w-1"
+global CFG_GoogleOffsetX        := 94      ; Google 搜索 (37x37)：3点半方向
+global CFG_GoogleOffsetY        := 32
+global CFG_GoogleSize           := "h38 w-1"
+global CFG_GoogleImageOffsetX   := 135      ; Google 图片 (h52)：4点钟方向
+global CFG_GoogleImageOffsetY   := 31
+global CFG_GoogleImageSize      := "h38 w-1"
 
-global CFG_GoogleLensOffsetX    := -210     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
-global CFG_GoogleLensOffsetY    := -155
-global CFG_GoogleLensSize       := "h45 w-1"
+global CFG_GoogleLensOffsetX    := -180     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
+global CFG_GoogleLensOffsetY    := -130
+global CFG_GoogleLensSize       := "h40 w-1"
 
 ; [Edge 与 Firefox 默认引擎浏览器搜索 (紧邻 Google 附近布局)]
-global CFG_EdgeOffsetX          := 200      ; Edge 搜索：位于 Google 顺时针外侧
-global CFG_EdgeOffsetY          := 36
-global CFG_EdgeSize             := "h44 w-1"
+global CFG_EdgeOffsetX          := 90      ; Edge 搜索：位于 Google 顺时针外侧
+global CFG_EdgeOffsetY          := 305
+global CFG_EdgeSize             := "h38 w-1"
 global CFG_FirefoxOffsetX       := 311      ; Firefox 搜索：位于 Edge 下方，与全网搜索组呼应
 global CFG_FirefoxOffsetY       := 640
 global CFG_FirefoxSize          := "h44 w-1"
 
 ; [国内三大电商比价搜索：淘宝、闲鱼、京东 (紧邻 Firefox 右侧顺延布局)]
-global CFG_ShoppingOffsetX      := 225      ; 电商搜索 (h44)：紧邻 Firefox(213) 顺延外侧
-global CFG_ShoppingOffsetY      := -100
-global CFG_ShoppingSize         := "h42 w-1"
+global CFG_ShoppingOffsetX      := 90      ; 电商搜索 (h44)：紧邻 Firefox(213) 顺延外侧
+global CFG_ShoppingOffsetY      := -129
+global CFG_ShoppingSize         := "h40 w-1"
 
 ; [Z-Library 电子书搜索 (紧邻电商搜索右侧顺延布局)]
-global CFG_ZLibraryOffsetX      := 179      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
-global CFG_ZLibraryOffsetY      := -7
+global CFG_ZLibraryOffsetX      := 35      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
+global CFG_ZLibraryOffsetY      := -5
 global CFG_ZLibrarySize         := "h36 w-1"
 
 ; [Anna's Archive 电子书搜索 (紧邻 Z-Library 右侧水平并排，零重叠)]
-global CFG_AnnaOffsetX          := 58       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
-global CFG_AnnaOffsetY          := -2
+global CFG_AnnaOffsetX          := 107       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
+global CFG_AnnaOffsetY          := -6
 global CFG_AnnaSize             := "h36 w-1"
 
 ; [硬件工程师元器件与芯片资料搜索：半岛小芯 + 立创商城]
-global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
-global CFG_SemiconductorOffsetY := -170
-global CFG_SemiconductorSize    := "h62 w-1"
+global CFG_SemiconductorOffsetX := 170      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
+global CFG_SemiconductorOffsetY := -85
+global CFG_SemiconductorSize    := "h40 w-1"
 
 ; [TI 参考设计 / PCB 搜索 (pcb.png)：位于悬浮面板右上角，紧邻半导体图标右侧]
-global CFG_PcbOffsetX           := 235      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
-global CFG_PcbOffsetY           := -161
-global CFG_PcbSize              := "h44 w-1"
+global CFG_PcbOffsetX           := 135      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
+global CFG_PcbOffsetY           := -85
+global CFG_PcbSize              := "h38 w-1"
 
 ; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
-global CFG_MathOffsetX          := 209      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
-global CFG_MathOffsetY          := 87
-global CFG_MathSize             := "h44 w-1"
+global CFG_MathOffsetX          := 145      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
+global CFG_MathOffsetY          := 71
+global CFG_MathSize             := "h38 w-1"
 
-global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
-global CFG_ZhihuOffsetY         := -103
-global CFG_ZhihuSize            := "h44 w-1"
+global CFG_ZhihuOffsetX         := 0      ; 知乎 (h44)：位于 X 与 TikTok 之间
+global CFG_ZhihuOffsetY         := -130
+global CFG_ZhihuSize            := "h40 w-1"
 
 ; [右下至正下：翻译、纯英英英词典与生词本沉淀组]
-global CFG_TranslateOffsetX     := -160     ; 中英翻译悬浮窗 (48x48)：5点钟偏外
-global CFG_TranslateOffsetY     := -52
-global CFG_TranslateSize        := "h46 w-1"
-global CFG_EnglishDictOffsetX   := -210     ; 纯英英英词典 (48x48)：紧邻中英翻译左侧，保持黄金交互距
-global CFG_EnglishDictOffsetY   := -52
-global CFG_EnglishDictSize      := "h44 w-1"
-global CFG_OriginalOffsetX      := -265     ; 原句保存 (48x48)：6点钟正下方
-global CFG_OriginalOffsetY      := -55
-global CFG_OriginalSize         := "h48 w-1"
+global CFG_TranslateOffsetX     := -136     ; 中英翻译悬浮窗 (48x48)：5点钟偏外
+global CFG_TranslateOffsetY     := -41
+global CFG_TranslateSize        := "h37 w-1"
+global CFG_EnglishDictOffsetX   := -95     ; 纯英英英词典 (48x48)：紧邻中英翻译左侧，保持黄金交互距
+global CFG_EnglishDictOffsetY   := -42
+global CFG_EnglishDictSize      := "h38 w-1"
+global CFG_OriginalOffsetX      := -220     ; 原句保存 (48x48)：6点钟正下方
+global CFG_OriginalOffsetY      := 165
+global CFG_OriginalSize         := "h16 w-1"
 
 ; [左下至正左：双 TTS 与多模态发音组]
-global CFG_KokoroOffsetX        := -210     ; Kokoro TTS (h40)：7点钟方向
-global CFG_KokoroOffsetY        := -7
-global CFG_KokoroSize           := "h47 w-1"
+global CFG_KokoroOffsetX        := -180     ; Kokoro TTS (h40)：7点钟方向
+global CFG_KokoroOffsetY        := -41
+global CFG_KokoroSize           := "h37 w-1"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
 global CFG_ChatTTSOffsetY       := 665
 global CFG_ChatTTSSize          := "h38 w-1"
-global CFG_YouGlishOffsetX      := -47      ; YouGlish (h32)：9点钟正左侧
+global CFG_YouGlishOffsetX      := -89      ; YouGlish (h32)：9点钟正左侧
 global CFG_YouGlishOffsetY      := 17
 global CFG_YouGlishSize         := "h34 w-1"
 
 ; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
-global CFG_EverythingOffsetX    := -70      ; Everything 悬浮窗 (h40)
-global CFG_EverythingOffsetY    := -55
-global CFG_EverythingSize       := "h55 w-1"
+global CFG_EverythingOffsetX    := -86      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetY    := -3
+global CFG_EverythingSize       := "h35 w-1"
 global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
 global CFG_AnytxtOffsetY        := 670
 global CFG_AnytxtSize           := "h29 w-1"
 
 ; [左上/右上内容社区搜索：Bilibili & 小红书]
-global CFG_BilibiliOffsetX      := 187      ; Bilibili (h78)：11点钟方向
-global CFG_BilibiliOffsetY      := -50
-global CFG_BilibiliSize         := "h37 w-1"
-global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
-global CFG_XiaohongshuOffsetY   := -102
-global CFG_XiaohongshuSize      := "h44 w-1"
+global CFG_BilibiliOffsetX      := 85      ; Bilibili (h78)：11点钟方向
+global CFG_BilibiliOffsetY      := -41
+global CFG_BilibiliSize         := "h33 w-1"
+global CFG_XiaohongshuOffsetX   := 45      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
+global CFG_XiaohongshuOffsetY   := -129
+global CFG_XiaohongshuSize      := "h40 w-1"
 
 ; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
-global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
-global CFG_PwaOffsetY           := 85
-global CFG_PwaSize              := "h42 w-1"
-global CFG_WindowsListOffsetX   := -156     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
-global CFG_WindowsListOffsetY   := 79
-global CFG_WindowsListSize      := "h43 w-1"
-global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
+global CFG_PwaOffsetX           := -45      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
+global CFG_PwaOffsetY           := 75
+global CFG_PwaSize              := "h37 w-1"
+global CFG_WindowsListOffsetX   := -180     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
+global CFG_WindowsListOffsetY   := 75
+global CFG_WindowsListSize      := "h38 w-1"
+global CFG_FindOffsetX          := -43      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -5
-global CFG_FindSize             := "h42 w-1"
-global CFG_CopyOffsetX          := -35      ; 复制图标 (h44)：紧邻中心偏下左侧
-global CFG_CopyOffsetY          := 38
-global CFG_CopySize             := "h42 w-1"
-global CFG_PasteOffsetX         := -73        ; 粘贴图标 (h44)：紧邻复制图标右侧
-global CFG_PasteOffsetY         := 39
-global CFG_PasteSize            := "h40 w-1"
-global CFG_BackspaceOffsetX     := 10       ; 删除退格图标 (h44)：位于粘贴图标右侧
-global CFG_BackspaceOffsetY     := 35
-global CFG_BackspaceSize        := "h47 w-1"
-global CFG_UndoOffsetX          := -113     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
-global CFG_UndoOffsetY          := 42
+global CFG_FindSize             := "h38 w-1"
+global CFG_CopyOffsetX          := -19      ; 复制图标 (h44)：紧邻中心偏下左侧
+global CFG_CopyOffsetY          := 33
+global CFG_CopySize             := "h38 w-1"
+global CFG_PasteOffsetX         := -55        ; 粘贴图标 (h44)：紧邻复制图标右侧
+global CFG_PasteOffsetY         := 35
+global CFG_PasteSize            := "h37 w-1"
+global CFG_BackspaceOffsetX     := 23       ; 删除退格图标 (h44)：位于粘贴图标右侧
+global CFG_BackspaceOffsetY     := 34
+global CFG_BackspaceSize        := "h36 w-1"
+global CFG_UndoOffsetX          := -95     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
+global CFG_UndoOffsetY          := 35
 global CFG_UndoSize             := "h34 w-1"
 
 ; [CopyQ 剪贴板历史管理器]
-global CFG_CopyQOffsetX         := -150     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
-global CFG_CopyQOffsetY         := 39
-global CFG_CopyQSize            := "h39 w-1"
+global CFG_CopyQOffsetX         := -135     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
+global CFG_CopyQOffsetY         := 35
+global CFG_CopyQSize            := "h36 w-1"
 
 ; [微信输入法快速启动]
 global CFG_WeTypeOffsetX        := 168      ; 微信输入法图标 (h44)：位于左下 ChatTTS 左侧空位
@@ -817,68 +824,68 @@ global CFG_WeTypeOffsetY        := 662
 global CFG_WeTypeSize           := "h44 w-1"
 
 ; [脚本暂停控制]
-global CFG_PauseOffsetX         := 4        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
-global CFG_PauseOffsetY         := 2
+global CFG_PauseOffsetX         := 0        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
+global CFG_PauseOffsetY         := 0
 global CFG_PauseSize            := "h28 w-1"
 
 ; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
-global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
-global CFG_MaximizeOffsetY      := 86
-global CFG_MaximizeSize         := "h45 w-1"
+global CFG_MaximizeOffsetX      := -90      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
+global CFG_MaximizeOffsetY      := 75
+global CFG_MaximizeSize         := "h36 w-1"
 
-global CFG_PinWindowOffsetX     := -115
-global CFG_PinWindowOffsetY     := 130
-global CFG_PinWindowSize        := "h44 w-1"
+global CFG_PinWindowOffsetX     := -180
+global CFG_PinWindowOffsetY     := 115
+global CFG_PinWindowSize        := "h38 w-1"
 
-global CFG_DesktopOffsetX       := -106     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
-global CFG_DesktopOffsetY       := 83
-global CFG_DesktopSize          := "h42 w-1"
+global CFG_DesktopOffsetX       := -135     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
+global CFG_DesktopOffsetY       := 75
+global CFG_DesktopSize          := "h38 w-1"
 
-global CFG_Tile1OffsetX         := -57
-global CFG_Tile1OffsetY         := 132
+global CFG_Tile1OffsetX         := -134
+global CFG_Tile1OffsetY         := 115
 global CFG_Tile1Size            := "h38 w-1"
 
-global CFG_Tile2OffsetX         := -26
-global CFG_Tile2OffsetY         := 132
+global CFG_Tile2OffsetX         := -100
+global CFG_Tile2OffsetY         := 115
 global CFG_Tile2Size            := "h37 w-1"
 
-global CFG_Tile3OffsetX         := 3
-global CFG_Tile3OffsetY         := 132
+global CFG_Tile3OffsetX         := -65
+global CFG_Tile3OffsetY         := 115
 global CFG_Tile3Size            := "h38 w-1"
 
-global CFG_Tile4OffsetX         := 35
-global CFG_Tile4OffsetY         := 132
-global CFG_Tile4Size            := "h40 w-1"
+global CFG_Tile4OffsetX         := -35
+global CFG_Tile4OffsetY         := 115
+global CFG_Tile4Size            := "h39 w-1"
 
 ; [1/3 屏宽 5 窗口重叠堆叠 (等同于 F2 + 5)]
-global CFG_Tile5OffsetX         := 67
-global CFG_Tile5OffsetY         := 132
-global CFG_Tile5Size            := "h39 w-1"
+global CFG_Tile5OffsetX         := 0
+global CFG_Tile5OffsetY         := 115
+global CFG_Tile5Size            := "h37 w-1"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
 
 ; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
-global CFG_Tile6OffsetX         := 99
-global CFG_Tile6OffsetY         := 134
+global CFG_Tile6OffsetX         := 35
+global CFG_Tile6OffsetY         := 115
 global CFG_Tile6Size            := "h36 w-1"
 
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
-global CFG_VSCodeOffsetX        := 161
-global CFG_VSCodeOffsetY        := 88
-global CFG_VSCodeSize           := "h44 w-1"
+global CFG_VSCodeOffsetX        := 105
+global CFG_VSCodeOffsetY        := 73
+global CFG_VSCodeSize           := "h37 w-1"
 
 ; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
 global CFG_CloseSessionOffsetX  := 55
-global CFG_CloseSessionOffsetY  := 40
-global CFG_CloseSessionSize     := "h39 w-1"
+global CFG_CloseSessionOffsetY  := 35
+global CFG_CloseSessionSize     := "h34 w-1"
 
 ; [百度网盘 PWA 独立网页窗口 (baidunetdisk.png)：位于顶部 WeChat 与 DouYin 之间、Github 上方空位，可通过 icon_layout.py 拖动微调]
-global CFG_BaiduNetdiskOffsetX  := -61
-global CFG_BaiduNetdiskOffsetY  := -151
+global CFG_BaiduNetdiskOffsetX  := -50
+global CFG_BaiduNetdiskOffsetY  := -130
 global CFG_BaiduNetdiskSize     := "h37 w-1"
 
 ; [酷播影视搜索 (kubo.png)：位于顶部 DouYin 左侧、Reddit 上方空位，可通过 icon_layout.py 拖动微调]
-global CFG_KuboOffsetX          := -4
-global CFG_KuboOffsetY          := -50
+global CFG_KuboOffsetX          := -50
+global CFG_KuboOffsetY          := -42
 global CFG_KuboSize             := "h36 w-1"
 
 ; --- 拖拽与长按阈值 ---
@@ -1535,353 +1542,205 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1283 行
+* **代码行数**：273 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Lib\RadialCluster.ahk
-; 说明: 紧贴可见图标的动态圆角透明悬浮窗管理器 (纯 AHK v2 + GDI+ 95%透明灰底 + 四周圆角 + 空白处拖拽)
+; 说明: RadialCluster 模块化重构统一门面入口 (Facade)
+;       子模块目录: Z-Lib\radialcluster\
+;       说明: RegisterAllItems() 保留于此文件，确保 icon_layout.py 与
+;             pinned_cluster_server.py 正则读写无需改动即可完全兼容
 ; ==============================================================================
 
+#Include %A_LineFile%\..\radialcluster\RcState.ahk
+#Include %A_LineFile%\..\radialcluster\RcItem.ahk
+#Include %A_LineFile%\..\radialcluster\RcGdipRenderer.ahk
+#Include %A_LineFile%\..\radialcluster\RcLayout.ahk
+#Include %A_LineFile%\..\radialcluster\RcInteraction.ahk
+#Include %A_LineFile%\..\radialcluster\RcController.ahk
+
 class RadialCluster {
-    ; --- 圆角背景窗口样式与默认时长配置 (优先读取 Settings.ahk 中的 CFG_Radial* 全局配置) ---
-    static BG_TRANSPARENCY_PERCENT := 95        ; 95% 透明 (Alpha = 13，边缘自然柔和偏淡)
-    static BG_COLOR_RGB            := 0x808080  ; 纯灰背景 (RRGGBB)
-    static BG_PADDING              := 10        ; 圆角面板相对最外侧图标保留的边缘距离 (px)
-    static BG_CORNER_RADIUS        := 16        ; 四周圆角半径 (逻辑 px，随 DPI 缩放)
-    static FULL_DISPLAY_DURATION   := 5500      ; 全量呼出 / 拖拽松手 / 短击空白处统一重置周期默认值 (ms)
-    static BRIEF_DISPLAY_DURATION  := 4000      ; 划词 / 图片模式展示时长默认值 (ms)
-    static ITEM_DISPLAY_DURATION   := 3500      ; 单个图标展示时长默认值 (ms)
-    static CLOSE_SESSION_DURATION  := 3000      ; close-session.png 专属保活延时默认值 (ms)
-    static BLANK_DBLCLICK_MAX_MS   := 450       ; 空白处快速双击最大时间间隔 (ms)
-    static BLANK_DBLCLICK_MAX_DIST := 10        ; 空白处快速双击允许的最大位移 (逻辑 px，随 DPI 缩放)
-
-    static gui           := ""
-    static items         := Map()
-    static isInitialized := false
-    static isDragging    := false
-    static currentMode   := "none"              ; "none" | "image" | "full" | "item"
-    static gdipModule    := 0
-    static gdipToken     := 0
-    static canvasW       := 0
-    static canvasH       := 0
-    static originX       := 0
-    static originY       := 0
-    static canvasX       := 0
-    static canvasY       := 0
-    static hideTimerFn   := ""
-    static itemTimers    := Map()
-    static lastBlankClickTime := 0
-    static lastBlankClickX    := 0
-    static lastBlankClickY    := 0
-    static invokeMouseX       := 0
-    static invokeMouseY       := 0
-    static hasInvokePos       := false
-
-    static GetFullDisplayDuration() {
-        global CFG_RadialFullDisplayMs
-        return (IsSet(CFG_RadialFullDisplayMs) && CFG_RadialFullDisplayMs > 0) ? CFG_RadialFullDisplayMs : this.FULL_DISPLAY_DURATION
+    ; --- 兼容嵌套类构造与类型判断 ---
+    class Item extends RcItem {
     }
 
-    static GetBriefDisplayDuration() {
-        global CFG_RadialBriefDisplayMs
-        return (IsSet(CFG_RadialBriefDisplayMs) && CFG_RadialBriefDisplayMs > 0) ? CFG_RadialBriefDisplayMs : this.BRIEF_DISPLAY_DURATION
+    ; --- 只读常量与共享 Map 引用转发 ---
+    static BG_TRANSPARENCY_PERCENT => RcState.BG_TRANSPARENCY_PERCENT
+    static BG_COLOR_RGB            => RcState.BG_COLOR_RGB
+    static BG_PADDING              => RcState.BG_PADDING
+    static BG_CORNER_RADIUS        => RcState.BG_CORNER_RADIUS
+    static FULL_DISPLAY_DURATION   => RcState.FULL_DISPLAY_DURATION
+    static BRIEF_DISPLAY_DURATION  => RcState.BRIEF_DISPLAY_DURATION
+    static ITEM_DISPLAY_DURATION   => RcState.ITEM_DISPLAY_DURATION
+    static CLOSE_SESSION_DURATION  => RcState.CLOSE_SESSION_DURATION
+    static BLANK_DBLCLICK_MAX_MS   => RcState.BLANK_DBLCLICK_MAX_MS
+    static BLANK_DBLCLICK_MAX_DIST => RcState.BLANK_DBLCLICK_MAX_DIST
+
+    static items      => RcState.items
+    static itemTimers => RcState.itemTimers
+
+    ; --- 可读写运行时状态属性转发 ---
+    static gui {
+        get => RcState.gui
+        set => RcState.gui := value
+    }
+    static isInitialized {
+        get => RcState.isInitialized
+        set => RcState.isInitialized := value
+    }
+    static isDragging {
+        get => RcState.isDragging
+        set => RcState.isDragging := value
+    }
+    static currentMode {
+        get => RcState.currentMode
+        set => RcState.currentMode := value
+    }
+    static gdipModule {
+        get => RcState.gdipModule
+        set => RcState.gdipModule := value
+    }
+    static gdipToken {
+        get => RcState.gdipToken
+        set => RcState.gdipToken := value
+    }
+    static canvasW {
+        get => RcState.canvasW
+        set => RcState.canvasW := value
+    }
+    static canvasH {
+        get => RcState.canvasH
+        set => RcState.canvasH := value
+    }
+    static originX {
+        get => RcState.originX
+        set => RcState.originX := value
+    }
+    static originY {
+        get => RcState.originY
+        set => RcState.originY := value
+    }
+    static canvasX {
+        get => RcState.canvasX
+        set => RcState.canvasX := value
+    }
+    static canvasY {
+        get => RcState.canvasY
+        set => RcState.canvasY := value
+    }
+    static hideTimerFn {
+        get => RcState.hideTimerFn
+        set => RcState.hideTimerFn := value
+    }
+    static lastBlankClickTime {
+        get => RcState.lastBlankClickTime
+        set => RcState.lastBlankClickTime := value
+    }
+    static lastBlankClickX {
+        get => RcState.lastBlankClickX
+        set => RcState.lastBlankClickX := value
+    }
+    static lastBlankClickY {
+        get => RcState.lastBlankClickY
+        set => RcState.lastBlankClickY := value
+    }
+    static invokeMouseX {
+        get => RcState.invokeMouseX
+        set => RcState.invokeMouseX := value
+    }
+    static invokeMouseY {
+        get => RcState.invokeMouseY
+        set => RcState.invokeMouseY := value
+    }
+    static hasInvokePos {
+        get => RcState.hasInvokePos
+        set => RcState.hasInvokePos := value
     }
 
-    static GetItemDisplayDuration() {
-        global CFG_RadialItemDisplayMs
-        return (IsSet(CFG_RadialItemDisplayMs) && CFG_RadialItemDisplayMs > 0) ? CFG_RadialItemDisplayMs : this.ITEM_DISPLAY_DURATION
-    }
+    ; --- 状态与时长配置 ---
+    static GetFullDisplayDuration()  => RcState.GetFullDisplayDuration()
+    static GetBriefDisplayDuration() => RcState.GetBriefDisplayDuration()
+    static GetItemDisplayDuration()  => RcState.GetItemDisplayDuration()
+    static GetCloseSessionDuration() => RcState.GetCloseSessionDuration()
+    static GetKeepAliveDuration(id)  => RcState.GetKeepAliveDuration(id)
+    static CaptureInvokeMousePos()   => RcState.CaptureInvokeMousePos()
+    static IsKeepAliveItem(id)       => RcState.IsKeepAliveItem(id)
+    static ResetBlankClickState()    => RcState.ResetBlankClickState()
+    static ClearItemTimers()         => RcState.ClearItemTimers()
+    static ScheduleHide(durationMs)  => RcState.ScheduleHide(durationMs)
+    static IsRecordOriginalPending() => RcState.IsRecordOriginalPending()
 
-    static GetCloseSessionDuration() {
-        global CFG_CloseSessionDisplayMs
-        return (IsSet(CFG_CloseSessionDisplayMs) && CFG_CloseSessionDisplayMs > 0) ? CFG_CloseSessionDisplayMs : this.CLOSE_SESSION_DURATION
-    }
+    ; --- GDI+ 与分层画布渲染 ---
+    static InitGdip()                                          => RcGdipRenderer.InitGdip()
+    static ShutdownGdip()                                      => RcGdipRenderer.ShutdownGdip()
+    static LoadBitmapNoLock(filePath, &origW, &origH)          => RcGdipRenderer.LoadBitmapNoLock(filePath, &origW, &origH)
+    static CalcItemScaledSize(item, scale)                     => RcGdipRenderer.CalcItemScaledSize(item, scale)
+    static DrawFallbackLabel(pGraphics, text, x, y, w, h, scale) => RcGdipRenderer.DrawFallbackLabel(pGraphics, text, x, y, w, h, scale)
+    static CreateRoundedRectPath(x, y, w, h, radius)           => RcGdipRenderer.CreateRoundedRectPath(x, y, w, h, radius)
+    static RenderCanvas()                                      => RcGdipRenderer.RenderCanvas()
+    static DisplayCanvas()                                     => RcGdipRenderer.DisplayCanvas()
 
-    static GetKeepAliveDuration(id) {
-        if (id == "close_session")
-            return this.GetCloseSessionDuration()
-        return this.GetFullDisplayDuration()
-    }
+    ; --- 布局核算 ---
+    static UpdateLayout() => RcLayout.UpdateLayout()
 
-    static CaptureInvokeMousePos() {
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&mX, &mY)
-        CoordMode("Mouse", oldCoord)
-        this.invokeMouseX := mX
-        this.invokeMouseY := mY
-        this.hasInvokePos := true
-    }
+    ; --- 碰撞检测与空白处拖拽 ---
+    static GetHovered()                 => RcInteraction.GetHovered()
+    static IsMouseInPanel()             => RcInteraction.IsMouseInPanel()
+    static HandleBlankLeftClickOrDrag() => RcInteraction.HandleBlankLeftClickOrDrag()
 
-    class Item {
-        __New(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
-            this.id             := id
-            this.title          := title
-            this.iconPath       := iconPath
-            this.offX           := offX
-            this.offY           := offY
-            this.action         := action
-            this.rAction        := rAction
-            this.sizeOpt        := sizeOpt
-            this.fallbackText   := fallbackText
-            this.isSpecialAlign := isSpecialAlign
-            this.pBitmap        := 0
-            this.origW          := 0
-            this.origH          := 0
-            this.customW        := 0
-            this.customH        := 0
-            this.relX           := 0
-            this.relY           := 0
-            this.tmpX           := 0
-            this.tmpY           := 0
-            this.visible        := false
-        }
+    ; --- 初始化与显隐调度 ---
+    static Init()                       => RcController.Init(() => RadialCluster.RegisterAllItems())
+    static ExtendDisplay(durationMs := -1) => RcController.ExtendDisplay(durationMs)
+    static ShowAll(duration := -1, movePinned := true) => RcController.ShowAll(duration, movePinned)
+    static ShowImageMode(promptDuration := -1, geminiDuration := -1, lensDuration := -1, isPureFile := false, movePinned := true)
+        => RcController.ShowImageMode(promptDuration, geminiDuration, lensDuration, isPureFile, movePinned)
+    static ShowItem(id, duration := -1) => RcController.ShowItem(id, duration)
+    static HideItem(id)                 => RcController.HideItem(id)
+    static HideAll(*)                   => RcController.HideAll()
 
-        ExecuteAction() {
-            if (RadialCluster.IsKeepAliveItem(this.id)) {
-                RadialCluster.ExtendDisplay(RadialCluster.GetKeepAliveDuration(this.id))
-            } else {
-                RadialCluster.HideAll()
-            }
-
-            if (this.action == "")
-                return
-
-            if (Type(this.action) == "String") {
-                %this.action%()
-            } else {
-                (this.action)()
-            }
-        }
-
-        ExecuteRAction() {
-            if (RadialCluster.IsKeepAliveItem(this.id)) {
-                RadialCluster.ExtendDisplay(RadialCluster.GetKeepAliveDuration(this.id))
-            } else {
-                RadialCluster.HideAll()
-            }
-
-            if (this.rAction == "")
-                return
-
-            if (Type(this.rAction) == "String") {
-                %this.rAction%()
-            } else {
-                (this.rAction)()
-            }
-        }
-    }
-
-    ; --- 初始化 GDI+ 运行时 ---
-    static InitGdip() {
-        if (this.gdipToken != 0)
-            return true
-
-        this.gdipModule := DllCall("Kernel32\LoadLibraryW", "WStr", "gdiplus.dll", "Ptr")
-        if (!this.gdipModule)
-            return false
-
-        si := Buffer(24, 0)
-        NumPut("UInt", 1, si, 0)
-        token := 0
-        if (DllCall("gdiplus\GdiplusStartup", "UPtr*", &token, "Ptr", si, "Ptr", 0) != 0)
-            return false
-
-        this.gdipToken := token
-        OnExit((*) => RadialCluster.ShutdownGdip())
-        return true
-    }
-
-    static ShutdownGdip() {
-        for id, item in this.items {
-            if (item.pBitmap) {
-                try DllCall("gdiplus\GdipDisposeImage", "Ptr", item.pBitmap)
-                item.pBitmap := 0
-            }
-        }
-        if (this.gdipToken != 0) {
-            try DllCall("gdiplus\GdiplusShutdown", "UPtr", this.gdipToken)
-            this.gdipToken := 0
-        }
-    }
-
-    ; --- 无文件锁加载 PNG 到内存 GDI+ Bitmap ---
-    static LoadBitmapNoLock(filePath, &origW, &origH) {
-        origW := 0
-        origH := 0
-        if (filePath == "" || !FileExist(filePath))
-            return 0
-
-        pBitmap := 0
-        pStream := 0
-        if (DllCall("shlwapi\SHCreateStreamOnFileEx", "WStr", filePath, "UInt", 0, "UInt", 0x80, "Int", 0, "Ptr", 0, "Ptr*", &pStream) == 0 && pStream) {
-            DllCall("gdiplus\GdipLoadImageFromStream", "Ptr", pStream, "Ptr*", &pBitmap)
-            ObjRelease(pStream)
-        }
-        if (!pBitmap) {
-            DllCall("gdiplus\GdipLoadImageFromFile", "WStr", filePath, "Ptr*", &pBitmap)
-        }
-        if (pBitmap) {
-            DllCall("gdiplus\GdipGetImageWidth", "Ptr", pBitmap, "UInt*", &origW)
-            DllCall("gdiplus\GdipGetImageHeight", "Ptr", pBitmap, "UInt*", &origH)
-        }
-        return pBitmap
-    }
-
-    ; --- 按 sizeOpt ("h44 w-1") 与当前 DPI 缩放核算图标尺寸 ---
-    static CalcItemScaledSize(item, scale) {
-        baseH := -1
-        baseW := -1
-        if RegExMatch(item.sizeOpt, "i)\bh(\d+)", &mH)
-            baseH := Integer(mH[1])
-        if RegExMatch(item.sizeOpt, "i)\bw(\d+)", &mW)
-            baseW := Integer(mW[1])
-
-        if (item.origW > 0 && item.origH > 0) {
-            if (baseH > 0 && baseW <= 0) {
-                h := Max(1, Round(baseH * scale))
-                w := Max(1, Round(item.origW * (h / item.origH)))
-            } else if (baseW > 0 && baseH <= 0) {
-                w := Max(1, Round(baseW * scale))
-                h := Max(1, Round(item.origH * (w / item.origW)))
-            } else if (baseW > 0 && baseH > 0) {
-                w := Max(1, Round(baseW * scale))
-                h := Max(1, Round(baseH * scale))
-            } else {
-                h := Max(1, Round(44 * scale))
-                w := Max(1, Round(item.origW * (h / item.origH)))
-            }
-        } else {
-            h := Max(1, Round((baseH > 0 ? baseH : 40) * scale))
-            w := Max(1, Round((baseW > 0 ? baseW : 44) * scale))
-        }
-        item.customW := w
-        item.customH := h
-    }
-
-    ; --- 判断点击后是否需要保留所有图标并延长展示周期 ---
-    static IsKeepAliveItem(id) {
-        static keepAliveMap := Map(
-            "copy", true,
-            "paste", true,
-            "backspace", true,
-            "undo", true,
-            "close_session", true
-        )
-        return keepAliveMap.Has(id)
-    }
-
-    ; --- 重置空白处双击追踪状态 ---
-    static ResetBlankClickState() {
-        this.lastBlankClickTime := 0
-        this.lastBlankClickX    := 0
-        this.lastBlankClickY    := 0
-    }
-
-    ; --- 取消所有单独图标定时器 ---
-    static ClearItemTimers() {
-        for id, timerObj in this.itemTimers {
-            if (timerObj != "") {
-                SetTimer(timerObj, 0)
-            }
-        }
-        this.itemTimers := Map()
-    }
-
-    ; --- 统一调度自动隐藏定时器 ---
-    static ScheduleHide(durationMs) {
-        if (this.hideTimerFn != "") {
-            SetTimer(this.hideTimerFn, 0)
-        }
-        if (durationMs > 0) {
-            if (this.hideTimerFn == "") {
-                this.hideTimerFn := () => RadialCluster.HideAll()
-            }
-            SetTimer(this.hideTimerFn, -durationMs)
-        }
-    }
-
-    ; --- 延长当前所有可见悬浮图标的展示时间 (默认读取 CFG_RadialFullDisplayMs) ---
-    static ExtendDisplay(durationMs := -1) {
-        global g_FloatingGuisActive
-        if (!g_FloatingGuisActive || !this.gui)
-            return
-        if (durationMs < 0)
-            durationMs := this.GetFullDisplayDuration()
-        this.ClearItemTimers()
-        this.DisplayCanvas()
-        this.ScheduleHide(durationMs)
-    }
-
-    ; --- 静态单例初始化：预加载全部 PNG 位图并创建 WS_EX_LAYERED 分层矩形窗口 ---
-    static Init() {
-        if (this.isInitialized)
-            return
-
-        this.InitGdip()
-        this.hideTimerFn := () => RadialCluster.HideAll()
-
-        ; +E0x80000 (WS_EX_LAYERED) 支持 UpdateLayeredWindow 32位逐像素 Alpha 混合
-        this.gui := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80000", "RadialClusterCanvas")
-
-        this.RegisterAllItems()
-
-        for id, item in this.items {
-            if (item.iconPath != "" && FileExist(item.iconPath)) {
-                origW := 0, origH := 0
-                item.pBitmap := this.LoadBitmapNoLock(item.iconPath, &origW, &origH)
-                item.origW := origW
-                item.origH := origH
-            }
-            this.CalcItemScaledSize(item, 1.0)
-            item.visible := false
-        }
-
-        this.isInitialized := true
-    }
-
+    ; --- 全部悬浮图标注册清单 (供 icon_layout.py / pinned_cluster_server.py 同步读写) ---
     static RegisterAllItems() {
         ; 1. AI 生产力三核 & 独立提示词管理器 & Snipaste 贴图快捷入口 & 固定置顶锁
-        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h38 w-1", "词库")
-        this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h30 w-1")
-        this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h46 w-1", "贴图")
-        this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h41 w-1", "GPT")
-        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h43 w-1", "微信")
-        this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h44 w-1")
-        this.AddItem("claude",         "ClaudeUploader",          ICON_Claude,        CFG_ClaudeOffsetX,        CFG_ClaudeOffsetY,        "TriggerClaudeUpload",         "TriggerClaudeUploadNewWindow", "h44 w-1", "Claude")
+        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h36 w-1", "词库")
+        this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h16 w-1")
+        this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h40 w-1", "贴图")
+        this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h40 w-1", "GPT")
+        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h40 w-1", "微信")
+        this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h40 w-1")
+        this.AddItem("claude",         "ClaudeUploader",          ICON_Claude,        CFG_ClaudeOffsetX,        CFG_ClaudeOffsetY,        "TriggerClaudeUpload",         "TriggerClaudeUploadNewWindow", "h40 w-1", "Claude")
         this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h43 w-1", "固定")
 
         ; 2. 聚合全网多模态搜索核心
-        this.AddItem("quick-all",    "QuickAllSearcher",        ICON_QuickAll,    CFG_QuickAllOffsetX,    CFG_QuickAllOffsetY,    "TriggerQuickAllSearch",     "OpenQuickAllPromptUI",    "h44 w-1", "ALL")
+        this.AddItem("quick-all",    "QuickAllSearcher",        ICON_QuickAll,    CFG_QuickAllOffsetX,    CFG_QuickAllOffsetY,    "TriggerQuickAllSearch",     "OpenQuickAllPromptUI",    "h37 w-1", "ALL")
 
         ; 3. 截屏贴图、OCR 与 MarkText 摘抄
         this.AddItem("pixpin",       "PixPinLauncher",          ICON_PixPin,      CFG_PixPinOffsetX,      CFG_PixPinOffsetY,      "TriggerPixPin",             "",                        "h39 w-1", "Pin")
-        this.AddItem("snipaste",     "SnipasteLauncher",        ICON_Snipaste,    CFG_SnipasteOffsetX,    CFG_SnipasteOffsetY,    "TriggerSnipasteSnip",       "TriggerSnipastePin",      "h42 w-1", "Snip")
+        this.AddItem("snipaste",     "SnipasteLauncher",        ICON_Snipaste,    CFG_SnipasteOffsetX,    CFG_SnipasteOffsetY,    "TriggerSnipasteSnip",       "TriggerSnipastePin",      "h36 w-1", "Snip")
         this.AddItem("ocr",          "PowerToysOcrLauncher",    ICON_Ocr,         CFG_OcrOffsetX,         CFG_OcrOffsetY,         "TriggerPowerToysOCR",       "",                        "h44 w-1", "OCR")
-        this.AddItem("excerpt",      "ExcerptSaver",            ICON_Excerpt,     CFG_ExcerptOffsetX,     CFG_ExcerptOffsetY,     "TriggerExcerptSave",        "TriggerExcerptSaveNew",   "h44 w-1", "摘")
+        this.AddItem("excerpt",      "ExcerptSaver",            ICON_Excerpt,     CFG_ExcerptOffsetX,     CFG_ExcerptOffsetY,     "TriggerExcerptSave",        "TriggerExcerptSaveNew",   "h37 w-1", "摘")
 
         ; 4. 长短视频与全网搜索
-        this.AddItem("douyin",       "DouYinSearcher",          ICON_DouYin,      CFG_DouYinOffsetX,      CFG_DouYinOffsetY,      "TriggerDouYinSearch",       "OpenDouYinPromptUI",      "h42 w-1")
+        this.AddItem("douyin",       "DouYinSearcher",          ICON_DouYin,      CFG_DouYinOffsetX,      CFG_DouYinOffsetY,      "TriggerDouYinSearch",       "OpenDouYinPromptUI",      "h38 w-1")
         this.AddItem("tiktok",       "TikTokSearcher",          ICON_TikTok,      CFG_TikTokOffsetX,      CFG_TikTokOffsetY,      "TriggerTikTokSearch",       "OpenTikTokPromptUI",      "h50 w-1", "TT")
-        this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "h45 w-1", "X")
-        this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "h42 w-1", "RD")
-        this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "h44 w-1", "知")
-        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h37 w-1")
-        this.AddItem("xiaohongshu",  "XiaohongshuSearcher",     ICON_Xiaohongshu, CFG_XiaohongshuOffsetX, CFG_XiaohongshuOffsetY, "TriggerXiaohongshuSearch",  "OpenXiaohongshuPromptUI", "h44 w-1", "红书")
+        this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "h41 w-1", "X")
+        this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "h38 w-1", "RD")
+        this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "h40 w-1", "知")
+        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h33 w-1")
+        this.AddItem("xiaohongshu",  "XiaohongshuSearcher",     ICON_Xiaohongshu, CFG_XiaohongshuOffsetX, CFG_XiaohongshuOffsetY, "TriggerXiaohongshuSearch",  "OpenXiaohongshuPromptUI", "h40 w-1", "红书")
         this.AddItem("youtube",      "YouTubeSearcher",         ICON_YouTube,     CFG_YouTubeOffsetX,     CFG_YouTubeOffsetY,     "TriggerYouTubeSearch",      "OpenYouTubePromptUI",     "h37 w-1", "▶ YT")
-        this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "h44 w-1", "GH")
-        this.AddItem("google",       "GoogleSearcher",          ICON_Google,      CFG_GoogleOffsetX,      CFG_GoogleOffsetY,      "TriggerGoogleSearch",       "OpenGooglePromptUI",      "h46 w-1")
-        this.AddItem("google_image", "GoogleImageSearcher",     ICON_GoogleImage, CFG_GoogleImageOffsetX, CFG_GoogleImageOffsetY, "TriggerGoogleImageSearch", "",                        "h46 w-1")
-        this.AddItem("google_lens",  "GoogleLensSearcher",      ICON_GoogleLens,  CFG_GoogleLensOffsetX,  CFG_GoogleLensOffsetY,  "TriggerGoogleLensPwa",      "TriggerGoogleLensCapture", "h45 w-1", "Lens")
+        this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "h40 w-1", "GH")
+        this.AddItem("google",       "GoogleSearcher",          ICON_Google,      CFG_GoogleOffsetX,      CFG_GoogleOffsetY,      "TriggerGoogleSearch",       "OpenGooglePromptUI",      "h38 w-1")
+        this.AddItem("google_image", "GoogleImageSearcher",     ICON_GoogleImage, CFG_GoogleImageOffsetX, CFG_GoogleImageOffsetY, "TriggerGoogleImageSearch", "",                        "h38 w-1")
+        this.AddItem("google_lens",  "GoogleLensSearcher",      ICON_GoogleLens,  CFG_GoogleLensOffsetX,  CFG_GoogleLensOffsetY,  "TriggerGoogleLensPwa",      "TriggerGoogleLensCapture", "h40 w-1", "Lens")
 
         ; 5. Edge 与 Firefox 悬浮搜索
-        this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "h44 w-1", "Edge")
+        this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "h38 w-1", "Edge")
         this.AddItem("firefox",      "FirefoxSearcher",         ICON_Firefox,     CFG_FirefoxOffsetX,     CFG_FirefoxOffsetY,     "TriggerFirefoxSearch",      "OpenFirefoxPromptUI",     "h44 w-1", "FF")
 
         ; 6. 国内三大电商比价搜索
-        this.AddItem("shopping",     "ShoppingSearcher",        ICON_Shopping,    CFG_ShoppingOffsetX,    CFG_ShoppingOffsetY,    "TriggerShoppingSearch",     "OpenShoppingPromptUI",    "h42 w-1", "购")
+        this.AddItem("shopping",     "ShoppingSearcher",        ICON_Shopping,    CFG_ShoppingOffsetX,    CFG_ShoppingOffsetY,    "TriggerShoppingSearch",     "OpenShoppingPromptUI",    "h40 w-1", "购")
 
         ; 6.1 Z-Library 电子书搜索
         this.AddItem("zlibrary",     "ZLibrarySearcher",        ICON_ZLibrary,    CFG_ZLibraryOffsetX,    CFG_ZLibraryOffsetY,    "TriggerZLibrarySearch",     "OpenZLibraryPromptUI",    "h36 w-1", "ZL")
@@ -1890,37 +1749,37 @@ class RadialCluster {
         this.AddItem("anna",         "AnnaSearcher",            ICON_Anna,        CFG_AnnaOffsetX,        CFG_AnnaOffsetY,        "TriggerAnnaSearch",         "OpenAnnaPromptUI",        "h36 w-1", "Anna")
 
         ; 6.3 硬件工程师元器件与芯片资料搜索 (半岛小芯 + 立创商城)
-        this.AddItem("semiconductor", "SemiconductorSearcher",  ICON_Semiconductor, CFG_SemiconductorOffsetX, CFG_SemiconductorOffsetY, "TriggerSemiconductorSearch", "", "h62 w-1", "芯")
+        this.AddItem("semiconductor", "SemiconductorSearcher",  ICON_Semiconductor, CFG_SemiconductorOffsetX, CFG_SemiconductorOffsetY, "TriggerSemiconductorSearch", "", "h40 w-1", "芯")
 
         ; 6.4 3D 数学函数绘图 (CalcPlot3D: gi + 全选 + 粘贴)
-        this.AddItem("math",         "CalcPlot3DLauncher",      ICON_Math,        CFG_MathOffsetX,        CFG_MathOffsetY,        "TriggerCalcPlot3DSearch",   "TriggerCalcPlot3DNewWindow", "h44 w-1", "Math")
+        this.AddItem("math",         "CalcPlot3DLauncher",      ICON_Math,        CFG_MathOffsetX,        CFG_MathOffsetY,        "TriggerCalcPlot3DSearch",   "TriggerCalcPlot3DNewWindow", "h38 w-1", "Math")
 
         ; 6.5 TI 参考设计 / PCB 搜索 (左键带 famid 过滤，右键全品类搜索，普通网页窗口打开)
-        this.AddItem("pcb",          "PcbRefDesignSearcher",    ICON_Pcb,         CFG_PcbOffsetX,         CFG_PcbOffsetY,         "TriggerPcbSearch",          "TriggerPcbSearchAll",        "h44 w-1", "PCB")
+        this.AddItem("pcb",          "PcbRefDesignSearcher",    ICON_Pcb,         CFG_PcbOffsetX,         CFG_PcbOffsetY,         "TriggerPcbSearch",          "TriggerPcbSearchAll",        "h38 w-1", "PCB")
 
         ; 7. 翻译、纯英英英词典与生词沉淀
-        this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "h46 w-1")
-        this.AddItem("english_dict", "EnglishDictLookup",       ICON_EnglishDict, CFG_EnglishDictOffsetX, CFG_EnglishDictOffsetY, "TriggerEnglishDictLookup",  "",                        "h44 w-1", "EN")
-        this.AddItem("original",     "OriginalSentenceSaver",   ICON_Original,    CFG_OriginalOffsetX,    CFG_OriginalOffsetY,    "TriggerSaveOriginal",       "",                        "h48 w-1")
+        this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "h37 w-1")
+        this.AddItem("english_dict", "EnglishDictLookup",       ICON_EnglishDict, CFG_EnglishDictOffsetX, CFG_EnglishDictOffsetY, "TriggerEnglishDictLookup",  "",                        "h38 w-1", "EN")
+        this.AddItem("original",     "OriginalSentenceSaver",   ICON_Original,    CFG_OriginalOffsetX,    CFG_OriginalOffsetY,    "TriggerSaveOriginal",       "",                        "h16 w-1")
 
         ; 8. 双 TTS 与发音模态
         this.AddItem("youglish",     "YouGlishUploader",        ICON_YouGlish,    CFG_YouGlishOffsetX,    CFG_YouGlishOffsetY,    "TriggerYouGlish",           "",                        "h34 w-1", "", true)
-        this.AddItem("kokoro_tts",   "KokoroTTSUploader",       ICON_KokoroTTS,   CFG_KokoroOffsetX,      CFG_KokoroOffsetY,      "TriggerKokoroTTS",          "",                        "h47 w-1")
+        this.AddItem("kokoro_tts",   "KokoroTTSUploader",       ICON_KokoroTTS,   CFG_KokoroOffsetX,      CFG_KokoroOffsetY,      "TriggerKokoroTTS",          "",                        "h37 w-1")
         this.AddItem("chat_tts",     "ChatTTSUploader",         ICON_ChatTTS,     CFG_ChatTTSOffsetX,     CFG_ChatTTSOffsetY,     "TriggerChatTTS",            "",                        "h38 w-1")
 
         ; 9. 本地双引擎搜索
-        this.AddItem("everything",   "EverythingLauncher",      ICON_Everything,  CFG_EverythingOffsetX,  CFG_EverythingOffsetY,  "TriggerEverythingSearch",   "",                        "h55 w-1", "ET")
+        this.AddItem("everything",   "EverythingLauncher",      ICON_Everything,  CFG_EverythingOffsetX,  CFG_EverythingOffsetY,  "TriggerEverythingSearch",   "",                        "h35 w-1", "ET")
         this.AddItem("anytxt",       "AnytxtLauncher",          ICON_Anytxt,      CFG_AnytxtOffsetX,      CFG_AnytxtOffsetY,      "TriggerAnytxtSearch",       "",                        "h29 w-1", "AT")
 
         ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板查找/复制/粘贴/退格/撤销与 CopyQ 管理器
-        this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h42 w-1", "PWA")
-        this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h43 w-1", "窗口")
-        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
-        this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
-        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h40 w-1", "粘贴")
-        this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h47 w-1", "删除")
+        this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h37 w-1", "PWA")
+        this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h38 w-1", "窗口")
+        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h38 w-1", "查找")
+        this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h38 w-1", "复制")
+        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h37 w-1", "粘贴")
+        this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h36 w-1", "删除")
         this.AddItem("undo",         "QuickUndoLauncher",       ICON_Undo,        CFG_UndoOffsetX,        CFG_UndoOffsetY,        "TriggerUndoAction",         "TriggerRedoAction",             "h34 w-1", "撤销")
-        this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "h39 w-1", "CopyQ")
+        this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "h36 w-1", "CopyQ")
 
         ; 10.1 微信输入法快速启动
         this.AddItem("wetype",       "WeTypeLauncher",          ICON_WeType,      CFG_WeTypeOffsetX,      CFG_WeTypeOffsetY,      "TriggerWeType",             "",                        "h44 w-1", "微信")
@@ -1929,21 +1788,21 @@ class RadialCluster {
         this.AddItem("pause",        "PauseScriptLauncher",     ICON_Pause,       CFG_PauseOffsetX,       CFG_PauseOffsetY,       "TriggerPauseScript",        "",                        "h28 w-1", "暂停")
 
         ; 12. 桌面全量分屏与窗口控制
-        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "h45 w-1", "最大")
-        this.AddItem("pin_window",   "TogglePinHoverWindow",    ICON_PinWindow,   CFG_PinWindowOffsetX,   CFG_PinWindowOffsetY,   "TriggerTogglePinWindow",    "",                        "h44 w-1", "钉")
-        this.AddItem("show_desktop", "MinimizeMonitorWindows",  ICON_Desktop,     CFG_DesktopOffsetX,     CFG_DesktopOffsetY,     "TriggerMinimizeMonitorAll", "",                        "h42 w-1", "桌面")
+        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "h36 w-1", "最大")
+        this.AddItem("pin_window",   "TogglePinHoverWindow",    ICON_PinWindow,   CFG_PinWindowOffsetX,   CFG_PinWindowOffsetY,   "TriggerTogglePinWindow",    "",                        "h38 w-1", "钉")
+        this.AddItem("show_desktop", "MinimizeMonitorWindows",  ICON_Desktop,     CFG_DesktopOffsetX,     CFG_DesktopOffsetY,     "TriggerMinimizeMonitorAll", "",                        "h38 w-1", "桌面")
         this.AddItem("tile_1",       "TileMaximizeAll",         ICON_Tile1,       CFG_Tile1OffsetX,       CFG_Tile1OffsetY,       "TriggerTile1",              "",                        "h38 w-1", "1")
         this.AddItem("tile_2",       "TileSplitTwo",            ICON_Tile2,       CFG_Tile2OffsetX,       CFG_Tile2OffsetY,       "TriggerTile2",              "",                        "h37 w-1", "2")
         this.AddItem("tile_3",       "TileSplitThree",          ICON_Tile3,       CFG_Tile3OffsetX,       CFG_Tile3OffsetY,       "TriggerTile3",              "",                        "h38 w-1", "3")
-        this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "h40 w-1", "4")
-        this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h39 w-1", "5")
+        this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "h39 w-1", "4")
+        this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h37 w-1", "5")
         this.AddItem("tile_6",       "TileSplitSix",            ICON_Tile6,       CFG_Tile6OffsetX,       CFG_Tile6OffsetY,       "TriggerTile6",              "",                        "h36 w-1", "6")
 
         ; 13. VS Code 智能唤起
-        this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
+        this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h37 w-1", "VS")
 
         ; 14. 浏览器标签页快捷关闭/恢复 (支持 PWA 窗口，左键 Ctrl+W / 右键 Ctrl+Shift+T，独立 3s 保活)
-        this.AddItem("close_session", "CloseBrowserTab",        ICON_CloseSession, CFG_CloseSessionOffsetX, CFG_CloseSessionOffsetY, "TriggerCloseBrowserTab", "TriggerRestoreBrowserTab", "h39 w-1", "关闭")
+        this.AddItem("close_session", "CloseBrowserTab",        ICON_CloseSession, CFG_CloseSessionOffsetX, CFG_CloseSessionOffsetY, "TriggerCloseBrowserTab", "TriggerRestoreBrowserTab", "h34 w-1", "关闭")
 
         ; 15. 百度网盘 PWA 独立网页窗口 (baidunetdisk.png / \ + b)
         this.AddItem("baidunetdisk", "BaiduNetdiskPWA",         ICON_BaiduNetdisk, CFG_BaiduNetdiskOffsetX, CFG_BaiduNetdiskOffsetY, "TriggerBaiduNetdiskPwa", "", "h37 w-1", "网盘")
@@ -1953,874 +1812,12 @@ class RadialCluster {
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
-        this.items[id] := RadialCluster.Item(id, title, iconPath, offX, offY, action, rAction, sizeOpt, fallbackText, isSpecialAlign)
-    }
-
-    ; --- 动态计算所有可见图标的紧贴外接矩形，四周留出 10px 边距 ---
-    static UpdateLayout() {
-        global g_AnchorX, g_AnchorY, g_CurrentScale
-        global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
-
-        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
-        pad   := Round(this.BG_PADDING * scale)
-
-        minX := 999999, minY := 999999
-        maxX := -999999, maxY := -999999
-        hasVisible := false
-
-        for id, item in this.items {
-            if (!item.visible || item.offY >= 230)
-                continue
-
-            this.CalcItemScaledSize(item, scale)
-            relAnchorX := Round(item.offX * scale)
-            relAnchorY := Round(item.offY * scale)
-            if (item.isSpecialAlign && item.customW > 0) {
-                relAnchorX -= item.customW
-                relAnchorY -= (item.customH // 2)
-            }
-
-            item.tmpX := relAnchorX
-            item.tmpY := relAnchorY
-
-            if (relAnchorX < minX)
-                minX := relAnchorX
-            if (relAnchorY < minY)
-                minY := relAnchorY
-            if (relAnchorX + item.customW > maxX)
-                maxX := relAnchorX + item.customW
-            if (relAnchorY + item.customH > maxY)
-                maxY := relAnchorY + item.customH
-
-            hasVisible := true
-        }
-
-        if (!hasVisible) {
-            this.canvasW := 0
-            this.canvasH := 0
-            return
-        }
-
-        boxLeft   := minX - pad
-        boxTop    := minY - pad
-        boxRight  := maxX + pad
-        boxBottom := maxY + pad
-
-        this.canvasW := boxRight - boxLeft
-        this.canvasH := boxBottom - boxTop
-        this.originX := -boxLeft
-        this.originY := -boxTop
-
-        this.canvasX := g_AnchorX + boxLeft
-        this.canvasY := g_AnchorY + boxTop
-
-        if (g_MonRight > g_MonLeft && g_MonBottom > g_MonTop) {
-            this.canvasX := Max(g_MonLeft, Min(this.canvasX, g_MonRight - this.canvasW))
-            this.canvasY := Max(g_MonTop, Min(this.canvasY, g_MonBottom - this.canvasH))
-        }
-
-        for id, item in this.items {
-            if (!item.visible || item.offY >= 230)
-                continue
-            item.relX := item.tmpX - boxLeft
-            item.relY := item.tmpY - boxTop
-        }
-    }
-
-    ; --- 缺失图标时的文字兜底渲染 ---
-    static DrawFallbackLabel(pGraphics, text, x, y, w, h, scale) {
-        if (text == "")
-            return
-
-        pFamily := 0
-        DllCall("gdiplus\GdipCreateFontFamilyFromName", "WStr", "Microsoft YaHei UI", "Ptr", 0, "Ptr*", &pFamily)
-        if (!pFamily)
-            return
-
-        pFont := 0
-        fontPx := Max(10.0, 12.0 * scale)
-        DllCall("gdiplus\GdipCreateFont", "Ptr", pFamily, "Float", fontPx, "Int", 1, "Int", 2, "Ptr*", &pFont)
-
-        pFmt := 0
-        DllCall("gdiplus\GdipCreateStringFormat", "Int", 0, "UShort", 0, "Ptr*", &pFmt)
-        if (pFmt) {
-            DllCall("gdiplus\GdipSetStringFormatAlign", "Ptr", pFmt, "Int", 1)
-            DllCall("gdiplus\GdipSetStringFormatLineAlign", "Ptr", pFmt, "Int", 1)
-        }
-
-        pTxtBrush := 0
-        DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0xFFFFFFFF, "Ptr*", &pTxtBrush)
-
-        if (pFont && pTxtBrush) {
-            rc := Buffer(16, 0)
-            NumPut("Float", x, rc, 0)
-            NumPut("Float", y, rc, 4)
-            NumPut("Float", w, rc, 8)
-            NumPut("Float", h, rc, 12)
-            DllCall("gdiplus\GdipDrawString", "Ptr", pGraphics, "WStr", text, "Int", -1, "Ptr", pFont, "Ptr", rc, "Ptr", pFmt, "Ptr", pTxtBrush)
-        }
-
-        if (pTxtBrush)
-            DllCall("gdiplus\GdipDeleteBrush", "Ptr", pTxtBrush)
-        if (pFmt)
-            DllCall("gdiplus\GdipDeleteStringFormat", "Ptr", pFmt)
-        if (pFont)
-            DllCall("gdiplus\GdipDeleteFont", "Ptr", pFont)
-        DllCall("gdiplus\GdipDeleteFontFamily", "Ptr", pFamily)
-    }
-
-    ; --- 构建 GDI+ 四周圆角矩形路径 ---
-    static CreateRoundedRectPath(x, y, w, h, radius) {
-        pPath := 0
-        if (DllCall("gdiplus\GdipCreatePath", "Int", 0, "Ptr*", &pPath) != 0 || !pPath)
-            return 0
-
-        r := Min(Float(radius), Float(w) / 2.0, Float(h) / 2.0)
-        fx := Float(x), fy := Float(y), fw := Float(w), fh := Float(h)
-
-        if (r <= 0.5) {
-            DllCall("gdiplus\GdipAddPathRectangle", "Ptr", pPath, "Float", fx, "Float", fy, "Float", fw, "Float", fh)
-            return pPath
-        }
-
-        d := r * 2.0
-        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx,          "Float", fy,          "Float", d, "Float", d, "Float", 180.0, "Float", 90.0)
-        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx + fw - d, "Float", fy,          "Float", d, "Float", d, "Float", 270.0, "Float", 90.0)
-        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx + fw - d, "Float", fy + fh - d, "Float", d, "Float", d, "Float", 0.0,   "Float", 90.0)
-        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx,          "Float", fy + fh - d, "Float", d, "Float", d, "Float", 90.0,  "Float", 90.0)
-        DllCall("gdiplus\GdipClosePathFigure", "Ptr", pPath)
-        return pPath
-    }
-
-    ; --- 32位 ARGB 分层画布：绘制 95% 透明灰四周圆角背景（无硬边框，边缘自然淡化）与可见图标 ---
-    static RenderCanvas() {
-        global g_CurrentScale
-        if (!this.gui || this.canvasW <= 0 || this.canvasH <= 0)
-            return
-
-        this.InitGdip()
-
-        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
-
-        ; 计算 95% 透明灰色背景 ARGB (Alpha = 13 => 0x0D808080)
-        transPct := Max(0, Min(100, this.BG_TRANSPARENCY_PERCENT))
-        alphaVal := Round(255 * (100 - transPct) / 100.0)
-        bgArgb   := ((alphaVal & 0xFF) << 24) | (this.BG_COLOR_RGB & 0xFFFFFF)
-        cornerR  := this.BG_CORNER_RADIUS * scale
-
-        hdcScreen := DllCall("User32\GetDC", "Ptr", 0, "Ptr")
-        hdcMem    := DllCall("Gdi32\CreateCompatibleDC", "Ptr", hdcScreen, "Ptr")
-
-        bi := Buffer(40, 0)
-        NumPut("UInt",   40,            bi, 0)
-        NumPut("Int",    this.canvasW,  bi, 4)
-        NumPut("Int",   -this.canvasH,  bi, 8)  ; 负值表示自顶向下 DIB
-        NumPut("UShort", 1,             bi, 12)
-        NumPut("UShort", 32,            bi, 14) ; 32位 ARGB
-        NumPut("UInt",   0,             bi, 16)
-
-        pBits := 0
-        hbm := DllCall("Gdi32\CreateDIBSection", "Ptr", hdcMem, "Ptr", bi, "UInt", 0, "Ptr*", &pBits, "Ptr", 0, "UInt", 0, "Ptr")
-        obm := DllCall("Gdi32\SelectObject", "Ptr", hdcMem, "Ptr", hbm, "Ptr")
-
-        pGraphics := 0
-        DllCall("gdiplus\GdipCreateFromHDC", "Ptr", hdcMem, "Ptr*", &pGraphics)
-        if (pGraphics) {
-            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", pGraphics, "Int", 4)      ; SmoothingModeAntiAlias
-            DllCall("gdiplus\GdipSetInterpolationMode", "Ptr", pGraphics, "Int", 7)  ; HighQualityBicubic
-            DllCall("gdiplus\GdipSetPixelOffsetMode", "Ptr", pGraphics, "Int", 2)    ; HighQuality
-
-            ; 1. 清空画布为完全透明，确保四周圆角外部区域自然穿透
-            DllCall("gdiplus\GdipGraphicsClear", "Ptr", pGraphics, "UInt", 0x00000000)
-
-            ; 2. 绘制 95% 透明灰四周圆角矩形底色（不描硬边，保持边缘柔和偏淡）
-            pPath := this.CreateRoundedRectPath(0, 0, this.canvasW, this.canvasH, cornerR)
-            if (pPath) {
-                pBgBrush := 0
-                DllCall("gdiplus\GdipCreateSolidFill", "UInt", bgArgb, "Ptr*", &pBgBrush)
-                if (pBgBrush) {
-                    DllCall("gdiplus\GdipFillPath", "Ptr", pGraphics, "Ptr", pBgBrush, "Ptr", pPath)
-                    DllCall("gdiplus\GdipDeleteBrush", "Ptr", pBgBrush)
-                }
-                DllCall("gdiplus\GdipDeletePath", "Ptr", pPath)
-            }
-
-            ; 3. 在圆角背景之上绘制所有可见图标
-            for id, item in this.items {
-                if (!item.visible || item.offY >= 230)
-                    continue
-
-                iw := (item.customW > 0) ? item.customW : Round(44 * scale)
-                ih := (item.customH > 0) ? item.customH : Round(44 * scale)
-
-                if (item.pBitmap) {
-                    DllCall("gdiplus\GdipDrawImageRectI", "Ptr", pGraphics, "Ptr", item.pBitmap, "Int", item.relX, "Int", item.relY, "Int", iw, "Int", ih)
-                } else if (item.fallbackText != "") {
-                    this.DrawFallbackLabel(pGraphics, item.fallbackText, item.relX, item.relY, iw, ih, scale)
-                }
-            }
-
-            DllCall("gdiplus\GdipDeleteGraphics", "Ptr", pGraphics)
-        }
-
-        ptDst := Buffer(8, 0)
-        NumPut("Int", this.canvasX, ptDst, 0)
-        NumPut("Int", this.canvasY, ptDst, 4)
-
-        szWnd := Buffer(8, 0)
-        NumPut("Int", this.canvasW, szWnd, 0)
-        NumPut("Int", this.canvasH, szWnd, 4)
-
-        ptSrc := Buffer(8, 0)
-
-        blend := Buffer(4, 0)
-        NumPut("UChar", 0,   blend, 0) ; AC_SRC_OVER
-        NumPut("UChar", 0,   blend, 1)
-        NumPut("UChar", 255, blend, 2) ; SourceConstantAlpha = 255 (启用逐像素 Alpha)
-        NumPut("UChar", 1,   blend, 3) ; AC_SRC_ALPHA
-
-        ; ULW_ALPHA = 0x00000002
-        DllCall("User32\UpdateLayeredWindow"
-            , "Ptr",  this.gui.Hwnd
-            , "Ptr",  hdcScreen
-            , "Ptr",  ptDst
-            , "Ptr",  szWnd
-            , "Ptr",  hdcMem
-            , "Ptr",  ptSrc
-            , "UInt", 0
-            , "Ptr",  blend
-            , "UInt", 0x00000002)
-
-        DllCall("Gdi32\SelectObject", "Ptr", hdcMem, "Ptr", obm)
-        DllCall("Gdi32\DeleteObject", "Ptr", hbm)
-        DllCall("Gdi32\DeleteDC", "Ptr", hdcMem)
-        DllCall("User32\ReleaseDC", "Ptr", 0, "Ptr", hdcScreen)
-    }
-
-    ; --- 物理级强制置顶显示紧贴矩形画布 ---
-    static DisplayCanvas() {
-        this.UpdateLayout()
-        if (this.canvasW <= 0 || this.canvasH <= 0)
-            return
-
-        this.RenderCanvas()
-        this.gui.Show("x" this.canvasX " y" this.canvasY " w" this.canvasW " h" this.canvasH " NoActivate")
-        try WinSetAlwaysOnTop(1, this.gui)
-        DllCall("User32\SetWindowPos", "Ptr", this.gui.Hwnd, "Ptr", -1, "Int", this.canvasX, "Int", this.canvasY, "Int", this.canvasW, "Int", this.canvasH, "UInt", 0x0010)
-    }
-
-    ; --- 极速全量显示：若已固定则按 movePinned 决定是否将固定窗口位移至鼠标附近 ---
-    static ShowAll(duration := -1, movePinned := true) {
-        if (duration < 0)
-            duration := this.GetFullDisplayDuration()
-
-        if PinnedClusterManager.IsPinnedVisible() {
-            this.HideAll()
-            if (movePinned) {
-                PinnedClusterManager.MoveToMouse()
-            }
-            return
-        }
-
-        this.Init()
-        global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
-        g_FloatingGuisActive := true
-        this.isDragging      := false
-        this.currentMode     := "full"
-        this.ResetBlankClickState()
-        this.ClearItemTimers()
-
-        this.CaptureInvokeMousePos()
-        SysUtils.CalcSafeAnchor()
-
-        hasPendingOriginal := this.IsRecordOriginalPending()
-
-        for id, item in this.items {
-            if ((id == "original" && !hasPendingOriginal) || item.offY >= 230) {
-                item.visible := false
-                continue
-            }
-            if (id == "prompt") {
-                g_PromptShowX := g_AnchorX
-                g_PromptShowY := g_AnchorY
-                g_IsPromptGuiVisible := true
-            }
-            item.visible := true
-        }
-
-        this.DisplayCanvas()
-        this.ScheduleHide(duration)
-    }
-
-    ; --- 图片/本地文件就绪模式（仅剪贴板被动变化时自动调用）：若已固定则按 movePinned 决定是否位移 ---
-    static ShowImageMode(promptDuration := -1, geminiDuration := -1, lensDuration := -1, isPureFile := false, movePinned := true) {
-        briefDur := this.GetBriefDisplayDuration()
-        if (promptDuration < 0)
-            promptDuration := briefDur
-        if (geminiDuration < 0)
-            geminiDuration := briefDur
-        if (lensDuration < 0)
-            lensDuration := briefDur
-
-        if PinnedClusterManager.IsPinnedVisible() {
-            this.HideAll()
-            if (movePinned) {
-                PinnedClusterManager.MoveToMouse()
-            }
-            return
-        }
-
-        this.Init()
-        global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
-        g_FloatingGuisActive := true
-        this.isDragging      := false
-        this.currentMode     := "image"
-        this.ResetBlankClickState()
-        this.ClearItemTimers()
-
-        this.CaptureInvokeMousePos()
-        SysUtils.CalcSafeAnchor()
-
-        g_PromptShowX := g_AnchorX
-        g_PromptShowY := g_AnchorY
-        g_IsPromptGuiVisible := true
-
-        for id, item in this.items {
-            if (isPureFile) {
-                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "padlock")
-            } else {
-                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
-            }
-            item.visible := (isTarget && item.offY < 230)
-        }
-
-        this.DisplayCanvas()
-
-        maxDur := Max(promptDuration, geminiDuration, lensDuration)
-        this.ScheduleHide(maxDur)
-    }
-
-    ; --- 显示单个图标 (默认读取 CFG_RadialItemDisplayMs) ---
-    static ShowItem(id, duration := -1) {
-        if (duration < 0)
-            duration := this.GetItemDisplayDuration()
-
-        this.Init()
-        if !this.items.Has(id)
-            return
-
-        global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY
-        wasActive := g_FloatingGuisActive
-        g_FloatingGuisActive := true
-        this.currentMode     := "item"
-        this.ResetBlankClickState()
-
-        if (!wasActive || !this.hasInvokePos) {
-            this.CaptureInvokeMousePos()
-        }
-
-        SysUtils.CalcSafeAnchor()
-
-        targetItem := this.items[id]
-        if (id == "prompt") {
-            g_PromptShowX := g_AnchorX
-            g_PromptShowY := g_AnchorY
-            g_IsPromptGuiVisible := true
-        }
-        targetItem.visible := true
-
-        this.DisplayCanvas()
-
-        if (this.itemTimers.Has(id) && this.itemTimers[id] != "") {
-            SetTimer(this.itemTimers[id], 0)
-        }
-        if (duration > 0) {
-            timerObj := () => RadialCluster.HideItem(id)
-            this.itemTimers[id] := timerObj
-            SetTimer(timerObj, -duration)
-        }
-    }
-
-    ; --- 隐藏单个图标 ---
-    static HideItem(id) {
-        global g_IsPromptGuiVisible
-        if (id == "prompt")
-            g_IsPromptGuiVisible := false
-
-        if (this.itemTimers.Has(id)) {
-            this.itemTimers.Delete(id)
-        }
-
-        if this.items.Has(id) {
-            item := this.items[id]
-            item.visible := false
-        }
-
-        hasAnyVisible := false
-        for k, it in this.items {
-            if (it.visible && it.offY < 230) {
-                hasAnyVisible := true
-                break
-            }
-        }
-        if (!hasAnyVisible) {
-            this.HideAll()
-        } else {
-            this.DisplayCanvas()
-        }
-    }
-
-    ; --- 隐藏所有浮窗 ---
-    static HideAll(*) {
-        global g_FloatingGuisActive, g_IsPromptGuiVisible
-        wasActive := g_FloatingGuisActive || g_IsPromptGuiVisible
-        g_FloatingGuisActive := false
-        g_IsPromptGuiVisible := false
-        this.isDragging := false
-        this.currentMode := "none"
-        this.ResetBlankClickState()
-        this.invokeMouseX := 0
-        this.invokeMouseY := 0
-        this.hasInvokePos := false
-        this.canvasW := 0
-        this.canvasH := 0
-
-        if (!wasActive) {
-            if (SysUtils.fallbackToastGui)
-                SysUtils.HideFallbackToast()
-            return
-        }
-
-        this.ClearItemTimers()
-        if (this.hideTimerFn != "") {
-            SetTimer(this.hideTimerFn, 0)
-        }
-
-        if (this.gui) {
-            try this.gui.Hide()
-        }
-        for id, item in this.items {
-            item.visible := false
-        }
-        SysUtils.HideFallbackToast()
-        SetTimer(() => SysUtils.HideLoading(), -1)
-    }
-
-    ; --- 纯内存高速碰撞检测 ---
-    static GetHovered() {
-        global g_FloatingGuisActive
-        if (!g_FloatingGuisActive || !this.gui)
-            return false
-
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&mX, &mY)
-        CoordMode("Mouse", oldCoord)
-
-        hasAnyVisible := false
-        for id, item in this.items {
-            if (item.visible && item.offY < 230) {
-                hasAnyVisible := true
-                ix := this.canvasX + item.relX
-                iy := this.canvasY + item.relY
-                iw := (item.customW > 0) ? item.customW : 44
-                ih := (item.customH > 0) ? item.customH : 44
-
-                if (mX >= ix && mX < ix + iw && mY >= iy && mY < iy + ih) {
-                    return item
-                }
-            }
-        }
-
-        if (!hasAnyVisible)
-            g_FloatingGuisActive := false
-
-        return false
-    }
-
-    ; --- 纯内存检测鼠标是否位于圆角面板有效区域内 (包含图标与空白处，剔除透明圆角外切角) ---
-    static IsMouseInPanel() {
-        global g_FloatingGuisActive, g_CurrentScale
-        if (!g_FloatingGuisActive || !this.gui || this.canvasW <= 0 || this.canvasH <= 0)
-            return false
-
-        if (this.isDragging)
-            return true
-
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&mX, &mY)
-        CoordMode("Mouse", oldCoord)
-
-        if (mX < this.canvasX || mX >= this.canvasX + this.canvasW || mY < this.canvasY || mY >= this.canvasY + this.canvasH)
-            return false
-
-        ; 命中可见图标直接放行
-        for id, item in this.items {
-            if (item.visible && item.offY < 230) {
-                ix := this.canvasX + item.relX
-                iy := this.canvasY + item.relY
-                iw := (item.customW > 0) ? item.customW : 44
-                ih := (item.customH > 0) ? item.customH : 44
-                if (mX >= ix && mX < ix + iw && mY >= iy && mY < iy + ih)
-                    return true
-            }
-        }
-
-        ; 圆角四角外切透明区域精确剔除
-        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
-        r := Min(this.BG_CORNER_RADIUS * scale, this.canvasW / 2.0, this.canvasH / 2.0)
-        if (r > 0) {
-            lx := mX - this.canvasX
-            ly := mY - this.canvasY
-            dx := 0.0, dy := 0.0
-            inCornerBox := false
-
-            if (lx < r && ly < r) {
-                dx := r - lx, dy := r - ly, inCornerBox := true
-            } else if (lx > this.canvasW - r && ly < r) {
-                dx := lx - (this.canvasW - r), dy := r - ly, inCornerBox := true
-            } else if (lx < r && ly > this.canvasH - r) {
-                dx := r - lx, dy := ly - (this.canvasH - r), inCornerBox := true
-            } else if (lx > this.canvasW - r && ly > this.canvasH - r) {
-                dx := lx - (this.canvasW - r), dy := ly - (this.canvasH - r), inCornerBox := true
-            }
-
-            if (inCornerBox && ((dx * dx + dy * dy) > (r * r)))
-                return false
-        }
-
-        return true
-    }
-
-    ; --- 空白处左键：按住直接拖拽（松手急停、限制在当前显示器工作区内、不抢焦点、无额外视觉反馈、不记忆偏移）；单击不关闭并重置完整周期，快速双击空白处直接隐藏 ---
-    static HandleBlankLeftClickOrDrag() {
-        global g_FloatingGuisActive, g_AnchorX, g_AnchorY, g_PromptShowX, g_PromptShowY, g_CurrentScale
-        global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
-        global g_DragStartX, g_DragStartY, g_DragStartTime, g_DragStartWin
-
-        if (this.isDragging || !g_FloatingGuisActive || !this.gui)
-            return
-
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&startMouseX, &startMouseY)
-
-        clickDownTime := A_TickCount
-        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
-        dblDist := Max(8, Round(this.BLANK_DBLCLICK_MAX_DIST * scale))
-        if (this.lastBlankClickTime > 0
-         && (clickDownTime - this.lastBlankClickTime) <= this.BLANK_DBLCLICK_MAX_MS
-         && Abs(startMouseX - this.lastBlankClickX) <= dblDist
-         && Abs(startMouseY - this.lastBlankClickY) <= dblDist) {
-            CoordMode("Mouse", oldCoord)
-            this.ResetBlankClickState()
-            this.HideAll()
-            KeyWait("LButton")
-            g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
-            return
-        }
-
-        this.isDragging := true
-        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
-
-        ; 拖拽期间暂停全部自动隐藏计时器
-        this.ClearItemTimers()
-        if (this.hideTimerFn != "") {
-            SetTimer(this.hideTimerFn, 0)
-        }
-
-        startCanvasX := this.canvasX
-        startCanvasY := this.canvasY
-        lastX := startCanvasX
-        lastY := startCanvasY
-
-        ; 锁定当前显示器工作区边界
-        monL := g_MonLeft, monT := g_MonTop, monR := g_MonRight, monB := g_MonBottom
-        if (monR <= monL || monB <= monT) {
-            midX := startCanvasX + (this.canvasW // 2)
-            midY := startCanvasY + (this.canvasH // 2)
-            monIdx := MonitorGetPrimary()
-            Loop MonitorGetCount() {
-                MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
-                if (midX >= wL && midX < wR && midY >= wT && midY < wB) {
-                    monIdx := A_Index
-                    break
-                }
-            }
-            MonitorGetWorkArea(monIdx, &monL, &monT, &monR, &monB)
-            g_MonLeft := monL, g_MonTop := monT, g_MonRight := monR, g_MonBottom := monB
-        }
-
-        maxCanvasX := Max(monL, monR - this.canvasW)
-        maxCanvasY := Max(monT, monB - this.canvasH)
-        dragThreshold := 4
-        hasMoved := false
-
-        try {
-            while (GetKeyState("LButton", "P") && g_FloatingGuisActive && this.isDragging) {
-                MouseGetPos(&curMouseX, &curMouseY)
-                dx := curMouseX - startMouseX
-                dy := curMouseY - startMouseY
-
-                if (!hasMoved && (Abs(dx) >= dragThreshold || Abs(dy) >= dragThreshold)) {
-                    hasMoved := true
-                }
-
-                if (hasMoved) {
-                    newX := Max(monL, Min(startCanvasX + dx, maxCanvasX))
-                    newY := Max(monT, Min(startCanvasY + dy, maxCanvasY))
-
-                    if (newX != lastX || newY != lastY) {
-                        this.canvasX := newX
-                        this.canvasY := newY
-                        ; SWP_NOSIZE (0x0001) | SWP_NOACTIVATE (0x0010) = 0x0011，硬件级零重绘平移且不抢夺前景焦点
-                        DllCall("User32\SetWindowPos", "Ptr", this.gui.Hwnd, "Ptr", -1, "Int", newX, "Int", newY, "Int", 0, "Int", 0, "UInt", 0x0011)
-                        lastX := newX
-                        lastY := newY
-                    }
-                }
-                Sleep(8)
-            }
-        } finally {
-            CoordMode("Mouse", oldCoord)
-            this.isDragging := false
-            g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
-
-            if (g_FloatingGuisActive && this.gui) {
-                if (hasMoved) {
-                    this.ResetBlankClickState()
-                    ; 同步本次会话的锚点坐标（供保活图标或点击锁固定时保持当前位置；不记忆偏移，下次呼出重新定位）
-                    g_AnchorX := this.canvasX + this.originX
-                    g_AnchorY := this.canvasY + this.originY
-                    g_PromptShowX := g_AnchorX
-                    g_PromptShowY := g_AnchorY
-                } else if ((A_TickCount - clickDownTime) <= 300) {
-                    this.lastBlankClickTime := clickDownTime
-                    this.lastBlankClickX    := startMouseX
-                    this.lastBlankClickY    := startMouseY
-                } else {
-                    this.ResetBlankClickState()
-                }
-                ; 无论拖拽松手还是短击空白处，统一重置为一个完整显示周期
-                this.ScheduleHide(this.GetFullDisplayDuration())
-            } else {
-                this.ResetBlankClickState()
-            }
-        }
-    }
-
-    ; --- 检测生词本原句标记时效性 ---
-    static IsRecordOriginalPending() {
-        global PATH_RecordFlag, PATH_RecordFlagEn
-
-        targetFlag := ""
-        if (IsSet(PATH_RecordFlagEn) && FileExist(PATH_RecordFlagEn))
-            targetFlag := PATH_RecordFlagEn
-        else if (IsSet(PATH_RecordFlag) && FileExist(PATH_RecordFlag))
-            targetFlag := PATH_RecordFlag
-
-        if (targetFlag == "")
-            return false
-
-        try {
-            fileModTime := FileGetTime(targetFlag, "M")
-            if (DateDiff(A_Now, fileModTime, "Seconds") > 600) {
-                FileDelete(targetFlag)
-                return false
-            }
-            return true
-        } catch {
-            return false
-        }
+        RcState.items[id] := RadialCluster.Item(id, title, iconPath, offX, offY, action, rAction, sizeOpt, fallbackText, isSpecialAlign)
     }
 }
 
-; ==============================================================================
-;           【镂空防穿透点击拦截器 (零延迟低开销优化)】
-; ==============================================================================
-
-#HotIf g_FloatingGuisActive && RadialCluster.IsMouseInPanel()
-
-$LButton:: {
-    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
-    target := RadialCluster.GetHovered()
-    if (target) {
-        RadialCluster.ResetBlankClickState()
-        KeyWait("LButton")
-        global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
-        target.ExecuteAction()
-    } else if (RadialCluster.IsMouseInPanel()) {
-        RadialCluster.HandleBlankLeftClickOrDrag()
-    } else {
-        RadialCluster.ResetBlankClickState()
-        Send("{Blind}{LButton down}")
-        KeyWait("LButton")
-        Send("{Blind}{LButton up}")
-    }
-}
-
-$RButton:: {
-    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
-    RadialCluster.ResetBlankClickState()
-    target := RadialCluster.GetHovered()
-    if (target) {
-        KeyWait("RButton")
-        global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
-        if (target.rAction != "") {
-            target.ExecuteRAction()
-        } else {
-            RadialCluster.HideAll()
-        }
-    } else if (RadialCluster.IsMouseInPanel()) {
-        RadialCluster.HideAll()
-        KeyWait("RButton")
-        global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
-    } else {
-        Send("{Blind}{RButton down}")
-        KeyWait("RButton")
-        Send("{Blind}{RButton up}")
-    }
-}
-
-#HotIf
-
-; ==============================================================================
-;           【完全向下兼容的全局调度别名】
-; ==============================================================================
-ShowAllFloatingIcons(duration := -1, movePinned := true) => RadialCluster.ShowAll(duration, movePinned)
-HideAllFloatingGuis(*)                 => RadialCluster.HideAll()
-GetHoveredFloatingGui()                => RadialCluster.GetHovered()
-IsRecordOriginalPending()              => RadialCluster.IsRecordOriginalPending()
-
-ShowPadlockIcon(duration := -1)      => RadialCluster.ShowItem("padlock", duration)
-HidePadlockIcon(*)                     => RadialCluster.HideItem("padlock")
-ShowPromptManagerIcon(duration := -1)=> RadialCluster.ShowItem("prompt_manager", duration)
-HidePromptManagerIcon(*)               => RadialCluster.HideItem("prompt_manager")
-ShowPromptIcon(duration := -1)       => RadialCluster.ShowItem("prompt", duration)
-HidePromptIcon(*)                      => RadialCluster.HideItem("prompt")
-ShowSnipastePasteIcon(duration := -1)=> RadialCluster.ShowItem("snipaste_paste", duration)
-HideSnipastePasteIcon(*)               => RadialCluster.HideItem("snipaste_paste")
-ShowOpenAIIcon(duration := -1)       => RadialCluster.ShowItem("openai", duration)
-HideOpenAIIcon(*)                      => RadialCluster.HideItem("openai")
-ShowWeChatIcon(duration := -1)       => RadialCluster.ShowItem("wechat", duration)
-HideWeChatIcon(*)                      => RadialCluster.HideItem("wechat")
-ShowFloatingIcon(duration := -1)     => RadialCluster.ShowItem("gemini", duration)
-HideFloatingIcon(*)                    => RadialCluster.HideItem("gemini")
-ShowClaudeIcon(duration := -1)       => RadialCluster.ShowItem("claude", duration)
-HideClaudeIcon(*)                      => RadialCluster.HideItem("claude")
-ShowQuickAllIcon(duration := -1)     => RadialCluster.ShowItem("quick-all", duration)
-HideQuickAllIcon(*)                    => RadialCluster.HideItem("quick-all")
-ShowPixPinIcon(duration := -1)       => RadialCluster.ShowItem("pixpin", duration)
-HidePixPinIcon(*)                      => RadialCluster.HideItem("pixpin")
-ShowSnipasteIcon(duration := -1)     => RadialCluster.ShowItem("snipaste", duration)
-HideSnipasteIcon(*)                    => RadialCluster.HideItem("snipaste")
-ShowOcrIcon(duration := -1)          => RadialCluster.ShowItem("ocr", duration)
-HideOcrIcon(*)                         => RadialCluster.HideItem("ocr")
-ShowExcerptIcon(duration := -1)      => RadialCluster.ShowItem("excerpt", duration)
-HideExcerptIcon(*)                     => RadialCluster.HideItem("excerpt")
-ShowDouYinIcon(duration := -1)       => RadialCluster.ShowItem("douyin", duration)
-HideDouYinIcon(*)                      => RadialCluster.HideItem("douyin")
-ShowTikTokIcon(duration := -1)       => RadialCluster.ShowItem("tiktok", duration)
-HideTikTokIcon(*)                      => RadialCluster.HideItem("tiktok")
-ShowXIcon(duration := -1)            => RadialCluster.ShowItem("x", duration)
-HideXIcon(*)                           => RadialCluster.HideItem("x")
-ShowRedditIcon(duration := -1)       => RadialCluster.ShowItem("reddit", duration)
-HideRedditIcon(*)                      => RadialCluster.HideItem("reddit")
-ShowZhihuIcon(duration := -1)        => RadialCluster.ShowItem("zhihu", duration)
-HideZhihuIcon(*)                       => RadialCluster.HideItem("zhihu")
-ShowBilibiliIcon(duration := -1)     => RadialCluster.ShowItem("bilibili", duration)
-HideBilibiliIcon(*)                    => RadialCluster.HideItem("bilibili")
-ShowXiaohongshuIcon(duration := -1)  => RadialCluster.ShowItem("xiaohongshu", duration)
-HideXiaohongshuIcon(*)                 => RadialCluster.HideItem("xiaohongshu")
-ShowYouTubeIcon(duration := -1)      => RadialCluster.ShowItem("youtube", duration)
-HideYouTubeIcon(*)                     => RadialCluster.HideItem("youtube")
-ShowGithubIcon(duration := -1)       => RadialCluster.ShowItem("github", duration)
-HideGithubIcon(*)                      => RadialCluster.HideItem("github")
-ShowGoogleIcon(duration := -1)       => RadialCluster.ShowItem("google", duration)
-HideGoogleIcon(*)                      => RadialCluster.HideItem("google")
-ShowGoogleImageIcon(duration := -1)  => RadialCluster.ShowItem("google_image", duration)
-HideGoogleImageIcon(*)                 => RadialCluster.HideItem("google_image")
-ShowGoogleLensIcon(duration := -1)   => RadialCluster.ShowItem("google_lens", duration)
-HideGoogleLensIcon(*)                  => RadialCluster.HideItem("google_lens")
-ShowEdgeIcon(duration := -1)         => RadialCluster.ShowItem("edge", duration)
-HideEdgeIcon(*)                        => RadialCluster.HideItem("edge")
-ShowFirefoxIcon(duration := -1)      => RadialCluster.ShowItem("firefox", duration)
-HideFirefoxIcon(*)                     => RadialCluster.HideItem("firefox")
-ShowShoppingIcon(duration := -1)     => RadialCluster.ShowItem("shopping", duration)
-HideShoppingIcon(*)                    => RadialCluster.HideItem("shopping")
-ShowZLibraryIcon(duration := -1)     => RadialCluster.ShowItem("zlibrary", duration)
-HideZLibraryIcon(*)                    => RadialCluster.HideItem("zlibrary")
-ShowAnnaIcon(duration := -1)         => RadialCluster.ShowItem("anna", duration)
-HideAnnaIcon(*)                        => RadialCluster.HideItem("anna")
-ShowSemiconductorIcon(duration := -1)=> RadialCluster.ShowItem("semiconductor", duration)
-HideSemiconductorIcon(*)               => RadialCluster.HideItem("semiconductor")
-ShowMathIcon(duration := -1)         => RadialCluster.ShowItem("math", duration)
-HideMathIcon(*)                        => RadialCluster.HideItem("math")
-ShowPcbIcon(duration := -1)          => RadialCluster.ShowItem("pcb", duration)
-HidePcbIcon(*)                         => RadialCluster.HideItem("pcb")
-ShowTranslateIcon(duration := -1)    => RadialCluster.ShowItem("translate", duration)
-HideTranslateIcon(*)                   => RadialCluster.HideItem("translate")
-ShowEnglishDictIcon(duration := -1)  => RadialCluster.ShowItem("english_dict", duration)
-HideEnglishDictIcon(*)                 => RadialCluster.HideItem("english_dict")
-ShowYouGlishIcon(duration := -1)     => RadialCluster.ShowItem("youglish", duration)
-HideYouGlishIcon(*)                    => RadialCluster.HideItem("youglish")
-ShowKokoroTtsIcon(duration := -1)    => RadialCluster.ShowItem("kokoro_tts", duration)
-HideKokoroTtsIcon(*)                   => RadialCluster.HideItem("kokoro_tts")
-ShowChatTtsIcon(duration := -1)      => RadialCluster.ShowItem("chat_tts", duration)
-HideChatTtsIcon(*)                     => RadialCluster.HideItem("chat_tts")
-ShowOriginalIcon(duration := -1)     => RadialCluster.ShowItem("original", duration)
-HideOriginalIcon(*)                    => RadialCluster.HideItem("original")
-ShowEverythingIcon(duration := -1)   => RadialCluster.ShowItem("everything", duration)
-HideEverythingIcon(*)                  => RadialCluster.HideItem("everything")
-ShowAnytxtIcon(duration := -1)       => RadialCluster.ShowItem("anytxt", duration)
-HideAnytxtIcon(*)                      => RadialCluster.HideItem("anytxt")
-ShowPwaIcon(duration := -1)          => RadialCluster.ShowItem("pwa", duration)
-HidePwaIcon(*)                         => RadialCluster.HideItem("pwa")
-ShowWindowsListIcon(duration := -1)  => RadialCluster.ShowItem("windows_list", duration)
-HideWindowsListIcon(*)                 => RadialCluster.HideItem("windows_list")
-ShowFindIcon(duration := -1)         => RadialCluster.ShowItem("find", duration)
-HideFindIcon(*)                        => RadialCluster.HideItem("find")
-ShowCopyIcon(duration := -1)         => RadialCluster.ShowItem("copy", duration)
-HideCopyIcon(*)                        => RadialCluster.HideItem("copy")
-ShowPasteIcon(duration := -1)        => RadialCluster.ShowItem("paste", duration)
-HidePasteIcon(*)                       => RadialCluster.HideItem("paste")
-ShowBackspaceIcon(duration := -1)    => RadialCluster.ShowItem("backspace", duration)
-HideBackspaceIcon(*)                   => RadialCluster.HideItem("backspace")
-ShowUndoIcon(duration := -1)         => RadialCluster.ShowItem("undo", duration)
-HideUndoIcon(*)                        => RadialCluster.HideItem("undo")
-ShowCopyQIcon(duration := -1)        => RadialCluster.ShowItem("copyq", duration)
-HideCopyQIcon(*)                       => RadialCluster.HideItem("copyq")
-ShowWeTypeIcon(duration := -1)       => RadialCluster.ShowItem("wetype", duration)
-HideWeTypeIcon(*)                      => RadialCluster.HideItem("wetype")
-ShowPauseIcon(duration := -1)        => RadialCluster.ShowItem("pause", duration)
-HidePauseIcon(*)                       => RadialCluster.HideItem("pause")
-ShowMaximizeIcon(duration := -1)     => RadialCluster.ShowItem("maximize_win", duration)
-HideMaximizeIcon(*)                    => RadialCluster.HideItem("maximize_win")
-ShowPinWindowIcon(duration := -1)    => RadialCluster.ShowItem("pin_window", duration)
-HidePinWindowIcon(*)                   => RadialCluster.HideItem("pin_window")
-ShowDesktopIcon(duration := -1)      => RadialCluster.ShowItem("show_desktop", duration)
-HideDesktopIcon(*)                     => RadialCluster.HideItem("show_desktop")
-ShowTile1Icon(duration := -1)        => RadialCluster.ShowItem("tile_1", duration)
-HideTile1Icon(*)                       => RadialCluster.HideItem("tile_1")
-ShowTile2Icon(duration := -1)        => RadialCluster.ShowItem("tile_2", duration)
-HideTile2Icon(*)                       => RadialCluster.HideItem("tile_2")
-ShowTile3Icon(duration := -1)        => RadialCluster.ShowItem("tile_3", duration)
-HideTile3Icon(*)                       => RadialCluster.HideItem("tile_3")
-ShowTile4Icon(duration := -1)        => RadialCluster.ShowItem("tile_4", duration)
-HideTile4Icon(*)                       => RadialCluster.HideItem("tile_4")
-ShowTile5Icon(duration := -1)        => RadialCluster.ShowItem("tile_5", duration)
-HideTile5Icon(*)                       => RadialCluster.HideItem("tile_5")
-ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duration)
-HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
-ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
-HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
-ShowCloseSessionIcon(duration := -1) => RadialCluster.ShowItem("close_session", duration)
-HideCloseSessionIcon(*)              => RadialCluster.HideItem("close_session")
-ShowBaiduNetdiskIcon(duration := -1) => RadialCluster.ShowItem("baidunetdisk", duration)
-HideBaiduNetdiskIcon(*)              => RadialCluster.HideItem("baidunetdisk")
-ShowKuboIcon(duration := -1)         => RadialCluster.ShowItem("kubo", duration)
-HideKuboIcon(*)                      => RadialCluster.HideItem("kubo")
+#Include %A_LineFile%\..\radialcluster\RcHotkeys.ahk
+#Include %A_LineFile%\..\radialcluster\RcAliases.ahk
 ````
 
 ---
@@ -4755,7 +3752,1306 @@ TriggerMinimizeMonitorAll(*) {
 
 ---
 
-### 12. `Z-Modules\ClipboardWatcher.ahk`
+### 12. `Z-Lib\radialcluster\RcAliases.ahk`
+
+* **文件名**：`RcAliases.ahk`
+* **相对路径**：`Z-Lib\radialcluster\RcAliases.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcAliases.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：139 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\radialcluster\RcAliases.ahk
+; 说明: 完全向下兼容的全局调度别名 (Show* / Hide*)
+; ==============================================================================
+
+ShowAllFloatingIcons(duration := -1, movePinned := true) => RadialCluster.ShowAll(duration, movePinned)
+HideAllFloatingGuis(*)                 => RadialCluster.HideAll()
+GetHoveredFloatingGui()                => RadialCluster.GetHovered()
+IsRecordOriginalPending()              => RadialCluster.IsRecordOriginalPending()
+
+ShowPadlockIcon(duration := -1)      => RadialCluster.ShowItem("padlock", duration)
+HidePadlockIcon(*)                     => RadialCluster.HideItem("padlock")
+ShowPromptManagerIcon(duration := -1)=> RadialCluster.ShowItem("prompt_manager", duration)
+HidePromptManagerIcon(*)               => RadialCluster.HideItem("prompt_manager")
+ShowPromptIcon(duration := -1)       => RadialCluster.ShowItem("prompt", duration)
+HidePromptIcon(*)                      => RadialCluster.HideItem("prompt")
+ShowSnipastePasteIcon(duration := -1)=> RadialCluster.ShowItem("snipaste_paste", duration)
+HideSnipastePasteIcon(*)               => RadialCluster.HideItem("snipaste_paste")
+ShowOpenAIIcon(duration := -1)       => RadialCluster.ShowItem("openai", duration)
+HideOpenAIIcon(*)                      => RadialCluster.HideItem("openai")
+ShowWeChatIcon(duration := -1)       => RadialCluster.ShowItem("wechat", duration)
+HideWeChatIcon(*)                      => RadialCluster.HideItem("wechat")
+ShowFloatingIcon(duration := -1)     => RadialCluster.ShowItem("gemini", duration)
+HideFloatingIcon(*)                    => RadialCluster.HideItem("gemini")
+ShowClaudeIcon(duration := -1)       => RadialCluster.ShowItem("claude", duration)
+HideClaudeIcon(*)                      => RadialCluster.HideItem("claude")
+ShowQuickAllIcon(duration := -1)     => RadialCluster.ShowItem("quick-all", duration)
+HideQuickAllIcon(*)                    => RadialCluster.HideItem("quick-all")
+ShowPixPinIcon(duration := -1)       => RadialCluster.ShowItem("pixpin", duration)
+HidePixPinIcon(*)                      => RadialCluster.HideItem("pixpin")
+ShowSnipasteIcon(duration := -1)     => RadialCluster.ShowItem("snipaste", duration)
+HideSnipasteIcon(*)                    => RadialCluster.HideItem("snipaste")
+ShowOcrIcon(duration := -1)          => RadialCluster.ShowItem("ocr", duration)
+HideOcrIcon(*)                         => RadialCluster.HideItem("ocr")
+ShowExcerptIcon(duration := -1)      => RadialCluster.ShowItem("excerpt", duration)
+HideExcerptIcon(*)                     => RadialCluster.HideItem("excerpt")
+ShowDouYinIcon(duration := -1)       => RadialCluster.ShowItem("douyin", duration)
+HideDouYinIcon(*)                      => RadialCluster.HideItem("douyin")
+ShowTikTokIcon(duration := -1)       => RadialCluster.ShowItem("tiktok", duration)
+HideTikTokIcon(*)                      => RadialCluster.HideItem("tiktok")
+ShowXIcon(duration := -1)            => RadialCluster.ShowItem("x", duration)
+HideXIcon(*)                           => RadialCluster.HideItem("x")
+ShowRedditIcon(duration := -1)       => RadialCluster.ShowItem("reddit", duration)
+HideRedditIcon(*)                      => RadialCluster.HideItem("reddit")
+ShowZhihuIcon(duration := -1)        => RadialCluster.ShowItem("zhihu", duration)
+HideZhihuIcon(*)                       => RadialCluster.HideItem("zhihu")
+ShowBilibiliIcon(duration := -1)     => RadialCluster.ShowItem("bilibili", duration)
+HideBilibiliIcon(*)                    => RadialCluster.HideItem("bilibili")
+ShowXiaohongshuIcon(duration := -1)  => RadialCluster.ShowItem("xiaohongshu", duration)
+HideXiaohongshuIcon(*)                 => RadialCluster.HideItem("xiaohongshu")
+ShowYouTubeIcon(duration := -1)      => RadialCluster.ShowItem("youtube", duration)
+HideYouTubeIcon(*)                     => RadialCluster.HideItem("youtube")
+ShowGithubIcon(duration := -1)       => RadialCluster.ShowItem("github", duration)
+HideGithubIcon(*)                      => RadialCluster.HideItem("github")
+ShowGoogleIcon(duration := -1)       => RadialCluster.ShowItem("google", duration)
+HideGoogleIcon(*)                      => RadialCluster.HideItem("google")
+ShowGoogleImageIcon(duration := -1)  => RadialCluster.ShowItem("google_image", duration)
+HideGoogleImageIcon(*)                 => RadialCluster.HideItem("google_image")
+ShowGoogleLensIcon(duration := -1)   => RadialCluster.ShowItem("google_lens", duration)
+HideGoogleLensIcon(*)                  => RadialCluster.HideItem("google_lens")
+ShowEdgeIcon(duration := -1)         => RadialCluster.ShowItem("edge", duration)
+HideEdgeIcon(*)                        => RadialCluster.HideItem("edge")
+ShowFirefoxIcon(duration := -1)      => RadialCluster.ShowItem("firefox", duration)
+HideFirefoxIcon(*)                     => RadialCluster.HideItem("firefox")
+ShowShoppingIcon(duration := -1)     => RadialCluster.ShowItem("shopping", duration)
+HideShoppingIcon(*)                    => RadialCluster.HideItem("shopping")
+ShowZLibraryIcon(duration := -1)     => RadialCluster.ShowItem("zlibrary", duration)
+HideZLibraryIcon(*)                    => RadialCluster.HideItem("zlibrary")
+ShowAnnaIcon(duration := -1)         => RadialCluster.ShowItem("anna", duration)
+HideAnnaIcon(*)                        => RadialCluster.HideItem("anna")
+ShowSemiconductorIcon(duration := -1)=> RadialCluster.ShowItem("semiconductor", duration)
+HideSemiconductorIcon(*)               => RadialCluster.HideItem("semiconductor")
+ShowMathIcon(duration := -1)         => RadialCluster.ShowItem("math", duration)
+HideMathIcon(*)                        => RadialCluster.HideItem("math")
+ShowPcbIcon(duration := -1)          => RadialCluster.ShowItem("pcb", duration)
+HidePcbIcon(*)                         => RadialCluster.HideItem("pcb")
+ShowTranslateIcon(duration := -1)    => RadialCluster.ShowItem("translate", duration)
+HideTranslateIcon(*)                   => RadialCluster.HideItem("translate")
+ShowEnglishDictIcon(duration := -1)  => RadialCluster.ShowItem("english_dict", duration)
+HideEnglishDictIcon(*)                 => RadialCluster.HideItem("english_dict")
+ShowYouGlishIcon(duration := -1)     => RadialCluster.ShowItem("youglish", duration)
+HideYouGlishIcon(*)                    => RadialCluster.HideItem("youglish")
+ShowKokoroTtsIcon(duration := -1)    => RadialCluster.ShowItem("kokoro_tts", duration)
+HideKokoroTtsIcon(*)                   => RadialCluster.HideItem("kokoro_tts")
+ShowChatTtsIcon(duration := -1)      => RadialCluster.ShowItem("chat_tts", duration)
+HideChatTtsIcon(*)                     => RadialCluster.HideItem("chat_tts")
+ShowOriginalIcon(duration := -1)     => RadialCluster.ShowItem("original", duration)
+HideOriginalIcon(*)                    => RadialCluster.HideItem("original")
+ShowEverythingIcon(duration := -1)   => RadialCluster.ShowItem("everything", duration)
+HideEverythingIcon(*)                  => RadialCluster.HideItem("everything")
+ShowAnytxtIcon(duration := -1)       => RadialCluster.ShowItem("anytxt", duration)
+HideAnytxtIcon(*)                      => RadialCluster.HideItem("anytxt")
+ShowPwaIcon(duration := -1)          => RadialCluster.ShowItem("pwa", duration)
+HidePwaIcon(*)                         => RadialCluster.HideItem("pwa")
+ShowWindowsListIcon(duration := -1)  => RadialCluster.ShowItem("windows_list", duration)
+HideWindowsListIcon(*)                 => RadialCluster.HideItem("windows_list")
+ShowFindIcon(duration := -1)         => RadialCluster.ShowItem("find", duration)
+HideFindIcon(*)                        => RadialCluster.HideItem("find")
+ShowCopyIcon(duration := -1)         => RadialCluster.ShowItem("copy", duration)
+HideCopyIcon(*)                        => RadialCluster.HideItem("copy")
+ShowPasteIcon(duration := -1)        => RadialCluster.ShowItem("paste", duration)
+HidePasteIcon(*)                       => RadialCluster.HideItem("paste")
+ShowBackspaceIcon(duration := -1)    => RadialCluster.ShowItem("backspace", duration)
+HideBackspaceIcon(*)                   => RadialCluster.HideItem("backspace")
+ShowUndoIcon(duration := -1)         => RadialCluster.ShowItem("undo", duration)
+HideUndoIcon(*)                        => RadialCluster.HideItem("undo")
+ShowCopyQIcon(duration := -1)        => RadialCluster.ShowItem("copyq", duration)
+HideCopyQIcon(*)                       => RadialCluster.HideItem("copyq")
+ShowWeTypeIcon(duration := -1)       => RadialCluster.ShowItem("wetype", duration)
+HideWeTypeIcon(*)                      => RadialCluster.HideItem("wetype")
+ShowPauseIcon(duration := -1)        => RadialCluster.ShowItem("pause", duration)
+HidePauseIcon(*)                       => RadialCluster.HideItem("pause")
+ShowMaximizeIcon(duration := -1)     => RadialCluster.ShowItem("maximize_win", duration)
+HideMaximizeIcon(*)                    => RadialCluster.HideItem("maximize_win")
+ShowPinWindowIcon(duration := -1)    => RadialCluster.ShowItem("pin_window", duration)
+HidePinWindowIcon(*)                   => RadialCluster.HideItem("pin_window")
+ShowDesktopIcon(duration := -1)      => RadialCluster.ShowItem("show_desktop", duration)
+HideDesktopIcon(*)                     => RadialCluster.HideItem("show_desktop")
+ShowTile1Icon(duration := -1)        => RadialCluster.ShowItem("tile_1", duration)
+HideTile1Icon(*)                       => RadialCluster.HideItem("tile_1")
+ShowTile2Icon(duration := -1)        => RadialCluster.ShowItem("tile_2", duration)
+HideTile2Icon(*)                       => RadialCluster.HideItem("tile_2")
+ShowTile3Icon(duration := -1)        => RadialCluster.ShowItem("tile_3", duration)
+HideTile3Icon(*)                       => RadialCluster.HideItem("tile_3")
+ShowTile4Icon(duration := -1)        => RadialCluster.ShowItem("tile_4", duration)
+HideTile4Icon(*)                       => RadialCluster.HideItem("tile_4")
+ShowTile5Icon(duration := -1)        => RadialCluster.ShowItem("tile_5", duration)
+HideTile5Icon(*)                       => RadialCluster.HideItem("tile_5")
+ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duration)
+HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
+ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
+HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
+ShowCloseSessionIcon(duration := -1) => RadialCluster.ShowItem("close_session", duration)
+HideCloseSessionIcon(*)              => RadialCluster.HideItem("close_session")
+ShowBaiduNetdiskIcon(duration := -1) => RadialCluster.ShowItem("baidunetdisk", duration)
+HideBaiduNetdiskIcon(*)              => RadialCluster.HideItem("baidunetdisk")
+ShowKuboIcon(duration := -1)         => RadialCluster.ShowItem("kubo", duration)
+HideKuboIcon(*)                      => RadialCluster.HideItem("kubo")
+````
+
+---
+
+### 13. `Z-Lib\radialcluster\RcController.ahk`
+
+* **文件名**：`RcController.ahk`
+* **相对路径**：`Z-Lib\radialcluster\RcController.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcController.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：247 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\radialcluster\RcController.ahk
+; 说明: 悬浮窗单例初始化、全量/图片/单图标显隐控制与保活延时调度器
+; ==============================================================================
+
+class RcController {
+    ; --- 静态单例初始化：预加载全部 PNG 位图并创建 WS_EX_LAYERED 分层矩形窗口 ---
+    static Init(registerItemsFn := "") {
+        if (RcState.isInitialized)
+            return
+
+        RcGdipRenderer.InitGdip()
+        RcState.hideTimerFn := () => RcController.HideAll()
+
+        ; +E0x80000 (WS_EX_LAYERED) 支持 UpdateLayeredWindow 32位逐像素 Alpha 混合
+        RcState.gui := Gui("+AlwaysOnTop -Caption +ToolWindow -DPIScale +E0x80000", "RadialClusterCanvas")
+
+        if (IsObject(registerItemsFn)) {
+            registerItemsFn()
+        } else {
+            RadialCluster.RegisterAllItems()
+        }
+
+        for id, item in RcState.items {
+            if (item.iconPath != "" && FileExist(item.iconPath)) {
+                origW := 0, origH := 0
+                item.pBitmap := RcGdipRenderer.LoadBitmapNoLock(item.iconPath, &origW, &origH)
+                item.origW := origW
+                item.origH := origH
+            }
+            RcGdipRenderer.CalcItemScaledSize(item, 1.0)
+            item.visible := false
+        }
+
+        RcState.isInitialized := true
+    }
+
+    ; --- 延长当前所有可见悬浮图标的展示时间 (默认读取 CFG_RadialFullDisplayMs) ---
+    static ExtendDisplay(durationMs := -1) {
+        global g_FloatingGuisActive
+        if (!g_FloatingGuisActive || !RcState.gui)
+            return
+        if (durationMs < 0)
+            durationMs := RcState.GetFullDisplayDuration()
+        RcState.ClearItemTimers()
+        RcGdipRenderer.DisplayCanvas()
+        RcState.ScheduleHide(durationMs)
+    }
+
+    ; --- 极速全量显示：若已固定则按 movePinned 决定是否将固定窗口位移至鼠标附近 ---
+    static ShowAll(duration := -1, movePinned := true) {
+        if (duration < 0)
+            duration := RcState.GetFullDisplayDuration()
+
+        if PinnedClusterManager.IsPinnedVisible() {
+            this.HideAll()
+            if (movePinned) {
+                PinnedClusterManager.MoveToMouse()
+            }
+            return
+        }
+
+        this.Init()
+        global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY, g_AnchorX, g_AnchorY
+        g_FloatingGuisActive := true
+        RcState.isDragging   := false
+        RcState.currentMode  := "full"
+        RcState.ResetBlankClickState()
+        RcState.ClearItemTimers()
+
+        RcState.CaptureInvokeMousePos()
+        SysUtils.CalcSafeAnchor()
+
+        hasPendingOriginal := RcState.IsRecordOriginalPending()
+
+        for id, item in RcState.items {
+            if ((id == "original" && !hasPendingOriginal) || item.offY >= 230) {
+                item.visible := false
+                continue
+            }
+            if (id == "prompt") {
+                g_PromptShowX := g_AnchorX
+                g_PromptShowY := g_AnchorY
+                g_IsPromptGuiVisible := true
+            }
+            item.visible := true
+        }
+
+        RcGdipRenderer.DisplayCanvas()
+        RcState.ScheduleHide(duration)
+    }
+
+    ; --- 图片/本地文件就绪模式（仅剪贴板被动变化时自动调用）：若已固定则按 movePinned 决定是否位移 ---
+    static ShowImageMode(promptDuration := -1, geminiDuration := -1, lensDuration := -1, isPureFile := false, movePinned := true) {
+        briefDur := RcState.GetBriefDisplayDuration()
+        if (promptDuration < 0)
+            promptDuration := briefDur
+        if (geminiDuration < 0)
+            geminiDuration := briefDur
+        if (lensDuration < 0)
+            lensDuration := briefDur
+
+        if PinnedClusterManager.IsPinnedVisible() {
+            this.HideAll()
+            if (movePinned) {
+                PinnedClusterManager.MoveToMouse()
+            }
+            return
+        }
+
+        this.Init()
+        global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY, g_AnchorX, g_AnchorY
+        g_FloatingGuisActive := true
+        RcState.isDragging   := false
+        RcState.currentMode  := "image"
+        RcState.ResetBlankClickState()
+        RcState.ClearItemTimers()
+
+        RcState.CaptureInvokeMousePos()
+        SysUtils.CalcSafeAnchor()
+
+        g_PromptShowX := g_AnchorX
+        g_PromptShowY := g_AnchorY
+        g_IsPromptGuiVisible := true
+
+        for id, item in RcState.items {
+            if (isPureFile) {
+                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "padlock")
+            } else {
+                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
+            }
+            item.visible := (isTarget && item.offY < 230)
+        }
+
+        RcGdipRenderer.DisplayCanvas()
+
+        maxDur := Max(promptDuration, geminiDuration, lensDuration)
+        RcState.ScheduleHide(maxDur)
+    }
+
+    ; --- 显示单个图标 (默认读取 CFG_RadialItemDisplayMs) ---
+    static ShowItem(id, duration := -1) {
+        if (duration < 0)
+            duration := RcState.GetItemDisplayDuration()
+
+        this.Init()
+        if !RcState.items.Has(id)
+            return
+
+        global g_FloatingGuisActive, g_IsPromptGuiVisible, g_PromptShowX, g_PromptShowY, g_AnchorX, g_AnchorY
+        wasActive := g_FloatingGuisActive
+        g_FloatingGuisActive := true
+        RcState.currentMode  := "item"
+        RcState.ResetBlankClickState()
+
+        if (!wasActive || !RcState.hasInvokePos) {
+            RcState.CaptureInvokeMousePos()
+        }
+
+        SysUtils.CalcSafeAnchor()
+
+        targetItem := RcState.items[id]
+        if (id == "prompt") {
+            g_PromptShowX := g_AnchorX
+            g_PromptShowY := g_AnchorY
+            g_IsPromptGuiVisible := true
+        }
+        targetItem.visible := true
+
+        RcGdipRenderer.DisplayCanvas()
+
+        if (RcState.itemTimers.Has(id) && RcState.itemTimers[id] != "") {
+            SetTimer(RcState.itemTimers[id], 0)
+        }
+        if (duration > 0) {
+            timerObj := () => RcController.HideItem(id)
+            RcState.itemTimers[id] := timerObj
+            SetTimer(timerObj, -duration)
+        }
+    }
+
+    ; --- 隐藏单个图标 ---
+    static HideItem(id) {
+        global g_IsPromptGuiVisible
+        if (id == "prompt")
+            g_IsPromptGuiVisible := false
+
+        if (RcState.itemTimers.Has(id)) {
+            RcState.itemTimers.Delete(id)
+        }
+
+        if RcState.items.Has(id) {
+            item := RcState.items[id]
+            item.visible := false
+        }
+
+        hasAnyVisible := false
+        for k, it in RcState.items {
+            if (it.visible && it.offY < 230) {
+                hasAnyVisible := true
+                break
+            }
+        }
+        if (!hasAnyVisible) {
+            this.HideAll()
+        } else {
+            RcGdipRenderer.DisplayCanvas()
+        }
+    }
+
+    ; --- 隐藏所有浮窗 ---
+    static HideAll(*) {
+        global g_FloatingGuisActive, g_IsPromptGuiVisible
+        wasActive := g_FloatingGuisActive || g_IsPromptGuiVisible
+        g_FloatingGuisActive := false
+        g_IsPromptGuiVisible := false
+        RcState.isDragging   := false
+        RcState.currentMode  := "none"
+        RcState.ResetBlankClickState()
+        RcState.invokeMouseX := 0
+        RcState.invokeMouseY := 0
+        RcState.hasInvokePos := false
+        RcState.canvasW      := 0
+        RcState.canvasH      := 0
+
+        if (!wasActive) {
+            if (SysUtils.fallbackToastGui)
+                SysUtils.HideFallbackToast()
+            return
+        }
+
+        RcState.ClearItemTimers()
+        if (RcState.hideTimerFn != "") {
+            SetTimer(RcState.hideTimerFn, 0)
+        }
+
+        if (RcState.gui) {
+            try RcState.gui.Hide()
+        }
+        for id, item in RcState.items {
+            item.visible := false
+        }
+        SysUtils.HideFallbackToast()
+        SetTimer(() => SysUtils.HideLoading(), -1)
+    }
+}
+````
+
+---
+
+### 14. `Z-Lib\radialcluster\RcGdipRenderer.ahk`
+
+* **文件名**：`RcGdipRenderer.ahk`
+* **相对路径**：`Z-Lib\radialcluster\RcGdipRenderer.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcGdipRenderer.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：276 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\radialcluster\RcGdipRenderer.ahk
+; 说明: GDI+ 运行时管理、无锁 PNG 位图加载、DPI 缩放与 32 位逐像素 Alpha 圆角画布渲染
+; ==============================================================================
+
+class RcGdipRenderer {
+    ; --- 初始化 GDI+ 运行时 ---
+    static InitGdip() {
+        if (RcState.gdipToken != 0)
+            return true
+
+        RcState.gdipModule := DllCall("Kernel32\LoadLibraryW", "WStr", "gdiplus.dll", "Ptr")
+        if (!RcState.gdipModule)
+            return false
+
+        si := Buffer(24, 0)
+        NumPut("UInt", 1, si, 0)
+        token := 0
+        if (DllCall("gdiplus\GdiplusStartup", "UPtr*", &token, "Ptr", si, "Ptr", 0) != 0)
+            return false
+
+        RcState.gdipToken := token
+        OnExit((*) => RcGdipRenderer.ShutdownGdip())
+        return true
+    }
+
+    static ShutdownGdip() {
+        for id, item in RcState.items {
+            if (item.pBitmap) {
+                try DllCall("gdiplus\GdipDisposeImage", "Ptr", item.pBitmap)
+                item.pBitmap := 0
+            }
+        }
+        if (RcState.gdipToken != 0) {
+            try DllCall("gdiplus\GdiplusShutdown", "UPtr", RcState.gdipToken)
+            RcState.gdipToken := 0
+        }
+    }
+
+    ; --- 无文件锁加载 PNG 到内存 GDI+ Bitmap ---
+    static LoadBitmapNoLock(filePath, &origW, &origH) {
+        origW := 0
+        origH := 0
+        if (filePath == "" || !FileExist(filePath))
+            return 0
+
+        pBitmap := 0
+        pStream := 0
+        if (DllCall("shlwapi\SHCreateStreamOnFileEx", "WStr", filePath, "UInt", 0, "UInt", 0x80, "Int", 0, "Ptr", 0, "Ptr*", &pStream) == 0 && pStream) {
+            DllCall("gdiplus\GdipLoadImageFromStream", "Ptr", pStream, "Ptr*", &pBitmap)
+            ObjRelease(pStream)
+        }
+        if (!pBitmap) {
+            DllCall("gdiplus\GdipLoadImageFromFile", "WStr", filePath, "Ptr*", &pBitmap)
+        }
+        if (pBitmap) {
+            DllCall("gdiplus\GdipGetImageWidth", "Ptr", pBitmap, "UInt*", &origW)
+            DllCall("gdiplus\GdipGetImageHeight", "Ptr", pBitmap, "UInt*", &origH)
+        }
+        return pBitmap
+    }
+
+    ; --- 按 sizeOpt ("h44 w-1") 与当前 DPI 缩放核算图标尺寸 ---
+    static CalcItemScaledSize(item, scale) {
+        baseH := -1
+        baseW := -1
+        if RegExMatch(item.sizeOpt, "i)\bh(\d+)", &mH)
+            baseH := Integer(mH[1])
+        if RegExMatch(item.sizeOpt, "i)\bw(\d+)", &mW)
+            baseW := Integer(mW[1])
+
+        if (item.origW > 0 && item.origH > 0) {
+            if (baseH > 0 && baseW <= 0) {
+                h := Max(1, Round(baseH * scale))
+                w := Max(1, Round(item.origW * (h / item.origH)))
+            } else if (baseW > 0 && baseH <= 0) {
+                w := Max(1, Round(baseW * scale))
+                h := Max(1, Round(item.origH * (w / item.origW)))
+            } else if (baseW > 0 && baseH > 0) {
+                w := Max(1, Round(baseW * scale))
+                h := Max(1, Round(baseH * scale))
+            } else {
+                h := Max(1, Round(44 * scale))
+                w := Max(1, Round(item.origW * (h / item.origH)))
+            }
+        } else {
+            h := Max(1, Round((baseH > 0 ? baseH : 40) * scale))
+            w := Max(1, Round((baseW > 0 ? baseW : 44) * scale))
+        }
+        item.customW := w
+        item.customH := h
+    }
+
+    ; --- 缺失图标时的文字兜底渲染 ---
+    static DrawFallbackLabel(pGraphics, text, x, y, w, h, scale) {
+        if (text == "")
+            return
+
+        pFamily := 0
+        DllCall("gdiplus\GdipCreateFontFamilyFromName", "WStr", "Microsoft YaHei UI", "Ptr", 0, "Ptr*", &pFamily)
+        if (!pFamily)
+            return
+
+        pFont := 0
+        fontPx := Max(10.0, 12.0 * scale)
+        DllCall("gdiplus\GdipCreateFont", "Ptr", pFamily, "Float", fontPx, "Int", 1, "Int", 2, "Ptr*", &pFont)
+
+        pFmt := 0
+        DllCall("gdiplus\GdipCreateStringFormat", "Int", 0, "UShort", 0, "Ptr*", &pFmt)
+        if (pFmt) {
+            DllCall("gdiplus\GdipSetStringFormatAlign", "Ptr", pFmt, "Int", 1)
+            DllCall("gdiplus\GdipSetStringFormatLineAlign", "Ptr", pFmt, "Int", 1)
+        }
+
+        pTxtBrush := 0
+        DllCall("gdiplus\GdipCreateSolidFill", "UInt", 0xFFFFFFFF, "Ptr*", &pTxtBrush)
+
+        if (pFont && pTxtBrush) {
+            rc := Buffer(16, 0)
+            NumPut("Float", x, rc, 0)
+            NumPut("Float", y, rc, 4)
+            NumPut("Float", w, rc, 8)
+            NumPut("Float", h, rc, 12)
+            DllCall("gdiplus\GdipDrawString", "Ptr", pGraphics, "WStr", text, "Int", -1, "Ptr", pFont, "Ptr", rc, "Ptr", pFmt, "Ptr", pTxtBrush)
+        }
+
+        if (pTxtBrush)
+            DllCall("gdiplus\GdipDeleteBrush", "Ptr", pTxtBrush)
+        if (pFmt)
+            DllCall("gdiplus\GdipDeleteStringFormat", "Ptr", pFmt)
+        if (pFont)
+            DllCall("gdiplus\GdipDeleteFont", "Ptr", pFont)
+        DllCall("gdiplus\GdipDeleteFontFamily", "Ptr", pFamily)
+    }
+
+    ; --- 构建 GDI+ 四周圆角矩形路径 ---
+    static CreateRoundedRectPath(x, y, w, h, radius) {
+        pPath := 0
+        if (DllCall("gdiplus\GdipCreatePath", "Int", 0, "Ptr*", &pPath) != 0 || !pPath)
+            return 0
+
+        r := Min(Float(radius), Float(w) / 2.0, Float(h) / 2.0)
+        fx := Float(x), fy := Float(y), fw := Float(w), fh := Float(h)
+
+        if (r <= 0.5) {
+            DllCall("gdiplus\GdipAddPathRectangle", "Ptr", pPath, "Float", fx, "Float", fy, "Float", fw, "Float", fh)
+            return pPath
+        }
+
+        d := r * 2.0
+        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx,          "Float", fy,          "Float", d, "Float", d, "Float", 180.0, "Float", 90.0)
+        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx + fw - d, "Float", fy,          "Float", d, "Float", d, "Float", 270.0, "Float", 90.0)
+        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx + fw - d, "Float", fy + fh - d, "Float", d, "Float", d, "Float", 0.0,   "Float", 90.0)
+        DllCall("gdiplus\GdipAddPathArc", "Ptr", pPath, "Float", fx,          "Float", fy + fh - d, "Float", d, "Float", d, "Float", 90.0,  "Float", 90.0)
+        DllCall("gdiplus\GdipClosePathFigure", "Ptr", pPath)
+        return pPath
+    }
+
+    ; --- 32位 ARGB 分层画布：绘制 95% 透明灰四周圆角背景（无硬边框，边缘自然淡化）与可见图标 ---
+    static RenderCanvas() {
+        global g_CurrentScale
+        if (!RcState.gui || RcState.canvasW <= 0 || RcState.canvasH <= 0)
+            return
+
+        this.InitGdip()
+
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+
+        ; 计算 95% 透明灰色背景 ARGB (Alpha = 13 => 0x0D808080)
+        transPct := Max(0, Min(100, RcState.BG_TRANSPARENCY_PERCENT))
+        alphaVal := Round(255 * (100 - transPct) / 100.0)
+        bgArgb   := ((alphaVal & 0xFF) << 24) | (RcState.BG_COLOR_RGB & 0xFFFFFF)
+        cornerR  := RcState.BG_CORNER_RADIUS * scale
+
+        hdcScreen := DllCall("User32\GetDC", "Ptr", 0, "Ptr")
+        hdcMem    := DllCall("Gdi32\CreateCompatibleDC", "Ptr", hdcScreen, "Ptr")
+
+        bi := Buffer(40, 0)
+        NumPut("UInt",   40,               bi, 0)
+        NumPut("Int",    RcState.canvasW,  bi, 4)
+        NumPut("Int",   -RcState.canvasH,  bi, 8)  ; 负值表示自顶向下 DIB
+        NumPut("UShort", 1,                bi, 12)
+        NumPut("UShort", 32,               bi, 14) ; 32位 ARGB
+        NumPut("UInt",   0,                bi, 16)
+
+        pBits := 0
+        hbm := DllCall("Gdi32\CreateDIBSection", "Ptr", hdcMem, "Ptr", bi, "UInt", 0, "Ptr*", &pBits, "Ptr", 0, "UInt", 0, "Ptr")
+        obm := DllCall("Gdi32\SelectObject", "Ptr", hdcMem, "Ptr", hbm, "Ptr")
+
+        pGraphics := 0
+        DllCall("gdiplus\GdipCreateFromHDC", "Ptr", hdcMem, "Ptr*", &pGraphics)
+        if (pGraphics) {
+            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", pGraphics, "Int", 4)      ; SmoothingModeAntiAlias
+            DllCall("gdiplus\GdipSetInterpolationMode", "Ptr", pGraphics, "Int", 7)  ; HighQualityBicubic
+            DllCall("gdiplus\GdipSetPixelOffsetMode", "Ptr", pGraphics, "Int", 2)    ; HighQuality
+
+            ; 1. 清空画布为完全透明，确保四周圆角外部区域自然穿透
+            DllCall("gdiplus\GdipGraphicsClear", "Ptr", pGraphics, "UInt", 0x00000000)
+
+            ; 2. 绘制 95% 透明灰四周圆角矩形底色（不描硬边，保持边缘柔和偏淡）
+            pPath := this.CreateRoundedRectPath(0, 0, RcState.canvasW, RcState.canvasH, cornerR)
+            if (pPath) {
+                pBgBrush := 0
+                DllCall("gdiplus\GdipCreateSolidFill", "UInt", bgArgb, "Ptr*", &pBgBrush)
+                if (pBgBrush) {
+                    DllCall("gdiplus\GdipFillPath", "Ptr", pGraphics, "Ptr", pBgBrush, "Ptr", pPath)
+                    DllCall("gdiplus\GdipDeleteBrush", "Ptr", pBgBrush)
+                }
+                DllCall("gdiplus\GdipDeletePath", "Ptr", pPath)
+            }
+
+            ; 3. 在圆角背景之上绘制所有可见图标
+            for id, item in RcState.items {
+                if (!item.visible || item.offY >= 230)
+                    continue
+
+                iw := (item.customW > 0) ? item.customW : Round(44 * scale)
+                ih := (item.customH > 0) ? item.customH : Round(44 * scale)
+
+                if (item.pBitmap) {
+                    DllCall("gdiplus\GdipDrawImageRectI", "Ptr", pGraphics, "Ptr", item.pBitmap, "Int", item.relX, "Int", item.relY, "Int", iw, "Int", ih)
+                } else if (item.fallbackText != "") {
+                    this.DrawFallbackLabel(pGraphics, item.fallbackText, item.relX, item.relY, iw, ih, scale)
+                }
+            }
+
+            DllCall("gdiplus\GdipDeleteGraphics", "Ptr", pGraphics)
+        }
+
+        ptDst := Buffer(8, 0)
+        NumPut("Int", RcState.canvasX, ptDst, 0)
+        NumPut("Int", RcState.canvasY, ptDst, 4)
+
+        szWnd := Buffer(8, 0)
+        NumPut("Int", RcState.canvasW, szWnd, 0)
+        NumPut("Int", RcState.canvasH, szWnd, 4)
+
+        ptSrc := Buffer(8, 0)
+
+        blend := Buffer(4, 0)
+        NumPut("UChar", 0,   blend, 0) ; AC_SRC_OVER
+        NumPut("UChar", 0,   blend, 1)
+        NumPut("UChar", 255, blend, 2) ; SourceConstantAlpha = 255 (启用逐像素 Alpha)
+        NumPut("UChar", 1,   blend, 3) ; AC_SRC_ALPHA
+
+        ; ULW_ALPHA = 0x00000002
+        DllCall("User32\UpdateLayeredWindow"
+            , "Ptr",  RcState.gui.Hwnd
+            , "Ptr",  hdcScreen
+            , "Ptr",  ptDst
+            , "Ptr",  szWnd
+            , "Ptr",  hdcMem
+            , "Ptr",  ptSrc
+            , "UInt", 0
+            , "Ptr",  blend
+            , "UInt", 0x00000002)
+
+        DllCall("Gdi32\SelectObject", "Ptr", hdcMem, "Ptr", obm)
+        DllCall("Gdi32\DeleteObject", "Ptr", hbm)
+        DllCall("Gdi32\DeleteDC", "Ptr", hdcMem)
+        DllCall("User32\ReleaseDC", "Ptr", 0, "Ptr", hdcScreen)
+    }
+
+    ; --- 物理级强制置顶显示紧贴矩形画布 ---
+    static DisplayCanvas() {
+        RcLayout.UpdateLayout()
+        if (RcState.canvasW <= 0 || RcState.canvasH <= 0)
+            return
+
+        this.RenderCanvas()
+        RcState.gui.Show("x" RcState.canvasX " y" RcState.canvasY " w" RcState.canvasW " h" RcState.canvasH " NoActivate")
+        try WinSetAlwaysOnTop(1, RcState.gui)
+        DllCall("User32\SetWindowPos", "Ptr", RcState.gui.Hwnd, "Ptr", -1, "Int", RcState.canvasX, "Int", RcState.canvasY, "Int", RcState.canvasW, "Int", RcState.canvasH, "UInt", 0x0010)
+    }
+}
+````
+
+---
+
+### 15. `Z-Lib\radialcluster\RcHotkeys.ahk`
+
+* **文件名**：`RcHotkeys.ahk`
+* **相对路径**：`Z-Lib\radialcluster\RcHotkeys.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcHotkeys.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：50 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\radialcluster\RcHotkeys.ahk
+; 说明: 镂空防穿透点击拦截器 (零延迟低开销优化)
+; ==============================================================================
+
+#HotIf g_FloatingGuisActive && RcInteraction.IsMouseInPanel()
+
+$LButton:: {
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+    target := RcInteraction.GetHovered()
+    if (target) {
+        RcState.ResetBlankClickState()
+        KeyWait("LButton")
+        global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+        target.ExecuteAction()
+    } else if (RcInteraction.IsMouseInPanel()) {
+        RcInteraction.HandleBlankLeftClickOrDrag()
+    } else {
+        RcState.ResetBlankClickState()
+        Send("{Blind}{LButton down}")
+        KeyWait("LButton")
+        Send("{Blind}{LButton up}")
+    }
+}
+
+$RButton:: {
+    global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
+    RcState.ResetBlankClickState()
+    target := RcInteraction.GetHovered()
+    if (target) {
+        KeyWait("RButton")
+        global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
+        if (target.rAction != "") {
+            target.ExecuteRAction()
+        } else {
+            RcController.HideAll()
+        }
+    } else if (RcInteraction.IsMouseInPanel()) {
+        RcController.HideAll()
+        KeyWait("RButton")
+        global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0, g_RButtonTapCount := 0
+    } else {
+        Send("{Blind}{RButton down}")
+        KeyWait("RButton")
+        Send("{Blind}{RButton up}")
+    }
+}
+
+#HotIf
+````
+
+---
+
+### 16. `Z-Lib\radialcluster\RcInteraction.ahk`
+
+* **文件名**：`RcInteraction.ahk`
+* **相对路径**：`Z-Lib\radialcluster\RcInteraction.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcInteraction.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：210 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\radialcluster\RcInteraction.ahk
+; 说明: 纯内存碰撞检测、圆角外切角剔除与空白处单击/双击/硬件级拖拽交互
+; ==============================================================================
+
+class RcInteraction {
+    ; --- 校验屏幕坐标是否落在指定图标矩形内 ---
+    static IsPointInItem(item, mX, mY) {
+        ix := RcState.canvasX + item.relX
+        iy := RcState.canvasY + item.relY
+        iw := (item.customW > 0) ? item.customW : 44
+        ih := (item.customH > 0) ? item.customH : 44
+        return (mX >= ix && mX < ix + iw && mY >= iy && mY < iy + ih)
+    }
+
+    ; --- 纯内存高速碰撞检测 ---
+    static GetHovered() {
+        global g_FloatingGuisActive
+        if (!g_FloatingGuisActive || !RcState.gui)
+            return false
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        hasAnyVisible := false
+        for id, item in RcState.items {
+            if (item.visible && item.offY < 230) {
+                hasAnyVisible := true
+                if this.IsPointInItem(item, mX, mY)
+                    return item
+            }
+        }
+
+        if (!hasAnyVisible)
+            g_FloatingGuisActive := false
+
+        return false
+    }
+
+    ; --- 纯内存检测鼠标是否位于圆角面板有效区域内 (包含图标与空白处，剔除透明圆角外切角) ---
+    static IsMouseInPanel() {
+        global g_FloatingGuisActive, g_CurrentScale
+        if (!g_FloatingGuisActive || !RcState.gui || RcState.canvasW <= 0 || RcState.canvasH <= 0)
+            return false
+
+        if (RcState.isDragging)
+            return true
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        if (mX < RcState.canvasX || mX >= RcState.canvasX + RcState.canvasW || mY < RcState.canvasY || mY >= RcState.canvasY + RcState.canvasH)
+            return false
+
+        ; 命中可见图标直接放行
+        for id, item in RcState.items {
+            if (item.visible && item.offY < 230) {
+                if this.IsPointInItem(item, mX, mY)
+                    return true
+            }
+        }
+
+        ; 圆角四角外切透明区域精确剔除
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        r := Min(RcState.BG_CORNER_RADIUS * scale, RcState.canvasW / 2.0, RcState.canvasH / 2.0)
+        if (r > 0) {
+            lx := mX - RcState.canvasX
+            ly := mY - RcState.canvasY
+            dx := 0.0, dy := 0.0
+            inCornerBox := false
+
+            if (lx < r && ly < r) {
+                dx := r - lx, dy := r - ly, inCornerBox := true
+            } else if (lx > RcState.canvasW - r && ly < r) {
+                dx := lx - (RcState.canvasW - r), dy := r - ly, inCornerBox := true
+            } else if (lx < r && ly > RcState.canvasH - r) {
+                dx := r - lx, dy := ly - (RcState.canvasH - r), inCornerBox := true
+            } else if (lx > RcState.canvasW - r && ly > RcState.canvasH - r) {
+                dx := lx - (RcState.canvasW - r), dy := ly - (RcState.canvasH - r), inCornerBox := true
+            }
+
+            if (inCornerBox && ((dx * dx + dy * dy) > (r * r)))
+                return false
+        }
+
+        return true
+    }
+
+    ; --- 空白处左键：按住直接拖拽（松手急停、限制在当前显示器工作区内、不抢焦点、无额外视觉反馈、不记忆偏移）；单击不关闭并重置完整周期，快速双击空白处直接隐藏 ---
+    static HandleBlankLeftClickOrDrag() {
+        global g_FloatingGuisActive, g_AnchorX, g_AnchorY, g_PromptShowX, g_PromptShowY, g_CurrentScale
+        global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
+        global g_DragStartX, g_DragStartY, g_DragStartTime, g_DragStartWin
+
+        if (RcState.isDragging || !g_FloatingGuisActive || !RcState.gui)
+            return
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&startMouseX, &startMouseY)
+
+        clickDownTime := A_TickCount
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        dblDist := Max(8, Round(RcState.BLANK_DBLCLICK_MAX_DIST * scale))
+        if (RcState.lastBlankClickTime > 0
+         && (clickDownTime - RcState.lastBlankClickTime) <= RcState.BLANK_DBLCLICK_MAX_MS
+         && Abs(startMouseX - RcState.lastBlankClickX) <= dblDist
+         && Abs(startMouseY - RcState.lastBlankClickY) <= dblDist) {
+            CoordMode("Mouse", oldCoord)
+            RcState.ResetBlankClickState()
+            RcController.HideAll()
+            KeyWait("LButton")
+            g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+            return
+        }
+
+        RcState.isDragging := true
+        g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+        ; 拖拽期间暂停全部自动隐藏计时器
+        RcState.ClearItemTimers()
+        if (RcState.hideTimerFn != "") {
+            SetTimer(RcState.hideTimerFn, 0)
+        }
+
+        startCanvasX := RcState.canvasX
+        startCanvasY := RcState.canvasY
+        lastX := startCanvasX
+        lastY := startCanvasY
+
+        ; 锁定当前显示器工作区边界
+        monL := g_MonLeft, monT := g_MonTop, monR := g_MonRight, monB := g_MonBottom
+        if (monR <= monL || monB <= monT) {
+            midX := startCanvasX + (RcState.canvasW // 2)
+            midY := startCanvasY + (RcState.canvasH // 2)
+            monIdx := MonitorGetPrimary()
+            Loop MonitorGetCount() {
+                MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
+                if (midX >= wL && midX < wR && midY >= wT && midY < wB) {
+                    monIdx := A_Index
+                    break
+                }
+            }
+            MonitorGetWorkArea(monIdx, &monL, &monT, &monR, &monB)
+            g_MonLeft := monL, g_MonTop := monT, g_MonRight := monR, g_MonBottom := monB
+        }
+
+        maxCanvasX := Max(monL, monR - RcState.canvasW)
+        maxCanvasY := Max(monT, monB - RcState.canvasH)
+        dragThreshold := 4
+        hasMoved := false
+
+        try {
+            while (GetKeyState("LButton", "P") && g_FloatingGuisActive && RcState.isDragging) {
+                MouseGetPos(&curMouseX, &curMouseY)
+                dx := curMouseX - startMouseX
+                dy := curMouseY - startMouseY
+
+                if (!hasMoved && (Abs(dx) >= dragThreshold || Abs(dy) >= dragThreshold)) {
+                    hasMoved := true
+                }
+
+                if (hasMoved) {
+                    newX := Max(monL, Min(startCanvasX + dx, maxCanvasX))
+                    newY := Max(monT, Min(startCanvasY + dy, maxCanvasY))
+
+                    if (newX != lastX || newY != lastY) {
+                        RcState.canvasX := newX
+                        RcState.canvasY := newY
+                        ; SWP_NOSIZE (0x0001) | SWP_NOACTIVATE (0x0010) = 0x0011，硬件级零重绘平移且不抢夺前景焦点
+                        DllCall("User32\SetWindowPos", "Ptr", RcState.gui.Hwnd, "Ptr", -1, "Int", newX, "Int", newY, "Int", 0, "Int", 0, "UInt", 0x0011)
+                        lastX := newX
+                        lastY := newY
+                    }
+                }
+                Sleep(8)
+            }
+        } finally {
+            CoordMode("Mouse", oldCoord)
+            RcState.isDragging := false
+            g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
+
+            if (g_FloatingGuisActive && RcState.gui) {
+                if (hasMoved) {
+                    RcState.ResetBlankClickState()
+                    ; 同步本次会话的锚点坐标（供保活图标或点击锁固定时保持当前位置；不记忆偏移，下次呼出重新定位）
+                    g_AnchorX := RcState.canvasX + RcState.originX
+                    g_AnchorY := RcState.canvasY + RcState.originY
+                    g_PromptShowX := g_AnchorX
+                    g_PromptShowY := g_AnchorY
+                } else if ((A_TickCount - clickDownTime) <= 300) {
+                    RcState.lastBlankClickTime := clickDownTime
+                    RcState.lastBlankClickX    := startMouseX
+                    RcState.lastBlankClickY    := startMouseY
+                } else {
+                    RcState.ResetBlankClickState()
+                }
+                ; 无论拖拽松手还是短击空白处，统一重置为一个完整显示周期
+                RcState.ScheduleHide(RcState.GetFullDisplayDuration())
+            } else {
+                RcState.ResetBlankClickState()
+            }
+        }
+    }
+}
+````
+
+---
+
+### 17. `Z-Lib\radialcluster\RcItem.ahk`
+
+* **文件名**：`RcItem.ahk`
+* **相对路径**：`Z-Lib\radialcluster\RcItem.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcItem.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：50 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\radialcluster\RcItem.ahk
+; 说明: 单个悬浮图标数据模型与左右键动作统一执行器
+; ==============================================================================
+
+class RcItem {
+    __New(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
+        this.id             := id
+        this.title          := title
+        this.iconPath       := iconPath
+        this.offX           := offX
+        this.offY           := offY
+        this.action         := action
+        this.rAction        := rAction
+        this.sizeOpt        := sizeOpt
+        this.fallbackText   := fallbackText
+        this.isSpecialAlign := isSpecialAlign
+        this.pBitmap        := 0
+        this.origW          := 0
+        this.origH          := 0
+        this.customW        := 0
+        this.customH        := 0
+        this.relX           := 0
+        this.relY           := 0
+        this.tmpX           := 0
+        this.tmpY           := 0
+        this.visible        := false
+    }
+
+    RunCallback(cb) {
+        if (RcState.IsKeepAliveItem(this.id)) {
+            RcController.ExtendDisplay(RcState.GetKeepAliveDuration(this.id))
+        } else {
+            RcController.HideAll()
+        }
+
+        if (cb == "")
+            return
+
+        if (Type(cb) == "String") {
+            %cb%()
+        } else {
+            (cb)()
+        }
+    }
+
+    ExecuteAction()  => this.RunCallback(this.action)
+    ExecuteRAction() => this.RunCallback(this.rAction)
+}
+````
+
+---
+
+### 18. `Z-Lib\radialcluster\RcLayout.ahk`
+
+* **文件名**：`RcLayout.ahk`
+* **相对路径**：`Z-Lib\radialcluster\RcLayout.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcLayout.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：78 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\radialcluster\RcLayout.ahk
+; 说明: 动态计算可见图标紧贴外接矩形、屏幕工作区防溢出裁剪与相对坐标核算
+; ==============================================================================
+
+class RcLayout {
+    ; --- 动态计算所有可见图标的紧贴外接矩形，四周留出 10px 边距 ---
+    static UpdateLayout() {
+        global g_AnchorX, g_AnchorY, g_CurrentScale
+        global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
+
+        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        pad   := Round(RcState.BG_PADDING * scale)
+
+        minX := 999999, minY := 999999
+        maxX := -999999, maxY := -999999
+        hasVisible := false
+
+        for id, item in RcState.items {
+            if (!item.visible || item.offY >= 230)
+                continue
+
+            RcGdipRenderer.CalcItemScaledSize(item, scale)
+            relAnchorX := Round(item.offX * scale)
+            relAnchorY := Round(item.offY * scale)
+            if (item.isSpecialAlign && item.customW > 0) {
+                relAnchorX -= item.customW
+                relAnchorY -= (item.customH // 2)
+            }
+
+            item.tmpX := relAnchorX
+            item.tmpY := relAnchorY
+
+            if (relAnchorX < minX)
+                minX := relAnchorX
+            if (relAnchorY < minY)
+                minY := relAnchorY
+            if (relAnchorX + item.customW > maxX)
+                maxX := relAnchorX + item.customW
+            if (relAnchorY + item.customH > maxY)
+                maxY := relAnchorY + item.customH
+
+            hasVisible := true
+        }
+
+        if (!hasVisible) {
+            RcState.canvasW := 0
+            RcState.canvasH := 0
+            return
+        }
+
+        boxLeft   := minX - pad
+        boxTop    := minY - pad
+        boxRight  := maxX + pad
+        boxBottom := maxY + pad
+
+        RcState.canvasW := boxRight - boxLeft
+        RcState.canvasH := boxBottom - boxTop
+        RcState.originX := -boxLeft
+        RcState.originY := -boxTop
+
+        RcState.canvasX := g_AnchorX + boxLeft
+        RcState.canvasY := g_AnchorY + boxTop
+
+        if (g_MonRight > g_MonLeft && g_MonBottom > g_MonTop) {
+            RcState.canvasX := Max(g_MonLeft, Min(RcState.canvasX, g_MonRight - RcState.canvasW))
+            RcState.canvasY := Max(g_MonTop, Min(RcState.canvasY, g_MonBottom - RcState.canvasH))
+        }
+
+        for id, item in RcState.items {
+            if (!item.visible || item.offY >= 230)
+                continue
+            item.relX := item.tmpX - boxLeft
+            item.relY := item.tmpY - boxTop
+        }
+    }
+}
+````
+
+---
+
+### 19. `Z-Lib\radialcluster\RcState.ahk`
+
+* **文件名**：`RcState.ahk`
+* **相对路径**：`Z-Lib\radialcluster\RcState.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcState.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：145 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Lib\radialcluster\RcState.ahk
+; 说明: RadialCluster 样式/时长常量、共享运行时状态、定时器与原句标记时效检查
+; ==============================================================================
+
+class RcState {
+    ; --- 圆角背景窗口样式与默认时长配置 (优先读取 Settings.ahk 中的 CFG_Radial* 全局配置) ---
+    static BG_TRANSPARENCY_PERCENT := 95        ; 95% 透明 (Alpha = 13，边缘自然柔和偏淡)
+    static BG_COLOR_RGB            := 0x808080  ; 纯灰背景 (RRGGBB)
+    static BG_PADDING              := 10        ; 圆角面板相对最外侧图标保留的边缘距离 (px)
+    static BG_CORNER_RADIUS        := 16        ; 四周圆角半径 (逻辑 px，随 DPI 缩放)
+    static FULL_DISPLAY_DURATION   := 5500      ; 全量呼出 / 拖拽松手 / 短击空白处统一重置周期默认值 (ms)
+    static BRIEF_DISPLAY_DURATION  := 4000      ; 划词 / 图片模式展示时长默认值 (ms)
+    static ITEM_DISPLAY_DURATION   := 3500      ; 单个图标展示时长默认值 (ms)
+    static CLOSE_SESSION_DURATION  := 3000      ; close-session.png 专属保活延时默认值 (ms)
+    static BLANK_DBLCLICK_MAX_MS   := 450       ; 空白处快速双击最大时间间隔 (ms)
+    static BLANK_DBLCLICK_MAX_DIST := 10        ; 空白处快速双击允许的最大位移 (逻辑 px，随 DPI 缩放)
+
+    ; --- 运行时共享状态 ---
+    static gui                := ""
+    static items              := Map()
+    static isInitialized      := false
+    static isDragging         := false
+    static currentMode        := "none"         ; "none" | "image" | "full" | "item"
+    static gdipModule         := 0
+    static gdipToken          := 0
+    static canvasW            := 0
+    static canvasH            := 0
+    static originX            := 0
+    static originY            := 0
+    static canvasX            := 0
+    static canvasY            := 0
+    static hideTimerFn        := ""
+    static itemTimers         := Map()
+    static lastBlankClickTime := 0
+    static lastBlankClickX    := 0
+    static lastBlankClickY    := 0
+    static invokeMouseX       := 0
+    static invokeMouseY       := 0
+    static hasInvokePos       := false
+
+    static GetFullDisplayDuration() {
+        global CFG_RadialFullDisplayMs
+        return (IsSet(CFG_RadialFullDisplayMs) && CFG_RadialFullDisplayMs > 0) ? CFG_RadialFullDisplayMs : this.FULL_DISPLAY_DURATION
+    }
+
+    static GetBriefDisplayDuration() {
+        global CFG_RadialBriefDisplayMs
+        return (IsSet(CFG_RadialBriefDisplayMs) && CFG_RadialBriefDisplayMs > 0) ? CFG_RadialBriefDisplayMs : this.BRIEF_DISPLAY_DURATION
+    }
+
+    static GetItemDisplayDuration() {
+        global CFG_RadialItemDisplayMs
+        return (IsSet(CFG_RadialItemDisplayMs) && CFG_RadialItemDisplayMs > 0) ? CFG_RadialItemDisplayMs : this.ITEM_DISPLAY_DURATION
+    }
+
+    static GetCloseSessionDuration() {
+        global CFG_CloseSessionDisplayMs
+        return (IsSet(CFG_CloseSessionDisplayMs) && CFG_CloseSessionDisplayMs > 0) ? CFG_CloseSessionDisplayMs : this.CLOSE_SESSION_DURATION
+    }
+
+    static GetKeepAliveDuration(id) {
+        if (id == "close_session")
+            return this.GetCloseSessionDuration()
+        return this.GetFullDisplayDuration()
+    }
+
+    ; --- 判断点击后是否需要保留所有图标并延长展示周期 ---
+    static IsKeepAliveItem(id) {
+        static keepAliveMap := Map(
+            "copy", true,
+            "paste", true,
+            "backspace", true,
+            "undo", true,
+            "close_session", true
+        )
+        return keepAliveMap.Has(id)
+    }
+
+    static CaptureInvokeMousePos() {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+        this.invokeMouseX := mX
+        this.invokeMouseY := mY
+        this.hasInvokePos := true
+    }
+
+    ; --- 重置空白处双击追踪状态 ---
+    static ResetBlankClickState() {
+        this.lastBlankClickTime := 0
+        this.lastBlankClickX    := 0
+        this.lastBlankClickY    := 0
+    }
+
+    ; --- 取消所有单独图标定时器 ---
+    static ClearItemTimers() {
+        for id, timerObj in this.itemTimers {
+            if (timerObj != "") {
+                SetTimer(timerObj, 0)
+            }
+        }
+        this.itemTimers := Map()
+    }
+
+    ; --- 统一调度自动隐藏定时器 ---
+    static ScheduleHide(durationMs) {
+        if (this.hideTimerFn != "") {
+            SetTimer(this.hideTimerFn, 0)
+        }
+        if (durationMs > 0) {
+            if (this.hideTimerFn == "") {
+                this.hideTimerFn := () => RcController.HideAll()
+            }
+            SetTimer(this.hideTimerFn, -durationMs)
+        }
+    }
+
+    ; --- 检测生词本原句标记时效性 ---
+    static IsRecordOriginalPending() {
+        global PATH_RecordFlag, PATH_RecordFlagEn
+
+        targetFlag := ""
+        if (IsSet(PATH_RecordFlagEn) && FileExist(PATH_RecordFlagEn))
+            targetFlag := PATH_RecordFlagEn
+        else if (IsSet(PATH_RecordFlag) && FileExist(PATH_RecordFlag))
+            targetFlag := PATH_RecordFlag
+
+        if (targetFlag == "")
+            return false
+
+        try {
+            fileModTime := FileGetTime(targetFlag, "M")
+            if (DateDiff(A_Now, fileModTime, "Seconds") > 600) {
+                FileDelete(targetFlag)
+                return false
+            }
+            return true
+        } catch {
+            return false
+        }
+    }
+}
+````
+
+---
+
+### 20. `Z-Modules\ClipboardWatcher.ahk`
 
 * **文件名**：`ClipboardWatcher.ahk`
 * **相对路径**：`Z-Modules\ClipboardWatcher.ahk`
@@ -5230,7 +5526,7 @@ ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
 
 ---
 
-### 13. `Z-Modules\ExternalTools.ahk`
+### 21. `Z-Modules\ExternalTools.ahk`
 
 * **文件名**：`ExternalTools.ahk`
 * **相对路径**：`Z-Modules\ExternalTools.ahk`
@@ -5257,7 +5553,7 @@ ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
 
 ---
 
-### 14. `Z-Modules\FastEscCloseMonitorWindows.ahk`
+### 22. `Z-Modules\FastEscCloseMonitorWindows.ahk`
 
 * **文件名**：`FastEscCloseMonitorWindows.ahk`
 * **相对路径**：`Z-Modules\FastEscCloseMonitorWindows.ahk`
@@ -5539,7 +5835,7 @@ ShowDisplayNotification(monLeft, monTop, monRight, monBottom) {
 
 ---
 
-### 15. `Z-Modules\Hotkeys.ahk`
+### 23. `Z-Modules\Hotkeys.ahk`
 
 * **文件名**：`Hotkeys.ahk`
 * **相对路径**：`Z-Modules\Hotkeys.ahk`
@@ -5569,7 +5865,7 @@ InstallKeybdHook(true, true)  ; 强制将 AHK 键盘钩子置于最前端，优�
 
 ---
 
-### 16. `Z-Modules\LauncherManager.ahk`
+### 24. `Z-Modules\LauncherManager.ahk`
 
 * **文件名**：`LauncherManager.ahk`
 * **相对路径**：`Z-Modules\LauncherManager.ahk`
@@ -5774,7 +6070,7 @@ class LauncherManager {
 
 ---
 
-### 17. `Z-Modules\PWAManager.ahk`
+### 25. `Z-Modules\PWAManager.ahk`
 
 * **文件名**：`PWAManager.ahk`
 * **相对路径**：`Z-Modules\PWAManager.ahk`
@@ -5859,7 +6155,7 @@ TriggerToggleChromeAppMode(*) => PWAManager.ToggleChromeAppMode(true)
 
 ---
 
-### 18. `Z-Modules\PinnedClusterManager.ahk`
+### 26. `Z-Modules\PinnedClusterManager.ahk`
 
 * **文件名**：`PinnedClusterManager.ahk`
 * **相对路径**：`Z-Modules\PinnedClusterManager.ahk`
@@ -6135,7 +6431,7 @@ TriggerPinRadialCluster(*) => PinnedClusterManager.ShowFromRadialCluster()
 
 ---
 
-### 19. `Z-Modules\PromptManager.ahk`
+### 27. `Z-Modules\PromptManager.ahk`
 
 * **文件名**：`PromptManager.ahk`
 * **相对路径**：`Z-Modules\PromptManager.ahk`
@@ -6455,7 +6751,7 @@ OpenPromptManagerSetting(*) => PromptManager.Show(true)
 
 ---
 
-### 20. `Z-Modules\SiteSearch.ahk`
+### 28. `Z-Modules\SiteSearch.ahk`
 
 * **文件名**：`SiteSearch.ahk`
 * **相对路径**：`Z-Modules\SiteSearch.ahk`
@@ -6483,7 +6779,7 @@ OpenPromptManagerSetting(*) => PromptManager.Show(true)
 
 ---
 
-### 21. `Z-Modules\TranslateService.ahk`
+### 29. `Z-Modules\TranslateService.ahk`
 
 * **文件名**：`TranslateService.ahk`
 * **相对路径**：`Z-Modules\TranslateService.ahk`
@@ -6790,7 +7086,7 @@ TriggerChatTTS(*) {
 
 ---
 
-### 22. `Z-Modules\WindowListManager.ahk`
+### 30. `Z-Modules\WindowListManager.ahk`
 
 * **文件名**：`WindowListManager.ahk`
 * **相对路径**：`Z-Modules\WindowListManager.ahk`
@@ -6875,7 +7171,7 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 
 ---
 
-### 23. `Z-Modules\WindowTileManager.ahk`
+### 31. `Z-Modules\WindowTileManager.ahk`
 
 * **文件名**：`WindowTileManager.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
@@ -7033,7 +7329,7 @@ TriggerTile6(*) => WindowTileManager.Tile(6)
 
 ---
 
-### 24. `Z-Modules\notification_server.py`
+### 32. `Z-Modules\notification_server.py`
 
 * **文件名**：`notification_server.py`
 * **相对路径**：`Z-Modules\notification_server.py`
@@ -7618,22 +7914,6 @@ def main():
 
 if __name__ == "__main__":
     main()
-````
-
----
-
-### 25. `Z-Modules\pinned_cluster_config.json`
-
-* **文件名**：`pinned_cluster_config.json`
-* **相对路径**：`Z-Modules\pinned_cluster_config.json`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_config.json`
-* **文件类型**：JSON 配置文件 (`.json`)
-* **代码行数**：3 行
-
-````json
-{
-  "transparency": 95
-}
 ````
 
 ---

@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-26 16:24:11  
+> **生成时间**：2026-12-26 20:02:05  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **41 ~ 70** | **30** 个文件 | **8970** 行 | 源码大小 **314.52 KB**）  
-> **全局总计**：共 **3** 卷 | **70** 个模块与脚本 | 总行数：**25076** 行 | 源码总大小：**953.08 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **49 ~ 86** | **38** 个文件 | **9449** 行 | 源码大小 **329.95 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**25740** 行 | 源码总大小：**977.46 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 25 | 25 | 7262 | 316.4 |
-| 2/3 | `all-AHKs-part2.md` | 26 ~ 40 | 15 | 8844 | 322.15 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 41 ~ 70 | 30 | 8970 | 314.52 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7444 | 325.34 |
+| 2/3 | `all-AHKs-part2.md` | 33 ~ 48 | 16 | 8847 | 322.18 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 49 ~ 86 | 38 | 9449 | 329.95 |
 
 ---
 
@@ -21,42 +21,50 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 41 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 15.99 | 498 |
-| 42 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
-| 43 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
-| 44 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
-| 45 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 4.11 | 100 |
-| 46 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 4.13 | 137 |
-| 47 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 12.89 | 390 |
-| 48 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 10.36 | 311 |
-| 49 | `EtExplorerAndCommon.ahk` | `Z-Modules\externaltools\EtExplorerAndCommon.ahk` | AutoHotkey 脚本 | 5.89 | 202 |
-| 50 | `EtMarkText.ahk` | `Z-Modules\externaltools\EtMarkText.ahk` | AutoHotkey 脚本 | 9.2 | 277 |
-| 51 | `EtQuickFind.ahk` | `Z-Modules\externaltools\EtQuickFind.ahk` | AutoHotkey 脚本 | 6.19 | 189 |
-| 52 | `icon_layout.py` | `Z-Modules\icon_layout\icon_layout.py` | Python 脚本 | 53.15 | 1386 |
-| 53 | `icon_layout_config.json` | `Z-Modules\icon_layout\icon_layout_config.json` | JSON 配置文件 | 0.15 | 8 |
-| 54 | `run_test_Python.bat` | `Z-Modules\icon_layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
-| 55 | `PwaConfig.ahk` | `Z-Modules\pwa-manager\PwaConfig.ahk` | AutoHotkey 脚本 | 4.52 | 132 |
-| 56 | `PwaModeConverter.ahk` | `Z-Modules\pwa-manager\PwaModeConverter.ahk` | AutoHotkey 脚本 | 4.8 | 117 |
-| 57 | `PwaSlotTransfer.ahk` | `Z-Modules\pwa-manager\PwaSlotTransfer.ahk` | AutoHotkey 脚本 | 7.41 | 189 |
-| 58 | `PwaUiaHelper.ahk` | `Z-Modules\pwa-manager\PwaUiaHelper.ahk` | AutoHotkey 脚本 | 5.54 | 140 |
-| 59 | `PwaUrlExtractor.ahk` | `Z-Modules\pwa-manager\PwaUrlExtractor.ahk` | AutoHotkey 脚本 | 17.4 | 451 |
-| 60 | `PwaWindowGuard.ahk` | `Z-Modules\pwa-manager\PwaWindowGuard.ahk` | AutoHotkey 脚本 | 6.63 | 196 |
-| 61 | `SsAiUpload.ahk` | `Z-Modules\sitesearch\SsAiUpload.ahk` | AutoHotkey 脚本 | 22.88 | 711 |
-| 62 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
-| 63 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
-| 64 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 16.95 | 506 |
-| 65 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 5.84 | 157 |
-| 66 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 16.84 | 481 |
-| 67 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
-| 68 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
-| 69 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
-| 70 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
+| 49 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 15.99 | 498 |
+| 50 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
+| 51 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
+| 52 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
+| 53 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 4.11 | 100 |
+| 54 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 4.13 | 137 |
+| 55 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 12.89 | 390 |
+| 56 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 10.36 | 311 |
+| 57 | `EtExplorerAndCommon.ahk` | `Z-Modules\externaltools\EtExplorerAndCommon.ahk` | AutoHotkey 脚本 | 5.89 | 202 |
+| 58 | `EtMarkText.ahk` | `Z-Modules\externaltools\EtMarkText.ahk` | AutoHotkey 脚本 | 9.2 | 277 |
+| 59 | `EtQuickFind.ahk` | `Z-Modules\externaltools\EtQuickFind.ahk` | AutoHotkey 脚本 | 6.19 | 189 |
+| 60 | `icon-layout_config.json` | `Z-Modules\icon-layout\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
+| 61 | `icon_layout.py` | `Z-Modules\icon-layout\icon_layout.py` | Python 脚本 | 0.83 | 30 |
+| 62 | `run_test_Python.bat` | `Z-Modules\icon-layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
+| 63 | `__init__.py` | `Z-Modules\icon-layout\app\__init__.py` | Python 脚本 | 0.1 | 2 |
+| 64 | `ahk_sync.py` | `Z-Modules\icon-layout\app\ahk_sync.py` | Python 脚本 | 24.17 | 607 |
+| 65 | `config_store.py` | `Z-Modules\icon-layout\app\config_store.py` | Python 脚本 | 2.68 | 95 |
+| 66 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.11 | 167 |
+| 67 | `designer_window.py` | `Z-Modules\icon-layout\app\designer_window.py` | Python 脚本 | 16.69 | 467 |
+| 68 | `icon-layout_config.json` | `Z-Modules\icon-layout\app\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
+| 69 | `layout_canvas.py` | `Z-Modules\icon-layout\app\layout_canvas.py` | Python 脚本 | 13.42 | 360 |
+| 70 | `qt_compat.py` | `Z-Modules\icon-layout\app\qt_compat.py` | Python 脚本 | 4.3 | 125 |
+| 71 | `PwaConfig.ahk` | `Z-Modules\pwa-manager\PwaConfig.ahk` | AutoHotkey 脚本 | 4.52 | 132 |
+| 72 | `PwaModeConverter.ahk` | `Z-Modules\pwa-manager\PwaModeConverter.ahk` | AutoHotkey 脚本 | 4.8 | 117 |
+| 73 | `PwaSlotTransfer.ahk` | `Z-Modules\pwa-manager\PwaSlotTransfer.ahk` | AutoHotkey 脚本 | 7.41 | 189 |
+| 74 | `PwaUiaHelper.ahk` | `Z-Modules\pwa-manager\PwaUiaHelper.ahk` | AutoHotkey 脚本 | 5.54 | 140 |
+| 75 | `PwaUrlExtractor.ahk` | `Z-Modules\pwa-manager\PwaUrlExtractor.ahk` | AutoHotkey 脚本 | 17.4 | 451 |
+| 76 | `PwaWindowGuard.ahk` | `Z-Modules\pwa-manager\PwaWindowGuard.ahk` | AutoHotkey 脚本 | 6.63 | 196 |
+| 77 | `SsAiUpload.ahk` | `Z-Modules\sitesearch\SsAiUpload.ahk` | AutoHotkey 脚本 | 22.88 | 711 |
+| 78 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
+| 79 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
+| 80 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 16.95 | 506 |
+| 81 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 5.84 | 157 |
+| 82 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 16.84 | 481 |
+| 83 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
+| 84 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
+| 85 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
+| 86 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
 
 ---
 
 ## 💻 本卷代码正文详情 (Part 3/3)
 
-### 41. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
+### 49. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
 
 * **文件名**：`WtmWinUtil.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmWinUtil.ahk`
@@ -567,7 +575,7 @@ class WtmWinUtil {
 
 ---
 
-### 42. `Z-Modules\browser\CalcPlot3DSearch.ahk`
+### 50. `Z-Modules\browser\CalcPlot3DSearch.ahk`
 
 * **文件名**：`CalcPlot3DSearch.ahk`
 * **相对路径**：`Z-Modules\browser\CalcPlot3DSearch.ahk`
@@ -843,7 +851,7 @@ TriggerCalcPlot3DNewWindow(*) => CalcPlot3DSearch.Execute()
 
 ---
 
-### 43. `Z-Modules\browser\KuboSearch.ahk`
+### 51. `Z-Modules\browser\KuboSearch.ahk`
 
 * **文件名**：`KuboSearch.ahk`
 * **相对路径**：`Z-Modules\browser\KuboSearch.ahk`
@@ -1033,7 +1041,7 @@ TriggerKuboHome(*)   => KuboSearch.OpenHome()
 
 ---
 
-### 44. `Z-Modules\browser\PcbSearch.ahk`
+### 52. `Z-Modules\browser\PcbSearch.ahk`
 
 * **文件名**：`PcbSearch.ahk`
 * **相对路径**：`Z-Modules\browser\PcbSearch.ahk`
@@ -1160,7 +1168,7 @@ TriggerPcbSearchAll(*) => PcbSearch.Execute()  ; 兼容 RadialCluster.ahk 旧右
 
 ---
 
-### 45. `Z-Modules\browser\SemiconductorSearch.ahk`
+### 53. `Z-Modules\browser\SemiconductorSearch.ahk`
 
 * **文件名**：`SemiconductorSearch.ahk`
 * **相对路径**：`Z-Modules\browser\SemiconductorSearch.ahk`
@@ -1273,7 +1281,7 @@ TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
 
 ---
 
-### 46. `Z-Modules\externaltools\EtAppLaunchers.ahk`
+### 54. `Z-Modules\externaltools\EtAppLaunchers.ahk`
 
 * **文件名**：`EtAppLaunchers.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtAppLaunchers.ahk`
@@ -1423,7 +1431,7 @@ TriggerWeChat(*) {
 
 ---
 
-### 47. `Z-Modules\externaltools\EtBrowserAndPwa.ahk`
+### 55. `Z-Modules\externaltools\EtBrowserAndPwa.ahk`
 
 * **文件名**：`EtBrowserAndPwa.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtBrowserAndPwa.ahk`
@@ -1826,7 +1834,7 @@ TriggerBaiduNetdiskPwa(*) {
 
 ---
 
-### 48. `Z-Modules\externaltools\EtDevTools.ahk`
+### 56. `Z-Modules\externaltools\EtDevTools.ahk`
 
 * **文件名**：`EtDevTools.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtDevTools.ahk`
@@ -2150,7 +2158,7 @@ OpenExplorerInVSCode() {
 
 ---
 
-### 49. `Z-Modules\externaltools\EtExplorerAndCommon.ahk`
+### 57. `Z-Modules\externaltools\EtExplorerAndCommon.ahk`
 
 * **文件名**：`EtExplorerAndCommon.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtExplorerAndCommon.ahk`
@@ -2365,7 +2373,7 @@ GetActiveExplorerPath() {
 
 ---
 
-### 50. `Z-Modules\externaltools\EtMarkText.ahk`
+### 58. `Z-Modules\externaltools\EtMarkText.ahk`
 
 * **文件名**：`EtMarkText.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtMarkText.ahk`
@@ -2655,7 +2663,7 @@ GetMarkTextExePath() {
 
 ---
 
-### 51. `Z-Modules\externaltools\EtQuickFind.ahk`
+### 59. `Z-Modules\externaltools\EtQuickFind.ahk`
 
 * **文件名**：`EtQuickFind.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtQuickFind.ahk`
@@ -2857,1390 +2865,57 @@ TriggerFindNextAction(*) {
 
 ---
 
-### 52. `Z-Modules\icon_layout\icon_layout.py`
+### 60. `Z-Modules\icon-layout\icon-layout_config.json`
+
+* **文件名**：`icon-layout_config.json`
+* **相对路径**：`Z-Modules\icon-layout\icon-layout_config.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\icon-layout_config.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：10 行
+
+````json
+{
+  "transparency": 15,
+  "lock_aspect": true,
+  "auto_save": true,
+  "auto_reload_ahk": true,
+  "show_polar_grid": true,
+  "snap_guides": true,
+  "show_panel_bounds": true,
+  "preview_mode": "full"
+}
+````
+
+---
+
+### 61. `Z-Modules\icon-layout\icon_layout.py`
 
 * **文件名**：`icon_layout.py`
-* **相对路径**：`Z-Modules\icon_layout\icon_layout.py`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon_layout\icon_layout.py`
+* **相对路径**：`Z-Modules\icon-layout\icon_layout.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\icon_layout.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：1386 行
+* **代码行数**：30 行
 
 ````python
 # -*- coding: utf-8 -*-
 """
 Visual Radial Cluster Layout Designer for Hotkey-R Project
-Target Path: C:/Users/raymond/Desktop/Hotkey-R/icon_layout.py
-Companion Style: Z-Modules/window_list_server.py (Frameless Glass / Pure White Dual Theme, Rose & Orange Accents)
+Path: Z-Modules/icon-layout/icon-layout.py
+Companion Style: Z-Modules/window_list_server.py (Pure White / Dark Glass, Rose & Orange Accents)
 """
 
-import os
-import re
 import sys
-import json
-import math
-import time
-import subprocess
-import threading
-import urllib.request
 from pathlib import Path
 
-import ctypes
-from ctypes import wintypes
-
-# ------------------------------------------------------------------------------
-# 1. Constants, Palette & Single Instance Guard
-# ------------------------------------------------------------------------------
-NOTIFICATION_PORT = 15057
-DEFAULT_WINDOW_WIDTH = 1340
-DEFAULT_WINDOW_HEIGHT = 860
-DEFAULT_TRANSPARENCY = 0       # 0% = pure white opaque (#FFFFFF), 1%~95% = dark black-gray translucent
-AHK_CANVAS_W = 640             # Matches RadialCluster.ahk canvasW
-AHK_CANVAS_H = 460             # Matches RadialCluster.ahk canvasH
-AHK_ORIGIN_X = 320             # Matches RadialCluster.ahk originX
-AHK_ORIGIN_Y = 230             # Matches RadialCluster.ahk originY
-AHK_DEADZONE_R = 90            # Center deadzone radius (px)
-
 SCRIPT_DIR = Path(__file__).resolve().parent
-CONFIG_FILE = SCRIPT_DIR / "icon_layout_config.json"
-MUTEX_NAME = "Local\\Raymond_IconLayoutDesigner_Mutex"
-WINDOW_TITLE = "Raymond Radial Cluster Layout Designer"
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-# Unified Accent Palette (Synced with window_list_server.py)
-FONT_STYLE_BASE = 'font-family: "Consolas", "Microsoft YaHei UI", monospace;'
-PALETTE_BLACK = "#18181B"
-PALETTE_BLACK_SUB = "#52525B"
-PALETTE_ROSE = "#E11D48"
-PALETTE_ROSE_LIGHT = "#FB7185"
-PALETTE_ROSE_DEEP = "#BE123C"
-PALETTE_ORANGE = "#C2410C"
-PALETTE_ORANGE_LIGHT = "#FB923C"
-PALETTE_ORANGE_DEEP = "#9A3412"
+from app.constants import enforce_single_instance
+from app.qt_compat import QApplication, make_ui_font
+from app.designer_window import LayoutDesigner
 
-IMAGE_MODE_IDS = {"prompt", "gemini", "google_lens", "snipaste_paste", "wechat"}
 
-# Human-friendly display names for all 45 RadialCluster items
-FRIENDLY_LABELS = {
-    "prompt": "Gemini Prompt",
-    "snipaste_paste": "Snipaste 贴图(直达)",
-    "gemini": "Gemini 上传",
-    "quick-all": "聚合全网搜索",
-    "pixpin": "PixPin 截图",
-    "snipaste": "Snipaste 截图/贴图",
-    "ocr": "PowerToys OCR",
-    "excerpt": "MarkText 摘抄",
-    "ai": "AI 意图翻译顾问",
-    "douyin": "抖音搜索",
-    "tiktok": "TikTok 搜索",
-    "x": "X (Twitter)",
-    "reddit": "Reddit 搜索",
-    "zhihu": "知乎搜索",
-    "bilibili": "Bilibili 搜索",
-    "youtube": "YouTube 搜索",
-    "github": "GitHub 仓库搜索",
-    "google": "Google 搜索",
-    "google_image": "Google 图片搜索",
-    "google_lens": "Google Lens",
-    "edge": "Edge 搜索",
-    "firefox": "Firefox 搜索",
-    "shopping": "电商比价 (淘/闲/京)",
-    "translate": "DeepSeek 翻译",
-    "english_dict": "纯英英词典",
-    "original": "生词本原句保存",
-    "youglish": "YouGlish 发音",
-    "kokoro_tts": "Kokoro TTS 朗读",
-    "chat_tts": "ChatTTS 朗读",
-    "everything": "Everything 搜索",
-    "anytxt": "AnyTXT 全文搜索",
-    "windows_list": "屏幕窗口列表",
-    "copy": "快速复制",
-    "paste": "快速粘贴",
-    "backspace": "退格删除",
-    "undo": "撤销 / 重做",
-    "copyq": "CopyQ 剪贴板历史",
-    "wetype": "微信输入法",
-    "wechat": "微信 (Ctrl+Alt+W)",
-    "pause": "脚本暂停控制",
-    "pin_window": "窗口固定置顶",
-    "maximize_win": "窗口最大化",
-    "show_desktop": "显示桌面",
-    "padlock": "固定圆盘",
-    "openai": "ChatGPT 上传",
-    "xiaohongshu": "小红书搜索",
-    "prompt_manager": "提示词库",
-    "tile_1": "分屏 1 (全屏)",
-    "tile_2": "分屏 2 (二分屏)",
-    "tile_3": "分屏 3 (三分屏)",
-    "tile_4": "分屏 4 (四分屏)",
-    "tile_5": "分屏 5 (1/3 宽五叠)",
-    "vscode": "VS Code 打开目录",
-}
-
-if os.name == "nt":
-    kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-    user32 = ctypes.WinDLL("user32", use_last_error=True)
-
-    kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
-    kernel32.CreateMutexW.restype = wintypes.HANDLE
-    user32.FindWindowW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR]
-    user32.FindWindowW.restype = wintypes.HWND
-    user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
-    user32.ShowWindow.restype = wintypes.BOOL
-    user32.SetForegroundWindow.argtypes = [wintypes.HWND]
-    user32.SetForegroundWindow.restype = wintypes.BOOL
-    user32.IsIconic.argtypes = [wintypes.HWND]
-    user32.IsIconic.restype = wintypes.BOOL
-else:
-    kernel32 = None
-    user32 = None
-
-g_mutex = None
-
-
-def enforce_single_instance():
-    global g_mutex
-    if os.name != "nt" or kernel32 is None:
-        return
-    g_mutex = kernel32.CreateMutexW(None, True, MUTEX_NAME)
-    if ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS
-        hwnd = user32.FindWindowW(None, WINDOW_TITLE)
-        if hwnd:
-            if user32.IsIconic(hwnd):
-                user32.ShowWindow(hwnd, 9)
-            user32.SetForegroundWindow(hwnd)
-        sys.exit(0)
-
-
-# ------------------------------------------------------------------------------
-# 2. Qt Adaptive Import (PySide6 / PyQt6 / PyQt5)
-# ------------------------------------------------------------------------------
-try:
-    from PySide6 import QtCore, QtGui, QtWidgets
-    from PySide6.QtCore import Qt, QTimer, Signal, QSize, QRectF, QRect, QPointF
-    from PySide6.QtWidgets import (
-        QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-        QPushButton, QListWidget, QListWidgetItem, QGraphicsDropShadowEffect,
-        QLineEdit, QAbstractItemView, QSlider, QFrame, QSpinBox, QFileDialog
-    )
-    from PySide6.QtGui import (
-        QIcon, QFont, QColor, QPixmap, QPainter, QBrush, QPen
-    )
-except ImportError:
-    try:
-        from PyQt6 import QtCore, QtGui, QtWidgets
-        from PyQt6.QtCore import Qt, QTimer, pyqtSignal as Signal, QSize, QRectF, QRect, QPointF
-        from PyQt6.QtWidgets import (
-            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-            QPushButton, QListWidget, QListWidgetItem, QGraphicsDropShadowEffect,
-            QLineEdit, QAbstractItemView, QSlider, QFrame, QSpinBox, QFileDialog
-        )
-        from PyQt6.QtGui import (
-            QIcon, QFont, QColor, QPixmap, QPainter, QBrush, QPen
-        )
-    except ImportError:
-        from PyQt5 import QtCore, QtGui, QtWidgets
-        from PyQt5.QtCore import Qt, QTimer, pyqtSignal as Signal, QSize, QRectF, QRect, QPointF
-        from PyQt5.QtWidgets import (
-            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-            QPushButton, QListWidget, QListWidgetItem, QGraphicsDropShadowEffect,
-            QLineEdit, QAbstractItemView, QSlider, QFrame, QSpinBox, QFileDialog
-        )
-        from PyQt5.QtGui import (
-            QIcon, QFont, QColor, QPixmap, QPainter, QBrush, QPen
-        )
-
-if hasattr(Qt, "WindowType"):
-    FLAG_FRAMELESS = Qt.WindowType.FramelessWindowHint
-    WA_TRANSLUCENT = Qt.WidgetAttribute.WA_TranslucentBackground
-    WA_STYLED_BG = Qt.WidgetAttribute.WA_StyledBackground
-    KEY_ESC = Qt.Key.Key_Escape
-    KEY_SPACE = Qt.Key.Key_Space
-    KEY_UP = Qt.Key.Key_Up
-    KEY_DOWN = Qt.Key.Key_Down
-    KEY_LEFT = Qt.Key.Key_Left
-    KEY_RIGHT = Qt.Key.Key_Right
-    KEY_PLUS = Qt.Key.Key_Plus
-    KEY_EQUAL = Qt.Key.Key_Equal
-    KEY_MINUS = Qt.Key.Key_Minus
-    KEY_Z = Qt.Key.Key_Z
-    KEY_Y = Qt.Key.Key_Y
-    KEY_S = Qt.Key.Key_S
-    KEY_A = Qt.Key.Key_A
-    MOD_CTRL = Qt.KeyboardModifier.ControlModifier
-    MOD_SHIFT = Qt.KeyboardModifier.ShiftModifier
-    MOUSE_LEFT = Qt.MouseButton.LeftButton
-    MOUSE_MID = Qt.MouseButton.MiddleButton
-    SCROLL_PER_PIXEL = QAbstractItemView.ScrollMode.ScrollPerPixel
-    SCROLL_OFF = Qt.ScrollBarPolicy.ScrollBarAlwaysOff
-    ALIGN_CENTER = Qt.AlignmentFlag.AlignCenter
-    ALIGN_RIGHT = Qt.AlignmentFlag.AlignRight
-    ALIGN_VCENTER = Qt.AlignmentFlag.AlignVCenter
-    ORIENT_H = Qt.Orientation.Horizontal
-    PEN_DASH = Qt.PenStyle.DashLine
-    PEN_DOT = Qt.PenStyle.DotLine
-    PEN_SOLID = Qt.PenStyle.SolidLine
-    NO_BRUSH = Qt.BrushStyle.NoBrush
-    ANTIALIAS = QPainter.RenderHint.Antialiasing
-    SMOOTH_PIXMAP = QPainter.RenderHint.SmoothPixmapTransform
-    TRANSFORM_SMOOTH = Qt.TransformationMode.SmoothTransformation
-    ASPECT_KEEP = Qt.AspectRatioMode.KeepAspectRatio
-    ASPECT_IGNORE = Qt.AspectRatioMode.IgnoreAspectRatio
-    CURSOR_POINTER = Qt.CursorShape.PointingHandCursor
-    CURSOR_SIZEALL = Qt.CursorShape.SizeAllCursor
-    CURSOR_OPENHAND = Qt.CursorShape.OpenHandCursor
-    CURSOR_CLOSEDHAND = Qt.CursorShape.ClosedHandCursor
-    CURSOR_HOR = Qt.CursorShape.SizeHorCursor
-    CURSOR_VER = Qt.CursorShape.SizeVerCursor
-    CURSOR_FDIAG = Qt.CursorShape.SizeFDiagCursor
-    CURSOR_BDIAG = Qt.CursorShape.SizeBDiagCursor
-else:
-    FLAG_FRAMELESS = Qt.FramelessWindowHint
-    WA_TRANSLUCENT = Qt.WA_TranslucentBackground
-    WA_STYLED_BG = Qt.WA_StyledBackground
-    KEY_ESC = Qt.Key_Escape
-    KEY_SPACE = Qt.Key_Space
-    KEY_UP = Qt.Key_Up
-    KEY_DOWN = Qt.Key_Down
-    KEY_LEFT = Qt.Key_Left
-    KEY_RIGHT = Qt.Key_Right
-    KEY_PLUS = Qt.Key_Plus
-    KEY_EQUAL = Qt.Key_Equal
-    KEY_MINUS = Qt.Key_Minus
-    KEY_Z = Qt.Key_Z
-    KEY_Y = Qt.Key_Y
-    KEY_S = Qt.Key_S
-    KEY_A = Qt.Key_A
-    MOD_CTRL = Qt.ControlModifier
-    MOD_SHIFT = Qt.ShiftModifier
-    MOUSE_LEFT = Qt.LeftButton
-    MOUSE_MID = Qt.MiddleButton
-    SCROLL_PER_PIXEL = QAbstractItemView.ScrollPerPixel
-    SCROLL_OFF = Qt.ScrollBarAlwaysOff
-    ALIGN_CENTER = Qt.AlignCenter
-    ALIGN_RIGHT = Qt.AlignRight
-    ALIGN_VCENTER = Qt.AlignVCenter
-    ORIENT_H = Qt.Horizontal
-    PEN_DASH = Qt.DashLine
-    PEN_DOT = Qt.DotLine
-    PEN_SOLID = Qt.SolidLine
-    NO_BRUSH = Qt.NoBrush
-    ANTIALIAS = QPainter.Antialiasing
-    SMOOTH_PIXMAP = QPainter.SmoothPixmapTransform
-    TRANSFORM_SMOOTH = Qt.SmoothTransformation
-    ASPECT_KEEP = Qt.KeepAspectRatio
-    ASPECT_IGNORE = Qt.IgnoreAspectRatio
-    CURSOR_POINTER = Qt.CursorShape.PointingHandCursor
-    CURSOR_SIZEALL = Qt.SizeAllCursor
-    CURSOR_OPENHAND = Qt.OpenHandCursor
-    CURSOR_CLOSEDHAND = Qt.ClosedHandCursor
-    CURSOR_HOR = Qt.SizeHorCursor
-    CURSOR_VER = Qt.SizeVerCursor
-    CURSOR_FDIAG = Qt.SizeFDiagCursor
-    CURSOR_BDIAG = Qt.SizeBDiagCursor
-
-
-def make_ui_font(pt_size: float, bold: bool = False) -> QFont:
-    f = QFont()
-    f.setFamilies(["Consolas", "Microsoft YaHei UI"])
-    f.setPointSizeF(pt_size)
-    if bold:
-        f.setBold(True)
-    return f
-
-
-def clamp_transparency(val: int) -> int:
-    try:
-        v = int(val)
-    except Exception:
-        v = DEFAULT_TRANSPARENCY
-    return max(0, min(95, v))
-
-
-def load_ui_config() -> dict:
-    defaults = {
-        "transparency": DEFAULT_TRANSPARENCY,
-        "lock_aspect": True,
-        "auto_save": True,
-        "auto_reload_ahk": True,
-        "show_polar_grid": True,
-        "snap_guides": True,
-    }
-    if CONFIG_FILE.exists():
-        try:
-            data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                defaults.update(data)
-        except Exception:
-            pass
-    defaults["transparency"] = clamp_transparency(defaults.get("transparency", DEFAULT_TRANSPARENCY))
-    return defaults
-
-
-def save_ui_config(cfg: dict):
-    try:
-        CONFIG_FILE.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
-    except Exception:
-        pass
-
-
-# ------------------------------------------------------------------------------
-# 3. Companion Notification Service (127.0.0.1:15057 - Non-Blocking Toasts)
-# ------------------------------------------------------------------------------
-def send_toast_notification(text: str, duration: int = 1600, tip_type: str = "info"):
-    def _worker():
-        payload = json.dumps({
-            "text": text,
-            "duration": duration,
-            "type": tip_type
-        }, ensure_ascii=False).encode("utf-8")
-        url = f"http://127.0.0.1:{NOTIFICATION_PORT}/toast"
-        req = urllib.request.Request(
-            url, data=payload,
-            headers={"Content-Type": "application/json; charset=utf-8"},
-            method="POST"
-        )
-        try:
-            with urllib.request.urlopen(req, timeout=0.35):
-                pass
-        except Exception:
-            pass
-
-    threading.Thread(target=_worker, daemon=True).start()
-
-
-# ------------------------------------------------------------------------------
-# 4. Modular AHK Codebase Sync Engine (SiteConfigs + Settings + RadialCluster)
-# ------------------------------------------------------------------------------
-class CodebaseSyncEngine:
-    def __init__(self, project_root: Path = None):
-        self.project_root = self.detect_project_root(project_root)
-        self.update_paths(self.project_root)
-        self._reload_lock = threading.Lock()
-        self._is_reloading = False
-
-    @staticmethod
-    def detect_project_root(hint: Path = None) -> Path:
-        candidates = []
-        if hint:
-            candidates.append(Path(hint))
-        candidates.extend([
-            SCRIPT_DIR,
-            SCRIPT_DIR.parent,
-            SCRIPT_DIR.parent.parent,
-            Path(r"C:\Users\raymond\Desktop\Hotkey-R"),
-            Path.cwd(),
-        ])
-        for c in candidates:
-            try:
-                c_res = c.resolve()
-                if (c_res / "Hotkey-R.ahk").is_file() or (c_res / "Z-Config").is_dir():
-                    return c_res
-            except Exception:
-                continue
-        return Path(r"C:\Users\raymond\Desktop\Hotkey-R")
-
-    def update_paths(self, root: Path):
-        self.project_root = Path(root).resolve()
-        self.path_main_ahk = self.project_root / "Hotkey-R.ahk"
-        self.path_settings = self.project_root / "Z-Config" / "Settings.ahk"
-        self.path_site_configs = self.project_root / "Z-Config" / "SiteConfigs.ahk"
-        self.path_cluster = self.project_root / "Z-Lib" / "RadialCluster.ahk"
-        self.photo_dir = self.project_root / "Z-Resources" / "photo"
-
-    def resolve_icon_map(self) -> dict:
-        """
-        Parse Z-Config/SiteConfigs.ahk to map ICON_* variable names to actual PNG files.
-        Eliminates missing icons and broken aspect ratios.
-        """
-        var_to_candidates = {}
-        if self.path_site_configs.is_file():
-            try:
-                text = self.path_site_configs.read_text(encoding="utf-8")
-                for m in re.finditer(r'(?:global\s+)?(ICON_\w+)\s*:=\s*(.+)', text):
-                    var_name = m.group(1)
-                    rhs = m.group(2)
-                    pngs = re.findall(r'([^\\/"\']+\.png)', rhs, flags=re.IGNORECASE)
-                    if pngs:
-                        var_to_candidates.setdefault(var_name, []).extend(pngs)
-            except Exception:
-                pass
-
-        search_dirs = [
-            self.photo_dir,
-            self.project_root / "photo",
-            self.project_root / "translator-en" / "photo",
-            self.project_root / "translator-en",
-            self.project_root,
-        ]
-
-        resolved = {}
-        for var_name, filenames in var_to_candidates.items():
-            found_path = ""
-            for fn in filenames:
-                for d in search_dirs:
-                    if not d.is_dir():
-                        continue
-                    cand = d / fn
-                    if cand.is_file():
-                        found_path = str(cand)
-                        break
-                    alt_fn = fn.replace("_", "-") if "_" in fn else fn.replace("-", "_")
-                    alt_cand = d / alt_fn
-                    if alt_cand.is_file():
-                        found_path = str(alt_cand)
-                        break
-                if found_path:
-                    break
-            resolved[var_name] = found_path
-        return resolved
-
-    def find_fallback_icon(self, item_id: str) -> str:
-        search_dirs = [self.photo_dir, self.project_root / "photo", self.project_root]
-        names = [f"{item_id}.png", f"{item_id.replace('_', '-')}.png", f"{item_id.replace('-', '_')}.png"]
-        for d in search_dirs:
-            if not d.is_dir():
-                continue
-            for fn in names:
-                p = d / fn
-                if p.is_file():
-                    return str(p)
-        return ""
-
-    @staticmethod
-    def parse_args_respecting_quotes(s: str) -> list:
-        args = []
-        cur = []
-        in_quote = False
-        quote_char = ""
-        for ch in s:
-            if not in_quote:
-                if ch in ('"', "'"):
-                    in_quote = True
-                    quote_char = ch
-                    cur.append(ch)
-                elif ch == ",":
-                    args.append("".join(cur).strip())
-                    cur = []
-                else:
-                    cur.append(ch)
-            else:
-                cur.append(ch)
-                if ch == quote_char:
-                    in_quote = False
-        if cur:
-            args.append("".join(cur).strip())
-        return args
-
-    def load_all_items(self) -> list:
-        """
-        Dynamically loads all items registered in RadialCluster.ahk, paired with
-        exact coordinates from Settings.ahk and real PNG assets from SiteConfigs.ahk.
-        """
-        if not self.path_settings.is_file() or not self.path_cluster.is_file():
-            return []
-
-        settings_text = self.path_settings.read_text(encoding="utf-8")
-        cluster_lines = self.path_cluster.read_text(encoding="utf-8").splitlines()
-        icon_map = self.resolve_icon_map()
-
-        offset_vars = {}
-        for m in re.finditer(r'global\s+(CFG_\w+Offset[XY])\s*:=\s*(-?\d+)', settings_text):
-            offset_vars[m.group(1)] = int(m.group(2))
-
-        size_vars = {}
-        for m in re.finditer(r'global\s+(CFG_\w+Size)\s*:=\s*"([^"]*)"', settings_text):
-            size_vars[m.group(1)] = m.group(2)
-
-        items = []
-        for line in cluster_lines:
-            stripped = line.strip()
-            if stripped.startswith(";"):
-                continue
-            m = re.search(r'(?:this\.)?AddItem\s*\(\s*(?=["\'])', line)
-            if not m or re.search(r'\bstatic\s+AddItem', line):
-                continue
-            start_idx = m.end()
-            end_idx = line.rfind(")")
-            if end_idx == -1:
-                continue
-            args = self.parse_args_respecting_quotes(line[start_idx:end_idx])
-            if len(args) < 6:
-                continue
-
-            item_id = args[0].strip("'\"")
-            raw_title = args[1].strip("'\"")
-            icon_var = args[2].strip()
-            offx_var = args[3].strip()
-            offy_var = args[4].strip()
-            action = args[5].strip("'\"")
-            r_action = args[6].strip("'\"") if len(args) > 6 else ""
-            size_opt = args[7].strip("'\"") if len(args) > 7 else "h44 w-1"
-            fallback_text = args[8].strip("'\"") if len(args) > 8 else item_id
-            is_special = (args[9].strip().lower() == "true") if len(args) > 9 else False
-
-            if size_opt in size_vars:
-                size_opt = size_vars[size_opt]
-
-            x_val = offset_vars.get(offx_var, 0)
-            y_val = offset_vars.get(offy_var, 0)
-
-            img_path = icon_map.get(icon_var, "") or self.find_fallback_icon(item_id)
-            pixmap = QPixmap()
-            orig_w, orig_h = 44, 44
-            if img_path and os.path.isfile(img_path):
-                pm = QPixmap(img_path)
-                if not pm.isNull():
-                    pixmap = pm
-                    orig_w, orig_h = pm.width(), pm.height()
-
-            aspect_ratio = orig_w / max(1, orig_h)
-            w, h = self.compute_dimensions_from_size_opt(size_opt, aspect_ratio)
-            size_var = offx_var.replace("OffsetX", "Size") if offx_var.endswith("OffsetX") else ""
-
-            items.append({
-                "index": len(items) + 1,
-                "id": item_id,
-                "title": FRIENDLY_LABELS.get(item_id, raw_title or item_id),
-                "raw_title": raw_title,
-                "icon_var": icon_var,
-                "img_path": img_path,
-                "pixmap": pixmap,
-                "offx_var": offx_var,
-                "offy_var": offy_var,
-                "size_var": size_var,
-                "x": x_val,
-                "y": y_val,
-                "w": w,
-                "h": h,
-                "aspect_ratio": aspect_ratio,
-                "size_opt": size_opt,
-                "fallback_text": fallback_text,
-                "is_special_align": is_special,
-                "action": action,
-                "r_action": r_action,
-            })
-
-        return items
-
-    @staticmethod
-    def compute_dimensions_from_size_opt(size_opt: str, aspect_ratio: float) -> tuple:
-        mh_w1 = re.search(r'h(\d+)\s+w-1', size_opt)
-        mw_h1 = re.search(r'w(\d+)\s+h-1', size_opt)
-        mwh = re.search(r'w(\d+)\s+h(\d+)', size_opt)
-        mhw = re.search(r'h(\d+)\s+w(\d+)', size_opt)
-
-        if mh_w1:
-            h_val = max(16, int(mh_w1.group(1)))
-            w_val = max(16, int(round(h_val * aspect_ratio)))
-            return w_val, h_val
-        elif mw_h1:
-            w_val = max(16, int(mw_h1.group(1)))
-            h_val = max(16, int(round(w_val / max(0.1, aspect_ratio))))
-            return w_val, h_val
-        elif mwh:
-            return max(16, int(mwh.group(1))), max(16, int(mwh.group(2)))
-        elif mhw:
-            return max(16, int(mhw.group(2))), max(16, int(mhw.group(1)))
-        return 44, 44
-
-    @staticmethod
-    def update_item_size_in_line(line: str, new_size_opt: str) -> str:
-        m = re.search(r'(?:this\.)?AddItem\s*\(', line)
-        if not m:
-            return line
-        start_idx = m.end()
-        end_idx = line.rfind(")")
-        if end_idx == -1:
-            return line
-        inside = line[start_idx:end_idx]
-
-        args_spans = []
-        cur_start = 0
-        in_quote = False
-        quote_char = ""
-        for i, ch in enumerate(inside):
-            if not in_quote:
-                if ch in ('"', "'"):
-                    in_quote = True
-                    quote_char = ch
-                elif ch == ",":
-                    args_spans.append((cur_start, i))
-                    cur_start = i + 1
-            else:
-                if ch == quote_char:
-                    in_quote = False
-        args_spans.append((cur_start, len(inside)))
-
-        if len(args_spans) > 7:
-            s_pos, e_pos = args_spans[7]
-            arg_str = inside[s_pos:e_pos]
-            lead_ws = re.match(r'^\s*', arg_str).group(0)
-            trail_ws = re.search(r'\s*$', arg_str).group(0)
-            new_arg_str = f'{lead_ws}"{new_size_opt}"{trail_ws}'
-            new_inside = inside[:s_pos] + new_arg_str + inside[e_pos:]
-            return line[:start_idx] + new_inside + line[end_idx:]
-        return line
-
-    def save_items(self, items: list, lock_aspect: bool = True) -> tuple:
-        """
-        Safely writes updated coordinates to Settings.ahk and sizes to RadialCluster.ahk.
-        Returns (success: bool, error_msg: str).
-        """
-        if not self.path_settings.is_file() or not self.path_cluster.is_file():
-            return False, "Missing Settings.ahk or RadialCluster.ahk"
-
-        try:
-            settings_text = self.path_settings.read_text(encoding="utf-8")
-            items_by_id = {}
-
-            for it in items:
-                items_by_id[it["id"]] = it
-                offx_var = it["offx_var"]
-                offy_var = it["offy_var"]
-                size_var = it.get("size_var", "")
-
-                if lock_aspect:
-                    orig_opt = it.get("size_opt", "h44 w-1")
-                    if "h-1" in orig_opt:
-                        new_opt = f"w{it['w']} h-1"
-                    else:
-                        new_opt = f"h{it['h']} w-1"
-                else:
-                    new_opt = f"w{it['w']} h{it['h']}"
-                it["size_opt"] = new_opt
-
-                pat_x = rf'(global\s+{re.escape(offx_var)}\s*:=\s*)-?\d+'
-                pat_y = rf'(global\s+{re.escape(offy_var)}\s*:=\s*)-?\d+'
-
-                has_x = bool(re.search(pat_x, settings_text))
-                has_y = bool(re.search(pat_y, settings_text))
-
-                if has_x:
-                    settings_text = re.sub(pat_x, rf'\g<1>{int(it["x"])}', settings_text)
-                if has_y:
-                    settings_text = re.sub(pat_y, rf'\g<1>{int(it["y"])}', settings_text)
-
-                if size_var:
-                    pat_sz = rf'(global\s+{re.escape(size_var)}\s*:=\s*)"[^"]*"'
-                    if re.search(pat_sz, settings_text):
-                        settings_text = re.sub(pat_sz, rf'\g<1>"{new_opt}"', settings_text)
-
-                # Only append missing globals for genuine CFG_*Offset variables (never for parsed junk)
-                valid_vars = all(re.fullmatch(r'CFG_\w+Offset[XY]', v or "") for v in (offx_var, offy_var))
-                if (not has_x or not has_y) and valid_vars:
-                    safe_x_var = re.sub(r'[^a-zA-Z0-9_]', '_', offx_var)
-                    safe_y_var = re.sub(r'[^a-zA-Z0-9_]', '_', offy_var)
-                    safe_sz_var = re.sub(r'[^a-zA-Z0-9_]', '_', size_var or f"CFG_{it['id']}Size")
-                    snippet = (
-                        f"\nglobal {safe_x_var} := {int(it['x'])}\n"
-                        f"global {safe_y_var} := {int(it['y'])}\n"
-                        f"global {safe_sz_var} := \"{new_opt}\"\n"
-                    )
-                    settings_text += snippet
-
-            self.path_settings.write_text(settings_text, encoding="utf-8")
-
-            cluster_lines = self.path_cluster.read_text(encoding="utf-8").splitlines(keepends=True)
-            new_cluster_lines = []
-            for line in cluster_lines:
-                m_id = re.search(r'(?:this\.)?AddItem\s*\(\s*"([^"]+)"', line)
-                if m_id and m_id.group(1) in items_by_id:
-                    it = items_by_id[m_id.group(1)]
-                    line = self.update_item_size_in_line(line, it["size_opt"])
-                new_cluster_lines.append(line)
-
-            self.path_cluster.write_text("".join(new_cluster_lines), encoding="utf-8")
-            return True, ""
-        except Exception as e:
-            return False, str(e)
-
-    @staticmethod
-    def resolve_ahk_exe() -> str:
-        candidates = [
-            r"C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe",
-            r"C:\Program Files\AutoHotkey\v2\AutoHotkey32.exe",
-            os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "AutoHotkey", "v2", "AutoHotkey64.exe"),
-            os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "AutoHotkey", "v2", "AutoHotkey64.exe"),
-        ]
-        for c in candidates:
-            if c and os.path.isfile(c):
-                return c
-        return "AutoHotkey64.exe"
-
-    def trigger_safe_ahk_reload(self, on_done=None):
-        """
-        Validates syntax first (/validate /ErrorStdOut) with CREATE_NO_WINDOW,
-        then performs a single coalesced /restart without shell=True to prevent AHK popup storms.
-        """
-        if not self.path_main_ahk.is_file():
-            return
-
-        def _worker():
-            with self._reload_lock:
-                if self._is_reloading:
-                    return
-                self._is_reloading = True
-            try:
-                ahk_exe = self.resolve_ahk_exe()
-                creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
-
-                val_proc = subprocess.run(
-                    [ahk_exe, "/validate", "/ErrorStdOut", str(self.path_main_ahk)],
-                    cwd=str(self.project_root),
-                    capture_output=True,
-                    text=True,
-                    encoding="utf-8",
-                    errors="ignore",
-                    creationflags=creation_flags,
-                    timeout=5
-                )
-                if val_proc.returncode != 0:
-                    err_msg = (val_proc.stderr or "Syntax validation failed").strip()[:120]
-                    send_toast_notification(f"AHK Reload Aborted: {err_msg}", 3000, "error")
-                    if on_done:
-                        on_done(False, err_msg)
-                    return
-
-                flag_path = Path(os.environ.get("TEMP", "")) / "ahk_reload_success.flag"
-                try:
-                    flag_path.write_text("1", encoding="utf-8")
-                except Exception:
-                    pass
-
-                subprocess.Popen(
-                    [ahk_exe, "/restart", str(self.path_main_ahk)],
-                    cwd=str(self.project_root),
-                    creationflags=creation_flags
-                )
-                if on_done:
-                    on_done(True, "AHK Reloaded")
-            except Exception as e:
-                if on_done:
-                    on_done(False, str(e))
-            finally:
-                time.sleep(0.35)
-                with self._reload_lock:
-                    self._is_reloading = False
-
-        threading.Thread(target=_worker, daemon=True).start()
-
-
-
-# ------------------------------------------------------------------------------
-# 5. Qt helpers
-# ------------------------------------------------------------------------------
-HIDE_Y_THRESHOLD = 230   # RadialCluster.ahk: items with offY >= 230 are hidden
-
-
-def evt_pos(e) -> QPointF:
-    if hasattr(e, "position"):
-        return QPointF(e.position())
-    return QPointF(e.pos())
-
-
-def evt_mods(e):
-    return e.modifiers()
-
-
-def has_mod(mods, flag) -> bool:
-    try:
-        return bool(mods & flag)
-    except TypeError:
-        return bool(int(mods) & int(flag))
-
-
-def item_top_left(it: dict) -> tuple:
-    """Mirror RadialCluster.ahk anchor logic (offset = icon top-left relative to cursor)."""
-    x, y = it["x"], it["y"]
-    if it.get("is_special_align"):
-        x -= it["w"]
-        y -= it["h"] // 2
-    return x, y
-
-
-def set_item_top_left(it: dict, tlx: int, tly: int):
-    if it.get("is_special_align"):
-        tlx += it["w"]
-        tly += it["h"] // 2
-    it["x"], it["y"] = int(round(tlx)), int(round(tly))
-
-
-# ------------------------------------------------------------------------------
-# 6. Layout canvas
-# ------------------------------------------------------------------------------
-class LayoutCanvas(QWidget):
-    selectionChanged = Signal(object)      # emits item id (str) or None
-    itemsEdited = Signal()                 # emitted after a finished drag / resize
-    itemsEditing = Signal()                # emitted continuously while dragging
-
-    HANDLE = 8
-
-    def __init__(self, parent=None):
-        super().__init__(parent)
-        self.items = []
-        self.selected_id = None
-        self.zoom = 1.6
-        self.pan = QPointF(0, 0)
-        self.dark = False
-        self.show_grid = True
-        self.snap = True
-        self.lock_aspect = True
-        self._drag_mode = None             # "move" / "resize" / "pan"
-        self._drag_start = QPointF()
-        self._drag_orig = None
-        self._moved = False
-        self.setMouseTracking(True)
-        self.setFocusPolicy(Qt.FocusPolicy.StrongFocus if hasattr(Qt, "FocusPolicy") else Qt.StrongFocus)
-        self.setMinimumSize(600, 500)
-
-    # --- coordinate transforms ------------------------------------------------
-    def origin_px(self) -> QPointF:
-        return QPointF(self.width() / 2 + self.pan.x(), self.height() / 2 + self.pan.y())
-
-    def to_screen(self, x, y) -> QPointF:
-        o = self.origin_px()
-        return QPointF(o.x() + x * self.zoom, o.y() + y * self.zoom)
-
-    def to_layout(self, p: QPointF) -> QPointF:
-        o = self.origin_px()
-        return QPointF((p.x() - o.x()) / self.zoom, (p.y() - o.y()) / self.zoom)
-
-    def item_rect(self, it) -> QRectF:
-        tlx, tly = item_top_left(it)
-        tl = self.to_screen(tlx, tly)
-        return QRectF(tl.x(), tl.y(), it["w"] * self.zoom, it["h"] * self.zoom)
-
-    def selected(self):
-        for it in self.items:
-            if it["id"] == self.selected_id:
-                return it
-        return None
-
-    def set_items(self, items):
-        self.items = items
-        if not self.selected():
-            self.selected_id = None
-        self.update()
-
-    def select(self, item_id):
-        self.selected_id = item_id
-        self.update()
-
-    def hit_test(self, p: QPointF):
-        sel = self.selected()
-        if sel:
-            r = self.item_rect(sel)
-            h = QRectF(r.right() - self.HANDLE, r.bottom() - self.HANDLE, self.HANDLE * 2, self.HANDLE * 2)
-            if h.contains(p):
-                return sel, "resize"
-        for it in reversed(self.items):
-            if self.item_rect(it).contains(p):
-                return it, "move"
-        return None, None
-
-    # --- painting -------------------------------------------------------------
-    def paintEvent(self, _):
-        p = QPainter(self)
-        p.setRenderHint(ANTIALIAS)
-        p.setRenderHint(SMOOTH_PIXMAP)
-        bg = QColor("#1F1F23") if self.dark else QColor("#FFFFFF")
-        fg = QColor("#E4E4E7") if self.dark else QColor(PALETTE_BLACK)
-        grid = QColor(255, 255, 255, 28) if self.dark else QColor(0, 0, 0, 22)
-        p.fillRect(self.rect(), bg)
-        o = self.origin_px()
-
-        # Grid (10px layout units) + polar rings
-        if self.show_grid:
-            p.setPen(QPen(grid, 1))
-            step = 10 * self.zoom
-            if step >= 6:
-                x = o.x() % step
-                while x < self.width():
-                    p.drawLine(QPointF(x, 0), QPointF(x, self.height()))
-                    x += step
-                y = o.y() % step
-                while y < self.height():
-                    p.drawLine(QPointF(0, y), QPointF(self.width(), y))
-                    y += step
-            p.setPen(QPen(QColor(PALETTE_ORANGE_LIGHT), 1, PEN_DOT))
-            p.setBrush(QBrush(NO_BRUSH))
-            for r in (50, 100, 150, 200):
-                p.drawEllipse(o, r * self.zoom, r * self.zoom)
-
-        # Deadzone, axes, hidden line
-        p.setPen(QPen(QColor(PALETTE_ROSE_LIGHT), 1, PEN_DASH))
-        p.drawEllipse(o, AHK_DEADZONE_R * self.zoom, AHK_DEADZONE_R * self.zoom)
-        p.setPen(QPen(QColor(PALETTE_ROSE), 1))
-        p.drawLine(QPointF(o.x() - 12, o.y()), QPointF(o.x() + 12, o.y()))
-        p.drawLine(QPointF(o.x(), o.y() - 12), QPointF(o.x(), o.y() + 12))
-        hy = self.to_screen(0, HIDE_Y_THRESHOLD).y()
-        p.setPen(QPen(QColor(PALETTE_BLACK_SUB), 1, PEN_DASH))
-        p.drawLine(QPointF(0, hy), QPointF(self.width(), hy))
-        p.setFont(make_ui_font(8))
-        p.drawText(QPointF(6, hy - 4), f"y >= {HIDE_Y_THRESHOLD}: 隐藏区 (不显示在圆盘中)")
-
-        # Items
-        p.setFont(make_ui_font(8, True))
-        for it in self.items:
-            r = self.item_rect(it)
-            hidden = it["y"] >= HIDE_Y_THRESHOLD
-            p.setOpacity(0.35 if hidden else 1.0)
-            pm = it.get("pixmap")
-            if pm is not None and not pm.isNull():
-                p.drawPixmap(r.toRect(), pm)
-            else:
-                p.setPen(QPen(fg, 1))
-                p.setBrush(QBrush(QColor(PALETTE_ORANGE_LIGHT)))
-                p.drawRoundedRect(r, 6, 6)
-                p.drawText(r, int(ALIGN_CENTER), it.get("fallback_text") or it["id"])
-            p.setOpacity(1.0)
-            if it["id"] == self.selected_id:
-                p.setPen(QPen(QColor(PALETTE_ROSE), 2))
-                p.setBrush(QBrush(NO_BRUSH))
-                p.drawRect(r.adjusted(-2, -2, 2, 2))
-                p.setBrush(QBrush(QColor(PALETTE_ROSE)))
-                p.drawRect(QRectF(r.right() - 4, r.bottom() - 4, 8, 8))
-                p.setPen(QPen(fg, 1))
-                p.drawText(QPointF(r.left(), r.top() - 6),
-                           f"{it['title']}  ({it['x']}, {it['y']})  {it['w']}x{it['h']}")
-        p.end()
-
-    # --- mouse ----------------------------------------------------------------
-    def mousePressEvent(self, e):
-        self.setFocus()
-        pos = evt_pos(e)
-        if e.button() == MOUSE_MID:
-            self._drag_mode = "pan"
-            self._drag_start = pos
-            self._drag_orig = QPointF(self.pan)
-            self.setCursor(CURSOR_CLOSEDHAND)
-            return
-        if e.button() != MOUSE_LEFT:
-            return
-        it, mode = self.hit_test(pos)
-        self.selected_id = it["id"] if it else None
-        self.selectionChanged.emit(self.selected_id)
-        if it:
-            self._drag_mode = mode
-            self._drag_start = pos
-            self._drag_orig = dict(x=it["x"], y=it["y"], w=it["w"], h=it["h"], tl=item_top_left(it))
-            self._moved = False
-        self.update()
-
-    def mouseMoveEvent(self, e):
-        pos = evt_pos(e)
-        if self._drag_mode == "pan":
-            d = pos - self._drag_start
-            self.pan = QPointF(self._drag_orig.x() + d.x(), self._drag_orig.y() + d.y())
-            self.update()
-            return
-        it = self.selected()
-        if self._drag_mode and it:
-            dx = (pos.x() - self._drag_start.x()) / self.zoom
-            dy = (pos.y() - self._drag_start.y()) / self.zoom
-            grid = 5 if (self.snap and not has_mod(evt_mods(e), MOD_SHIFT)) else 1
-            if self._drag_mode == "move":
-                tlx = round((self._drag_orig["tl"][0] + dx) / grid) * grid
-                tly = round((self._drag_orig["tl"][1] + dy) / grid) * grid
-                set_item_top_left(it, tlx, tly)
-            else:
-                tl = self._drag_orig["tl"]
-                if self.lock_aspect:
-                    nh = max(16, int(round(self._drag_orig["h"] + dy)))
-                    nw = max(16, int(round(nh * it["aspect_ratio"])))
-                else:
-                    nw = max(16, int(round(self._drag_orig["w"] + dx)))
-                    nh = max(16, int(round(self._drag_orig["h"] + dy)))
-                it["w"], it["h"] = nw, nh
-                set_item_top_left(it, tl[0], tl[1])
-            self._moved = True
-            self.itemsEditing.emit()
-            self.update()
-            return
-        _, mode = self.hit_test(pos)
-        self.setCursor(CURSOR_FDIAG if mode == "resize" else CURSOR_SIZEALL if mode == "move" else Qt.CursorShape.ArrowCursor if hasattr(Qt, "CursorShape") else Qt.ArrowCursor)
-
-    def mouseReleaseEvent(self, e):
-        was = self._drag_mode
-        self._drag_mode = None
-        self.unsetCursor()
-        if was in ("move", "resize") and self._moved:
-            self.itemsEdited.emit()
-
-    def wheelEvent(self, e):
-        delta = e.angleDelta().y()
-        if delta == 0:
-            return
-        factor = 1.12 if delta > 0 else 1 / 1.12
-        new_zoom = max(0.5, min(5.0, self.zoom * factor))
-        # keep the layout point under the cursor fixed
-        pos = evt_pos(e)
-        before = self.to_layout(pos)
-        self.zoom = new_zoom
-        after = self.to_screen(before.x(), before.y())
-        self.pan = QPointF(self.pan.x() + pos.x() - after.x(), self.pan.y() + pos.y() - after.y())
-        self.update()
-
-
-# ------------------------------------------------------------------------------
-# 7. Main window
-# ------------------------------------------------------------------------------
-class LayoutDesigner(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.cfg = load_ui_config()
-        self.engine = CodebaseSyncEngine()
-        self.items = []
-        self.undo_stack = []
-        self.redo_stack = []
-        self.dirty = False
-        self._syncing_ui = False
-
-        self.setWindowTitle(WINDOW_TITLE)
-        self.resize(DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT)
-        icon_path = self.engine.photo_dir / "quick-all.png"
-        if icon_path.is_file():
-            self.setWindowIcon(QIcon(str(icon_path)))
-
-        self.save_timer = QTimer(self)
-        self.save_timer.setSingleShot(True)
-        self.save_timer.timeout.connect(self.save)
-
-        self._build_ui()
-        self.reload_items()
-
-    # --- UI -------------------------------------------------------------------
-    def _build_ui(self):
-        root = QHBoxLayout(self)
-        root.setContentsMargins(10, 10, 10, 10)
-        root.setSpacing(10)
-
-        # Left: search + list
-        left = QVBoxLayout()
-        self.search = QLineEdit()
-        self.search.setPlaceholderText("搜索图标 (id / 名称)...")
-        self.search.textChanged.connect(self.refresh_list)
-        self.list = QListWidget()
-        self.list.setIconSize(QSize(24, 24))
-        self.list.setVerticalScrollMode(SCROLL_PER_PIXEL)
-        self.list.currentItemChanged.connect(self.on_list_selected)
-        self.list.setFixedWidth(260)
-        left.addWidget(self.search)
-        left.addWidget(self.list)
-        root.addLayout(left)
-
-        # Center: canvas
-        self.canvas = LayoutCanvas()
-        self.canvas.lock_aspect = bool(self.cfg.get("lock_aspect", True))
-        self.canvas.show_grid = bool(self.cfg.get("show_polar_grid", True))
-        self.canvas.snap = bool(self.cfg.get("snap_guides", True))
-        self.canvas.dark = self.cfg.get("transparency", 0) > 0
-        self.canvas.selectionChanged.connect(self.on_canvas_selected)
-        self.canvas.itemsEditing.connect(self.sync_editor)
-        self.canvas.itemsEdited.connect(self.on_edit_committed)
-        self._press_snapshot = None
-        orig_press = self.canvas.mousePressEvent
-
-        def press_with_snapshot(e):
-            self._press_snapshot = self.snapshot()
-            orig_press(e)
-        self.canvas.mousePressEvent = press_with_snapshot
-        root.addWidget(self.canvas, 1)
-
-        # Right: editor panel
-        right = QVBoxLayout()
-        right.setSpacing(6)
-        self.lbl_title = QLabel("未选择图标")
-        self.lbl_title.setFont(make_ui_font(11, True))
-        self.lbl_title.setWordWrap(True)
-        self.lbl_info = QLabel("")
-        self.lbl_info.setWordWrap(True)
-        self.lbl_info.setStyleSheet(f"color:{PALETTE_BLACK_SUB};")
-        right.addWidget(self.lbl_title)
-        right.addWidget(self.lbl_info)
-
-        def spin(lo, hi):
-            s = QSpinBox()
-            s.setRange(lo, hi)
-            s.valueChanged.connect(self.on_spin_changed)
-            return s
-        self.sp_x, self.sp_y = spin(-2000, 2000), spin(-2000, 2000)
-        self.sp_w, self.sp_h = spin(16, 400), spin(16, 400)
-        for label, w in (("X 偏移", self.sp_x), ("Y 偏移", self.sp_y), ("宽 W", self.sp_w), ("高 H", self.sp_h)):
-            row = QHBoxLayout()
-            lb = QLabel(label)
-            lb.setFixedWidth(60)
-            row.addWidget(lb)
-            row.addWidget(w)
-            right.addLayout(row)
-
-        self.btn_hide = QPushButton("隐藏 / 显示该图标")
-        self.btn_hide.clicked.connect(self.toggle_hidden)
-        right.addWidget(self.btn_hide)
-
-        line = QFrame()
-        line.setFrameShape(QFrame.Shape.HLine if hasattr(QFrame, "Shape") else QFrame.HLine)
-        right.addWidget(line)
-
-        def toggle(text, key, attr=None):
-            b = QPushButton()
-            b.setCheckable(True)
-            b.setChecked(bool(self.cfg.get(key, True)))
-
-            def upd():
-                b.setText(f"{text}: {'开' if b.isChecked() else '关'}")
-                self.cfg[key] = b.isChecked()
-                if attr:
-                    setattr(self.canvas, attr, b.isChecked())
-                    self.canvas.update()
-                save_ui_config(self.cfg)
-            b.toggled.connect(lambda _: upd())
-            upd()
-            right.addWidget(b)
-            return b
-        toggle("锁定宽高比", "lock_aspect", "lock_aspect")
-        toggle("网格/极坐标", "show_polar_grid", "show_grid")
-        toggle("5px 吸附 (Shift 临时关闭)", "snap_guides", "snap")
-        toggle("自动保存", "auto_save")
-        toggle("保存后重载 AHK", "auto_reload_ahk")
-
-        self.btn_theme = QPushButton("切换深色 / 浅色画布")
-        self.btn_theme.clicked.connect(self.toggle_theme)
-        right.addWidget(self.btn_theme)
-
-        right.addStretch(1)
-        for text, fn in (("撤销 (Ctrl+Z)", self.undo), ("重做 (Ctrl+Y)", self.redo),
-                         ("重新读取 AHK 配置", self.reload_items), ("居中视图", self.reset_view),
-                         ("保存 (Ctrl+S)", self.save)):
-            b = QPushButton(text)
-            b.clicked.connect(fn)
-            right.addWidget(b)
-        self.lbl_status = QLabel("")
-        self.lbl_status.setWordWrap(True)
-        right.addWidget(self.lbl_status)
-        hint = QLabel("拖动=移动 · 拖右下角=缩放 · 方向键=微调 (Shift×10)\n滚轮=缩放画布 · 中键拖动=平移 · Esc=退出")
-        hint.setWordWrap(True)
-        hint.setStyleSheet(f"color:{PALETTE_BLACK_SUB};")
-        right.addWidget(hint)
-
-        panel = QWidget()
-        panel.setLayout(right)
-        panel.setFixedWidth(250)
-        root.addWidget(panel)
-
-    # --- data -----------------------------------------------------------------
-    def reload_items(self):
-        sel = self.canvas.selected_id
-        self.items = self.engine.load_all_items()
-        self.canvas.set_items(self.items)
-        if sel:
-            self.canvas.select(sel)
-        self.undo_stack.clear()
-        self.redo_stack.clear()
-        self.dirty = False
-        self.refresh_list()
-        self.sync_editor()
-        if not self.items:
-            self.status(f"未读取到图标: 请检查 {self.engine.path_cluster}", error=True)
-        else:
-            self.status(f"已加载 {len(self.items)} 个图标")
-
-    def snapshot(self):
-        return [(it["x"], it["y"], it["w"], it["h"]) for it in self.items]
-
-    def restore(self, snap):
-        for it, (x, y, w, h) in zip(self.items, snap):
-            it["x"], it["y"], it["w"], it["h"] = x, y, w, h
-        self.canvas.update()
-        self.sync_editor()
-        self.mark_dirty()
-
-    def push_undo(self, snap):
-        if snap is None or snap == self.snapshot():
-            return
-        self.undo_stack.append(snap)
-        self.undo_stack = self.undo_stack[-200:]
-        self.redo_stack.clear()
-
-    def undo(self):
-        if self.undo_stack:
-            self.redo_stack.append(self.snapshot())
-            self.restore(self.undo_stack.pop())
-
-    def redo(self):
-        if self.redo_stack:
-            self.undo_stack.append(self.snapshot())
-            self.restore(self.redo_stack.pop())
-
-    def mark_dirty(self):
-        self.dirty = True
-        self.status("有未保存的修改" + (" (将自动保存)" if self.cfg.get("auto_save") else ""))
-        if self.cfg.get("auto_save"):
-            self.save_timer.start(1200)
-
-    def save(self):
-        self.save_timer.stop()
-        if not self.items:
-            return
-        ok, err = self.engine.save_items(self.items, self.cfg.get("lock_aspect", True))
-        if not ok:
-            self.status(f"保存失败: {err}", error=True)
-            send_toast_notification(f"图标布局保存失败: {err}", 2500, "error")
-            return
-        self.dirty = False
-        self.status("已保存到 Settings.ahk / RadialCluster.ahk")
-        if self.cfg.get("auto_reload_ahk"):
-            self.engine.trigger_safe_ahk_reload(
-                lambda ok2, msg: send_toast_notification(
-                    "图标布局已保存并重载" if ok2 else f"重载失败: {msg}", 1600, "info" if ok2 else "error"))
-        else:
-            send_toast_notification("图标布局已保存", 1400, "info")
-
-    # --- UI sync --------------------------------------------------------------
-    def status(self, text, error=False):
-        self.lbl_status.setText(text)
-        self.lbl_status.setStyleSheet(f"color:{PALETTE_ROSE if error else PALETTE_ORANGE};")
-
-    def refresh_list(self):
-        kw = self.search.text().strip().lower()
-        self._syncing_ui = True
-        self.list.clear()
-        for it in self.items:
-            if kw and kw not in it["id"].lower() and kw not in it["title"].lower():
-                continue
-            hidden = "  [隐藏]" if it["y"] >= HIDE_Y_THRESHOLD else ""
-            li = QListWidgetItem(f"{it['title']}{hidden}")
-            li.setData(Qt.ItemDataRole.UserRole if hasattr(Qt, "ItemDataRole") else Qt.UserRole, it["id"])
-            pm = it.get("pixmap")
-            if pm is not None and not pm.isNull():
-                li.setIcon(QIcon(pm))
-            self.list.addItem(li)
-            if it["id"] == self.canvas.selected_id:
-                self.list.setCurrentItem(li)
-        self._syncing_ui = False
-
-    def sync_editor(self):
-        it = self.canvas.selected()
-        self._syncing_ui = True
-        for s in (self.sp_x, self.sp_y, self.sp_w, self.sp_h, self.btn_hide):
-            s.setEnabled(it is not None)
-        if it:
-            self.lbl_title.setText(it["title"])
-            self.lbl_info.setText(f"id: {it['id']}\n变量: {it['offx_var']} / {it['offy_var']}\n尺寸: {it['size_opt']}")
-            self.sp_x.setValue(it["x"])
-            self.sp_y.setValue(it["y"])
-            self.sp_w.setValue(it["w"])
-            self.sp_h.setValue(it["h"])
-        else:
-            self.lbl_title.setText("未选择图标")
-            self.lbl_info.setText("")
-        self._syncing_ui = False
-
-    def on_list_selected(self, cur, _prev):
-        if self._syncing_ui or cur is None:
-            return
-        role = Qt.ItemDataRole.UserRole if hasattr(Qt, "ItemDataRole") else Qt.UserRole
-        self.canvas.select(cur.data(role))
-        self.sync_editor()
-
-    def on_canvas_selected(self, _id):
-        self.refresh_list()
-        self.sync_editor()
-
-    def on_edit_committed(self):
-        self.push_undo(self._press_snapshot)
-        self.sync_editor()
-        self.refresh_list()
-        self.mark_dirty()
-
-    def on_spin_changed(self, _v):
-        if self._syncing_ui:
-            return
-        it = self.canvas.selected()
-        if not it:
-            return
-        snap = self.snapshot()
-        sender = self.sender()
-        if sender is self.sp_w and self.canvas.lock_aspect:
-            it["w"] = self.sp_w.value()
-            it["h"] = max(16, int(round(it["w"] / max(0.1, it["aspect_ratio"]))))
-        elif sender is self.sp_h and self.canvas.lock_aspect:
-            it["h"] = self.sp_h.value()
-            it["w"] = max(16, int(round(it["h"] * it["aspect_ratio"])))
-        else:
-            it["x"], it["y"] = self.sp_x.value(), self.sp_y.value()
-            it["w"], it["h"] = self.sp_w.value(), self.sp_h.value()
-        self.push_undo(snap)
-        self.canvas.update()
-        self.sync_editor()
-        self.mark_dirty()
-
-    def toggle_hidden(self):
-        it = self.canvas.selected()
-        if not it:
-            return
-        snap = self.snapshot()
-        if it["y"] >= HIDE_Y_THRESHOLD:
-            it["y"] = HIDE_Y_THRESHOLD - 100
-        else:
-            it["y"] = HIDE_Y_THRESHOLD + 20
-        self.push_undo(snap)
-        self.canvas.update()
-        self.sync_editor()
-        self.refresh_list()
-        self.mark_dirty()
-
-    def toggle_theme(self):
-        self.canvas.dark = not self.canvas.dark
-        self.cfg["transparency"] = 15 if self.canvas.dark else 0
-        save_ui_config(self.cfg)
-        self.canvas.update()
-
-    def reset_view(self):
-        self.canvas.zoom = 1.6
-        self.canvas.pan = QPointF(0, 0)
-        self.canvas.update()
-
-    # --- keyboard -------------------------------------------------------------
-    def keyPressEvent(self, e):
-        k, mods = e.key(), e.modifiers()
-        ctrl = has_mod(mods, MOD_CTRL)
-        if ctrl and k == KEY_S:
-            self.save()
-        elif ctrl and k == KEY_Z:
-            self.undo()
-        elif ctrl and k == KEY_Y:
-            self.redo()
-        elif k == KEY_ESC:
-            self.close()
-        elif k in (KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN) and self.canvas.selected() and not self.search.hasFocus():
-            it = self.canvas.selected()
-            step = 10 if has_mod(mods, MOD_SHIFT) else 1
-            snap = self.snapshot()
-            if k == KEY_LEFT:
-                it["x"] -= step
-            elif k == KEY_RIGHT:
-                it["x"] += step
-            elif k == KEY_UP:
-                it["y"] -= step
-            else:
-                it["y"] += step
-            self.push_undo(snap)
-            self.canvas.update()
-            self.sync_editor()
-            self.mark_dirty()
-        else:
-            super().keyPressEvent(e)
-
-    def closeEvent(self, e):
-        if self.dirty:
-            self.save()
-        save_ui_config(self.cfg)
-        super().closeEvent(e)
-
-
-# ------------------------------------------------------------------------------
-# 8. Entry point
-# ------------------------------------------------------------------------------
 def main():
     enforce_single_instance()
     app = QApplication.instance() or QApplication(sys.argv)
@@ -4252,37 +2927,15 @@ def main():
 
 if __name__ == "__main__":
     main()
-
 ````
 
 ---
 
-### 53. `Z-Modules\icon_layout\icon_layout_config.json`
-
-* **文件名**：`icon_layout_config.json`
-* **相对路径**：`Z-Modules\icon_layout\icon_layout_config.json`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon_layout\icon_layout_config.json`
-* **文件类型**：JSON 配置文件 (`.json`)
-* **代码行数**：8 行
-
-````json
-{
-  "transparency": 15,
-  "lock_aspect": true,
-  "auto_save": true,
-  "auto_reload_ahk": true,
-  "show_polar_grid": true,
-  "snap_guides": true
-}
-````
-
----
-
-### 54. `Z-Modules\icon_layout\run_test_Python.bat`
+### 62. `Z-Modules\icon-layout\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
-* **相对路径**：`Z-Modules\icon_layout\run_test_Python.bat`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon_layout\run_test_Python.bat`
+* **相对路径**：`Z-Modules\icon-layout\run_test_Python.bat`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\run_test_Python.bat`
 * **文件类型**：Windows 批处理 (`.bat`)
 * **代码行数**：75 行
 
@@ -4366,7 +3019,1944 @@ cmd /k
 
 ---
 
-### 55. `Z-Modules\pwa-manager\PwaConfig.ahk`
+### 63. `Z-Modules\icon-layout\app\__init__.py`
+
+* **文件名**：`__init__.py`
+* **相对路径**：`Z-Modules\icon-layout\app\__init__.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\__init__.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：2 行
+
+````python
+# -*- coding: utf-8 -*-
+"""Modular package for Hotkey-R RadialCluster layout designer (icon-layout)."""
+````
+
+---
+
+### 64. `Z-Modules\icon-layout\app\ahk_sync.py`
+
+* **文件名**：`ahk_sync.py`
+* **相对路径**：`Z-Modules\icon-layout\app\ahk_sync.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\ahk_sync.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：607 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Modular AHK Codebase Sync Engine.
+Supports the refactored Z-Lib/RadialCluster.ahk facade and Z-Lib/radialcluster/*.ahk submodules:
+  - RcState.ahk      -> BG_PADDING, BG_CORNER_RADIUS, BG_TRANSPARENCY_PERCENT, BG_COLOR_RGB, keepAliveMap
+  - RcController.ahk -> ShowImageMode() image / pure_file item sets
+  - RcLayout.ahk     -> offY hide threshold
+  - RadialCluster.ahk (or radialcluster/*.ahk) -> RegisterAllItems() AddItem(...) entries
+  - Z-Config/Settings.ahk & Z-Config/SiteConfigs.ahk -> offsets, sizes & icon paths
+"""
+
+from dataclasses import dataclass, field
+import os
+from pathlib import Path
+import re
+import subprocess
+import threading
+import time
+
+from .config_store import send_toast_notification
+from .constants import (
+    DEFAULT_BG_COLOR_RGB,
+    DEFAULT_BG_CORNER_RADIUS,
+    DEFAULT_BG_PADDING,
+    DEFAULT_BG_TRANSPARENCY,
+    DEFAULT_HIDE_Y_THRESHOLD,
+    DEFAULT_IMAGE_MODE_IDS,
+    DEFAULT_KEEP_ALIVE_IDS,
+    DEFAULT_PURE_FILE_MODE_IDS,
+    FRIENDLY_LABELS,
+    SCRIPT_DIR,
+)
+from .qt_compat import QPixmap
+
+
+@dataclass
+class RadialClusterSpec:
+    bg_padding: int = DEFAULT_BG_PADDING
+    bg_corner_radius: int = DEFAULT_BG_CORNER_RADIUS
+    bg_transparency: int = DEFAULT_BG_TRANSPARENCY
+    bg_color_rgb: int = DEFAULT_BG_COLOR_RGB
+    hide_y_threshold: int = DEFAULT_HIDE_Y_THRESHOLD
+    image_mode_ids: set = field(default_factory=lambda: set(DEFAULT_IMAGE_MODE_IDS))
+    pure_file_mode_ids: set = field(default_factory=lambda: set(DEFAULT_PURE_FILE_MODE_IDS))
+    keep_alive_ids: set = field(default_factory=lambda: set(DEFAULT_KEEP_ALIVE_IDS))
+
+
+def _read_text_preserve_bom(path: Path) -> tuple:
+    raw = path.read_bytes()
+    has_bom = raw.startswith(b"\xef\xbb\xbf")
+    enc = "utf-8-sig" if has_bom else "utf-8"
+    return raw.decode(enc, errors="ignore"), has_bom
+
+
+def _write_text_preserve_bom(path: Path, text: str, has_bom: bool):
+    enc = "utf-8-sig" if has_bom else "utf-8"
+    with open(path, "w", encoding=enc, newline="") as f:
+        f.write(text)
+
+
+def _strip_ahk_comment_line(line: str) -> str:
+    in_quote = False
+    quote_char = ""
+    for i, ch in enumerate(line):
+        if not in_quote:
+            if ch in ('"', "'"):
+                in_quote = True
+                quote_char = ch
+            elif ch == ";" and (i == 0 or line[i - 1].isspace()):
+                return line[:i]
+        elif ch == quote_char:
+            if i == 0 or line[i - 1] != "`":
+                in_quote = False
+    return line
+
+
+def _strip_ahk_comments(text: str) -> str:
+    return "\n".join(_strip_ahk_comment_line(line) for line in text.splitlines())
+
+
+def _parse_args_respecting_quotes(s: str) -> list:
+    args = []
+    cur = []
+    in_quote = False
+    quote_char = ""
+    for i, ch in enumerate(s):
+        if not in_quote:
+            if ch in ('"', "'"):
+                in_quote = True
+                quote_char = ch
+                cur.append(ch)
+            elif ch == ",":
+                args.append("".join(cur).strip())
+                cur = []
+            else:
+                cur.append(ch)
+        else:
+            cur.append(ch)
+            if ch == quote_char and (i == 0 or s[i - 1] != "`"):
+                in_quote = False
+    if cur:
+        args.append("".join(cur).strip())
+    return args
+
+
+class CodebaseSyncEngine:
+    def __init__(self, project_root: Path = None):
+        self.project_root = self.detect_project_root(project_root)
+        self.update_paths(self.project_root)
+        self.spec = RadialClusterSpec()
+        self._reload_lock = threading.Lock()
+        self._is_reloading = False
+
+    @staticmethod
+    def detect_project_root(hint: Path = None) -> Path:
+        candidates = []
+        if hint:
+            candidates.append(Path(hint))
+        candidates.extend([
+            SCRIPT_DIR,
+            SCRIPT_DIR.parent,
+            SCRIPT_DIR.parent.parent,
+            Path(r"C:\Users\raymond\Desktop\Hotkey-R"),
+            Path.cwd(),
+        ])
+        for c in candidates:
+            try:
+                c_res = c.resolve()
+                if (c_res / "Hotkey-R.ahk").is_file() or (c_res / "Z-Config").is_dir():
+                    return c_res
+            except Exception:
+                continue
+        return Path(r"C:\Users\raymond\Desktop\Hotkey-R")
+
+    def update_paths(self, root: Path):
+        self.project_root = Path(root).resolve()
+        self.path_main_ahk = self.project_root / "Hotkey-R.ahk"
+        self.path_settings = self.project_root / "Z-Config" / "Settings.ahk"
+        self.path_site_configs = self.project_root / "Z-Config" / "SiteConfigs.ahk"
+        self.path_cluster = self.project_root / "Z-Lib" / "RadialCluster.ahk"
+        self.path_cluster_dir = self.project_root / "Z-Lib" / "radialcluster"
+        self.path_rc_state = self.path_cluster_dir / "RcState.ahk"
+        self.path_rc_layout = self.path_cluster_dir / "RcLayout.ahk"
+        self.path_rc_controller = self.path_cluster_dir / "RcController.ahk"
+        self.photo_dir = self.project_root / "Z-Resources" / "photo"
+
+    def _read_first_existing(self, *paths: Path) -> str:
+        for p in paths:
+            if p and p.is_file():
+                text, _ = _read_text_preserve_bom(p)
+                return text
+        return ""
+
+    # --- Parse constants & mode sets from Z-Lib\radialcluster\*.ahk ---
+    def load_cluster_spec(self) -> RadialClusterSpec:
+        spec = RadialClusterSpec()
+
+        state_text = self._read_first_existing(self.path_rc_state, self.path_cluster)
+        if state_text:
+            m = re.search(r'static\s+BG_PADDING\s*:=\s*(\d+)', state_text)
+            if m:
+                spec.bg_padding = max(0, int(m.group(1)))
+
+            m = re.search(r'static\s+BG_CORNER_RADIUS\s*:=\s*(\d+)', state_text)
+            if m:
+                spec.bg_corner_radius = max(0, int(m.group(1)))
+
+            m = re.search(r'static\s+BG_TRANSPARENCY_PERCENT\s*:=\s*(\d+)', state_text)
+            if m:
+                spec.bg_transparency = max(0, min(100, int(m.group(1))))
+
+            m = re.search(r'static\s+BG_COLOR_RGB\s*:=\s*(0x[0-9a-fA-F]+|\d+)', state_text)
+            if m:
+                spec.bg_color_rgb = int(m.group(1), 0)
+
+            m_ka = re.search(r'keepAliveMap\s*:=\s*Map\s*\((.*?)\)', state_text, re.DOTALL)
+            if m_ka:
+                ka_ids = set(re.findall(r'"([^"]+)"\s*,\s*true', m_ka.group(1), re.IGNORECASE))
+                if ka_ids:
+                    spec.keep_alive_ids = ka_ids
+
+        layout_text = self._read_first_existing(self.path_rc_layout, self.path_rc_controller, self.path_cluster)
+        if layout_text:
+            m_hide = re.search(r'offY\s*>=\s*(\d+)', layout_text)
+            if m_hide:
+                spec.hide_y_threshold = int(m_hide.group(1))
+
+        ctrl_text = self._read_first_existing(self.path_rc_controller, self.path_cluster)
+        if ctrl_text:
+            m_img = re.search(
+                r'if\s*\(\s*isPureFile\s*\)\s*\{([^}]*)\}\s*else\s*\{([^}]*)\}',
+                ctrl_text,
+                re.DOTALL,
+            )
+            if m_img:
+                pure_ids = set(re.findall(r'id\s*==\s*"([^"]+)"', m_img.group(1)))
+                img_ids = set(re.findall(r'id\s*==\s*"([^"]+)"', m_img.group(2)))
+                if pure_ids:
+                    spec.pure_file_mode_ids = pure_ids
+                if img_ids:
+                    spec.image_mode_ids = img_ids
+
+        self.spec = spec
+        return spec
+
+    # --- Resolve ICON_* definitions (supports multi-line ResolveIconPath & A_ScriptDir paths) ---
+    def _resolve_icon_candidate(self, raw_token: str) -> str:
+        token = raw_token.strip().strip('"').strip("'")
+        if not token:
+            return ""
+
+        candidates = []
+        rel_path = Path(token)
+
+        # Case 1: Absolute path
+        if rel_path.is_absolute() and ":" in token:
+            candidates.append(rel_path)
+        # Case 2: Fragment from A_ScriptDir "\English-Learning\..."
+        elif token.startswith(("\\", "/")):
+            cleaned = token.lstrip("\\/")
+            candidates.append(self.project_root / cleaned)
+            candidates.append(self.photo_dir / Path(cleaned).name)
+        else:
+            cleaned = token.lstrip("\\/")
+            candidates.extend([
+                self.project_root / "Z-Resources" / cleaned,
+                self.project_root / cleaned,
+            ])
+            base_name = Path(cleaned).name
+            alt_name = base_name.replace("_", "-") if "_" in base_name else base_name.replace("-", "_")
+            for d in (
+                self.photo_dir,
+                self.project_root / "photo",
+                self.project_root / "Z-Resources" / "prompts",
+                self.project_root,
+            ):
+                candidates.append(d / base_name)
+                if alt_name != base_name:
+                    candidates.append(d / alt_name)
+
+        for cand in candidates:
+            try:
+                if cand.is_file():
+                    return str(cand)
+            except Exception:
+                continue
+        return ""
+
+    def resolve_icon_map(self) -> dict:
+        resolved = {}
+        if not self.path_site_configs.is_file():
+            return resolved
+
+        raw_text, _ = _read_text_preserve_bom(self.path_site_configs)
+        text = _strip_ahk_comments(raw_text)
+
+        # 1. Single-line or multi-line ResolveIconPath(...)
+        resolve_pat = re.compile(
+            r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*ResolveIconPath\s*\((.*?)\)',
+            re.DOTALL,
+        )
+        for m in resolve_pat.finditer(text):
+            var_name = m.group(1)
+            for qm in re.finditer(r'"([^"\r\n]+)"', m.group(2)):
+                found = self._resolve_icon_candidate(qm.group(1))
+                if found:
+                    resolved[var_name] = found
+                    break
+
+        # 2. Fallback: direct path assignments containing image files
+        direct_pat = re.compile(r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*([^\r\n]+)')
+        for m in direct_pat.finditer(text):
+            var_name = m.group(1)
+            if var_name in resolved:
+                continue
+            for qm in re.finditer(r'"([^"\r\n]+\.(?:png|ico|jpg|jpeg|bmp|webp))"', m.group(2), re.IGNORECASE):
+                found = self._resolve_icon_candidate(qm.group(1))
+                if found:
+                    resolved[var_name] = found
+                    break
+
+        return resolved
+
+    def find_fallback_icon(self, item_id: str) -> str:
+        names = [f"{item_id}.png", f"{item_id.replace('_', '-')}.png", f"{item_id.replace('-', '_')}.png"]
+        for d in (self.photo_dir, self.project_root / "photo", self.project_root):
+            if not d.is_dir():
+                continue
+            for fn in names:
+                p = d / fn
+                if p.is_file():
+                    return str(p)
+        return ""
+
+    # --- Locate RadialCluster.ahk and/or radialcluster\*.ahk files containing AddItem(...) ---
+    def find_item_files(self) -> list:
+        candidates = []
+        if self.path_cluster.is_file():
+            candidates.append(self.path_cluster)
+        if self.path_cluster_dir.is_dir():
+            candidates.extend(sorted(self.path_cluster_dir.glob("*.ahk")))
+
+        matched = []
+        pat = re.compile(r'(?:this\.)?AddItem\s*\(\s*["\']')
+        for p in candidates:
+            text, _ = _read_text_preserve_bom(p)
+            for line in text.splitlines():
+                stripped = line.lstrip()
+                if stripped.startswith(";"):
+                    continue
+                if re.search(r'\bstatic\s+AddItem', line):
+                    continue
+                if pat.search(line):
+                    matched.append(p)
+                    break
+        return matched
+
+    def load_all_items(self) -> list:
+        if not self.path_settings.is_file():
+            return []
+
+        spec = self.load_cluster_spec()
+        item_files = self.find_item_files()
+        if not item_files:
+            return []
+
+        settings_text, _ = _read_text_preserve_bom(self.path_settings)
+        icon_map = self.resolve_icon_map()
+
+        offset_vars = {}
+        for m in re.finditer(r'global\s+(CFG_\w+Offset[XY])\s*:=\s*(-?\d+)', settings_text):
+            offset_vars[m.group(1)] = int(m.group(2))
+
+        size_vars = {}
+        for m in re.finditer(r'global\s+(CFG_\w+Size)\s*:=\s*"([^"]*)"', settings_text):
+            size_vars[m.group(1)] = m.group(2)
+
+        items = []
+        for src_file in item_files:
+            text, _ = _read_text_preserve_bom(src_file)
+            for line in text.splitlines():
+                if line.lstrip().startswith(";"):
+                    continue
+                m = re.search(r'(?:this\.)?AddItem\s*\(\s*(?=["\'])', line)
+                if not m or re.search(r'\bstatic\s+AddItem', line):
+                    continue
+                start_idx = m.end()
+                end_idx = line.rfind(")")
+                if end_idx == -1:
+                    continue
+                args = _parse_args_respecting_quotes(line[start_idx:end_idx])
+                if len(args) < 6:
+                    continue
+
+                item_id = args[0].strip("'\"")
+                raw_title = args[1].strip("'\"")
+                icon_var = args[2].strip()
+                offx_var = args[3].strip()
+                offy_var = args[4].strip()
+                action = args[5].strip("'\"")
+                r_action = args[6].strip("'\"") if len(args) > 6 else ""
+                size_opt = args[7].strip("'\"") if len(args) > 7 else "h44 w-1"
+                fallback_text = args[8].strip("'\"") if len(args) > 8 else item_id
+                is_special = (args[9].strip().lower() == "true") if len(args) > 9 else False
+
+                if size_opt in size_vars:
+                    size_opt = size_vars[size_opt]
+
+                x_val = offset_vars.get(offx_var, 0)
+                y_val = offset_vars.get(offy_var, 0)
+
+                img_path = icon_map.get(icon_var, "") or self.find_fallback_icon(item_id)
+                pixmap = QPixmap()
+                orig_w, orig_h = 44, 44
+                if img_path and os.path.isfile(img_path):
+                    pm = QPixmap(img_path)
+                    if not pm.isNull():
+                        pixmap = pm
+                        orig_w, orig_h = pm.width(), pm.height()
+
+                aspect_ratio = orig_w / max(1, orig_h)
+                w, h = self.compute_dimensions_from_size_opt(size_opt, aspect_ratio)
+                size_var = offx_var.replace("OffsetX", "Size") if offx_var.endswith("OffsetX") else ""
+
+                items.append({
+                    "index": len(items) + 1,
+                    "id": item_id,
+                    "title": FRIENDLY_LABELS.get(item_id, raw_title or item_id),
+                    "raw_title": raw_title,
+                    "icon_var": icon_var,
+                    "img_path": img_path,
+                    "pixmap": pixmap,
+                    "offx_var": offx_var,
+                    "offy_var": offy_var,
+                    "size_var": size_var,
+                    "x": x_val,
+                    "y": y_val,
+                    "w": w,
+                    "h": h,
+                    "aspect_ratio": aspect_ratio,
+                    "size_opt": size_opt,
+                    "fallback_text": fallback_text,
+                    "is_special_align": is_special,
+                    "is_keep_alive": item_id in spec.keep_alive_ids,
+                    "in_image_mode": item_id in spec.image_mode_ids,
+                    "in_pure_file_mode": item_id in spec.pure_file_mode_ids,
+                    "source_file": src_file,
+                    "action": action,
+                    "r_action": r_action,
+                })
+
+        return items
+
+    @staticmethod
+    def compute_dimensions_from_size_opt(size_opt: str, aspect_ratio: float) -> tuple:
+        mh = re.search(r'\bh(\d+)', size_opt, re.IGNORECASE)
+        mw = re.search(r'\bw(\d+)', size_opt, re.IGNORECASE)
+        base_h = int(mh.group(1)) if mh else -1
+        base_w = int(mw.group(1)) if mw else -1
+
+        if base_h > 0 and base_w <= 0:
+            h_val = max(16, base_h)
+            w_val = max(16, int(round(h_val * aspect_ratio)))
+            return w_val, h_val
+        if base_w > 0 and base_h <= 0:
+            w_val = max(16, base_w)
+            h_val = max(16, int(round(w_val / max(0.1, aspect_ratio))))
+            return w_val, h_val
+        if base_w > 0 and base_h > 0:
+            return max(16, base_w), max(16, base_h)
+        return 44, 44
+
+    @staticmethod
+    def update_item_size_in_line(line: str, new_size_opt: str) -> str:
+        m = re.search(r'(?:this\.)?AddItem\s*\(', line)
+        if not m:
+            return line
+        start_idx = m.end()
+        end_idx = line.rfind(")")
+        if end_idx == -1:
+            return line
+        inside = line[start_idx:end_idx]
+
+        args_spans = []
+        cur_start = 0
+        in_quote = False
+        quote_char = ""
+        for i, ch in enumerate(inside):
+            if not in_quote:
+                if ch in ('"', "'"):
+                    in_quote = True
+                    quote_char = ch
+                elif ch == ",":
+                    args_spans.append((cur_start, i))
+                    cur_start = i + 1
+            elif ch == quote_char and (i == 0 or inside[i - 1] != "`"):
+                in_quote = False
+        args_spans.append((cur_start, len(inside)))
+
+        if len(args_spans) > 7:
+            s_pos, e_pos = args_spans[7]
+            arg_str = inside[s_pos:e_pos]
+            stripped_arg = arg_str.strip()
+            # Only overwrite literal strings; preserve variable references like CFG_*Size
+            if not stripped_arg or stripped_arg[0] not in ('"', "'"):
+                return line
+            lead_ws = re.match(r'^\s*', arg_str).group(0)
+            trail_ws = re.search(r'\s*$', arg_str).group(0)
+            new_arg_str = f'{lead_ws}"{new_size_opt}"{trail_ws}'
+            new_inside = inside[:s_pos] + new_arg_str + inside[e_pos:]
+            return line[:start_idx] + new_inside + line[end_idx:]
+        return line
+
+    def save_items(self, items: list, lock_aspect: bool = True) -> tuple:
+        if not self.path_settings.is_file():
+            return False, "Missing Z-Config/Settings.ahk"
+
+        try:
+            settings_text, settings_bom = _read_text_preserve_bom(self.path_settings)
+            items_by_file = {}
+
+            for it in items:
+                offx_var = it["offx_var"]
+                offy_var = it["offy_var"]
+                size_var = it.get("size_var", "")
+
+                if lock_aspect:
+                    orig_opt = it.get("size_opt", "h44 w-1")
+                    new_opt = f"w{it['w']} h-1" if "h-1" in orig_opt else f"h{it['h']} w-1"
+                else:
+                    new_opt = f"w{it['w']} h{it['h']}"
+                it["size_opt"] = new_opt
+
+                pat_x = rf'(global\s+{re.escape(offx_var)}\s*:=\s*)-?\d+'
+                pat_y = rf'(global\s+{re.escape(offy_var)}\s*:=\s*)-?\d+'
+                has_x = bool(re.search(pat_x, settings_text))
+                has_y = bool(re.search(pat_y, settings_text))
+
+                if has_x:
+                    settings_text = re.sub(pat_x, rf'\g<1>{int(it["x"])}', settings_text)
+                if has_y:
+                    settings_text = re.sub(pat_y, rf'\g<1>{int(it["y"])}', settings_text)
+
+                if size_var:
+                    pat_sz = rf'(global\s+{re.escape(size_var)}\s*:=\s*)"[^"]*"'
+                    if re.search(pat_sz, settings_text):
+                        settings_text = re.sub(pat_sz, rf'\g<1>"{new_opt}"', settings_text)
+
+                valid_vars = all(re.fullmatch(r'CFG_\w+Offset[XY]', v or "") for v in (offx_var, offy_var))
+                if (not has_x or not has_y) and valid_vars:
+                    safe_x = re.sub(r'[^a-zA-Z0-9_]', '_', offx_var)
+                    safe_y = re.sub(r'[^a-zA-Z0-9_]', '_', offy_var)
+                    safe_sz = re.sub(r'[^a-zA-Z0-9_]', '_', size_var or f"CFG_{it['id']}Size")
+                    settings_text += (
+                        f"\nglobal {safe_x} := {int(it['x'])}\n"
+                        f"global {safe_y} := {int(it['y'])}\n"
+                        f"global {safe_sz} := \"{new_opt}\"\n"
+                    )
+
+                src_file = it.get("source_file") or self.path_cluster
+                items_by_file.setdefault(Path(src_file), {})[it["id"]] = it
+
+            _write_text_preserve_bom(self.path_settings, settings_text, settings_bom)
+
+            for src_file, id_map in items_by_file.items():
+                if not src_file.is_file():
+                    continue
+                content, has_bom = _read_text_preserve_bom(src_file)
+                lines = content.splitlines(keepends=True)
+                updated_lines = []
+                for line in lines:
+                    if not line.lstrip().startswith(";") and not re.search(r'\bstatic\s+AddItem', line):
+                        m_id = re.search(r'(?:this\.)?AddItem\s*\(\s*["\']([^"\']+)["\']', line)
+                        if m_id and m_id.group(1) in id_map:
+                            line = self.update_item_size_in_line(line, id_map[m_id.group(1)]["size_opt"])
+                    updated_lines.append(line)
+                _write_text_preserve_bom(src_file, "".join(updated_lines), has_bom)
+
+            return True, ""
+        except Exception as e:
+            return False, str(e)
+
+    @staticmethod
+    def resolve_ahk_exe() -> str:
+        candidates = [
+            r"C:\Program Files\AutoHotkey\v2\AutoHotkey64.exe",
+            r"C:\Program Files\AutoHotkey\v2\AutoHotkey32.exe",
+            os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "AutoHotkey", "v2", "AutoHotkey64.exe"),
+            os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs", "AutoHotkey", "v2", "AutoHotkey64.exe"),
+        ]
+        for c in candidates:
+            if c and os.path.isfile(c):
+                return c
+        return "AutoHotkey64.exe"
+
+    def trigger_safe_ahk_reload(self, on_done=None):
+        if not self.path_main_ahk.is_file():
+            return
+
+        def _worker():
+            with self._reload_lock:
+                if self._is_reloading:
+                    return
+                self._is_reloading = True
+            try:
+                ahk_exe = self.resolve_ahk_exe()
+                creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+
+                val_proc = subprocess.run(
+                    [ahk_exe, "/validate", "/ErrorStdOut", str(self.path_main_ahk)],
+                    cwd=str(self.project_root),
+                    capture_output=True,
+                    text=True,
+                    encoding="utf-8",
+                    errors="ignore",
+                    creationflags=creation_flags,
+                    timeout=5,
+                )
+                if val_proc.returncode != 0:
+                    err_msg = (val_proc.stderr or "Syntax validation failed").strip()[:120]
+                    send_toast_notification(f"AHK Reload Aborted: {err_msg}", 3000, "error")
+                    if on_done:
+                        on_done(False, err_msg)
+                    return
+
+                flag_path = Path(os.environ.get("TEMP", "")) / "ahk_reload_success.flag"
+                try:
+                    flag_path.write_text("1", encoding="utf-8")
+                except Exception:
+                    pass
+
+                subprocess.Popen(
+                    [ahk_exe, "/restart", str(self.path_main_ahk)],
+                    cwd=str(self.project_root),
+                    creationflags=creation_flags,
+                )
+                if on_done:
+                    on_done(True, "AHK Reloaded")
+            except Exception as e:
+                if on_done:
+                    on_done(False, str(e))
+            finally:
+                time.sleep(0.35)
+                with self._reload_lock:
+                    self._is_reloading = False
+
+        threading.Thread(target=_worker, daemon=True).start()
+````
+
+---
+
+### 65. `Z-Modules\icon-layout\app\config_store.py`
+
+* **文件名**：`config_store.py`
+* **相对路径**：`Z-Modules\icon-layout\app\config_store.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\config_store.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：95 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Persistent UI configuration (with automatic migration from icon_layout_config.json)
+and non-blocking toast notification helper.
+"""
+
+import json
+import threading
+import urllib.request
+
+from .constants import (
+    CONFIG_FILE,
+    DEFAULT_TRANSPARENCY,
+    LEGACY_CONFIG_FILE,
+    NOTIFICATION_PORT,
+)
+
+VALID_PREVIEW_MODES = ("full", "image", "pure_file")
+
+
+def clamp_transparency(val) -> int:
+    try:
+        v = int(val)
+    except Exception:
+        v = DEFAULT_TRANSPARENCY
+    return max(0, min(95, v))
+
+
+def normalize_preview_mode(mode) -> str:
+    if isinstance(mode, str) and mode in VALID_PREVIEW_MODES:
+        return mode
+    return "full"
+
+
+def load_ui_config() -> dict:
+    defaults = {
+        "transparency": DEFAULT_TRANSPARENCY,
+        "lock_aspect": True,
+        "auto_save": True,
+        "auto_reload_ahk": True,
+        "show_polar_grid": True,
+        "snap_guides": True,
+        "show_panel_bounds": True,
+        "preview_mode": "full",
+    }
+
+    source_file = CONFIG_FILE if CONFIG_FILE.is_file() else (
+        LEGACY_CONFIG_FILE if LEGACY_CONFIG_FILE.is_file() else None
+    )
+    if source_file is not None:
+        try:
+            data = json.loads(source_file.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                defaults.update(data)
+        except Exception:
+            pass
+
+    defaults["transparency"] = clamp_transparency(defaults.get("transparency", DEFAULT_TRANSPARENCY))
+    defaults["preview_mode"] = normalize_preview_mode(defaults.get("preview_mode", "full"))
+
+    # Auto-persist migrated config into icon-layout_config.json
+    if source_file == LEGACY_CONFIG_FILE and not CONFIG_FILE.is_file():
+        save_ui_config(defaults)
+
+    return defaults
+
+
+def save_ui_config(cfg: dict):
+    try:
+        CONFIG_FILE.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def send_toast_notification(text: str, duration: int = 1600, tip_type: str = "info"):
+    def _worker():
+        payload = json.dumps({
+            "text": text,
+            "duration": duration,
+            "type": tip_type,
+        }, ensure_ascii=False).encode("utf-8")
+        url = f"http://127.0.0.1:{NOTIFICATION_PORT}/toast"
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json; charset=utf-8"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=0.35):
+                pass
+        except Exception:
+            pass
+
+    threading.Thread(target=_worker, daemon=True).start()
+````
+
+---
+
+### 66. `Z-Modules\icon-layout\app\constants.py`
+
+* **文件名**：`constants.py`
+* **相对路径**：`Z-Modules\icon-layout\app\constants.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\constants.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：167 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Constants, palette, icon labels and Windows single-instance guard.
+"""
+
+import os
+import sys
+import ctypes
+from ctypes import wintypes
+from pathlib import Path
+
+# ------------------------------------------------------------------------------
+# Paths & Service Config
+# ------------------------------------------------------------------------------
+APP_DIR = Path(__file__).resolve().parent
+SCRIPT_DIR = APP_DIR.parent
+CONFIG_FILE = SCRIPT_DIR / "icon-layout_config.json"
+LEGACY_CONFIG_FILE = SCRIPT_DIR / "icon_layout_config.json"
+
+NOTIFICATION_PORT = 15057
+DEFAULT_WINDOW_WIDTH = 1360
+DEFAULT_WINDOW_HEIGHT = 860
+DEFAULT_TRANSPARENCY = 0       # 0% = pure white (#FFFFFF), 1%~95% = dark glass
+
+MUTEX_NAME = "Local\\Raymond_IconLayoutDesigner_Mutex"
+WINDOW_TITLE = "Raymond Radial Cluster Layout Designer"
+
+# ------------------------------------------------------------------------------
+# RadialCluster Default Fallbacks (Overridden dynamically from radialcluster\*.ahk)
+# ------------------------------------------------------------------------------
+DEFAULT_BG_PADDING = 10
+DEFAULT_BG_CORNER_RADIUS = 16
+DEFAULT_BG_TRANSPARENCY = 95
+DEFAULT_BG_COLOR_RGB = 0x808080
+DEFAULT_HIDE_Y_THRESHOLD = 230
+AHK_DEADZONE_R = 90
+
+DEFAULT_IMAGE_MODE_IDS = {
+    "prompt", "gemini", "claude", "openai",
+    "wechat", "google_lens", "snipaste_paste", "padlock",
+}
+DEFAULT_PURE_FILE_MODE_IDS = {
+    "prompt", "gemini", "claude", "openai", "padlock",
+}
+DEFAULT_KEEP_ALIVE_IDS = {
+    "copy", "paste", "backspace", "undo", "close_session",
+}
+
+# ------------------------------------------------------------------------------
+# Unified Accent Palette (Synced with window_list_server.py)
+# ------------------------------------------------------------------------------
+FONT_STYLE_BASE = 'font-family: "Consolas", "Microsoft YaHei UI", monospace;'
+PALETTE_BLACK = "#18181B"
+PALETTE_BLACK_SUB = "#52525B"
+PALETTE_ROSE = "#E11D48"
+PALETTE_ROSE_LIGHT = "#FB7185"
+PALETTE_ROSE_DEEP = "#BE123C"
+PALETTE_ORANGE = "#C2410C"
+PALETTE_ORANGE_LIGHT = "#FB923C"
+PALETTE_ORANGE_DEEP = "#9A3412"
+
+# ------------------------------------------------------------------------------
+# Human-friendly Display Labels (All 64 RadialCluster items)
+# ------------------------------------------------------------------------------
+FRIENDLY_LABELS = {
+    "prompt_manager": "提示词库",
+    "prompt": "Gemini Prompt",
+    "snipaste_paste": "Snipaste 贴图(直达)",
+    "openai": "ChatGPT 上传",
+    "wechat": "微信 (Ctrl+Alt+W)",
+    "gemini": "Gemini 上传",
+    "claude": "Claude 上传",
+    "padlock": "固定圆盘",
+    "quick-all": "聚合全网搜索",
+    "pixpin": "PixPin 截图",
+    "snipaste": "Snipaste 截图/贴图",
+    "ocr": "PowerToys OCR",
+    "excerpt": "MarkText 摘抄",
+    "douyin": "抖音搜索",
+    "tiktok": "TikTok 搜索",
+    "x": "X (Twitter)",
+    "reddit": "Reddit 搜索",
+    "zhihu": "知乎搜索",
+    "bilibili": "Bilibili 搜索",
+    "xiaohongshu": "小红书搜索",
+    "youtube": "YouTube 搜索",
+    "github": "GitHub 仓库搜索",
+    "google": "Google 搜索",
+    "google_image": "Google 图片搜索",
+    "google_lens": "Google Lens",
+    "edge": "Edge 搜索",
+    "firefox": "Firefox 搜索",
+    "shopping": "电商比价 (淘/闲/京)",
+    "zlibrary": "Z-Library 电子书",
+    "anna": "WeLib / Anna 电子书",
+    "semiconductor": "硬件资料 (芯/立创)",
+    "math": "CalcPlot3D 数学绘图",
+    "pcb": "TI 参考设计 / PCB",
+    "translate": "DeepSeek 翻译",
+    "english_dict": "纯英英词典",
+    "original": "生词本原句保存",
+    "youglish": "YouGlish 发音",
+    "kokoro_tts": "Kokoro TTS 朗读",
+    "chat_tts": "ChatTTS 朗读",
+    "everything": "Everything 搜索",
+    "anytxt": "AnyTXT 全文搜索",
+    "pwa": "Chrome / PWA 互转",
+    "windows_list": "屏幕窗口列表",
+    "find": "快速查找 (Ctrl+F)",
+    "copy": "快速复制",
+    "paste": "快速粘贴",
+    "backspace": "退格删除",
+    "undo": "撤销 / 重做",
+    "copyq": "CopyQ 剪贴板历史",
+    "wetype": "微信输入法",
+    "pause": "脚本暂停控制",
+    "maximize_win": "窗口最大化",
+    "pin_window": "窗口固定置顶",
+    "show_desktop": "显示桌面",
+    "tile_1": "分屏 1 (全屏)",
+    "tile_2": "分屏 2 (二分屏)",
+    "tile_3": "分屏 3 (三分屏)",
+    "tile_4": "分屏 4 (四分屏)",
+    "tile_5": "分屏 5 (1/3 宽五叠)",
+    "tile_6": "分屏 6 (居中六槽)",
+    "vscode": "VS Code 打开目录",
+    "close_session": "关闭/恢复标签页",
+    "baidunetdisk": "百度网盘 PWA",
+    "kubo": "酷播影视搜索",
+}
+
+# ------------------------------------------------------------------------------
+# Single Instance Guard (Windows Named Mutex)
+# ------------------------------------------------------------------------------
+if os.name == "nt":
+    _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+    _user32 = ctypes.WinDLL("user32", use_last_error=True)
+
+    _kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
+    _kernel32.CreateMutexW.restype = wintypes.HANDLE
+    _user32.FindWindowW.argtypes = [wintypes.LPCWSTR, wintypes.LPCWSTR]
+    _user32.FindWindowW.restype = wintypes.HWND
+    _user32.ShowWindow.argtypes = [wintypes.HWND, ctypes.c_int]
+    _user32.ShowWindow.restype = wintypes.BOOL
+    _user32.SetForegroundWindow.argtypes = [wintypes.HWND]
+    _user32.SetForegroundWindow.restype = wintypes.BOOL
+    _user32.IsIconic.argtypes = [wintypes.HWND]
+    _user32.IsIconic.restype = wintypes.BOOL
+else:
+    _kernel32 = None
+    _user32 = None
+
+_g_mutex = None
+
+
+def enforce_single_instance():
+    global _g_mutex
+    if os.name != "nt" or _kernel32 is None:
+        return
+    _g_mutex = _kernel32.CreateMutexW(None, True, MUTEX_NAME)
+    if ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS
+        hwnd = _user32.FindWindowW(None, WINDOW_TITLE)
+        if hwnd:
+            if _user32.IsIconic(hwnd):
+                _user32.ShowWindow(hwnd, 9)
+            _user32.SetForegroundWindow(hwnd)
+        sys.exit(0)
+````
+
+---
+
+### 67. `Z-Modules\icon-layout\app\designer_window.py`
+
+* **文件名**：`designer_window.py`
+* **相对路径**：`Z-Modules\icon-layout\app\designer_window.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\designer_window.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：467 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Main window UI for the RadialCluster visual layout designer.
+"""
+
+from .ahk_sync import CodebaseSyncEngine
+from .config_store import load_ui_config, normalize_preview_mode, save_ui_config, send_toast_notification
+from .constants import (
+    DEFAULT_WINDOW_HEIGHT,
+    DEFAULT_WINDOW_WIDTH,
+    PALETTE_BLACK_SUB,
+    PALETTE_ORANGE,
+    PALETTE_ROSE,
+    WINDOW_TITLE,
+)
+from .layout_canvas import LayoutCanvas
+from .qt_compat import (
+    KEY_DOWN,
+    KEY_ESC,
+    KEY_LEFT,
+    KEY_RIGHT,
+    KEY_S,
+    KEY_UP,
+    KEY_Y,
+    KEY_Z,
+    MOD_CTRL,
+    MOD_SHIFT,
+    QComboBox,
+    QFrame,
+    QHBoxLayout,
+    QIcon,
+    QLabel,
+    QLineEdit,
+    QListWidget,
+    QListWidgetItem,
+    QPushButton,
+    QPointF,
+    QSize,
+    QSpinBox,
+    QTimer,
+    QVBoxLayout,
+    QWidget,
+    ROLE_USER,
+    SCROLL_PER_PIXEL,
+    SHAPE_HLINE,
+    has_mod,
+    make_ui_font,
+)
+
+
+class LayoutDesigner(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.cfg = load_ui_config()
+        self.engine = CodebaseSyncEngine()
+        self.items = []
+        self.undo_stack = []
+        self.redo_stack = []
+        self.dirty = False
+        self._syncing_ui = False
+        self._press_snapshot = None
+
+        self.setWindowTitle(WINDOW_TITLE)
+        self.resize(DEFAULT_WINDOW_WIDTH, DEFAULT_WINDOW_HEIGHT)
+        icon_path = self.engine.photo_dir / "quick-all.png"
+        if icon_path.is_file():
+            self.setWindowIcon(QIcon(str(icon_path)))
+
+        self.save_timer = QTimer(self)
+        self.save_timer.setSingleShot(True)
+        self.save_timer.timeout.connect(self.save)
+
+        self._build_ui()
+        self.reload_items()
+
+    # --- UI Construction ------------------------------------------------------
+    def _build_ui(self):
+        root = QHBoxLayout(self)
+        root.setContentsMargins(10, 10, 10, 10)
+        root.setSpacing(10)
+
+        # Left: search + list
+        left = QVBoxLayout()
+        self.search = QLineEdit()
+        self.search.setPlaceholderText("搜索图标 (id / 名称)...")
+        self.search.textChanged.connect(self.refresh_list)
+        self.list = QListWidget()
+        self.list.setIconSize(QSize(24, 24))
+        self.list.setVerticalScrollMode(SCROLL_PER_PIXEL)
+        self.list.currentItemChanged.connect(self.on_list_selected)
+        self.list.setFixedWidth(270)
+        left.addWidget(self.search)
+        left.addWidget(self.list)
+        root.addLayout(left)
+
+        # Center: interactive canvas
+        self.canvas = LayoutCanvas()
+        self.canvas.lock_aspect = bool(self.cfg.get("lock_aspect", True))
+        self.canvas.show_grid = bool(self.cfg.get("show_polar_grid", True))
+        self.canvas.show_panel_bounds = bool(self.cfg.get("show_panel_bounds", True))
+        self.canvas.snap = bool(self.cfg.get("snap_guides", True))
+        self.canvas.preview_mode = normalize_preview_mode(self.cfg.get("preview_mode", "full"))
+        self.canvas.dark = self.cfg.get("transparency", 0) > 0
+
+        self.canvas.selectionChanged.connect(self.on_canvas_selected)
+        self.canvas.dragStarted.connect(self._capture_press_snapshot)
+        self.canvas.itemsEditing.connect(self.sync_editor)
+        self.canvas.itemsEdited.connect(self.on_edit_committed)
+        root.addWidget(self.canvas, 1)
+
+        # Right: property & settings panel
+        right = QVBoxLayout()
+        right.setSpacing(6)
+        self.lbl_title = QLabel("未选择图标")
+        self.lbl_title.setFont(make_ui_font(11, True))
+        self.lbl_title.setWordWrap(True)
+        self.lbl_info = QLabel("")
+        self.lbl_info.setWordWrap(True)
+        self.lbl_info.setStyleSheet(f"color:{PALETTE_BLACK_SUB};")
+        right.addWidget(self.lbl_title)
+        right.addWidget(self.lbl_info)
+
+        def make_spin(lo, hi):
+            s = QSpinBox()
+            s.setRange(lo, hi)
+            s.valueChanged.connect(self.on_spin_changed)
+            return s
+
+        self.sp_x, self.sp_y = make_spin(-2000, 2000), make_spin(-2000, 2000)
+        self.sp_w, self.sp_h = make_spin(16, 400), make_spin(16, 400)
+        for label, widget in (("X 偏移", self.sp_x), ("Y 偏移", self.sp_y), ("宽 W", self.sp_w), ("高 H", self.sp_h)):
+            row = QHBoxLayout()
+            lb = QLabel(label)
+            lb.setFixedWidth(56)
+            row.addWidget(lb)
+            row.addWidget(widget)
+            right.addLayout(row)
+
+        self.btn_hide = QPushButton("隐藏 / 显示该图标")
+        self.btn_hide.clicked.connect(self.toggle_hidden)
+        right.addWidget(self.btn_hide)
+
+        # Preview mode selector (Full / Image Mode / Pure File Mode)
+        mode_row = QHBoxLayout()
+        mode_lbl = QLabel("预览")
+        mode_lbl.setFixedWidth(40)
+        self.mode_combo = QComboBox()
+        self.mode_combo.addItem("完整面板 (Full)", "full")
+        self.mode_combo.addItem("图片模式 (Image)", "image")
+        self.mode_combo.addItem("纯文件模式 (Pure File)", "pure_file")
+        init_idx = self.mode_combo.findData(self.canvas.preview_mode)
+        self.mode_combo.setCurrentIndex(init_idx if init_idx >= 0 else 0)
+        self.mode_combo.currentIndexChanged.connect(self.on_preview_mode_changed)
+        mode_row.addWidget(mode_lbl)
+        mode_row.addWidget(self.mode_combo, 1)
+        right.addLayout(mode_row)
+
+        line = QFrame()
+        line.setFrameShape(SHAPE_HLINE)
+        right.addWidget(line)
+
+        def make_toggle(text, key, attr=None):
+            b = QPushButton()
+            b.setCheckable(True)
+            b.setChecked(bool(self.cfg.get(key, True)))
+
+            def upd():
+                b.setText(f"{text}: {'开' if b.isChecked() else '关'}")
+                self.cfg[key] = b.isChecked()
+                if attr:
+                    setattr(self.canvas, attr, b.isChecked())
+                    self.canvas.update()
+                save_ui_config(self.cfg)
+
+            b.toggled.connect(lambda _: upd())
+            upd()
+            right.addWidget(b)
+            return b
+
+        make_toggle("圆角面板框预览", "show_panel_bounds", "show_panel_bounds")
+        make_toggle("锁定宽高比", "lock_aspect", "lock_aspect")
+        make_toggle("网格/极坐标", "show_polar_grid", "show_grid")
+        make_toggle("5px 吸附 (Shift 关闭)", "snap_guides", "snap")
+        make_toggle("自动保存", "auto_save")
+        make_toggle("保存后重载 AHK", "auto_reload_ahk")
+
+        self.btn_theme = QPushButton("切换深色 / 浅色画布")
+        self.btn_theme.clicked.connect(self.toggle_theme)
+        right.addWidget(self.btn_theme)
+
+        right.addStretch(1)
+        for text, fn in (
+            ("撤销 (Ctrl+Z)", self.undo),
+            ("重做 (Ctrl+Y)", self.redo),
+            ("重新读取 AHK 配置", self.reload_items),
+            ("居中视图", self.reset_view),
+            ("保存 (Ctrl+S)", self.save),
+        ):
+            b = QPushButton(text)
+            b.clicked.connect(fn)
+            right.addWidget(b)
+
+        self.lbl_status = QLabel("")
+        self.lbl_status.setWordWrap(True)
+        right.addWidget(self.lbl_status)
+
+        hint = QLabel("拖动=移动 · 拖右下角=缩放 · 方向键=微调 (Shift×10)\n滚轮=缩放画布 · 中键拖动=平移 · Esc=退出")
+        hint.setWordWrap(True)
+        hint.setStyleSheet(f"color:{PALETTE_BLACK_SUB};")
+        right.addWidget(hint)
+
+        panel = QWidget()
+        panel.setLayout(right)
+        panel.setFixedWidth(258)
+        root.addWidget(panel)
+
+    # --- Data & Persistence ---------------------------------------------------
+    def reload_items(self):
+        sel = self.canvas.selected_id
+        self.items = self.engine.load_all_items()
+        self.canvas.set_items(self.items, self.engine.spec)
+        if sel:
+            self.canvas.select(sel)
+        self.undo_stack.clear()
+        self.redo_stack.clear()
+        self.dirty = False
+        self.refresh_list()
+        self.sync_editor()
+        if not self.items:
+            self.status(f"未读取到图标: 请检查 {self.engine.path_cluster}", error=True)
+        else:
+            spec = self.engine.spec
+            self.status(
+                f"已加载 {len(self.items)} 个图标 (pad={spec.bg_padding}, r={spec.bg_corner_radius}, y≥{spec.hide_y_threshold} 隐藏)"
+            )
+
+    def _capture_press_snapshot(self):
+        self._press_snapshot = self.snapshot()
+
+    def snapshot(self):
+        return [(it["x"], it["y"], it["w"], it["h"]) for it in self.items]
+
+    def restore(self, snap):
+        for it, (x, y, w, h) in zip(self.items, snap):
+            it["x"], it["y"], it["w"], it["h"] = x, y, w, h
+        self.canvas.update()
+        self.sync_editor()
+        self.refresh_list()
+        self.mark_dirty()
+
+    def push_undo(self, snap):
+        if snap is None or snap == self.snapshot():
+            return
+        self.undo_stack.append(snap)
+        self.undo_stack = self.undo_stack[-200:]
+        self.redo_stack.clear()
+
+    def undo(self):
+        if self.undo_stack:
+            self.redo_stack.append(self.snapshot())
+            self.restore(self.undo_stack.pop())
+
+    def redo(self):
+        if self.redo_stack:
+            self.undo_stack.append(self.snapshot())
+            self.restore(self.redo_stack.pop())
+
+    def mark_dirty(self):
+        self.dirty = True
+        self.status("有未保存的修改" + (" (将自动保存)" if self.cfg.get("auto_save") else ""))
+        if self.cfg.get("auto_save"):
+            self.save_timer.start(1200)
+
+    def save(self):
+        self.save_timer.stop()
+        if not self.items:
+            return
+        ok, err = self.engine.save_items(self.items, self.cfg.get("lock_aspect", True))
+        if not ok:
+            self.status(f"保存失败: {err}", error=True)
+            send_toast_notification(f"图标布局保存失败: {err}", 2500, "error")
+            return
+        self.dirty = False
+        self.status("已保存到 Settings.ahk / RadialCluster.ahk")
+        if self.cfg.get("auto_reload_ahk"):
+            self.engine.trigger_safe_ahk_reload(
+                lambda ok2, msg: send_toast_notification(
+                    "图标布局已保存并重载" if ok2 else f"重载失败: {msg}",
+                    1600,
+                    "info" if ok2 else "error",
+                )
+            )
+        else:
+            send_toast_notification("图标布局已保存", 1400, "info")
+
+    # --- UI Sync & Handlers ---------------------------------------------------
+    def status(self, text: str, error: bool = False):
+        self.lbl_status.setText(text)
+        self.lbl_status.setStyleSheet(f"color:{PALETTE_ROSE if error else PALETTE_ORANGE};")
+
+    def refresh_list(self):
+        kw = self.search.text().strip().lower()
+        hide_y = self.engine.spec.hide_y_threshold
+        self._syncing_ui = True
+        self.list.clear()
+        for it in self.items:
+            if kw and kw not in it["id"].lower() and kw not in it["title"].lower():
+                continue
+            tags = []
+            if it["y"] >= hide_y:
+                tags.append("隐藏")
+            if it.get("is_keep_alive"):
+                tags.append("保活")
+            suffix = f"  [{'/'.join(tags)}]" if tags else ""
+            li = QListWidgetItem(f"{it['title']}{suffix}")
+            li.setData(ROLE_USER, it["id"])
+            pm = it.get("pixmap")
+            if pm is not None and not pm.isNull():
+                li.setIcon(QIcon(pm))
+            self.list.addItem(li)
+            if it["id"] == self.canvas.selected_id:
+                self.list.setCurrentItem(li)
+        self._syncing_ui = False
+
+    def sync_editor(self):
+        it = self.canvas.selected()
+        self._syncing_ui = True
+        for w in (self.sp_x, self.sp_y, self.sp_w, self.sp_h, self.btn_hide):
+            w.setEnabled(it is not None)
+        if it:
+            src_name = it["source_file"].name if it.get("source_file") else "RadialCluster.ahk"
+            mode_tags = []
+            if it.get("in_image_mode"):
+                mode_tags.append("图片模式")
+            if it.get("in_pure_file_mode"):
+                mode_tags.append("纯文件")
+            if it.get("is_keep_alive"):
+                mode_tags.append("保活")
+            if it.get("is_special_align"):
+                mode_tags.append("右对齐")
+            tags_line = ("模式: " + " · ".join(mode_tags)) if mode_tags else "模式: 完整面板"
+            self.lbl_title.setText(it["title"])
+            self.lbl_info.setText(
+                f"id: {it['id']}\n"
+                f"定义: {src_name}\n"
+                f"变量: {it['offx_var']} / {it['offy_var']}\n"
+                f"尺寸: {it['size_opt']}\n"
+                f"{tags_line}"
+            )
+            self.sp_x.setValue(it["x"])
+            self.sp_y.setValue(it["y"])
+            self.sp_w.setValue(it["w"])
+            self.sp_h.setValue(it["h"])
+        else:
+            self.lbl_title.setText("未选择图标")
+            self.lbl_info.setText("")
+        self._syncing_ui = False
+
+    def on_preview_mode_changed(self):
+        mode = normalize_preview_mode(self.mode_combo.currentData())
+        self.canvas.preview_mode = mode
+        self.cfg["preview_mode"] = mode
+        save_ui_config(self.cfg)
+        self.canvas.update()
+
+    def on_list_selected(self, cur, _prev):
+        if self._syncing_ui or cur is None:
+            return
+        self.canvas.select(cur.data(ROLE_USER))
+        self.sync_editor()
+
+    def on_canvas_selected(self, _id):
+        self.refresh_list()
+        self.sync_editor()
+
+    def on_edit_committed(self):
+        self.push_undo(self._press_snapshot)
+        self._press_snapshot = None
+        self.sync_editor()
+        self.refresh_list()
+        self.mark_dirty()
+
+    def on_spin_changed(self, _v):
+        if self._syncing_ui:
+            return
+        it = self.canvas.selected()
+        if not it:
+            return
+        snap = self.snapshot()
+        sender = self.sender()
+        if sender is self.sp_w and self.canvas.lock_aspect:
+            it["w"] = self.sp_w.value()
+            it["h"] = max(16, int(round(it["w"] / max(0.1, it["aspect_ratio"]))))
+        elif sender is self.sp_h and self.canvas.lock_aspect:
+            it["h"] = self.sp_h.value()
+            it["w"] = max(16, int(round(it["h"] * it["aspect_ratio"])))
+        else:
+            it["x"], it["y"] = self.sp_x.value(), self.sp_y.value()
+            it["w"], it["h"] = self.sp_w.value(), self.sp_h.value()
+        self.push_undo(snap)
+        self.canvas.update()
+        self.sync_editor()
+        self.mark_dirty()
+
+    def toggle_hidden(self):
+        it = self.canvas.selected()
+        if not it:
+            return
+        hide_y = self.engine.spec.hide_y_threshold
+        snap = self.snapshot()
+        if it["y"] >= hide_y:
+            it["y"] = hide_y - 100
+        else:
+            it["y"] = hide_y + 20
+        self.push_undo(snap)
+        self.canvas.update()
+        self.sync_editor()
+        self.refresh_list()
+        self.mark_dirty()
+
+    def toggle_theme(self):
+        self.canvas.dark = not self.canvas.dark
+        self.cfg["transparency"] = 15 if self.canvas.dark else 0
+        save_ui_config(self.cfg)
+        self.canvas.update()
+
+    def reset_view(self):
+        self.canvas.zoom = 1.6
+        self.canvas.pan = QPointF(0, 0)
+        self.canvas.update()
+
+    # --- Keyboard Shortcuts ---------------------------------------------------
+    def keyPressEvent(self, e):
+        k, mods = e.key(), e.modifiers()
+        ctrl = has_mod(mods, MOD_CTRL)
+        if ctrl and k == KEY_S:
+            self.save()
+        elif ctrl and k == KEY_Z:
+            self.undo()
+        elif ctrl and k == KEY_Y:
+            self.redo()
+        elif k == KEY_ESC:
+            self.close()
+        elif k in (KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN) and self.canvas.selected() and not self.search.hasFocus():
+            it = self.canvas.selected()
+            step = 10 if has_mod(mods, MOD_SHIFT) else 1
+            snap = self.snapshot()
+            if k == KEY_LEFT:
+                it["x"] -= step
+            elif k == KEY_RIGHT:
+                it["x"] += step
+            elif k == KEY_UP:
+                it["y"] -= step
+            else:
+                it["y"] += step
+            self.push_undo(snap)
+            self.canvas.update()
+            self.sync_editor()
+            self.mark_dirty()
+        else:
+            super().keyPressEvent(e)
+
+    def closeEvent(self, e):
+        if self.dirty:
+            self.save()
+        save_ui_config(self.cfg)
+        super().closeEvent(e)
+````
+
+---
+
+### 68. `Z-Modules\icon-layout\app\icon-layout_config.json`
+
+* **文件名**：`icon-layout_config.json`
+* **相对路径**：`Z-Modules\icon-layout\app\icon-layout_config.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\icon-layout_config.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：10 行
+
+````json
+{
+  "transparency": 15,
+  "lock_aspect": true,
+  "auto_save": true,
+  "auto_reload_ahk": true,
+  "show_polar_grid": true,
+  "snap_guides": true,
+  "show_panel_bounds": true,
+  "preview_mode": "full"
+}
+````
+
+---
+
+### 69. `Z-Modules\icon-layout\app\layout_canvas.py`
+
+* **文件名**：`layout_canvas.py`
+* **相对路径**：`Z-Modules\icon-layout\app\layout_canvas.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\layout_canvas.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：360 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Interactive visual layout canvas mirroring RcLayout.UpdateLayout() and RcGdipRenderer.RenderCanvas().
+"""
+
+from .ahk_sync import RadialClusterSpec
+from .constants import (
+    AHK_DEADZONE_R,
+    PALETTE_BLACK,
+    PALETTE_BLACK_SUB,
+    PALETTE_ORANGE_LIGHT,
+    PALETTE_ROSE,
+    PALETTE_ROSE_LIGHT,
+)
+from .qt_compat import (
+    ALIGN_CENTER,
+    ANTIALIAS,
+    CURSOR_ARROW,
+    CURSOR_CLOSEDHAND,
+    CURSOR_FDIAG,
+    CURSOR_SIZEALL,
+    FOCUS_STRONG,
+    MOD_SHIFT,
+    MOUSE_LEFT,
+    MOUSE_MID,
+    NO_BRUSH,
+    PEN_DASH,
+    PEN_DOT,
+    QBrush,
+    QColor,
+    QPainter,
+    QPen,
+    QPointF,
+    QRectF,
+    QWidget,
+    SMOOTH_PIXMAP,
+    Signal,
+    evt_mods,
+    evt_pos,
+    has_mod,
+    make_ui_font,
+)
+
+
+def item_top_left(it: dict) -> tuple:
+    """Mirror RcLayout.ahk anchor logic (offset = icon top-left relative to cursor)."""
+    x, y = it["x"], it["y"]
+    if it.get("is_special_align"):
+        x -= it["w"]
+        y -= it["h"] // 2
+    return x, y
+
+
+def set_item_top_left(it: dict, tlx: int, tly: int):
+    if it.get("is_special_align"):
+        tlx += it["w"]
+        tly += it["h"] // 2
+    it["x"], it["y"] = int(round(tlx)), int(round(tly))
+
+
+class LayoutCanvas(QWidget):
+    selectionChanged = Signal(object)      # emits item id (str) or None
+    dragStarted = Signal()                 # emitted before move / resize modifies items
+    itemsEdited = Signal()                 # emitted after a finished drag / resize
+    itemsEditing = Signal()                # emitted continuously while dragging
+
+    HANDLE = 8
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.items = []
+        self.spec = RadialClusterSpec()
+        self.selected_id = None
+        self.zoom = 1.6
+        self.pan = QPointF(0, 0)
+        self.dark = False
+        self.show_grid = True
+        self.show_panel_bounds = True
+        self.snap = True
+        self.lock_aspect = True
+        self.preview_mode = "full"         # "full" | "image" | "pure_file"
+        self._drag_mode = None             # "move" | "resize" | "pan"
+        self._drag_start = QPointF()
+        self._drag_orig = None
+        self._moved = False
+
+        self.setMouseTracking(True)
+        self.setFocusPolicy(FOCUS_STRONG)
+        self.setMinimumSize(600, 500)
+
+    # --- Coordinate Transforms ------------------------------------------------
+    def origin_px(self) -> QPointF:
+        return QPointF(self.width() / 2 + self.pan.x(), self.height() / 2 + self.pan.y())
+
+    def to_screen(self, x, y) -> QPointF:
+        o = self.origin_px()
+        return QPointF(o.x() + x * self.zoom, o.y() + y * self.zoom)
+
+    def item_rect(self, it: dict) -> QRectF:
+        tlx, tly = item_top_left(it)
+        tl = self.to_screen(tlx, tly)
+        return QRectF(tl.x(), tl.y(), it["w"] * self.zoom, it["h"] * self.zoom)
+
+    def is_item_in_preview(self, it: dict) -> bool:
+        if it["y"] >= self.spec.hide_y_threshold:
+            return False
+        if self.preview_mode == "image":
+            return it["id"] in self.spec.image_mode_ids
+        if self.preview_mode == "pure_file":
+            return it["id"] in self.spec.pure_file_mode_ids
+        return True
+
+    def selected(self):
+        for it in self.items:
+            if it["id"] == self.selected_id:
+                return it
+        return None
+
+    def set_items(self, items: list, spec: RadialClusterSpec = None):
+        self.items = items
+        if spec is not None:
+            self.spec = spec
+        if not self.selected():
+            self.selected_id = None
+        self.update()
+
+    def select(self, item_id):
+        self.selected_id = item_id
+        self.update()
+
+    def hit_test(self, p: QPointF):
+        sel = self.selected()
+        if sel:
+            r = self.item_rect(sel)
+            h = QRectF(r.right() - self.HANDLE, r.bottom() - self.HANDLE, self.HANDLE * 2, self.HANDLE * 2)
+            if h.contains(p):
+                return sel, "resize"
+        for it in reversed(self.items):
+            if self.item_rect(it).contains(p):
+                return it, "move"
+        return None, None
+
+    # --- Panel Bounding Box (Mirrors RcLayout.UpdateLayout) -------------------
+    def _compute_panel_box_layout(self):
+        min_x = 999999
+        min_y = 999999
+        max_x = -999999
+        max_y = -999999
+        found = False
+
+        for it in self.items:
+            if not self.is_item_in_preview(it):
+                continue
+            tlx, tly = item_top_left(it)
+            min_x = min(min_x, tlx)
+            min_y = min(min_y, tly)
+            max_x = max(max_x, tlx + it["w"])
+            max_y = max(max_y, tly + it["h"])
+            found = True
+
+        if not found:
+            return None
+
+        pad = self.spec.bg_padding
+        return QRectF(min_x - pad, min_y - pad, (max_x - min_x) + pad * 2, (max_y - min_y) + pad * 2)
+
+    # --- Painting -------------------------------------------------------------
+    def paintEvent(self, _):
+        p = QPainter(self)
+        p.setRenderHint(ANTIALIAS)
+        p.setRenderHint(SMOOTH_PIXMAP)
+
+        bg = QColor("#1F1F23") if self.dark else QColor("#FFFFFF")
+        fg = QColor("#E4E4E7") if self.dark else QColor(PALETTE_BLACK)
+        grid = QColor(255, 255, 255, 28) if self.dark else QColor(0, 0, 0, 22)
+        p.fillRect(self.rect(), bg)
+        o = self.origin_px()
+
+        # 1. Grid (10px layout units) + polar rings
+        if self.show_grid:
+            p.setPen(QPen(grid, 1))
+            step = 10 * self.zoom
+            if step >= 6:
+                x = o.x() % step
+                while x < self.width():
+                    p.drawLine(QPointF(x, 0), QPointF(x, self.height()))
+                    x += step
+                y = o.y() % step
+                while y < self.height():
+                    p.drawLine(QPointF(0, y), QPointF(self.width(), y))
+                    y += step
+            p.setPen(QPen(QColor(PALETTE_ORANGE_LIGHT), 1, PEN_DOT))
+            p.setBrush(QBrush(NO_BRUSH))
+            for r in (50, 100, 150, 200):
+                p.drawEllipse(o, r * self.zoom, r * self.zoom)
+
+        # 2. Live Rounded-Rect Panel Preview (RcLayout + RcGdipRenderer)
+        if self.show_panel_bounds:
+            box = self._compute_panel_box_layout()
+            if box is not None:
+                tl = self.to_screen(box.left(), box.top())
+                screen_box = QRectF(tl.x(), tl.y(), box.width() * self.zoom, box.height() * self.zoom)
+                rgb = self.spec.bg_color_rgb
+                br = (rgb >> 16) & 0xFF
+                bg_c = (rgb >> 8) & 0xFF
+                bb = rgb & 0xFF
+                real_alpha = round(255 * (100 - self.spec.bg_transparency) / 100.0)
+                preview_alpha = max(24, min(72, real_alpha + 14))
+                radius_px = self.spec.bg_corner_radius * self.zoom
+
+                p.setBrush(QBrush(QColor(br, bg_c, bb, preview_alpha)))
+                p.setPen(QPen(QColor(148, 163, 184, 150), 1.2, PEN_DASH))
+                p.drawRoundedRect(screen_box, radius_px, radius_px)
+
+                p.setFont(make_ui_font(7.5))
+                p.setPen(QPen(QColor("#A1A1AA") if self.dark else QColor(PALETTE_BLACK_SUB), 1))
+                mode_label = {"full": "完整面板", "image": "图片模式", "pure_file": "纯文件模式"}.get(self.preview_mode, self.preview_mode)
+                p.drawText(
+                    QPointF(screen_box.left() + 6, screen_box.top() - 5),
+                    f"{mode_label} {int(round(box.width()))}×{int(round(box.height()))} "
+                    f"(pad={self.spec.bg_padding}, r={self.spec.bg_corner_radius}, {self.spec.bg_transparency}%透明)",
+                )
+
+        # 3. Deadzone, origin axes, hidden line
+        p.setBrush(QBrush(NO_BRUSH))
+        p.setPen(QPen(QColor(PALETTE_ROSE_LIGHT), 1, PEN_DASH))
+        p.drawEllipse(o, AHK_DEADZONE_R * self.zoom, AHK_DEADZONE_R * self.zoom)
+        p.setPen(QPen(QColor(PALETTE_ROSE), 1))
+        p.drawLine(QPointF(o.x() - 12, o.y()), QPointF(o.x() + 12, o.y()))
+        p.drawLine(QPointF(o.x(), o.y() - 12), QPointF(o.x(), o.y() + 12))
+
+        hide_y = self.spec.hide_y_threshold
+        hy = self.to_screen(0, hide_y).y()
+        p.setPen(QPen(QColor(PALETTE_BLACK_SUB), 1, PEN_DASH))
+        p.drawLine(QPointF(0, hy), QPointF(self.width(), hy))
+        p.setFont(make_ui_font(8))
+        p.drawText(QPointF(6, hy - 4), f"y >= {hide_y}: 隐藏区 (不显示在圆盘中)")
+
+        # 4. Items
+        p.setFont(make_ui_font(8, True))
+        for it in self.items:
+            r = self.item_rect(it)
+            hidden = it["y"] >= hide_y
+            in_preview = self.is_item_in_preview(it)
+
+            if hidden:
+                p.setOpacity(0.32)
+            elif not in_preview:
+                p.setOpacity(0.20)
+            else:
+                p.setOpacity(1.0)
+
+            pm = it.get("pixmap")
+            if pm is not None and not pm.isNull():
+                p.drawPixmap(r.toRect(), pm)
+            else:
+                p.setPen(QPen(fg, 1))
+                p.setBrush(QBrush(QColor(PALETTE_ORANGE_LIGHT)))
+                p.drawRoundedRect(r, 6, 6)
+                p.drawText(r, int(ALIGN_CENTER), it.get("fallback_text") or it["id"])
+
+            p.setOpacity(1.0)
+            if it["id"] == self.selected_id:
+                p.setPen(QPen(QColor(PALETTE_ROSE), 2))
+                p.setBrush(QBrush(NO_BRUSH))
+                p.drawRect(r.adjusted(-2, -2, 2, 2))
+                p.setBrush(QBrush(QColor(PALETTE_ROSE)))
+                p.drawRect(QRectF(r.right() - 4, r.bottom() - 4, 8, 8))
+                p.setPen(QPen(fg, 1))
+                tags = []
+                if it.get("is_keep_alive"):
+                    tags.append("保活")
+                if it.get("is_special_align"):
+                    tags.append("右对齐")
+                if hidden:
+                    tags.append("隐藏")
+                tag_str = ("  [" + "/".join(tags) + "]") if tags else ""
+                p.drawText(
+                    QPointF(r.left(), r.top() - 6),
+                    f"{it['title']}  ({it['x']}, {it['y']})  {it['w']}×{it['h']}{tag_str}",
+                )
+        p.end()
+
+    # --- Mouse Interaction ----------------------------------------------------
+    def mousePressEvent(self, e):
+        self.setFocus()
+        pos = evt_pos(e)
+        if e.button() == MOUSE_MID:
+            self._drag_mode = "pan"
+            self._drag_start = pos
+            self._drag_orig = QPointF(self.pan)
+            self.setCursor(CURSOR_CLOSEDHAND)
+            return
+        if e.button() != MOUSE_LEFT:
+            return
+        it, mode = self.hit_test(pos)
+        self.selected_id = it["id"] if it else None
+        self.selectionChanged.emit(self.selected_id)
+        if it:
+            self.dragStarted.emit()
+            self._drag_mode = mode
+            self._drag_start = pos
+            self._drag_orig = dict(x=it["x"], y=it["y"], w=it["w"], h=it["h"], tl=item_top_left(it))
+            self._moved = False
+        self.update()
+
+    def mouseMoveEvent(self, e):
+        pos = evt_pos(e)
+        if self._drag_mode == "pan":
+            d = pos - self._drag_start
+            self.pan = QPointF(self._drag_orig.x() + d.x(), self._drag_orig.y() + d.y())
+            self.update()
+            return
+        it = self.selected()
+        if self._drag_mode and it:
+            dx = (pos.x() - self._drag_start.x()) / self.zoom
+            dy = (pos.y() - self._drag_start.y()) / self.zoom
+            grid = 5 if (self.snap and not has_mod(evt_mods(e), MOD_SHIFT)) else 1
+            if self._drag_mode == "move":
+                tlx = round((self._drag_orig["tl"][0] + dx) / grid) * grid
+                tly = round((self._drag_orig["tl"][1] + dy) / grid) * grid
+                set_item_top_left(it, tlx, tly)
+            else:
+                tl = self._drag_orig["tl"]
+                if self.lock_aspect:
+                    nh = max(16, int(round(self._drag_orig["h"] + dy)))
+                    nw = max(16, int(round(nh * it["aspect_ratio"])))
+                else:
+                    nw = max(16, int(round(self._drag_orig["w"] + dx)))
+                    nh = max(16, int(round(self._drag_orig["h"] + dy)))
+                it["w"], it["h"] = nw, nh
+                set_item_top_left(it, tl[0], tl[1])
+            self._moved = True
+            self.itemsEditing.emit()
+            self.update()
+            return
+        _, mode = self.hit_test(pos)
+        self.setCursor(CURSOR_FDIAG if mode == "resize" else CURSOR_SIZEALL if mode == "move" else CURSOR_ARROW)
+
+    def mouseReleaseEvent(self, _e):
+        was = self._drag_mode
+        self._drag_mode = None
+        self.unsetCursor()
+        if was in ("move", "resize") and self._moved:
+            self.itemsEdited.emit()
+
+    def wheelEvent(self, e):
+        delta = e.angleDelta().y()
+        if delta == 0:
+            return
+        factor = 1.12 if delta > 0 else 1 / 1.12
+        new_zoom = max(0.5, min(5.0, self.zoom * factor))
+        pos = evt_pos(e)
+        o_before = self.origin_px()
+        lx = (pos.x() - o_before.x()) / self.zoom
+        ly = (pos.y() - o_before.y()) / self.zoom
+        self.zoom = new_zoom
+        after = self.to_screen(lx, ly)
+        self.pan = QPointF(self.pan.x() + pos.x() - after.x(), self.pan.y() + pos.y() - after.y())
+        self.update()
+````
+
+---
+
+### 70. `Z-Modules\icon-layout\app\qt_compat.py`
+
+* **文件名**：`qt_compat.py`
+* **相对路径**：`Z-Modules\icon-layout\app\qt_compat.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\qt_compat.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：125 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Adaptive Qt import layer (PySide6 / PyQt6 / PyQt5) and shared UI helpers.
+"""
+
+try:
+    from PySide6 import QtCore, QtGui, QtWidgets
+    from PySide6.QtCore import Qt, QTimer, Signal, QSize, QRectF, QRect, QPointF
+    from PySide6.QtWidgets import (
+        QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
+        QPushButton, QListWidget, QListWidgetItem, QComboBox,
+        QLineEdit, QAbstractItemView, QFrame, QSpinBox
+    )
+    from PySide6.QtGui import (
+        QIcon, QFont, QColor, QPixmap, QPainter, QBrush, QPen
+    )
+    QT_FRAMEWORK = "PySide6"
+except ImportError:
+    try:
+        from PyQt6 import QtCore, QtGui, QtWidgets
+        from PyQt6.QtCore import Qt, QTimer, pyqtSignal as Signal, QSize, QRectF, QRect, QPointF
+        from PyQt6.QtWidgets import (
+            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
+            QPushButton, QListWidget, QListWidgetItem, QComboBox,
+            QLineEdit, QAbstractItemView, QFrame, QSpinBox
+        )
+        from PyQt6.QtGui import (
+            QIcon, QFont, QColor, QPixmap, QPainter, QBrush, QPen
+        )
+        QT_FRAMEWORK = "PyQt6"
+    except ImportError:
+        from PyQt5 import QtCore, QtGui, QtWidgets
+        from PyQt5.QtCore import Qt, QTimer, pyqtSignal as Signal, QSize, QRectF, QRect, QPointF
+        from PyQt5.QtWidgets import (
+            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
+            QPushButton, QListWidget, QListWidgetItem, QComboBox,
+            QLineEdit, QAbstractItemView, QFrame, QSpinBox
+        )
+        from PyQt5.QtGui import (
+            QIcon, QFont, QColor, QPixmap, QPainter, QBrush, QPen
+        )
+        QT_FRAMEWORK = "PyQt5"
+
+if hasattr(Qt, "WindowType"):
+    KEY_ESC = Qt.Key.Key_Escape
+    KEY_UP = Qt.Key.Key_Up
+    KEY_DOWN = Qt.Key.Key_Down
+    KEY_LEFT = Qt.Key.Key_Left
+    KEY_RIGHT = Qt.Key.Key_Right
+    KEY_Z = Qt.Key.Key_Z
+    KEY_Y = Qt.Key.Key_Y
+    KEY_S = Qt.Key.Key_S
+    MOD_CTRL = Qt.KeyboardModifier.ControlModifier
+    MOD_SHIFT = Qt.KeyboardModifier.ShiftModifier
+    MOUSE_LEFT = Qt.MouseButton.LeftButton
+    MOUSE_MID = Qt.MouseButton.MiddleButton
+    SCROLL_PER_PIXEL = QAbstractItemView.ScrollMode.ScrollPerPixel
+    ALIGN_CENTER = Qt.AlignmentFlag.AlignCenter
+    PEN_DASH = Qt.PenStyle.DashLine
+    PEN_DOT = Qt.PenStyle.DotLine
+    NO_BRUSH = Qt.BrushStyle.NoBrush
+    ANTIALIAS = QPainter.RenderHint.Antialiasing
+    SMOOTH_PIXMAP = QPainter.RenderHint.SmoothPixmapTransform
+    CURSOR_ARROW = Qt.CursorShape.ArrowCursor
+    CURSOR_POINTER = Qt.CursorShape.PointingHandCursor
+    CURSOR_SIZEALL = Qt.CursorShape.SizeAllCursor
+    CURSOR_CLOSEDHAND = Qt.CursorShape.ClosedHandCursor
+    CURSOR_FDIAG = Qt.CursorShape.SizeFDiagCursor
+    ROLE_USER = Qt.ItemDataRole.UserRole
+    SHAPE_HLINE = QFrame.Shape.HLine
+    FOCUS_STRONG = Qt.FocusPolicy.StrongFocus
+else:
+    KEY_ESC = Qt.Key_Escape
+    KEY_UP = Qt.Key_Up
+    KEY_DOWN = Qt.Key_Down
+    KEY_LEFT = Qt.Key_Left
+    KEY_RIGHT = Qt.Key_Right
+    KEY_Z = Qt.Key_Z
+    KEY_Y = Qt.Key_Y
+    KEY_S = Qt.Key_S
+    MOD_CTRL = Qt.ControlModifier
+    MOD_SHIFT = Qt.ShiftModifier
+    MOUSE_LEFT = Qt.LeftButton
+    MOUSE_MID = Qt.MiddleButton
+    SCROLL_PER_PIXEL = QAbstractItemView.ScrollPerPixel
+    ALIGN_CENTER = Qt.AlignCenter
+    PEN_DASH = Qt.DashLine
+    PEN_DOT = Qt.DotLine
+    NO_BRUSH = Qt.NoBrush
+    ANTIALIAS = QPainter.Antialiasing
+    SMOOTH_PIXMAP = QPainter.SmoothPixmapTransform
+    CURSOR_ARROW = Qt.ArrowCursor
+    CURSOR_POINTER = Qt.PointingHandCursor
+    CURSOR_SIZEALL = Qt.SizeAllCursor
+    CURSOR_CLOSEDHAND = Qt.ClosedHandCursor
+    CURSOR_FDIAG = Qt.SizeFDiagCursor
+    ROLE_USER = Qt.UserRole
+    SHAPE_HLINE = QFrame.HLine
+    FOCUS_STRONG = Qt.StrongFocus
+
+
+def make_ui_font(pt_size: float, bold: bool = False) -> QFont:
+    f = QFont()
+    f.setFamilies(["Consolas", "Microsoft YaHei UI"])
+    f.setPointSizeF(pt_size)
+    if bold:
+        f.setBold(True)
+    return f
+
+
+def evt_pos(e) -> QPointF:
+    if hasattr(e, "position"):
+        return QPointF(e.position())
+    return QPointF(e.pos())
+
+
+def evt_mods(e):
+    return e.modifiers()
+
+
+def has_mod(mods, flag) -> bool:
+    try:
+        return bool(mods & flag)
+    except TypeError:
+        return bool(int(mods) & int(flag))
+````
+
+---
+
+### 71. `Z-Modules\pwa-manager\PwaConfig.ahk`
 
 * **文件名**：`PwaConfig.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaConfig.ahk`
@@ -4511,7 +5101,7 @@ class PwaConfig {
 
 ---
 
-### 56. `Z-Modules\pwa-manager\PwaModeConverter.ahk`
+### 72. `Z-Modules\pwa-manager\PwaModeConverter.ahk`
 
 * **文件名**：`PwaModeConverter.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaModeConverter.ahk`
@@ -4641,7 +5231,7 @@ class PwaModeConverter {
 
 ---
 
-### 57. `Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
+### 73. `Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
 
 * **文件名**：`PwaSlotTransfer.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
@@ -4843,7 +5433,7 @@ class PwaSlotTransfer {
 
 ---
 
-### 58. `Z-Modules\pwa-manager\PwaUiaHelper.ahk`
+### 74. `Z-Modules\pwa-manager\PwaUiaHelper.ahk`
 
 * **文件名**：`PwaUiaHelper.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaUiaHelper.ahk`
@@ -4996,7 +5586,7 @@ class PwaUiaHelper {
 
 ---
 
-### 59. `Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
+### 75. `Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
 
 * **文件名**：`PwaUrlExtractor.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
@@ -5460,7 +6050,7 @@ class PwaUrlExtractor {
 
 ---
 
-### 60. `Z-Modules\pwa-manager\PwaWindowGuard.ahk`
+### 76. `Z-Modules\pwa-manager\PwaWindowGuard.ahk`
 
 * **文件名**：`PwaWindowGuard.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaWindowGuard.ahk`
@@ -5669,7 +6259,7 @@ class PwaWindowGuard {
 
 ---
 
-### 61. `Z-Modules\sitesearch\SsAiUpload.ahk`
+### 77. `Z-Modules\sitesearch\SsAiUpload.ahk`
 
 * **文件名**：`SsAiUpload.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsAiUpload.ahk`
@@ -6393,7 +6983,7 @@ TriggerOpenAIUploadNewWindow(customText := "", autoSend := false) {
 
 ---
 
-### 62. `Z-Modules\sitesearch\SsDesktopTools.ahk`
+### 78. `Z-Modules\sitesearch\SsDesktopTools.ahk`
 
 * **文件名**：`SsDesktopTools.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsDesktopTools.ahk`
@@ -6504,7 +7094,7 @@ SearchAnytxtWithClipboard() {
 
 ---
 
-### 63. `Z-Modules\sitesearch\SsEditorActions.ahk`
+### 79. `Z-Modules\sitesearch\SsEditorActions.ahk`
 
 * **文件名**：`SsEditorActions.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsEditorActions.ahk`
@@ -6842,7 +7432,7 @@ GetTargetWindowUnderMouse(screenX, screenY) {
 
 ---
 
-### 64. `Z-Modules\sitesearch\SsGoogleLens.ahk`
+### 80. `Z-Modules\sitesearch\SsGoogleLens.ahk`
 
 * **文件名**：`SsGoogleLens.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsGoogleLens.ahk`
@@ -7361,7 +7951,7 @@ GetClipboardImageFiles() {
 
 ---
 
-### 65. `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
+### 81. `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
 
 * **文件名**：`SsTriggerAndPrompt.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
@@ -7531,7 +8121,7 @@ OpenPromptUI(*)            => OpenSitePromptManager("gemini")
 
 ---
 
-### 66. `Z-Modules\sitesearch\SsWebSearch.ahk`
+### 82. `Z-Modules\sitesearch\SsWebSearch.ahk`
 
 * **文件名**：`SsWebSearch.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsWebSearch.ahk`
@@ -8025,7 +8615,7 @@ TriggerYouGlish(*) {
 
 ---
 
-### 67. `Z-Modules\symbol-input\run_symbol.vbs`
+### 83. `Z-Modules\symbol-input\run_symbol.vbs`
 
 * **文件名**：`run_symbol.vbs`
 * **相对路径**：`Z-Modules\symbol-input\run_symbol.vbs`
@@ -8051,7 +8641,7 @@ WshShell.Run cmd, 0, False
 
 ---
 
-### 68. `Z-Modules\symbol-input\run_test_Python.bat`
+### 84. `Z-Modules\symbol-input\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\symbol-input\run_test_Python.bat`
@@ -8134,7 +8724,7 @@ exit
 
 ---
 
-### 69. `Z-Modules\symbol-input\symbol_input.py`
+### 85. `Z-Modules\symbol-input\symbol_input.py`
 
 * **文件名**：`symbol_input.py`
 * **相对路径**：`Z-Modules\symbol-input\symbol_input.py`
@@ -9258,7 +9848,7 @@ if __name__ == "__main__":
 
 ---
 
-### 70. `Z-Modules\symbol-input\symbols_config.json`
+### 86. `Z-Modules\symbol-input\symbols_config.json`
 
 * **文件名**：`symbols_config.json`
 * **相对路径**：`Z-Modules\symbol-input\symbols_config.json`

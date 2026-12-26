@@ -6,7 +6,8 @@
 
 A_MaxHotkeysPerInterval := 99000
 
-; --- 悬浮图标自动消失时间配置 (单位: 毫秒 ms，修改保存后自动热重载生效) ---
+; --- 悬浮图标自动消失时间与全局缩放配置 (单位: 毫秒 ms，修改保存后自动热重载生效) ---
+global CFG_RadialIconScale          := 1.4      ; 悬浮图标与布局整体缩放倍率 (1.0 为原始大小，1.2 为放大 1.2 倍，同时等比缩放位置以保持无重叠间距)
 global CFG_RadialFullDisplayMs      := 5500     ; 完整面板展示时长 (ms)：主动呼出(F1/右键长按/托盘)、拖拽松手、点击空白处或复制/粘贴等保活图标重置周期 (原 4000ms + 1500ms)
 global CFG_RadialBriefDisplayMs     := 4000     ; 局部/划词展示时长 (ms)：鼠标划词选中文本、剪贴板自动识别新图片/文件时的展示时长 (原 2500ms + 1500ms)
 global CFG_RadialItemDisplayMs      := 3500     ; 单个悬浮图标展示时长 (ms)：单独调用 ShowItem / Show*Icon 时的默认展示时长 (原 2000ms + 1500ms)

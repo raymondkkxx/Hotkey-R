@@ -27,9 +27,11 @@ class PinnedClusterManager {
 
     ; --- 构建当前所有启用图标的 JSON 数组 ---
     static BuildItemsJson() {
-        global g_CurrentScale
+        global g_CurrentScale, CFG_RadialIconScale
         RadialCluster.Init()
-        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        dpiScale  := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        iconScale := (IsSet(CFG_RadialIconScale) && CFG_RadialIconScale > 0) ? CFG_RadialIconScale : 1.0
+        scale     := dpiScale * iconScale
 
         hasPendingOriginal := RadialCluster.IsRecordOriginalPending()
         itemsJson := "["
@@ -41,6 +43,7 @@ class PinnedClusterManager {
             if (item.offY >= 230)
                 continue
 
+            RcGdipRenderer.CalcItemScaledSize(item, scale)
             iw := (item.customW > 0) ? item.customW : Round(44 * scale)
             ih := (item.customH > 0) ? item.customH : Round(44 * scale)
             ix := Round(item.offX * scale)

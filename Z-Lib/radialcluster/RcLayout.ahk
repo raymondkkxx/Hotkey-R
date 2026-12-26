@@ -7,11 +7,13 @@
 class RcLayout {
     ; --- 动态计算所有可见图标的紧贴外接矩形，四周留出 10px 边距 ---
     static UpdateLayout() {
-        global g_AnchorX, g_AnchorY, g_CurrentScale
+        global g_AnchorX, g_AnchorY, g_CurrentScale, CFG_RadialIconScale
         global g_MonLeft, g_MonTop, g_MonRight, g_MonBottom
 
-        scale := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
-        pad   := Round(RcState.BG_PADDING * scale)
+        dpiScale  := (IsSet(g_CurrentScale) && g_CurrentScale > 0) ? g_CurrentScale : 1.0
+        iconScale := (IsSet(CFG_RadialIconScale) && CFG_RadialIconScale > 0) ? CFG_RadialIconScale : 1.0
+        scale     := dpiScale * iconScale
+        pad       := Round(RcState.BG_PADDING * dpiScale)
 
         minX := 999999, minY := 999999
         maxX := -999999, maxY := -999999

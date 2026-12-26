@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-26 16:24:11  
+> **生成时间**：2026-12-26 20:02:05  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **26 ~ 40** | **15** 个文件 | **8844** 行 | 源码大小 **322.15 KB**）  
-> **全局总计**：共 **3** 卷 | **70** 个模块与脚本 | 总行数：**25076** 行 | 源码总大小：**953.08 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 48** | **16** 个文件 | **8847** 行 | 源码大小 **322.18 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**25740** 行 | 源码总大小：**977.46 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 25 | 25 | 7262 | 316.4 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 26 ~ 40 | 15 | 8844 | 322.15 |
-| 3/3 | `all-AHKs-part3.md` | 41 ~ 70 | 30 | 8970 | 314.52 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7444 | 325.34 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 48 | 16 | 8847 | 322.18 |
+| 3/3 | `all-AHKs-part3.md` | 49 ~ 86 | 38 | 9449 | 329.95 |
 
 ---
 
@@ -21,27 +21,44 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 26 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
-| 27 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
-| 28 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
-| 29 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 12.08 | 290 |
-| 30 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 11.12 | 430 |
-| 31 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 21.23 | 585 |
-| 32 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 2.75 | 117 |
-| 33 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.16 | 182 |
-| 34 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 9.75 | 279 |
-| 35 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 17.73 | 559 |
-| 36 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 25.7 | 684 |
-| 37 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 19.98 | 503 |
-| 38 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
-| 39 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
-| 40 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 35.25 | 969 |
+| 33 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
+| 34 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
+| 35 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
+| 36 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
+| 37 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 12.08 | 290 |
+| 38 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 11.12 | 430 |
+| 39 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 21.23 | 585 |
+| 40 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 2.75 | 117 |
+| 41 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.16 | 182 |
+| 42 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 9.75 | 279 |
+| 43 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 17.73 | 559 |
+| 44 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 25.7 | 684 |
+| 45 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 19.98 | 503 |
+| 46 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
+| 47 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
+| 48 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 35.25 | 969 |
 
 ---
 
 ## 💻 本卷代码正文详情 (Part 2/3)
 
-### 26. `Z-Modules\pinned_cluster_server.py`
+### 33. `Z-Modules\pinned_cluster_config.json`
+
+* **文件名**：`pinned_cluster_config.json`
+* **相对路径**：`Z-Modules\pinned_cluster_config.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_config.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：3 行
+
+````json
+{
+  "transparency": 95
+}
+````
+
+---
+
+### 34. `Z-Modules\pinned_cluster_server.py`
 
 * **文件名**：`pinned_cluster_server.py`
 * **相对路径**：`Z-Modules\pinned_cluster_server.py`
@@ -1269,7 +1286,7 @@ if __name__ == "__main__":
 
 ---
 
-### 27. `Z-Modules\window_list_config.json`
+### 35. `Z-Modules\window_list_config.json`
 
 * **文件名**：`window_list_config.json`
 * **相对路径**：`Z-Modules\window_list_config.json`
@@ -1286,7 +1303,7 @@ if __name__ == "__main__":
 
 ---
 
-### 28. `Z-Modules\window_list_server.py`
+### 36. `Z-Modules\window_list_server.py`
 
 * **文件名**：`window_list_server.py`
 * **相对路径**：`Z-Modules\window_list_server.py`
@@ -3697,7 +3714,7 @@ if __name__ == "__main__":
 
 ---
 
-### 29. `Z-Modules\Hotkeys\HkAutoReload.ahk`
+### 37. `Z-Modules\Hotkeys\HkAutoReload.ahk`
 
 * **文件名**：`HkAutoReload.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkAutoReload.ahk`
@@ -3936,7 +3953,7 @@ ResolvePythonScriptPath(pyName, fullTitle) {
         IsSet(APP_LauncherManagerPy) ? APP_LauncherManagerPy : "",
         IsSet(APP_SymbolInputPy) ? APP_SymbolInputPy : "",
         A_ScriptDir "\Z-Modules\symbol-input\symbol_input.py",
-        A_ScriptDir "\Z-Modules\icon_layout\icon_layout.py",
+        A_ScriptDir "\Z-Modules\icon-layout\icon-layout.py",
         IsSet(APP_AssetsGalleryMd) ? APP_AssetsGalleryMd : "",
         IsSet(APP_CodePacker) ? APP_CodePacker : "",
         A_ScriptDir "\Z-Python\codes\codes_pack\codes_pack.py",
@@ -4000,7 +4017,7 @@ RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound 
 
 ---
 
-### 30. `Z-Modules\Hotkeys\HkFunctionKeys.ahk`
+### 38. `Z-Modules\Hotkeys\HkFunctionKeys.ahk`
 
 * **文件名**：`HkFunctionKeys.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkFunctionKeys.ahk`
@@ -4443,7 +4460,7 @@ $!Left::NavigateBackUnderMouse(false)
 
 ---
 
-### 31. `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
+### 39. `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
 
 * **文件名**：`HkMouseAndSideButtons.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
@@ -5041,7 +5058,7 @@ HandleHomeKey(*) {
 
 ---
 
-### 32. `Z-Modules\Hotkeys\HkMultiTap.ahk`
+### 40. `Z-Modules\Hotkeys\HkMultiTap.ahk`
 
 * **文件名**：`HkMultiTap.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkMultiTap.ahk`
@@ -5171,7 +5188,7 @@ QuadIAction() {
 
 ---
 
-### 33. `Z-Modules\Hotkeys\HkPrefixLayers.ahk`
+### 41. `Z-Modules\Hotkeys\HkPrefixLayers.ahk`
 
 * **文件名**：`HkPrefixLayers.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkPrefixLayers.ahk`
@@ -5366,7 +5383,7 @@ ResetBackslashTapCount() {
 
 ---
 
-### 34. `Z-Modules\Hotkeys\HkState.ahk`
+### 42. `Z-Modules\Hotkeys\HkState.ahk`
 
 * **文件名**：`HkState.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkState.ahk`
@@ -5658,7 +5675,7 @@ NavigateBackUnderMouse(fromSideButton := false) {
 
 ---
 
-### 35. `Z-Modules\Hotkeys\HkWindowAndTile.ahk`
+### 43. `Z-Modules\Hotkeys\HkWindowAndTile.ahk`
 
 * **文件名**：`HkWindowAndTile.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkWindowAndTile.ahk`
@@ -6230,7 +6247,7 @@ OnArrowKeyDown(dir) {
 
 ---
 
-### 36. `Z-Modules\WindowTileManager\WtmAutoTile.ahk`
+### 44. `Z-Modules\WindowTileManager\WtmAutoTile.ahk`
 
 * **文件名**：`WtmAutoTile.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmAutoTile.ahk`
@@ -6927,7 +6944,7 @@ class WtmAutoTile {
 
 ---
 
-### 37. `Z-Modules\WindowTileManager\WtmGeometry.ahk`
+### 45. `Z-Modules\WindowTileManager\WtmGeometry.ahk`
 
 * **文件名**：`WtmGeometry.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmGeometry.ahk`
@@ -7443,7 +7460,7 @@ class WtmGeometry {
 
 ---
 
-### 38. `Z-Modules\WindowTileManager\WtmPinManager.ahk`
+### 46. `Z-Modules\WindowTileManager\WtmPinManager.ahk`
 
 * **文件名**：`WtmPinManager.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmPinManager.ahk`
@@ -7889,7 +7906,7 @@ class WtmPinManager {
 
 ---
 
-### 39. `Z-Modules\WindowTileManager\WtmState.ahk`
+### 47. `Z-Modules\WindowTileManager\WtmState.ahk`
 
 * **文件名**：`WtmState.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmState.ahk`
@@ -8098,7 +8115,7 @@ class WtmState {
 
 ---
 
-### 40. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
+### 48. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
 
 * **文件名**：`WtmTileActions.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmTileActions.ahk`
