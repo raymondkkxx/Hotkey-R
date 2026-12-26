@@ -15,9 +15,9 @@ global CFG_CloseSessionDisplayMs    := 3000     ; 关闭/恢复浏览器标签�
 ; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
 
 ; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
-global CFG_PromptManagerOffsetX := -190     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
-global CFG_PromptManagerOffsetY := 40
-global CFG_PromptManagerSize    := "h38 w-1"
+global CFG_PromptManagerOffsetX := -195     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
+global CFG_PromptManagerOffsetY := 39
+global CFG_PromptManagerSize    := "h39 w-1"
 global CFG_PromptOffsetX        := -50     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
 global CFG_PromptOffsetY        := 425
 global CFG_PromptSize           := "h30 w-1"
@@ -147,7 +147,7 @@ global CFG_OriginalSize         := "h48 w-1"
 ; [左下至正左：双 TTS 与多模态发音组]
 global CFG_KokoroOffsetX        := -210     ; Kokoro TTS (h40)：7点钟方向
 global CFG_KokoroOffsetY        := -7
-global CFG_KokoroSize           := "h47 w-1"
+global CFG_KokoroSize           := "h44 w-1"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
 global CFG_ChatTTSOffsetY       := 665
 global CFG_ChatTTSSize          := "h38 w-1"
