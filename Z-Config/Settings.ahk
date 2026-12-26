@@ -15,189 +15,189 @@ global CFG_CloseSessionDisplayMs    := 3000     ; 关闭/恢复浏览器标签�
 ; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
 
 ; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
-global CFG_PromptManagerOffsetX := -195     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
-global CFG_PromptManagerOffsetY := 39
-global CFG_PromptManagerSize    := "h39 w-1"
-global CFG_PromptOffsetX        := -50     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
-global CFG_PromptOffsetY        := 425
-global CFG_PromptSize           := "h30 w-1"
-global CFG_SnipastePasteOffsetX := -155     ; Snipaste 贴图 (h46)：位于 Gemini 左侧紧邻位置
-global CFG_SnipastePasteOffsetY := -155
-global CFG_SnipastePasteSize    := "h46 w-1"
-global CFG_OpenAIOffsetX        := -208      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
-global CFG_OpenAIOffsetY        := -104
-global CFG_OpenAISize           := "h41 w-1"
-global CFG_WeChatOffsetX        := -110        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
-global CFG_WeChatOffsetY        := -154
-global CFG_WeChatSize           := "h43 w-1"
-global CFG_GeminiOffsetX        := -109      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
-global CFG_GeminiOffsetY        := -106
-global CFG_GeminiSize           := "h44 w-1"
-global CFG_ClaudeOffsetX        := -160     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
-global CFG_ClaudeOffsetY        := -110
-global CFG_ClaudeSize           := "h44 w-1"
-global CFG_PadlockOffsetX       := -63     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
-global CFG_PadlockOffsetY       := -106
+global CFG_PromptManagerOffsetX := -175     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
+global CFG_PromptManagerOffsetY := 34
+global CFG_PromptManagerSize    := "h36 w-1"
+global CFG_PromptOffsetX        := 199     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
+global CFG_PromptOffsetY        := -165
+global CFG_PromptSize           := "h16 w-1"
+global CFG_SnipastePasteOffsetX := -135     ; Snipaste 贴图 (h46)：位于 Gemini 左侧紧邻位置
+global CFG_SnipastePasteOffsetY := -130
+global CFG_SnipastePasteSize    := "h40 w-1"
+global CFG_OpenAIOffsetX        := -180      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
+global CFG_OpenAIOffsetY        := -85
+global CFG_OpenAISize           := "h40 w-1"
+global CFG_WeChatOffsetX        := -95        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
+global CFG_WeChatOffsetY        := -130
+global CFG_WeChatSize           := "h40 w-1"
+global CFG_GeminiOffsetX        := -95      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
+global CFG_GeminiOffsetY        := -85
+global CFG_GeminiSize           := "h40 w-1"
+global CFG_ClaudeOffsetX        := -137     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
+global CFG_ClaudeOffsetY        := -85
+global CFG_ClaudeSize           := "h40 w-1"
+global CFG_PadlockOffsetX       := -55     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -85
 global CFG_PadlockSize          := "h43 w-1"
 
 ; [聚合多功能全网搜索中心]
-global CFG_QuickAllOffsetX      := -100       ; 聚合搜索 (h44)：12点钟正上方核心带
-global CFG_QuickAllOffsetY      := -50
-global CFG_QuickAllSize         := "h44 w-1"
+global CFG_QuickAllOffsetX      := 180       ; 聚合搜索 (h44)：12点钟正上方核心带
+global CFG_QuickAllOffsetY      := -129
+global CFG_QuickAllSize         := "h37 w-1"
 
 ; [截屏与贴图组]
-global CFG_PixPinOffsetX        := 79       ; PixPin 截图：11点方向偏内圈
-global CFG_PixPinOffsetY        := 88
+global CFG_PixPinOffsetX        := 35       ; PixPin 截图：11点方向偏内圈
+global CFG_PixPinOffsetY        := 70
 global CFG_PixPinSize           := "h39 w-1"
-global CFG_SnipasteOffsetX      := 38       ; Snipaste 贴图：与 PixPin 相邻呼应
-global CFG_SnipasteOffsetY      := 86
-global CFG_SnipasteSize         := "h42 w-1"
+global CFG_SnipasteOffsetX      := 0       ; Snipaste 贴图：与 PixPin 相邻呼应
+global CFG_SnipasteOffsetY      := 75
+global CFG_SnipasteSize         := "h36 w-1"
 
 ; [OCR 文本识别与 MarkText 摘抄组]
 global CFG_OcrOffsetX           := 210      ; 位于 PixPin(71) 顺时针外侧，避免重叠
 global CFG_OcrOffsetY           := 485
 global CFG_OcrSize              := "h44 w-1"
-global CFG_ExcerptOffsetX       := 120      ; 摘抄图标：位于 OCR(119) 顺时针同轴外侧
-global CFG_ExcerptOffsetY       := 85
-global CFG_ExcerptSize          := "h44 w-1"
+global CFG_ExcerptOffsetX       := 75      ; 摘抄图标：位于 OCR(119) 顺时针同轴外侧
+global CFG_ExcerptOffsetY       := 72
+global CFG_ExcerptSize          := "h37 w-1"
 
 ; [右上至正右：长/短视频与全网搜索组]
-global CFG_YouTubeOffsetX       := 96       ; YouTube (84x84)：11点半至12点方向
-global CFG_YouTubeOffsetY       := -50
+global CFG_YouTubeOffsetX       := 0       ; YouTube (84x84)：11点半至12点方向
+global CFG_YouTubeOffsetY       := -41
 global CFG_YouTubeSize          := "h37 w-1"
-global CFG_GithubOffsetX        := -15      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
-global CFG_GithubOffsetY        := -105
-global CFG_GithubSize           := "h44 w-1"
-global CFG_XOffsetX             := 79       ; X (Twitter) (h44)：12点半方向
-global CFG_XOffsetY             := -104
-global CFG_XSize                := "h45 w-1"
+global CFG_GithubOffsetX        := 0      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
+global CFG_GithubOffsetY        := -85
+global CFG_GithubSize           := "h40 w-1"
+global CFG_XOffsetX             := 135       ; X (Twitter) (h44)：12点半方向
+global CFG_XOffsetY             := -129
+global CFG_XSize                := "h41 w-1"
 global CFG_TikTokOffsetX        := 40      ; TikTok (h44)：2点方向
 global CFG_TikTokOffsetY        := 310
 global CFG_TikTokSize           := "h50 w-1"
-global CFG_RedditOffsetX        := 35       ; Reddit (h44)：2点方向外圈
-global CFG_RedditOffsetY        := -102
-global CFG_RedditSize           := "h42 w-1"
-global CFG_DouYinOffsetX        := 51       ; 抖音 (h44)：2点半方向
-global CFG_DouYinOffsetY        := -55
-global CFG_DouYinSize           := "h42 w-1"
-global CFG_GoogleOffsetX        := 149      ; Google 搜索 (37x37)：3点半方向
-global CFG_GoogleOffsetY        := 35
-global CFG_GoogleSize           := "h46 w-1"
-global CFG_GoogleImageOffsetX   := 99      ; Google 图片 (h52)：4点钟方向
-global CFG_GoogleImageOffsetY   := 35
-global CFG_GoogleImageSize      := "h46 w-1"
+global CFG_RedditOffsetX        := 43       ; Reddit (h44)：2点方向外圈
+global CFG_RedditOffsetY        := -84
+global CFG_RedditSize           := "h38 w-1"
+global CFG_DouYinOffsetX        := 90       ; 抖音 (h44)：2点半方向
+global CFG_DouYinOffsetY        := -85
+global CFG_DouYinSize           := "h38 w-1"
+global CFG_GoogleOffsetX        := 94      ; Google 搜索 (37x37)：3点半方向
+global CFG_GoogleOffsetY        := 32
+global CFG_GoogleSize           := "h38 w-1"
+global CFG_GoogleImageOffsetX   := 135      ; Google 图片 (h52)：4点钟方向
+global CFG_GoogleImageOffsetY   := 31
+global CFG_GoogleImageSize      := "h38 w-1"
 
-global CFG_GoogleLensOffsetX    := -210     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
-global CFG_GoogleLensOffsetY    := -155
-global CFG_GoogleLensSize       := "h45 w-1"
+global CFG_GoogleLensOffsetX    := -180     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
+global CFG_GoogleLensOffsetY    := -130
+global CFG_GoogleLensSize       := "h40 w-1"
 
 ; [Edge 与 Firefox 默认引擎浏览器搜索 (紧邻 Google 附近布局)]
-global CFG_EdgeOffsetX          := 200      ; Edge 搜索：位于 Google 顺时针外侧
-global CFG_EdgeOffsetY          := 36
-global CFG_EdgeSize             := "h44 w-1"
+global CFG_EdgeOffsetX          := 90      ; Edge 搜索：位于 Google 顺时针外侧
+global CFG_EdgeOffsetY          := 305
+global CFG_EdgeSize             := "h38 w-1"
 global CFG_FirefoxOffsetX       := 311      ; Firefox 搜索：位于 Edge 下方，与全网搜索组呼应
 global CFG_FirefoxOffsetY       := 640
 global CFG_FirefoxSize          := "h44 w-1"
 
 ; [国内三大电商比价搜索：淘宝、闲鱼、京东 (紧邻 Firefox 右侧顺延布局)]
-global CFG_ShoppingOffsetX      := 225      ; 电商搜索 (h44)：紧邻 Firefox(213) 顺延外侧
-global CFG_ShoppingOffsetY      := -100
-global CFG_ShoppingSize         := "h42 w-1"
+global CFG_ShoppingOffsetX      := 90      ; 电商搜索 (h44)：紧邻 Firefox(213) 顺延外侧
+global CFG_ShoppingOffsetY      := -129
+global CFG_ShoppingSize         := "h40 w-1"
 
 ; [Z-Library 电子书搜索 (紧邻电商搜索右侧顺延布局)]
-global CFG_ZLibraryOffsetX      := 179      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
-global CFG_ZLibraryOffsetY      := -7
+global CFG_ZLibraryOffsetX      := 35      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
+global CFG_ZLibraryOffsetY      := -5
 global CFG_ZLibrarySize         := "h36 w-1"
 
 ; [Anna's Archive 电子书搜索 (紧邻 Z-Library 右侧水平并排，零重叠)]
-global CFG_AnnaOffsetX          := 58       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
-global CFG_AnnaOffsetY          := -2
+global CFG_AnnaOffsetX          := 107       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
+global CFG_AnnaOffsetY          := -6
 global CFG_AnnaSize             := "h36 w-1"
 
 ; [硬件工程师元器件与芯片资料搜索：半岛小芯 + 立创商城]
-global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
-global CFG_SemiconductorOffsetY := -170
-global CFG_SemiconductorSize    := "h62 w-1"
+global CFG_SemiconductorOffsetX := 170      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
+global CFG_SemiconductorOffsetY := -85
+global CFG_SemiconductorSize    := "h40 w-1"
 
 ; [TI 参考设计 / PCB 搜索 (pcb.png)：位于悬浮面板右上角，紧邻半导体图标右侧]
-global CFG_PcbOffsetX           := 235      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
-global CFG_PcbOffsetY           := -161
-global CFG_PcbSize              := "h44 w-1"
+global CFG_PcbOffsetX           := 135      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
+global CFG_PcbOffsetY           := -85
+global CFG_PcbSize              := "h38 w-1"
 
 ; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
-global CFG_MathOffsetX          := 204      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
-global CFG_MathOffsetY          := 87
-global CFG_MathSize             := "h44 w-1"
+global CFG_MathOffsetX          := 145      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
+global CFG_MathOffsetY          := 71
+global CFG_MathSize             := "h38 w-1"
 
-global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
-global CFG_ZhihuOffsetY         := -103
-global CFG_ZhihuSize            := "h44 w-1"
+global CFG_ZhihuOffsetX         := 0      ; 知乎 (h44)：位于 X 与 TikTok 之间
+global CFG_ZhihuOffsetY         := -130
+global CFG_ZhihuSize            := "h40 w-1"
 
 ; [右下至正下：翻译、纯英英英词典与生词本沉淀组]
-global CFG_TranslateOffsetX     := -160     ; 中英翻译悬浮窗 (48x48)：5点钟偏外
-global CFG_TranslateOffsetY     := -52
-global CFG_TranslateSize        := "h46 w-1"
-global CFG_EnglishDictOffsetX   := -210     ; 纯英英英词典 (48x48)：紧邻中英翻译左侧，保持黄金交互距
-global CFG_EnglishDictOffsetY   := -52
-global CFG_EnglishDictSize      := "h44 w-1"
-global CFG_OriginalOffsetX      := -265     ; 原句保存 (48x48)：6点钟正下方
-global CFG_OriginalOffsetY      := -55
-global CFG_OriginalSize         := "h48 w-1"
+global CFG_TranslateOffsetX     := -136     ; 中英翻译悬浮窗 (48x48)：5点钟偏外
+global CFG_TranslateOffsetY     := -41
+global CFG_TranslateSize        := "h37 w-1"
+global CFG_EnglishDictOffsetX   := -95     ; 纯英英英词典 (48x48)：紧邻中英翻译左侧，保持黄金交互距
+global CFG_EnglishDictOffsetY   := -42
+global CFG_EnglishDictSize      := "h38 w-1"
+global CFG_OriginalOffsetX      := -220     ; 原句保存 (48x48)：6点钟正下方
+global CFG_OriginalOffsetY      := 165
+global CFG_OriginalSize         := "h16 w-1"
 
 ; [左下至正左：双 TTS 与多模态发音组]
-global CFG_KokoroOffsetX        := -210     ; Kokoro TTS (h40)：7点钟方向
-global CFG_KokoroOffsetY        := -7
-global CFG_KokoroSize           := "h44 w-1"
+global CFG_KokoroOffsetX        := -180     ; Kokoro TTS (h40)：7点钟方向
+global CFG_KokoroOffsetY        := -41
+global CFG_KokoroSize           := "h37 w-1"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
 global CFG_ChatTTSOffsetY       := 665
 global CFG_ChatTTSSize          := "h38 w-1"
-global CFG_YouGlishOffsetX      := -47      ; YouGlish (h32)：9点钟正左侧
+global CFG_YouGlishOffsetX      := -89      ; YouGlish (h32)：9点钟正左侧
 global CFG_YouGlishOffsetY      := 17
 global CFG_YouGlishSize         := "h34 w-1"
 
 ; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
-global CFG_EverythingOffsetX    := -70      ; Everything 悬浮窗 (h40)
-global CFG_EverythingOffsetY    := -55
-global CFG_EverythingSize       := "h55 w-1"
+global CFG_EverythingOffsetX    := -86      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetY    := -3
+global CFG_EverythingSize       := "h35 w-1"
 global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
 global CFG_AnytxtOffsetY        := 670
 global CFG_AnytxtSize           := "h29 w-1"
 
 ; [左上/右上内容社区搜索：Bilibili & 小红书]
-global CFG_BilibiliOffsetX      := 187      ; Bilibili (h78)：11点钟方向
-global CFG_BilibiliOffsetY      := -50
-global CFG_BilibiliSize         := "h37 w-1"
-global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
-global CFG_XiaohongshuOffsetY   := -102
-global CFG_XiaohongshuSize      := "h44 w-1"
+global CFG_BilibiliOffsetX      := 85      ; Bilibili (h78)：11点钟方向
+global CFG_BilibiliOffsetY      := -41
+global CFG_BilibiliSize         := "h33 w-1"
+global CFG_XiaohongshuOffsetX   := 45      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
+global CFG_XiaohongshuOffsetY   := -129
+global CFG_XiaohongshuSize      := "h40 w-1"
 
 ; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
-global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
-global CFG_PwaOffsetY           := 85
-global CFG_PwaSize              := "h42 w-1"
-global CFG_WindowsListOffsetX   := -156     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
-global CFG_WindowsListOffsetY   := 79
-global CFG_WindowsListSize      := "h43 w-1"
-global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
+global CFG_PwaOffsetX           := -45      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
+global CFG_PwaOffsetY           := 75
+global CFG_PwaSize              := "h37 w-1"
+global CFG_WindowsListOffsetX   := -180     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
+global CFG_WindowsListOffsetY   := 75
+global CFG_WindowsListSize      := "h38 w-1"
+global CFG_FindOffsetX          := -43      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -5
-global CFG_FindSize             := "h42 w-1"
-global CFG_CopyOffsetX          := -35      ; 复制图标 (h44)：紧邻中心偏下左侧
-global CFG_CopyOffsetY          := 38
-global CFG_CopySize             := "h42 w-1"
-global CFG_PasteOffsetX         := -73        ; 粘贴图标 (h44)：紧邻复制图标右侧
-global CFG_PasteOffsetY         := 39
-global CFG_PasteSize            := "h40 w-1"
-global CFG_BackspaceOffsetX     := 10       ; 删除退格图标 (h44)：位于粘贴图标右侧
-global CFG_BackspaceOffsetY     := 35
-global CFG_BackspaceSize        := "h47 w-1"
-global CFG_UndoOffsetX          := -113     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
-global CFG_UndoOffsetY          := 42
+global CFG_FindSize             := "h38 w-1"
+global CFG_CopyOffsetX          := -19      ; 复制图标 (h44)：紧邻中心偏下左侧
+global CFG_CopyOffsetY          := 33
+global CFG_CopySize             := "h38 w-1"
+global CFG_PasteOffsetX         := -55        ; 粘贴图标 (h44)：紧邻复制图标右侧
+global CFG_PasteOffsetY         := 35
+global CFG_PasteSize            := "h37 w-1"
+global CFG_BackspaceOffsetX     := 23       ; 删除退格图标 (h44)：位于粘贴图标右侧
+global CFG_BackspaceOffsetY     := 34
+global CFG_BackspaceSize        := "h36 w-1"
+global CFG_UndoOffsetX          := -95     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
+global CFG_UndoOffsetY          := 35
 global CFG_UndoSize             := "h34 w-1"
 
 ; [CopyQ 剪贴板历史管理器]
-global CFG_CopyQOffsetX         := -150     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
-global CFG_CopyQOffsetY         := 39
-global CFG_CopyQSize            := "h39 w-1"
+global CFG_CopyQOffsetX         := -135     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
+global CFG_CopyQOffsetY         := 35
+global CFG_CopyQSize            := "h36 w-1"
 
 ; [微信输入法快速启动]
 global CFG_WeTypeOffsetX        := 168      ; 微信输入法图标 (h44)：位于左下 ChatTTS 左侧空位
@@ -205,68 +205,68 @@ global CFG_WeTypeOffsetY        := 662
 global CFG_WeTypeSize           := "h44 w-1"
 
 ; [脚本暂停控制]
-global CFG_PauseOffsetX         := 4        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
-global CFG_PauseOffsetY         := 2
+global CFG_PauseOffsetX         := 0        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
+global CFG_PauseOffsetY         := 0
 global CFG_PauseSize            := "h28 w-1"
 
 ; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
-global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
-global CFG_MaximizeOffsetY      := 86
-global CFG_MaximizeSize         := "h45 w-1"
+global CFG_MaximizeOffsetX      := -90      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
+global CFG_MaximizeOffsetY      := 75
+global CFG_MaximizeSize         := "h36 w-1"
 
-global CFG_PinWindowOffsetX     := -105
-global CFG_PinWindowOffsetY     := 130
-global CFG_PinWindowSize        := "h44 w-1"
+global CFG_PinWindowOffsetX     := -180
+global CFG_PinWindowOffsetY     := 115
+global CFG_PinWindowSize        := "h38 w-1"
 
-global CFG_DesktopOffsetX       := -106     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
-global CFG_DesktopOffsetY       := 83
-global CFG_DesktopSize          := "h42 w-1"
+global CFG_DesktopOffsetX       := -135     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
+global CFG_DesktopOffsetY       := 75
+global CFG_DesktopSize          := "h38 w-1"
 
-global CFG_Tile1OffsetX         := -57
-global CFG_Tile1OffsetY         := 132
+global CFG_Tile1OffsetX         := -134
+global CFG_Tile1OffsetY         := 115
 global CFG_Tile1Size            := "h38 w-1"
 
-global CFG_Tile2OffsetX         := -26
-global CFG_Tile2OffsetY         := 132
+global CFG_Tile2OffsetX         := -100
+global CFG_Tile2OffsetY         := 115
 global CFG_Tile2Size            := "h37 w-1"
 
-global CFG_Tile3OffsetX         := 3
-global CFG_Tile3OffsetY         := 132
+global CFG_Tile3OffsetX         := -65
+global CFG_Tile3OffsetY         := 115
 global CFG_Tile3Size            := "h38 w-1"
 
-global CFG_Tile4OffsetX         := 35
-global CFG_Tile4OffsetY         := 132
-global CFG_Tile4Size            := "h40 w-1"
+global CFG_Tile4OffsetX         := -35
+global CFG_Tile4OffsetY         := 115
+global CFG_Tile4Size            := "h39 w-1"
 
 ; [1/3 屏宽 5 窗口重叠堆叠 (等同于 F2 + 5)]
-global CFG_Tile5OffsetX         := 67
-global CFG_Tile5OffsetY         := 132
-global CFG_Tile5Size            := "h39 w-1"
+global CFG_Tile5OffsetX         := 0
+global CFG_Tile5OffsetY         := 115
+global CFG_Tile5Size            := "h37 w-1"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
 
 ; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
-global CFG_Tile6OffsetX         := 99
-global CFG_Tile6OffsetY         := 134
+global CFG_Tile6OffsetX         := 35
+global CFG_Tile6OffsetY         := 115
 global CFG_Tile6Size            := "h36 w-1"
 
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
-global CFG_VSCodeOffsetX        := 158
-global CFG_VSCodeOffsetY        := 88
-global CFG_VSCodeSize           := "h44 w-1"
+global CFG_VSCodeOffsetX        := 105
+global CFG_VSCodeOffsetY        := 73
+global CFG_VSCodeSize           := "h37 w-1"
 
 ; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
 global CFG_CloseSessionOffsetX  := 55
-global CFG_CloseSessionOffsetY  := 40
-global CFG_CloseSessionSize     := "h39 w-1"
+global CFG_CloseSessionOffsetY  := 35
+global CFG_CloseSessionSize     := "h34 w-1"
 
 ; [百度网盘 PWA 独立网页窗口 (baidunetdisk.png)：位于顶部 WeChat 与 DouYin 之间、Github 上方空位，可通过 icon_layout.py 拖动微调]
-global CFG_BaiduNetdiskOffsetX  := -61
-global CFG_BaiduNetdiskOffsetY  := -151
+global CFG_BaiduNetdiskOffsetX  := -50
+global CFG_BaiduNetdiskOffsetY  := -130
 global CFG_BaiduNetdiskSize     := "h37 w-1"
 
 ; [酷播影视搜索 (kubo.png)：位于顶部 DouYin 左侧、Reddit 上方空位，可通过 icon_layout.py 拖动微调]
-global CFG_KuboOffsetX          := -4
-global CFG_KuboOffsetY          := -50
+global CFG_KuboOffsetX          := -50
+global CFG_KuboOffsetY          := -42
 global CFG_KuboSize             := "h36 w-1"
 
 ; --- 拖拽与长按阈值 ---
