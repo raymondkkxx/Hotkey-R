@@ -1,6 +1,6 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
-; 文件: Z-Modules\KuboSearch.ahk
+; 文件: Z-Modules\browser\KuboSearch.ahk
 ; 说明: 影视多站点聚合搜索 (kubo.png) 独立普通浏览器窗口调度模块
 ;       同一个普通浏览器新窗口 (--new-window) 同时打开酷播 + Vidhub：
 ;       - 左键：搜索剪贴板/最近划词影视名称，为空时打开两个站点首页
