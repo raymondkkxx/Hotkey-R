@@ -15,9 +15,9 @@ global CFG_CloseSessionDisplayMs    := 3000     ; 关闭/恢复浏览器标签�
 ; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
 
 ; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
-global CFG_PromptManagerOffsetX := -190     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
-global CFG_PromptManagerOffsetY := 40
-global CFG_PromptManagerSize    := "h38 w-1"
+global CFG_PromptManagerOffsetX := -200     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
+global CFG_PromptManagerOffsetY := 30
+global CFG_PromptManagerSize    := "h47 w-1"
 global CFG_PromptOffsetX        := -50     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
 global CFG_PromptOffsetY        := 425
 global CFG_PromptSize           := "h30 w-1"
@@ -146,8 +146,8 @@ global CFG_OriginalSize         := "h48 w-1"
 
 ; [左下至正左：双 TTS 与多模态发音组]
 global CFG_KokoroOffsetX        := -210     ; Kokoro TTS (h40)：7点钟方向
-global CFG_KokoroOffsetY        := -7
-global CFG_KokoroSize           := "h47 w-1"
+global CFG_KokoroOffsetY        := -10
+global CFG_KokoroSize           := "h40 w-1"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
 global CFG_ChatTTSOffsetY       := 665
 global CFG_ChatTTSSize          := "h38 w-1"
@@ -174,13 +174,13 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 ; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 85
-global CFG_PwaSize              := "h42 w-1"
+global CFG_PwaSize              := "h44 w-1"
 global CFG_WindowsListOffsetX   := -156     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
 global CFG_WindowsListOffsetY   := 79
 global CFG_WindowsListSize      := "h43 w-1"
 global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -5
-global CFG_FindSize             := "h42 w-1"
+global CFG_FindSize             := "h40 w-1"
 global CFG_CopyOffsetX          := -35      ; 复制图标 (h44)：紧邻中心偏下左侧
 global CFG_CopyOffsetY          := 38
 global CFG_CopySize             := "h42 w-1"
