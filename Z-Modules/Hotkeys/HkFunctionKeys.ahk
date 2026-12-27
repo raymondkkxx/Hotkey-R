@@ -409,7 +409,7 @@ PgDn:: {
     ManualCopyAndShowIcons("^c")
 }
 
-; --- Alt+Left 智能回退 / Alt 释放防粘滞 / 全局快捷键 / 滚轮收起浮窗 ---
+; --- Alt+Left 智能回退 / Alt 释放防粘滞 / 全局快捷键 / 浮窗开启时滚轮收起 ---
 $!Left::NavigateBackUnderMouse(false)
 
 ~*Alt up:: {
@@ -424,7 +424,9 @@ $!Left::NavigateBackUnderMouse(false)
 
 ^+y::TriggerYouGlish()
 
+#HotIf g_FloatingGuisActive || g_IsPromptGuiVisible
 ~WheelUp::
 ~WheelDown:: {
     RadialCluster.HideAll()
 }
+#HotIf

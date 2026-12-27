@@ -1,10 +1,12 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\WindowTileManager\WtmWinUtil.ahk
-; 说明: Win32 窗口校验、显示器归属判定、DWM 边框补偿、状态切换兜底与安全置顶
+; 说明: Win32 窗口校验、单次新窗分类、显示器归属判定、DWM 边框补偿、状态切换兜底与安全置顶
 ; ==============================================================================
 
 class WtmWinUtil {
+    static myPID := 0
+
     static SYSTEM_CLASSES := Map(
         "Progman", true,
         "WorkerW", true,
@@ -28,11 +30,13 @@ class WtmWinUtil {
         "powertoys.exe", true
     )
 
+    static GetMyPID() => (this.myPID ? this.myPID : (this.myPID := ProcessExist()))
+
     static IsValidWindowForEvacuate(hwnd) {
         if !hwnd || !WinExist("ahk_id " . hwnd)
             return false
 
-        myPID := ProcessExist()
+        myPID := this.GetMyPID()
         try {
             if (WinGetPID("ahk_id " . hwnd) == myPID)
                 return false
@@ -58,7 +62,7 @@ class WtmWinUtil {
         if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
             return true
 
-        myPID := ProcessExist()
+        myPID := this.GetMyPID()
         try {
             if (WinGetPID("ahk_id " . hwnd) == myPID)
                 return true
@@ -76,66 +80,73 @@ class WtmWinUtil {
         return (procName != "" && this.IGNORE_PROCS.Has(procName))
     }
 
-    static IsValidNewWindow(hwnd) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return false
+    ; --- 单次分类判定新窗口状态: "dead" | "ignore" | "hidden" | "cloaked" | "pending" | "valid" ---
+    static ClassifyNewWindow(hwnd, myPID := 0) {
+        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
+            return "dead"
 
-        myPID := ProcessExist()
+        if (!myPID)
+            myPID := this.GetMyPID()
+
         try {
             if (WinGetPID("ahk_id " . hwnd) == myPID)
-                return false
+                return "ignore"
         } catch {
-            return false
+            return "dead"
         }
 
         if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
-            return false
+            return "hidden"
 
         cloaked := 0
         DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
         if (cloaked != 0)
-            return false
-
-        title := ""
-        try title := WinGetTitle("ahk_id " . hwnd)
-        catch
-            return false
-        if (title == "")
-            return false
-
-        exStyle := 0
-        try exStyle := WinGetExStyle("ahk_id " . hwnd)
-        catch
-            return false
-        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-            return false
-
-        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
-        if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
-            return false
-
-        style := 0
-        try style := WinGetStyle("ahk_id " . hwnd)
-        catch
-            return false
-        if !(style & 0x00010000) || !(style & 0x00040000)
-            return false
+            return "cloaked"
 
         cls := ""
         try cls := WinGetClass("ahk_id " . hwnd)
         catch
-            return false
-        if (this.SYSTEM_CLASSES.Has(cls) || cls == "#32770" || InStr(cls, "Popup"))
-            return false
+            return "dead"
+        if (cls != "" && (this.SYSTEM_CLASSES.Has(cls) || cls == "#32770" || InStr(cls, "Popup")))
+            return "ignore"
 
         procName := ""
         try procName := StrLower(WinGetProcessName("ahk_id " . hwnd))
         catch
-            return false
-        if (this.IGNORE_PROCS.Has(procName))
-            return false
+            return "dead"
+        if (procName != "" && this.IGNORE_PROCS.Has(procName))
+            return "ignore"
 
-        return true
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        catch
+            return "dead"
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            return "pending"
+
+        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+        if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
+            return "pending"
+
+        style := 0
+        try style := WinGetStyle("ahk_id " . hwnd)
+        catch
+            return "dead"
+        if !(style & 0x00010000) || !(style & 0x00040000)
+            return "pending"
+
+        title := ""
+        try title := WinGetTitle("ahk_id " . hwnd)
+        catch
+            return "dead"
+        if (title == "")
+            return "pending"
+
+        return "valid"
+    }
+
+    static IsValidNewWindow(hwnd) {
+        return (this.ClassifyNewWindow(hwnd) == "valid")
     }
 
     static GetCurrentMouseMonitor() {
@@ -213,7 +224,7 @@ class WtmWinUtil {
         mL := 0, mT := 0, mR := 0, mB := 0
         MonitorGet(targetMon, &mL, &mT, &mR, &mB)
         candidates := []
-        myPID := ProcessExist()
+        myPID := this.GetMyPID()
 
         for hwnd in WinGetList() {
             if !WinExist("ahk_id " . hwnd)

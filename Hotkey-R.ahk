@@ -68,8 +68,8 @@ WindowTileManager.InitShellHook()
 ; 3. 全局剪贴板事件监听器
 OnClipboardChange((DataType) => ClipboardWatcher.OnClipboardChanged(DataType))
 
-; 4. Gemini 管理器即刻触发监听 (150ms 轮询检测旗语文件)
-SetTimer(CheckGeminiTriggerFlag, 150)
+; 4. 站点与电子书网址旗语监听 (Win32 目录变更通知事件驱动，空闲零扫盘)
+InitTriggerFlagWatcher()
 
 ; 5. 记事本闲置静默自动保存调度器 (3秒心跳)
 SetTimer(AutoSaveNotepad, 3000)
@@ -116,7 +116,7 @@ InitTrayIcon() {
         try TraySetIcon(ICON_Tray)
     }
     A_IconTip := "Hotkey-R - 点击打开工具集群"
-    
+
     ; 注册 AHK_NOTIFYICON (0x0404) 消息监听
     OnMessage(0x0404, OnTrayIconNotify)
 }

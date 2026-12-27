@@ -1,20 +1,44 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\PinnedClusterManager.ahk
-; 说明: 固定置顶悬浮图标窗口管理桥接引擎 (端口 127.0.0.1:15060)
+; 说明: 固定置顶悬浮图标窗口管理桥接引擎 (端口 127.0.0.1:15060，消息主通道 + 零扫盘兜底)
 ; ==============================================================================
 
 class PinnedClusterManager {
-    static isBusy      := false
-    static pollTimerFn := ""
+    static isBusy           := false
+    static pollTimerFn      := ""
+    static processTimerFn   := ""
+    static hWatchDir        := 0
+    static msgRegistered    := false
+    static exitRegistered   := false
+    static pollStartTick    := 0
+    static lastVisCheckTick := 0
 
-    ; --- 初始化：注册 Win32 动作回调消息监听 ---
+    static GetActionFile() => A_ScriptDir "\Z-Modules\pinned_action.json"
+
+    static IsValidHandle(h) => (h != 0 && h != -1)
+
+    ; --- 初始化：注册 Win32 动作回调消息监听 (并放行 UIPI 跨权限消息) ---
     static Init() {
+        this.processTimerFn := () => PinnedClusterManager.ProcessAction()
+        this.pollTimerFn    := () => PinnedClusterManager.PollFallback()
+
         static msgAction := DllCall("User32\RegisterWindowMessage", "Str", "RAYMOND_PINNED_CLUSTER_ACTION", "UInt")
         if (msgAction) {
-            OnMessage(msgAction, (*) => SetTimer(() => PinnedClusterManager.ProcessAction(), -1))
+            if (A_ScriptHwnd) {
+                ; MSGFLT_ALLOW (1) / MSGFLT_ADD (1)：兼容管理员 AHK 与非提权 Python 进程间的 PostMessageW
+                if !DllCall("User32\ChangeWindowMessageFilterEx", "Ptr", A_ScriptHwnd, "UInt", msgAction, "UInt", 1, "Ptr", 0, "Int") {
+                    try DllCall("User32\ChangeWindowMessageFilter", "UInt", msgAction, "UInt", 1, "Int")
+                }
+            }
+            OnMessage(msgAction, (*) => SetTimer(PinnedClusterManager.processTimerFn, -1))
+            this.msgRegistered := true
         }
-        this.pollTimerFn := () => PinnedClusterManager.ProcessAction()
+
+        if (!this.exitRegistered) {
+            OnExit((*) => PinnedClusterManager.StopFallbackPoll())
+            this.exitRegistered := true
+        }
     }
 
     ; --- 检测当前是否已处于固定窗口展示状态 ---
@@ -136,38 +160,107 @@ class PinnedClusterManager {
         SysUtils.ShowTip("⚠️ 固定悬浮窗口服务未响应 (端口 " . port . ")", -2000)
     }
 
-    ; --- 隐藏固定窗口 ---
+    ; --- 隐藏固定窗口并立即释放兜底监听 ---
     static Hide(*) {
         global PORT_PinnedCluster
         port := IsSet(PORT_PinnedCluster) ? PORT_PinnedCluster : "15060"
         HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide", "{}", false, 150)
+        this.StopFallbackPoll()
     }
 
-    ; --- 轻量兜底轮询 (固定窗口可见期间每 150ms 检查一次动作文件) ---
+    ; --- 目录变更通知兜底 (仅在固定窗口可见期间挂载，空闲零 FileExist 扫盘) ---
     static StartFallbackPoll() {
         if (this.pollTimerFn == "")
-            this.pollTimerFn := () => PinnedClusterManager.ProcessAction()
-        SetTimer(this.pollTimerFn, 150)
+            this.pollTimerFn := () => PinnedClusterManager.PollFallback()
+        if (this.processTimerFn == "")
+            this.processTimerFn := () => PinnedClusterManager.ProcessAction()
+
+        if (!this.exitRegistered) {
+            OnExit((*) => PinnedClusterManager.StopFallbackPoll())
+            this.exitRegistered := true
+        }
+
+        this.pollStartTick    := A_TickCount
+        this.lastVisCheckTick := A_TickCount
+
+        if (!this.IsValidHandle(this.hWatchDir)) {
+            watchDir := RTrim(A_ScriptDir "\Z-Modules", "\")
+            if DirExist(watchDir) {
+                ; FILE_NOTIFY_CHANGE_FILE_NAME (0x01) | FILE_NOTIFY_CHANGE_LAST_WRITE (0x10) = 0x11
+                h := DllCall("Kernel32\FindFirstChangeNotificationW", "WStr", watchDir, "Int", 0, "UInt", 0x00000011, "Ptr")
+                this.hWatchDir := this.IsValidHandle(h) ? h : 0
+            }
+        }
+
+        if this.IsValidHandle(this.hWatchDir) {
+            SetTimer(this.pollTimerFn, 250)
+        } else if (!this.msgRegistered) {
+            ; 仅当 Win32 消息和目录通知双双不可用时，才退回低频文件轮询
+            SetTimer(this.pollTimerFn, 500)
+        } else {
+            SetTimer(this.pollTimerFn, 0)
+        }
     }
 
     static StopFallbackPoll() {
         if (this.pollTimerFn != "")
-            SetTimer(this.pollTimerFn, 0)
+            try SetTimer(this.pollTimerFn, 0)
+        if this.IsValidHandle(this.hWatchDir) {
+            try DllCall("Kernel32\FindCloseChangeNotification", "Ptr", this.hWatchDir, "Int")
+            this.hWatchDir := 0
+        }
+    }
+
+    static PollFallback() {
+        if this.IsValidHandle(this.hWatchDir) {
+            waitRes := DllCall("Kernel32\WaitForSingleObject", "Ptr", this.hWatchDir, "UInt", 0, "UInt")
+            if (waitRes == 0) {
+                if !DllCall("Kernel32\FindNextChangeNotification", "Ptr", this.hWatchDir, "Int") {
+                    try DllCall("Kernel32\FindCloseChangeNotification", "Ptr", this.hWatchDir, "Int")
+                    this.hWatchDir := 0
+                }
+                if FileExist(this.GetActionFile()) {
+                    this.ProcessAction()
+                    return
+                }
+            } else if (waitRes == 0xFFFFFFFF) {
+                try DllCall("Kernel32\FindCloseChangeNotification", "Ptr", this.hWatchDir, "Int")
+                this.hWatchDir := 0
+            }
+
+            ; 每秒做一次内存级可见性检测 (避开 Qt 异步 show 的前 1.5s 缓冲)，关闭后自动停表
+            if ((A_TickCount - this.lastVisCheckTick >= 1000) && (A_TickCount - this.pollStartTick >= 1500)) {
+                this.lastVisCheckTick := A_TickCount
+                if (!this.IsPinnedVisible() && !FileExist(this.GetActionFile())) {
+                    this.StopFallbackPoll()
+                }
+            }
+            return
+        }
+
+        if (!this.msgRegistered) {
+            this.ProcessAction()
+        } else {
+            this.StopFallbackPoll()
+        }
     }
 
     ; --- 执行 Python 固定面板传回的图标点击动作 (不关闭固定面板) ---
     static ProcessAction() {
         global g_LastActiveTargetWin
 
-        if (!WinExist("RaymondPinnedCluster") && !FileExist(A_ScriptDir "\Z-Modules\pinned_action.json")) {
+        actionFile := this.GetActionFile()
+        if (!WinExist("RaymondPinnedCluster") && !FileExist(actionFile)) {
             this.StopFallbackPoll()
             return
         }
 
-        if (this.isBusy)
+        if (this.isBusy) {
+            if (FileExist(actionFile) && this.processTimerFn != "")
+                SetTimer(this.processTimerFn, -30)
             return
+        }
 
-        actionFile := A_ScriptDir "\Z-Modules\pinned_action.json"
         if !FileExist(actionFile)
             return
 

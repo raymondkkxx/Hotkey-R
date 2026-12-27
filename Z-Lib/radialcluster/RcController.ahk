@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Lib\radialcluster\RcController.ahk
-; 说明: 悬浮窗单例初始化、全量/图片/单图标显隐控制与保活延时调度器
+; 说明: 悬浮窗单例初始化、全量/图片/单图标显隐控制与零重绘保活延时调度器
 ; ==============================================================================
 
 class RcController {
@@ -36,15 +36,22 @@ class RcController {
         RcState.isInitialized := true
     }
 
-    ; --- 延长当前所有可见悬浮图标的展示时间 (默认读取 CFG_RadialFullDisplayMs) ---
-    static ExtendDisplay(durationMs := -1) {
+    ; --- 延长当前所有可见悬浮图标的展示时间 (画布已可见时仅维持置顶与重置定时器，免重绘) ---
+    static ExtendDisplay(durationMs := -1, forceRedraw := false) {
         global g_FloatingGuisActive
         if (!g_FloatingGuisActive || !RcState.gui)
             return
         if (durationMs < 0)
             durationMs := RcState.GetFullDisplayDuration()
-        RcState.ClearItemTimers()
-        RcGdipRenderer.DisplayCanvas()
+        if (RcState.itemTimers.Count > 0)
+            RcState.ClearItemTimers()
+
+        if (!forceRedraw && RcState.canvasW > 0 && RcState.canvasH > 0 && DllCall("User32\IsWindowVisible", "Ptr", RcState.gui.Hwnd)) {
+            ; HWND_TOPMOST (-1), SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_NOACTIVATE (0x0010) = 0x0013
+            DllCall("User32\SetWindowPos", "Ptr", RcState.gui.Hwnd, "Ptr", -1, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0013)
+        } else {
+            RcGdipRenderer.DisplayCanvas()
+        }
         RcState.ScheduleHide(durationMs)
     }
 

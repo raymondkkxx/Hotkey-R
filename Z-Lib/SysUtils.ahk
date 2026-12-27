@@ -8,6 +8,10 @@ class SysUtils {
     static fallbackToastGui     := ""
     static nextTipOverride      := ""
     static lastServerLaunchTick := 0
+    static lastToastFailTick    := 0
+    static hideFallbackTimerFn  := ""
+    static hideToolTipTimerFn   := ""
+    static ensureServerTimerFn  := ""
 
     ; --- 设定下一次 ShowTip 的单次覆写参数 (用于短时状态提示与跟随鼠标展示) ---
     static SetNextTipOverride(durationMs, followMouse := true, validWindowMs := 1500) {
@@ -753,6 +757,12 @@ class SysUtils {
         return allowEmpty ? "" : "#1E293B"
     }
 
+    static ScheduleEnsureNotificationServer() {
+        if (this.ensureServerTimerFn == "")
+            this.ensureServerTimerFn := () => SysUtils.EnsureNotificationServerRunning()
+        SetTimer(this.ensureServerTimerFn, -1)
+    }
+
     static ShowTip(text, duration := 1500, options := "") {
         global PORT_Notification
 
@@ -799,15 +809,22 @@ class SysUtils {
 
         ; 未传入单条定制参数时，100% 沿用原始默认通知载荷与行为
         if !IsObject(options) {
-            payload := '{"text": "' . safeText . '", "duration": ' . dur . ', "type": "info"}'
-            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
-            if (res != "" && InStr(res, "OK"))
-                return
+            if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= 1000)) {
+                payload := '{"text": "' . safeText . '", "duration": ' . dur . ', "type": "info"}'
+                res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
+                if (res != "" && InStr(res, "OK")) {
+                    this.lastToastFailTick := 0
+                    return
+                }
+                this.lastToastFailTick := A_TickCount
+            }
 
             ; 异步自愈通知微服务，严禁在热键钩子线程中同步 Sleep 阻塞
-            SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -1)
+            this.ScheduleEnsureNotificationServer()
+            if (this.hideToolTipTimerFn == "")
+                this.hideToolTipTimerFn := () => ToolTip()
             ToolTip(text)
-            SetTimer(() => ToolTip(), -dur)
+            SetTimer(this.hideToolTipTimerFn, -dur)
             return
         }
 
@@ -903,11 +920,16 @@ class SysUtils {
 
         payload .= '}'
 
-        res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
-        if (res != "" && InStr(res, "OK"))
-            return
+        if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= 1000)) {
+            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
+            if (res != "" && InStr(res, "OK")) {
+                this.lastToastFailTick := 0
+                return
+            }
+            this.lastToastFailTick := A_TickCount
+        }
 
-        SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -1)
+        this.ScheduleEnsureNotificationServer()
         this.ShowFallbackToast(text, dur, options)
     }
 
@@ -999,11 +1021,14 @@ class SysUtils {
 
         g.Show("x" . posX . " y" . posY . " NoActivate")
         this.fallbackToastGui := g
-        SetTimer(() => SysUtils.HideFallbackToast(), -durationMs)
+        if (this.hideFallbackTimerFn == "")
+            this.hideFallbackTimerFn := () => SysUtils.HideFallbackToast()
+        SetTimer(this.hideFallbackTimerFn, -durationMs)
     }
 
     static HideFallbackToast(*) {
-        SetTimer(() => SysUtils.HideFallbackToast(), 0)
+        if (this.hideFallbackTimerFn != "")
+            SetTimer(this.hideFallbackTimerFn, 0)
         if (this.fallbackToastGui) {
             try this.fallbackToastGui.Destroy()
             this.fallbackToastGui := ""
@@ -1018,12 +1043,15 @@ class SysUtils {
         global PORT_Notification
         this.HideFallbackToast()
         port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
-        HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide_toast", "{}", false, 80)
+        HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide_toast", "{}", true, 80)
     }
 
     ; --- 独立通知服务运行状态自检与非阻塞唤醒 (127.0.0.1:15057) ---
     static EnsureNotificationServerRunning() {
         global PORT_Notification, APP_NotificationServerPy
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < 3000))
+            return false
+
         port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
 
         try {
@@ -1031,12 +1059,11 @@ class SysUtils {
             http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
             http.SetTimeouts(50, 50, 50, 80)
             http.Send()
-            if (http.Status == 200)
+            if (http.Status == 200) {
+                this.lastToastFailTick := 0
                 return true
+            }
         }
-
-        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < 3000))
-            return false
 
         serverScript := IsSet(APP_NotificationServerPy) ? APP_NotificationServerPy : (A_ScriptDir "\Z-Modules\notification_server.py")
         if !FileExist(serverScript)

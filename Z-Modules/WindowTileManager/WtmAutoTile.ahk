@@ -1,11 +1,15 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\WindowTileManager\WtmAutoTile.ahk
-; 说明: ShellHook 监听、Explorer 重启重注册、非阻塞重试队列、漏网新窗巡检、
+; 说明: ShellHook 监听、Explorer 重启重注册、非阻塞重试队列、免检名单漏网巡检、
 ;       新窗口智能槽位吸附与多阶段防回弹居中校正引擎
 ; ==============================================================================
 
 class WtmAutoTile {
+    static SCAN_INTERVAL_MS  := 2000  ; 兜底扫描周期拉长至 2 秒，主力由 ShellHook 即时触发
+    static UNREADY_IGNORE_MS := 4000  ; 非永久忽略但持续不合格的可见窗口，观察 4 秒后加入免检名单
+    static rejectedSince     := Map() ; hwnd -> 首次判定为 pending 的 tick
+
     static InitShellHook() {
         ; 预设所有物理显示器的默认分屏状态为 4 槽位
         Loop MonitorGetCount() {
@@ -29,8 +33,8 @@ class WtmAutoTile {
 
         ; 高频巡检：监听置顶窗口尺寸是否被手动拖拽改变
         SetTimer(() => WtmPinManager.TrackPinnedWindows(), 180)
-        ; 轻量兜底巡检：捕获 Win11 资源管理器 / Electron 等绕过 ShellHook 或异步去遮罩的新窗口
-        SetTimer(() => WtmAutoTile.ScanUnseenNewWindows(), 450)
+        ; 低频兜底巡检：捕获 Win11 资源管理器 / Electron 等绕过 ShellHook 或异步去遮罩的新窗口
+        SetTimer(() => WtmAutoTile.ScanUnseenNewWindows(), this.SCAN_INTERVAL_MS)
     }
 
     static OnTaskbarCreated() {
@@ -52,6 +56,20 @@ class WtmAutoTile {
         }
     }
 
+    static PruneRejectedSince() {
+        if (this.rejectedSince.Count == 0)
+            return
+        dead := []
+        for h, _ in this.rejectedSince {
+            if (!h || WtmState.knownHwnds.Has(h) || WtmState.processedHwnds.Has(h) || !DllCall("User32\IsWindow", "Ptr", h))
+                dead.Push(h)
+        }
+        for h in dead {
+            if this.rejectedSince.Has(h)
+                this.rejectedSince.Delete(h)
+        }
+    }
+
     static ScanUnseenNewWindows() {
         global g_IsScriptPaused
         if (g_IsScriptPaused || A_IsSuspended || A_IsPaused)
@@ -61,6 +79,10 @@ class WtmAutoTile {
             return
 
         WtmState.PruneProcessedHwnds()
+        this.PruneRejectedSince()
+
+        now := A_TickCount
+        myPID := WtmWinUtil.GetMyPID()
 
         for hwnd in WinGetList() {
             if (!hwnd)
@@ -68,25 +90,47 @@ class WtmAutoTile {
 
             if (WtmState.processedHwnds.Has(hwnd)) {
                 WtmState.knownHwnds[hwnd] := true
+                if this.rejectedSince.Has(hwnd)
+                    this.rejectedSince.Delete(hwnd)
                 continue
             }
             if (WtmState.knownHwnds.Has(hwnd) || WtmState.pendingAutoTile.Has(hwnd))
                 continue
             if (WtmState.IsAutoTileSuppressed(hwnd) || WtmState.pinnedWindows.Has(hwnd)) {
                 WtmState.knownHwnds[hwnd] := true
+                if this.rejectedSince.Has(hwnd)
+                    this.rejectedSince.Delete(hwnd)
                 continue
             }
 
-            if !WtmWinUtil.IsValidNewWindow(hwnd)
+            ; 最小化窗口暂不展开属性探测，待恢复显示后再判定
+            if DllCall("User32\IsIconic", "Ptr", hwnd)
                 continue
 
-            minMax := 0
-            try minMax := WinGetMinMax("ahk_id " . hwnd)
-            catch
+            state := WtmWinUtil.ClassifyNewWindow(hwnd, myPID)
+            if (state == "ignore") {
+                WtmState.knownHwnds[hwnd] := true
+                if this.rejectedSince.Has(hwnd)
+                    this.rejectedSince.Delete(hwnd)
                 continue
+            }
+            if (state == "pending") {
+                if !this.rejectedSince.Has(hwnd) {
+                    this.rejectedSince[hwnd] := now
+                } else if (now - this.rejectedSince[hwnd] >= this.UNREADY_IGNORE_MS) {
+                    WtmState.knownHwnds[hwnd] := true
+                    this.rejectedSince.Delete(hwnd)
+                }
+                continue
+            }
+            if (state != "valid")
+                continue
+
+            if this.rejectedSince.Has(hwnd)
+                this.rejectedSince.Delete(hwnd)
 
             ; 若当前屏幕本就是全屏(1)模式且新窗口已自行最大化，直接登记跳过
-            if (minMax == 1) {
+            if DllCall("User32\IsZoomed", "Ptr", hwnd) {
                 curMon := WtmWinUtil.GetWindowMonitor(hwnd)
                 curMode := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : WtmState.DEFAULT_SPLIT_MODE
                 if (curMode == 1) {
@@ -147,6 +191,8 @@ class WtmAutoTile {
             this.ScheduleAutoTile(lParam, 40)
         } else if (wParam == 2) {
             ; 2 = HSHELL_WINDOWDESTROYED (清理缓存，防止 HWND 复用造成误判)
+            if this.rejectedSince.Has(lParam)
+                this.rejectedSince.Delete(lParam)
             WtmState.OnWindowDestroyed(lParam)
         } else if (wParam == 4 || wParam == 32772) {
             ; 4 = HSHELL_WINDOWACTIVATED, 32772 = HSHELL_RUDEAPPACTIVATED
@@ -318,12 +364,16 @@ class WtmAutoTile {
         }
 
         if (!DllCall("User32\IsWindow", "Ptr", hwnd)) {
+            if this.rejectedSince.Has(hwnd)
+                this.rejectedSince.Delete(hwnd)
             WtmState.CancelPendingAutoTile(hwnd)
             return
         }
 
         if (WtmState.IsAutoTileSuppressed(hwnd) || WtmState.processedHwnds.Has(hwnd) || WtmState.pinnedWindows.Has(hwnd)) {
             WtmState.knownHwnds[hwnd] := true
+            if this.rejectedSince.Has(hwnd)
+                this.rejectedSince.Delete(hwnd)
             WtmState.CancelPendingAutoTile(hwnd)
             return
         }
@@ -335,32 +385,39 @@ class WtmAutoTile {
         info.attempts++
         elapsed := A_TickCount - info.startTick
 
-        ; 永久忽略的系统类或截图工具直接中止并登记，避免无效轮询
-        if (WtmWinUtil.IsPermanentlyIgnoredWindow(hwnd)) {
+        state := WtmWinUtil.ClassifyNewWindow(hwnd)
+        if (state == "dead") {
+            if this.rejectedSince.Has(hwnd)
+                this.rejectedSince.Delete(hwnd)
+            WtmState.CancelPendingAutoTile(hwnd)
+            return
+        }
+
+        ; 永久忽略的系统类或截图工具直接中止并登记免检名单，避免无效轮询
+        if (state == "ignore") {
             WtmState.knownHwnds[hwnd] := true
+            if this.rejectedSince.Has(hwnd)
+                this.rejectedSince.Delete(hwnd)
             WtmState.CancelPendingAutoTile(hwnd)
             return
         }
 
         ready := false
-        isVis := DllCall("User32\IsWindowVisible", "Ptr", hwnd) ? true : false
-        cloaked := 0
-        if (isVis) {
-            DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
-            if (cloaked == 0) {
-                w := 0, h := 0
-                try WinGetPos(,, &w, &h, "ahk_id " . hwnd)
-                if (w > 120 && h > 120 && WtmWinUtil.IsValidNewWindow(hwnd)) {
-                    ready := true
-                }
+        if (state == "valid") {
+            w := 0, h := 0
+            try WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+            if (w > 120 && h > 120) {
+                ready := true
             }
         }
 
         if (!ready) {
             if (elapsed >= WtmState.AUTO_TILE_MAX_WAIT_MS) {
                 ; 若窗口已可见且无遮罩但超时仍未通过校验（如小型浮窗/不可缩放框），标记已见避免反复入队
-                if (isVis && cloaked == 0) {
+                if (state == "pending" || state == "valid") {
                     WtmState.knownHwnds[hwnd] := true
+                    if this.rejectedSince.Has(hwnd)
+                        this.rejectedSince.Delete(hwnd)
                 }
                 WtmState.CancelPendingAutoTile(hwnd)
                 return
@@ -369,6 +426,8 @@ class WtmAutoTile {
             return
         }
 
+        if this.rejectedSince.Has(hwnd)
+            this.rejectedSince.Delete(hwnd)
         WtmState.CancelPendingAutoTile(hwnd)
         this.ExecuteAutoTile(hwnd)
     }
