@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-27 19:38:09  
+> **生成时间**：2026-12-27 21:08:59  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7444** 行 | 源码大小 **325.35 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**25740** 行 | 源码总大小：**977.48 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 33** | **33** 个文件 | **7609** 行 | 源码大小 **332.41 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26199** 行 | 源码总大小：**996.16 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7444 | 325.35 |
-| 2/3 | `all-AHKs-part2.md` | 33 ~ 48 | 16 | 8847 | 322.18 |
-| 3/3 | `all-AHKs-part3.md` | 49 ~ 86 | 38 | 9449 | 329.95 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 33 | 33 | 7609 | 332.41 |
+| 2/3 | `all-AHKs-part2.md` | 34 ~ 49 | 16 | 9414 | 341.11 |
+| 3/3 | `all-AHKs-part3.md` | 50 ~ 86 | 37 | 9176 | 322.63 |
 
 ---
 
@@ -21,19 +21,19 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.24 | 136 |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.25 | 136 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.93 | 388 |
 | 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 23.51 | 392 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.04 | 139 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
-| 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 2.89 | 70 |
+| 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 4.28 | 105 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
 | 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 21.67 | 273 |
-| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 44.91 | 1123 |
+| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 46.04 | 1150 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
 | 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 10.77 | 139 |
-| 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.34 | 247 |
+| 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.85 | 254 |
 | 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 11.69 | 276 |
 | 15 | `RcHotkeys.ahk` | `Z-Lib\radialcluster\RcHotkeys.ahk` | AutoHotkey 脚本 | 1.84 | 50 |
 | 16 | `RcInteraction.ahk` | `Z-Lib\radialcluster\RcInteraction.ahk` | AutoHotkey 脚本 | 8.88 | 210 |
@@ -46,13 +46,14 @@
 | 23 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 0.86 | 17 |
 | 24 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 25 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 4.55 | 72 |
-| 26 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 9.4 | 263 |
+| 26 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 13.38 | 356 |
 | 27 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
 | 28 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
 | 29 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 30 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
 | 31 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.03 | 145 |
 | 32 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
+| 33 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
 
 ---
 
@@ -137,8 +138,8 @@ WindowTileManager.InitShellHook()
 ; 3. 全局剪贴板事件监听器
 OnClipboardChange((DataType) => ClipboardWatcher.OnClipboardChanged(DataType))
 
-; 4. Gemini 管理器即刻触发监听 (150ms 轮询检测旗语文件)
-SetTimer(CheckGeminiTriggerFlag, 150)
+; 4. 站点与电子书网址旗语监听 (Win32 目录变更通知事件驱动，空闲零扫盘)
+InitTriggerFlagWatcher()
 
 ; 5. 记事本闲置静默自动保存调度器 (3秒心跳)
 SetTimer(AutoSaveNotepad, 3000)
@@ -185,7 +186,7 @@ InitTrayIcon() {
         try TraySetIcon(ICON_Tray)
     }
     A_IconTip := "Hotkey-R - 点击打开工具集群"
-    
+
     ; 注册 AHK_NOTIFYICON (0x0404) 消息监听
     OnMessage(0x0404, OnTrayIconNotify)
 }
@@ -1360,37 +1361,72 @@ global ICON_CloseSession  := ResolveIconPath("close-session.png")
 * **相对路径**：`Z-Lib\HttpHelper.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\HttpHelper.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：70 行
+* **代码行数**：105 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
-; 文件: Lib\HttpHelper.ahk
-; 说明: 统一 HTTP 请求工具，将 WinHttp 与内存级 UTF-8 二进制 Array 深度封装
+; 文件: Z-Lib\HttpHelper.ahk
+; 说明: 统一 HTTP 请求工具，将 WinHttp、短超时对齐、异步保活与内存级 UTF-8 拷贝深度封装
 ; ==============================================================================
 
 class HttpHelper {
+    static asyncKeepAlive := []
+    static asyncCleanFn   := ""
+
+    ; --- 保留异步 WinHttp 实例直至请求发出完成，避免局部变量析构提前中止回环请求 ---
+    static RetainAsyncRequest(http) {
+        this.asyncKeepAlive.Push(http)
+        if (this.asyncKeepAlive.Length > 16)
+            this.asyncKeepAlive.RemoveAt(1)
+        if (this.asyncCleanFn == "")
+            this.asyncCleanFn := () => HttpHelper.ClearAsyncRequests()
+        SetTimer(this.asyncCleanFn, -2000)
+    }
+
+    static ClearAsyncRequests() {
+        this.asyncKeepAlive := []
+    }
+
     ; --- 发送 POST 请求 (支持纯文本/二进制流与同步/异步) ---
     static Post(url, payload, contentType := "text/plain;charset=UTF-8", isAsync := false, timeoutMs := 5000) {
         try {
+            tMs := Max(20, Round(Number(timeoutMs)))
+            resolveMs := Min(tMs, 2000)
+            connectMs := Min(tMs, 2000)
+
             http := ComObject("WinHttp.WinHttpRequest.5.1")
             http.Open("POST", url, isAsync)
             http.SetRequestHeader("Content-Type", contentType)
-            if (!isAsync) {
-                http.SetTimeouts(2000, 2000, timeoutMs, timeoutMs)
-            }
+            http.SetTimeouts(resolveMs, connectMs, tMs, tMs)
 
-            ; 内存 UTF-8 安全安全数组流转换 (彻底规避乱码与字符截断)
-            utf8BytesLen := StrPut(payload, "UTF-8") - 1
+            ; 内存 UTF-8 安全数组流转换 (优先 RtlMoveMemory 整块拷贝，失败回退逐字节写入)
+            utf8BytesLen := Max(0, StrPut(payload, "UTF-8") - 1)
             safeArray := ComObjArray(0x11, utf8BytesLen)
-            buf := Buffer(utf8BytesLen + 1)
-            StrPut(payload, buf, "UTF-8")
-            Loop utf8BytesLen {
-                safeArray[A_Index - 1] := NumGet(buf, A_Index - 1, "UChar")
+            if (utf8BytesLen > 0) {
+                buf := Buffer(utf8BytesLen + 1)
+                StrPut(payload, buf, "UTF-8")
+                psa := ComObjValue(safeArray)
+                pvData := 0
+                if (DllCall("OleAut32\SafeArrayAccessData", "Ptr", psa, "Ptr*", &pvData) == 0 && pvData) {
+                    try {
+                        DllCall("Kernel32\RtlMoveMemory", "Ptr", pvData, "Ptr", buf.Ptr, "UPtr", utf8BytesLen)
+                    } finally {
+                        DllCall("OleAut32\SafeArrayUnaccessData", "Ptr", psa)
+                    }
+                } else {
+                    Loop utf8BytesLen {
+                        safeArray[A_Index - 1] := NumGet(buf, A_Index - 1, "UChar")
+                    }
+                }
             }
 
             http.Send(safeArray)
-            return isAsync ? true : http.ResponseText
+            if (isAsync) {
+                this.RetainAsyncRequest(http)
+                return true
+            }
+            return http.ResponseText
         } catch {
             return ""
         }
@@ -1828,7 +1864,7 @@ class RadialCluster {
 * **相对路径**：`Z-Lib\SysUtils.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\SysUtils.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1123 行
+* **代码行数**：1150 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -1841,6 +1877,10 @@ class SysUtils {
     static fallbackToastGui     := ""
     static nextTipOverride      := ""
     static lastServerLaunchTick := 0
+    static lastToastFailTick    := 0
+    static hideFallbackTimerFn  := ""
+    static hideToolTipTimerFn   := ""
+    static ensureServerTimerFn  := ""
 
     ; --- 设定下一次 ShowTip 的单次覆写参数 (用于短时状态提示与跟随鼠标展示) ---
     static SetNextTipOverride(durationMs, followMouse := true, validWindowMs := 1500) {
@@ -2586,6 +2626,12 @@ class SysUtils {
         return allowEmpty ? "" : "#1E293B"
     }
 
+    static ScheduleEnsureNotificationServer() {
+        if (this.ensureServerTimerFn == "")
+            this.ensureServerTimerFn := () => SysUtils.EnsureNotificationServerRunning()
+        SetTimer(this.ensureServerTimerFn, -1)
+    }
+
     static ShowTip(text, duration := 1500, options := "") {
         global PORT_Notification
 
@@ -2632,15 +2678,22 @@ class SysUtils {
 
         ; 未传入单条定制参数时，100% 沿用原始默认通知载荷与行为
         if !IsObject(options) {
-            payload := '{"text": "' . safeText . '", "duration": ' . dur . ', "type": "info"}'
-            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
-            if (res != "" && InStr(res, "OK"))
-                return
+            if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= 1000)) {
+                payload := '{"text": "' . safeText . '", "duration": ' . dur . ', "type": "info"}'
+                res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
+                if (res != "" && InStr(res, "OK")) {
+                    this.lastToastFailTick := 0
+                    return
+                }
+                this.lastToastFailTick := A_TickCount
+            }
 
             ; 异步自愈通知微服务，严禁在热键钩子线程中同步 Sleep 阻塞
-            SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -1)
+            this.ScheduleEnsureNotificationServer()
+            if (this.hideToolTipTimerFn == "")
+                this.hideToolTipTimerFn := () => ToolTip()
             ToolTip(text)
-            SetTimer(() => ToolTip(), -dur)
+            SetTimer(this.hideToolTipTimerFn, -dur)
             return
         }
 
@@ -2736,11 +2789,16 @@ class SysUtils {
 
         payload .= '}'
 
-        res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
-        if (res != "" && InStr(res, "OK"))
-            return
+        if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= 1000)) {
+            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
+            if (res != "" && InStr(res, "OK")) {
+                this.lastToastFailTick := 0
+                return
+            }
+            this.lastToastFailTick := A_TickCount
+        }
 
-        SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -1)
+        this.ScheduleEnsureNotificationServer()
         this.ShowFallbackToast(text, dur, options)
     }
 
@@ -2832,11 +2890,14 @@ class SysUtils {
 
         g.Show("x" . posX . " y" . posY . " NoActivate")
         this.fallbackToastGui := g
-        SetTimer(() => SysUtils.HideFallbackToast(), -durationMs)
+        if (this.hideFallbackTimerFn == "")
+            this.hideFallbackTimerFn := () => SysUtils.HideFallbackToast()
+        SetTimer(this.hideFallbackTimerFn, -durationMs)
     }
 
     static HideFallbackToast(*) {
-        SetTimer(() => SysUtils.HideFallbackToast(), 0)
+        if (this.hideFallbackTimerFn != "")
+            SetTimer(this.hideFallbackTimerFn, 0)
         if (this.fallbackToastGui) {
             try this.fallbackToastGui.Destroy()
             this.fallbackToastGui := ""
@@ -2851,12 +2912,15 @@ class SysUtils {
         global PORT_Notification
         this.HideFallbackToast()
         port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
-        HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide_toast", "{}", false, 80)
+        HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide_toast", "{}", true, 80)
     }
 
     ; --- 独立通知服务运行状态自检与非阻塞唤醒 (127.0.0.1:15057) ---
     static EnsureNotificationServerRunning() {
         global PORT_Notification, APP_NotificationServerPy
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < 3000))
+            return false
+
         port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
 
         try {
@@ -2864,12 +2928,11 @@ class SysUtils {
             http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
             http.SetTimeouts(50, 50, 50, 80)
             http.Send()
-            if (http.Status == 200)
+            if (http.Status == 200) {
+                this.lastToastFailTick := 0
                 return true
+            }
         }
-
-        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < 3000))
-            return false
 
         serverScript := IsSet(APP_NotificationServerPy) ? APP_NotificationServerPy : (A_ScriptDir "\Z-Modules\notification_server.py")
         if !FileExist(serverScript)
@@ -3910,13 +3973,13 @@ HideKuboIcon(*)                      => RadialCluster.HideItem("kubo")
 * **相对路径**：`Z-Lib\radialcluster\RcController.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcController.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：247 行
+* **代码行数**：254 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Lib\radialcluster\RcController.ahk
-; 说明: 悬浮窗单例初始化、全量/图片/单图标显隐控制与保活延时调度器
+; 说明: 悬浮窗单例初始化、全量/图片/单图标显隐控制与零重绘保活延时调度器
 ; ==============================================================================
 
 class RcController {
@@ -3951,15 +4014,22 @@ class RcController {
         RcState.isInitialized := true
     }
 
-    ; --- 延长当前所有可见悬浮图标的展示时间 (默认读取 CFG_RadialFullDisplayMs) ---
-    static ExtendDisplay(durationMs := -1) {
+    ; --- 延长当前所有可见悬浮图标的展示时间 (画布已可见时仅维持置顶与重置定时器，免重绘) ---
+    static ExtendDisplay(durationMs := -1, forceRedraw := false) {
         global g_FloatingGuisActive
         if (!g_FloatingGuisActive || !RcState.gui)
             return
         if (durationMs < 0)
             durationMs := RcState.GetFullDisplayDuration()
-        RcState.ClearItemTimers()
-        RcGdipRenderer.DisplayCanvas()
+        if (RcState.itemTimers.Count > 0)
+            RcState.ClearItemTimers()
+
+        if (!forceRedraw && RcState.canvasW > 0 && RcState.canvasH > 0 && DllCall("User32\IsWindowVisible", "Ptr", RcState.gui.Hwnd)) {
+            ; HWND_TOPMOST (-1), SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_NOACTIVATE (0x0010) = 0x0013
+            DllCall("User32\SetWindowPos", "Ptr", RcState.gui.Hwnd, "Ptr", -1, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0013)
+        } else {
+            RcGdipRenderer.DisplayCanvas()
+        }
         RcState.ScheduleHide(durationMs)
     }
 
@@ -6161,26 +6231,50 @@ TriggerToggleChromeAppMode(*) => PWAManager.ToggleChromeAppMode(true)
 * **相对路径**：`Z-Modules\PinnedClusterManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\PinnedClusterManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：263 行
+* **代码行数**：356 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\PinnedClusterManager.ahk
-; 说明: 固定置顶悬浮图标窗口管理桥接引擎 (端口 127.0.0.1:15060)
+; 说明: 固定置顶悬浮图标窗口管理桥接引擎 (端口 127.0.0.1:15060，消息主通道 + 零扫盘兜底)
 ; ==============================================================================
 
 class PinnedClusterManager {
-    static isBusy      := false
-    static pollTimerFn := ""
+    static isBusy           := false
+    static pollTimerFn      := ""
+    static processTimerFn   := ""
+    static hWatchDir        := 0
+    static msgRegistered    := false
+    static exitRegistered   := false
+    static pollStartTick    := 0
+    static lastVisCheckTick := 0
 
-    ; --- 初始化：注册 Win32 动作回调消息监听 ---
+    static GetActionFile() => A_ScriptDir "\Z-Modules\pinned_action.json"
+
+    static IsValidHandle(h) => (h != 0 && h != -1)
+
+    ; --- 初始化：注册 Win32 动作回调消息监听 (并放行 UIPI 跨权限消息) ---
     static Init() {
+        this.processTimerFn := () => PinnedClusterManager.ProcessAction()
+        this.pollTimerFn    := () => PinnedClusterManager.PollFallback()
+
         static msgAction := DllCall("User32\RegisterWindowMessage", "Str", "RAYMOND_PINNED_CLUSTER_ACTION", "UInt")
         if (msgAction) {
-            OnMessage(msgAction, (*) => SetTimer(() => PinnedClusterManager.ProcessAction(), -1))
+            if (A_ScriptHwnd) {
+                ; MSGFLT_ALLOW (1) / MSGFLT_ADD (1)：兼容管理员 AHK 与非提权 Python 进程间的 PostMessageW
+                if !DllCall("User32\ChangeWindowMessageFilterEx", "Ptr", A_ScriptHwnd, "UInt", msgAction, "UInt", 1, "Ptr", 0, "Int") {
+                    try DllCall("User32\ChangeWindowMessageFilter", "UInt", msgAction, "UInt", 1, "Int")
+                }
+            }
+            OnMessage(msgAction, (*) => SetTimer(PinnedClusterManager.processTimerFn, -1))
+            this.msgRegistered := true
         }
-        this.pollTimerFn := () => PinnedClusterManager.ProcessAction()
+
+        if (!this.exitRegistered) {
+            OnExit((*) => PinnedClusterManager.StopFallbackPoll())
+            this.exitRegistered := true
+        }
     }
 
     ; --- 检测当前是否已处于固定窗口展示状态 ---
@@ -6302,38 +6396,107 @@ class PinnedClusterManager {
         SysUtils.ShowTip("⚠️ 固定悬浮窗口服务未响应 (端口 " . port . ")", -2000)
     }
 
-    ; --- 隐藏固定窗口 ---
+    ; --- 隐藏固定窗口并立即释放兜底监听 ---
     static Hide(*) {
         global PORT_PinnedCluster
         port := IsSet(PORT_PinnedCluster) ? PORT_PinnedCluster : "15060"
         HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide", "{}", false, 150)
+        this.StopFallbackPoll()
     }
 
-    ; --- 轻量兜底轮询 (固定窗口可见期间每 150ms 检查一次动作文件) ---
+    ; --- 目录变更通知兜底 (仅在固定窗口可见期间挂载，空闲零 FileExist 扫盘) ---
     static StartFallbackPoll() {
         if (this.pollTimerFn == "")
-            this.pollTimerFn := () => PinnedClusterManager.ProcessAction()
-        SetTimer(this.pollTimerFn, 150)
+            this.pollTimerFn := () => PinnedClusterManager.PollFallback()
+        if (this.processTimerFn == "")
+            this.processTimerFn := () => PinnedClusterManager.ProcessAction()
+
+        if (!this.exitRegistered) {
+            OnExit((*) => PinnedClusterManager.StopFallbackPoll())
+            this.exitRegistered := true
+        }
+
+        this.pollStartTick    := A_TickCount
+        this.lastVisCheckTick := A_TickCount
+
+        if (!this.IsValidHandle(this.hWatchDir)) {
+            watchDir := RTrim(A_ScriptDir "\Z-Modules", "\")
+            if DirExist(watchDir) {
+                ; FILE_NOTIFY_CHANGE_FILE_NAME (0x01) | FILE_NOTIFY_CHANGE_LAST_WRITE (0x10) = 0x11
+                h := DllCall("Kernel32\FindFirstChangeNotificationW", "WStr", watchDir, "Int", 0, "UInt", 0x00000011, "Ptr")
+                this.hWatchDir := this.IsValidHandle(h) ? h : 0
+            }
+        }
+
+        if this.IsValidHandle(this.hWatchDir) {
+            SetTimer(this.pollTimerFn, 250)
+        } else if (!this.msgRegistered) {
+            ; 仅当 Win32 消息和目录通知双双不可用时，才退回低频文件轮询
+            SetTimer(this.pollTimerFn, 500)
+        } else {
+            SetTimer(this.pollTimerFn, 0)
+        }
     }
 
     static StopFallbackPoll() {
         if (this.pollTimerFn != "")
-            SetTimer(this.pollTimerFn, 0)
+            try SetTimer(this.pollTimerFn, 0)
+        if this.IsValidHandle(this.hWatchDir) {
+            try DllCall("Kernel32\FindCloseChangeNotification", "Ptr", this.hWatchDir, "Int")
+            this.hWatchDir := 0
+        }
+    }
+
+    static PollFallback() {
+        if this.IsValidHandle(this.hWatchDir) {
+            waitRes := DllCall("Kernel32\WaitForSingleObject", "Ptr", this.hWatchDir, "UInt", 0, "UInt")
+            if (waitRes == 0) {
+                if !DllCall("Kernel32\FindNextChangeNotification", "Ptr", this.hWatchDir, "Int") {
+                    try DllCall("Kernel32\FindCloseChangeNotification", "Ptr", this.hWatchDir, "Int")
+                    this.hWatchDir := 0
+                }
+                if FileExist(this.GetActionFile()) {
+                    this.ProcessAction()
+                    return
+                }
+            } else if (waitRes == 0xFFFFFFFF) {
+                try DllCall("Kernel32\FindCloseChangeNotification", "Ptr", this.hWatchDir, "Int")
+                this.hWatchDir := 0
+            }
+
+            ; 每秒做一次内存级可见性检测 (避开 Qt 异步 show 的前 1.5s 缓冲)，关闭后自动停表
+            if ((A_TickCount - this.lastVisCheckTick >= 1000) && (A_TickCount - this.pollStartTick >= 1500)) {
+                this.lastVisCheckTick := A_TickCount
+                if (!this.IsPinnedVisible() && !FileExist(this.GetActionFile())) {
+                    this.StopFallbackPoll()
+                }
+            }
+            return
+        }
+
+        if (!this.msgRegistered) {
+            this.ProcessAction()
+        } else {
+            this.StopFallbackPoll()
+        }
     }
 
     ; --- 执行 Python 固定面板传回的图标点击动作 (不关闭固定面板) ---
     static ProcessAction() {
         global g_LastActiveTargetWin
 
-        if (!WinExist("RaymondPinnedCluster") && !FileExist(A_ScriptDir "\Z-Modules\pinned_action.json")) {
+        actionFile := this.GetActionFile()
+        if (!WinExist("RaymondPinnedCluster") && !FileExist(actionFile)) {
             this.StopFallbackPoll()
             return
         }
 
-        if (this.isBusy)
+        if (this.isBusy) {
+            if (FileExist(actionFile) && this.processTimerFn != "")
+                SetTimer(this.processTimerFn, -30)
             return
+        }
 
-        actionFile := A_ScriptDir "\Z-Modules\pinned_action.json"
         if !FileExist(actionFile)
             return
 
@@ -7914,6 +8077,22 @@ def main():
 
 if __name__ == "__main__":
     main()
+````
+
+---
+
+### 33. `Z-Modules\pinned_cluster_config.json`
+
+* **文件名**：`pinned_cluster_config.json`
+* **相对路径**：`Z-Modules\pinned_cluster_config.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_config.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：3 行
+
+````json
+{
+  "transparency": 95
+}
 ````
 
 ---

@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-27 19:38:09  
+> **生成时间**：2026-12-27 21:08:59  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **49 ~ 86** | **38** 个文件 | **9449** 行 | 源码大小 **329.95 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**25740** 行 | 源码总大小：**977.48 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **50 ~ 86** | **37** 个文件 | **9176** 行 | 源码大小 **322.63 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26199** 行 | 源码总大小：**996.16 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7444 | 325.35 |
-| 2/3 | `all-AHKs-part2.md` | 33 ~ 48 | 16 | 8847 | 322.18 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 49 ~ 86 | 38 | 9449 | 329.95 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 33 | 33 | 7609 | 332.41 |
+| 2/3 | `all-AHKs-part2.md` | 34 ~ 49 | 16 | 9414 | 341.11 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 50 ~ 86 | 37 | 9176 | 322.63 |
 
 ---
 
@@ -21,7 +21,6 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 49 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 15.99 | 498 |
 | 50 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
 | 51 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
 | 52 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
@@ -53,7 +52,7 @@
 | 78 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
 | 79 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
 | 80 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 16.95 | 506 |
-| 81 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 5.84 | 157 |
+| 81 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 14.51 | 382 |
 | 82 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 16.84 | 481 |
 | 83 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
 | 84 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
@@ -63,517 +62,6 @@
 ---
 
 ## 💻 本卷代码正文详情 (Part 3/3)
-
-### 49. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
-
-* **文件名**：`WtmWinUtil.ahk`
-* **相对路径**：`Z-Modules\WindowTileManager\WtmWinUtil.ahk`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmWinUtil.ahk`
-* **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：498 行
-
-````autohotkey
-#Requires AutoHotkey v2.0
-; ==============================================================================
-; 文件: Z-Modules\WindowTileManager\WtmWinUtil.ahk
-; 说明: Win32 窗口校验、显示器归属判定、DWM 边框补偿、状态切换兜底与安全置顶
-; ==============================================================================
-
-class WtmWinUtil {
-    static SYSTEM_CLASSES := Map(
-        "Progman", true,
-        "WorkerW", true,
-        "Shell_TrayWnd", true,
-        "Shell_SecondaryTrayWnd", true,
-        "Windows.UI.Core.CoreWindow", true,
-        "XamlExplorerHostIslandWindow", true,
-        "TPd6k3yfK9GC8Xa2gUWQYDbrJDfVrQmjhWd", true,
-        "MultitaskingViewFrame", true,
-        "ForegroundStaging", true,
-        "Shell_InputSwitchTopLevelWindow", true,
-        "NotifyIconOverflowWindow", true,
-        "TaskListThumbnailWnd", true
-    )
-
-    static IGNORE_PROCS := Map(
-        "snipaste.exe", true,
-        "pixpin.exe", true,
-        "snippingtool.exe", true,
-        "snippingtoolapp.exe", true,
-        "powertoys.exe", true
-    )
-
-    static IsValidWindowForEvacuate(hwnd) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return false
-
-        myPID := ProcessExist()
-        try {
-            if (WinGetPID("ahk_id " . hwnd) == myPID)
-                return false
-        } catch {
-            return false
-        }
-
-        cls := ""
-        try cls := WinGetClass("ahk_id " . hwnd)
-        catch
-            return false
-        if (this.SYSTEM_CLASSES.Has(cls) || InStr(cls, "Popup"))
-            return false
-
-        title := ""
-        try title := WinGetTitle("ahk_id " . hwnd)
-        catch
-            return false
-        return (title != "")
-    }
-
-    static IsPermanentlyIgnoredWindow(hwnd) {
-        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
-            return true
-
-        myPID := ProcessExist()
-        try {
-            if (WinGetPID("ahk_id " . hwnd) == myPID)
-                return true
-        } catch {
-            return true
-        }
-
-        cls := ""
-        try cls := WinGetClass("ahk_id " . hwnd)
-        if (cls != "" && (this.SYSTEM_CLASSES.Has(cls) || cls == "#32770" || InStr(cls, "Popup")))
-            return true
-
-        procName := ""
-        try procName := StrLower(WinGetProcessName("ahk_id " . hwnd))
-        return (procName != "" && this.IGNORE_PROCS.Has(procName))
-    }
-
-    static IsValidNewWindow(hwnd) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return false
-
-        myPID := ProcessExist()
-        try {
-            if (WinGetPID("ahk_id " . hwnd) == myPID)
-                return false
-        } catch {
-            return false
-        }
-
-        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
-            return false
-
-        cloaked := 0
-        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
-        if (cloaked != 0)
-            return false
-
-        title := ""
-        try title := WinGetTitle("ahk_id " . hwnd)
-        catch
-            return false
-        if (title == "")
-            return false
-
-        exStyle := 0
-        try exStyle := WinGetExStyle("ahk_id " . hwnd)
-        catch
-            return false
-        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-            return false
-
-        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
-        if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
-            return false
-
-        style := 0
-        try style := WinGetStyle("ahk_id " . hwnd)
-        catch
-            return false
-        if !(style & 0x00010000) || !(style & 0x00040000)
-            return false
-
-        cls := ""
-        try cls := WinGetClass("ahk_id " . hwnd)
-        catch
-            return false
-        if (this.SYSTEM_CLASSES.Has(cls) || cls == "#32770" || InStr(cls, "Popup"))
-            return false
-
-        procName := ""
-        try procName := StrLower(WinGetProcessName("ahk_id " . hwnd))
-        catch
-            return false
-        if (this.IGNORE_PROCS.Has(procName))
-            return false
-
-        return true
-    }
-
-    static GetCurrentMouseMonitor() {
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&mX, &mY)
-        CoordMode("Mouse", oldCoord)
-
-        monCount := MonitorGetCount()
-        Loop monCount {
-            wL := 0, wT := 0, wR := 0, wB := 0
-            MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
-            if (mX >= wL && mX < wR && mY >= wT && mY < wB)
-                return A_Index
-        }
-
-        ; 回退：兼容鼠标停留在副屏任务栏边缘的场景
-        Loop monCount {
-            mL := 0, mT := 0, mR := 0, mB := 0
-            MonitorGet(A_Index, &mL, &mT, &mR, &mB)
-            if (mX >= mL && mX < mR && mY >= mT && mY < mB)
-                return A_Index
-        }
-        return MonitorGetPrimary()
-    }
-
-    static GetWindowMonitor(hwnd) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return this.GetCurrentMouseMonitor()
-
-        wx := 0, wy := 0, ww := 0, wh := 0
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return this.GetCurrentMouseMonitor()
-
-        if (minMax == -1) {
-            wp := Buffer(44, 0)
-            NumPut("UInt", 44, wp, 0)
-            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
-                rcL := NumGet(wp, 28, "Int")
-                rcT := NumGet(wp, 32, "Int")
-                rcR := NumGet(wp, 36, "Int")
-                rcB := NumGet(wp, 40, "Int")
-                wx := rcL, wy := rcT, ww := rcR - rcL, wh := rcB - rcT
-            }
-        } else {
-            try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-        }
-
-        if (ww > 0 && wh > 0 && wx > -10000 && wy > -10000) {
-            midX := wx + (ww // 2)
-            midY := wy + (wh // 2)
-            monCount := MonitorGetCount()
-
-            Loop monCount {
-                wL := 0, wT := 0, wR := 0, wB := 0
-                MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
-                if (midX >= wL && midX < wR && midY >= wT && midY < wB)
-                    return A_Index
-            }
-
-            ; 回退：兼容中心点落在任务栏区域的窗口
-            Loop monCount {
-                mL := 0, mT := 0, mR := 0, mB := 0
-                MonitorGet(A_Index, &mL, &mT, &mR, &mB)
-                if (midX >= mL && midX < mR && midY >= mT && midY < mB)
-                    return A_Index
-            }
-        }
-        return this.GetCurrentMouseMonitor()
-    }
-
-    static GetCandidateWindows(targetMon) {
-        mL := 0, mT := 0, mR := 0, mB := 0
-        MonitorGet(targetMon, &mL, &mT, &mR, &mB)
-        candidates := []
-        myPID := ProcessExist()
-
-        for hwnd in WinGetList() {
-            if !WinExist("ahk_id " . hwnd)
-                continue
-
-            try {
-                if (WinGetPID(hwnd) == myPID)
-                    continue
-            } catch {
-                continue
-            }
-
-            cls := ""
-            try cls := WinGetClass(hwnd)
-            catch
-                continue
-            if (this.SYSTEM_CLASSES.Has(cls) || InStr(cls, "Popup"))
-                continue
-
-            title := ""
-            try title := WinGetTitle(hwnd)
-            catch
-                continue
-            if (title == "")
-                continue
-
-            exStyle := 0
-            try exStyle := WinGetExStyle(hwnd)
-            catch
-                continue
-            if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-                continue
-
-            owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
-            if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
-                continue
-
-            if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
-                continue
-
-            cloaked := 0
-            DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
-            if (cloaked != 0)
-                continue
-
-            if !this.IsWindowBelongToMonitor(hwnd, mL, mT, mR, mB)
-                continue
-
-            candidates.Push(hwnd)
-        }
-        return candidates
-    }
-
-    static IsWindowBelongToMonitor(hwnd, mL, mT, mR, mB) {
-        minMax := 0
-        try minMax := WinGetMinMax(hwnd)
-        catch
-            return false
-
-        if (minMax == -1) {
-            wp := Buffer(44, 0)
-            NumPut("UInt", 44, wp, 0)
-            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
-                rcL := NumGet(wp, 28, "Int")
-                rcT := NumGet(wp, 32, "Int")
-                rcR := NumGet(wp, 36, "Int")
-                rcB := NumGet(wp, 40, "Int")
-
-                if ((rcR - rcL) < 60 || (rcB - rcT) < 60)
-                    return false
-
-                midX := (rcL + rcR) // 2
-                midY := (rcT + rcB) // 2
-                return (midX >= mL && midX < mR && midY >= mT && midY < mB)
-            }
-            return false
-        }
-
-        try {
-            wx := 0, wy := 0, ww := 0, wh := 0
-            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-            if (ww < 60 || wh < 60 || wx <= -10000 || wy <= -10000)
-                return false
-
-            midX := wx + (ww // 2)
-            midY := wy + (wh // 2)
-            return (midX >= mL && midX < mR && midY >= mT && midY < mB)
-        }
-        return false
-    }
-
-    static GetWindowNormalRect(hwnd, &ww, &wh, &isMaximized, &wx := 0, &wy := 0) {
-        wx := 0, wy := 0, ww := 0, wh := 0, isMaximized := false
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return false
-
-        if (minMax == 1) {
-            isMaximized := true
-            return true
-        }
-
-        if (minMax == -1) {
-            wp := Buffer(44, 0)
-            NumPut("UInt", 44, wp, 0)
-            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
-                flags := NumGet(wp, 4, "UInt")
-                if (flags & 0x0002) {
-                    isMaximized := true
-                    return true
-                }
-                rcL := NumGet(wp, 28, "Int")
-                rcT := NumGet(wp, 32, "Int")
-                rcR := NumGet(wp, 36, "Int")
-                rcB := NumGet(wp, 40, "Int")
-                wx := rcL, wy := rcT
-                ww := rcR - rcL
-                wh := rcB - rcT
-                if (ww > 60 && wh > 60)
-                    return true
-            }
-            return false
-        }
-
-        try {
-            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-            return (ww > 60 && wh > 60)
-        }
-        return false
-    }
-
-    ; --- 判断窗口是否处于最大化或占满屏幕 (如 F11 全屏) 状态 ---
-    static IsWindowCoveringScreen(hwnd, workW, workH) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return false
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return false
-
-        if (minMax == 1)
-            return true
-        if (minMax == -1)
-            return false
-
-        ww := 0, wh := 0
-        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
-        return (ww >= workW * 0.85 && wh >= workH * 0.85)
-    }
-
-    static GetDwmFrameCompensation(hwnd) {
-        comp := { left: 0, top: 0, right: 0, bottom: 0 }
-        rectBuf := Buffer(16, 0)
-        if (DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 9, "Ptr", rectBuf, "UInt", 16) == 0) {
-            fL := NumGet(rectBuf, 0, "Int")
-            fT := NumGet(rectBuf, 4, "Int")
-            fR := NumGet(rectBuf, 8, "Int")
-            fB := NumGet(rectBuf, 12, "Int")
-
-            try {
-                wx := 0, wy := 0, ww := 0, wh := 0
-                WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-                ; 兼容主屏左侧/上方的负坐标副屏 (仅过滤最小化幽灵坐标 -32000)
-                if (wx > -10000 && wy > -10000 && ww > 50 && wh > 50) {
-                    comp.left   := Max(0, Min(25, fL - wx))
-                    comp.top    := Max(0, Min(25, fT - wy))
-                    comp.right  := Max(0, Min(25, (wx + ww) - fR))
-                    comp.bottom := Max(0, Min(25, (wy + wh) - fB))
-                }
-            }
-        }
-        return comp
-    }
-
-    static ApplySlotToWindow(hwnd, targetSlot) {
-        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
-            return false
-
-        comp := this.GetDwmFrameCompensation(hwnd)
-        finalX := targetSlot.x - comp.left
-        finalY := targetSlot.y - comp.top
-        finalW := targetSlot.w + comp.left + comp.right
-        finalH := targetSlot.h + comp.top + comp.bottom
-
-        try {
-            WinMove(finalX, finalY, finalW, finalH, "ahk_id " . hwnd)
-            return true
-        } catch {
-            return false
-        }
-    }
-
-    ; --- 确保窗口恢复为普通非最小化/非最大化状态 (两轮重试兼容 -1 -> 1 -> 0) ---
-    static EnsureNormal(hwnd, waitMs := 25) {
-        if (!hwnd || !WinExist("ahk_id " . hwnd))
-            return false
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return false
-        if (minMax == 0)
-            return true
-
-        Loop 2 {
-            try WinRestore("ahk_id " . hwnd)
-            if (waitMs > 0)
-                Sleep(waitMs)
-            if (!WinExist("ahk_id " . hwnd))
-                return false
-            try minMax := WinGetMinMax("ahk_id " . hwnd)
-            catch
-                return false
-            if (minMax == 0)
-                return true
-
-            DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 9) ; SW_RESTORE 兜底
-            Sleep(20)
-            try minMax := WinGetMinMax("ahk_id " . hwnd)
-            catch
-                return false
-            if (minMax == 0)
-                return true
-        }
-        return false
-    }
-
-    ; --- 确保窗口最大化 (附带 SW_MAXIMIZE 兜底) ---
-    static EnsureMaximized(hwnd, waitMs := 25) {
-        if (!hwnd || !WinExist("ahk_id " . hwnd))
-            return false
-        try {
-            if (WinGetMinMax("ahk_id " . hwnd) != 1) {
-                WinMaximize("ahk_id " . hwnd)
-                if (waitMs > 0)
-                    Sleep(waitMs)
-                if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) != 1)
-                    DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 3) ; SW_MAXIMIZE 兜底
-            }
-            return (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) == 1)
-        } catch {
-            return false
-        }
-    }
-
-    ; --- 安全前置激活窗口，仅恢复最小化窗口，不误伤最大化状态 ---
-    static BringToTop(hwnd) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return
-
-        if (minMax == -1) {
-            try WinRestore("ahk_id " . hwnd)
-            Sleep(30)
-        }
-
-        curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
-        fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
-        fgThread := fgHwnd ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
-
-        attached := false
-        if (fgThread != 0 && fgThread != curThread) {
-            attached := DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1) ? true : false
-        }
-
-        try {
-            DllCall("User32\BringWindowToTop", "Ptr", hwnd)
-            DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
-            try WinActivate("ahk_id " . hwnd)
-        } finally {
-            if (attached)
-                DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
-        }
-    }
-}
-````
-
----
 
 ### 50. `Z-Modules\browser\CalcPlot3DSearch.ahk`
 
@@ -7957,14 +7445,261 @@ GetClipboardImageFiles() {
 * **相对路径**：`Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：157 行
+* **代码行数**：382 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\sitesearch\SsTriggerAndPrompt.ahk
-; 说明: Gemini 历史记录、电子书网址热同步、旗语文件轮询与各站点前后缀管理器 UI 调度
+; 说明: Gemini 历史记录、电子书网址热同步、目录变更通知旗语监听与各站点前后缀管理器 UI 调度
 ; ==============================================================================
+
+class TriggerFlagWatcher {
+    static validFlags       := []
+    static hSuffixDir       := 0
+    static hUrlDir          := 0
+    static suffixRoot       := ""
+    static urlDir           := ""
+    static pollTimerFn      := ""
+    static retrySuffixFn    := ""
+    static fallbackSuffix   := false
+    static fallbackUrl      := false
+    static lastFallbackTick := 0
+    static isCheckingSuffix := false
+    static exitRegistered   := false
+    static initialized      := false
+
+    static IsValidHandle(h) => (h != 0 && h != -1)
+
+    static NormalizeWatchDir(dirPath) {
+        clean := RTrim(dirPath, "\")
+        if (StrLen(clean) == 2 && SubStr(clean, 2, 1) == ":")
+            clean .= "\"
+        return clean
+    }
+
+    static OpenDirWatcher(dirPath, watchSubtree := false) {
+        clean := this.NormalizeWatchDir(dirPath)
+        if (clean == "" || !DirExist(clean))
+            return 0
+        ; FILE_NOTIFY_CHANGE_FILE_NAME (0x01) | FILE_NOTIFY_CHANGE_LAST_WRITE (0x10) = 0x11
+        h := DllCall("Kernel32\FindFirstChangeNotificationW", "WStr", clean, "Int", watchSubtree ? 1 : 0, "UInt", 0x00000011, "Ptr")
+        return this.IsValidHandle(h) ? h : 0
+    }
+
+    static CloseHandle(propName) {
+        h := this.%propName%
+        if this.IsValidHandle(h) {
+            try DllCall("Kernel32\FindCloseChangeNotification", "Ptr", h, "Int")
+        }
+        this.%propName% := 0
+    }
+
+    ; 仅缓存真正配置了管理器的站点，跳过 semiconductor / math / pcb / kubo 等空条目
+    static BuildValidFlagList() {
+        global SITE_CONFIGS
+        list := []
+        for siteKey, cfg in SITE_CONFIGS {
+            if !IsObject(cfg)
+                continue
+            if (!cfg.HasOwnProp("dir") || cfg.dir == "")
+                continue
+            hasPy  := cfg.HasOwnProp("py")  && cfg.py  != ""
+            hasBat := cfg.HasOwnProp("bat") && cfg.bat != ""
+            hasVbs := cfg.HasOwnProp("vbs") && cfg.vbs != ""
+            if (!hasPy && !hasBat && !hasVbs)
+                continue
+            list.Push({
+                key: siteKey,
+                flagPath: A_ScriptDir "\Z-Python\search-info\search-add-suffix\" cfg.dir "\trigger_prompt.flag"
+            })
+        }
+        return list
+    }
+
+    static Init() {
+        global PATH_UrlReloadFlag
+        this.validFlags := this.BuildValidFlagList()
+        this.suffixRoot := A_ScriptDir "\Z-Python\search-info\search-add-suffix"
+
+        urlFlagPath := IsSet(PATH_UrlReloadFlag) ? PATH_UrlReloadFlag : (A_ScriptDir "\Z-Config\url_reload.flag")
+        SplitPath(urlFlagPath, , &uDir)
+        this.urlDir := uDir
+
+        if (this.pollTimerFn == "")
+            this.pollTimerFn := () => TriggerFlagWatcher.Poll()
+        if (this.retrySuffixFn == "")
+            this.retrySuffixFn := () => TriggerFlagWatcher.CheckSuffixFlags()
+
+        if (!this.exitRegistered) {
+            OnExit((*) => TriggerFlagWatcher.Shutdown())
+            this.exitRegistered := true
+        }
+
+        ; 启动时先做一次兜底检查，处理重载前残留的待执行旗语
+        CheckBookUrlHotReload()
+        this.CheckSuffixFlags()
+
+        this.CloseHandle("hSuffixDir")
+        this.CloseHandle("hUrlDir")
+
+        this.hSuffixDir     := this.OpenDirWatcher(this.suffixRoot, true)
+        this.hUrlDir        := this.OpenDirWatcher(this.urlDir, false)
+        this.fallbackSuffix := !this.IsValidHandle(this.hSuffixDir)
+        this.fallbackUrl    := !this.IsValidHandle(this.hUrlDir)
+        this.lastFallbackTick := A_TickCount
+        this.initialized    := true
+
+        ; 空闲期间仅执行内存级 WaitForSingleObject(h, 0)，不触碰磁盘 FileExist
+        SetTimer(this.pollTimerFn, 150)
+    }
+
+    static EnsureActive() {
+        if (!this.initialized) {
+            this.Init()
+            return
+        }
+        if (!this.IsValidHandle(this.hSuffixDir)) {
+            this.hSuffixDir := this.OpenDirWatcher(this.suffixRoot, true)
+            this.fallbackSuffix := !this.IsValidHandle(this.hSuffixDir)
+        }
+        if (!this.IsValidHandle(this.hUrlDir)) {
+            this.hUrlDir := this.OpenDirWatcher(this.urlDir, false)
+            this.fallbackUrl := !this.IsValidHandle(this.hUrlDir)
+        }
+    }
+
+    static Shutdown() {
+        if (this.pollTimerFn != "")
+            try SetTimer(this.pollTimerFn, 0)
+        if (this.retrySuffixFn != "")
+            try SetTimer(this.retrySuffixFn, 0)
+        this.CloseHandle("hSuffixDir")
+        this.CloseHandle("hUrlDir")
+        this.initialized := false
+    }
+
+    static Poll() {
+        ; 1. 检查各站点前后缀管理器目录变更通知
+        if this.IsValidHandle(this.hSuffixDir) {
+            res := DllCall("Kernel32\WaitForSingleObject", "Ptr", this.hSuffixDir, "UInt", 0, "UInt")
+            if (res == 0) {
+                ; 先重武装再扫盘，避免并发写入在扫盘瞬间丢失事件
+                if !DllCall("Kernel32\FindNextChangeNotification", "Ptr", this.hSuffixDir, "Int") {
+                    this.CloseHandle("hSuffixDir")
+                    this.fallbackSuffix := true
+                }
+                this.CheckSuffixFlags()
+            } else if (res == 0xFFFFFFFF) {
+                this.CloseHandle("hSuffixDir")
+                this.fallbackSuffix := true
+            }
+        }
+
+        ; 2. 检查电子书网址热同步目录变更通知
+        if this.IsValidHandle(this.hUrlDir) {
+            res := DllCall("Kernel32\WaitForSingleObject", "Ptr", this.hUrlDir, "UInt", 0, "UInt")
+            if (res == 0) {
+                if !DllCall("Kernel32\FindNextChangeNotification", "Ptr", this.hUrlDir, "Int") {
+                    this.CloseHandle("hUrlDir")
+                    this.fallbackUrl := true
+                }
+                CheckBookUrlHotReload()
+            } else if (res == 0xFFFFFFFF) {
+                this.CloseHandle("hUrlDir")
+                this.fallbackUrl := true
+            }
+        }
+
+        ; 3. 仅在目录通知句柄不可用（例如目录尚未创建）时低频降级检查并尝试自愈升级
+        if ((this.fallbackSuffix || this.fallbackUrl) && (A_TickCount - this.lastFallbackTick >= 1000)) {
+            this.lastFallbackTick := A_TickCount
+            if (this.fallbackSuffix) {
+                hNew := this.OpenDirWatcher(this.suffixRoot, true)
+                if this.IsValidHandle(hNew) {
+                    this.hSuffixDir := hNew
+                    this.fallbackSuffix := false
+                    this.CheckSuffixFlags()
+                } else if DirExist(this.suffixRoot) {
+                    this.CheckSuffixFlags()
+                }
+            }
+            if (this.fallbackUrl) {
+                hNew := this.OpenDirWatcher(this.urlDir, false)
+                if this.IsValidHandle(hNew) {
+                    this.hUrlDir := hNew
+                    this.fallbackUrl := false
+                    CheckBookUrlHotReload()
+                } else if (this.urlDir != "" && DirExist(this.urlDir)) {
+                    CheckBookUrlHotReload()
+                }
+            }
+        }
+    }
+
+    static CheckSuffixFlags() {
+        global g_LastCopiedText, g_IsTextReady
+        if (this.isCheckingSuffix)
+            return
+
+        if (this.validFlags.Length == 0)
+            this.validFlags := this.BuildValidFlagList()
+
+        this.isCheckingSuffix := true
+        shouldRetry := false
+        try {
+            for entry in this.validFlags {
+                if !FileExist(entry.flagPath)
+                    continue
+
+                deleted := false
+                try {
+                    FileDelete(entry.flagPath)
+                    deleted := true
+                }
+
+                clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+                if (clipText != "") {
+                    g_LastCopiedText := clipText
+                    g_IsTextReady    := true
+                }
+
+                targetText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+                if (targetText == "") {
+                    SysUtils.ShowTip("✅ 已设为激活状态（剪贴板为空，未触发跳转）", 1500)
+                    shouldRetry := deleted
+                    return
+                }
+
+                shouldRetry := deleted
+                switch entry.key {
+                    case "gemini":
+                        TriggerPromptUpload()
+                    case "edge":
+                        TriggerEdgeSearch()
+                    case "firefox":
+                        TriggerFirefoxSearch()
+                    case "quick-all":
+                        TriggerQuickAllSearch()
+                    case "shopping":
+                        TriggerShoppingSearch()
+                    case "zlibrary":
+                        TriggerZLibrarySearch()
+                    case "anna":
+                        TriggerAnnaSearch()
+                    default:
+                        ExecuteSiteSearch(entry.key)
+                }
+                break
+            }
+        } finally {
+            this.isCheckingSuffix := false
+            ; 仅在刚成功消费一个旗语后单次补检 50ms，避免多站点同时触发时遗漏
+            if (shouldRetry && this.retrySuffixFn != "")
+                SetTimer(this.retrySuffixFn, -50)
+        }
+    }
+}
 
 RecordGeminiHistory(promptContent) {
     global PATH_GeminiHistory
@@ -7986,6 +7721,11 @@ CheckBookUrlHotReload() {
 
     content := ""
     try content := FileRead(flagPath, "UTF-8")
+    ; 兼容创建与写入分两步完成的非原子操作，避免通知到达瞬间读到空文件
+    if (Trim(content, " `t`r`n") == "") {
+        Sleep(25)
+        try content := FileRead(flagPath, "UTF-8")
+    }
     try FileDelete(flagPath)
 
     updatedMsgs := []
@@ -8026,72 +7766,45 @@ CheckBookUrlHotReload() {
     }
 }
 
+InitTriggerFlagWatcher() => TriggerFlagWatcher.Init()
+
 CheckGeminiTriggerFlag() {
-    global SITE_CONFIGS, g_LastCopiedText, g_IsTextReady
-
-    ; 优先检测 Python 面板触发的 Z-Library / Anna(WeLib) 网址热同步旗语
     CheckBookUrlHotReload()
-
-    for siteKey, cfg in SITE_CONFIGS {
-        flagPath := A_ScriptDir "\Z-Python\search-info\search-add-suffix\" cfg.dir "\trigger_prompt.flag"
-        
-        if FileExist(flagPath) {
-            try FileDelete(flagPath)
-
-            clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
-            if (clipText != "") {
-                g_LastCopiedText := clipText
-                g_IsTextReady    := true
-            }
-
-            targetText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
-            if (targetText == "") {
-                SysUtils.ShowTip("✅ 已设为激活状态（剪贴板为空，未触发跳转）", 1500)
-                return
-            }
-
-            switch siteKey {
-                case "gemini":
-                    TriggerPromptUpload()
-                case "edge":
-                    TriggerEdgeSearch()
-                case "firefox":
-                    TriggerFirefoxSearch()
-                case "quick-all":
-                    TriggerQuickAllSearch()
-                case "shopping":
-                    TriggerShoppingSearch()
-                case "zlibrary":
-                    TriggerZLibrarySearch()
-                case "anna":
-                    TriggerAnnaSearch()
-                default:
-                    ExecuteSiteSearch(siteKey)
-            }
-            break
-        }
-    }
+    TriggerFlagWatcher.CheckSuffixFlags()
 }
 
 OpenSitePromptManager(siteKey) {
+    global SITE_CONFIGS
     RadialCluster.HideAll()
     if !SITE_CONFIGS.Has(siteKey)
         return
     cfg := SITE_CONFIGS[siteKey]
+    if !IsObject(cfg)
+        return
+
+    hasPy  := cfg.HasOwnProp("py")  && cfg.py  != ""
+    hasBat := cfg.HasOwnProp("bat") && cfg.bat != ""
+    hasVbs := cfg.HasOwnProp("vbs") && cfg.vbs != ""
+    if (!cfg.HasOwnProp("dir") || cfg.dir == "" || (!hasPy && !hasBat && !hasVbs)) {
+        SysUtils.ShowTip("ℹ " . (cfg.HasOwnProp("name") ? cfg.name : siteKey) . " 无需配置前后缀管理器", 1500)
+        return
+    }
+
+    TriggerFlagWatcher.EnsureActive()
     workDir := A_ScriptDir "\Z-Python\search-info\search-add-suffix\" cfg.dir "\"
-    
+
     vbsPath := cfg.HasOwnProp("vbs") ? cfg.vbs : (workDir "run_" cfg.dir "_manager.vbs")
-    if FileExist(vbsPath) {
+    if (vbsPath != "" && FileExist(vbsPath)) {
         Run('wscript.exe "' vbsPath '"', workDir)
         return
     }
 
-    if (cfg.HasOwnProp("bat") && FileExist(cfg.bat)) {
+    if (cfg.HasOwnProp("bat") && cfg.bat != "" && FileExist(cfg.bat)) {
         Run('cmd.exe /c start "" "' cfg.bat '"', workDir, "Hide")
         return
     }
 
-    if (cfg.HasOwnProp("py") && FileExist(cfg.py)) {
+    if (cfg.HasOwnProp("py") && cfg.py != "" && FileExist(cfg.py)) {
         Run('pythonw.exe "' cfg.py '"', workDir)
         return
     }
