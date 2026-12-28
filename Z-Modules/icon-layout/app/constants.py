@@ -60,7 +60,7 @@ PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
 # ------------------------------------------------------------------------------
-# Human-friendly Display Labels (All 66 RadialCluster items)
+# Human-friendly Display Labels (All 67 RadialCluster items)
 # ------------------------------------------------------------------------------
 FRIENDLY_LABELS = {
     "prompt_manager": "提示词库",
@@ -129,6 +129,7 @@ FRIENDLY_LABELS = {
     "baidunetdisk": "百度网盘 PWA",
     "kubo": "酷播影视搜索",
     "wps": "WPS 云盘",
+    "wps_tingji": "WPS 听记",
 }
 
 # ------------------------------------------------------------------------------

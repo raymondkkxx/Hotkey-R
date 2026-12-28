@@ -266,6 +266,9 @@ class RadialCluster {
 
         ; 17. WPS 云盘普通网页窗口 (wps.png：左键以普通浏览器新窗口打开指定云盘地址)
         this.AddItem("wps",          "WpsCloudDrive",           ICON_Wps,         CFG_WpsOffsetX,         CFG_WpsOffsetY,         "TriggerWpsDrive",           "",                           "w47 h36", "WPS")
+
+        ; 18. WPS 听记/速记普通网页窗口 (wps-tingji.png：左键以普通浏览器新窗口打开 https://suji.wps.cn/)
+        this.AddItem("wps_tingji",   "WpsTingji",               ICON_WpsTingji,   CFG_WpsTingjiOffsetX,   CFG_WpsTingjiOffsetY,   "TriggerWpsTingji",          "",                           "w43 h39", "听记")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {

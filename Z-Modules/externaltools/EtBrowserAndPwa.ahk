@@ -2,7 +2,7 @@
 ; ==============================================================================
 ; 文件: Z-Modules\externaltools\EtBrowserAndPwa.ahk
 ; 说明: 浏览器新窗口唤起、Chrome PWA 强开与管理器调起、
-;       浏览器标签页快捷关闭/恢复 (close-session.png)、百度网盘 PWA 与 WPS 云盘普通网页窗口
+;       浏览器标签页快捷关闭/恢复 (close-session.png)、百度网盘 PWA、WPS 云盘与 WPS 听记普通网页窗口
 ; ==============================================================================
 
 OpenChromeNewWindow() {
@@ -426,5 +426,45 @@ TriggerWpsDrive(*) {
         Run('"' targetExe '" --new-window "' targetUrl '"')
     } catch as err {
         SysUtils.ShowTip("❌ 打开 WPS 云盘失败: " . err.Message, -2000)
+    }
+}
+
+; ==============================================================================
+;           【WPS 听记/速记普通网页窗口 (wps-tingji.png)】
+; ==============================================================================
+
+TriggerWpsTingji(*) {
+    global URL_WpsSuji, PATH_Chrome, PATH_Edge
+    RadialCluster.HideAll()
+    targetUrl := (IsSet(URL_WpsSuji) && URL_WpsSuji != "")
+        ? URL_WpsSuji
+        : "https://suji.wps.cn/"
+
+    targetExe := (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome)) ? PATH_Chrome : ""
+    if (targetExe == "") {
+        for p in [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+    if (targetExe == "" && IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge)) {
+        targetExe := PATH_Edge
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 或 Edge 浏览器", -2000)
+        return
+    }
+
+    try {
+        Run('"' targetExe '" --new-window "' targetUrl '"')
+    } catch as err {
+        SysUtils.ShowTip("❌ 打开 WPS 听记失败: " . err.Message, -2000)
     }
 }

@@ -279,6 +279,11 @@ global CFG_WpsOffsetX           := -10
 global CFG_WpsOffsetY           := -150
 global CFG_WpsSize              := "w47 h36"
 
+; [WPS 听记/速记普通网页窗口 (wps-tingji.png)：紧邻 wps 右侧空位，可通过 icon_layout.py 拖动微调]
+global CFG_WpsTingjiOffsetX     := 43
+global CFG_WpsTingjiOffsetY     := -152
+global CFG_WpsTingjiSize        := "w43 h39"
+
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
 global MIN_DRAG_Y                   := 45
