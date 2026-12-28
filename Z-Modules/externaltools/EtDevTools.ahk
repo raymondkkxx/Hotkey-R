@@ -276,12 +276,30 @@ OpenPowerShellSmart() {
     global APP_PowerShell
     targetDir := GetBestExplorerPath()
     cleanTarget := RTrim(targetDir, "\")
+    isDriveRoot := (StrLen(cleanTarget) == 2 && SubStr(cleanTarget, 2, 1) == ":")
 
-    if InStr(APP_PowerShell, "wt.exe") {
-        Run('"' APP_PowerShell '" -d "' cleanTarget '"')
-    } else {
-        Run('"' APP_PowerShell '"', cleanTarget)
+    psExe := (IsSet(APP_PowerShell) && APP_PowerShell != "" && FileExist(APP_PowerShell))
+        ? APP_PowerShell
+        : (A_WinDir "\System32\WindowsPowerShell\v1.0\powershell.exe")
+
+    try {
+        if InStr(psExe, "wt.exe") {
+            ; Windows Terminal 命令行参数中，盘符根目录需转义为 "C:\\" 避免 \" 吞掉闭合引号
+            wtDirArg := isDriveRoot ? (cleanTarget . "\\") : cleanTarget
+            Run('"' psExe '" -d "' wtDirArg '"')
+        } else {
+            workDir := isDriveRoot ? (cleanTarget . "\") : cleanTarget
+            Run('"' psExe '"', workDir)
+        }
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 PowerShell 失败：" . err.Message, -2500)
     }
+}
+
+; 悬浮图标 powershell.png 回调入口 (直接调用底层逻辑，不模拟键盘输入)
+TriggerPowerShell(*) {
+    RadialCluster.HideAll()
+    OpenPowerShellSmart()
 }
 
 ; ==============================================================================

@@ -60,7 +60,7 @@ PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
 # ------------------------------------------------------------------------------
-# Human-friendly Display Labels (All 64 RadialCluster items)
+# Human-friendly Display Labels (All 65 RadialCluster items)
 # ------------------------------------------------------------------------------
 FRIENDLY_LABELS = {
     "prompt_manager": "提示词库",
@@ -124,6 +124,7 @@ FRIENDLY_LABELS = {
     "tile_5": "分屏 5 (1/3 宽五叠)",
     "tile_6": "分屏 6 (居中六槽)",
     "vscode": "VS Code 打开目录",
+    "powershell": "PowerShell 打开目录",
     "close_session": "关闭/恢复标签页",
     "baidunetdisk": "百度网盘 PWA",
     "kubo": "酷播影视搜索",

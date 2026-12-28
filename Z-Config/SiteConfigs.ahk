@@ -117,6 +117,7 @@ global ICON_CopyQ         := ResolveIconPath("copyq.png")
 global ICON_WeType        := ResolveIconPath("wetype.png")
 global ICON_WeChat        := ResolveIconPath("wechat.png")
 global ICON_VSCode        := ResolveIconPath("vscode.png")
+global ICON_PowerShell    := ResolveIconPath("powershell.png")
 global ICON_Pwa           := ResolveIconPath("pwa.png")
 global ICON_BaiduNetdisk  := ResolveIconPath("baidunetdisk.png")
 

@@ -151,14 +151,14 @@ global CFG_KokoroSize           := "h40 w-1"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
 global CFG_ChatTTSOffsetY       := 665
 global CFG_ChatTTSSize          := "h38 w-1"
-global CFG_YouGlishOffsetX      := -47      ; YouGlish (h32)：9点钟正左侧
+global CFG_YouGlishOffsetX      := -53      ; YouGlish (h32)：9点钟正左侧
 global CFG_YouGlishOffsetY      := 17
 global CFG_YouGlishSize         := "h34 w-1"
 
 ; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
-global CFG_EverythingOffsetX    := -66      ; Everything 悬浮窗 (h40)
-global CFG_EverythingOffsetY    := -55
-global CFG_EverythingSize       := "h55 w-1"
+global CFG_EverythingOffsetX    := -64      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetY    := -51
+global CFG_EverythingSize       := "h44 w-1"
 global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
 global CFG_AnytxtOffsetY        := 670
 global CFG_AnytxtSize           := "h29 w-1"
@@ -175,12 +175,12 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 83
 global CFG_PwaSize              := "h44 w-1"
-global CFG_WindowsListOffsetX   := -156     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
-global CFG_WindowsListOffsetY   := 82
+global CFG_WindowsListOffsetX   := -155     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
+global CFG_WindowsListOffsetY   := 83
 global CFG_WindowsListSize      := "h43 w-1"
-global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
-global CFG_FindOffsetY          := -5
-global CFG_FindSize             := "h40 w-1"
+global CFG_FindOffsetX          := -46      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
+global CFG_FindOffsetY          := -6
+global CFG_FindSize             := "h42 w-1"
 global CFG_CopyOffsetX          := -35      ; 复制图标 (h44)：紧邻中心偏下左侧
 global CFG_CopyOffsetY          := 38
 global CFG_CopySize             := "h42 w-1"
@@ -205,8 +205,8 @@ global CFG_WeTypeOffsetY        := 662
 global CFG_WeTypeSize           := "h44 w-1"
 
 ; [脚本暂停控制]
-global CFG_PauseOffsetX         := 4        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
-global CFG_PauseOffsetY         := 2
+global CFG_PauseOffsetX         := 16        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
+global CFG_PauseOffsetY         := 0
 global CFG_PauseSize            := "h28 w-1"
 
 ; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
@@ -253,6 +253,11 @@ global CFG_Tile6Size            := "h36 w-1"
 global CFG_VSCodeOffsetX        := 158
 global CFG_VSCodeOffsetY        := 88
 global CFG_VSCodeSize           := "h44 w-1"
+
+; [PowerShell 智能打开当前资源管理器目录/桌面 (等同于 ` + p，直接调用不模拟按键，可通过 icon_layout.py 拖动微调)]
+global CFG_PowerShellOffsetX    := -200
+global CFG_PowerShellOffsetY    := 88
+global CFG_PowerShellSize       := "h34 w-1"
 
 ; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
 global CFG_CloseSessionOffsetX  := 55

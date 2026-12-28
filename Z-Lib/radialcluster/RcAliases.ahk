@@ -131,6 +131,8 @@ ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duratio
 HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
 ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
+ShowPowerShellIcon(duration := -1)   => RadialCluster.ShowItem("powershell", duration)
+HidePowerShellIcon(*)                => RadialCluster.HideItem("powershell")
 ShowCloseSessionIcon(duration := -1) => RadialCluster.ShowItem("close_session", duration)
 HideCloseSessionIcon(*)              => RadialCluster.HideItem("close_session")
 ShowBaiduNetdiskIcon(duration := -1) => RadialCluster.ShowItem("baidunetdisk", duration)
