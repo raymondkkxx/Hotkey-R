@@ -1,0 +1,60 @@
+Traceback (most recent call last):
+  File "C:\Users\raymond\Desktop\Hotkey-R\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py", line 21, in <module>
+    from PyQt6.QtWidgets import (
+ModuleNotFoundError: No module named 'PyQt6'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\raymond\Desktop\Hotkey-R\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py", line 31, in <module>
+    from PyQt5.QtWidgets import (
+ModuleNotFoundError: No module named 'PyQt5'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\raymond\Desktop\Hotkey-R\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py", line 40, in <module>
+    from PySide6.QtWidgets import (
+ModuleNotFoundError: No module named 'PySide6'
+
+==================================================
+Traceback (most recent call last):
+  File "C:\Users\raymond\Desktop\Hotkey-R\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py", line 21, in <module>
+    from PyQt6.QtWidgets import (
+ModuleNotFoundError: No module named 'PyQt6'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\raymond\Desktop\Hotkey-R\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py", line 31, in <module>
+    from PyQt5.QtWidgets import (
+ModuleNotFoundError: No module named 'PyQt5'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\raymond\Desktop\Hotkey-R\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py", line 40, in <module>
+    from PySide6.QtWidgets import (
+ModuleNotFoundError: No module named 'PySide6'
+
+==================================================
+Traceback (most recent call last):
+  File "C:\Users\raymond\Desktop\Hotkey-R\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py", line 21, in <module>
+    from PyQt6.QtWidgets import (
+ModuleNotFoundError: No module named 'PyQt6'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\raymond\Desktop\Hotkey-R\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py", line 31, in <module>
+    from PyQt5.QtWidgets import (
+ModuleNotFoundError: No module named 'PyQt5'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\raymond\Desktop\Hotkey-R\Z-Python\search-info\search-add-suffix\quick-all\quick_all_prompt_manager.py", line 40, in <module>
+    from PySide6.QtWidgets import (
+ModuleNotFoundError: No module named 'PySide6'
+
+==================================================

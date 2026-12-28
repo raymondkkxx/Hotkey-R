@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-27 21:08:59  
+> **生成时间**：2026-12-28 20:35:41  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 33** | **33** 个文件 | **7609** 行 | 源码大小 **332.41 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26199** 行 | 源码总大小：**996.16 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 31** | **31** 个文件 | **7340** 行 | 源码大小 **323.22 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26518** 行 | 源码总大小：**1009.53 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 33 | 33 | 7609 | 332.41 |
-| 2/3 | `all-AHKs-part2.md` | 34 ~ 49 | 16 | 9414 | 341.11 |
-| 3/3 | `all-AHKs-part3.md` | 50 ~ 86 | 37 | 9176 | 322.63 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 31 | 31 | 7340 | 323.22 |
+| 2/3 | `all-AHKs-part2.md` | 32 ~ 48 | 17 | 9466 | 345.97 |
+| 3/3 | `all-AHKs-part3.md` | 49 ~ 86 | 38 | 9712 | 340.34 |
 
 ---
 
@@ -21,7 +21,7 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.25 | 136 |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.31 | 136 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.93 | 388 |
 | 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 23.51 | 392 |
 | 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.04 | 139 |
@@ -30,30 +30,28 @@
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 4.28 | 105 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
 | 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 21.67 | 273 |
-| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 46.04 | 1150 |
+| 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 52.13 | 1296 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
 | 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 10.77 | 139 |
 | 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.85 | 254 |
-| 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 11.69 | 276 |
+| 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 14.12 | 330 |
 | 15 | `RcHotkeys.ahk` | `Z-Lib\radialcluster\RcHotkeys.ahk` | AutoHotkey 脚本 | 1.84 | 50 |
 | 16 | `RcInteraction.ahk` | `Z-Lib\radialcluster\RcInteraction.ahk` | AutoHotkey 脚本 | 8.88 | 210 |
 | 17 | `RcItem.ahk` | `Z-Lib\radialcluster\RcItem.ahk` | AutoHotkey 脚本 | 1.66 | 50 |
 | 18 | `RcLayout.ahk` | `Z-Lib\radialcluster\RcLayout.ahk` | AutoHotkey 脚本 | 2.75 | 78 |
 | 19 | `RcState.ahk` | `Z-Lib\radialcluster\RcState.ahk` | AutoHotkey 脚本 | 5.64 | 145 |
-| 20 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 18.5 | 462 |
+| 20 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 20.78 | 526 |
 | 21 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 0.79 | 14 |
 | 22 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
 | 23 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 0.86 | 17 |
 | 24 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 25 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 4.55 | 72 |
-| 26 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 13.38 | 356 |
-| 27 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.2 | 307 |
+| 26 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 13.99 | 371 |
+| 27 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.8 | 322 |
 | 28 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
 | 29 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
-| 30 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 2.54 | 72 |
+| 30 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 3.12 | 88 |
 | 31 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.03 | 145 |
-| 32 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
-| 33 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
 
 ---
 
@@ -150,25 +148,25 @@ SetTimer(TrackActiveMarkText, 300)
 ; 7. 动态读取并挂载所有 Chrome PWA 应用快捷键
 PWAManager.Init()
 
-; 8. 静默预热独立通知中心微服务 (127.0.0.1:15057，消除首次弹窗阻塞)
+; 8. 静默预热独立通知中心微服务 (127.0.0.1:15057，非阻塞)
 SetTimer(() => SysUtils.EnsureNotificationServerRunning(), -300)
 
-; 9. 确保 Google Lens 本地 HTTP 调度服务常驻运行 (127.0.0.1:15056)
-EnsureLensServerRunning()
+; 9. 非阻塞预热 Google Lens 本地 HTTP 调度服务 (127.0.0.1:15056，消除启动卡死)
+SetTimer(() => EnsureLensServerRunning(false), -500)
 
 ; 10. 挂载 Google Lens 任务栏托盘左键点击触发监听器 (等同于长按 F8 批量归档)
 InitGoogleLensTrayListener()
 
-; 11. 静默预热桌面窗口列表管理器服务 (127.0.0.1:15058)
-SetTimer(() => WindowListManager.EnsureServerRunning(), -800)
+; 11. 非阻塞预热桌面窗口列表管理器服务 (127.0.0.1:15058)
+SetTimer(() => WindowListManager.EnsureServerRunning(false), -800)
 
-; 12. 初始化独立提示词管理器消息监听并静默预热本地服务 (127.0.0.1:15059)
+; 12. 初始化独立提示词管理器消息监听并非阻塞预热本地服务 (127.0.0.1:15059)
 PromptManager.Init()
-SetTimer(() => PromptManager.EnsureServerRunning(), -950)
+SetTimer(() => PromptManager.EnsureServerRunning(false), -950)
 
-; 13. 初始化固定置顶悬浮图标窗口消息监听并静默预热本地服务 (127.0.0.1:15060)
+; 13. 初始化固定置顶悬浮图标窗口消息监听并非阻塞预热本地服务 (127.0.0.1:15060)
 PinnedClusterManager.Init()
-SetTimer(() => PinnedClusterManager.EnsureServerRunning(), -1050)
+SetTimer(() => PinnedClusterManager.EnsureServerRunning(false), -1050)
 
 ; 14. 脚本平滑热重载巡检与反馈浮窗
 if FileExist(PATH_ReloadFlag) {
@@ -204,6 +202,7 @@ InitGoogleLensTrayListener() {
         OnMessage(msgBatchLens, (*) => SetTimer(() => TriggerBatchGoogleLens(), -1))
     }
 }
+
 ````
 
 ---
@@ -635,9 +634,9 @@ global CFG_CloseSessionDisplayMs    := 3000     ; 关闭/恢复浏览器标签�
 ; --- 全局环形疏散布局 (12点钟表对称分布，中心死区 ≥90px，图标间距 ≥25px) ---
 
 ; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
-global CFG_PromptManagerOffsetX := -190     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
-global CFG_PromptManagerOffsetY := 40
-global CFG_PromptManagerSize    := "h38 w-1"
+global CFG_PromptManagerOffsetX := -200     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
+global CFG_PromptManagerOffsetY := 30
+global CFG_PromptManagerSize    := "h47 w-1"
 global CFG_PromptOffsetX        := -50     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
 global CFG_PromptOffsetY        := 425
 global CFG_PromptSize           := "h30 w-1"
@@ -661,9 +660,9 @@ global CFG_PadlockOffsetY       := -106
 global CFG_PadlockSize          := "h43 w-1"
 
 ; [聚合多功能全网搜索中心]
-global CFG_QuickAllOffsetX      := -100       ; 聚合搜索 (h44)：12点钟正上方核心带
-global CFG_QuickAllOffsetY      := -50
-global CFG_QuickAllSize         := "h44 w-1"
+global CFG_QuickAllOffsetX      := -109       ; 聚合搜索 (h44)：12点钟正上方核心带
+global CFG_QuickAllOffsetY      := -53
+global CFG_QuickAllSize         := "h49 w-1"
 
 ; [截屏与贴图组]
 global CFG_PixPinOffsetX        := 79       ; PixPin 截图：11点方向偏内圈
@@ -766,8 +765,8 @@ global CFG_OriginalSize         := "h48 w-1"
 
 ; [左下至正左：双 TTS 与多模态发音组]
 global CFG_KokoroOffsetX        := -210     ; Kokoro TTS (h40)：7点钟方向
-global CFG_KokoroOffsetY        := -7
-global CFG_KokoroSize           := "h47 w-1"
+global CFG_KokoroOffsetY        := -10
+global CFG_KokoroSize           := "h40 w-1"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
 global CFG_ChatTTSOffsetY       := 665
 global CFG_ChatTTSSize          := "h38 w-1"
@@ -776,7 +775,7 @@ global CFG_YouGlishOffsetY      := 17
 global CFG_YouGlishSize         := "h34 w-1"
 
 ; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
-global CFG_EverythingOffsetX    := -70      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetX    := -66      ; Everything 悬浮窗 (h40)
 global CFG_EverythingOffsetY    := -55
 global CFG_EverythingSize       := "h55 w-1"
 global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
@@ -793,14 +792,14 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 
 ; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
-global CFG_PwaOffsetY           := 85
-global CFG_PwaSize              := "h42 w-1"
+global CFG_PwaOffsetY           := 83
+global CFG_PwaSize              := "h44 w-1"
 global CFG_WindowsListOffsetX   := -156     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
-global CFG_WindowsListOffsetY   := 79
+global CFG_WindowsListOffsetY   := 82
 global CFG_WindowsListSize      := "h43 w-1"
 global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -5
-global CFG_FindSize             := "h42 w-1"
+global CFG_FindSize             := "h40 w-1"
 global CFG_CopyOffsetX          := -35      ; 复制图标 (h44)：紧邻中心偏下左侧
 global CFG_CopyOffsetY          := 38
 global CFG_CopySize             := "h42 w-1"
@@ -1739,7 +1738,7 @@ class RadialCluster {
     ; --- 全部悬浮图标注册清单 (供 icon_layout.py / pinned_cluster_server.py 同步读写) ---
     static RegisterAllItems() {
         ; 1. AI 生产力三核 & 独立提示词管理器 & Snipaste 贴图快捷入口 & 固定置顶锁
-        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h38 w-1", "词库")
+        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h47 w-1", "词库")
         this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h30 w-1")
         this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h46 w-1", "贴图")
         this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h41 w-1", "GPT")
@@ -1749,7 +1748,7 @@ class RadialCluster {
         this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h43 w-1", "固定")
 
         ; 2. 聚合全网多模态搜索核心
-        this.AddItem("quick-all",    "QuickAllSearcher",        ICON_QuickAll,    CFG_QuickAllOffsetX,    CFG_QuickAllOffsetY,    "TriggerQuickAllSearch",     "OpenQuickAllPromptUI",    "h44 w-1", "ALL")
+        this.AddItem("quick-all",    "QuickAllSearcher",        ICON_QuickAll,    CFG_QuickAllOffsetX,    CFG_QuickAllOffsetY,    "TriggerQuickAllSearch",     "OpenQuickAllPromptUI",    "h49 w-1", "ALL")
 
         ; 3. 截屏贴图、OCR 与 MarkText 摘抄
         this.AddItem("pixpin",       "PixPinLauncher",          ICON_PixPin,      CFG_PixPinOffsetX,      CFG_PixPinOffsetY,      "TriggerPixPin",             "",                        "h39 w-1", "Pin")
@@ -1800,7 +1799,7 @@ class RadialCluster {
 
         ; 8. 双 TTS 与发音模态
         this.AddItem("youglish",     "YouGlishUploader",        ICON_YouGlish,    CFG_YouGlishOffsetX,    CFG_YouGlishOffsetY,    "TriggerYouGlish",           "",                        "h34 w-1", "", true)
-        this.AddItem("kokoro_tts",   "KokoroTTSUploader",       ICON_KokoroTTS,   CFG_KokoroOffsetX,      CFG_KokoroOffsetY,      "TriggerKokoroTTS",          "",                        "h47 w-1")
+        this.AddItem("kokoro_tts",   "KokoroTTSUploader",       ICON_KokoroTTS,   CFG_KokoroOffsetX,      CFG_KokoroOffsetY,      "TriggerKokoroTTS",          "",                        "h40 w-1")
         this.AddItem("chat_tts",     "ChatTTSUploader",         ICON_ChatTTS,     CFG_ChatTTSOffsetX,     CFG_ChatTTSOffsetY,     "TriggerChatTTS",            "",                        "h38 w-1")
 
         ; 9. 本地双引擎搜索
@@ -1808,9 +1807,9 @@ class RadialCluster {
         this.AddItem("anytxt",       "AnytxtLauncher",          ICON_Anytxt,      CFG_AnytxtOffsetX,      CFG_AnytxtOffsetY,      "TriggerAnytxtSearch",       "",                        "h29 w-1", "AT")
 
         ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板查找/复制/粘贴/退格/撤销与 CopyQ 管理器
-        this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h42 w-1", "PWA")
+        this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h44 w-1", "PWA")
         this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h43 w-1", "窗口")
-        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
+        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h40 w-1", "查找")
         this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
         this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h40 w-1", "粘贴")
         this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h47 w-1", "删除")
@@ -1864,13 +1863,13 @@ class RadialCluster {
 * **相对路径**：`Z-Lib\SysUtils.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\SysUtils.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：1150 行
+* **代码行数**：1296 行
 
 ````autohotkey
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Lib\SysUtils.ahk
-; 说明: 系统级辅助工具集合 (DPI感测、安全锚点、防死锁剪贴板、置顶、输入法切换、非阻塞通知服务)
+; 说明: 系统级辅助工具集合 (DPI感测、安全锚点、防死锁剪贴板、无响应防护置顶、输入法切换、非阻塞通知服务与可靠 Python 寻址)
 ; ==============================================================================
 
 class SysUtils {
@@ -1881,6 +1880,12 @@ class SysUtils {
     static hideFallbackTimerFn  := ""
     static hideToolTipTimerFn   := ""
     static ensureServerTimerFn  := ""
+    static cachedSystemPyw      := ""
+    static cachedSystemPy       := ""
+    static lastPywProbeTick     := 0
+    static lastPyProbeTick      := 0
+    static serverLaunchCooldown := 30000
+    static toastFailCooldown    := 15000
 
     ; --- 设定下一次 ShowTip 的单次覆写参数 (用于短时状态提示与跟随鼠标展示) ---
     static SetNextTipOverride(durationMs, followMouse := true, validWindowMs := 1500) {
@@ -1981,7 +1986,7 @@ class SysUtils {
         static safeChars := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_.~"
         buf := Buffer(StrPut(str, "UTF-8"))
         StrPut(str, buf, "UTF-8")
-        
+
         out := ""
         Loop buf.Size - 1 {
             byte := NumGet(buf, A_Index - 1, "UChar")
@@ -1994,36 +1999,61 @@ class SysUtils {
         return out
     }
 
-    ; --- 智能窗口前置与激活 (带双端跨线程输入绑定与 Z 序强制置顶) ---
+    ; --- 快速检测目标窗口是否无响应 (避免 AttachThreadInput 跨线程连坐卡死主线程) ---
+    static IsWindowHung(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return true
+        if DllCall("User32\IsHungAppWindow", "Ptr", hwnd, "Int")
+            return true
+        res := 0
+        ; WM_NULL (0x0000), SMTO_ABORTIFHUNG (0x0002), timeout = 50ms
+        return !DllCall("User32\SendMessageTimeoutW", "Ptr", hwnd, "UInt", 0, "UPtr", 0, "Ptr", 0, "UInt", 0x0002, "UInt", 50, "UPtr*", &res)
+    }
+
+    ; --- 智能窗口前置与激活 (带无响应防护、双端跨线程输入绑定与 Z 序强制置顶) ---
     static BringToTop(hwnd) {
         if !hwnd || !WinExist("ahk_id " . hwnd)
             return
 
-        if (WinGetMinMax("ahk_id " . hwnd) == -1)
-            try WinRestore("ahk_id " . hwnd)
+        if this.IsWindowHung(hwnd) {
+            ; 目标窗口无响应时禁止 WinRestore/AttachThreadInput，改用异步置顶防止拖死 AHK 主线程
+            ; SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_SHOWWINDOW (0x0040) | SWP_ASYNCWINDOWPOS (0x4000) = 0x4043
+            DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x4043)
+            return
+        }
+
+        try {
+            if (WinGetMinMax("ahk_id " . hwnd) == -1)
+                WinRestore("ahk_id " . hwnd)
+        }
 
         curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
         fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
-        fgThread := fgHwnd ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
+        fgHung := (fgHwnd && fgHwnd != hwnd) ? this.IsWindowHung(fgHwnd) : false
+        fgThread := (fgHwnd && !fgHung) ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
         targetThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt")
 
-        if (fgThread && fgThread != curThread)
-            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1)
-        if (targetThread && targetThread != curThread && targetThread != fgThread)
-            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 1)
+        attachedFg := false
+        attachedTgt := false
+        try {
+            if (fgThread && fgThread != curThread)
+                attachedFg := DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1) ? true : false
+            if (targetThread && targetThread != curThread && targetThread != fgThread)
+                attachedTgt := DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 1) ? true : false
 
-        ; HWND_TOP (0) + SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_SHOWWINDOW (0x0040) = 0x0043
-        DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0043)
-        DllCall("User32\BringWindowToTop", "Ptr", hwnd)
-        DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
-        if (DllCall("User32\GetForegroundWindow", "Ptr") != hwnd) {
-            try WinActivate("ahk_id " . hwnd)
+            ; HWND_TOP (0) + SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_SHOWWINDOW (0x0040) = 0x0043
+            DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0043)
+            DllCall("User32\BringWindowToTop", "Ptr", hwnd)
+            DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
+            if (DllCall("User32\GetForegroundWindow", "Ptr") != hwnd) {
+                try WinActivate("ahk_id " . hwnd)
+            }
+        } finally {
+            if (attachedTgt)
+                DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 0)
+            if (attachedFg)
+                DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
         }
-
-        if (targetThread && targetThread != curThread && targetThread != fgThread)
-            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 0)
-        if (fgThread && fgThread != curThread)
-            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
     }
 
     ; --- 读取 UIA TextRange 的 SafeArray 矩形 ---
@@ -2678,7 +2708,7 @@ class SysUtils {
 
         ; 未传入单条定制参数时，100% 沿用原始默认通知载荷与行为
         if !IsObject(options) {
-            if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= 1000)) {
+            if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= this.toastFailCooldown)) {
                 payload := '{"text": "' . safeText . '", "duration": ' . dur . ', "type": "info"}'
                 res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
                 if (res != "" && InStr(res, "OK")) {
@@ -2789,7 +2819,7 @@ class SysUtils {
 
         payload .= '}'
 
-        if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= 1000)) {
+        if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= this.toastFailCooldown)) {
             res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
             if (res != "" && InStr(res, "OK")) {
                 this.lastToastFailTick := 0
@@ -2915,10 +2945,10 @@ class SysUtils {
         HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide_toast", "{}", true, 80)
     }
 
-    ; --- 独立通知服务运行状态自检与非阻塞唤醒 (127.0.0.1:15057) ---
+    ; --- 独立通知服务运行状态自检与非阻塞唤醒 (127.0.0.1:15057，30s 冷却防雪崩) ---
     static EnsureNotificationServerRunning() {
         global PORT_Notification, APP_NotificationServerPy
-        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < 3000))
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
             return false
 
         port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
@@ -2930,6 +2960,7 @@ class SysUtils {
             http.Send()
             if (http.Status == 200) {
                 this.lastToastFailTick := 0
+                this.lastServerLaunchTick := 0
                 return true
             }
         }
@@ -2944,34 +2975,148 @@ class SysUtils {
 
         try {
             Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            return true
+        } catch {
+            return false
         }
-        return true
     }
 
-    static ResolveValidPythonw(workDir) {
-        candidates := [
-            workDir "\venv\Scripts\pythonw.exe",
-            A_ScriptDir "\venv\Scripts\pythonw.exe",
-            A_ScriptDir "\.venv\Scripts\pythonw.exe"
+    ; --- 可靠 Python 解释器解析 (避开 Inkscape 等软件捆绑的精简 Python) ---
+    static ParsePythonVersionScore(text) {
+        if RegExMatch(text, "(\d+)\.(\d+)", &m)
+            return Integer(m[1]) * 1000 + Integer(m[2])
+        if RegExMatch(text, "(\d)(\d+)", &m)
+            return Integer(m[1]) * 1000 + Integer(m[2])
+        if RegExMatch(text, "(\d+)", &m)
+            return Integer(m[1])
+        return 0
+    }
+
+    static GetLatestRegistryPython(exeName := "pythonw.exe") {
+        bestPath := ""
+        bestScore := -1
+        isWindowed := (StrLower(exeName) == "pythonw.exe")
+        roots := [
+            "HKEY_CURRENT_USER\Software\Python\PythonCore",
+            "HKEY_LOCAL_MACHINE\SOFTWARE\Python\PythonCore"
         ]
+        for root in roots {
+            try {
+                Loop Reg, root, "K" {
+                    verName := A_LoopRegName
+                    installKey := root "\" verName "\InstallPath"
+                    cand := ""
+                    try {
+                        if (isWindowed) {
+                            try cand := Trim(RegRead(installKey, "WindowedExecutablePath"), ' "')
+                        } else {
+                            try cand := Trim(RegRead(installKey, "ExecutablePath"), ' "')
+                        }
+                        if (cand == "") {
+                            ip := Trim(RegRead(installKey), ' "')
+                            if (ip != "")
+                                cand := RTrim(ip, "\") "\" exeName
+                        }
+                    }
+                    if (cand != "" && FileExist(cand) && !InStr(StrLower(cand), "inkscape")) {
+                        score := this.ParsePythonVersionScore(verName)
+                        if (score > bestScore) {
+                            bestScore := score
+                            bestPath := cand
+                        }
+                    }
+                }
+            }
+        }
+        return bestPath
+    }
+
+    static ResolvePythonBinary(workDir := "", exeName := "pythonw.exe") {
+        isWindowed := (StrLower(exeName) == "pythonw.exe")
+
+        ; 1. 优先项目/模块虚拟环境
+        candidates := []
+        if (workDir != "")
+            candidates.Push(RTrim(workDir, "\") "\venv\Scripts\" exeName)
+        candidates.Push(A_ScriptDir "\venv\Scripts\" exeName)
+        candidates.Push(A_ScriptDir "\.venv\Scripts\" exeName)
         for p in candidates {
             if FileExist(p)
                 return p
         }
 
-        Loop Files, EnvGet("LOCALAPPDATA") "\Programs\Python\Python*\pythonw.exe", "D" {
-            if FileExist(A_LoopFileFullPath)
-                return A_LoopFileFullPath
+        ; 2. 系统级解释器缓存 (60 秒内且文件仍存在时直接复用)
+        cachedVal := isWindowed ? this.cachedSystemPyw : this.cachedSystemPy
+        lastTick  := isWindowed ? this.lastPywProbeTick : this.lastPyProbeTick
+        if (cachedVal != "" && FileExist(cachedVal) && (A_TickCount - lastTick < 60000))
+            return cachedVal
+
+        ; 3. 优先查询 Python 官方注册表 PythonCore (不会被 Inkscape PATH 劫持)
+        bestPath := this.GetLatestRegistryPython(exeName)
+
+        ; 4. 修复原 "D" 枚举缺陷: 先枚举 Python* 目录，再拼接可执行文件名
+        if (bestPath == "") {
+            scanRoots := [
+                EnvGet("LOCALAPPDATA") "\Programs\Python",
+                "C:",
+                EnvGet("ProgramFiles"),
+                EnvGet("ProgramFiles(x86)")
+            ]
+            bestScore := -1
+            for rootDir in scanRoots {
+                if (rootDir == "")
+                    continue
+                try {
+                    Loop Files, RTrim(rootDir, "\") "\Python*", "D" {
+                        exe := RTrim(A_LoopFileFullPath, "\") "\" exeName
+                        if (FileExist(exe) && !InStr(StrLower(exe), "inkscape")) {
+                            score := this.ParsePythonVersionScore(A_LoopFileName)
+                            if (score > bestScore) {
+                                bestScore := score
+                                bestPath := exe
+                            }
+                        }
+                    }
+                }
+            }
         }
-        Loop Files, "C:\Python*\pythonw.exe", "D" {
-            if FileExist(A_LoopFileFullPath)
-                return A_LoopFileFullPath
+
+        ; 5. 回退尝试官方 Python Launcher (pyw.exe / py.exe)
+        if (bestPath == "") {
+            launcherName := isWindowed ? "pyw.exe" : "py.exe"
+            for lp in [A_WinDir "\" launcherName, EnvGet("LOCALAPPDATA") "\Programs\Python\Launcher\" launcherName] {
+                if (lp != "" && FileExist(lp)) {
+                    bestPath := lp
+                    break
+                }
+            }
         }
-        Loop Files, EnvGet("ProgramFiles") "\Python*\pythonw.exe", "D" {
-            if FileExist(A_LoopFileFullPath)
-                return A_LoopFileFullPath
+
+        if (bestPath != "") {
+            if (isWindowed) {
+                this.cachedSystemPyw  := bestPath
+                this.lastPywProbeTick := A_TickCount
+            } else {
+                this.cachedSystemPy  := bestPath
+                this.lastPyProbeTick := A_TickCount
+            }
+            return bestPath
         }
-        return "pythonw.exe"
+
+        if (isWindowed)
+            this.lastPywProbeTick := A_TickCount
+        else
+            this.lastPyProbeTick := A_TickCount
+
+        return exeName
+    }
+
+    static ResolveValidPythonw(workDir := "") {
+        return this.ResolvePythonBinary(workDir, "pythonw.exe")
+    }
+
+    static ResolveValidPython(workDir := "") {
+        return this.ResolvePythonBinary(workDir, "python.exe")
     }
 
     static GetAhkExe() {
@@ -3017,6 +3162,7 @@ HideLoading() => SysUtils.HideLoading()
 ShowReloadSuccessGui() => SysUtils.ShowReloadSuccessGui()
 ShowReloadFailedGui(msg) => SysUtils.ShowReloadFailedGui(msg)
 EnsureNotificationServerRunning() => SysUtils.EnsureNotificationServerRunning()
+
 ````
 
 ---
@@ -4240,16 +4386,18 @@ class RcController {
 * **相对路径**：`Z-Lib\radialcluster\RcGdipRenderer.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcGdipRenderer.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：276 行
+* **代码行数**：330 行
 
 ````autohotkey
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Lib\radialcluster\RcGdipRenderer.ahk
-; 说明: GDI+ 运行时管理、无锁 PNG 位图加载、DPI 缩放与 32 位逐像素 Alpha 圆角画布渲染
+; 说明: GDI+ 运行时管理、无锁 PNG 位图加载、预缩放位图缓存与 32 位逐像素 Alpha 圆角画布渲染
 ; ==============================================================================
 
 class RcGdipRenderer {
+    static scaledCache := Map()
+
     ; --- 初始化 GDI+ 运行时 ---
     static InitGdip() {
         if (RcState.gdipToken != 0)
@@ -4270,7 +4418,17 @@ class RcGdipRenderer {
         return true
     }
 
+    static ClearScaledCache() {
+        for id, entry in this.scaledCache {
+            if (entry.pBmp) {
+                try DllCall("gdiplus\GdipDisposeImage", "Ptr", entry.pBmp)
+            }
+        }
+        this.scaledCache := Map()
+    }
+
     static ShutdownGdip() {
+        this.ClearScaledCache()
         for id, item in RcState.items {
             if (item.pBitmap) {
                 try DllCall("gdiplus\GdipDisposeImage", "Ptr", item.pBitmap)
@@ -4304,6 +4462,45 @@ class RcGdipRenderer {
             DllCall("gdiplus\GdipGetImageHeight", "Ptr", pBitmap, "UInt*", &origH)
         }
         return pBitmap
+    }
+
+    ; --- 按目标尺寸一次性预缩放缓存 (避免每次呼出面板都对 60+ 图标做 HighQualityBicubic) ---
+    static GetScaledBitmap(id, item, iw, ih) {
+        if (!item.pBitmap || iw <= 0 || ih <= 0)
+            return 0
+
+        if (item.origW == iw && item.origH == ih)
+            return item.pBitmap
+
+        if (this.scaledCache.Has(id)) {
+            entry := this.scaledCache[id]
+            if (entry.src == item.pBitmap && entry.w == iw && entry.h == ih && entry.pBmp)
+                return entry.pBmp
+            if (entry.pBmp) {
+                try DllCall("gdiplus\GdipDisposeImage", "Ptr", entry.pBmp)
+            }
+            this.scaledCache.Delete(id)
+        }
+
+        pScaled := 0
+        ; PixelFormat32bppARGB = 0x0026200A
+        if (DllCall("gdiplus\GdipCreateBitmapFromScan0", "Int", iw, "Int", ih, "Int", 0, "Int", 0x0026200A, "Ptr", 0, "Ptr*", &pScaled) != 0 || !pScaled)
+            return item.pBitmap
+
+        pGfx := 0
+        if (DllCall("gdiplus\GdipGetImageGraphicsContext", "Ptr", pScaled, "Ptr*", &pGfx) == 0 && pGfx) {
+            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", pGfx, "Int", 4)      ; SmoothingModeAntiAlias
+            DllCall("gdiplus\GdipSetInterpolationMode", "Ptr", pGfx, "Int", 7)  ; HighQualityBicubic (仅执行一次)
+            DllCall("gdiplus\GdipSetPixelOffsetMode", "Ptr", pGfx, "Int", 2)    ; HighQuality
+            DllCall("gdiplus\GdipGraphicsClear", "Ptr", pGfx, "UInt", 0x00000000)
+            DllCall("gdiplus\GdipDrawImageRectI", "Ptr", pGfx, "Ptr", item.pBitmap, "Int", 0, "Int", 0, "Int", iw, "Int", ih)
+            DllCall("gdiplus\GdipDeleteGraphics", "Ptr", pGfx)
+            this.scaledCache[id] := { src: item.pBitmap, w: iw, h: ih, pBmp: pScaled }
+            return pScaled
+        }
+
+        DllCall("gdiplus\GdipDisposeImage", "Ptr", pScaled)
+        return item.pBitmap
     }
 
     ; --- 按 sizeOpt ("h44 w-1") 与当前 DPI 缩放核算图标尺寸 ---
@@ -4402,7 +4599,7 @@ class RcGdipRenderer {
         return pPath
     }
 
-    ; --- 32位 ARGB 分层画布：绘制 95% 透明灰四周圆角背景（无硬边框，边缘自然淡化）与可见图标 ---
+    ; --- 32位 ARGB 分层画布：绘制 95% 透明灰四周圆角背景（无硬边框，边缘自然淡化）与预缩放缓存图标 ---
     static RenderCanvas() {
         global g_CurrentScale
         if (!RcState.gui || RcState.canvasW <= 0 || RcState.canvasH <= 0)
@@ -4436,8 +4633,8 @@ class RcGdipRenderer {
         pGraphics := 0
         DllCall("gdiplus\GdipCreateFromHDC", "Ptr", hdcMem, "Ptr*", &pGraphics)
         if (pGraphics) {
-            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", pGraphics, "Int", 4)      ; SmoothingModeAntiAlias
-            DllCall("gdiplus\GdipSetInterpolationMode", "Ptr", pGraphics, "Int", 7)  ; HighQualityBicubic
+            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", pGraphics, "Int", 4)      ; SmoothingModeAntiAlias (圆角边缘)
+            DllCall("gdiplus\GdipSetInterpolationMode", "Ptr", pGraphics, "Int", 3)  ; Bilinear (配合预缩放缓存大幅降耗时)
             DllCall("gdiplus\GdipSetPixelOffsetMode", "Ptr", pGraphics, "Int", 2)    ; HighQuality
 
             ; 1. 清空画布为完全透明，确保四周圆角外部区域自然穿透
@@ -4455,7 +4652,7 @@ class RcGdipRenderer {
                 DllCall("gdiplus\GdipDeletePath", "Ptr", pPath)
             }
 
-            ; 3. 在圆角背景之上绘制所有可见图标
+            ; 3. 在圆角背景之上绘制所有可见图标 (优先使用 1:1 预缩放缓存)
             for id, item in RcState.items {
                 if (!item.visible || item.offY >= 230)
                     continue
@@ -4464,7 +4661,10 @@ class RcGdipRenderer {
                 ih := (item.customH > 0) ? item.customH : Round(44 * scale)
 
                 if (item.pBitmap) {
-                    DllCall("gdiplus\GdipDrawImageRectI", "Ptr", pGraphics, "Ptr", item.pBitmap, "Int", item.relX, "Int", item.relY, "Int", iw, "Int", ih)
+                    pDrawBmp := this.GetScaledBitmap(id, item, iw, ih)
+                    if (pDrawBmp) {
+                        DllCall("gdiplus\GdipDrawImageRectI", "Ptr", pGraphics, "Ptr", pDrawBmp, "Int", item.relX, "Int", item.relY, "Int", iw, "Int", ih)
+                    }
                 } else if (item.fallbackText != "") {
                     this.DrawFallbackLabel(pGraphics, item.fallbackText, item.relX, item.relY, iw, ih, scale)
                 }
@@ -4519,6 +4719,7 @@ class RcGdipRenderer {
         DllCall("User32\SetWindowPos", "Ptr", RcState.gui.Hwnd, "Ptr", -1, "Int", RcState.canvasX, "Int", RcState.canvasY, "Int", RcState.canvasW, "Int", RcState.canvasH, "UInt", 0x0010)
     }
 }
+
 ````
 
 ---
@@ -5127,19 +5328,75 @@ class RcState {
 * **相对路径**：`Z-Modules\ClipboardWatcher.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\ClipboardWatcher.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：462 行
+* **代码行数**：526 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\ClipboardWatcher.ahk
-; 说明: 剪贴板变化监听引擎与鼠标划词拖拽智能几何感知 (防重入互斥与侧键/方向键/Esc隔离版)
+; 说明: 剪贴板变化监听引擎与鼠标划词拖拽智能几何感知 (防重入互斥、专业软件白名单与大图跳过版)
 ; ==============================================================================
 
 class ClipboardWatcher {
     static suppressAutoImageUntil := 0
     static isCopying              := false
     static copyLockTick           := 0
+
+    ; 拖拽画布/手写/专业工具期间跳过被动划词 ^c，避免抢剪贴板或阻塞鼠标低级钩子
+    static DRAG_IGNORE_PROCS := Map(
+        "snippingtool.exe", true,
+        "snippingtoolapp.exe", true,
+        "snipaste.exe", true,
+        "pixpin.exe", true,
+        "inkscape.exe", true,
+        "stm32cubeide.exe", true,
+        "stm32cubemx.exe", true,
+        "stm32cubeprogrammer.exe", true,
+        "stm32cubeprg.exe", true,
+        "stlink-server.exe", true,
+        "uv4.exe", true,
+        "jlink.exe", true,
+        "jlinkguiserver.exe", true,
+        "jlinkarm.exe", true,
+        "lceda-pro.exe", true,
+        "lceda.exe", true,
+        "easyeda-pro.exe", true,
+        "easyeda.exe", true,
+        "kicad.exe", true,
+        "pcbnew.exe", true,
+        "eeschema.exe", true,
+        "altium.exe", true,
+        "x2.exe", true,
+        "pads.exe", true,
+        "allegro.exe", true,
+        "orcad.exe", true,
+        "proteus.exe", true,
+        "xournalpp.exe", true,
+        "xournalpp-wrapper.exe", true,
+        "wacom_tabletuser.exe", true,
+        "wacomcenter.exe", true,
+        "wacom_desktopcenter.exe", true,
+        "wintab.exe", true,
+        "wps.exe", true,
+        "et.exe", true,
+        "wpp.exe", true,
+        "promecefpluginhost.exe", true,
+        "baidunetdisk.exe", true,
+        "baidunetdiskhost.exe", true,
+        "baidunetdiskunite.exe", true,
+        "wetype_server.exe", true,
+        "wetype_update.exe", true
+    )
+
+    static IsDragIgnoredWindow(hwnd := 0) {
+        if (!hwnd)
+            return false
+        proc := ""
+        try proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+        if (proc == "")
+            return false
+        return this.DRAG_IGNORE_PROCS.Has(proc)
+    }
 
     ; --- 剪贴板读写原子互斥锁（带 1000ms 自动超时自愈，防止中断重入清空剪贴板） ---
     static AcquireCopyLock() {
@@ -5201,8 +5458,8 @@ class ClipboardWatcher {
         isPureFile := false
 
         ; 1. 检测位图图像格式 (CF_BITMAP: 2, CF_DIB: 8, CF_DIBV5: 17)
-        if (DllCall("IsClipboardFormatAvailable", "UInt", 2) 
-         || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
+        if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 8)
          || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
             return true
         }
@@ -5251,7 +5508,7 @@ class ClipboardWatcher {
 
         if (this.IsAutoImageSuppressed() || g_IsScriptPaused || A_IsSuspended || A_IsPaused)
             return
-        
+
         isPureFile := false
         if (this.DetectClipboardMedia(&isPureFile)) {
             g_LastImageCopyTime := A_TickCount
@@ -5259,7 +5516,7 @@ class ClipboardWatcher {
             g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
             g_IsImageReady      := true
             g_IsTextReady       := (g_LastCopiedText != "")
-            
+
             ; 仅在剪贴板被动出现新图片/本地文件时唤醒局部模式 (读取 CFG_RadialBriefDisplayMs)
             briefDur := RadialCluster.GetBriefDisplayDuration()
             RadialCluster.ShowImageMode(briefDur, briefDur, briefDur, isPureFile, false)
@@ -5314,21 +5571,21 @@ class ClipboardWatcher {
     }
 
     ; --- 还原旧剪贴板并同步状态标记（抑制被动局部弹窗） ---
-    static RestorePriorClipboard(oldClip) {
+    static RestorePriorClipboard(oldClip, maxAttempts := 6, delayMs := 35) {
         global g_IsImageReady, g_IsTextReady, g_SavedImageClip, g_LastImageCopyTime, g_LastCopiedText
         this.SuppressAutoImage(1000)
         if !IsObject(oldClip)
             return
-        SysUtils.SafeSetClipboard(oldClip)
+        SysUtils.SafeSetClipboard(oldClip, maxAttempts, delayMs)
         isPureFile := false
         if (this.DetectClipboardMedia(&isPureFile)) {
             g_IsImageReady      := true
             g_IsTextReady       := isPureFile
-            g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
+            g_SavedImageClip    := SysUtils.SafeGetClipboardAll(maxAttempts, delayMs)
             g_LastImageCopyTime := A_TickCount
-            g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(), " `t`r`n") : ""
+            g_LastCopiedText    := isPureFile ? Trim(SysUtils.SafeGetClipboard(maxAttempts, delayMs), " `t`r`n") : ""
         } else {
-            restoredTrimmed := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+            restoredTrimmed := Trim(SysUtils.SafeGetClipboard(maxAttempts, delayMs), " `t`r`n")
             if (restoredTrimmed != "") {
                 g_LastCopiedText := restoredTrimmed
                 g_IsTextReady    := true
@@ -5341,7 +5598,7 @@ class ClipboardWatcher {
     static ManualCopyAndShow(keysToSend) {
         global g_LastCopiedText, g_IsTextReady, g_IsImageReady, g_SavedImageClip, g_LastImageCopyTime
         global g_PriorClipboardAll, g_PriorClipboardText, g_LastActiveTargetWin
-        
+
         if !this.AcquireCopyLock() {
             RadialCluster.ShowAll()
             return
@@ -5355,17 +5612,17 @@ class ClipboardWatcher {
             g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
             oldClip := g_PriorClipboardAll
             SysUtils.SafeSetClipboard("")
-            
+
             SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
             Sleep(15)
             SendEvent(keysToSend)
             Sleep(15)
             SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
-            
+
             ; 极速阈值：有选中词时 15~25ms 立即放行；未选词时最多等待 80ms 绝不盲等 300ms
             if ClipWait(0.08, 1) {
-                if (DllCall("IsClipboardFormatAvailable", "UInt", 2) 
-                 || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
+                if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+                 || DllCall("IsClipboardFormatAvailable", "UInt", 8)
                  || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
                     g_LastImageCopyTime := A_TickCount
                     g_SavedImageClip    := SysUtils.SafeGetClipboardAll()
@@ -5397,7 +5654,7 @@ class ClipboardWatcher {
             } else {
                 this.RestorePriorClipboard(oldClip)
             }
-            
+
             ; 主动呼出始终展示完整面板
             RadialCluster.ShowAll()
             SendEvent("{Blind}{LAlt up}{RAlt up}{Alt up}")
@@ -5426,14 +5683,14 @@ class ClipboardWatcher {
         g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_DragStartWin := 0
         return
     }
-    
+
     oldCoord := A_CoordModeMouse
     CoordMode("Mouse", "Screen")
     MouseGetPos(&g_DragStartX, &g_DragStartY, &g_DragStartWin)
     CoordMode("Mouse", oldCoord)
-    
+
     g_DragStartTime := A_TickCount
-    
+
     if (g_IsPromptGuiVisible && Sqrt((g_DragStartX - g_PromptShowX)**2 + (g_DragStartY - g_PromptShowY)**2) > 500) {
         RadialCluster.HideItem("prompt")
     }
@@ -5461,9 +5718,9 @@ class ClipboardWatcher {
     if (startT == 0 || g_IsScriptPaused || A_IsSuspended || A_IsPaused || RadialCluster.isDragging)
         return
 
-    if WinActive("ahk_class Windows.UI.Core.CoreWindow") 
-    || WinActive("ahk_exe SnippingTool.exe") || WinActive("ahk_exe SnippingToolApp.exe")
-    || WinActive("ahk_exe Snipaste.exe") || WinActive("ahk_exe PixPin.exe") {
+    if WinActive("ahk_class Windows.UI.Core.CoreWindow")
+    || ClipboardWatcher.IsDragIgnoredWindow(startWin)
+    || ClipboardWatcher.IsDragIgnoredWindow(WinExist("A")) {
         return
     }
 
@@ -5472,14 +5729,14 @@ class ClipboardWatcher {
     }
 
     curDpi := SysUtils.GetMonitorDpi(startX, startY)
-    DPIScale := curDpi / 96.0 
+    DPIScale := curDpi / 96.0
 
     oldCoord := A_CoordModeMouse
     CoordMode("Mouse", "Screen")
     MouseGetPos(&endX, &endY, &endWin)
     CoordMode("Mouse", oldCoord)
 
-    if (!startWin || startWin != endWin)
+    if (!startWin || startWin != endWin || ClipboardWatcher.IsDragIgnoredWindow(endWin))
         return
 
     try {
@@ -5491,11 +5748,11 @@ class ClipboardWatcher {
     if (dragTime < MIN_DRAG_TIME_MS || dragTime > MAX_DRAG_TIME_MS)
         return
 
-    isTerminal := WinActive("ahk_exe powershell.exe") 
-               || WinActive("ahk_exe pwsh.exe") 
-               || WinActive("ahk_exe WindowsTerminal.exe") 
-               || WinActive("ahk_exe wt.exe") 
-               || WinActive("ahk_class ConsoleWindowClass") 
+    isTerminal := WinActive("ahk_exe powershell.exe")
+               || WinActive("ahk_exe pwsh.exe")
+               || WinActive("ahk_exe WindowsTerminal.exe")
+               || WinActive("ahk_exe wt.exe")
+               || WinActive("ahk_class ConsoleWindowClass")
                || WinActive("ahk_class CASCADIA_HOSTING_WINDOW_CLASS")
 
     if (isTerminal && A_Cursor != "IBeam")
@@ -5510,7 +5767,7 @@ class ClipboardWatcher {
         relStartY := startY
     }
 
-    if (WinActive("ahk_exe chrome.exe") || WinActive("ahk_exe msedge.exe")) { 
+    if (WinActive("ahk_exe chrome.exe") || WinActive("ahk_exe msedge.exe")) {
         if (relStartY < 120 * DPIScale)
             return
     }
@@ -5522,9 +5779,17 @@ class ClipboardWatcher {
     deltaY := Abs(endY - startY)
 
     if (deltaX > MIN_DRAG_X || deltaY > MIN_DRAG_Y) {
+        ; 剪贴板当前含位图或文件列表时跳过被动划词，避免在鼠标钩子线程搬运大体积数据 (F1 / 长按右键仍可主动复制)
+        if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 17)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 15)) {
+            return
+        }
+
         isBusy := false
         Loop 2 {
-            Sleep(40)
+            Sleep(20)
             if (g_ClipLastChangeTime > releaseTime) {
                 isBusy := true
                 break
@@ -5537,14 +5802,14 @@ class ClipboardWatcher {
             return
 
         try {
-            priorText := SysUtils.SafeGetClipboard()
-            
+            priorText := SysUtils.SafeGetClipboard(2, 15)
+
             g_LastActiveTargetWin := endWin
             g_PriorClipboardText  := priorText
-            g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll()
+            g_PriorClipboardAll   := SysUtils.SafeGetClipboardAll(2, 15)
             oldClip := g_PriorClipboardAll
             ClipboardWatcher.SuppressAutoImage(1000)
-            SysUtils.SafeSetClipboard("")
+            SysUtils.SafeSetClipboard("", 2, 15)
 
             if (isTerminal && (WinActive("ahk_exe WindowsTerminal.exe") || WinActive("ahk_exe wt.exe") || WinActive("ahk_class CASCADIA_HOSTING_WINDOW_CLASS"))) {
                 Send("^+c")
@@ -5552,24 +5817,24 @@ class ClipboardWatcher {
                 Send("^c")
             }
 
-            if ClipWait(0.12, 1) {
+            if ClipWait(0.08, 1) {
                 if DllCall("IsClipboardFormatAvailable", "UInt", 15)
-                || DllCall("IsClipboardFormatAvailable", "UInt", 2) 
-                || DllCall("IsClipboardFormatAvailable", "UInt", 8) 
+                || DllCall("IsClipboardFormatAvailable", "UInt", 2)
+                || DllCall("IsClipboardFormatAvailable", "UInt", 8)
                 || DllCall("IsClipboardFormatAvailable", "UInt", 17) {
-                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    ClipboardWatcher.RestorePriorClipboard(oldClip, 2, 15)
                     return
                 }
 
-                clipContent := SysUtils.SafeGetClipboard()
+                clipContent := SysUtils.SafeGetClipboard(2, 15)
                 trimmedText := Trim(clipContent, " `t`r`n")
                 if (trimmedText == "") {
-                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    ClipboardWatcher.RestorePriorClipboard(oldClip, 2, 15)
                     return
                 }
 
                 if (deltaY < 25 && (InStr(clipContent, "`n") || InStr(clipContent, "`r"))) {
-                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    ClipboardWatcher.RestorePriorClipboard(oldClip, 2, 15)
                     return
                 }
 
@@ -5579,10 +5844,10 @@ class ClipboardWatcher {
                     ; 固定状态下划词复制仅更新剪贴板文本，不移动固定面板位置 (读取 CFG_RadialBriefDisplayMs)
                     RadialCluster.ShowAll(RadialCluster.GetBriefDisplayDuration(), false)
                 } else {
-                    ClipboardWatcher.RestorePriorClipboard(oldClip)
+                    ClipboardWatcher.RestorePriorClipboard(oldClip, 2, 15)
                 }
             } else {
-                ClipboardWatcher.RestorePriorClipboard(oldClip)
+                ClipboardWatcher.RestorePriorClipboard(oldClip, 2, 15)
             }
         } finally {
             ClipboardWatcher.ReleaseCopyLock()
@@ -5592,6 +5857,7 @@ class ClipboardWatcher {
 
 ManualCopyAndShowIcons(keysToSend) => ClipboardWatcher.ManualCopyAndShow(keysToSend)
 ShowTrayRadialCluster()            => ClipboardWatcher.ShowFromTray()
+
 ````
 
 ---
@@ -6231,24 +6497,26 @@ TriggerToggleChromeAppMode(*) => PWAManager.ToggleChromeAppMode(true)
 * **相对路径**：`Z-Modules\PinnedClusterManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\PinnedClusterManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：356 行
+* **代码行数**：371 行
 
 ````autohotkey
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\PinnedClusterManager.ahk
-; 说明: 固定置顶悬浮图标窗口管理桥接引擎 (端口 127.0.0.1:15060，消息主通道 + 零扫盘兜底)
+; 说明: 固定置顶悬浮图标窗口管理桥接引擎 (端口 127.0.0.1:15060，消息主通道 + 非阻塞预热 + 30s 冷却)
 ; ==============================================================================
 
 class PinnedClusterManager {
-    static isBusy           := false
-    static pollTimerFn      := ""
-    static processTimerFn   := ""
-    static hWatchDir        := 0
-    static msgRegistered    := false
-    static exitRegistered   := false
-    static pollStartTick    := 0
-    static lastVisCheckTick := 0
+    static isBusy               := false
+    static pollTimerFn          := ""
+    static processTimerFn       := ""
+    static hWatchDir            := 0
+    static msgRegistered        := false
+    static exitRegistered       := false
+    static pollStartTick        := 0
+    static lastVisCheckTick     := 0
+    static lastServerLaunchTick := 0
+    static serverLaunchCooldown := 30000
 
     static GetActionFile() => A_ScriptDir "\Z-Modules\pinned_action.json"
 
@@ -6385,7 +6653,7 @@ class PinnedClusterManager {
             return
         }
 
-        if this.EnsureServerRunning() {
+        if this.EnsureServerRunning(true) {
             res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show", payload, false, 600)
             if (res2 != "" && InStr(res2, "OK")) {
                 this.StartFallbackPoll()
@@ -6549,8 +6817,8 @@ class PinnedClusterManager {
         }
     }
 
-    ; --- 确保本地 Python 固定悬浮窗微服务常驻运行 (127.0.0.1:15060) ---
-    static EnsureServerRunning() {
+    ; --- 确保本地 Python 固定悬浮窗微服务常驻运行 (127.0.0.1:15060，30s 冷却 + 非阻塞可选) ---
+    static EnsureServerRunning(waitReady := true) {
         global PORT_PinnedCluster, APP_PinnedClusterServerPy
         port := IsSet(PORT_PinnedCluster) ? PORT_PinnedCluster : "15060"
 
@@ -6559,19 +6827,28 @@ class PinnedClusterManager {
             http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
             http.SetTimeouts(80, 80, 80, 120)
             http.Send()
-            if (http.Status == 200)
+            if (http.Status == 200) {
+                this.lastServerLaunchTick := 0
                 return true
+            }
         }
+
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
+            return false
 
         serverScript := IsSet(APP_PinnedClusterServerPy) ? APP_PinnedClusterServerPy : (A_ScriptDir "\Z-Modules\pinned_cluster_server.py")
         if !FileExist(serverScript)
             return false
 
+        this.lastServerLaunchTick := A_TickCount
         SplitPath(serverScript,, &workDir)
         pywExe := SysUtils.ResolveValidPythonw(workDir)
 
         try {
             Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            if (!waitReady)
+                return false
+
             Loop 18 {
                 Sleep(100)
                 try {
@@ -6579,10 +6856,14 @@ class PinnedClusterManager {
                     http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
                     http.SetTimeouts(80, 80, 80, 120)
                     http.Send()
-                    if (http.Status == 200)
+                    if (http.Status == 200) {
+                        this.lastServerLaunchTick := 0
                         return true
+                    }
                 }
             }
+        } catch {
+            return false
         }
         return false
     }
@@ -6590,6 +6871,7 @@ class PinnedClusterManager {
 
 ; --- 全局别名供 RadialCluster 悬浮图标 (padlock.png) 调用 ---
 TriggerPinRadialCluster(*) => PinnedClusterManager.ShowFromRadialCluster()
+
 ````
 
 ---
@@ -6600,20 +6882,22 @@ TriggerPinRadialCluster(*) => PinnedClusterManager.ShowFromRadialCluster()
 * **相对路径**：`Z-Modules\PromptManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\PromptManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：307 行
+* **代码行数**：322 行
 
 ````autohotkey
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\PromptManager.ahk
-; 说明: 独立提示词管理器 AHK 桥接引擎 (服务自启、前景窗口锁定、自动粘贴与剪贴板保底)
+; 说明: 独立提示词管理器 AHK 桥接引擎 (服务非阻塞预热、30s 冷却、前景窗口锁定、自动粘贴与剪贴板保底)
 ; ==============================================================================
 
 class PromptManager {
-    static lastTargetHwnd   := 0
-    static pollCount        := 0
-    static isPasting        := false
-    static pollTimerFn      := ""
+    static lastTargetHwnd       := 0
+    static pollCount            := 0
+    static isPasting            := false
+    static pollTimerFn          := ""
+    static lastServerLaunchTick := 0
+    static serverLaunchCooldown := 30000
 
     ; --- 初始化：注册 Win32 广播消息监听 ---
     static Init() {
@@ -6666,7 +6950,7 @@ class PromptManager {
         if (res != "" && InStr(res, "OK"))
             return
 
-        if this.EnsureServerRunning() {
+        if this.EnsureServerRunning(true) {
             res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 450)
             if (res2 != "" && InStr(res2, "OK"))
                 return
@@ -6868,8 +7152,8 @@ class PromptManager {
         return false
     }
 
-    ; --- 确保本地 Python 提示词服务常驻运行 (127.0.0.1:15059) ---
-    static EnsureServerRunning() {
+    ; --- 确保本地 Python 提示词服务常驻运行 (127.0.0.1:15059，30s 冷却 + 非阻塞可选) ---
+    static EnsureServerRunning(waitReady := true) {
         global PORT_PromptManager, APP_PromptServerPy
         port := IsSet(PORT_PromptManager) ? PORT_PromptManager : "15059"
 
@@ -6878,19 +7162,28 @@ class PromptManager {
             http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
             http.SetTimeouts(80, 80, 80, 120)
             http.Send()
-            if (http.Status == 200)
+            if (http.Status == 200) {
+                this.lastServerLaunchTick := 0
                 return true
+            }
         }
+
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
+            return false
 
         serverScript := IsSet(APP_PromptServerPy) ? APP_PromptServerPy : (A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py")
         if !FileExist(serverScript)
             return false
 
+        this.lastServerLaunchTick := A_TickCount
         SplitPath(serverScript,, &workDir)
         pywExe := SysUtils.ResolveValidPythonw(workDir)
 
         try {
             Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            if (!waitReady)
+                return false
+
             Loop 18 {
                 Sleep(100)
                 try {
@@ -6898,10 +7191,14 @@ class PromptManager {
                     http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
                     http.SetTimeouts(80, 80, 80, 120)
                     http.Send()
-                    if (http.Status == 200)
+                    if (http.Status == 200) {
+                        this.lastServerLaunchTick := 0
                         return true
+                    }
                 }
             }
+        } catch {
+            return false
         }
         return false
     }
@@ -6910,6 +7207,7 @@ class PromptManager {
 ; --- 全局别名供 RadialCluster 悬浮图标左键/右键调用 ---
 TriggerPromptManager(*)     => PromptManager.Show(false)
 OpenPromptManagerSetting(*) => PromptManager.Show(true)
+
 ````
 
 ---
@@ -7255,16 +7553,19 @@ TriggerChatTTS(*) {
 * **相对路径**：`Z-Modules\WindowListManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowListManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：72 行
+* **代码行数**：88 行
 
 ````autohotkey
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\WindowListManager.ahk
-; 说明: 桌面窗口列表管理器的 AHK 桥接调度器 (负责唤醒独立 Python 服务与传递鼠标屏幕坐标)
+; 说明: 桌面窗口列表管理器的 AHK 桥接调度器 (非阻塞启动预热 + 30s 重拉冷却)
 ; ==============================================================================
 
 class WindowListManager {
+    static lastServerLaunchTick := 0
+    static serverLaunchCooldown := 30000
+
     static Show() {
         global PORT_WindowList
         RadialCluster.HideAll()
@@ -7281,16 +7582,16 @@ class WindowListManager {
         if (res != "" && InStr(res, "OK"))
             return
 
-        if this.EnsureServerRunning() {
+        if this.EnsureServerRunning(true) {
             res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show", payload, false, 400)
             if (res2 != "" && InStr(res2, "OK"))
                 return
         }
 
-        SysUtils.ShowTip("?? 桌面窗口列表服务未响应 (端口 " . port . ")", -2000)
+        SysUtils.ShowTip("⚠️ 桌面窗口列表服务未响应 (端口 " . port . ")", -2000)
     }
 
-    static EnsureServerRunning() {
+    static EnsureServerRunning(waitReady := true) {
         global PORT_WindowList, APP_WindowListServerPy
         port := IsSet(PORT_WindowList) ? PORT_WindowList : "15058"
 
@@ -7299,19 +7600,28 @@ class WindowListManager {
             http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
             http.SetTimeouts(80, 80, 80, 120)
             http.Send()
-            if (http.Status == 200)
+            if (http.Status == 200) {
+                this.lastServerLaunchTick := 0
                 return true
+            }
         }
+
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
+            return false
 
         serverScript := IsSet(APP_WindowListServerPy) ? APP_WindowListServerPy : (A_ScriptDir "\Z-Modules\window_list_server.py")
         if !FileExist(serverScript)
             return false
 
+        this.lastServerLaunchTick := A_TickCount
         SplitPath(serverScript,, &workDir)
         pywExe := SysUtils.ResolveValidPythonw(workDir)
 
         try {
             Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            if (!waitReady)
+                return false
+
             Loop 18 {
                 Sleep(100)
                 try {
@@ -7319,10 +7629,14 @@ class WindowListManager {
                     http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
                     http.SetTimeouts(80, 80, 80, 120)
                     http.Send()
-                    if (http.Status == 200)
+                    if (http.Status == 200) {
+                        this.lastServerLaunchTick := 0
                         return true
+                    }
                 }
             }
+        } catch {
+            return false
         }
         return false
     }
@@ -7330,6 +7644,7 @@ class WindowListManager {
 
 ; 全局别名供 RadialCluster 调用
 TriggerMonitorWindowList(*) => WindowListManager.Show()
+
 ````
 
 ---
@@ -7488,611 +7803,6 @@ TriggerTile3(*) => WindowTileManager.Tile(3)
 TriggerTile4(*) => WindowTileManager.Tile(4)
 TriggerTile5(*) => WindowTileManager.StackFive()
 TriggerTile6(*) => WindowTileManager.Tile(6)
-````
-
----
-
-### 32. `Z-Modules\notification_server.py`
-
-* **文件名**：`notification_server.py`
-* **相对路径**：`Z-Modules\notification_server.py`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\notification_server.py`
-* **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：576 行
-
-````python
-# -*- coding: utf-8 -*-
-"""
-Independent Notification & Toast Service for Hotkey-R Project
-Path: Z-Modules/notification_server.py
-Port: 127.0.0.1:15057
-"""
-
-import os
-import sys
-import re
-import json
-import math
-import time
-import wave
-import socket
-import struct
-import atexit
-import tempfile
-import winsound
-import subprocess
-import threading
-from pathlib import Path
-from http.server import HTTPServer, BaseHTTPRequestHandler
-
-import ctypes
-from ctypes import wintypes
-
-PORT = 15057
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = SCRIPT_DIR.parent
-LOG_FILE = SCRIPT_DIR / "notification_server.log"
-MUTEX_NAME = "Local\\Raymond_NotificationService_Mutex_15057"
-
-# ------------------------------------------------------------------------------
-# 1. Strictly-typed Win32 API & Pre-emptive Single-Instance Guard
-# ------------------------------------------------------------------------------
-kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-user32 = ctypes.WinDLL("user32", use_last_error=True)
-
-class MONITORINFOEXW(ctypes.Structure):
-    _fields_ = [
-        ("cbSize", wintypes.DWORD),
-        ("rcMonitor", wintypes.RECT),
-        ("rcWork", wintypes.RECT),
-        ("dwFlags", wintypes.DWORD),
-        ("szDevice", wintypes.WCHAR * 32),
-    ]
-
-kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
-kernel32.CreateMutexW.restype = wintypes.HANDLE
-kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
-kernel32.CloseHandle.restype = wintypes.BOOL
-
-user32.SetWindowPos.argtypes = [wintypes.HWND, wintypes.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, wintypes.UINT]
-user32.SetWindowPos.restype = wintypes.BOOL
-user32.MonitorFromPoint.argtypes = [wintypes.POINT, wintypes.DWORD]
-user32.MonitorFromPoint.restype = wintypes.HMONITOR
-user32.GetMonitorInfoW.argtypes = [wintypes.HMONITOR, ctypes.POINTER(MONITORINFOEXW)]
-user32.GetMonitorInfoW.restype = wintypes.BOOL
-
-g_mutex = None
-
-def enforce_strict_single_instance():
-    global g_mutex
-    try:
-        with socket.create_connection(("127.0.0.1", PORT), timeout=0.25) as s:
-            s.sendall(b"GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
-            resp = s.recv(512)
-            if b"OK" in resp:
-                sys.exit(0)
-    except Exception:
-        pass
-
-    ERROR_ALREADY_EXISTS = 183
-    g_mutex = kernel32.CreateMutexW(None, True, MUTEX_NAME)
-    if ctypes.get_last_error() == ERROR_ALREADY_EXISTS:
-        sys.exit(0)
-
-enforce_strict_single_instance()
-
-def cleanup_mutex():
-    global g_mutex
-    if g_mutex:
-        kernel32.CloseHandle(g_mutex)
-        g_mutex = None
-
-atexit.register(cleanup_mutex)
-
-# ------------------------------------------------------------------------------
-# 2. Dynamic Qt Framework Detection & Adaptive Import
-# ------------------------------------------------------------------------------
-try:
-    from PySide6 import QtCore, QtGui, QtWidgets
-    from PySide6.QtCore import Qt, QTimer, Signal
-    from PySide6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
-                                   QLabel, QGraphicsDropShadowEffect,
-                                   QSystemTrayIcon, QMenu)
-    from PySide6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush, QPen
-    QT_FRAMEWORK = "PySide6"
-except ImportError:
-    try:
-        from PyQt6 import QtCore, QtGui, QtWidgets
-        from PyQt6.QtCore import Qt, QTimer, pyqtSignal as Signal
-        from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
-                                       QLabel, QGraphicsDropShadowEffect,
-                                       QSystemTrayIcon, QMenu)
-        from PyQt6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush, QPen
-        QT_FRAMEWORK = "PyQt6"
-    except ImportError:
-        try:
-            from PyQt5 import QtCore, QtGui, QtWidgets
-            from PyQt5.QtCore import Qt, QTimer, pyqtSignal as Signal
-            from PyQt5.QtWidgets import (QApplication, QWidget, QVBoxLayout, QHBoxLayout,
-                                           QLabel, QGraphicsDropShadowEffect,
-                                           QSystemTrayIcon, QMenu)
-            from PyQt5.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush, QPen
-            QT_FRAMEWORK = "PyQt5"
-        except ImportError:
-            sys.exit(1)
-
-if hasattr(Qt, "WindowType"):
-    FLAG_FRAMELESS_TOOL = Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint | Qt.WindowType.Tool
-    WA_TRANSLUCENT = Qt.WidgetAttribute.WA_TranslucentBackground
-    WA_SHOW_NO_ACTIVATE = Qt.WidgetAttribute.WA_ShowWithoutActivating
-    TRAY_TRIGGER = QSystemTrayIcon.ActivationReason.Trigger
-else:
-    FLAG_FRAMELESS_TOOL = Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
-    WA_TRANSLUCENT = Qt.WA_TranslucentBackground
-    WA_SHOW_NO_ACTIVATE = Qt.WA_ShowWithoutActivating
-    TRAY_TRIGGER = QSystemTrayIcon.Trigger
-
-def log(msg: str):
-    ts = time.strftime("%Y-%m-%d %H:%M:%S")
-    line = f"[{ts}] {msg}"
-    try:
-        with open(LOG_FILE, "a", encoding="utf-8") as f:
-            f.write(line + "\n")
-    except Exception:
-        pass
-
-def normalize_hex_color(raw: str) -> str:
-    if not raw or not isinstance(raw, str):
-        return ""
-    val = raw.strip().lstrip("#")
-    if re.fullmatch(r"[0-9a-fA-F]{6}", val):
-        return f"#{val.upper()}"
-    return ""
-
-def resolve_notification_icon() -> QIcon:
-    candidates = [
-        Path(r"C:\Users\raymond\Desktop\Hotkey-R\Z-Resources\photo\notification.png"),
-        PROJECT_DIR / "Z-Resources" / "photo" / "notification.png",
-        PROJECT_DIR / "photo" / "notification.png",
-        SCRIPT_DIR / "notification.png",
-    ]
-    for p in candidates:
-        if p.exists():
-            ico = QIcon(str(p))
-            if not ico.isNull():
-                return ico
-
-    pm = QPixmap(32, 32)
-    pm.fill(Qt.GlobalColor.transparent if hasattr(Qt, "GlobalColor") else Qt.transparent)
-    painter = QPainter(pm)
-    painter.setRenderHint(QPainter.RenderHint.Antialiasing if hasattr(QPainter, "RenderHint") else QPainter.Antialiasing)
-    painter.setBrush(QBrush(QColor("#0EA5E9")))
-    painter.setPen(Qt.PenStyle.NoPen if hasattr(Qt, "PenStyle") else Qt.NoPen)
-    painter.drawEllipse(3, 3, 26, 26)
-    painter.setBrush(QBrush(QColor("#FFFFFF")))
-    painter.drawEllipse(13, 8, 6, 10)
-    painter.drawEllipse(13, 20, 6, 4)
-    painter.end()
-    return QIcon(pm)
-
-# ------------------------------------------------------------------------------
-# 3. Crisp Notification Sound Synthesizer & Non-Blocking Player
-# ------------------------------------------------------------------------------
-class SoundPlayer:
-    WAV_PATH = Path(tempfile.gettempdir()) / "hotkey_r_notification_ding_v3.wav"
-    _lock = threading.Lock()
-
-    @staticmethod
-    def parse_sound_name(raw_sound) -> str:
-        if isinstance(raw_sound, bool):
-            return "ding" if raw_sound else ""
-        if raw_sound is None:
-            return ""
-        name = str(raw_sound).strip().lower()
-        if name in ("", "none", "false", "0"):
-            return ""
-        if name in ("true", "1", "default"):
-            return "ding"
-        return name
-
-    @staticmethod
-    def _synthesize_ding_pcm(sample_rate: int = 44100, duration: float = 0.36) -> bytes:
-        total_samples = int(sample_rate * duration)
-        attack_samples = max(1, int(sample_rate * 0.0022))
-        tail_samples = max(1, int(sample_rate * 0.035))
-        f0 = 1318.51  # E6: crisp, clear, pleasant iOS-style celesta/glass chime
-        two_pi = 2.0 * math.pi
-
-        left_buf = [0.0] * total_samples
-        right_buf = [0.0] * total_samples
-
-        for i in range(total_samples):
-            t = i / sample_rate
-
-            # Smooth raised-cosine strike prevents digital click while keeping crisp attack
-            att = 0.5 * (1.0 - math.cos(math.pi * i / attack_samples)) if i < attack_samples else 1.0
-            tail = 0.5 * (1.0 + math.cos(math.pi * (i - (total_samples - tail_samples)) / tail_samples)) if i >= total_samples - tail_samples else 1.0
-            win = att * tail
-
-            # Dual-stage amplitude envelope: snappy percussive hit + silky crystal tail
-            amp_env = (0.52 * math.exp(-26.0 * t) + 0.48 * math.exp(-9.5 * t)) * win
-
-            # FM modulation index sweeps down rapidly: bright glassy strike -> pure warm ring
-            fm_idx_2 = 1.65 * math.exp(-48.0 * t)
-            fm_idx_1 = 0.55 * math.exp(-28.0 * t)
-
-            # Soft woody/felt mallet body at sub-octave (eliminates harsh electronic beep feel)
-            mallet_body = 0.22 * math.exp(-55.0 * t) * math.sin(two_pi * (f0 * 0.5) * t)
-
-            # Subtle stereo detune (±0.6 Hz) for Apple-like spatial richness
-            f_l = f0 - 0.6
-            f_r = f0 + 0.6
-            mod_l = fm_idx_2 * math.sin(two_pi * (f_l * 2.0) * t) + fm_idx_1 * math.sin(two_pi * f_l * t)
-            mod_r = fm_idx_2 * math.sin(two_pi * (f_r * 2.0) * t) + fm_idx_1 * math.sin(two_pi * f_r * t)
-
-            core_l = 0.78 * math.sin(two_pi * f_l * t + mod_l) + 0.16 * math.exp(-22.0 * t) * math.sin(two_pi * (f_l * 2.0) * t)
-            core_r = 0.78 * math.sin(two_pi * f_r * t + mod_r) + 0.16 * math.exp(-22.0 * t) * math.sin(two_pi * (f_r * 2.0) * t)
-
-            left_buf[i] = (core_l * amp_env) + (mallet_body * win)
-            right_buf[i] = (core_r * amp_env) + (mallet_body * win)
-
-        # Subtle stereo early-reflection ambience (11ms / 17ms)
-        d1 = int(sample_rate * 0.011)
-        d2 = int(sample_rate * 0.017)
-        frames = bytearray(total_samples * 4)
-        gain = 0.44 * 32767.0
-
-        for i in range(total_samples):
-            s_l = left_buf[i] + (0.14 * right_buf[i - d1] if i >= d1 else 0.0) + (0.08 * left_buf[i - d2] if i >= d2 else 0.0)
-            s_r = right_buf[i] + (0.14 * left_buf[i - d1] if i >= d1 else 0.0) + (0.08 * right_buf[i - d2] if i >= d2 else 0.0)
-            val_l = int(max(-32767, min(32767, s_l * gain)))
-            val_r = int(max(-32767, min(32767, s_r * gain)))
-            struct.pack_into("<hh", frames, i * 4, val_l, val_r)
-
-        return bytes(frames)
-
-    @classmethod
-    def ensure_ding_wav(cls) -> Path:
-        with cls._lock:
-            if cls.WAV_PATH.exists() and cls.WAV_PATH.stat().st_size > 44:
-                return cls.WAV_PATH
-            pcm_data = cls._synthesize_ding_pcm()
-            tmp_path = cls.WAV_PATH.with_suffix(".tmp")
-            with wave.open(str(tmp_path), "wb") as wf:
-                wf.setnchannels(2)
-                wf.setsampwidth(2)
-                wf.setframerate(44100)
-                wf.writeframes(pcm_data)
-            os.replace(tmp_path, cls.WAV_PATH)
-            return cls.WAV_PATH
-
-    @classmethod
-    def play(cls, sound_name: str = "ding"):
-        parsed = cls.parse_sound_name(sound_name)
-        if not parsed:
-            return
-        try:
-            wav_path = cls.ensure_ding_wav()
-            flags = winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT
-            winsound.PlaySound(str(wav_path), flags)
-        except Exception as e:
-            log(f"Sound playback failed ({parsed}): {e}")
-            try:
-                winsound.MessageBeep(winsound.MB_OK)
-            except Exception:
-                pass
-
-
-# ------------------------------------------------------------------------------
-# 4. Modern White-Card Toast with Optional Per-Call Style Overrides
-# ------------------------------------------------------------------------------
-class NotificationBridge(QtCore.QObject):
-    show_toast_signal = Signal(dict)
-    hide_toast_signal = Signal()
-    play_sound_signal = Signal(str)
-
-g_bridge = NotificationBridge()
-
-class ModernWhiteToast(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.setWindowFlags(FLAG_FRAMELESS_TOOL)
-        self.setAttribute(WA_TRANSLUCENT)
-        self.setAttribute(WA_SHOW_NO_ACTIVATE)
-
-        self.layout_outer = QVBoxLayout(self)
-        self.layout_outer.setContentsMargins(16, 16, 16, 16)
-
-        self.card = QWidget(self)
-        self.card.setObjectName("toastCard")
-        self.card_layout = QHBoxLayout(self.card)
-        self.card_layout.setContentsMargins(16, 10, 18, 10)
-        self.card_layout.setSpacing(10)
-
-        self.icon_label = QLabel(self.card)
-        self.icon_label.setFont(QFont("Segoe UI Emoji", 12))
-
-        self.text_label = QLabel(self.card)
-        self.text_label.setFont(QFont("Microsoft YaHei UI", 10, QFont.Weight.Medium if hasattr(QFont, "Weight") else 57))
-        self.text_label.setWordWrap(False)
-
-        self.card_layout.addWidget(self.icon_label)
-        self.card_layout.addWidget(self.text_label)
-        self.layout_outer.addWidget(self.card)
-
-        shadow = QGraphicsDropShadowEffect(self)
-        shadow.setBlurRadius(24)
-        shadow.setOffset(0, 6)
-        shadow.setColor(QColor(15, 23, 42, 42))
-        self.card.setGraphicsEffect(shadow)
-
-        self.hide_timer = QTimer(self)
-        self.hide_timer.setSingleShot(True)
-        self.hide_timer.timeout.connect(self.hide_toast)
-
-    def show_toast(self, data: dict):
-        sound_name = SoundPlayer.parse_sound_name(data.get("sound"))
-        if sound_name:
-            SoundPlayer.play(sound_name)
-
-        text = str(data.get("text", "")).strip()
-        if not text:
-            return
-        duration = int(data.get("duration", 1600))
-        if duration <= 0:
-            duration = 1600
-
-        font_name = str(data.get("font", "Microsoft YaHei UI")).strip() or "Microsoft YaHei UI"
-        font_size = float(data.get("fontSize", 10))
-        font_bold = bool(data.get("fontBold", False))
-        weight = (QFont.Weight.Bold if font_bold else QFont.Weight.Medium) if hasattr(QFont, "Weight") else (75 if font_bold else 57)
-
-        text_color = normalize_hex_color(data.get("textColor", "")) or "#1E293B"
-        bg_color = normalize_hex_color(data.get("bgColor", "")) or "#FFFFFF"
-        border_color = normalize_hex_color(data.get("borderColor", "")) or "#E2E8F0"
-        pad_x = int(data.get("paddingX", 16))
-        pad_y = int(data.get("paddingY", 10))
-        radius = int(data.get("radius", 12))
-
-        self.card_layout.setContentsMargins(pad_x, pad_y, pad_x + 2, pad_y)
-        self.card.setStyleSheet(f"""
-            QWidget#toastCard {{
-                background-color: {bg_color};
-                border: 1px solid {border_color};
-                border-radius: {radius}px;
-            }}
-        """)
-
-        self.icon_label.hide()
-        self.text_label.setFont(QFont(font_name, round(font_size), weight))
-        self.text_label.setStyleSheet(f"color: {text_color}; background: transparent;")
-        self.text_label.setText(text)
-
-        self.adjustSize()
-
-        anchor = str(data.get("anchor", "")).strip()
-        if anchor == "caret" and "x" in data and "y" in data:
-            ref_x = int(data["x"])
-            ref_y = int(data["y"])
-            caret_h = int(data.get("caretHeight", 20))
-        else:
-            cur = QCursor.pos()
-            ref_x, ref_y = cur.x(), cur.y()
-            caret_h = 0
-
-        pt = wintypes.POINT(ref_x, ref_y)
-        hmon = user32.MonitorFromPoint(pt, 2)
-        mi = MONITORINFOEXW()
-        mi.cbSize = ctypes.sizeof(MONITORINFOEXW)
-        if user32.GetMonitorInfoW(hmon, ctypes.byref(mi)):
-            wL, wT, wR, wB = mi.rcWork.left, mi.rcWork.top, mi.rcWork.right, mi.rcWork.bottom
-        else:
-            wL, wT, wR, wB = 0, 0, 1920, 1080
-
-        gw, gh = self.width(), self.height()
-        if anchor == "caret":
-            pos_x = max(wL + 8, min(ref_x, wR - gw - 8))
-            pos_y = ref_y + 6
-            if pos_y + gh > wB:
-                pos_y = max(wT + 8, (ref_y - caret_h) - gh - 6)
-        else:
-            pos_x = ref_x + 14
-            pos_y = ref_y + 14
-            if pos_x + gw > wR:
-                pos_x = ref_x - gw - 8
-            if pos_y + gh > wB:
-                pos_y = ref_y - gh - 8
-            pos_x = max(wL + 8, min(pos_x, wR - gw - 8))
-            pos_y = max(wT + 8, min(pos_y, wB - gh - 8))
-
-        self.move(pos_x, pos_y)
-        self.show()
-
-        hwnd = int(self.winId())
-        # HWND_TOPMOST (-1), SWP_NOSIZE | SWP_NOMOVE | SWP_NOACTIVATE | SWP_SHOWWINDOW = 0x0053
-        user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x0053)
-
-        self.hide_timer.start(duration)
-
-    def hide_toast(self):
-        self.hide_timer.stop()
-        self.hide()
-
-
-class NotificationTrayController:
-    def __init__(self, app: QApplication, toast: ModernWhiteToast):
-        self.app = app
-        self.toast = toast
-        self.tray = QSystemTrayIcon(resolve_notification_icon(), self.app)
-        self.tray.setToolTip("Raymond 独立通知中心 (端口 15057)")
-
-        self.menu = QMenu()
-        self.menu.setStyleSheet("""
-            QMenu {
-                background-color: #FFFFFF;
-                border: 1px solid #CBD5E1;
-                border-radius: 8px;
-                padding: 4px;
-            }
-            QMenu::item {
-                padding: 6px 18px;
-                border-radius: 5px;
-                color: #1E293B;
-            }
-            QMenu::item:selected {
-                background-color: #EFF6FF;
-                color: #1D4ED8;
-            }
-        """)
-
-        act_test = self.menu.addAction("🔔 测试通知气泡")
-        act_test_ding = self.menu.addAction("🔊 测试提示音 (叮)")
-        act_reload = self.menu.addAction("🔄 重载通知中心")
-        self.menu.addSeparator()
-        act_exit = self.menu.addAction("❌ 退出通知中心")
-
-        act_test.triggered.connect(self.test_toast)
-        act_test_ding.triggered.connect(self.test_ding)
-        act_reload.triggered.connect(self.reload_service)
-        act_exit.triggered.connect(self.exit_service)
-
-        self.tray.setContextMenu(self.menu)
-        self.tray.activated.connect(self.on_tray_activated)
-        self.tray.show()
-
-    def on_tray_activated(self, reason):
-        if reason == TRAY_TRIGGER:
-            self.test_toast()
-
-    def test_toast(self):
-        self.toast.show_toast({
-            "text": "✅ Raymond 独立通知中心 (127.0.0.1:15057) 运行正常！",
-            "duration": 1800,
-            "type": "info"
-        })
-
-    def test_ding(self):
-        self.toast.show_toast({
-            "text": "🔔 提示音测试 (叮)",
-            "duration": 1400,
-            "type": "info",
-            "sound": "ding"
-        })
-
-    def reload_service(self):
-        cleanup_mutex()
-        pyw = sys.executable
-        if pyw.lower().endswith("python.exe"):
-            cand = Path(pyw).with_name("pythonw.exe")
-            if cand.exists():
-                pyw = str(cand)
-        creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
-        subprocess.Popen([pyw, str(Path(__file__).resolve())], cwd=str(SCRIPT_DIR), creationflags=creation_flags)
-        self.tray.hide()
-        self.app.quit()
-
-    def exit_service(self):
-        self.tray.hide()
-        cleanup_mutex()
-        self.app.quit()
-
-
-# ------------------------------------------------------------------------------
-# 5. Local HTTP Control Server (127.0.0.1:15057)
-# ------------------------------------------------------------------------------
-class NotificationHandler(BaseHTTPRequestHandler):
-    def log_message(self, format, *args):
-        pass
-
-    def _send_ok(self, body: str = "OK"):
-        data = body.encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
-    def do_GET(self):
-        if self.path == "/ping":
-            self._send_ok("OK")
-        else:
-            self._send_ok("READY")
-
-    def do_POST(self):
-        content_len = int(self.headers.get("Content-Length", 0))
-        raw = self.rfile.read(content_len).decode("utf-8", errors="ignore") if content_len > 0 else "{}"
-        if self.path == "/toast":
-            try:
-                data = json.loads(raw)
-                if isinstance(data, dict):
-                    g_bridge.show_toast_signal.emit(data)
-            except Exception as e:
-                log(f"Invalid toast json: {e}")
-            self._send_ok("OK")
-        elif self.path == "/sound":
-            sound_name = "ding"
-            try:
-                data = json.loads(raw) if raw.strip() else {}
-                if isinstance(data, dict):
-                    parsed = SoundPlayer.parse_sound_name(data.get("sound", "ding"))
-                    sound_name = parsed or "ding"
-            except Exception as e:
-                log(f"Invalid sound json: {e}")
-            g_bridge.play_sound_signal.emit(sound_name)
-            self._send_ok("OK")
-        elif self.path == "/hide_toast":
-            g_bridge.hide_toast_signal.emit()
-            self._send_ok("OK")
-        else:
-            self._send_ok("OK")
-
-
-def run_http_server():
-    server = HTTPServer(("127.0.0.1", PORT), NotificationHandler)
-    server.serve_forever()
-
-
-def main():
-    try:
-        SoundPlayer.ensure_ding_wav()
-    except Exception as e:
-        log(f"Failed to prebuild ding wav: {e}")
-
-    app = QApplication(sys.argv)
-    app.setQuitOnLastWindowClosed(False)
-    app.setWindowIcon(resolve_notification_icon())
-
-    toast = ModernWhiteToast()
-    g_bridge.show_toast_signal.connect(toast.show_toast)
-    g_bridge.hide_toast_signal.connect(toast.hide_toast)
-    g_bridge.play_sound_signal.connect(SoundPlayer.play)
-
-    tray_ctrl = NotificationTrayController(app, toast)
-
-    t = threading.Thread(target=run_http_server, daemon=True)
-    t.start()
-
-    sys.exit(app.exec())
-
-
-if __name__ == "__main__":
-    main()
-````
-
----
-
-### 33. `Z-Modules\pinned_cluster_config.json`
-
-* **文件名**：`pinned_cluster_config.json`
-* **相对路径**：`Z-Modules\pinned_cluster_config.json`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_config.json`
-* **文件类型**：JSON 配置文件 (`.json`)
-* **代码行数**：3 行
-
-````json
-{
-  "transparency": 95
-}
 ````
 
 ---

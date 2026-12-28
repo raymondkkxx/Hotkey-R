@@ -54,7 +54,11 @@ class WtmTileActions {
         if (curSlotIdx < 1 || curSlotIdx > slotCount)
             curSlotIdx := 1
 
-        order := WtmGeometry.BuildSlotCycleOrder(slotCount)
+        wL := 0, wT := 0, wR := 0, wB := 0
+        isVertical := false
+        if MonitorGetWorkArea(mon, &wL, &wT, &wR, &wB)
+            isVertical := ((wR - wL) < (wB - wT))
+        order := WtmGeometry.BuildSlotCycleOrder(slotCount, isVertical)
         posInOrder := 1
         for idx, sIdx in order {
             if (sIdx == curSlotIdx) {
@@ -157,11 +161,11 @@ class WtmTileActions {
             if (direction == "Left")
                 targetSlotIdx := 1
             else if (direction == "Right")
-                targetSlotIdx := 2
+                targetSlotIdx := (splitCount == 4 || (splitCount == 6 && !isVertical)) ? 3 : 2
             else if (direction == "Up")
                 targetSlotIdx := 1
             else if (direction == "Down")
-                targetSlotIdx := (splitCount == 6) ? (isVertical ? 3 : 4) : (splitCount == 5) ? 5 : (splitCount == 4) ? 3 : 2
+                targetSlotIdx := (splitCount == 6 && isVertical) ? 3 : (splitCount == 5) ? 5 : 2
         } else {
             switch splitCount {
                 case 2:
@@ -191,8 +195,9 @@ class WtmTileActions {
                     }
 
                 case 4:
-                    row := (curSlotIdx > 2) ? 1 : 0
-                    col := Mod(curSlotIdx - 1, 2)
+                    ; 列优先顺序：1=左上, 2=左下, 3=右上, 4=右下
+                    col := (curSlotIdx - 1) // 2
+                    row := Mod(curSlotIdx - 1, 2)
                     if (direction == "Left")
                         col := Max(0, col - 1)
                     else if (direction == "Right")
@@ -201,7 +206,7 @@ class WtmTileActions {
                         row := Max(0, row - 1)
                     else if (direction == "Down")
                         row := Min(1, row + 1)
-                    targetSlotIdx := (row * 2) + col + 1
+                    targetSlotIdx := (col * 2) + row + 1
 
                 case 5:
                     if (direction == "Left")
@@ -211,8 +216,9 @@ class WtmTileActions {
 
                 case 6:
                     if (!isVertical) {
-                        row := (curSlotIdx > 3) ? 1 : 0
-                        col := Mod(curSlotIdx - 1, 3)
+                        ; 列优先顺序：1=左上, 2=左下, 3=中上, 4=中下, 5=右上, 6=右下
+                        col := (curSlotIdx - 1) // 2
+                        row := Mod(curSlotIdx - 1, 2)
                         if (direction == "Left")
                             col := Max(0, col - 1)
                         else if (direction == "Right")
@@ -221,8 +227,9 @@ class WtmTileActions {
                             row := Max(0, row - 1)
                         else if (direction == "Down")
                             row := Min(1, row + 1)
-                        targetSlotIdx := (row * 3) + col + 1
+                        targetSlotIdx := (col * 2) + row + 1
                     } else {
+                        ; 竖屏保持行优先：1=左上, 2=右上, 3=左中, 4=右中, 5=左下, 6=右下
                         row := (curSlotIdx - 1) // 2
                         col := Mod(curSlotIdx - 1, 2)
                         if (direction == "Left")
@@ -381,9 +388,9 @@ class WtmTileActions {
         }
 
         if (splitCount == 6) {
-            ; 6槽位中，居中槽位 (横屏为 2/5，竖屏为 3/4) 置于两侧槽位之上
-            midSlotA := isVertical ? 3 : 2
-            midSlotB := isVertical ? 4 : 5
+            ; 6槽位中，居中槽位 (横屏为 3=中上/4=中下，竖屏为 3=左中/4=右中) 置于两侧槽位之上
+            midSlotA := 3
+            midSlotB := 4
             if (winCount >= midSlotB)
                 DllCall("User32\BringWindowToTop", "Ptr", candidates[midSlotB])
             if (winCount >= midSlotA)
@@ -508,11 +515,7 @@ class WtmTileActions {
         if (slotTopWin.Count == 0)
             return
 
-        clockwiseOrder := (splitCount == 6) ? (isVertical ? [1, 2, 4, 6, 5, 3] : [1, 2, 3, 6, 5, 4])
-                        : (splitCount == 5) ? [1, 2, 3, 4, 5]
-                        : (splitCount == 4) ? [1, 2, 4, 3]
-                        : (splitCount == 3) ? [1, 2, 3]
-                        : [1, 2]
+        clockwiseOrder := WtmGeometry.BuildSlotCycleOrder(splitCount, isVertical)
         freeRing := []
         for sIdx in clockwiseOrder {
             if (!pinnedSlotMap.Has(sIdx) && sIdx <= slots.Length)

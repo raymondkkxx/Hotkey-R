@@ -41,9 +41,9 @@ global CFG_PadlockOffsetY       := -106
 global CFG_PadlockSize          := "h43 w-1"
 
 ; [聚合多功能全网搜索中心]
-global CFG_QuickAllOffsetX      := -100       ; 聚合搜索 (h44)：12点钟正上方核心带
-global CFG_QuickAllOffsetY      := -50
-global CFG_QuickAllSize         := "h44 w-1"
+global CFG_QuickAllOffsetX      := -109       ; 聚合搜索 (h44)：12点钟正上方核心带
+global CFG_QuickAllOffsetY      := -53
+global CFG_QuickAllSize         := "h49 w-1"
 
 ; [截屏与贴图组]
 global CFG_PixPinOffsetX        := 79       ; PixPin 截图：11点方向偏内圈
@@ -156,7 +156,7 @@ global CFG_YouGlishOffsetY      := 17
 global CFG_YouGlishSize         := "h34 w-1"
 
 ; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
-global CFG_EverythingOffsetX    := -70      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetX    := -66      ; Everything 悬浮窗 (h40)
 global CFG_EverythingOffsetY    := -55
 global CFG_EverythingSize       := "h55 w-1"
 global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
@@ -173,10 +173,10 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 
 ; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
-global CFG_PwaOffsetY           := 85
+global CFG_PwaOffsetY           := 83
 global CFG_PwaSize              := "h44 w-1"
 global CFG_WindowsListOffsetX   := -156     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
-global CFG_WindowsListOffsetY   := 79
+global CFG_WindowsListOffsetY   := 82
 global CFG_WindowsListSize      := "h43 w-1"
 global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -5

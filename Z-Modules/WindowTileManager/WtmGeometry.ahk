@@ -52,8 +52,8 @@ class WtmGeometry {
                 h2 := availH - h1
 
                 slots.Push({ x: left,            y: top,            w: w1, h: h1 })  ; 1: 左上
-                slots.Push({ x: left + w1 + gap, y: top,            w: w2, h: h1 })  ; 2: 右上
-                slots.Push({ x: left,            y: top + h1 + gap, w: w1, h: h2 })  ; 3: 左下
+                slots.Push({ x: left,            y: top + h1 + gap, w: w1, h: h2 })  ; 2: 左下
+                slots.Push({ x: left + w1 + gap, y: top,            w: w2, h: h1 })  ; 3: 右上
                 slots.Push({ x: left + w1 + gap, y: top + h1 + gap, w: w2, h: h2 })  ; 4: 右下
 
             case 5:
@@ -84,10 +84,10 @@ class WtmGeometry {
                     y2 := top + h1 + gap
 
                     slots.Push({ x: xLeft,  y: top, w: w1,   h: h1 })  ; 1: 左上 (1/4屏面积)
-                    slots.Push({ x: xMid,   y: top, w: wMid, h: h1 })  ; 2: 中上 (1/4屏面积, 居中叠加)
-                    slots.Push({ x: xRight, y: top, w: w2,   h: h1 })  ; 3: 右上 (1/4屏面积)
-                    slots.Push({ x: xLeft,  y: y2,  w: w1,   h: h2 })  ; 4: 左下 (1/4屏面积)
-                    slots.Push({ x: xMid,   y: y2,  w: wMid, h: h2 })  ; 5: 中下 (1/4屏面积, 居中叠加)
+                    slots.Push({ x: xLeft,  y: y2,  w: w1,   h: h2 })  ; 2: 左下 (1/4屏面积)
+                    slots.Push({ x: xMid,   y: top, w: wMid, h: h1 })  ; 3: 中上 (1/4屏面积, 居中叠加)
+                    slots.Push({ x: xMid,   y: y2,  w: wMid, h: h2 })  ; 4: 中下 (1/4屏面积, 居中叠加)
+                    slots.Push({ x: xRight, y: top, w: w2,   h: h1 })  ; 5: 右上 (1/4屏面积)
                     slots.Push({ x: xRight, y: y2,  w: w2,   h: h2 })  ; 6: 右下 (1/4屏面积)
                 } else {
                     availW := width - gap
@@ -104,12 +104,12 @@ class WtmGeometry {
                     yMid := top + ((height - hMid) // 2)
                     yBot := top + h1 + gap
 
-                    slots.Push({ x: left, y: yTop, w: w1, h: h1 })
-                    slots.Push({ x: x2,   y: yTop, w: w2, h: h1 })
-                    slots.Push({ x: left, y: yMid, w: w1, h: hMid })
-                    slots.Push({ x: x2,   y: yMid, w: w2, h: hMid })
-                    slots.Push({ x: left, y: yBot, w: w1, h: h2 })
-                    slots.Push({ x: x2,   y: yBot, w: w2, h: h2 })
+                    slots.Push({ x: left, y: yTop, w: w1, h: h1 })    ; 1: 左上
+                    slots.Push({ x: x2,   y: yTop, w: w2, h: h1 })    ; 2: 右上
+                    slots.Push({ x: left, y: yMid, w: w1, h: hMid })  ; 3: 左中
+                    slots.Push({ x: x2,   y: yMid, w: w2, h: hMid })  ; 4: 右中
+                    slots.Push({ x: left, y: yBot, w: w1, h: h2 })    ; 5: 左下
+                    slots.Push({ x: x2,   y: yBot, w: w2, h: h2 })    ; 6: 右下
                 }
         }
         return slots
@@ -141,11 +141,11 @@ class WtmGeometry {
         return []
     }
 
-    static BuildSlotCycleOrder(slotCount) {
+    static BuildSlotCycleOrder(slotCount, isVertical := false) {
         if (slotCount == 4)
-            return [1, 2, 4, 3]       ; 2x2 网格：左上 -> 右上 -> 右下 -> 左下 (顺时针)
+            return [1, 3, 4, 2]       ; 2x2 网格：左上(1) -> 右上(3) -> 右下(4) -> 左下(2) (顺时针)
         if (slotCount == 6)
-            return [1, 2, 3, 6, 5, 4] ; 2x3 网格：上排左中右 -> 下排右中左 (顺时针)
+            return isVertical ? [1, 2, 4, 6, 5, 3] : [1, 3, 5, 6, 4, 2] ; 竖屏: 左上->右上->右中->右下->左下->左中；横屏: 左上->中上->右上->右下->中下->左下 (顺时针)
 
         order := []
         Loop slotCount
@@ -387,6 +387,13 @@ class WtmGeometry {
                 maxCount := countMap[m]
                 bestMode := m
             }
+        }
+
+        ; 6槽位按「左上-左下-中上-中下-右上-右下」填充时，前 2 个窗口尚未占据中列；
+        ; 若当前屏幕已处于 6 槽位且仅存在 ≤2 个 1/4 尺寸窗口，保持 6 槽位避免被误降级为 4 槽位
+        if (bestMode == 4 && countMap[4] <= 2 && matchedTotal == countMap[4]
+         && WtmState.lastSplitModes.Has(targetMon) && WtmState.lastSplitModes[targetMon] == 6) {
+            return 6
         }
 
         return (maxCount > 0) ? bestMode : (WtmState.lastSplitModes.Has(targetMon) ? WtmState.lastSplitModes[targetMon] : WtmState.DEFAULT_SPLIT_MODE)

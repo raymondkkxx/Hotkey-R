@@ -50,7 +50,7 @@
       "name": "Google",
       "url": "https://www.google.com/search?q={q}",
       "app": false,
-      "enabled": false,
+      "enabled": true,
       "icon": "google.png",
       "is_gemini": false
     },
@@ -114,7 +114,7 @@
       "url": "https://www.xiaohongshu.com/search_result/?keyword={q}",
       "app": true,
       "icon": "search.png",
-      "enabled": true,
+      "enabled": false,
       "is_gemini": false
     },
     {

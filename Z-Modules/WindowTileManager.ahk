@@ -106,7 +106,7 @@ class WindowTileManager {
     ; --- 槽位几何与布局识别 ---
     static CalculateSlots(splitCount, left, top, width, height, isVertical) => WtmGeometry.CalculateSlots(splitCount, left, top, width, height, isVertical)
     static GetActiveMonitorSlots(mon)                                       => WtmGeometry.GetActiveMonitorSlots(mon)
-    static BuildSlotCycleOrder(slotCount)                                   => WtmGeometry.BuildSlotCycleOrder(slotCount)
+    static BuildSlotCycleOrder(slotCount, isVertical := false)              => WtmGeometry.BuildSlotCycleOrder(slotCount, isVertical)
     static GetWindowSlotIndex(hwnd, mon, overrideSplitCount := 0)           => WtmGeometry.GetWindowSlotIndex(hwnd, mon, overrideSplitCount)
     static GetSlotAtPoint(ptX, ptY, slots)                                  => WtmGeometry.GetSlotAtPoint(ptX, ptY, slots)
     static IsQuarterWindowInMiddle(wx, wy, ww, wh, wL, wT, workW, workH, isVertical)
