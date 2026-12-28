@@ -200,6 +200,7 @@ global URL_X                  := "https://x.com/explore"
 global URL_Threads            := "https://www.threads.com/?hl=en"
 global URL_WPS                := "https://www.kdocs.cn/?show=all"
 global URL_WpsSuji            := "https://suji.wps.cn/"
+global URL_WpsDrive           := "https://www.kdocs.cn/mine/605766337559"
 global URL_KnowledgeFXG       := "https://en.knowledgefxg.com/"
 global URL_ZLibrary           := "https://1lib.sk/"
 global URL_Anna               := "https://welib.gl/" ; 替代原 Anna's Archive

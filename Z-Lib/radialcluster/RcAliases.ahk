@@ -139,3 +139,5 @@ ShowBaiduNetdiskIcon(duration := -1) => RadialCluster.ShowItem("baidunetdisk", d
 HideBaiduNetdiskIcon(*)              => RadialCluster.HideItem("baidunetdisk")
 ShowKuboIcon(duration := -1)         => RadialCluster.ShowItem("kubo", duration)
 HideKuboIcon(*)                      => RadialCluster.HideItem("kubo")
+ShowWpsIcon(duration := -1)          => RadialCluster.ShowItem("wps", duration)
+HideWpsIcon(*)                       => RadialCluster.HideItem("wps")

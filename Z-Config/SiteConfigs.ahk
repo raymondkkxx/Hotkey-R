@@ -120,6 +120,7 @@ global ICON_VSCode        := ResolveIconPath("vscode.png")
 global ICON_PowerShell    := ResolveIconPath("powershell.png")
 global ICON_Pwa           := ResolveIconPath("pwa.png")
 global ICON_BaiduNetdisk  := ResolveIconPath("baidunetdisk.png")
+global ICON_Wps           := ResolveIconPath("wps.png")
 
 ; --- 编辑操作与窗口分屏控制图标 ---
 global ICON_Find          := ResolveIconPath("find.png")

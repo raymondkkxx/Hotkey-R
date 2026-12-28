@@ -1,6 +1,6 @@
 {
   "transparency": 15,
-  "lock_aspect": true,
+  "lock_aspect": false,
   "auto_save": true,
   "auto_reload_ahk": true,
   "show_polar_grid": true,

@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-28 21:34:15  
+> **生成时间**：2026-12-28 21:52:07  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **49 ~ 86** | **38** 个文件 | **9731** 行 | 源码大小 **341.19 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26556** 行 | 源码总大小：**1012.03 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **50 ~ 86** | **37** 个文件 | **9432** 行 | 源码大小 **333.74 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26812** 行 | 源码总大小：**1022.81 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 31 | 31 | 7349 | 323.95 |
-| 2/3 | `all-AHKs-part2.md` | 32 ~ 48 | 17 | 9476 | 346.9 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 49 ~ 86 | 38 | 9731 | 341.19 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7926 | 345.87 |
+| 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9454 | 343.2 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 50 ~ 86 | 37 | 9432 | 333.74 |
 
 ---
 
@@ -21,11 +21,10 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 49 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.12 | 554 |
 | 50 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
 | 51 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
 | 52 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
-| 53 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 4.11 | 100 |
+| 53 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 14.79 | 355 |
 | 54 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 4.13 | 137 |
 | 55 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 12.89 | 390 |
 | 56 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 11.17 | 329 |
@@ -63,574 +62,6 @@
 ---
 
 ## 💻 本卷代码正文详情 (Part 3/3)
-
-### 49. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
-
-* **文件名**：`WtmWinUtil.ahk`
-* **相对路径**：`Z-Modules\WindowTileManager\WtmWinUtil.ahk`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmWinUtil.ahk`
-* **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：554 行
-
-````autohotkey
-﻿#Requires AutoHotkey v2.0
-; ==============================================================================
-; 文件: Z-Modules\WindowTileManager\WtmWinUtil.ahk
-; 说明: Win32 窗口校验、单次新窗分类、显示器归属判定、DWM 边框补偿、状态切换兜底与无响应防护安全置顶
-; ==============================================================================
-
-class WtmWinUtil {
-    static myPID := 0
-
-    static SYSTEM_CLASSES := Map(
-        "Progman", true,
-        "WorkerW", true,
-        "Shell_TrayWnd", true,
-        "Shell_SecondaryTrayWnd", true,
-        "Windows.UI.Core.CoreWindow", true,
-        "XamlExplorerHostIslandWindow", true,
-        "TPd6k3yfK9GC8Xa2gUWQYDbrJDfVrQmjhWd", true,
-        "MultitaskingViewFrame", true,
-        "ForegroundStaging", true,
-        "Shell_InputSwitchTopLevelWindow", true,
-        "NotifyIconOverflowWindow", true,
-        "TaskListThumbnailWnd", true
-    )
-
-    static IGNORE_PROCS := Map(
-        "snipaste.exe", true,
-        "pixpin.exe", true,
-        "snippingtool.exe", true,
-        "snippingtoolapp.exe", true,
-        "powertoys.exe", true,
-        "inkscape.exe", true,
-        "stm32cubeide.exe", true,
-        "stm32cubemx.exe", true,
-        "stm32cubeprogrammer.exe", true,
-        "stm32cubeprg.exe", true,
-        "stlink-server.exe", true,
-        "uv4.exe", true,
-        "jlink.exe", true,
-        "jlinkguiserver.exe", true,
-        "jlinkarm.exe", true,
-        "lceda-pro.exe", true,
-        "lceda.exe", true,
-        "easyeda-pro.exe", true,
-        "easyeda.exe", true,
-        "kicad.exe", true,
-        "pcbnew.exe", true,
-        "eeschema.exe", true,
-        "altium.exe", true,
-        "x2.exe", true,
-        "pads.exe", true,
-        "allegro.exe", true,
-        "orcad.exe", true,
-        "proteus.exe", true,
-        "xournalpp.exe", true,
-        "xournalpp-wrapper.exe", true,
-        "wacom_tabletuser.exe", true,
-        "wacomcenter.exe", true,
-        "wacom_desktopcenter.exe", true,
-        "wintab.exe", true,
-        "wps.exe", true,
-        "et.exe", true,
-        "wpp.exe", true,
-        "promecefpluginhost.exe", true,
-        "baidunetdisk.exe", true,
-        "baidunetdiskhost.exe", true,
-        "baidunetdiskunite.exe", true,
-        "wetype_server.exe", true,
-        "wetype_update.exe", true
-    )
-
-    static GetMyPID() => (this.myPID ? this.myPID : (this.myPID := ProcessExist()))
-
-    static IsValidWindowForEvacuate(hwnd) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return false
-
-        myPID := this.GetMyPID()
-        try {
-            if (WinGetPID("ahk_id " . hwnd) == myPID)
-                return false
-        } catch {
-            return false
-        }
-
-        cls := ""
-        try cls := WinGetClass("ahk_id " . hwnd)
-        catch
-            return false
-        if (this.SYSTEM_CLASSES.Has(cls) || InStr(cls, "Popup"))
-            return false
-
-        title := ""
-        try title := WinGetTitle("ahk_id " . hwnd)
-        catch
-            return false
-        return (title != "")
-    }
-
-    static IsPermanentlyIgnoredWindow(hwnd) {
-        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
-            return true
-
-        myPID := this.GetMyPID()
-        try {
-            if (WinGetPID("ahk_id " . hwnd) == myPID)
-                return true
-        } catch {
-            return true
-        }
-
-        cls := ""
-        try cls := WinGetClass("ahk_id " . hwnd)
-        if (cls != "" && (this.SYSTEM_CLASSES.Has(cls) || cls == "#32770" || InStr(cls, "Popup")))
-            return true
-
-        procName := ""
-        try procName := StrLower(WinGetProcessName("ahk_id " . hwnd))
-        return (procName != "" && this.IGNORE_PROCS.Has(procName))
-    }
-
-    ; --- 单次分类判定新窗口状态: "dead" | "ignore" | "hidden" | "cloaked" | "pending" | "valid" ---
-    static ClassifyNewWindow(hwnd, myPID := 0) {
-        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
-            return "dead"
-
-        if (!myPID)
-            myPID := this.GetMyPID()
-
-        try {
-            if (WinGetPID("ahk_id " . hwnd) == myPID)
-                return "ignore"
-        } catch {
-            return "dead"
-        }
-
-        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
-            return "hidden"
-
-        cloaked := 0
-        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
-        if (cloaked != 0)
-            return "cloaked"
-
-        cls := ""
-        try cls := WinGetClass("ahk_id " . hwnd)
-        catch
-            return "dead"
-        if (cls != "" && (this.SYSTEM_CLASSES.Has(cls) || cls == "#32770" || InStr(cls, "Popup")))
-            return "ignore"
-
-        procName := ""
-        try procName := StrLower(WinGetProcessName("ahk_id " . hwnd))
-        catch
-            return "dead"
-        if (procName != "" && this.IGNORE_PROCS.Has(procName))
-            return "ignore"
-
-        exStyle := 0
-        try exStyle := WinGetExStyle("ahk_id " . hwnd)
-        catch
-            return "dead"
-        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-            return "pending"
-
-        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
-        if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
-            return "pending"
-
-        style := 0
-        try style := WinGetStyle("ahk_id " . hwnd)
-        catch
-            return "dead"
-        if !(style & 0x00010000) || !(style & 0x00040000)
-            return "pending"
-
-        title := ""
-        try title := WinGetTitle("ahk_id " . hwnd)
-        catch
-            return "dead"
-        if (title == "")
-            return "pending"
-
-        return "valid"
-    }
-
-    static IsValidNewWindow(hwnd) {
-        return (this.ClassifyNewWindow(hwnd) == "valid")
-    }
-
-    static GetCurrentMouseMonitor() {
-        oldCoord := A_CoordModeMouse
-        CoordMode("Mouse", "Screen")
-        MouseGetPos(&mX, &mY)
-        CoordMode("Mouse", oldCoord)
-
-        monCount := MonitorGetCount()
-        Loop monCount {
-            wL := 0, wT := 0, wR := 0, wB := 0
-            MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
-            if (mX >= wL && mX < wR && mY >= wT && mY < wB)
-                return A_Index
-        }
-
-        ; 回退：兼容鼠标停留在副屏任务栏边缘的场景
-        Loop monCount {
-            mL := 0, mT := 0, mR := 0, mB := 0
-            MonitorGet(A_Index, &mL, &mT, &mR, &mB)
-            if (mX >= mL && mX < mR && mY >= mT && mY < mB)
-                return A_Index
-        }
-        return MonitorGetPrimary()
-    }
-
-    static GetWindowMonitor(hwnd) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return this.GetCurrentMouseMonitor()
-
-        wx := 0, wy := 0, ww := 0, wh := 0
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return this.GetCurrentMouseMonitor()
-
-        if (minMax == -1) {
-            wp := Buffer(44, 0)
-            NumPut("UInt", 44, wp, 0)
-            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
-                rcL := NumGet(wp, 28, "Int")
-                rcT := NumGet(wp, 32, "Int")
-                rcR := NumGet(wp, 36, "Int")
-                rcB := NumGet(wp, 40, "Int")
-                wx := rcL, wy := rcT, ww := rcR - rcL, wh := rcB - rcT
-            }
-        } else {
-            try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-        }
-
-        if (ww > 0 && wh > 0 && wx > -10000 && wy > -10000) {
-            midX := wx + (ww // 2)
-            midY := wy + (wh // 2)
-            monCount := MonitorGetCount()
-
-            Loop monCount {
-                wL := 0, wT := 0, wR := 0, wB := 0
-                MonitorGetWorkArea(A_Index, &wL, &wT, &wR, &wB)
-                if (midX >= wL && midX < wR && midY >= wT && midY < wB)
-                    return A_Index
-            }
-
-            ; 回退：兼容中心点落在任务栏区域的窗口
-            Loop monCount {
-                mL := 0, mT := 0, mR := 0, mB := 0
-                MonitorGet(A_Index, &mL, &mT, &mR, &mB)
-                if (midX >= mL && midX < mR && midY >= mT && midY < mB)
-                    return A_Index
-            }
-        }
-        return this.GetCurrentMouseMonitor()
-    }
-
-    static GetCandidateWindows(targetMon) {
-        mL := 0, mT := 0, mR := 0, mB := 0
-        MonitorGet(targetMon, &mL, &mT, &mR, &mB)
-        candidates := []
-        myPID := this.GetMyPID()
-
-        for hwnd in WinGetList() {
-            if !WinExist("ahk_id " . hwnd)
-                continue
-
-            try {
-                if (WinGetPID(hwnd) == myPID)
-                    continue
-            } catch {
-                continue
-            }
-
-            cls := ""
-            try cls := WinGetClass(hwnd)
-            catch
-                continue
-            if (this.SYSTEM_CLASSES.Has(cls) || InStr(cls, "Popup"))
-                continue
-
-            title := ""
-            try title := WinGetTitle(hwnd)
-            catch
-                continue
-            if (title == "")
-                continue
-
-            exStyle := 0
-            try exStyle := WinGetExStyle(hwnd)
-            catch
-                continue
-            if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
-                continue
-
-            owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
-            if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
-                continue
-
-            if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
-                continue
-
-            cloaked := 0
-            DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
-            if (cloaked != 0)
-                continue
-
-            if !this.IsWindowBelongToMonitor(hwnd, mL, mT, mR, mB)
-                continue
-
-            candidates.Push(hwnd)
-        }
-        return candidates
-    }
-
-    static IsWindowBelongToMonitor(hwnd, mL, mT, mR, mB) {
-        minMax := 0
-        try minMax := WinGetMinMax(hwnd)
-        catch
-            return false
-
-        if (minMax == -1) {
-            wp := Buffer(44, 0)
-            NumPut("UInt", 44, wp, 0)
-            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
-                rcL := NumGet(wp, 28, "Int")
-                rcT := NumGet(wp, 32, "Int")
-                rcR := NumGet(wp, 36, "Int")
-                rcB := NumGet(wp, 40, "Int")
-
-                if ((rcR - rcL) < 60 || (rcB - rcT) < 60)
-                    return false
-
-                midX := (rcL + rcR) // 2
-                midY := (rcT + rcB) // 2
-                return (midX >= mL && midX < mR && midY >= mT && midY < mB)
-            }
-            return false
-        }
-
-        try {
-            wx := 0, wy := 0, ww := 0, wh := 0
-            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-            if (ww < 60 || wh < 60 || wx <= -10000 || wy <= -10000)
-                return false
-
-            midX := wx + (ww // 2)
-            midY := wy + (wh // 2)
-            return (midX >= mL && midX < mR && midY >= mT && midY < mB)
-        }
-        return false
-    }
-
-    static GetWindowNormalRect(hwnd, &ww, &wh, &isMaximized, &wx := 0, &wy := 0) {
-        wx := 0, wy := 0, ww := 0, wh := 0, isMaximized := false
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return false
-
-        if (minMax == 1) {
-            isMaximized := true
-            return true
-        }
-
-        if (minMax == -1) {
-            wp := Buffer(44, 0)
-            NumPut("UInt", 44, wp, 0)
-            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
-                flags := NumGet(wp, 4, "UInt")
-                if (flags & 0x0002) {
-                    isMaximized := true
-                    return true
-                }
-                rcL := NumGet(wp, 28, "Int")
-                rcT := NumGet(wp, 32, "Int")
-                rcR := NumGet(wp, 36, "Int")
-                rcB := NumGet(wp, 40, "Int")
-                wx := rcL, wy := rcT
-                ww := rcR - rcL
-                wh := rcB - rcT
-                if (ww > 60 && wh > 60)
-                    return true
-            }
-            return false
-        }
-
-        try {
-            WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-            return (ww > 60 && wh > 60)
-        }
-        return false
-    }
-
-    ; --- 判断窗口是否处于最大化或占满屏幕 (如 F11 全屏) 状态 ---
-    static IsWindowCoveringScreen(hwnd, workW, workH) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return false
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return false
-
-        if (minMax == 1)
-            return true
-        if (minMax == -1)
-            return false
-
-        ww := 0, wh := 0
-        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
-        return (ww >= workW * 0.85 && wh >= workH * 0.85)
-    }
-
-    static GetDwmFrameCompensation(hwnd) {
-        comp := { left: 0, top: 0, right: 0, bottom: 0 }
-        rectBuf := Buffer(16, 0)
-        if (DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 9, "Ptr", rectBuf, "UInt", 16) == 0) {
-            fL := NumGet(rectBuf, 0, "Int")
-            fT := NumGet(rectBuf, 4, "Int")
-            fR := NumGet(rectBuf, 8, "Int")
-            fB := NumGet(rectBuf, 12, "Int")
-
-            try {
-                wx := 0, wy := 0, ww := 0, wh := 0
-                WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
-                ; 兼容主屏左侧/上方的负坐标副屏 (仅过滤最小化幽灵坐标 -32000)
-                if (wx > -10000 && wy > -10000 && ww > 50 && wh > 50) {
-                    comp.left   := Max(0, Min(25, fL - wx))
-                    comp.top    := Max(0, Min(25, fT - wy))
-                    comp.right  := Max(0, Min(25, (wx + ww) - fR))
-                    comp.bottom := Max(0, Min(25, (wy + wh) - fB))
-                }
-            }
-        }
-        return comp
-    }
-
-    static ApplySlotToWindow(hwnd, targetSlot) {
-        if (!hwnd || !DllCall("User32\IsWindow", "Ptr", hwnd))
-            return false
-
-        comp := this.GetDwmFrameCompensation(hwnd)
-        finalX := targetSlot.x - comp.left
-        finalY := targetSlot.y - comp.top
-        finalW := targetSlot.w + comp.left + comp.right
-        finalH := targetSlot.h + comp.top + comp.bottom
-
-        try {
-            WinMove(finalX, finalY, finalW, finalH, "ahk_id " . hwnd)
-            return true
-        } catch {
-            return false
-        }
-    }
-
-    ; --- 确保窗口恢复为普通非最小化/非最大化状态 (两轮重试兼容 -1 -> 1 -> 0) ---
-    static EnsureNormal(hwnd, waitMs := 25) {
-        if (!hwnd || !WinExist("ahk_id " . hwnd))
-            return false
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return false
-        if (minMax == 0)
-            return true
-
-        Loop 2 {
-            try WinRestore("ahk_id " . hwnd)
-            if (waitMs > 0)
-                Sleep(waitMs)
-            if (!WinExist("ahk_id " . hwnd))
-                return false
-            try minMax := WinGetMinMax("ahk_id " . hwnd)
-            catch
-                return false
-            if (minMax == 0)
-                return true
-
-            DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 9) ; SW_RESTORE 兜底
-            Sleep(20)
-            try minMax := WinGetMinMax("ahk_id " . hwnd)
-            catch
-                return false
-            if (minMax == 0)
-                return true
-        }
-        return false
-    }
-
-    ; --- 确保窗口最大化 (附带 SW_MAXIMIZE 兜底) ---
-    static EnsureMaximized(hwnd, waitMs := 25) {
-        if (!hwnd || !WinExist("ahk_id " . hwnd))
-            return false
-        try {
-            if (WinGetMinMax("ahk_id " . hwnd) != 1) {
-                WinMaximize("ahk_id " . hwnd)
-                if (waitMs > 0)
-                    Sleep(waitMs)
-                if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) != 1)
-                    DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 3) ; SW_MAXIMIZE 兜底
-            }
-            return (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) == 1)
-        } catch {
-            return false
-        }
-    }
-
-    ; --- 安全前置激活窗口，仅恢复最小化窗口，不误伤最大化状态，并规避无响应窗口跨线程连坐 ---
-    static BringToTop(hwnd) {
-        if !hwnd || !WinExist("ahk_id " . hwnd)
-            return
-
-        if SysUtils.IsWindowHung(hwnd) {
-            ; 目标窗口无响应时禁止 AttachThreadInput，改用异步置顶防止拖死 AHK 主线程
-            DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x4043)
-            return
-        }
-
-        minMax := 0
-        try minMax := WinGetMinMax("ahk_id " . hwnd)
-        catch
-            return
-
-        if (minMax == -1) {
-            try WinRestore("ahk_id " . hwnd)
-            Sleep(30)
-        }
-
-        curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
-        fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
-        fgHung := (fgHwnd && fgHwnd != hwnd) ? SysUtils.IsWindowHung(fgHwnd) : false
-        fgThread := (fgHwnd && !fgHung) ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
-
-        attached := false
-        if (fgThread != 0 && fgThread != curThread) {
-            attached := DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1) ? true : false
-        }
-
-        try {
-            DllCall("User32\BringWindowToTop", "Ptr", hwnd)
-            DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
-            try WinActivate("ahk_id " . hwnd)
-        } finally {
-            if (attached)
-                DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
-        }
-    }
-}
-
-````
-
----
 
 ### 50. `Z-Modules\browser\CalcPlot3DSearch.ahk`
 
@@ -1231,33 +662,51 @@ TriggerPcbSearchAll(*) => PcbSearch.Execute()  ; 兼容 RadialCluster.ahk 旧右
 * **相对路径**：`Z-Modules\browser\SemiconductorSearch.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\browser\SemiconductorSearch.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：100 行
+* **代码行数**：355 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\browser\SemiconductorSearch.ahk
-; 说明: 硬件工程师专属元器件与芯片资料多站点普通窗口聚合搜索 (半岛小芯 + 立创商城)
+; 说明: 硬件工程师专属元器件与芯片资料多站点普通窗口聚合搜索
+;       顺序: 立创商城 (第 1 优先展示) -> 半导小芯 (第 2) -> 金山文档 (第 3 固定页面)
 ; ==============================================================================
 
 class SemiconductorSearch {
+    static focusTimerFn       := ""
+    static focusDeadline      := 0
+    static focusExeName       := ""
+    static focusExisting      := Map()
+    static focusTargetHwnd    := 0
+    static focusVerifyCount   := 0
+    static focusNextCheck     := 0
+    static focusExpectedTabs  := 3
+
     ; --- 返回需要在一个普通浏览器窗口中同时打开的硬件资料站点列表 ---
-    ; {q} 会被替换为 URL 编码后的剪贴板关键词；剪贴板为空时自动打开 homeUrl
+    ; {q} 会被替换为 URL 编码后的剪贴板关键词；不含 {q} 的网址 (如金山文档) 直接打开固定页面
     static GetSites() {
-        global URL_Semiee, URL_Szlcsc
-        semieeHome := (IsSet(URL_Semiee) && URL_Semiee != "") ? URL_Semiee : "https://www.semiee.com/"
+        global URL_Semiee, URL_Szlcsc, URL_SemiconductorKdocs
         szlcscHome := (IsSet(URL_Szlcsc) && URL_Szlcsc != "") ? URL_Szlcsc : "https://www.szlcsc.com/"
+        semieeHome := (IsSet(URL_Semiee) && URL_Semiee != "") ? URL_Semiee : "https://www.semiee.com/"
+        kdocsUrl   := (IsSet(URL_SemiconductorKdocs) && URL_SemiconductorKdocs != "")
+            ? URL_SemiconductorKdocs
+            : "https://www.kdocs.cn/l/chiA9neXsr1C"
 
         return [
-            {
-                name: "半岛小芯",
-                searchUrl: "https://www.semiee.com/search?searchModel={q}",
-                homeUrl: semieeHome
-            },
             {
                 name: "立创商城",
                 searchUrl: "https://so.szlcsc.com/global.html?k={q}",
                 homeUrl: szlcscHome
+            },
+            {
+                name: "半导小芯",
+                searchUrl: "https://www.semiee.com/search?searchModel={q}",
+                homeUrl: semieeHome
+            },
+            {
+                name: "金山文档",
+                searchUrl: kdocsUrl,
+                homeUrl: kdocsUrl
             }
         ]
     }
@@ -1295,6 +744,236 @@ class SemiconductorSearch {
         return ""
     }
 
+    ; --- 采集目标浏览器的顶层窗口句柄集合 (用于差集锁定新窗口) ---
+    static GetBrowserTopWindows(exeName, isBaseline := false) {
+        winMap := Map()
+        if (exeName == "")
+            return winMap
+
+        targetCls := InStr(StrLower(exeName), "firefox") ? "MozillaWindowClass" : "Chrome_WidgetWin_1"
+        try {
+            for hwnd in WinGetList("ahk_exe " . exeName) {
+                if !WinExist("ahk_id " . hwnd)
+                    continue
+                cls := ""
+                try cls := WinGetClass("ahk_id " . hwnd)
+                if (cls != targetCls)
+                    continue
+
+                if (!isBaseline) {
+                    if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+                        continue
+                    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+                    if (owner != 0)
+                        continue
+                    w := 0, h := 0
+                    try WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+                    if (w < 200 || h < 150)
+                        continue
+                }
+                winMap[hwnd] := true
+            }
+        }
+        return winMap
+    }
+
+    ; --- 停止标签页焦点校验定时器并重置状态 ---
+    static StopFocusTimer() {
+        if (this.focusTimerFn != "")
+            try SetTimer(this.focusTimerFn, 0)
+        this.focusDeadline     := 0
+        this.focusExeName      := ""
+        this.focusExisting     := Map()
+        this.focusTargetHwnd   := 0
+        this.focusVerifyCount  := 0
+        this.focusNextCheck    := 0
+        this.focusExpectedTabs := 3
+    }
+
+    ; --- 启动非阻塞轮询，确保新建 Chromium 窗口优先展示第 1 个标签页 (立创商城) ---
+    static StartFocusFirstTab(exeName, existingHwnds, expectedTabCount := 3) {
+        if (exeName == "" || InStr(StrLower(exeName), "firefox"))
+            return
+        this.StopFocusTimer()
+        this.focusExeName      := exeName
+        this.focusExisting     := existingHwnds
+        this.focusDeadline     := A_TickCount + 6000
+        this.focusTargetHwnd   := 0
+        this.focusVerifyCount  := 0
+        this.focusNextCheck    := 0
+        this.focusExpectedTabs := Max(2, expectedTabCount)
+        if (this.focusTimerFn == "")
+            this.focusTimerFn := () => SemiconductorSearch.PollAndFocusFirstTab()
+        SetTimer(this.focusTimerFn, 100)
+    }
+
+    static PollAndFocusFirstTab() {
+        if (this.focusDeadline == 0 || A_TickCount >= this.focusDeadline) {
+            this.StopFocusTimer()
+            return
+        }
+
+        if (!this.focusTargetHwnd) {
+            curWins := this.GetBrowserTopWindows(this.focusExeName, false)
+            for hwnd, _ in curWins {
+                if !this.focusExisting.Has(hwnd) {
+                    this.focusTargetHwnd := hwnd
+                    break
+                }
+            }
+            if (!this.focusTargetHwnd)
+                return
+        }
+
+        if !WinExist("ahk_id " . this.focusTargetHwnd) {
+            this.StopFocusTimer()
+            return
+        }
+
+        if (this.focusNextCheck > 0 && A_TickCount < this.focusNextCheck)
+            return
+
+        tabCount := 0
+        if this.SelectFirstTabViaUia(this.focusTargetHwnd, &tabCount) {
+            if (tabCount >= this.focusExpectedTabs || A_TickCount >= this.focusDeadline - 2000) {
+                this.focusVerifyCount++
+                if (this.focusVerifyCount >= 2) {
+                    this.StopFocusTimer()
+                    return
+                }
+            }
+            ; 约 350ms 后复检一次，防止后续标签页创建完毕时短暂抢占焦点
+            this.focusNextCheck := A_TickCount + 350
+        }
+    }
+
+    ; --- 通过 Windows UIA 静默选中立创商城标签页 (不发送 Ctrl+1，避免触发 PixPin 截图热键) ---
+    static SelectFirstTabViaUia(hwnd, &tabCount) {
+        tabCount := 0
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+        if (!IsSet(PwaUiaHelper))
+            return false
+
+        try {
+            uia := PwaUiaHelper.CreateUia()
+            if (!uia)
+                return false
+
+            pRoot := 0
+            ComCall(6, uia, "Ptr", hwnd, "Ptr*", &pRoot) ; ElementFromHandle
+            if (!pRoot)
+                return false
+
+            try {
+                pTabStrip := PwaUiaHelper.FindUiaElementByClassName(uia, pRoot, "TabStrip")
+                if (!pTabStrip)
+                    return false
+
+                try {
+                    ; UIA_ControlTypePropertyId (30003) == UIA_TabItemControlTypeId (50019)
+                    pCondTab := PwaUiaHelper.CreateIntCondition(uia, 30003, 50019)
+                    if (!pCondTab)
+                        return false
+
+                    try {
+                        pArr := 0
+                        ; TreeScope_Descendants = 4
+                        ComCall(6, pTabStrip, "Int", 4, "Ptr", pCondTab, "Ptr*", &pArr)
+                        if (!pArr)
+                            return false
+
+                        try {
+                            len := 0
+                            ComCall(3, pArr, "Int*", &len)
+                            tabCount := len
+                            if (len < 2)
+                                return false
+
+                            pMatchedTab  := 0
+                            pLeftmostTab := 0
+                            minLeft      := 0x7FFFFFFF
+                            minTop       := 0x7FFFFFFF
+
+                            try {
+                                Loop len {
+                                    pTab := 0
+                                    ComCall(4, pArr, "Int", A_Index - 1, "Ptr*", &pTab)
+                                    if (!pTab)
+                                        continue
+
+                                    keepTab := false
+                                    try {
+                                        tabName := PwaUiaHelper.ReadUiaStringProp(pTab, 30005) ; UIA_NamePropertyId
+                                        if (!pMatchedTab && tabName != "" && RegExMatch(tabName, "i)(立创|szlcsc|lcsc)")) {
+                                            pMatchedTab := pTab
+                                            keepTab := true
+                                        }
+
+                                        rectBuf := Buffer(16, 0)
+                                        if (ComCall(43, pTab, "Ptr", rectBuf) == 0) {
+                                            rL := NumGet(rectBuf, 0, "Int")
+                                            rT := NumGet(rectBuf, 4, "Int")
+                                            rR := NumGet(rectBuf, 8, "Int")
+                                            ; 兼容横排标签栏 (比较 left) 与竖排标签栏 (同 left 时比较 top)
+                                            if (rR > rL && (rL < minLeft || (rL == minLeft && rT < minTop))) {
+                                                minLeft := rL
+                                                minTop  := rT
+                                                if (pLeftmostTab && pLeftmostTab != pMatchedTab)
+                                                    ObjRelease(pLeftmostTab)
+                                                pLeftmostTab := pTab
+                                                keepTab := true
+                                            }
+                                        }
+                                    } finally {
+                                        if (!keepTab)
+                                            ObjRelease(pTab)
+                                    }
+                                }
+
+                                ; 优先选中标题/地址匹配立创商城的标签页，否则兜底选中第 1 个标签页
+                                pTargetTab := pMatchedTab ? pMatchedTab : pLeftmostTab
+                                if (!pTargetTab)
+                                    return false
+
+                                ; UIA_SelectionItemPatternId = 10010
+                                pSelItem := 0
+                                try ComCall(16, pTargetTab, "Int", 10010, "Ptr*", &pSelItem)
+                                if (!pSelItem)
+                                    return false
+
+                                try {
+                                    isSelected := 0
+                                    try ComCall(6, pSelItem, "Int*", &isSelected) ; get_CurrentIsSelected
+                                    if (!isSelected)
+                                        ComCall(3, pSelItem) ; Select()
+                                    return true
+                                } finally {
+                                    ObjRelease(pSelItem)
+                                }
+                            } finally {
+                                if (pMatchedTab && pMatchedTab != pLeftmostTab)
+                                    ObjRelease(pMatchedTab)
+                                if (pLeftmostTab)
+                                    ObjRelease(pLeftmostTab)
+                            }
+                        } finally {
+                            ObjRelease(pArr)
+                        }
+                    } finally {
+                        ObjRelease(pCondTab)
+                    }
+                } finally {
+                    ObjRelease(pTabStrip)
+                }
+            } finally {
+                ObjRelease(pRoot)
+            }
+        } catch {
+            return false
+        }
+    }
+
     ; --- 在单个普通浏览器窗口中打开全部配置网页并执行搜索 ---
     static SearchFromClipboard(*) {
         RadialCluster.HideAll()
@@ -1308,25 +987,32 @@ class SemiconductorSearch {
         query := this.GetSearchQuery()
         encodedQuery := (query != "") ? SysUtils.UriEncode(query) : ""
 
+        sites := this.GetSites()
         urlArgs := ""
-        for site in this.GetSites() {
+        for site in sites {
             targetUrl := (encodedQuery != "")
                 ? StrReplace(site.searchUrl, "{q}", encodedQuery)
                 : site.homeUrl
             urlArgs .= ' "' . targetUrl . '"'
         }
 
-        newWinFlag := InStr(browserExe, "firefox.exe") ? "-new-window" : "--new-window"
+        SplitPath(browserExe, &exeName)
+        isFirefox := InStr(StrLower(exeName), "firefox")
+        existingHwnds := isFirefox ? Map() : this.GetBrowserTopWindows(exeName, true)
+        newWinFlag := isFirefox ? "-new-window" : "--new-window"
 
         try {
             Run('"' . browserExe . '" ' . newWinFlag . urlArgs)
+            if (!isFirefox)
+                this.StartFocusFirstTab(exeName, existingHwnds, sites.Length)
             if (query != "") {
                 preview := (StrLen(query) > 28) ? (SubStr(query, 1, 28) . "...") : query
-                SysUtils.ShowTip("🔌 硬件资料检索：" . preview, 1600)
+                SysUtils.ShowTip("🔌 硬件资料检索（立创优先）：" . preview, 1600)
             } else {
-                SysUtils.ShowTip("🔌 已打开半岛小芯 & 立创商城首页", 1600)
+                SysUtils.ShowTip("🔌 已打开立创商城、半导小芯 & 金山文档", 1600)
             }
         } catch as err {
+            this.StopFocusTimer()
             SysUtils.ShowTip("❌ 打开硬件检索窗口失败：" . err.Message, -2200)
         }
     }
