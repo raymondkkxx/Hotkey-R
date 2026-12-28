@@ -1,18 +1,20 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\PinnedClusterManager.ahk
-; 说明: 固定置顶悬浮图标窗口管理桥接引擎 (端口 127.0.0.1:15060，消息主通道 + 零扫盘兜底)
+; 说明: 固定置顶悬浮图标窗口管理桥接引擎 (端口 127.0.0.1:15060，消息主通道 + 非阻塞预热 + 30s 冷却)
 ; ==============================================================================
 
 class PinnedClusterManager {
-    static isBusy           := false
-    static pollTimerFn      := ""
-    static processTimerFn   := ""
-    static hWatchDir        := 0
-    static msgRegistered    := false
-    static exitRegistered   := false
-    static pollStartTick    := 0
-    static lastVisCheckTick := 0
+    static isBusy               := false
+    static pollTimerFn          := ""
+    static processTimerFn       := ""
+    static hWatchDir            := 0
+    static msgRegistered        := false
+    static exitRegistered       := false
+    static pollStartTick        := 0
+    static lastVisCheckTick     := 0
+    static lastServerLaunchTick := 0
+    static serverLaunchCooldown := 30000
 
     static GetActionFile() => A_ScriptDir "\Z-Modules\pinned_action.json"
 
@@ -149,7 +151,7 @@ class PinnedClusterManager {
             return
         }
 
-        if this.EnsureServerRunning() {
+        if this.EnsureServerRunning(true) {
             res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show", payload, false, 600)
             if (res2 != "" && InStr(res2, "OK")) {
                 this.StartFallbackPoll()
@@ -313,8 +315,8 @@ class PinnedClusterManager {
         }
     }
 
-    ; --- 确保本地 Python 固定悬浮窗微服务常驻运行 (127.0.0.1:15060) ---
-    static EnsureServerRunning() {
+    ; --- 确保本地 Python 固定悬浮窗微服务常驻运行 (127.0.0.1:15060，30s 冷却 + 非阻塞可选) ---
+    static EnsureServerRunning(waitReady := true) {
         global PORT_PinnedCluster, APP_PinnedClusterServerPy
         port := IsSet(PORT_PinnedCluster) ? PORT_PinnedCluster : "15060"
 
@@ -323,19 +325,28 @@ class PinnedClusterManager {
             http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
             http.SetTimeouts(80, 80, 80, 120)
             http.Send()
-            if (http.Status == 200)
+            if (http.Status == 200) {
+                this.lastServerLaunchTick := 0
                 return true
+            }
         }
+
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
+            return false
 
         serverScript := IsSet(APP_PinnedClusterServerPy) ? APP_PinnedClusterServerPy : (A_ScriptDir "\Z-Modules\pinned_cluster_server.py")
         if !FileExist(serverScript)
             return false
 
+        this.lastServerLaunchTick := A_TickCount
         SplitPath(serverScript,, &workDir)
         pywExe := SysUtils.ResolveValidPythonw(workDir)
 
         try {
             Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            if (!waitReady)
+                return false
+
             Loop 18 {
                 Sleep(100)
                 try {
@@ -343,10 +354,14 @@ class PinnedClusterManager {
                     http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
                     http.SetTimeouts(80, 80, 80, 120)
                     http.Send()
-                    if (http.Status == 200)
+                    if (http.Status == 200) {
+                        this.lastServerLaunchTick := 0
                         return true
+                    }
                 }
             }
+        } catch {
+            return false
         }
         return false
     }

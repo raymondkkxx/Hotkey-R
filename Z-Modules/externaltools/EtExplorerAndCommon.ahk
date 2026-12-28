@@ -1,30 +1,12 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\externaltools\EtExplorerAndCommon.ahk
 ; 说明: Python 解释器探测与资源管理器目录智能感测引擎 (单窗口 / 多窗口MRU / 桌面回退)
 ; ==============================================================================
 
-; --- 内部辅助：统一探测可用的 python.exe (优先虚拟环境 -> 用户安装目录 -> 全局 PATH) ---
-ResolvePythonExe(workDir) {
-    candidates := [
-        workDir "\venv\Scripts\python.exe",
-        A_ScriptDir "\venv\Scripts\python.exe",
-        A_ScriptDir "\.venv\Scripts\python.exe"
-    ]
-    for p in candidates {
-        if FileExist(p)
-            return p
-    }
-
-    Loop Files, EnvGet("LOCALAPPDATA") "\Programs\Python\Python*\python.exe", "D" {
-        if FileExist(A_LoopFileFullPath)
-            return A_LoopFileFullPath
-    }
-    Loop Files, A_ProgramFiles "\Python*\python.exe", "D" {
-        if FileExist(A_LoopFileFullPath)
-            return A_LoopFileFullPath
-    }
-    return "python.exe"
+; --- 内部辅助：统一委托 SysUtils.ResolveValidPython (避开 Inkscape 等精简 Python 与旧 "D" 枚举缺陷) ---
+ResolvePythonExe(workDir := "") {
+    return SysUtils.ResolveValidPython(workDir)
 }
 
 ; ==============================================================================

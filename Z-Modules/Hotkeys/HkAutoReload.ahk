@@ -1,4 +1,4 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\Hotkeys\HkAutoReload.ahk
 ; 说明: 代码编辑器 Ctrl+S 保存语法自检与 AHK / Python 双热重载引擎
@@ -254,26 +254,8 @@ ResolvePythonScriptPath(pyName, fullTitle) {
     return ""
 }
 
-ResolvePythonInterpreter(workDir) {
-    candidates := [
-        workDir "\venv\Scripts\python.exe",
-        A_ScriptDir "\venv\Scripts\python.exe",
-        A_ScriptDir "\.venv\Scripts\python.exe"
-    ]
-    for p in candidates {
-        if FileExist(p)
-            return p
-    }
-
-    Loop Files, EnvGet("LOCALAPPDATA") "\Programs\Python\Python*\python.exe", "D" {
-        if FileExist(A_LoopFileFullPath)
-            return A_LoopFileFullPath
-    }
-    Loop Files, A_ProgramFiles "\Python*\python.exe", "D" {
-        if FileExist(A_LoopFileFullPath)
-            return A_LoopFileFullPath
-    }
-    return "python.exe"
+ResolvePythonInterpreter(workDir := "") {
+    return SysUtils.ResolveValidPython(workDir)
 }
 
 RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound := true) {

@@ -1,7 +1,7 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Lib\SysUtils.ahk
-; 说明: 系统级辅助工具集合 (DPI感测、安全锚点、防死锁剪贴板、置顶、输入法切换、非阻塞通知服务)
+; 说明: 系统级辅助工具集合 (DPI感测、安全锚点、防死锁剪贴板、无响应防护置顶、输入法切换、非阻塞通知服务与可靠 Python 寻址)
 ; ==============================================================================
 
 class SysUtils {
@@ -12,6 +12,12 @@ class SysUtils {
     static hideFallbackTimerFn  := ""
     static hideToolTipTimerFn   := ""
     static ensureServerTimerFn  := ""
+    static cachedSystemPyw      := ""
+    static cachedSystemPy       := ""
+    static lastPywProbeTick     := 0
+    static lastPyProbeTick      := 0
+    static serverLaunchCooldown := 30000
+    static toastFailCooldown    := 15000
 
     ; --- 设定下一次 ShowTip 的单次覆写参数 (用于短时状态提示与跟随鼠标展示) ---
     static SetNextTipOverride(durationMs, followMouse := true, validWindowMs := 1500) {
@@ -112,7 +118,7 @@ class SysUtils {
         static safeChars := "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_.~"
         buf := Buffer(StrPut(str, "UTF-8"))
         StrPut(str, buf, "UTF-8")
-        
+
         out := ""
         Loop buf.Size - 1 {
             byte := NumGet(buf, A_Index - 1, "UChar")
@@ -125,36 +131,61 @@ class SysUtils {
         return out
     }
 
-    ; --- 智能窗口前置与激活 (带双端跨线程输入绑定与 Z 序强制置顶) ---
+    ; --- 快速检测目标窗口是否无响应 (避免 AttachThreadInput 跨线程连坐卡死主线程) ---
+    static IsWindowHung(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return true
+        if DllCall("User32\IsHungAppWindow", "Ptr", hwnd, "Int")
+            return true
+        res := 0
+        ; WM_NULL (0x0000), SMTO_ABORTIFHUNG (0x0002), timeout = 50ms
+        return !DllCall("User32\SendMessageTimeoutW", "Ptr", hwnd, "UInt", 0, "UPtr", 0, "Ptr", 0, "UInt", 0x0002, "UInt", 50, "UPtr*", &res)
+    }
+
+    ; --- 智能窗口前置与激活 (带无响应防护、双端跨线程输入绑定与 Z 序强制置顶) ---
     static BringToTop(hwnd) {
         if !hwnd || !WinExist("ahk_id " . hwnd)
             return
 
-        if (WinGetMinMax("ahk_id " . hwnd) == -1)
-            try WinRestore("ahk_id " . hwnd)
+        if this.IsWindowHung(hwnd) {
+            ; 目标窗口无响应时禁止 WinRestore/AttachThreadInput，改用异步置顶防止拖死 AHK 主线程
+            ; SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_SHOWWINDOW (0x0040) | SWP_ASYNCWINDOWPOS (0x4000) = 0x4043
+            DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x4043)
+            return
+        }
+
+        try {
+            if (WinGetMinMax("ahk_id " . hwnd) == -1)
+                WinRestore("ahk_id " . hwnd)
+        }
 
         curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
         fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
-        fgThread := fgHwnd ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
+        fgHung := (fgHwnd && fgHwnd != hwnd) ? this.IsWindowHung(fgHwnd) : false
+        fgThread := (fgHwnd && !fgHung) ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
         targetThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt")
 
-        if (fgThread && fgThread != curThread)
-            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1)
-        if (targetThread && targetThread != curThread && targetThread != fgThread)
-            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 1)
+        attachedFg := false
+        attachedTgt := false
+        try {
+            if (fgThread && fgThread != curThread)
+                attachedFg := DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1) ? true : false
+            if (targetThread && targetThread != curThread && targetThread != fgThread)
+                attachedTgt := DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 1) ? true : false
 
-        ; HWND_TOP (0) + SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_SHOWWINDOW (0x0040) = 0x0043
-        DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0043)
-        DllCall("User32\BringWindowToTop", "Ptr", hwnd)
-        DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
-        if (DllCall("User32\GetForegroundWindow", "Ptr") != hwnd) {
-            try WinActivate("ahk_id " . hwnd)
+            ; HWND_TOP (0) + SWP_NOSIZE (0x0001) | SWP_NOMOVE (0x0002) | SWP_SHOWWINDOW (0x0040) = 0x0043
+            DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x0043)
+            DllCall("User32\BringWindowToTop", "Ptr", hwnd)
+            DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
+            if (DllCall("User32\GetForegroundWindow", "Ptr") != hwnd) {
+                try WinActivate("ahk_id " . hwnd)
+            }
+        } finally {
+            if (attachedTgt)
+                DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 0)
+            if (attachedFg)
+                DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
         }
-
-        if (targetThread && targetThread != curThread && targetThread != fgThread)
-            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", targetThread, "Int", 0)
-        if (fgThread && fgThread != curThread)
-            DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
     }
 
     ; --- 读取 UIA TextRange 的 SafeArray 矩形 ---
@@ -809,7 +840,7 @@ class SysUtils {
 
         ; 未传入单条定制参数时，100% 沿用原始默认通知载荷与行为
         if !IsObject(options) {
-            if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= 1000)) {
+            if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= this.toastFailCooldown)) {
                 payload := '{"text": "' . safeText . '", "duration": ' . dur . ', "type": "info"}'
                 res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
                 if (res != "" && InStr(res, "OK")) {
@@ -920,7 +951,7 @@ class SysUtils {
 
         payload .= '}'
 
-        if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= 1000)) {
+        if (this.lastToastFailTick == 0 || (A_TickCount - this.lastToastFailTick >= this.toastFailCooldown)) {
             res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/toast", payload, false, 80)
             if (res != "" && InStr(res, "OK")) {
                 this.lastToastFailTick := 0
@@ -1046,10 +1077,10 @@ class SysUtils {
         HttpHelper.PostJson("http://127.0.0.1:" . port . "/hide_toast", "{}", true, 80)
     }
 
-    ; --- 独立通知服务运行状态自检与非阻塞唤醒 (127.0.0.1:15057) ---
+    ; --- 独立通知服务运行状态自检与非阻塞唤醒 (127.0.0.1:15057，30s 冷却防雪崩) ---
     static EnsureNotificationServerRunning() {
         global PORT_Notification, APP_NotificationServerPy
-        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < 3000))
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
             return false
 
         port := IsSet(PORT_Notification) ? PORT_Notification : "15057"
@@ -1061,6 +1092,7 @@ class SysUtils {
             http.Send()
             if (http.Status == 200) {
                 this.lastToastFailTick := 0
+                this.lastServerLaunchTick := 0
                 return true
             }
         }
@@ -1075,34 +1107,148 @@ class SysUtils {
 
         try {
             Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            return true
+        } catch {
+            return false
         }
-        return true
     }
 
-    static ResolveValidPythonw(workDir) {
-        candidates := [
-            workDir "\venv\Scripts\pythonw.exe",
-            A_ScriptDir "\venv\Scripts\pythonw.exe",
-            A_ScriptDir "\.venv\Scripts\pythonw.exe"
+    ; --- 可靠 Python 解释器解析 (避开 Inkscape 等软件捆绑的精简 Python) ---
+    static ParsePythonVersionScore(text) {
+        if RegExMatch(text, "(\d+)\.(\d+)", &m)
+            return Integer(m[1]) * 1000 + Integer(m[2])
+        if RegExMatch(text, "(\d)(\d+)", &m)
+            return Integer(m[1]) * 1000 + Integer(m[2])
+        if RegExMatch(text, "(\d+)", &m)
+            return Integer(m[1])
+        return 0
+    }
+
+    static GetLatestRegistryPython(exeName := "pythonw.exe") {
+        bestPath := ""
+        bestScore := -1
+        isWindowed := (StrLower(exeName) == "pythonw.exe")
+        roots := [
+            "HKEY_CURRENT_USER\Software\Python\PythonCore",
+            "HKEY_LOCAL_MACHINE\SOFTWARE\Python\PythonCore"
         ]
+        for root in roots {
+            try {
+                Loop Reg, root, "K" {
+                    verName := A_LoopRegName
+                    installKey := root "\" verName "\InstallPath"
+                    cand := ""
+                    try {
+                        if (isWindowed) {
+                            try cand := Trim(RegRead(installKey, "WindowedExecutablePath"), ' "')
+                        } else {
+                            try cand := Trim(RegRead(installKey, "ExecutablePath"), ' "')
+                        }
+                        if (cand == "") {
+                            ip := Trim(RegRead(installKey), ' "')
+                            if (ip != "")
+                                cand := RTrim(ip, "\") "\" exeName
+                        }
+                    }
+                    if (cand != "" && FileExist(cand) && !InStr(StrLower(cand), "inkscape")) {
+                        score := this.ParsePythonVersionScore(verName)
+                        if (score > bestScore) {
+                            bestScore := score
+                            bestPath := cand
+                        }
+                    }
+                }
+            }
+        }
+        return bestPath
+    }
+
+    static ResolvePythonBinary(workDir := "", exeName := "pythonw.exe") {
+        isWindowed := (StrLower(exeName) == "pythonw.exe")
+
+        ; 1. 优先项目/模块虚拟环境
+        candidates := []
+        if (workDir != "")
+            candidates.Push(RTrim(workDir, "\") "\venv\Scripts\" exeName)
+        candidates.Push(A_ScriptDir "\venv\Scripts\" exeName)
+        candidates.Push(A_ScriptDir "\.venv\Scripts\" exeName)
         for p in candidates {
             if FileExist(p)
                 return p
         }
 
-        Loop Files, EnvGet("LOCALAPPDATA") "\Programs\Python\Python*\pythonw.exe", "D" {
-            if FileExist(A_LoopFileFullPath)
-                return A_LoopFileFullPath
+        ; 2. 系统级解释器缓存 (60 秒内且文件仍存在时直接复用)
+        cachedVal := isWindowed ? this.cachedSystemPyw : this.cachedSystemPy
+        lastTick  := isWindowed ? this.lastPywProbeTick : this.lastPyProbeTick
+        if (cachedVal != "" && FileExist(cachedVal) && (A_TickCount - lastTick < 60000))
+            return cachedVal
+
+        ; 3. 优先查询 Python 官方注册表 PythonCore (不会被 Inkscape PATH 劫持)
+        bestPath := this.GetLatestRegistryPython(exeName)
+
+        ; 4. 修复原 "D" 枚举缺陷: 先枚举 Python* 目录，再拼接可执行文件名
+        if (bestPath == "") {
+            scanRoots := [
+                EnvGet("LOCALAPPDATA") "\Programs\Python",
+                "C:",
+                EnvGet("ProgramFiles"),
+                EnvGet("ProgramFiles(x86)")
+            ]
+            bestScore := -1
+            for rootDir in scanRoots {
+                if (rootDir == "")
+                    continue
+                try {
+                    Loop Files, RTrim(rootDir, "\") "\Python*", "D" {
+                        exe := RTrim(A_LoopFileFullPath, "\") "\" exeName
+                        if (FileExist(exe) && !InStr(StrLower(exe), "inkscape")) {
+                            score := this.ParsePythonVersionScore(A_LoopFileName)
+                            if (score > bestScore) {
+                                bestScore := score
+                                bestPath := exe
+                            }
+                        }
+                    }
+                }
+            }
         }
-        Loop Files, "C:\Python*\pythonw.exe", "D" {
-            if FileExist(A_LoopFileFullPath)
-                return A_LoopFileFullPath
+
+        ; 5. 回退尝试官方 Python Launcher (pyw.exe / py.exe)
+        if (bestPath == "") {
+            launcherName := isWindowed ? "pyw.exe" : "py.exe"
+            for lp in [A_WinDir "\" launcherName, EnvGet("LOCALAPPDATA") "\Programs\Python\Launcher\" launcherName] {
+                if (lp != "" && FileExist(lp)) {
+                    bestPath := lp
+                    break
+                }
+            }
         }
-        Loop Files, EnvGet("ProgramFiles") "\Python*\pythonw.exe", "D" {
-            if FileExist(A_LoopFileFullPath)
-                return A_LoopFileFullPath
+
+        if (bestPath != "") {
+            if (isWindowed) {
+                this.cachedSystemPyw  := bestPath
+                this.lastPywProbeTick := A_TickCount
+            } else {
+                this.cachedSystemPy  := bestPath
+                this.lastPyProbeTick := A_TickCount
+            }
+            return bestPath
         }
-        return "pythonw.exe"
+
+        if (isWindowed)
+            this.lastPywProbeTick := A_TickCount
+        else
+            this.lastPyProbeTick := A_TickCount
+
+        return exeName
+    }
+
+    static ResolveValidPythonw(workDir := "") {
+        return this.ResolvePythonBinary(workDir, "pythonw.exe")
+    }
+
+    static ResolveValidPython(workDir := "") {
+        return this.ResolvePythonBinary(workDir, "python.exe")
     }
 
     static GetAhkExe() {

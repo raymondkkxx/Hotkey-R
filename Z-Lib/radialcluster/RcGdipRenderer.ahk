@@ -1,10 +1,12 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Lib\radialcluster\RcGdipRenderer.ahk
-; 说明: GDI+ 运行时管理、无锁 PNG 位图加载、DPI 缩放与 32 位逐像素 Alpha 圆角画布渲染
+; 说明: GDI+ 运行时管理、无锁 PNG 位图加载、预缩放位图缓存与 32 位逐像素 Alpha 圆角画布渲染
 ; ==============================================================================
 
 class RcGdipRenderer {
+    static scaledCache := Map()
+
     ; --- 初始化 GDI+ 运行时 ---
     static InitGdip() {
         if (RcState.gdipToken != 0)
@@ -25,7 +27,17 @@ class RcGdipRenderer {
         return true
     }
 
+    static ClearScaledCache() {
+        for id, entry in this.scaledCache {
+            if (entry.pBmp) {
+                try DllCall("gdiplus\GdipDisposeImage", "Ptr", entry.pBmp)
+            }
+        }
+        this.scaledCache := Map()
+    }
+
     static ShutdownGdip() {
+        this.ClearScaledCache()
         for id, item in RcState.items {
             if (item.pBitmap) {
                 try DllCall("gdiplus\GdipDisposeImage", "Ptr", item.pBitmap)
@@ -59,6 +71,45 @@ class RcGdipRenderer {
             DllCall("gdiplus\GdipGetImageHeight", "Ptr", pBitmap, "UInt*", &origH)
         }
         return pBitmap
+    }
+
+    ; --- 按目标尺寸一次性预缩放缓存 (避免每次呼出面板都对 60+ 图标做 HighQualityBicubic) ---
+    static GetScaledBitmap(id, item, iw, ih) {
+        if (!item.pBitmap || iw <= 0 || ih <= 0)
+            return 0
+
+        if (item.origW == iw && item.origH == ih)
+            return item.pBitmap
+
+        if (this.scaledCache.Has(id)) {
+            entry := this.scaledCache[id]
+            if (entry.src == item.pBitmap && entry.w == iw && entry.h == ih && entry.pBmp)
+                return entry.pBmp
+            if (entry.pBmp) {
+                try DllCall("gdiplus\GdipDisposeImage", "Ptr", entry.pBmp)
+            }
+            this.scaledCache.Delete(id)
+        }
+
+        pScaled := 0
+        ; PixelFormat32bppARGB = 0x0026200A
+        if (DllCall("gdiplus\GdipCreateBitmapFromScan0", "Int", iw, "Int", ih, "Int", 0, "Int", 0x0026200A, "Ptr", 0, "Ptr*", &pScaled) != 0 || !pScaled)
+            return item.pBitmap
+
+        pGfx := 0
+        if (DllCall("gdiplus\GdipGetImageGraphicsContext", "Ptr", pScaled, "Ptr*", &pGfx) == 0 && pGfx) {
+            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", pGfx, "Int", 4)      ; SmoothingModeAntiAlias
+            DllCall("gdiplus\GdipSetInterpolationMode", "Ptr", pGfx, "Int", 7)  ; HighQualityBicubic (仅执行一次)
+            DllCall("gdiplus\GdipSetPixelOffsetMode", "Ptr", pGfx, "Int", 2)    ; HighQuality
+            DllCall("gdiplus\GdipGraphicsClear", "Ptr", pGfx, "UInt", 0x00000000)
+            DllCall("gdiplus\GdipDrawImageRectI", "Ptr", pGfx, "Ptr", item.pBitmap, "Int", 0, "Int", 0, "Int", iw, "Int", ih)
+            DllCall("gdiplus\GdipDeleteGraphics", "Ptr", pGfx)
+            this.scaledCache[id] := { src: item.pBitmap, w: iw, h: ih, pBmp: pScaled }
+            return pScaled
+        }
+
+        DllCall("gdiplus\GdipDisposeImage", "Ptr", pScaled)
+        return item.pBitmap
     }
 
     ; --- 按 sizeOpt ("h44 w-1") 与当前 DPI 缩放核算图标尺寸 ---
@@ -157,7 +208,7 @@ class RcGdipRenderer {
         return pPath
     }
 
-    ; --- 32位 ARGB 分层画布：绘制 95% 透明灰四周圆角背景（无硬边框，边缘自然淡化）与可见图标 ---
+    ; --- 32位 ARGB 分层画布：绘制 95% 透明灰四周圆角背景（无硬边框，边缘自然淡化）与预缩放缓存图标 ---
     static RenderCanvas() {
         global g_CurrentScale
         if (!RcState.gui || RcState.canvasW <= 0 || RcState.canvasH <= 0)
@@ -191,8 +242,8 @@ class RcGdipRenderer {
         pGraphics := 0
         DllCall("gdiplus\GdipCreateFromHDC", "Ptr", hdcMem, "Ptr*", &pGraphics)
         if (pGraphics) {
-            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", pGraphics, "Int", 4)      ; SmoothingModeAntiAlias
-            DllCall("gdiplus\GdipSetInterpolationMode", "Ptr", pGraphics, "Int", 7)  ; HighQualityBicubic
+            DllCall("gdiplus\GdipSetSmoothingMode", "Ptr", pGraphics, "Int", 4)      ; SmoothingModeAntiAlias (圆角边缘)
+            DllCall("gdiplus\GdipSetInterpolationMode", "Ptr", pGraphics, "Int", 3)  ; Bilinear (配合预缩放缓存大幅降耗时)
             DllCall("gdiplus\GdipSetPixelOffsetMode", "Ptr", pGraphics, "Int", 2)    ; HighQuality
 
             ; 1. 清空画布为完全透明，确保四周圆角外部区域自然穿透
@@ -210,7 +261,7 @@ class RcGdipRenderer {
                 DllCall("gdiplus\GdipDeletePath", "Ptr", pPath)
             }
 
-            ; 3. 在圆角背景之上绘制所有可见图标
+            ; 3. 在圆角背景之上绘制所有可见图标 (优先使用 1:1 预缩放缓存)
             for id, item in RcState.items {
                 if (!item.visible || item.offY >= 230)
                     continue
@@ -219,7 +270,10 @@ class RcGdipRenderer {
                 ih := (item.customH > 0) ? item.customH : Round(44 * scale)
 
                 if (item.pBitmap) {
-                    DllCall("gdiplus\GdipDrawImageRectI", "Ptr", pGraphics, "Ptr", item.pBitmap, "Int", item.relX, "Int", item.relY, "Int", iw, "Int", ih)
+                    pDrawBmp := this.GetScaledBitmap(id, item, iw, ih)
+                    if (pDrawBmp) {
+                        DllCall("gdiplus\GdipDrawImageRectI", "Ptr", pGraphics, "Ptr", pDrawBmp, "Int", item.relX, "Int", item.relY, "Int", iw, "Int", ih)
+                    }
                 } else if (item.fallbackText != "") {
                     this.DrawFallbackLabel(pGraphics, item.fallbackText, item.relX, item.relY, iw, ih, scale)
                 }

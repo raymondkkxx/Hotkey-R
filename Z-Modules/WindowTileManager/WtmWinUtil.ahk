@@ -1,7 +1,7 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\WindowTileManager\WtmWinUtil.ahk
-; 说明: Win32 窗口校验、单次新窗分类、显示器归属判定、DWM 边框补偿、状态切换兜底与安全置顶
+; 说明: Win32 窗口校验、单次新窗分类、显示器归属判定、DWM 边框补偿、状态切换兜底与无响应防护安全置顶
 ; ==============================================================================
 
 class WtmWinUtil {
@@ -27,7 +27,45 @@ class WtmWinUtil {
         "pixpin.exe", true,
         "snippingtool.exe", true,
         "snippingtoolapp.exe", true,
-        "powertoys.exe", true
+        "powertoys.exe", true,
+        "inkscape.exe", true,
+        "stm32cubeide.exe", true,
+        "stm32cubemx.exe", true,
+        "stm32cubeprogrammer.exe", true,
+        "stm32cubeprg.exe", true,
+        "stlink-server.exe", true,
+        "uv4.exe", true,
+        "jlink.exe", true,
+        "jlinkguiserver.exe", true,
+        "jlinkarm.exe", true,
+        "lceda-pro.exe", true,
+        "lceda.exe", true,
+        "easyeda-pro.exe", true,
+        "easyeda.exe", true,
+        "kicad.exe", true,
+        "pcbnew.exe", true,
+        "eeschema.exe", true,
+        "altium.exe", true,
+        "x2.exe", true,
+        "pads.exe", true,
+        "allegro.exe", true,
+        "orcad.exe", true,
+        "proteus.exe", true,
+        "xournalpp.exe", true,
+        "xournalpp-wrapper.exe", true,
+        "wacom_tabletuser.exe", true,
+        "wacomcenter.exe", true,
+        "wacom_desktopcenter.exe", true,
+        "wintab.exe", true,
+        "wps.exe", true,
+        "et.exe", true,
+        "wpp.exe", true,
+        "promecefpluginhost.exe", true,
+        "baidunetdisk.exe", true,
+        "baidunetdiskhost.exe", true,
+        "baidunetdiskunite.exe", true,
+        "wetype_server.exe", true,
+        "wetype_update.exe", true
     )
 
     static GetMyPID() => (this.myPID ? this.myPID : (this.myPID := ProcessExist()))
@@ -473,10 +511,16 @@ class WtmWinUtil {
         }
     }
 
-    ; --- 安全前置激活窗口，仅恢复最小化窗口，不误伤最大化状态 ---
+    ; --- 安全前置激活窗口，仅恢复最小化窗口，不误伤最大化状态，并规避无响应窗口跨线程连坐 ---
     static BringToTop(hwnd) {
         if !hwnd || !WinExist("ahk_id " . hwnd)
             return
+
+        if SysUtils.IsWindowHung(hwnd) {
+            ; 目标窗口无响应时禁止 AttachThreadInput，改用异步置顶防止拖死 AHK 主线程
+            DllCall("User32\SetWindowPos", "Ptr", hwnd, "Ptr", 0, "Int", 0, "Int", 0, "Int", 0, "Int", 0, "UInt", 0x4043)
+            return
+        }
 
         minMax := 0
         try minMax := WinGetMinMax("ahk_id " . hwnd)
@@ -490,7 +534,8 @@ class WtmWinUtil {
 
         curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
         fgHwnd := DllCall("User32\GetForegroundWindow", "Ptr")
-        fgThread := fgHwnd ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
+        fgHung := (fgHwnd && fgHwnd != hwnd) ? SysUtils.IsWindowHung(fgHwnd) : false
+        fgThread := (fgHwnd && !fgHung) ? DllCall("User32\GetWindowThreadProcessId", "Ptr", fgHwnd, "Ptr", 0, "UInt") : 0
 
         attached := false
         if (fgThread != 0 && fgThread != curThread) {

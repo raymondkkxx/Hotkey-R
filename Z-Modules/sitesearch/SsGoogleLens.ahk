@@ -1,7 +1,7 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\sitesearch\SsGoogleLens.ahk
-; 说明: Google Lens 方案 C 识图、图片压缩、批量归档、本地服务守护与图片文件提取
+; 说明: Google Lens 方案 C 识图、图片压缩、批量归档、非阻塞服务守护与图片文件提取
 ; ==============================================================================
 
 GetVisibleChromiumTopWindows(browserExeName := "chrome.exe") {
@@ -216,7 +216,8 @@ CompressImageForGoogleLens(targetImgPath := "", &outMode := "", &outSizeInfo := 
     outSizeInfo := ""
     port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
 
-    EnsureLensServerRunning()
+    if !EnsureLensServerRunning(true)
+        return false
 
     reqUrl := "http://127.0.0.1:" . port . "/compress_clipboard?max_kb=1024"
     if (targetImgPath != "") {
@@ -259,7 +260,7 @@ RestartLensServerProcess() {
     psKill := "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*lens_server.py*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
     try RunWait('powershell.exe -NoProfile -WindowStyle Hidden -Command "' . psKill . '"', , "Hide")
     Sleep(150)
-    EnsureLensServerRunning()
+    EnsureLensServerRunning(true, true)
     Sleep(300)
 }
 
@@ -298,7 +299,7 @@ TriggerGoogleLensCapture(*) {
         ; 仅释放标准修饰键，严禁发送 {Home Up} 导致 AHK 逻辑 Home 状态与物理状态脱节
         SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}")
 
-        serverReady := EnsureLensServerRunning()
+        serverReady := EnsureLensServerRunning(true)
         if (!serverReady) {
             SysUtils.ShowTip("⚠️ Google Lens 后台服务启动失败", -2000)
             return
@@ -326,7 +327,7 @@ ToggleGoogleLensPauseMode(*) {
     isToggling := true
     try {
         RadialCluster.HideAll()
-        serverReady := EnsureLensServerRunning()
+        serverReady := EnsureLensServerRunning(true)
         if (!serverReady) {
             SysUtils.ShowTip("⚠️ Google Lens 后台服务启动失败", -2000)
             return
@@ -350,7 +351,11 @@ TriggerBatchGoogleLens(*) {
     global PORT_GoogleLensService
     RadialCluster.HideAll()
 
-    EnsureLensServerRunning()
+    if !EnsureLensServerRunning(true) {
+        port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
+        SysUtils.ShowTip("⚠️ Google Lens 后台服务未响应 (端口 " . port . ")", -2000)
+        return
+    }
 
     bestDir := GetBestExplorerPath()
     actExplorer := WinActive("ahk_class CabinetWClass")
@@ -377,28 +382,41 @@ TriggerBatchGoogleLens(*) {
     }
 }
 
-EnsureLensServerRunning() {
+EnsureLensServerRunning(waitReady := true, forceRestart := false) {
     global PORT_GoogleLensService, APP_GoogleLensServerPy
+    static lastLaunchTick := 0
+    static launchCooldown := 30000
     port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
 
-    try {
-        http := ComObject("WinHttp.WinHttpRequest.5.1")
-        http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
-        http.SetTimeouts(80, 80, 80, 120)
-        http.Send()
-        if (http.Status == 200)
-            return true
+    if (!forceRestart) {
+        try {
+            http := ComObject("WinHttp.WinHttpRequest.5.1")
+            http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+            http.SetTimeouts(80, 80, 80, 120)
+            http.Send()
+            if (http.Status == 200) {
+                lastLaunchTick := 0
+                return true
+            }
+        }
+
+        if (lastLaunchTick > 0 && (A_TickCount - lastLaunchTick < launchCooldown))
+            return false
     }
 
     serverScript := IsSet(APP_GoogleLensServerPy) ? APP_GoogleLensServerPy : (A_ScriptDir "\all_for_ahk\google_lens_batch\lens_server.py")
     if !FileExist(serverScript)
         return false
 
+    lastLaunchTick := A_TickCount
     SplitPath(serverScript,, &workDir)
     pywExe := ResolveValidPythonw(workDir)
 
     try {
         Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+        if (!waitReady)
+            return false
+
         Loop 15 {
             Sleep(100)
             try {
@@ -406,38 +424,20 @@ EnsureLensServerRunning() {
                 http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
                 http.SetTimeouts(80, 80, 80, 120)
                 http.Send()
-                if (http.Status == 200)
+                if (http.Status == 200) {
+                    lastLaunchTick := 0
                     return true
+                }
             }
         }
+    } catch {
+        return false
     }
-    return true
+    return false
 }
 
-ResolveValidPythonw(workDir) {
-    candidates := [
-        workDir "\venv\Scripts\pythonw.exe",
-        A_ScriptDir "\venv\Scripts\pythonw.exe",
-        A_ScriptDir "\.venv\Scripts\pythonw.exe"
-    ]
-    for p in candidates {
-        if FileExist(p)
-            return p
-    }
-
-    Loop Files, EnvGet("LOCALAPPDATA") "\Programs\Python\Python*\pythonw.exe", "D" {
-        if FileExist(A_LoopFileFullPath)
-            return A_LoopFileFullPath
-    }
-    Loop Files, "C:\Python*\pythonw.exe", "D" {
-        if FileExist(A_LoopFileFullPath)
-            return A_LoopFileFullPath
-    }
-    Loop Files, EnvGet("ProgramFiles") "\Python*\pythonw.exe", "D" {
-        if FileExist(A_LoopFileFullPath)
-            return A_LoopFileFullPath
-    }
-    return "pythonw.exe"
+ResolveValidPythonw(workDir := "") {
+    return SysUtils.ResolveValidPythonw(workDir)
 }
 
 GetExplorerSelectedImages(explorerHwnd) {

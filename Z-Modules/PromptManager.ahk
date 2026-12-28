@@ -1,14 +1,16 @@
-#Requires AutoHotkey v2.0
+﻿#Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\PromptManager.ahk
-; 说明: 独立提示词管理器 AHK 桥接引擎 (服务自启、前景窗口锁定、自动粘贴与剪贴板保底)
+; 说明: 独立提示词管理器 AHK 桥接引擎 (服务非阻塞预热、30s 冷却、前景窗口锁定、自动粘贴与剪贴板保底)
 ; ==============================================================================
 
 class PromptManager {
-    static lastTargetHwnd   := 0
-    static pollCount        := 0
-    static isPasting        := false
-    static pollTimerFn      := ""
+    static lastTargetHwnd       := 0
+    static pollCount            := 0
+    static isPasting            := false
+    static pollTimerFn          := ""
+    static lastServerLaunchTick := 0
+    static serverLaunchCooldown := 30000
 
     ; --- 初始化：注册 Win32 广播消息监听 ---
     static Init() {
@@ -61,7 +63,7 @@ class PromptManager {
         if (res != "" && InStr(res, "OK"))
             return
 
-        if this.EnsureServerRunning() {
+        if this.EnsureServerRunning(true) {
             res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 450)
             if (res2 != "" && InStr(res2, "OK"))
                 return
@@ -263,8 +265,8 @@ class PromptManager {
         return false
     }
 
-    ; --- 确保本地 Python 提示词服务常驻运行 (127.0.0.1:15059) ---
-    static EnsureServerRunning() {
+    ; --- 确保本地 Python 提示词服务常驻运行 (127.0.0.1:15059，30s 冷却 + 非阻塞可选) ---
+    static EnsureServerRunning(waitReady := true) {
         global PORT_PromptManager, APP_PromptServerPy
         port := IsSet(PORT_PromptManager) ? PORT_PromptManager : "15059"
 
@@ -273,19 +275,28 @@ class PromptManager {
             http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
             http.SetTimeouts(80, 80, 80, 120)
             http.Send()
-            if (http.Status == 200)
+            if (http.Status == 200) {
+                this.lastServerLaunchTick := 0
                 return true
+            }
         }
+
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
+            return false
 
         serverScript := IsSet(APP_PromptServerPy) ? APP_PromptServerPy : (A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py")
         if !FileExist(serverScript)
             return false
 
+        this.lastServerLaunchTick := A_TickCount
         SplitPath(serverScript,, &workDir)
         pywExe := SysUtils.ResolveValidPythonw(workDir)
 
         try {
             Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            if (!waitReady)
+                return false
+
             Loop 18 {
                 Sleep(100)
                 try {
@@ -293,10 +304,14 @@ class PromptManager {
                     http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
                     http.SetTimeouts(80, 80, 80, 120)
                     http.Send()
-                    if (http.Status == 200)
+                    if (http.Status == 200) {
+                        this.lastServerLaunchTick := 0
                         return true
+                    }
                 }
             }
+        } catch {
+            return false
         }
         return false
     }

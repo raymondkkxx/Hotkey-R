@@ -1,10 +1,13 @@
-#Requires AutoHotkey v2.0
+ï»¿#Requires AutoHotkey v2.0
 ; ==============================================================================
-; ÎÄ¼þ: Z-Modules\WindowListManager.ahk
-; ËµÃ÷: ×ÀÃæ´°¿ÚÁÐ±í¹ÜÀíÆ÷µÄ AHK ÇÅ½Óµ÷¶ÈÆ÷ (¸ºÔð»½ÐÑ¶ÀÁ¢ Python ·þÎñÓë´«µÝÊó±êÆÁÄ»×ø±ê)
+; æ–‡ä»¶: Z-Modules\WindowListManager.ahk
+; è¯´æ˜Ž: æ¡Œé¢çª—å£åˆ—è¡¨ç®¡ç†å™¨çš„ AHK æ¡¥æŽ¥è°ƒåº¦å™¨ (éžé˜»å¡žå¯åŠ¨é¢„çƒ­ + 30s é‡æ‹‰å†·å´)
 ; ==============================================================================
 
 class WindowListManager {
+    static lastServerLaunchTick := 0
+    static serverLaunchCooldown := 30000
+
     static Show() {
         global PORT_WindowList
         RadialCluster.HideAll()
@@ -21,16 +24,16 @@ class WindowListManager {
         if (res != "" && InStr(res, "OK"))
             return
 
-        if this.EnsureServerRunning() {
+        if this.EnsureServerRunning(true) {
             res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show", payload, false, 400)
             if (res2 != "" && InStr(res2, "OK"))
                 return
         }
 
-        SysUtils.ShowTip("?? ×ÀÃæ´°¿ÚÁÐ±í·þÎñÎ´ÏìÓ¦ (¶Ë¿Ú " . port . ")", -2000)
+        SysUtils.ShowTip("âš ï¸ æ¡Œé¢çª—å£åˆ—è¡¨æœåŠ¡æœªå“åº” (ç«¯å£ " . port . ")", -2000)
     }
 
-    static EnsureServerRunning() {
+    static EnsureServerRunning(waitReady := true) {
         global PORT_WindowList, APP_WindowListServerPy
         port := IsSet(PORT_WindowList) ? PORT_WindowList : "15058"
 
@@ -39,19 +42,28 @@ class WindowListManager {
             http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
             http.SetTimeouts(80, 80, 80, 120)
             http.Send()
-            if (http.Status == 200)
+            if (http.Status == 200) {
+                this.lastServerLaunchTick := 0
                 return true
+            }
         }
+
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
+            return false
 
         serverScript := IsSet(APP_WindowListServerPy) ? APP_WindowListServerPy : (A_ScriptDir "\Z-Modules\window_list_server.py")
         if !FileExist(serverScript)
             return false
 
+        this.lastServerLaunchTick := A_TickCount
         SplitPath(serverScript,, &workDir)
         pywExe := SysUtils.ResolveValidPythonw(workDir)
 
         try {
             Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+            if (!waitReady)
+                return false
+
             Loop 18 {
                 Sleep(100)
                 try {
@@ -59,14 +71,18 @@ class WindowListManager {
                     http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
                     http.SetTimeouts(80, 80, 80, 120)
                     http.Send()
-                    if (http.Status == 200)
+                    if (http.Status == 200) {
+                        this.lastServerLaunchTick := 0
                         return true
+                    }
                 }
             }
+        } catch {
+            return false
         }
         return false
     }
 }
 
-; È«¾Ö±ðÃû¹© RadialCluster µ÷ÓÃ
+; å…¨å±€åˆ«åä¾› RadialCluster è°ƒç”¨
 TriggerMonitorWindowList(*) => WindowListManager.Show()
