@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-28 20:35:41  
+> **生成时间**：2026-12-28 21:34:15  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **49 ~ 86** | **38** 个文件 | **9712** 行 | 源码大小 **340.34 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26518** 行 | 源码总大小：**1009.53 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **49 ~ 86** | **38** 个文件 | **9731** 行 | 源码大小 **341.19 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26556** 行 | 源码总大小：**1012.03 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 31 | 31 | 7340 | 323.22 |
-| 2/3 | `all-AHKs-part2.md` | 32 ~ 48 | 17 | 9466 | 345.97 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 49 ~ 86 | 38 | 9712 | 340.34 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 31 | 31 | 7349 | 323.95 |
+| 2/3 | `all-AHKs-part2.md` | 32 ~ 48 | 17 | 9476 | 346.9 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 49 ~ 86 | 38 | 9731 | 341.19 |
 
 ---
 
@@ -28,7 +28,7 @@
 | 53 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 4.11 | 100 |
 | 54 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 4.13 | 137 |
 | 55 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 12.89 | 390 |
-| 56 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 10.36 | 311 |
+| 56 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 11.17 | 329 |
 | 57 | `EtExplorerAndCommon.ahk` | `Z-Modules\externaltools\EtExplorerAndCommon.ahk` | AutoHotkey 脚本 | 5.37 | 184 |
 | 58 | `EtMarkText.ahk` | `Z-Modules\externaltools\EtMarkText.ahk` | AutoHotkey 脚本 | 9.2 | 277 |
 | 59 | `EtQuickFind.ahk` | `Z-Modules\externaltools\EtQuickFind.ahk` | AutoHotkey 脚本 | 6.19 | 189 |
@@ -38,7 +38,7 @@
 | 63 | `__init__.py` | `Z-Modules\icon-layout\app\__init__.py` | Python 脚本 | 0.1 | 2 |
 | 64 | `ahk_sync.py` | `Z-Modules\icon-layout\app\ahk_sync.py` | Python 脚本 | 24.17 | 607 |
 | 65 | `config_store.py` | `Z-Modules\icon-layout\app\config_store.py` | Python 脚本 | 2.68 | 95 |
-| 66 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.11 | 167 |
+| 66 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.16 | 168 |
 | 67 | `designer_window.py` | `Z-Modules\icon-layout\app\designer_window.py` | Python 脚本 | 16.69 | 467 |
 | 68 | `icon-layout_config.json` | `Z-Modules\icon-layout\app\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
 | 69 | `layout_canvas.py` | `Z-Modules\icon-layout\app\layout_canvas.py` | Python 脚本 | 13.42 | 360 |
@@ -1897,7 +1897,7 @@ TriggerBaiduNetdiskPwa(*) {
 * **相对路径**：`Z-Modules\externaltools\EtDevTools.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\externaltools\EtDevTools.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：311 行
+* **代码行数**：329 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -2178,12 +2178,30 @@ OpenPowerShellSmart() {
     global APP_PowerShell
     targetDir := GetBestExplorerPath()
     cleanTarget := RTrim(targetDir, "\")
+    isDriveRoot := (StrLen(cleanTarget) == 2 && SubStr(cleanTarget, 2, 1) == ":")
 
-    if InStr(APP_PowerShell, "wt.exe") {
-        Run('"' APP_PowerShell '" -d "' cleanTarget '"')
-    } else {
-        Run('"' APP_PowerShell '"', cleanTarget)
+    psExe := (IsSet(APP_PowerShell) && APP_PowerShell != "" && FileExist(APP_PowerShell))
+        ? APP_PowerShell
+        : (A_WinDir "\System32\WindowsPowerShell\v1.0\powershell.exe")
+
+    try {
+        if InStr(psExe, "wt.exe") {
+            ; Windows Terminal 命令行参数中，盘符根目录需转义为 "C:\\" 避免 \" 吞掉闭合引号
+            wtDirArg := isDriveRoot ? (cleanTarget . "\\") : cleanTarget
+            Run('"' psExe '" -d "' wtDirArg '"')
+        } else {
+            workDir := isDriveRoot ? (cleanTarget . "\") : cleanTarget
+            Run('"' psExe '"', workDir)
+        }
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 PowerShell 失败：" . err.Message, -2500)
     }
+}
+
+; 悬浮图标 powershell.png 回调入口 (直接调用底层逻辑，不模拟键盘输入)
+TriggerPowerShell(*) {
+    RadialCluster.HideAll()
+    OpenPowerShellSmart()
 }
 
 ; ==============================================================================
@@ -3808,7 +3826,7 @@ def send_toast_notification(text: str, duration: int = 1600, tip_type: str = "in
 * **相对路径**：`Z-Modules\icon-layout\app\constants.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\constants.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：167 行
+* **代码行数**：168 行
 
 ````python
 # -*- coding: utf-8 -*-
@@ -3873,7 +3891,7 @@ PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
 # ------------------------------------------------------------------------------
-# Human-friendly Display Labels (All 64 RadialCluster items)
+# Human-friendly Display Labels (All 65 RadialCluster items)
 # ------------------------------------------------------------------------------
 FRIENDLY_LABELS = {
     "prompt_manager": "提示词库",
@@ -3937,6 +3955,7 @@ FRIENDLY_LABELS = {
     "tile_5": "分屏 5 (1/3 宽五叠)",
     "tile_6": "分屏 6 (居中六槽)",
     "vscode": "VS Code 打开目录",
+    "powershell": "PowerShell 打开目录",
     "close_session": "关闭/恢复标签页",
     "baidunetdisk": "百度网盘 PWA",
     "kubo": "酷播影视搜索",

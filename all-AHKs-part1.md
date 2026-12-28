@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-28 20:35:41  
+> **生成时间**：2026-12-28 21:34:15  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 31** | **31** 个文件 | **7340** 行 | 源码大小 **323.22 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26518** 行 | 源码总大小：**1009.53 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 31** | **31** 个文件 | **7349** 行 | 源码大小 **323.95 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26556** 行 | 源码总大小：**1012.03 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 31 | 31 | 7340 | 323.22 |
-| 2/3 | `all-AHKs-part2.md` | 32 ~ 48 | 17 | 9466 | 345.97 |
-| 3/3 | `all-AHKs-part3.md` | 49 ~ 86 | 38 | 9712 | 340.34 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 31 | 31 | 7349 | 323.95 |
+| 2/3 | `all-AHKs-part2.md` | 32 ~ 48 | 17 | 9476 | 346.9 |
+| 3/3 | `all-AHKs-part3.md` | 49 ~ 86 | 38 | 9731 | 341.19 |
 
 ---
 
@@ -23,16 +23,16 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.31 | 136 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 21.93 | 388 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 23.51 | 392 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.04 | 139 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 23.78 | 397 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.1 | 140 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 4.28 | 105 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 21.67 | 273 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 21.89 | 274 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 52.13 | 1296 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
-| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 10.77 | 139 |
+| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 10.93 | 141 |
 | 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.85 | 254 |
 | 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 14.12 | 330 |
 | 15 | `RcHotkeys.ahk` | `Z-Lib\radialcluster\RcHotkeys.ahk` | AutoHotkey 脚本 | 1.84 | 50 |
@@ -51,7 +51,7 @@
 | 28 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
 | 29 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 30 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 3.12 | 88 |
-| 31 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.03 | 145 |
+| 31 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.05 | 145 |
 
 ---
 
@@ -614,7 +614,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：392 行
+* **代码行数**：397 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -770,14 +770,14 @@ global CFG_KokoroSize           := "h40 w-1"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
 global CFG_ChatTTSOffsetY       := 665
 global CFG_ChatTTSSize          := "h38 w-1"
-global CFG_YouGlishOffsetX      := -47      ; YouGlish (h32)：9点钟正左侧
+global CFG_YouGlishOffsetX      := -53      ; YouGlish (h32)：9点钟正左侧
 global CFG_YouGlishOffsetY      := 17
 global CFG_YouGlishSize         := "h34 w-1"
 
 ; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
-global CFG_EverythingOffsetX    := -66      ; Everything 悬浮窗 (h40)
-global CFG_EverythingOffsetY    := -55
-global CFG_EverythingSize       := "h55 w-1"
+global CFG_EverythingOffsetX    := -64      ; Everything 悬浮窗 (h40)
+global CFG_EverythingOffsetY    := -51
+global CFG_EverythingSize       := "h44 w-1"
 global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
 global CFG_AnytxtOffsetY        := 670
 global CFG_AnytxtSize           := "h29 w-1"
@@ -794,12 +794,12 @@ global CFG_XiaohongshuSize      := "h44 w-1"
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 83
 global CFG_PwaSize              := "h44 w-1"
-global CFG_WindowsListOffsetX   := -156     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
-global CFG_WindowsListOffsetY   := 82
+global CFG_WindowsListOffsetX   := -155     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
+global CFG_WindowsListOffsetY   := 83
 global CFG_WindowsListSize      := "h43 w-1"
-global CFG_FindOffsetX          := -45      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
-global CFG_FindOffsetY          := -5
-global CFG_FindSize             := "h40 w-1"
+global CFG_FindOffsetX          := -46      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
+global CFG_FindOffsetY          := -6
+global CFG_FindSize             := "h42 w-1"
 global CFG_CopyOffsetX          := -35      ; 复制图标 (h44)：紧邻中心偏下左侧
 global CFG_CopyOffsetY          := 38
 global CFG_CopySize             := "h42 w-1"
@@ -824,8 +824,8 @@ global CFG_WeTypeOffsetY        := 662
 global CFG_WeTypeSize           := "h44 w-1"
 
 ; [脚本暂停控制]
-global CFG_PauseOffsetX         := 4        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
-global CFG_PauseOffsetY         := 2
+global CFG_PauseOffsetX         := 16        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
+global CFG_PauseOffsetY         := 0
 global CFG_PauseSize            := "h28 w-1"
 
 ; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
@@ -872,6 +872,11 @@ global CFG_Tile6Size            := "h36 w-1"
 global CFG_VSCodeOffsetX        := 158
 global CFG_VSCodeOffsetY        := 88
 global CFG_VSCodeSize           := "h44 w-1"
+
+; [PowerShell 智能打开当前资源管理器目录/桌面 (等同于 ` + p，直接调用不模拟按键，可通过 icon_layout.py 拖动微调)]
+global CFG_PowerShellOffsetX    := -200
+global CFG_PowerShellOffsetY    := 88
+global CFG_PowerShellSize       := "h34 w-1"
 
 ; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
 global CFG_CloseSessionOffsetX  := 55
@@ -1019,7 +1024,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：139 行
+* **代码行数**：140 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1141,6 +1146,7 @@ global ICON_CopyQ         := ResolveIconPath("copyq.png")
 global ICON_WeType        := ResolveIconPath("wetype.png")
 global ICON_WeChat        := ResolveIconPath("wechat.png")
 global ICON_VSCode        := ResolveIconPath("vscode.png")
+global ICON_PowerShell    := ResolveIconPath("powershell.png")
 global ICON_Pwa           := ResolveIconPath("pwa.png")
 global ICON_BaiduNetdisk  := ResolveIconPath("baidunetdisk.png")
 
@@ -1577,7 +1583,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：273 行
+* **代码行数**：274 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1803,13 +1809,13 @@ class RadialCluster {
         this.AddItem("chat_tts",     "ChatTTSUploader",         ICON_ChatTTS,     CFG_ChatTTSOffsetX,     CFG_ChatTTSOffsetY,     "TriggerChatTTS",            "",                        "h38 w-1")
 
         ; 9. 本地双引擎搜索
-        this.AddItem("everything",   "EverythingLauncher",      ICON_Everything,  CFG_EverythingOffsetX,  CFG_EverythingOffsetY,  "TriggerEverythingSearch",   "",                        "h55 w-1", "ET")
+        this.AddItem("everything",   "EverythingLauncher",      ICON_Everything,  CFG_EverythingOffsetX,  CFG_EverythingOffsetY,  "TriggerEverythingSearch",   "",                        "h44 w-1", "ET")
         this.AddItem("anytxt",       "AnytxtLauncher",          ICON_Anytxt,      CFG_AnytxtOffsetX,      CFG_AnytxtOffsetY,      "TriggerAnytxtSearch",       "",                        "h29 w-1", "AT")
 
         ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板查找/复制/粘贴/退格/撤销与 CopyQ 管理器
         this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h44 w-1", "PWA")
         this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h43 w-1", "窗口")
-        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h40 w-1", "查找")
+        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
         this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
         this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h40 w-1", "粘贴")
         this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h47 w-1", "删除")
@@ -1833,8 +1839,9 @@ class RadialCluster {
         this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h39 w-1", "5")
         this.AddItem("tile_6",       "TileSplitSix",            ICON_Tile6,       CFG_Tile6OffsetX,       CFG_Tile6OffsetY,       "TriggerTile6",              "",                        "h36 w-1", "6")
 
-        ; 13. VS Code 智能唤起
+        ; 13. VS Code 与 PowerShell 智能唤起
         this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
+        this.AddItem("powershell",   "PowerShellLauncher",      ICON_PowerShell,  CFG_PowerShellOffsetX,  CFG_PowerShellOffsetY,  "TriggerPowerShell",         "",                        "h34 w-1", "PS")
 
         ; 14. 浏览器标签页快捷关闭/恢复 (支持 PWA 窗口，左键 Ctrl+W / 右键 Ctrl+Shift+T，独立 3s 保活)
         this.AddItem("close_session", "CloseBrowserTab",        ICON_CloseSession, CFG_CloseSessionOffsetX, CFG_CloseSessionOffsetY, "TriggerCloseBrowserTab", "TriggerRestoreBrowserTab", "h39 w-1", "关闭")
@@ -3967,7 +3974,7 @@ TriggerMinimizeMonitorAll(*) {
 * **相对路径**：`Z-Lib\radialcluster\RcAliases.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcAliases.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：139 行
+* **代码行数**：141 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4103,6 +4110,8 @@ ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duratio
 HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
 ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
 HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
+ShowPowerShellIcon(duration := -1)   => RadialCluster.ShowItem("powershell", duration)
+HidePowerShellIcon(*)                => RadialCluster.HideItem("powershell")
 ShowCloseSessionIcon(duration := -1) => RadialCluster.ShowItem("close_session", duration)
 HideCloseSessionIcon(*)              => RadialCluster.HideItem("close_session")
 ShowBaiduNetdiskIcon(duration := -1) => RadialCluster.ShowItem("baidunetdisk", duration)
@@ -7766,7 +7775,7 @@ class WindowTileManager {
     ; --- 槽位几何与布局识别 ---
     static CalculateSlots(splitCount, left, top, width, height, isVertical) => WtmGeometry.CalculateSlots(splitCount, left, top, width, height, isVertical)
     static GetActiveMonitorSlots(mon)                                       => WtmGeometry.GetActiveMonitorSlots(mon)
-    static BuildSlotCycleOrder(slotCount)                                   => WtmGeometry.BuildSlotCycleOrder(slotCount)
+    static BuildSlotCycleOrder(slotCount, isVertical := false)              => WtmGeometry.BuildSlotCycleOrder(slotCount, isVertical)
     static GetWindowSlotIndex(hwnd, mon, overrideSplitCount := 0)           => WtmGeometry.GetWindowSlotIndex(hwnd, mon, overrideSplitCount)
     static GetSlotAtPoint(ptX, ptY, slots)                                  => WtmGeometry.GetSlotAtPoint(ptX, ptY, slots)
     static IsQuarterWindowInMiddle(wx, wy, ww, wh, wL, wT, workW, workH, isVertical)

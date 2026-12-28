@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-28 20:35:41  
+> **生成时间**：2026-12-28 21:34:15  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **32 ~ 48** | **17** 个文件 | **9466** 行 | 源码大小 **345.97 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26518** 行 | 源码总大小：**1009.53 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **32 ~ 48** | **17** 个文件 | **9476** 行 | 源码大小 **346.9 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26556** 行 | 源码总大小：**1012.03 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 31 | 31 | 7340 | 323.22 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 32 ~ 48 | 17 | 9466 | 345.97 |
-| 3/3 | `all-AHKs-part3.md` | 49 ~ 86 | 38 | 9712 | 340.34 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 31 | 31 | 7349 | 323.95 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 32 ~ 48 | 17 | 9476 | 346.9 |
+| 3/3 | `all-AHKs-part3.md` | 49 ~ 86 | 38 | 9731 | 341.19 |
 
 ---
 
@@ -34,10 +34,10 @@
 | 42 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 9.75 | 279 |
 | 43 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 17.73 | 559 |
 | 44 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
-| 45 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 19.98 | 503 |
+| 45 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
 | 46 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
 | 47 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
-| 48 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 35.25 | 969 |
+| 48 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 35.52 | 972 |
 
 ---
 
@@ -7584,7 +7584,7 @@ class WtmAutoTile {
 * **相对路径**：`Z-Modules\WindowTileManager\WtmGeometry.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmGeometry.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：503 行
+* **代码行数**：510 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -7641,8 +7641,8 @@ class WtmGeometry {
                 h2 := availH - h1
 
                 slots.Push({ x: left,            y: top,            w: w1, h: h1 })  ; 1: 左上
-                slots.Push({ x: left + w1 + gap, y: top,            w: w2, h: h1 })  ; 2: 右上
-                slots.Push({ x: left,            y: top + h1 + gap, w: w1, h: h2 })  ; 3: 左下
+                slots.Push({ x: left,            y: top + h1 + gap, w: w1, h: h2 })  ; 2: 左下
+                slots.Push({ x: left + w1 + gap, y: top,            w: w2, h: h1 })  ; 3: 右上
                 slots.Push({ x: left + w1 + gap, y: top + h1 + gap, w: w2, h: h2 })  ; 4: 右下
 
             case 5:
@@ -7673,10 +7673,10 @@ class WtmGeometry {
                     y2 := top + h1 + gap
 
                     slots.Push({ x: xLeft,  y: top, w: w1,   h: h1 })  ; 1: 左上 (1/4屏面积)
-                    slots.Push({ x: xMid,   y: top, w: wMid, h: h1 })  ; 2: 中上 (1/4屏面积, 居中叠加)
-                    slots.Push({ x: xRight, y: top, w: w2,   h: h1 })  ; 3: 右上 (1/4屏面积)
-                    slots.Push({ x: xLeft,  y: y2,  w: w1,   h: h2 })  ; 4: 左下 (1/4屏面积)
-                    slots.Push({ x: xMid,   y: y2,  w: wMid, h: h2 })  ; 5: 中下 (1/4屏面积, 居中叠加)
+                    slots.Push({ x: xLeft,  y: y2,  w: w1,   h: h2 })  ; 2: 左下 (1/4屏面积)
+                    slots.Push({ x: xMid,   y: top, w: wMid, h: h1 })  ; 3: 中上 (1/4屏面积, 居中叠加)
+                    slots.Push({ x: xMid,   y: y2,  w: wMid, h: h2 })  ; 4: 中下 (1/4屏面积, 居中叠加)
+                    slots.Push({ x: xRight, y: top, w: w2,   h: h1 })  ; 5: 右上 (1/4屏面积)
                     slots.Push({ x: xRight, y: y2,  w: w2,   h: h2 })  ; 6: 右下 (1/4屏面积)
                 } else {
                     availW := width - gap
@@ -7693,12 +7693,12 @@ class WtmGeometry {
                     yMid := top + ((height - hMid) // 2)
                     yBot := top + h1 + gap
 
-                    slots.Push({ x: left, y: yTop, w: w1, h: h1 })
-                    slots.Push({ x: x2,   y: yTop, w: w2, h: h1 })
-                    slots.Push({ x: left, y: yMid, w: w1, h: hMid })
-                    slots.Push({ x: x2,   y: yMid, w: w2, h: hMid })
-                    slots.Push({ x: left, y: yBot, w: w1, h: h2 })
-                    slots.Push({ x: x2,   y: yBot, w: w2, h: h2 })
+                    slots.Push({ x: left, y: yTop, w: w1, h: h1 })    ; 1: 左上
+                    slots.Push({ x: x2,   y: yTop, w: w2, h: h1 })    ; 2: 右上
+                    slots.Push({ x: left, y: yMid, w: w1, h: hMid })  ; 3: 左中
+                    slots.Push({ x: x2,   y: yMid, w: w2, h: hMid })  ; 4: 右中
+                    slots.Push({ x: left, y: yBot, w: w1, h: h2 })    ; 5: 左下
+                    slots.Push({ x: x2,   y: yBot, w: w2, h: h2 })    ; 6: 右下
                 }
         }
         return slots
@@ -7730,11 +7730,11 @@ class WtmGeometry {
         return []
     }
 
-    static BuildSlotCycleOrder(slotCount) {
+    static BuildSlotCycleOrder(slotCount, isVertical := false) {
         if (slotCount == 4)
-            return [1, 2, 4, 3]       ; 2x2 网格：左上 -> 右上 -> 右下 -> 左下 (顺时针)
+            return [1, 3, 4, 2]       ; 2x2 网格：左上(1) -> 右上(3) -> 右下(4) -> 左下(2) (顺时针)
         if (slotCount == 6)
-            return [1, 2, 3, 6, 5, 4] ; 2x3 网格：上排左中右 -> 下排右中左 (顺时针)
+            return isVertical ? [1, 2, 4, 6, 5, 3] : [1, 3, 5, 6, 4, 2] ; 竖屏: 左上->右上->右中->右下->左下->左中；横屏: 左上->中上->右上->右下->中下->左下 (顺时针)
 
         order := []
         Loop slotCount
@@ -7976,6 +7976,13 @@ class WtmGeometry {
                 maxCount := countMap[m]
                 bestMode := m
             }
+        }
+
+        ; 6槽位按「左上-左下-中上-中下-右上-右下」填充时，前 2 个窗口尚未占据中列；
+        ; 若当前屏幕已处于 6 槽位且仅存在 ≤2 个 1/4 尺寸窗口，保持 6 槽位避免被误降级为 4 槽位
+        if (bestMode == 4 && countMap[4] <= 2 && matchedTotal == countMap[4]
+         && WtmState.lastSplitModes.Has(targetMon) && WtmState.lastSplitModes[targetMon] == 6) {
+            return 6
         }
 
         return (maxCount > 0) ? bestMode : (WtmState.lastSplitModes.Has(targetMon) ? WtmState.lastSplitModes[targetMon] : WtmState.DEFAULT_SPLIT_MODE)
@@ -8755,7 +8762,7 @@ class WtmState {
 * **相对路径**：`Z-Modules\WindowTileManager\WtmTileActions.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmTileActions.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：969 行
+* **代码行数**：972 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -8814,7 +8821,11 @@ class WtmTileActions {
         if (curSlotIdx < 1 || curSlotIdx > slotCount)
             curSlotIdx := 1
 
-        order := WtmGeometry.BuildSlotCycleOrder(slotCount)
+        wL := 0, wT := 0, wR := 0, wB := 0
+        isVertical := false
+        if MonitorGetWorkArea(mon, &wL, &wT, &wR, &wB)
+            isVertical := ((wR - wL) < (wB - wT))
+        order := WtmGeometry.BuildSlotCycleOrder(slotCount, isVertical)
         posInOrder := 1
         for idx, sIdx in order {
             if (sIdx == curSlotIdx) {
@@ -8917,11 +8928,11 @@ class WtmTileActions {
             if (direction == "Left")
                 targetSlotIdx := 1
             else if (direction == "Right")
-                targetSlotIdx := 2
+                targetSlotIdx := (splitCount == 4 || (splitCount == 6 && !isVertical)) ? 3 : 2
             else if (direction == "Up")
                 targetSlotIdx := 1
             else if (direction == "Down")
-                targetSlotIdx := (splitCount == 6) ? (isVertical ? 3 : 4) : (splitCount == 5) ? 5 : (splitCount == 4) ? 3 : 2
+                targetSlotIdx := (splitCount == 6 && isVertical) ? 3 : (splitCount == 5) ? 5 : 2
         } else {
             switch splitCount {
                 case 2:
@@ -8951,8 +8962,9 @@ class WtmTileActions {
                     }
 
                 case 4:
-                    row := (curSlotIdx > 2) ? 1 : 0
-                    col := Mod(curSlotIdx - 1, 2)
+                    ; 列优先顺序：1=左上, 2=左下, 3=右上, 4=右下
+                    col := (curSlotIdx - 1) // 2
+                    row := Mod(curSlotIdx - 1, 2)
                     if (direction == "Left")
                         col := Max(0, col - 1)
                     else if (direction == "Right")
@@ -8961,7 +8973,7 @@ class WtmTileActions {
                         row := Max(0, row - 1)
                     else if (direction == "Down")
                         row := Min(1, row + 1)
-                    targetSlotIdx := (row * 2) + col + 1
+                    targetSlotIdx := (col * 2) + row + 1
 
                 case 5:
                     if (direction == "Left")
@@ -8971,8 +8983,9 @@ class WtmTileActions {
 
                 case 6:
                     if (!isVertical) {
-                        row := (curSlotIdx > 3) ? 1 : 0
-                        col := Mod(curSlotIdx - 1, 3)
+                        ; 列优先顺序：1=左上, 2=左下, 3=中上, 4=中下, 5=右上, 6=右下
+                        col := (curSlotIdx - 1) // 2
+                        row := Mod(curSlotIdx - 1, 2)
                         if (direction == "Left")
                             col := Max(0, col - 1)
                         else if (direction == "Right")
@@ -8981,8 +8994,9 @@ class WtmTileActions {
                             row := Max(0, row - 1)
                         else if (direction == "Down")
                             row := Min(1, row + 1)
-                        targetSlotIdx := (row * 3) + col + 1
+                        targetSlotIdx := (col * 2) + row + 1
                     } else {
+                        ; 竖屏保持行优先：1=左上, 2=右上, 3=左中, 4=右中, 5=左下, 6=右下
                         row := (curSlotIdx - 1) // 2
                         col := Mod(curSlotIdx - 1, 2)
                         if (direction == "Left")
@@ -9141,9 +9155,9 @@ class WtmTileActions {
         }
 
         if (splitCount == 6) {
-            ; 6槽位中，居中槽位 (横屏为 2/5，竖屏为 3/4) 置于两侧槽位之上
-            midSlotA := isVertical ? 3 : 2
-            midSlotB := isVertical ? 4 : 5
+            ; 6槽位中，居中槽位 (横屏为 3=中上/4=中下，竖屏为 3=左中/4=右中) 置于两侧槽位之上
+            midSlotA := 3
+            midSlotB := 4
             if (winCount >= midSlotB)
                 DllCall("User32\BringWindowToTop", "Ptr", candidates[midSlotB])
             if (winCount >= midSlotA)
@@ -9268,11 +9282,7 @@ class WtmTileActions {
         if (slotTopWin.Count == 0)
             return
 
-        clockwiseOrder := (splitCount == 6) ? (isVertical ? [1, 2, 4, 6, 5, 3] : [1, 2, 3, 6, 5, 4])
-                        : (splitCount == 5) ? [1, 2, 3, 4, 5]
-                        : (splitCount == 4) ? [1, 2, 4, 3]
-                        : (splitCount == 3) ? [1, 2, 3]
-                        : [1, 2]
+        clockwiseOrder := WtmGeometry.BuildSlotCycleOrder(splitCount, isVertical)
         freeRing := []
         for sIdx in clockwiseOrder {
             if (!pinnedSlotMap.Has(sIdx) && sIdx <= slots.Length)
