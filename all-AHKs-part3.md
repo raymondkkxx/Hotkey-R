@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-28 22:25:55  
+> **生成时间**：2026-12-28 23:00:35  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **50 ~ 86** | **37** 个文件 | **9473** 行 | 源码大小 **335.24 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26865** 行 | 源码总大小：**1025.16 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **50 ~ 86** | **37** 个文件 | **9514** 行 | 源码大小 **336.73 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26917** 行 | 源码总大小：**1027.45 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7938 | 346.71 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7949 | 347.52 |
 | 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9454 | 343.2 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 50 ~ 86 | 37 | 9473 | 335.24 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 50 ~ 86 | 37 | 9514 | 336.73 |
 
 ---
 
@@ -26,7 +26,7 @@
 | 52 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
 | 53 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 14.79 | 355 |
 | 54 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 4.13 | 137 |
-| 55 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 14.37 | 430 |
+| 55 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 15.83 | 470 |
 | 56 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 11.17 | 329 |
 | 57 | `EtExplorerAndCommon.ahk` | `Z-Modules\externaltools\EtExplorerAndCommon.ahk` | AutoHotkey 脚本 | 5.37 | 184 |
 | 58 | `EtMarkText.ahk` | `Z-Modules\externaltools\EtMarkText.ahk` | AutoHotkey 脚本 | 9.2 | 277 |
@@ -37,7 +37,7 @@
 | 63 | `__init__.py` | `Z-Modules\icon-layout\app\__init__.py` | Python 脚本 | 0.1 | 2 |
 | 64 | `ahk_sync.py` | `Z-Modules\icon-layout\app\ahk_sync.py` | Python 脚本 | 24.17 | 607 |
 | 65 | `config_store.py` | `Z-Modules\icon-layout\app\config_store.py` | Python 脚本 | 2.68 | 95 |
-| 66 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.18 | 169 |
+| 66 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.22 | 170 |
 | 67 | `designer_window.py` | `Z-Modules\icon-layout\app\designer_window.py` | Python 脚本 | 16.69 | 467 |
 | 68 | `icon-layout_config.json` | `Z-Modules\icon-layout\app\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
 | 69 | `layout_canvas.py` | `Z-Modules\icon-layout\app\layout_canvas.py` | Python 脚本 | 13.42 | 360 |
@@ -1180,14 +1180,14 @@ TriggerWeChat(*) {
 * **相对路径**：`Z-Modules\externaltools\EtBrowserAndPwa.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\externaltools\EtBrowserAndPwa.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：430 行
+* **代码行数**：470 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\externaltools\EtBrowserAndPwa.ahk
 ; 说明: 浏览器新窗口唤起、Chrome PWA 强开与管理器调起、
-;       浏览器标签页快捷关闭/恢复 (close-session.png)、百度网盘 PWA 与 WPS 云盘普通网页窗口
+;       浏览器标签页快捷关闭/恢复 (close-session.png)、百度网盘 PWA、WPS 云盘与 WPS 听记普通网页窗口
 ; ==============================================================================
 
 OpenChromeNewWindow() {
@@ -1611,6 +1611,46 @@ TriggerWpsDrive(*) {
         Run('"' targetExe '" --new-window "' targetUrl '"')
     } catch as err {
         SysUtils.ShowTip("❌ 打开 WPS 云盘失败: " . err.Message, -2000)
+    }
+}
+
+; ==============================================================================
+;           【WPS 听记/速记普通网页窗口 (wps-tingji.png)】
+; ==============================================================================
+
+TriggerWpsTingji(*) {
+    global URL_WpsSuji, PATH_Chrome, PATH_Edge
+    RadialCluster.HideAll()
+    targetUrl := (IsSet(URL_WpsSuji) && URL_WpsSuji != "")
+        ? URL_WpsSuji
+        : "https://suji.wps.cn/"
+
+    targetExe := (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome)) ? PATH_Chrome : ""
+    if (targetExe == "") {
+        for p in [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+    if (targetExe == "" && IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge)) {
+        targetExe := PATH_Edge
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 或 Edge 浏览器", -2000)
+        return
+    }
+
+    try {
+        Run('"' targetExe '" --new-window "' targetUrl '"')
+    } catch as err {
+        SysUtils.ShowTip("❌ 打开 WPS 听记失败: " . err.Message, -2000)
     }
 }
 ````
@@ -3552,7 +3592,7 @@ def send_toast_notification(text: str, duration: int = 1600, tip_type: str = "in
 * **相对路径**：`Z-Modules\icon-layout\app\constants.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\constants.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：169 行
+* **代码行数**：170 行
 
 ````python
 # -*- coding: utf-8 -*-
@@ -3617,7 +3657,7 @@ PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
 # ------------------------------------------------------------------------------
-# Human-friendly Display Labels (All 66 RadialCluster items)
+# Human-friendly Display Labels (All 67 RadialCluster items)
 # ------------------------------------------------------------------------------
 FRIENDLY_LABELS = {
     "prompt_manager": "提示词库",
@@ -3686,6 +3726,7 @@ FRIENDLY_LABELS = {
     "baidunetdisk": "百度网盘 PWA",
     "kubo": "酷播影视搜索",
     "wps": "WPS 云盘",
+    "wps_tingji": "WPS 听记",
 }
 
 # ------------------------------------------------------------------------------

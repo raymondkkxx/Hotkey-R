@@ -1,11 +1,66 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\externaltools\EtAppLaunchers.ahk
-; 说明: 桌面文件夹置顶打开、录音机、记事本自动保存、CopyQ、微信输入法与微信快速唤起
+; 说明: 桌面文件夹/指定项目置顶打开、录音机、记事本自动保存、CopyQ、微信输入法与微信快速唤起
 ; ==============================================================================
 
 OpenDesktopFolderTop() {
-    desktopPath := A_Desktop
+    OpenFolderWindowTop(A_Desktop)
+}
+
+OpenDesktopItemTop(itemName) {
+    cleanName := Trim(String(itemName), " `t`r`n\/")
+    if (cleanName == "")
+        return
+
+    desktopRoot := RTrim(A_Desktop, "\")
+    targetPath  := desktopRoot "\" cleanName
+
+    ; 1. 优先作为桌面文件夹打开（沿用 #e 的置顶与自动分屏逻辑）
+    if DirExist(targetPath) {
+        OpenFolderWindowTop(targetPath, cleanName)
+        return
+    }
+
+    ; 2. 若桌面上是同名文件（无后缀或已带后缀），直接调起
+    exactAttr := FileExist(targetPath)
+    if (exactAttr != "" && !InStr(exactAttr, "D")) {
+        SysUtils.SmartRun(targetPath)
+        return
+    }
+
+    ; 3. 兜底匹配桌面上的同名快捷方式 (.lnk) 或其它常规文件
+    lnkPath := targetPath ".lnk"
+    if FileExist(lnkPath) {
+        try {
+            Run('"' lnkPath '"')
+        } catch as err {
+            SysUtils.ShowTip("❌ 打开快捷方式失败：" . err.Message, -2200)
+        }
+        return
+    }
+
+    matchedFile := ""
+    Loop Files, targetPath ".*", "F" {
+        if (A_LoopFileAttrib ~= "[HS]")
+            continue
+        matchedFile := A_LoopFileFullPath
+        break
+    }
+    if (matchedFile != "") {
+        SysUtils.SmartRun(matchedFile)
+        return
+    }
+
+    SysUtils.ShowTip("⚠️ 桌面上未找到：" . cleanName . "`n(" . targetPath . ")", -2200)
+}
+
+OpenFolderWindowTop(folderPath, displayName := "") {
+    if !DirExist(folderPath) {
+        label := (displayName != "") ? displayName : folderPath
+        SysUtils.ShowTip("⚠️ 文件夹不存在：" . label . "`n" . folderPath, -2200)
+        return
+    }
 
     existingWins := Map()
     try {
@@ -14,7 +69,12 @@ OpenDesktopFolderTop() {
         }
     }
 
-    Run('explorer.exe /n, "' . desktopPath . '"')
+    try {
+        Run('explorer.exe /n, "' . folderPath . '"')
+    } catch as err {
+        SysUtils.ShowTip("❌ 打开文件夹失败：" . err.Message, -2200)
+        return
+    }
 
     newHwnd := 0
     startTime := A_TickCount

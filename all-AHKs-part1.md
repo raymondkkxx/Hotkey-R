@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-28 22:25:55  
+> **生成时间**：2026-12-28 23:00:35  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7938** 行 | 源码大小 **346.71 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26865** 行 | 源码总大小：**1025.16 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7949** 行 | 源码大小 **347.52 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26917** 行 | 源码总大小：**1027.45 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7938 | 346.71 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7949 | 347.52 |
 | 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9454 | 343.2 |
-| 3/3 | `all-AHKs-part3.md` | 50 ~ 86 | 37 | 9473 | 335.24 |
+| 3/3 | `all-AHKs-part3.md` | 50 ~ 86 | 37 | 9514 | 336.73 |
 
 ---
 
@@ -23,16 +23,16 @@
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.31 | 136 |
 | 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 22.11 | 390 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 24.02 | 402 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.16 | 141 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 24.27 | 407 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.22 | 142 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 4.28 | 105 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 22.21 | 277 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 22.54 | 280 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 52.13 | 1296 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
-| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 11.08 | 143 |
+| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 11.24 | 145 |
 | 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.85 | 254 |
 | 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 14.12 | 330 |
 | 15 | `RcHotkeys.ahk` | `Z-Lib\radialcluster\RcHotkeys.ahk` | AutoHotkey 脚本 | 1.84 | 50 |
@@ -617,7 +617,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：402 行
+* **代码行数**：407 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -901,6 +901,11 @@ global CFG_WpsOffsetX           := -10
 global CFG_WpsOffsetY           := -150
 global CFG_WpsSize              := "w47 h36"
 
+; [WPS 听记/速记普通网页窗口 (wps-tingji.png)：紧邻 wps 右侧空位，可通过 icon_layout.py 拖动微调]
+global CFG_WpsTingjiOffsetX     := 43
+global CFG_WpsTingjiOffsetY     := -152
+global CFG_WpsTingjiSize        := "w43 h39"
+
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
 global MIN_DRAG_Y                   := 45
@@ -1032,7 +1037,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：141 行
+* **代码行数**：142 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1158,6 +1163,7 @@ global ICON_PowerShell    := ResolveIconPath("powershell.png")
 global ICON_Pwa           := ResolveIconPath("pwa.png")
 global ICON_BaiduNetdisk  := ResolveIconPath("baidunetdisk.png")
 global ICON_Wps           := ResolveIconPath("wps.png")
+global ICON_WpsTingji     := ResolveIconPath("wps-tingji.png")
 
 ; --- 编辑操作与窗口分屏控制图标 ---
 global ICON_Find          := ResolveIconPath("find.png")
@@ -1592,7 +1598,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：277 行
+* **代码行数**：280 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1863,6 +1869,9 @@ class RadialCluster {
 
         ; 17. WPS 云盘普通网页窗口 (wps.png：左键以普通浏览器新窗口打开指定云盘地址)
         this.AddItem("wps",          "WpsCloudDrive",           ICON_Wps,         CFG_WpsOffsetX,         CFG_WpsOffsetY,         "TriggerWpsDrive",           "",                           "w47 h36", "WPS")
+
+        ; 18. WPS 听记/速记普通网页窗口 (wps-tingji.png：左键以普通浏览器新窗口打开 https://suji.wps.cn/)
+        this.AddItem("wps_tingji",   "WpsTingji",               ICON_WpsTingji,   CFG_WpsTingjiOffsetX,   CFG_WpsTingjiOffsetY,   "TriggerWpsTingji",          "",                           "w43 h39", "听记")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -3986,7 +3995,7 @@ TriggerMinimizeMonitorAll(*) {
 * **相对路径**：`Z-Lib\radialcluster\RcAliases.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcAliases.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：143 行
+* **代码行数**：145 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4132,6 +4141,8 @@ ShowKuboIcon(duration := -1)         => RadialCluster.ShowItem("kubo", duration)
 HideKuboIcon(*)                      => RadialCluster.HideItem("kubo")
 ShowWpsIcon(duration := -1)          => RadialCluster.ShowItem("wps", duration)
 HideWpsIcon(*)                       => RadialCluster.HideItem("wps")
+ShowWpsTingjiIcon(duration := -1)    => RadialCluster.ShowItem("wps_tingji", duration)
+HideWpsTingjiIcon(*)                 => RadialCluster.HideItem("wps_tingji")
 ````
 
 ---

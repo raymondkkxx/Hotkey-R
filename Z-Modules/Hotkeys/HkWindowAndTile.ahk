@@ -68,6 +68,28 @@ F2 & w::RunChromePWA(URL_WpsSuji)
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 
+; --- 1.1 Win + H / S / C / G 打开桌面指定项目（$ 强制走键盘钩子，屏蔽系统原功能） ---
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused)
+$#h::HandleWinDesktopShortcut("Hotkey-R", "h")
+$#s::HandleWinDesktopShortcut("software-guide", "s")
+$#c::HandleWinDesktopShortcut("career", "c")
+$#g::HandleWinDesktopShortcut("graduation-project", "g")
+#HotIf
+
+HandleWinDesktopShortcut(itemName, keyName) {
+    static lastLaunchTicks := Map()
+    nowTick := A_TickCount
+    lastTick := lastLaunchTicks.Has(itemName) ? lastLaunchTicks[itemName] : 0
+
+    ; 防长按连发重复弹出多个窗口，同时持续拦截按键防止触发系统原功能
+    if (lastTick == 0 || (nowTick - lastTick >= 450)) {
+        lastLaunchTicks[itemName] := nowTick
+        SetTimer(OpenDesktopItemTop.Bind(itemName), -1)
+    }
+
+    KeyWait(keyName, "T2.0")
+}
+
 ; --- 2. Win + 鼠标左键 (短击切换槽位/最小化，长按窗口列表) ---
 #HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && !IsAppsKeySideButtonActive() && !IsHomeSideButtonActive()
 
