@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-29 14:17:22  
+> **生成时间**：2026-12-29 16:32:38  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7964** 行 | 源码大小 **348.62 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27160** 行 | 源码总大小：**1036.43 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7965** 行 | 源码大小 **348.68 KB**）  
+> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27238** 行 | 源码总大小：**1040.58 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7964 | 348.62 |
-| 2/3 | `all-AHKs-part2.md` | 33 ~ 50 | 18 | 9621 | 349.28 |
-| 3/3 | `all-AHKs-part3.md` | 51 ~ 87 | 37 | 9575 | 338.54 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7965 | 348.68 |
+| 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9553 | 348.15 |
+| 3/3 | `all-AHKs-part3.md` | 50 ~ 87 | 38 | 9720 | 343.75 |
 
 ---
 
@@ -29,7 +29,7 @@
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 4.28 | 105 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 22.88 | 283 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 22.89 | 283 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 52.13 | 1296 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
 | 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 11.39 | 147 |
@@ -51,7 +51,7 @@
 | 28 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
 | 29 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 30 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 3.12 | 88 |
-| 31 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.05 | 145 |
+| 31 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.1 | 146 |
 | 32 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
 
 ---
@@ -641,277 +641,277 @@ global CFG_CloseSessionDisplayMs    := 3000     ; 关闭/恢复浏览器标签�
 ; [顶部：AI 生产力三核 & 剪贴板图片即时贴图 & 固定置顶锁]
 global CFG_PromptManagerOffsetX := -200     ; 独立提示词管理器 (h42)：位于 CopyQ 与 Undo 之间，避免与横向工具栏重叠
 global CFG_PromptManagerOffsetY := 30
-global CFG_PromptManagerSize    := "h47 w-1"
+global CFG_PromptManagerSize    := "w47 h47"
 global CFG_PromptOffsetX        := -50     ; 提示词悬浮窗 (h30)：12点钟偏左 (冠顶外圈)
 global CFG_PromptOffsetY        := 425
-global CFG_PromptSize           := "h30 w-1"
+global CFG_PromptSize           := "w89 h30"
 global CFG_SnipastePasteOffsetX := -155     ; Snipaste 贴图 (h46)：位于 Gemini 左侧紧邻位置
 global CFG_SnipastePasteOffsetY := -155
-global CFG_SnipastePasteSize    := "h46 w-1"
+global CFG_SnipastePasteSize    := "w36 h46"
 global CFG_OpenAIOffsetX        := -208      ; OpenAI ChatGPT (h46)：紧邻 Snipaste 贴图右侧与 Gemini 上方，零重叠
 global CFG_OpenAIOffsetY        := -104
-global CFG_OpenAISize           := "h41 w-1"
+global CFG_OpenAISize           := "w41 h41"
 global CFG_WeChatOffsetX        := -110        ; 微信 (h46)：位于 OpenAI 右侧，剪贴板传入新图片时同步展示
 global CFG_WeChatOffsetY        := -154
-global CFG_WeChatSize           := "h43 w-1"
+global CFG_WeChatSize           := "w44 h43"
 global CFG_GeminiOffsetX        := -109      ; 原生 Gemini (48x48)：12点钟偏右，与 Prompt 对称并排
 global CFG_GeminiOffsetY        := -106
-global CFG_GeminiSize           := "h44 w-1"
+global CFG_GeminiSize           := "w44 h44"
 global CFG_ClaudeOffsetX        := -160     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
 global CFG_ClaudeOffsetY        := -110
-global CFG_ClaudeSize           := "h44 w-1"
+global CFG_ClaudeSize           := "w44 h44"
 global CFG_PadlockOffsetX       := -63     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
 global CFG_PadlockOffsetY       := -106
-global CFG_PadlockSize          := "h43 w-1"
+global CFG_PadlockSize          := "w43 h43"
 
 ; [聚合多功能全网搜索中心]
 global CFG_QuickAllOffsetX      := -109       ; 聚合搜索 (h44)：12点钟正上方核心带
 global CFG_QuickAllOffsetY      := -53
-global CFG_QuickAllSize         := "h49 w-1"
+global CFG_QuickAllSize         := "w42 h49"
 
 ; [截屏与贴图组]
 global CFG_PixPinOffsetX        := 79       ; PixPin 截图：11点方向偏内圈
 global CFG_PixPinOffsetY        := 88
-global CFG_PixPinSize           := "h39 w-1"
+global CFG_PixPinSize           := "w38 h39"
 global CFG_SnipasteOffsetX      := 38       ; Snipaste 贴图：与 PixPin 相邻呼应
 global CFG_SnipasteOffsetY      := 86
-global CFG_SnipasteSize         := "h42 w-1"
+global CFG_SnipasteSize         := "w33 h42"
 
 ; [OCR 文本识别与 MarkText 摘抄组]
 global CFG_OcrOffsetX           := 210      ; 位于 PixPin(71) 顺时针外侧，避免重叠
 global CFG_OcrOffsetY           := 485
-global CFG_OcrSize              := "h44 w-1"
+global CFG_OcrSize              := "w41 h44"
 global CFG_ExcerptOffsetX       := 120      ; 摘抄图标：位于 OCR(119) 顺时针同轴外侧
 global CFG_ExcerptOffsetY       := 85
-global CFG_ExcerptSize          := "h44 w-1"
+global CFG_ExcerptSize          := "w34 h44"
 
 ; [右上至正右：长/短视频与全网搜索组]
 global CFG_YouTubeOffsetX       := 96       ; YouTube (84x84)：11点半至12点方向
 global CFG_YouTubeOffsetY       := -50
-global CFG_YouTubeSize          := "h37 w-1"
+global CFG_YouTubeSize          := "w89 h37"
 global CFG_GithubOffsetX        := -15      ; GitHub 仓库搜索 (h44)：11点方向，与 YouTube 镜像对称
 global CFG_GithubOffsetY        := -105
-global CFG_GithubSize           := "h44 w-1"
+global CFG_GithubSize           := "w47 h44"
 global CFG_XOffsetX             := 79       ; X (Twitter) (h44)：12点半方向
 global CFG_XOffsetY             := -104
-global CFG_XSize                := "h45 w-1"
+global CFG_XSize                := "w46 h45"
 global CFG_TikTokOffsetX        := 40      ; TikTok (h44)：2点方向
 global CFG_TikTokOffsetY        := 310
-global CFG_TikTokSize           := "h50 w-1"
+global CFG_TikTokSize           := "w38 h50"
 global CFG_RedditOffsetX        := 35       ; Reddit (h44)：2点方向外圈
 global CFG_RedditOffsetY        := -102
-global CFG_RedditSize           := "h42 w-1"
+global CFG_RedditSize           := "w41 h42"
 global CFG_DouYinOffsetX        := 51       ; 抖音 (h44)：2点半方向
 global CFG_DouYinOffsetY        := -55
-global CFG_DouYinSize           := "h42 w-1"
+global CFG_DouYinSize           := "w38 h42"
 global CFG_GoogleOffsetX        := 149      ; Google 搜索 (37x37)：3点半方向
 global CFG_GoogleOffsetY        := 35
-global CFG_GoogleSize           := "h46 w-1"
+global CFG_GoogleSize           := "w46 h46"
 global CFG_GoogleImageOffsetX   := 99      ; Google 图片 (h52)：4点钟方向
 global CFG_GoogleImageOffsetY   := 35
-global CFG_GoogleImageSize      := "h46 w-1"
+global CFG_GoogleImageSize      := "w46 h46"
 
 global CFG_GoogleLensOffsetX    := -210     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
 global CFG_GoogleLensOffsetY    := -155
-global CFG_GoogleLensSize       := "h45 w-1"
+global CFG_GoogleLensSize       := "w45 h45"
 
 ; [Edge 与 Firefox 默认引擎浏览器搜索 (紧邻 Google 附近布局)]
 global CFG_EdgeOffsetX          := 200      ; Edge 搜索：位于 Google 顺时针外侧
 global CFG_EdgeOffsetY          := 36
-global CFG_EdgeSize             := "h44 w-1"
+global CFG_EdgeSize             := "w44 h44"
 global CFG_FirefoxOffsetX       := 311      ; Firefox 搜索：位于 Edge 下方，与全网搜索组呼应
 global CFG_FirefoxOffsetY       := 640
-global CFG_FirefoxSize          := "h44 w-1"
+global CFG_FirefoxSize          := "w43 h44"
 
 ; [国内三大电商比价搜索：淘宝、闲鱼、京东 (紧邻 Firefox 右侧顺延布局)]
 global CFG_ShoppingOffsetX      := 225      ; 电商搜索 (h44)：紧邻 Firefox(213) 顺延外侧
 global CFG_ShoppingOffsetY      := -100
-global CFG_ShoppingSize         := "h42 w-1"
+global CFG_ShoppingSize         := "w42 h42"
 
 ; [Z-Library 电子书搜索 (紧邻电商搜索右侧顺延布局)]
-global CFG_ZLibraryOffsetX      := 179      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
+global CFG_ZLibraryOffsetX      := 169      ; Z-Library (h44)：紧邻 Shopping(203) 右侧顺延
 global CFG_ZLibraryOffsetY      := -7
-global CFG_ZLibrarySize         := "h36 w-1"
+global CFG_ZLibrarySize         := "w87 h36"
 
 ; [Anna's Archive 电子书搜索 (紧邻 Z-Library 右侧水平并排，零重叠)]
-global CFG_AnnaOffsetX          := 58       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
-global CFG_AnnaOffsetY          := -2
-global CFG_AnnaSize             := "h36 w-1"
+global CFG_AnnaOffsetX          := 54       ; Anna's Archive (h44)：紧邻 Z-Library(191, -22) 右侧 51px
+global CFG_AnnaOffsetY          := -4
+global CFG_AnnaSize             := "w105 h36"
 
 ; [硬件工程师元器件与芯片资料搜索：半岛小芯 + 立创商城]
 global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
 global CFG_SemiconductorOffsetY := -170
-global CFG_SemiconductorSize    := "h62 w-1"
+global CFG_SemiconductorSize    := "w64 h62"
 
 ; [TI 参考设计 / PCB 搜索 (pcb.png)：位于悬浮面板右上角，紧邻半导体图标右侧]
 global CFG_PcbOffsetX           := 235      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
 global CFG_PcbOffsetY           := -161
-global CFG_PcbSize              := "h44 w-1"
+global CFG_PcbSize              := "w29 h44"
 
 ; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
 global CFG_MathOffsetX          := 204      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
 global CFG_MathOffsetY          := 87
-global CFG_MathSize             := "h44 w-1"
+global CFG_MathSize             := "w56 h44"
 
 global CFG_ZhihuOffsetX         := 176      ; 知乎 (h44)：位于 X 与 TikTok 之间
 global CFG_ZhihuOffsetY         := -103
-global CFG_ZhihuSize            := "h44 w-1"
+global CFG_ZhihuSize            := "w44 h44"
 
 ; [右下至正下：翻译、纯英英英词典与生词本沉淀组]
 global CFG_TranslateOffsetX     := -160     ; 中英翻译悬浮窗 (48x48)：5点钟偏外
 global CFG_TranslateOffsetY     := -52
-global CFG_TranslateSize        := "h46 w-1"
+global CFG_TranslateSize        := "w51 h46"
 global CFG_EnglishDictOffsetX   := -210     ; 纯英英英词典 (48x48)：紧邻中英翻译左侧，保持黄金交互距
 global CFG_EnglishDictOffsetY   := -52
-global CFG_EnglishDictSize      := "h44 w-1"
+global CFG_EnglishDictSize      := "w44 h44"
 global CFG_OriginalOffsetX      := -265     ; 原句保存 (48x48)：6点钟正下方
 global CFG_OriginalOffsetY      := -55
-global CFG_OriginalSize         := "h48 w-1"
+global CFG_OriginalSize         := "w49 h48"
 
 ; [左下至正左：双 TTS 与多模态发音组]
 global CFG_KokoroOffsetX        := -210     ; Kokoro TTS (h40)：7点钟方向
 global CFG_KokoroOffsetY        := -10
-global CFG_KokoroSize           := "h40 w-1"
+global CFG_KokoroSize           := "w46 h40"
 global CFG_ChatTTSOffsetX       := -48      ; ChatTTS (h55)：8点钟方向
 global CFG_ChatTTSOffsetY       := 665
-global CFG_ChatTTSSize          := "h38 w-1"
+global CFG_ChatTTSSize          := "w46 h38"
 global CFG_YouGlishOffsetX      := -53      ; YouGlish (h32)：9点钟正左侧
 global CFG_YouGlishOffsetY      := 17
-global CFG_YouGlishSize         := "h34 w-1"
+global CFG_YouGlishSize         := "w109 h34"
 
 ; [左下偏外：本地全文与文件搜索组 (Everything & AnyTXT)]
 global CFG_EverythingOffsetX    := -64      ; Everything 悬浮窗 (h40)
 global CFG_EverythingOffsetY    := -51
-global CFG_EverythingSize       := "h44 w-1"
+global CFG_EverythingSize       := "w45 h44"
 global CFG_AnytxtOffsetX        := -160     ; AnyTxt 悬浮窗 (h40)
 global CFG_AnytxtOffsetY        := 670
-global CFG_AnytxtSize           := "h29 w-1"
+global CFG_AnytxtSize           := "w29 h29"
 
 ; [左上/右上内容社区搜索：Bilibili & 小红书]
 global CFG_BilibiliOffsetX      := 187      ; Bilibili (h78)：11点钟方向
 global CFG_BilibiliOffsetY      := -50
-global CFG_BilibiliSize         := "h37 w-1"
+global CFG_BilibiliSize         := "w75 h37"
 global CFG_XiaohongshuOffsetX   := 127      ; 小红书 (h44)：位于 Bilibili 右侧、知乎下方空位
 global CFG_XiaohongshuOffsetY   := -102
-global CFG_XiaohongshuSize      := "h44 w-1"
+global CFG_XiaohongshuSize      := "w45 h44"
 
 ; [剪贴板极速查找、复制、粘贴、删除退格、撤销重做与当前屏幕窗口列表管理器]
 global CFG_PwaOffsetX           := -11      ; Chrome 标签页与 PWA 应用窗口互转 (h44)：位于窗口列表图标左侧
 global CFG_PwaOffsetY           := 83
-global CFG_PwaSize              := "h44 w-1"
+global CFG_PwaSize              := "w44 h44"
 global CFG_WindowsListOffsetX   := -155     ; 屏幕窗口列表图标 (h44)：位于复制图标左侧空位
 global CFG_WindowsListOffsetY   := 83
-global CFG_WindowsListSize      := "h43 w-1"
+global CFG_WindowsListSize      := "w49 h43"
 global CFG_FindOffsetX          := -46      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -6
-global CFG_FindSize             := "h42 w-1"
+global CFG_FindSize             := "w50 h42"
 global CFG_CopyOffsetX          := -75      ; 复制图标 (h44)：紧邻中心偏下左侧
 global CFG_CopyOffsetY          := 38
-global CFG_CopySize             := "h42 w-1"
+global CFG_CopySize             := "w42 h42"
 global CFG_PasteOffsetX         := -28        ; 粘贴图标 (h44)：紧邻复制图标右侧
 global CFG_PasteOffsetY         := 39
-global CFG_PasteSize            := "h40 w-1"
+global CFG_PasteSize            := "w33 h40"
 global CFG_BackspaceOffsetX     := 10       ; 删除退格图标 (h44)：位于粘贴图标右侧
 global CFG_BackspaceOffsetY     := 35
-global CFG_BackspaceSize        := "h47 w-1"
+global CFG_BackspaceSize        := "w39 h47"
 global CFG_UndoOffsetX          := -113     ; 撤销/重做图标 (h42)：位于查找图标左侧，左键Undo / 右键Redo
 global CFG_UndoOffsetY          := 42
-global CFG_UndoSize             := "h34 w-1"
+global CFG_UndoSize             := "w36 h34"
 
 ; [CopyQ 剪贴板历史管理器]
 global CFG_CopyQOffsetX         := -150     ; CopyQ 图标 (h44)：位于 PromptManager 左侧空位
 global CFG_CopyQOffsetY         := 39
-global CFG_CopyQSize            := "h39 w-1"
+global CFG_CopyQSize            := "w36 h39"
 
 ; [微信输入法快速启动]
 global CFG_WeTypeOffsetX        := 168      ; 微信输入法图标 (h44)：位于左下 ChatTTS 左侧空位
 global CFG_WeTypeOffsetY        := 662
-global CFG_WeTypeSize           := "h44 w-1"
+global CFG_WeTypeSize           := "w44 h44"
 
 ; [脚本暂停控制]
 global CFG_PauseOffsetX         := 16        ; 脚本暂停图标 (h44)：左下双 TTS 左侧
 global CFG_PauseOffsetY         := 0
-global CFG_PauseSize            := "h28 w-1"
+global CFG_PauseSize            := "w29 h28"
 
 ; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
 global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
 global CFG_MaximizeOffsetY      := 86
-global CFG_MaximizeSize         := "h45 w-1"
+global CFG_MaximizeSize         := "w41 h45"
 
 global CFG_PinWindowOffsetX     := -105
 global CFG_PinWindowOffsetY     := 130
-global CFG_PinWindowSize        := "h44 w-1"
+global CFG_PinWindowSize        := "w44 h44"
 
 global CFG_DesktopOffsetX       := -106     ; 最小化鼠标所在屏幕全部窗口 (desktop.png)：位于 PinWindow 右侧
 global CFG_DesktopOffsetY       := 83
-global CFG_DesktopSize          := "h42 w-1"
+global CFG_DesktopSize          := "w43 h42"
 
 global CFG_Tile1OffsetX         := -57
 global CFG_Tile1OffsetY         := 132
-global CFG_Tile1Size            := "h38 w-1"
+global CFG_Tile1Size            := "w23 h38"
 
 global CFG_Tile2OffsetX         := -26
 global CFG_Tile2OffsetY         := 132
-global CFG_Tile2Size            := "h37 w-1"
+global CFG_Tile2Size            := "w27 h37"
 
 global CFG_Tile3OffsetX         := 3
 global CFG_Tile3OffsetY         := 132
-global CFG_Tile3Size            := "h38 w-1"
+global CFG_Tile3Size            := "w28 h38"
 
 global CFG_Tile4OffsetX         := 35
 global CFG_Tile4OffsetY         := 132
-global CFG_Tile4Size            := "h40 w-1"
+global CFG_Tile4Size            := "w31 h40"
 
 ; [1/3 屏宽 5 窗口重叠堆叠 (等同于 F2 + 5)]
 global CFG_Tile5OffsetX         := 67
 global CFG_Tile5OffsetY         := 132
-global CFG_Tile5Size            := "h39 w-1"
+global CFG_Tile5Size            := "w30 h39"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
 
 ; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
 global CFG_Tile6OffsetX         := 99
 global CFG_Tile6OffsetY         := 134
-global CFG_Tile6Size            := "h36 w-1"
+global CFG_Tile6Size            := "w32 h36"
 
 ; [VS Code 智能打开当前资源管理器目录/桌面 (等同于 ` + v)]
 global CFG_VSCodeOffsetX        := 158
 global CFG_VSCodeOffsetY        := 88
-global CFG_VSCodeSize           := "h44 w-1"
+global CFG_VSCodeSize           := "w44 h44"
 
 ; [PowerShell 智能打开当前资源管理器目录/桌面 (等同于 ` + p，直接调用不模拟按键，可通过 icon_layout.py 拖动微调)]
 global CFG_PowerShellOffsetX    := -200
 global CFG_PowerShellOffsetY    := 88
-global CFG_PowerShellSize       := "h34 w-1"
+global CFG_PowerShellSize       := "w44 h34"
 
 ; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
 global CFG_CloseSessionOffsetX  := 55
 global CFG_CloseSessionOffsetY  := 40
-global CFG_CloseSessionSize     := "h39 w-1"
+global CFG_CloseSessionSize     := "w39 h39"
 
 ; [百度网盘 PWA 独立网页窗口 (baidunetdisk.png)：位于顶部 WeChat 与 DouYin 之间、Github 上方空位，可通过 icon_layout.py 拖动微调]
 global CFG_BaiduNetdiskOffsetX  := -61
 global CFG_BaiduNetdiskOffsetY  := -151
-global CFG_BaiduNetdiskSize     := "h37 w-1"
+global CFG_BaiduNetdiskSize     := "w48 h37"
 
 ; [酷播影视搜索 (kubo.png)：位于顶部 DouYin 左侧、Reddit 上方空位，可通过 icon_layout.py 拖动微调]
 global CFG_KuboOffsetX          := -4
 global CFG_KuboOffsetY          := -50
-global CFG_KuboSize             := "h36 w-1"
+global CFG_KuboSize             := "w46 h36"
 
 ; [WPS 云盘普通网页窗口 (wps.png)：紧邻 baidunetdisk 右侧空位，可通过 icon_layout.py 拖动微调]
 global CFG_WpsOffsetX           := -10
 global CFG_WpsOffsetY           := -150
-global CFG_WpsSize              := "h36 w-1"
+global CFG_WpsSize              := "w52 h36"
 
 ; [WPS 听记/速记普通网页窗口 (wps-tingji.png)：紧邻 wps 右侧空位，可通过 icon_layout.py 拖动微调]
 global CFG_WpsTingjiOffsetX     := 43
 global CFG_WpsTingjiOffsetY     := -152
-global CFG_WpsTingjiSize        := "h39 w-1"
+global CFG_WpsTingjiSize        := "w39 h39"
 
 ; [AZNude 站点搜索 (az.png)：位于顶部 wps-tingji 与 semiconductor 之间空位，可通过 icon_layout.py 拖动微调]
 global CFG_AzOffsetX            := 130
 global CFG_AzOffsetY            := 133
-global CFG_AzSize               := "h38 w-1"
+global CFG_AzSize               := "w38 h38"
 
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
@@ -1768,122 +1768,122 @@ class RadialCluster {
     ; --- 全部悬浮图标注册清单 (供 icon_layout.py / pinned_cluster_server.py 同步读写) ---
     static RegisterAllItems() {
         ; 1. AI 生产力三核 & 独立提示词管理器 & Snipaste 贴图快捷入口 & 固定置顶锁
-        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "h47 w-1", "词库")
-        this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "h30 w-1")
-        this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "h46 w-1", "贴图")
-        this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "h41 w-1", "GPT")
-        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "h43 w-1", "微信")
-        this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "h44 w-1")
-        this.AddItem("claude",         "ClaudeUploader",          ICON_Claude,        CFG_ClaudeOffsetX,        CFG_ClaudeOffsetY,        "TriggerClaudeUpload",         "TriggerClaudeUploadNewWindow", "h44 w-1", "Claude")
-        this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "h43 w-1", "固定")
+        this.AddItem("prompt_manager", "PromptManagerLauncher",   ICON_PromptManager, CFG_PromptManagerOffsetX, CFG_PromptManagerOffsetY, "TriggerPromptManager",        "OpenPromptManagerSetting",     "w47 h47", "词库")
+        this.AddItem("prompt",         "PromptUploader",          ICON_Prompt,        CFG_PromptOffsetX,        CFG_PromptOffsetY,        "TriggerPromptUpload",         "OpenGeminiPromptUI",           "w89 h30")
+        this.AddItem("snipaste_paste", "SnipastePasteDirect",     ICON_SnipastePaste, CFG_SnipastePasteOffsetX, CFG_SnipastePasteOffsetY, "TriggerSnipastePin",          "TriggerSnipasteSnip",          "w36 h46", "贴图")
+        this.AddItem("openai",         "OpenAIUploader",          ICON_OpenAI,        CFG_OpenAIOffsetX,        CFG_OpenAIOffsetY,        "TriggerOpenAIUpload",         "TriggerOpenAIUploadNewWindow", "w41 h41", "GPT")
+        this.AddItem("wechat",         "WeChatLauncher",          ICON_WeChat,        CFG_WeChatOffsetX,        CFG_WeChatOffsetY,        "TriggerWeChat",               "",                             "w44 h43", "微信")
+        this.AddItem("gemini",         "GeminiUploader",          ICON_Gemini,        CFG_GeminiOffsetX,        CFG_GeminiOffsetY,        "TriggerUpload",               "TriggerUploadNewWindow",       "w44 h44")
+        this.AddItem("claude",         "ClaudeUploader",          ICON_Claude,        CFG_ClaudeOffsetX,        CFG_ClaudeOffsetY,        "TriggerClaudeUpload",         "TriggerClaudeUploadNewWindow", "w44 h44", "Claude")
+        this.AddItem("padlock",        "PinRadialCluster",        ICON_Padlock,       CFG_PadlockOffsetX,       CFG_PadlockOffsetY,       "TriggerPinRadialCluster",     "",                             "w43 h43", "固定")
 
         ; 2. 聚合全网多模态搜索核心
-        this.AddItem("quick-all",    "QuickAllSearcher",        ICON_QuickAll,    CFG_QuickAllOffsetX,    CFG_QuickAllOffsetY,    "TriggerQuickAllSearch",     "OpenQuickAllPromptUI",    "h49 w-1", "ALL")
+        this.AddItem("quick-all",    "QuickAllSearcher",        ICON_QuickAll,    CFG_QuickAllOffsetX,    CFG_QuickAllOffsetY,    "TriggerQuickAllSearch",     "OpenQuickAllPromptUI",    "w42 h49", "ALL")
 
         ; 3. 截屏贴图、OCR 与 MarkText 摘抄
-        this.AddItem("pixpin",       "PixPinLauncher",          ICON_PixPin,      CFG_PixPinOffsetX,      CFG_PixPinOffsetY,      "TriggerPixPin",             "",                        "h39 w-1", "Pin")
-        this.AddItem("snipaste",     "SnipasteLauncher",        ICON_Snipaste,    CFG_SnipasteOffsetX,    CFG_SnipasteOffsetY,    "TriggerSnipasteSnip",       "TriggerSnipastePin",      "h42 w-1", "Snip")
-        this.AddItem("ocr",          "PowerToysOcrLauncher",    ICON_Ocr,         CFG_OcrOffsetX,         CFG_OcrOffsetY,         "TriggerPowerToysOCR",       "",                        "h44 w-1", "OCR")
-        this.AddItem("excerpt",      "ExcerptSaver",            ICON_Excerpt,     CFG_ExcerptOffsetX,     CFG_ExcerptOffsetY,     "TriggerExcerptSave",        "TriggerExcerptSaveNew",   "h44 w-1", "摘")
+        this.AddItem("pixpin",       "PixPinLauncher",          ICON_PixPin,      CFG_PixPinOffsetX,      CFG_PixPinOffsetY,      "TriggerPixPin",             "",                        "w38 h39", "Pin")
+        this.AddItem("snipaste",     "SnipasteLauncher",        ICON_Snipaste,    CFG_SnipasteOffsetX,    CFG_SnipasteOffsetY,    "TriggerSnipasteSnip",       "TriggerSnipastePin",      "w33 h42", "Snip")
+        this.AddItem("ocr",          "PowerToysOcrLauncher",    ICON_Ocr,         CFG_OcrOffsetX,         CFG_OcrOffsetY,         "TriggerPowerToysOCR",       "",                        "w41 h44", "OCR")
+        this.AddItem("excerpt",      "ExcerptSaver",            ICON_Excerpt,     CFG_ExcerptOffsetX,     CFG_ExcerptOffsetY,     "TriggerExcerptSave",        "TriggerExcerptSaveNew",   "w34 h44", "摘")
 
         ; 4. 长短视频与全网搜索
-        this.AddItem("douyin",       "DouYinSearcher",          ICON_DouYin,      CFG_DouYinOffsetX,      CFG_DouYinOffsetY,      "TriggerDouYinSearch",       "OpenDouYinPromptUI",      "h42 w-1")
-        this.AddItem("tiktok",       "TikTokSearcher",          ICON_TikTok,      CFG_TikTokOffsetX,      CFG_TikTokOffsetY,      "TriggerTikTokSearch",       "OpenTikTokPromptUI",      "h50 w-1", "TT")
-        this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "h45 w-1", "X")
-        this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "h42 w-1", "RD")
-        this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "h44 w-1", "知")
-        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "h37 w-1")
-        this.AddItem("xiaohongshu",  "XiaohongshuSearcher",     ICON_Xiaohongshu, CFG_XiaohongshuOffsetX, CFG_XiaohongshuOffsetY, "TriggerXiaohongshuSearch",  "OpenXiaohongshuPromptUI", "h44 w-1", "红书")
-        this.AddItem("youtube",      "YouTubeSearcher",         ICON_YouTube,     CFG_YouTubeOffsetX,     CFG_YouTubeOffsetY,     "TriggerYouTubeSearch",      "OpenYouTubePromptUI",     "h37 w-1", "▶ YT")
-        this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "h44 w-1", "GH")
-        this.AddItem("google",       "GoogleSearcher",          ICON_Google,      CFG_GoogleOffsetX,      CFG_GoogleOffsetY,      "TriggerGoogleSearch",       "OpenGooglePromptUI",      "h46 w-1")
-        this.AddItem("google_image", "GoogleImageSearcher",     ICON_GoogleImage, CFG_GoogleImageOffsetX, CFG_GoogleImageOffsetY, "TriggerGoogleImageSearch", "",                        "h46 w-1")
-        this.AddItem("google_lens",  "GoogleLensSearcher",      ICON_GoogleLens,  CFG_GoogleLensOffsetX,  CFG_GoogleLensOffsetY,  "TriggerGoogleLensPwa",      "TriggerGoogleLensCapture", "h45 w-1", "Lens")
+        this.AddItem("douyin",       "DouYinSearcher",          ICON_DouYin,      CFG_DouYinOffsetX,      CFG_DouYinOffsetY,      "TriggerDouYinSearch",       "OpenDouYinPromptUI",      "w38 h42")
+        this.AddItem("tiktok",       "TikTokSearcher",          ICON_TikTok,      CFG_TikTokOffsetX,      CFG_TikTokOffsetY,      "TriggerTikTokSearch",       "OpenTikTokPromptUI",      "w38 h50", "TT")
+        this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "w46 h45", "X")
+        this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "w41 h42", "RD")
+        this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "w44 h44", "知")
+        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "w75 h37")
+        this.AddItem("xiaohongshu",  "XiaohongshuSearcher",     ICON_Xiaohongshu, CFG_XiaohongshuOffsetX, CFG_XiaohongshuOffsetY, "TriggerXiaohongshuSearch",  "OpenXiaohongshuPromptUI", "w45 h44", "红书")
+        this.AddItem("youtube",      "YouTubeSearcher",         ICON_YouTube,     CFG_YouTubeOffsetX,     CFG_YouTubeOffsetY,     "TriggerYouTubeSearch",      "OpenYouTubePromptUI",     "w89 h37", "▶ YT")
+        this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "w47 h44", "GH")
+        this.AddItem("google",       "GoogleSearcher",          ICON_Google,      CFG_GoogleOffsetX,      CFG_GoogleOffsetY,      "TriggerGoogleSearch",       "OpenGooglePromptUI",      "w46 h46")
+        this.AddItem("google_image", "GoogleImageSearcher",     ICON_GoogleImage, CFG_GoogleImageOffsetX, CFG_GoogleImageOffsetY, "TriggerGoogleImageSearch", "",                        "w46 h46")
+        this.AddItem("google_lens",  "GoogleLensSearcher",      ICON_GoogleLens,  CFG_GoogleLensOffsetX,  CFG_GoogleLensOffsetY,  "TriggerGoogleLensPwa",      "TriggerGoogleLensCapture", "w45 h45", "Lens")
 
         ; 5. Edge 与 Firefox 悬浮搜索
-        this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "h44 w-1", "Edge")
-        this.AddItem("firefox",      "FirefoxSearcher",         ICON_Firefox,     CFG_FirefoxOffsetX,     CFG_FirefoxOffsetY,     "TriggerFirefoxSearch",      "OpenFirefoxPromptUI",     "h44 w-1", "FF")
+        this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "w44 h44", "Edge")
+        this.AddItem("firefox",      "FirefoxSearcher",         ICON_Firefox,     CFG_FirefoxOffsetX,     CFG_FirefoxOffsetY,     "TriggerFirefoxSearch",      "OpenFirefoxPromptUI",     "w43 h44", "FF")
 
         ; 6. 国内三大电商比价搜索
-        this.AddItem("shopping",     "ShoppingSearcher",        ICON_Shopping,    CFG_ShoppingOffsetX,    CFG_ShoppingOffsetY,    "TriggerShoppingSearch",     "OpenShoppingPromptUI",    "h42 w-1", "购")
+        this.AddItem("shopping",     "ShoppingSearcher",        ICON_Shopping,    CFG_ShoppingOffsetX,    CFG_ShoppingOffsetY,    "TriggerShoppingSearch",     "OpenShoppingPromptUI",    "w42 h42", "购")
 
         ; 6.1 Z-Library 电子书搜索
-        this.AddItem("zlibrary",     "ZLibrarySearcher",        ICON_ZLibrary,    CFG_ZLibraryOffsetX,    CFG_ZLibraryOffsetY,    "TriggerZLibrarySearch",     "OpenZLibraryPromptUI",    "h36 w-1", "ZL")
+        this.AddItem("zlibrary",     "ZLibrarySearcher",        ICON_ZLibrary,    CFG_ZLibraryOffsetX,    CFG_ZLibraryOffsetY,    "TriggerZLibrarySearch",     "OpenZLibraryPromptUI",    "w87 h36", "ZL")
 
         ; 6.2 Anna's Archive 电子书搜索
-        this.AddItem("anna",         "AnnaSearcher",            ICON_Anna,        CFG_AnnaOffsetX,        CFG_AnnaOffsetY,        "TriggerAnnaSearch",         "OpenAnnaPromptUI",        "h36 w-1", "Anna")
+        this.AddItem("anna",         "AnnaSearcher",            ICON_Anna,        CFG_AnnaOffsetX,        CFG_AnnaOffsetY,        "TriggerAnnaSearch",         "OpenAnnaPromptUI",        "w105 h36", "Anna")
 
         ; 6.3 硬件工程师元器件与芯片资料搜索 (半岛小芯 + 立创商城)
-        this.AddItem("semiconductor", "SemiconductorSearcher",  ICON_Semiconductor, CFG_SemiconductorOffsetX, CFG_SemiconductorOffsetY, "TriggerSemiconductorSearch", "", "h62 w-1", "芯")
+        this.AddItem("semiconductor", "SemiconductorSearcher",  ICON_Semiconductor, CFG_SemiconductorOffsetX, CFG_SemiconductorOffsetY, "TriggerSemiconductorSearch", "", "w64 h62", "芯")
 
         ; 6.4 3D 数学函数绘图 (CalcPlot3D: gi + 全选 + 粘贴)
-        this.AddItem("math",         "CalcPlot3DLauncher",      ICON_Math,        CFG_MathOffsetX,        CFG_MathOffsetY,        "TriggerCalcPlot3DSearch",   "TriggerCalcPlot3DNewWindow", "h44 w-1", "Math")
+        this.AddItem("math",         "CalcPlot3DLauncher",      ICON_Math,        CFG_MathOffsetX,        CFG_MathOffsetY,        "TriggerCalcPlot3DSearch",   "TriggerCalcPlot3DNewWindow", "w56 h44", "Math")
 
         ; 6.5 TI 参考设计 / PCB 搜索 (左键带 famid 过滤，右键全品类搜索，普通网页窗口打开)
-        this.AddItem("pcb",          "PcbRefDesignSearcher",    ICON_Pcb,         CFG_PcbOffsetX,         CFG_PcbOffsetY,         "TriggerPcbSearch",          "TriggerPcbSearchAll",        "h44 w-1", "PCB")
+        this.AddItem("pcb",          "PcbRefDesignSearcher",    ICON_Pcb,         CFG_PcbOffsetX,         CFG_PcbOffsetY,         "TriggerPcbSearch",          "TriggerPcbSearchAll",        "w29 h44", "PCB")
 
         ; 7. 翻译、纯英英英词典与生词沉淀
-        this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "h46 w-1")
-        this.AddItem("english_dict", "EnglishDictLookup",       ICON_EnglishDict, CFG_EnglishDictOffsetX, CFG_EnglishDictOffsetY, "TriggerEnglishDictLookup",  "",                        "h44 w-1", "EN")
-        this.AddItem("original",     "OriginalSentenceSaver",   ICON_Original,    CFG_OriginalOffsetX,    CFG_OriginalOffsetY,    "TriggerSaveOriginal",       "",                        "h48 w-1")
+        this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "w51 h46")
+        this.AddItem("english_dict", "EnglishDictLookup",       ICON_EnglishDict, CFG_EnglishDictOffsetX, CFG_EnglishDictOffsetY, "TriggerEnglishDictLookup",  "",                        "w44 h44", "EN")
+        this.AddItem("original",     "OriginalSentenceSaver",   ICON_Original,    CFG_OriginalOffsetX,    CFG_OriginalOffsetY,    "TriggerSaveOriginal",       "",                        "w49 h48")
 
         ; 8. 双 TTS 与发音模态
-        this.AddItem("youglish",     "YouGlishUploader",        ICON_YouGlish,    CFG_YouGlishOffsetX,    CFG_YouGlishOffsetY,    "TriggerYouGlish",           "",                        "h34 w-1", "", true)
-        this.AddItem("kokoro_tts",   "KokoroTTSUploader",       ICON_KokoroTTS,   CFG_KokoroOffsetX,      CFG_KokoroOffsetY,      "TriggerKokoroTTS",          "",                        "h40 w-1")
-        this.AddItem("chat_tts",     "ChatTTSUploader",         ICON_ChatTTS,     CFG_ChatTTSOffsetX,     CFG_ChatTTSOffsetY,     "TriggerChatTTS",            "",                        "h38 w-1")
+        this.AddItem("youglish",     "YouGlishUploader",        ICON_YouGlish,    CFG_YouGlishOffsetX,    CFG_YouGlishOffsetY,    "TriggerYouGlish",           "",                        "w109 h34", "", true)
+        this.AddItem("kokoro_tts",   "KokoroTTSUploader",       ICON_KokoroTTS,   CFG_KokoroOffsetX,      CFG_KokoroOffsetY,      "TriggerKokoroTTS",          "",                        "w46 h40")
+        this.AddItem("chat_tts",     "ChatTTSUploader",         ICON_ChatTTS,     CFG_ChatTTSOffsetX,     CFG_ChatTTSOffsetY,     "TriggerChatTTS",            "",                        "w46 h38")
 
         ; 9. 本地双引擎搜索
-        this.AddItem("everything",   "EverythingLauncher",      ICON_Everything,  CFG_EverythingOffsetX,  CFG_EverythingOffsetY,  "TriggerEverythingSearch",   "",                        "h44 w-1", "ET")
-        this.AddItem("anytxt",       "AnytxtLauncher",          ICON_Anytxt,      CFG_AnytxtOffsetX,      CFG_AnytxtOffsetY,      "TriggerAnytxtSearch",       "",                        "h29 w-1", "AT")
+        this.AddItem("everything",   "EverythingLauncher",      ICON_Everything,  CFG_EverythingOffsetX,  CFG_EverythingOffsetY,  "TriggerEverythingSearch",   "",                        "w45 h44", "ET")
+        this.AddItem("anytxt",       "AnytxtLauncher",          ICON_Anytxt,      CFG_AnytxtOffsetX,      CFG_AnytxtOffsetY,      "TriggerAnytxtSearch",       "",                        "w29 h29", "AT")
 
         ; 10. Chrome PWA 双向转换、桌面窗口列表管理、剪贴板查找/复制/粘贴/退格/撤销与 CopyQ 管理器
-        this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "h44 w-1", "PWA")
-        this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "h43 w-1", "窗口")
-        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "h42 w-1", "查找")
-        this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "h42 w-1", "复制")
-        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "h40 w-1", "粘贴")
-        this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "h47 w-1", "删除")
-        this.AddItem("undo",         "QuickUndoLauncher",       ICON_Undo,        CFG_UndoOffsetX,        CFG_UndoOffsetY,        "TriggerUndoAction",         "TriggerRedoAction",             "h34 w-1", "撤销")
-        this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "h39 w-1", "CopyQ")
+        this.AddItem("pwa",          "ChromePwaModeToggle",     ICON_Pwa,         CFG_PwaOffsetX,         CFG_PwaOffsetY,         "TriggerToggleChromeAppMode", "",                              "w44 h44", "PWA")
+        this.AddItem("windows_list", "MonitorWindowList",       ICON_WindowsList, CFG_WindowsListOffsetX, CFG_WindowsListOffsetY, "TriggerMonitorWindowList",  "",                              "w49 h43", "窗口")
+        this.AddItem("find",         "QuickFindLauncher",       ICON_Find,        CFG_FindOffsetX,        CFG_FindOffsetY,        "TriggerFindAction",         "TriggerFindNextAction",         "w50 h42", "查找")
+        this.AddItem("copy",         "QuickCopyLauncher",       ICON_Copy,        CFG_CopyOffsetX,        CFG_CopyOffsetY,        "TriggerCopyAction",         "TriggerSelectAllCopyAction",    "w42 h42", "复制")
+        this.AddItem("paste",        "QuickPasteLauncher",      ICON_Paste,       CFG_PasteOffsetX,       CFG_PasteOffsetY,       "TriggerPasteAction",        "TriggerSelectAllPasteAction",   "w33 h40", "粘贴")
+        this.AddItem("backspace",    "QuickBackspaceLauncher",  ICON_Backspace,   CFG_BackspaceOffsetX,   CFG_BackspaceOffsetY,   "TriggerBackspaceAction",    "TriggerSelectAllBackspaceAction", "w39 h47", "删除")
+        this.AddItem("undo",         "QuickUndoLauncher",       ICON_Undo,        CFG_UndoOffsetX,        CFG_UndoOffsetY,        "TriggerUndoAction",         "TriggerRedoAction",             "w36 h34", "撤销")
+        this.AddItem("copyq",        "CopyQLauncher",           ICON_CopyQ,       CFG_CopyQOffsetX,       CFG_CopyQOffsetY,       "TriggerCopyQ",              "",                              "w36 h39", "CopyQ")
 
         ; 10.1 微信输入法快速启动
-        this.AddItem("wetype",       "WeTypeLauncher",          ICON_WeType,      CFG_WeTypeOffsetX,      CFG_WeTypeOffsetY,      "TriggerWeType",             "",                        "h44 w-1", "微信")
+        this.AddItem("wetype",       "WeTypeLauncher",          ICON_WeType,      CFG_WeTypeOffsetX,      CFG_WeTypeOffsetY,      "TriggerWeType",             "",                        "w44 h44", "微信")
 
         ; 11. 脚本暂停控制
-        this.AddItem("pause",        "PauseScriptLauncher",     ICON_Pause,       CFG_PauseOffsetX,       CFG_PauseOffsetY,       "TriggerPauseScript",        "",                        "h28 w-1", "暂停")
+        this.AddItem("pause",        "PauseScriptLauncher",     ICON_Pause,       CFG_PauseOffsetX,       CFG_PauseOffsetY,       "TriggerPauseScript",        "",                        "w29 h28", "暂停")
 
         ; 12. 桌面全量分屏与窗口控制
-        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "h45 w-1", "最大")
-        this.AddItem("pin_window",   "TogglePinHoverWindow",    ICON_PinWindow,   CFG_PinWindowOffsetX,   CFG_PinWindowOffsetY,   "TriggerTogglePinWindow",    "",                        "h44 w-1", "钉")
-        this.AddItem("show_desktop", "MinimizeMonitorWindows",  ICON_Desktop,     CFG_DesktopOffsetX,     CFG_DesktopOffsetY,     "TriggerMinimizeMonitorAll", "",                        "h42 w-1", "桌面")
-        this.AddItem("tile_1",       "TileMaximizeAll",         ICON_Tile1,       CFG_Tile1OffsetX,       CFG_Tile1OffsetY,       "TriggerTile1",              "",                        "h38 w-1", "1")
-        this.AddItem("tile_2",       "TileSplitTwo",            ICON_Tile2,       CFG_Tile2OffsetX,       CFG_Tile2OffsetY,       "TriggerTile2",              "",                        "h37 w-1", "2")
-        this.AddItem("tile_3",       "TileSplitThree",          ICON_Tile3,       CFG_Tile3OffsetX,       CFG_Tile3OffsetY,       "TriggerTile3",              "",                        "h38 w-1", "3")
-        this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "h40 w-1", "4")
-        this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "h39 w-1", "5")
-        this.AddItem("tile_6",       "TileSplitSix",            ICON_Tile6,       CFG_Tile6OffsetX,       CFG_Tile6OffsetY,       "TriggerTile6",              "",                        "h36 w-1", "6")
+        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "w41 h45", "最大")
+        this.AddItem("pin_window",   "TogglePinHoverWindow",    ICON_PinWindow,   CFG_PinWindowOffsetX,   CFG_PinWindowOffsetY,   "TriggerTogglePinWindow",    "",                        "w44 h44", "钉")
+        this.AddItem("show_desktop", "MinimizeMonitorWindows",  ICON_Desktop,     CFG_DesktopOffsetX,     CFG_DesktopOffsetY,     "TriggerMinimizeMonitorAll", "",                        "w43 h42", "桌面")
+        this.AddItem("tile_1",       "TileMaximizeAll",         ICON_Tile1,       CFG_Tile1OffsetX,       CFG_Tile1OffsetY,       "TriggerTile1",              "",                        "w23 h38", "1")
+        this.AddItem("tile_2",       "TileSplitTwo",            ICON_Tile2,       CFG_Tile2OffsetX,       CFG_Tile2OffsetY,       "TriggerTile2",              "",                        "w27 h37", "2")
+        this.AddItem("tile_3",       "TileSplitThree",          ICON_Tile3,       CFG_Tile3OffsetX,       CFG_Tile3OffsetY,       "TriggerTile3",              "",                        "w28 h38", "3")
+        this.AddItem("tile_4",       "TileSplitFour",           ICON_Tile4,       CFG_Tile4OffsetX,       CFG_Tile4OffsetY,       "TriggerTile4",              "",                        "w31 h40", "4")
+        this.AddItem("tile_5",       "TileStackFive",           ICON_Tile5,       CFG_Tile5OffsetX,       CFG_Tile5OffsetY,       "TriggerTile5",              "",                        "w30 h39", "5")
+        this.AddItem("tile_6",       "TileSplitSix",            ICON_Tile6,       CFG_Tile6OffsetX,       CFG_Tile6OffsetY,       "TriggerTile6",              "",                        "w32 h36", "6")
 
         ; 13. VS Code 与 PowerShell 智能唤起
-        this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "h44 w-1", "VS")
-        this.AddItem("powershell",   "PowerShellLauncher",      ICON_PowerShell,  CFG_PowerShellOffsetX,  CFG_PowerShellOffsetY,  "TriggerPowerShell",         "",                        "h34 w-1", "PS")
+        this.AddItem("vscode",       "VSCodeLauncher",          ICON_VSCode,      CFG_VSCodeOffsetX,      CFG_VSCodeOffsetY,      "OpenExplorerInVSCode",      "",                        "w44 h44", "VS")
+        this.AddItem("powershell",   "PowerShellLauncher",      ICON_PowerShell,  CFG_PowerShellOffsetX,  CFG_PowerShellOffsetY,  "TriggerPowerShell",         "",                        "w44 h34", "PS")
 
         ; 14. 浏览器标签页快捷关闭/恢复 (支持 PWA 窗口，左键 Ctrl+W / 右键 Ctrl+Shift+T，独立 3s 保活)
-        this.AddItem("close_session", "CloseBrowserTab",        ICON_CloseSession, CFG_CloseSessionOffsetX, CFG_CloseSessionOffsetY, "TriggerCloseBrowserTab", "TriggerRestoreBrowserTab", "h39 w-1", "关闭")
+        this.AddItem("close_session", "CloseBrowserTab",        ICON_CloseSession, CFG_CloseSessionOffsetX, CFG_CloseSessionOffsetY, "TriggerCloseBrowserTab", "TriggerRestoreBrowserTab", "w39 h39", "关闭")
 
         ; 15. 百度网盘 PWA 独立网页窗口 (baidunetdisk.png / \ + b)
-        this.AddItem("baidunetdisk", "BaiduNetdiskPWA",         ICON_BaiduNetdisk, CFG_BaiduNetdiskOffsetX, CFG_BaiduNetdiskOffsetY, "TriggerBaiduNetdiskPwa", "", "h37 w-1", "网盘")
+        this.AddItem("baidunetdisk", "BaiduNetdiskPWA",         ICON_BaiduNetdisk, CFG_BaiduNetdiskOffsetX, CFG_BaiduNetdiskOffsetY, "TriggerBaiduNetdiskPwa", "", "w48 h37", "网盘")
 
         ; 16. 酷播影视搜索 (kubo.png：左键搜索剪贴板影视名称/为空打开首页，右键打开首页，普通浏览器新窗口)
-        this.AddItem("kubo",         "KuboSearcher",            ICON_Kubo,        CFG_KuboOffsetX,        CFG_KuboOffsetY,        "TriggerKuboSearch",         "TriggerKuboHome",            "h36 w-1", "酷播")
+        this.AddItem("kubo",         "KuboSearcher",            ICON_Kubo,        CFG_KuboOffsetX,        CFG_KuboOffsetY,        "TriggerKuboSearch",         "TriggerKuboHome",            "w46 h36", "酷播")
 
         ; 17. WPS 云盘普通网页窗口 (wps.png：左键以普通浏览器新窗口打开指定云盘地址)
-        this.AddItem("wps",          "WpsCloudDrive",           ICON_Wps,         CFG_WpsOffsetX,         CFG_WpsOffsetY,         "TriggerWpsDrive",           "",                           "h36 w-1", "WPS")
+        this.AddItem("wps",          "WpsCloudDrive",           ICON_Wps,         CFG_WpsOffsetX,         CFG_WpsOffsetY,         "TriggerWpsDrive",           "",                           "w52 h36", "WPS")
 
         ; 18. WPS 听记/速记普通网页窗口 (wps-tingji.png：左键以普通浏览器新窗口打开 https://suji.wps.cn/)
-        this.AddItem("wps_tingji",   "WpsTingji",               ICON_WpsTingji,   CFG_WpsTingjiOffsetX,   CFG_WpsTingjiOffsetY,   "TriggerWpsTingji",          "",                           "h39 w-1", "听记")
+        this.AddItem("wps_tingji",   "WpsTingji",               ICON_WpsTingji,   CFG_WpsTingjiOffsetX,   CFG_WpsTingjiOffsetY,   "TriggerWpsTingji",          "",                           "w39 h39", "听记")
 
         ; 19. AZNude 站点搜索 (az.png：左键搜索剪贴板关键词/为空打开首页，右键打开首页，普通浏览器新窗口)
-        this.AddItem("az",           "AzSearcher",              ICON_Az,          CFG_AzOffsetX,          CFG_AzOffsetY,          "TriggerAzSearch",           "TriggerAzHome",              "h38 w-1", "AZ")
+        this.AddItem("az",           "AzSearcher",              ICON_Az,          CFG_AzOffsetX,          CFG_AzOffsetY,          "TriggerAzSearch",           "TriggerAzHome",              "w38 h38", "AZ")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -7703,7 +7703,7 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：145 行
+* **代码行数**：146 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -7803,7 +7803,8 @@ class WindowTileManager {
     static Tile(splitCount)                               => WtmTileActions.Tile(splitCount)
     static StackFive()                                    => WtmTileActions.StackFive()
     static CycleAllSlotsClockwise()                       => WtmTileActions.CycleAllSlotsClockwise()
-    static CycleSlotUnderMouse(preserveSize := false)     => WtmTileActions.CycleSlotUnderMouse(preserveSize)
+    static CycleSlotUnderMouse(preserveSize := false, showDesktopAfterAll := false)
+        => WtmTileActions.CycleSlotUnderMouse(preserveSize, showDesktopAfterAll)
     static SwapMonitors()                                 => WtmTileActions.SwapMonitors()
     static TransferWindow(hwnd, srcL, srcT, srcW, srcH, dstL, dstT, dstW, dstH, dstR, dstB)
         => WtmTileActions.TransferWindow(hwnd, srcL, srcT, srcW, srcH, dstL, dstT, dstW, dstH, dstR, dstB)

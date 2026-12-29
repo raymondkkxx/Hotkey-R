@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-29 14:17:22  
+> **生成时间**：2026-12-29 16:32:38  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 50** | **18** 个文件 | **9621** 行 | 源码大小 **349.28 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27160** 行 | 源码总大小：**1036.43 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 49** | **17** 个文件 | **9553** 行 | 源码大小 **348.15 KB**）  
+> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27238** 行 | 源码总大小：**1040.58 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7964 | 348.62 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 50 | 18 | 9621 | 349.28 |
-| 3/3 | `all-AHKs-part3.md` | 51 ~ 87 | 37 | 9575 | 338.54 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7965 | 348.68 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 49 | 17 | 9553 | 348.15 |
+| 3/3 | `all-AHKs-part3.md` | 50 ~ 87 | 38 | 9720 | 343.75 |
 
 ---
 
@@ -30,15 +30,14 @@
 | 39 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 21.23 | 585 |
 | 40 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 2.75 | 117 |
 | 41 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.16 | 182 |
-| 42 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 9.75 | 279 |
+| 42 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 10.05 | 284 |
 | 43 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 18.6 | 581 |
 | 44 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
 | 45 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
 | 46 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
 | 47 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
-| 48 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 35.52 | 972 |
+| 48 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 39.29 | 1044 |
 | 49 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.12 | 554 |
-| 50 | `AzSearch.ahk` | `Z-Modules\browser\AzSearch.ahk` | AutoHotkey 脚本 | 5.21 | 145 |
 
 ---
 
@@ -4698,7 +4697,7 @@ LButton:: {
 
         g_LastAppsKeyLButtonFireTick := nowTick
         g_LastAppsKeyComboFireTick   := nowTick
-        CycleOrMinimizeWindowUnderMouse()
+        CycleOrMinimizeWindowUnderMouse(true)
     }
 }
 
@@ -5376,7 +5375,7 @@ ResetBackslashTapCount() {
 * **相对路径**：`Z-Modules\Hotkeys\HkState.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys\HkState.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：279 行
+* **代码行数**：284 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -5558,7 +5557,7 @@ SelectAllCopyAndShowIcons() {
     }
 }
 
-CycleOrMinimizeWindowUnderMouse() {
+CycleOrMinimizeWindowUnderMouse(showDesktopAfterAll := false) {
     global g_FloatingGuisActive
     if (g_FloatingGuisActive)
         RadialCluster.HideAll()
@@ -5576,9 +5575,14 @@ CycleOrMinimizeWindowUnderMouse() {
     }
 
     prevCycleTick := WindowTileManager.slotCycleLastTick
-    WindowTileManager.CycleSlotUnderMouse(true)
+    prevCycleKey  := WindowTileManager.slotCycleKey
+    prevCycleIdx  := WindowTileManager.slotCycleIndex
+    WindowTileManager.CycleSlotUnderMouse(true, showDesktopAfterAll)
 
-    didSwitch := (WindowTileManager.slotCycleLastTick > 0 && WindowTileManager.slotCycleLastTick != prevCycleTick)
+    didSwitch := (WindowTileManager.slotCycleLastTick > 0
+               && (WindowTileManager.slotCycleLastTick != prevCycleTick
+                || WindowTileManager.slotCycleKey != prevCycleKey
+                || WindowTileManager.slotCycleIndex != prevCycleIdx))
     if (!didSwitch && hoverWin && WinExist("ahk_id " . hoverWin)) {
         if WindowTileManager.IsValidWindowForEvacuate(hoverWin) {
             try {
@@ -8196,7 +8200,7 @@ class WtmState {
 * **相对路径**：`Z-Modules\WindowTileManager\WtmTileActions.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\WindowTileManager\WtmTileActions.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：972 行
+* **代码行数**：1044 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -8757,7 +8761,56 @@ class WtmTileActions {
         }
     }
 
-    static CycleSlotUnderMouse(preserveSize := false) {
+    static MinimizeSlotToDesktop(slotList, candidates, curMon, splitCount, isGlobalFallback, isMaximizedMode, targetSlotIdx, workW, workH) {
+        minimizeTargets := []
+        seenTargets := Map()
+
+        idx := slotList.Length
+        while (idx >= 1) {
+            h := slotList[idx]
+            idx--
+            if (h && !seenTargets.Has(h) && WinExist("ahk_id " . h) && !WtmState.pinnedWindows.Has(h) && WtmWinUtil.IsValidWindowForEvacuate(h)) {
+                seenTargets[h] := true
+                minimizeTargets.Push(h)
+            }
+        }
+
+        ; 补充清理轮换期间新进入该槽位的非置顶可见窗口 (排除覆盖全屏的最大化窗口以免影响其他槽位)
+        if (!isGlobalFallback && !isMaximizedMode && targetSlotIdx > 0) {
+            idx := candidates.Length
+            while (idx >= 1) {
+                h := candidates[idx]
+                idx--
+                if (!h || seenTargets.Has(h) || WtmState.pinnedWindows.Has(h))
+                    continue
+                if (WtmWinUtil.IsWindowCoveringScreen(h, workW, workH))
+                    continue
+                if (WtmGeometry.GetWindowSlotIndex(h, curMon, splitCount) == targetSlotIdx && WtmWinUtil.IsValidWindowForEvacuate(h)) {
+                    seenTargets[h] := true
+                    minimizeTargets.Push(h)
+                }
+            }
+        }
+
+        for h in minimizeTargets {
+            if (!h || !WinExist("ahk_id " . h))
+                continue
+            WtmState.MarkManuallyManaged(h)
+            try {
+                if (WinGetMinMax("ahk_id " . h) != -1) {
+                    DllCall("User32\ShowWindow", "Ptr", h, "Int", 7) ; SW_SHOWMINNOACTIVE，避免底层窗口闪现或抢焦点
+                    if (WinExist("ahk_id " . h) && WinGetMinMax("ahk_id " . h) != -1) {
+                        WinMinimize("ahk_id " . h)
+                    }
+                    if (WinExist("ahk_id " . h) && WinGetMinMax("ahk_id " . h) != -1) {
+                        DllCall("User32\ShowWindow", "Ptr", h, "Int", 6) ; SW_MINIMIZE 兜底
+                    }
+                }
+            }
+        }
+    }
+
+    static CycleSlotUnderMouse(preserveSize := false, showDesktopAfterAll := false) {
         WtmState.CleanPinnedWindows()
 
         oldCoord := A_CoordModeMouse
@@ -8788,7 +8841,20 @@ class WtmTileActions {
         }
         isHoverCovering := isValidHover && WtmWinUtil.IsWindowCoveringScreen(hoverWin, workW, workH)
 
-        splitCount := WtmGeometry.DetectLayoutForCycle(curMon, (isValidHover && !isHoverCovering) ? hoverWin : 0, isHoverCovering ? 0 : hoverMinMax)
+        ; 刚切换至槽位桌面且指针仍停留在空白桌面时，沿用当前屏幕分屏模式防止 6 槽位等布局误重判
+        isRecentSameMonCycle := !isValidHover
+                             && (WtmState.slotCycleLastTick > 0)
+                             && ((A_TickCount - WtmState.slotCycleLastTick) <= WtmState.SLOT_CYCLE_TIMEOUT_MS)
+                             && (WtmState.slotCycleList.Length > 0)
+                             && (InStr(WtmState.slotCycleKey, curMon . "_") == 1)
+                             && WtmState.lastSplitModes.Has(curMon)
+                             && (WtmState.lastSplitModes[curMon] > 1)
+        if (isRecentSameMonCycle) {
+            splitCount := WtmState.lastSplitModes[curMon]
+        } else {
+            splitCount := WtmGeometry.DetectLayoutForCycle(curMon, (isValidHover && !isHoverCovering) ? hoverWin : 0, isHoverCovering ? 0 : hoverMinMax)
+        }
+
         if (preserveSize && splitCount <= 1) {
             prevMode := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : 0
             splitCount := (prevMode > 1) ? prevMode : WtmState.DEFAULT_SPLIT_MODE
@@ -8881,10 +8947,11 @@ class WtmTileActions {
         }
 
         now := A_TickCount
+        minContinueLen := showDesktopAfterAll ? 1 : 2
         isContinuing := (WtmState.slotCycleKey == cycleKey)
                      && (WtmState.slotCycleLastTick > 0)
                      && ((now - WtmState.slotCycleLastTick) <= WtmState.SLOT_CYCLE_TIMEOUT_MS)
-                     && (WtmState.slotCycleList.Length > 1)
+                     && (WtmState.slotCycleList.Length >= minContinueLen)
 
         if (isContinuing) {
             validList := []
@@ -8894,14 +8961,15 @@ class WtmTileActions {
             }
             WtmState.slotCycleList := validList
 
-            if (WtmState.slotCycleList.Length <= 1) {
+            if (WtmState.slotCycleList.Length == 0 || (!showDesktopAfterAll && WtmState.slotCycleList.Length <= 1)) {
                 WtmState.ResetSlotCycle()
                 SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
                 return
             }
 
+            maxCycleIndex := showDesktopAfterAll ? (WtmState.slotCycleList.Length + 1) : WtmState.slotCycleList.Length
             WtmState.slotCycleIndex++
-            if (WtmState.slotCycleIndex > WtmState.slotCycleList.Length)
+            if (WtmState.slotCycleIndex > maxCycleIndex)
                 WtmState.slotCycleIndex := 1
         } else {
             if (slotWins.Length == 0) {
@@ -8915,7 +8983,7 @@ class WtmTileActions {
             isTopCoveredByOther := (!isGlobalFallback && isValidHover && slotWins[1] != hoverWin)
             startAtFirst := (isTopMinimized || isTopCoveredByOther)
 
-            if (!startAtFirst && slotWins.Length <= 1) {
+            if (!startAtFirst && slotWins.Length <= 1 && !showDesktopAfterAll) {
                 WtmState.ResetSlotCycle()
                 SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
                 return
@@ -8924,6 +8992,14 @@ class WtmTileActions {
             WtmState.slotCycleList  := slotWins
             WtmState.slotCycleKey   := cycleKey
             WtmState.slotCycleIndex := startAtFirst ? 1 : 2
+        }
+
+        if (showDesktopAfterAll && WtmState.slotCycleIndex == WtmState.slotCycleList.Length + 1) {
+            this.MinimizeSlotToDesktop(WtmState.slotCycleList, candidates, curMon, splitCount, isGlobalFallback, isMaximizedMode, targetSlotIdx, workW, workH)
+            WtmState.slotCycleLastTick := A_TickCount
+            WtmState.SetSlotCycleResetTimer(-WtmState.SLOT_CYCLE_TIMEOUT_MS)
+            SysUtils.ShowTip((isGlobalFallback || isMaximizedMode) ? "🖥️ [桌面] 已显示当前屏幕桌面" : "🖥️ [桌面] 已显示该槽位桌面", 1400)
+            return
         }
 
         targetHwnd := WtmState.slotCycleList[WtmState.slotCycleIndex]
@@ -9739,164 +9815,6 @@ class WtmWinUtil {
     }
 }
 
-````
-
----
-
-### 50. `Z-Modules\browser\AzSearch.ahk`
-
-* **文件名**：`AzSearch.ahk`
-* **相对路径**：`Z-Modules\browser\AzSearch.ahk`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\browser\AzSearch.ahk`
-* **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：145 行
-
-````autohotkey
-#Requires AutoHotkey v2.0
-; ==============================================================================
-; 文件: Z-Modules\browser\AzSearch.ahk
-; 说明: AZNude 站点搜索 (az.png) 独立普通浏览器窗口调度模块
-;       - 左键：搜索剪贴板/最近划词文本 (https://www.aznude.com/search.html?q={q})，为空时打开首页
-;       - 右键：直接打开首页 (https://www.aznude.com/)
-; ==============================================================================
-
-class AzSearch {
-    static isBusy := false
-
-    ; --- 提取剪贴板 / 最近划词文本 (兼容多行收敛与图片剪贴板拦截) ---
-    static ExtractSearchKeyword(&isImageOnly := false) {
-        global g_LastCopiedText
-        isImageOnly := false
-
-        rawClip := SysUtils.SafeGetClipboard()
-        trimmed := Trim(rawClip, " `t`r`n")
-
-        if (trimmed == "") {
-            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
-             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
-             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
-                isImageOnly := true
-                return ""
-            }
-            trimmed := Trim(g_LastCopiedText, " `t`r`n")
-        }
-
-        if (trimmed == "")
-            return ""
-
-        keyword := RegExReplace(trimmed, "[\r\n\t]+", " ")
-        keyword := RegExReplace(keyword, "\s{2,}", " ")
-        keyword := Trim(keyword, " ")
-
-        if (StrLen(keyword) > 200)
-            keyword := SubStr(keyword, 1, 200)
-
-        return keyword
-    }
-
-    ; --- 解析用于普通网页窗口打开的浏览器可执行路径 (Chrome 优先，Edge 兜底) ---
-    static ResolveBrowserExe() {
-        global PATH_Chrome, PATH_Edge
-        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
-            return PATH_Chrome
-
-        chromeCandidates := [
-            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
-            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
-            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
-        ]
-        for p in chromeCandidates {
-            if (p != "" && FileExist(p))
-                return p
-        }
-
-        if (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge))
-            return PATH_Edge
-
-        return "chrome.exe"
-    }
-
-    ; --- 构建搜索 URL (UTF-8 URL 编码) ---
-    static BuildSearchUrl(keyword) {
-        global URL_Az, URL_AzSearch
-        encoded := SysUtils.UriEncode(keyword)
-
-        if (IsSet(URL_AzSearch) && URL_AzSearch != "")
-            return StrReplace(URL_AzSearch, "{q}", encoded)
-
-        baseUrl := (IsSet(URL_Az) && URL_Az != "")
-            ? RTrim(URL_Az, "/")
-            : "https://www.aznude.com"
-        return baseUrl . "/search.html?q=" . encoded
-    }
-
-    ; --- 内部方法：使用普通浏览器新窗口 (--new-window，不加 --app) 打开目标地址 ---
-    static OpenUrlWindow(targetUrl, tipText) {
-        browserExe := this.ResolveBrowserExe()
-        newWinFlag := InStr(StrLower(browserExe), "firefox.exe") ? "-new-window" : "--new-window"
-
-        try {
-            Run('"' . browserExe . '" ' . newWinFlag . ' "' . targetUrl . '"')
-            SysUtils.ShowTip(tipText, 1600)
-        } catch as err {
-            SysUtils.ShowTip("❌ 启动浏览器打开 AZNude 失败：" . err.Message, 2200)
-        }
-    }
-
-    ; --- 右键入口：直接打开 AZNude 首页 ---
-    static OpenHome(*) {
-        global URL_Az
-        RadialCluster.HideAll()
-
-        if (this.isBusy)
-            return
-
-        this.isBusy := true
-        try {
-            homeUrl := (IsSet(URL_Az) && URL_Az != "") ? URL_Az : "https://www.aznude.com/"
-            this.OpenUrlWindow(homeUrl, "🔎 已打开 AZNude 首页")
-        } finally {
-            this.isBusy := false
-        }
-    }
-
-    ; --- 左键主调度入口：在普通浏览器新窗口执行搜索 ---
-    static Execute(*) {
-        global URL_Az
-        RadialCluster.HideAll()
-
-        if (this.isBusy)
-            return
-
-        isImageOnly := false
-        keyword := this.ExtractSearchKeyword(&isImageOnly)
-        if (keyword == "" && isImageOnly) {
-            SysUtils.ShowTip("⚠️ 当前剪贴板为图片，无可用搜索文本", 1500)
-            return
-        }
-
-        this.isBusy := true
-        try {
-            if (keyword == "") {
-                homeUrl := (IsSet(URL_Az) && URL_Az != "") ? URL_Az : "https://www.aznude.com/"
-                this.OpenUrlWindow(homeUrl, "🔎 剪贴板为空，已打开 AZNude 首页")
-                return
-            }
-
-            targetUrl := this.BuildSearchUrl(keyword)
-            preview := (StrLen(keyword) > 28) ? (SubStr(keyword, 1, 28) . "…") : keyword
-            this.OpenUrlWindow(targetUrl, "🔎 AZNude 搜索：" . preview)
-        } finally {
-            this.isBusy := false
-        }
-    }
-}
-
-; ==============================================================================
-;           【全局悬浮图标回调入口】
-; ==============================================================================
-TriggerAzSearch(*) => AzSearch.Execute()
-TriggerAzHome(*)   => AzSearch.OpenHome()
 ````
 
 ---

@@ -442,7 +442,7 @@ LButton:: {
 RButton:: {
     global g_HomeKeyComboUsed, g_HomePromptFiredThisHold, g_LastHomePromptTick, g_LastHomeDownTick
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_RButtonTapCount := 0
-    global HOME_MAX_HOLD_MS
+    global HOME_MAX_HOLD_MS, HOME_RBUTTON_HOLD_MS
 
     maxHoldMs := IsSet(HOME_MAX_HOLD_MS) ? HOME_MAX_HOLD_MS : 3500
     if (!GetKeyState("Home", "P") && GetKeyState("Home") && (g_LastHomeDownTick > 0) && (A_TickCount - g_LastHomeDownTick >= maxHoldMs)) {
@@ -456,18 +456,25 @@ RButton:: {
 
     g_HomeKeyComboUsed := true
 
-    if (g_HomePromptFiredThisHold || (A_TickCount - g_LastHomePromptTick < 500)) {
+    if (g_HomePromptFiredThisHold || (g_LastHomePromptTick > 0 && (A_TickCount - g_LastHomePromptTick < 500))) {
         KeyWait("RButton", "T0.5")
         return
     }
 
-    isShortClick := KeyWait("RButton", "T0.35")
+    holdMs := IsSet(HOME_RBUTTON_HOLD_MS) ? HOME_RBUTTON_HOLD_MS : 350
+    isShortClick := KeyWait("RButton", "T" . (holdMs / 1000.0))
     if (!isShortClick) {
+        if (!g_HomePromptFiredThisHold) {
+            g_HomePromptFiredThisHold := true
+            g_LastHomePromptTick := A_TickCount
+            SetTimer(() => TriggerCopyQByHotkey(), -1)
+        }
         KeyWait("RButton", "T10.0")
+        g_LastHomePromptTick := A_TickCount
         return
     }
 
-    if (g_HomePromptFiredThisHold || (A_TickCount - g_LastHomePromptTick < 500))
+    if (g_HomePromptFiredThisHold || (g_LastHomePromptTick > 0 && (A_TickCount - g_LastHomePromptTick < 500)))
         return
 
     g_HomePromptFiredThisHold := true
@@ -582,4 +589,66 @@ HandleHomeKey(*) {
         g_LastHomeDownTick          := 0
         g_LastHomeUpTick            := A_TickCount
     }
+}
+
+TriggerCopyQByHotkey() {
+    global APP_CopyQ
+    RadialCluster.HideAll()
+
+    copyqPid := ProcessExist("copyq.exe")
+    if (!copyqPid) {
+        TriggerCopyQ()
+        return
+    }
+
+    wasActive  := WinActive("ahk_exe copyq.exe") ? true : false
+    wasVisible := WinExist("ahk_exe copyq.exe") ? true : false
+
+    ; 仅释放标准修饰键，严禁发送 {Home Up} 导致 AHK 逻辑 Home 状态与物理状态脱节
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{LWin Up}{RWin Up}{Alt Up}")
+    Sleep(15)
+    ; 同时指定虚拟键 vk43 与扫描码 sc02E，兼容中英文输入法及底层快捷键监听
+    SendEvent("{LAlt Down}")
+    Sleep(20)
+    SendEvent("{vk43sc02E}")
+    Sleep(20)
+    SendEvent("{LAlt Up}")
+
+    ; 若触发前 CopyQ 已处于前台，说明 Alt+C 可能用于关闭/切换菜单，不做强制 show 兜底
+    if (wasActive)
+        return
+
+    ; 检测 Alt+C 是否成功唤起 CopyQ（主窗口激活或从托盘变为可见）
+    if (WinWaitActive("ahk_exe copyq.exe", , 0.25))
+        return
+    if (!wasVisible && WinExist("ahk_exe copyq.exe"))
+        return
+
+    ; Alt+C 未响应时，直接通过 copyq.exe show 兜底唤起并提示
+    copyqPath := ""
+    if (IsSet(APP_CopyQ) && APP_CopyQ != "" && FileExist(APP_CopyQ)) {
+        copyqPath := APP_CopyQ
+    } else {
+        oldDHW := DetectHiddenWindows(true)
+        try copyqPath := WinGetProcessPath("ahk_pid " . copyqPid)
+        DetectHiddenWindows(oldDHW)
+    }
+
+    if (copyqPath != "" && FileExist(copyqPath)) {
+        SplitPath(copyqPath,, &workDir)
+        try {
+            Run('"' copyqPath '" show', workDir)
+            if WinWait("ahk_exe copyq.exe", , 2) {
+                Sleep(40)
+                SysUtils.BringToTop(WinExist("ahk_exe copyq.exe"))
+            }
+            SysUtils.ShowTip("ℹ️ Alt+C 未响应，已直接唤起 CopyQ", 1400)
+            return
+        } catch as err {
+            SysUtils.ShowTip("❌ 唤起 CopyQ 失败：" . err.Message, -2200)
+            return
+        }
+    }
+
+    SysUtils.ShowTip("⚠️ Alt+C 未唤起 CopyQ，且未定位到 copyq.exe 路径", -2200)
 }
