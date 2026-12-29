@@ -240,7 +240,7 @@ LButton:: {
 
         g_LastAppsKeyLButtonFireTick := nowTick
         g_LastAppsKeyComboFireTick   := nowTick
-        CycleOrMinimizeWindowUnderMouse()
+        CycleOrMinimizeWindowUnderMouse(true)
     }
 }
 

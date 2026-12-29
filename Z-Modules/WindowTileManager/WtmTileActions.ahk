@@ -556,7 +556,56 @@ class WtmTileActions {
         }
     }
 
-    static CycleSlotUnderMouse(preserveSize := false) {
+    static MinimizeSlotToDesktop(slotList, candidates, curMon, splitCount, isGlobalFallback, isMaximizedMode, targetSlotIdx, workW, workH) {
+        minimizeTargets := []
+        seenTargets := Map()
+
+        idx := slotList.Length
+        while (idx >= 1) {
+            h := slotList[idx]
+            idx--
+            if (h && !seenTargets.Has(h) && WinExist("ahk_id " . h) && !WtmState.pinnedWindows.Has(h) && WtmWinUtil.IsValidWindowForEvacuate(h)) {
+                seenTargets[h] := true
+                minimizeTargets.Push(h)
+            }
+        }
+
+        ; 补充清理轮换期间新进入该槽位的非置顶可见窗口 (排除覆盖全屏的最大化窗口以免影响其他槽位)
+        if (!isGlobalFallback && !isMaximizedMode && targetSlotIdx > 0) {
+            idx := candidates.Length
+            while (idx >= 1) {
+                h := candidates[idx]
+                idx--
+                if (!h || seenTargets.Has(h) || WtmState.pinnedWindows.Has(h))
+                    continue
+                if (WtmWinUtil.IsWindowCoveringScreen(h, workW, workH))
+                    continue
+                if (WtmGeometry.GetWindowSlotIndex(h, curMon, splitCount) == targetSlotIdx && WtmWinUtil.IsValidWindowForEvacuate(h)) {
+                    seenTargets[h] := true
+                    minimizeTargets.Push(h)
+                }
+            }
+        }
+
+        for h in minimizeTargets {
+            if (!h || !WinExist("ahk_id " . h))
+                continue
+            WtmState.MarkManuallyManaged(h)
+            try {
+                if (WinGetMinMax("ahk_id " . h) != -1) {
+                    DllCall("User32\ShowWindow", "Ptr", h, "Int", 7) ; SW_SHOWMINNOACTIVE，避免底层窗口闪现或抢焦点
+                    if (WinExist("ahk_id " . h) && WinGetMinMax("ahk_id " . h) != -1) {
+                        WinMinimize("ahk_id " . h)
+                    }
+                    if (WinExist("ahk_id " . h) && WinGetMinMax("ahk_id " . h) != -1) {
+                        DllCall("User32\ShowWindow", "Ptr", h, "Int", 6) ; SW_MINIMIZE 兜底
+                    }
+                }
+            }
+        }
+    }
+
+    static CycleSlotUnderMouse(preserveSize := false, showDesktopAfterAll := false) {
         WtmState.CleanPinnedWindows()
 
         oldCoord := A_CoordModeMouse
@@ -587,7 +636,20 @@ class WtmTileActions {
         }
         isHoverCovering := isValidHover && WtmWinUtil.IsWindowCoveringScreen(hoverWin, workW, workH)
 
-        splitCount := WtmGeometry.DetectLayoutForCycle(curMon, (isValidHover && !isHoverCovering) ? hoverWin : 0, isHoverCovering ? 0 : hoverMinMax)
+        ; 刚切换至槽位桌面且指针仍停留在空白桌面时，沿用当前屏幕分屏模式防止 6 槽位等布局误重判
+        isRecentSameMonCycle := !isValidHover
+                             && (WtmState.slotCycleLastTick > 0)
+                             && ((A_TickCount - WtmState.slotCycleLastTick) <= WtmState.SLOT_CYCLE_TIMEOUT_MS)
+                             && (WtmState.slotCycleList.Length > 0)
+                             && (InStr(WtmState.slotCycleKey, curMon . "_") == 1)
+                             && WtmState.lastSplitModes.Has(curMon)
+                             && (WtmState.lastSplitModes[curMon] > 1)
+        if (isRecentSameMonCycle) {
+            splitCount := WtmState.lastSplitModes[curMon]
+        } else {
+            splitCount := WtmGeometry.DetectLayoutForCycle(curMon, (isValidHover && !isHoverCovering) ? hoverWin : 0, isHoverCovering ? 0 : hoverMinMax)
+        }
+
         if (preserveSize && splitCount <= 1) {
             prevMode := WtmState.lastSplitModes.Has(curMon) ? WtmState.lastSplitModes[curMon] : 0
             splitCount := (prevMode > 1) ? prevMode : WtmState.DEFAULT_SPLIT_MODE
@@ -680,10 +742,11 @@ class WtmTileActions {
         }
 
         now := A_TickCount
+        minContinueLen := showDesktopAfterAll ? 1 : 2
         isContinuing := (WtmState.slotCycleKey == cycleKey)
                      && (WtmState.slotCycleLastTick > 0)
                      && ((now - WtmState.slotCycleLastTick) <= WtmState.SLOT_CYCLE_TIMEOUT_MS)
-                     && (WtmState.slotCycleList.Length > 1)
+                     && (WtmState.slotCycleList.Length >= minContinueLen)
 
         if (isContinuing) {
             validList := []
@@ -693,14 +756,15 @@ class WtmTileActions {
             }
             WtmState.slotCycleList := validList
 
-            if (WtmState.slotCycleList.Length <= 1) {
+            if (WtmState.slotCycleList.Length == 0 || (!showDesktopAfterAll && WtmState.slotCycleList.Length <= 1)) {
                 WtmState.ResetSlotCycle()
                 SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
                 return
             }
 
+            maxCycleIndex := showDesktopAfterAll ? (WtmState.slotCycleList.Length + 1) : WtmState.slotCycleList.Length
             WtmState.slotCycleIndex++
-            if (WtmState.slotCycleIndex > WtmState.slotCycleList.Length)
+            if (WtmState.slotCycleIndex > maxCycleIndex)
                 WtmState.slotCycleIndex := 1
         } else {
             if (slotWins.Length == 0) {
@@ -714,7 +778,7 @@ class WtmTileActions {
             isTopCoveredByOther := (!isGlobalFallback && isValidHover && slotWins[1] != hoverWin)
             startAtFirst := (isTopMinimized || isTopCoveredByOther)
 
-            if (!startAtFirst && slotWins.Length <= 1) {
+            if (!startAtFirst && slotWins.Length <= 1 && !showDesktopAfterAll) {
                 WtmState.ResetSlotCycle()
                 SysUtils.ShowTip(isGlobalFallback ? "ℹ️ 当前屏幕无被覆盖或最小化窗口" : "ℹ️ 当前槽位无被覆盖窗口", 1000)
                 return
@@ -723,6 +787,14 @@ class WtmTileActions {
             WtmState.slotCycleList  := slotWins
             WtmState.slotCycleKey   := cycleKey
             WtmState.slotCycleIndex := startAtFirst ? 1 : 2
+        }
+
+        if (showDesktopAfterAll && WtmState.slotCycleIndex == WtmState.slotCycleList.Length + 1) {
+            this.MinimizeSlotToDesktop(WtmState.slotCycleList, candidates, curMon, splitCount, isGlobalFallback, isMaximizedMode, targetSlotIdx, workW, workH)
+            WtmState.slotCycleLastTick := A_TickCount
+            WtmState.SetSlotCycleResetTimer(-WtmState.SLOT_CYCLE_TIMEOUT_MS)
+            SysUtils.ShowTip((isGlobalFallback || isMaximizedMode) ? "🖥️ [桌面] 已显示当前屏幕桌面" : "🖥️ [桌面] 已显示该槽位桌面", 1400)
+            return
         }
 
         targetHwnd := WtmState.slotCycleList[WtmState.slotCycleIndex]

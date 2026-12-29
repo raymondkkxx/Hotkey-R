@@ -177,7 +177,7 @@ SelectAllCopyAndShowIcons() {
     }
 }
 
-CycleOrMinimizeWindowUnderMouse() {
+CycleOrMinimizeWindowUnderMouse(showDesktopAfterAll := false) {
     global g_FloatingGuisActive
     if (g_FloatingGuisActive)
         RadialCluster.HideAll()
@@ -195,9 +195,14 @@ CycleOrMinimizeWindowUnderMouse() {
     }
 
     prevCycleTick := WindowTileManager.slotCycleLastTick
-    WindowTileManager.CycleSlotUnderMouse(true)
+    prevCycleKey  := WindowTileManager.slotCycleKey
+    prevCycleIdx  := WindowTileManager.slotCycleIndex
+    WindowTileManager.CycleSlotUnderMouse(true, showDesktopAfterAll)
 
-    didSwitch := (WindowTileManager.slotCycleLastTick > 0 && WindowTileManager.slotCycleLastTick != prevCycleTick)
+    didSwitch := (WindowTileManager.slotCycleLastTick > 0
+               && (WindowTileManager.slotCycleLastTick != prevCycleTick
+                || WindowTileManager.slotCycleKey != prevCycleKey
+                || WindowTileManager.slotCycleIndex != prevCycleIdx))
     if (!didSwitch && hoverWin && WinExist("ahk_id " . hoverWin)) {
         if WindowTileManager.IsValidWindowForEvacuate(hoverWin) {
             try {

@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-29 12:52:41  
+> **生成时间**：2026-12-29 14:17:22  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **50 ~ 86** | **37** 个文件 | **9574** 行 | 源码大小 **338.51 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26999** 行 | 源码总大小：**1030.09 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **51 ~ 87** | **37** 个文件 | **9575** 行 | 源码大小 **338.54 KB**）  
+> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27160** 行 | 源码总大小：**1036.43 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7949 | 347.52 |
-| 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9476 | 344.07 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 50 ~ 86 | 37 | 9574 | 338.51 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7964 | 348.62 |
+| 2/3 | `all-AHKs-part2.md` | 33 ~ 50 | 18 | 9621 | 349.28 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 51 ~ 87 | 37 | 9575 | 338.54 |
 
 ---
 
@@ -21,49 +21,49 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 50 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
-| 51 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
-| 52 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
-| 53 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 14.79 | 355 |
-| 54 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 5.91 | 197 |
-| 55 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 15.83 | 470 |
-| 56 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 11.17 | 329 |
-| 57 | `EtExplorerAndCommon.ahk` | `Z-Modules\externaltools\EtExplorerAndCommon.ahk` | AutoHotkey 脚本 | 5.37 | 184 |
-| 58 | `EtMarkText.ahk` | `Z-Modules\externaltools\EtMarkText.ahk` | AutoHotkey 脚本 | 9.2 | 277 |
-| 59 | `EtQuickFind.ahk` | `Z-Modules\externaltools\EtQuickFind.ahk` | AutoHotkey 脚本 | 6.19 | 189 |
-| 60 | `icon-layout_config.json` | `Z-Modules\icon-layout\icon-layout_config.json` | JSON 配置文件 | 0.21 | 10 |
-| 61 | `icon_layout.py` | `Z-Modules\icon-layout\icon_layout.py` | Python 脚本 | 0.83 | 30 |
-| 62 | `run_test_Python.bat` | `Z-Modules\icon-layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
-| 63 | `__init__.py` | `Z-Modules\icon-layout\app\__init__.py` | Python 脚本 | 0.1 | 2 |
-| 64 | `ahk_sync.py` | `Z-Modules\icon-layout\app\ahk_sync.py` | Python 脚本 | 24.17 | 607 |
-| 65 | `config_store.py` | `Z-Modules\icon-layout\app\config_store.py` | Python 脚本 | 2.68 | 95 |
-| 66 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.22 | 170 |
-| 67 | `designer_window.py` | `Z-Modules\icon-layout\app\designer_window.py` | Python 脚本 | 16.69 | 467 |
-| 68 | `icon-layout_config.json` | `Z-Modules\icon-layout\app\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
-| 69 | `layout_canvas.py` | `Z-Modules\icon-layout\app\layout_canvas.py` | Python 脚本 | 13.42 | 360 |
-| 70 | `qt_compat.py` | `Z-Modules\icon-layout\app\qt_compat.py` | Python 脚本 | 4.3 | 125 |
-| 71 | `PwaConfig.ahk` | `Z-Modules\pwa-manager\PwaConfig.ahk` | AutoHotkey 脚本 | 4.52 | 132 |
-| 72 | `PwaModeConverter.ahk` | `Z-Modules\pwa-manager\PwaModeConverter.ahk` | AutoHotkey 脚本 | 4.8 | 117 |
-| 73 | `PwaSlotTransfer.ahk` | `Z-Modules\pwa-manager\PwaSlotTransfer.ahk` | AutoHotkey 脚本 | 7.41 | 189 |
-| 74 | `PwaUiaHelper.ahk` | `Z-Modules\pwa-manager\PwaUiaHelper.ahk` | AutoHotkey 脚本 | 5.54 | 140 |
-| 75 | `PwaUrlExtractor.ahk` | `Z-Modules\pwa-manager\PwaUrlExtractor.ahk` | AutoHotkey 脚本 | 17.4 | 451 |
-| 76 | `PwaWindowGuard.ahk` | `Z-Modules\pwa-manager\PwaWindowGuard.ahk` | AutoHotkey 脚本 | 6.63 | 196 |
-| 77 | `SsAiUpload.ahk` | `Z-Modules\sitesearch\SsAiUpload.ahk` | AutoHotkey 脚本 | 22.88 | 711 |
-| 78 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
-| 79 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
-| 80 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 17.05 | 506 |
-| 81 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 14.51 | 382 |
-| 82 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 16.84 | 481 |
-| 83 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
-| 84 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
-| 85 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
-| 86 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
+| 51 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
+| 52 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
+| 53 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
+| 54 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 14.79 | 355 |
+| 55 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 5.91 | 197 |
+| 56 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 15.83 | 470 |
+| 57 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 11.17 | 329 |
+| 58 | `EtExplorerAndCommon.ahk` | `Z-Modules\externaltools\EtExplorerAndCommon.ahk` | AutoHotkey 脚本 | 5.37 | 184 |
+| 59 | `EtMarkText.ahk` | `Z-Modules\externaltools\EtMarkText.ahk` | AutoHotkey 脚本 | 9.2 | 277 |
+| 60 | `EtQuickFind.ahk` | `Z-Modules\externaltools\EtQuickFind.ahk` | AutoHotkey 脚本 | 6.19 | 189 |
+| 61 | `icon-layout_config.json` | `Z-Modules\icon-layout\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
+| 62 | `icon_layout.py` | `Z-Modules\icon-layout\icon_layout.py` | Python 脚本 | 0.83 | 30 |
+| 63 | `run_test_Python.bat` | `Z-Modules\icon-layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
+| 64 | `__init__.py` | `Z-Modules\icon-layout\app\__init__.py` | Python 脚本 | 0.1 | 2 |
+| 65 | `ahk_sync.py` | `Z-Modules\icon-layout\app\ahk_sync.py` | Python 脚本 | 24.17 | 607 |
+| 66 | `config_store.py` | `Z-Modules\icon-layout\app\config_store.py` | Python 脚本 | 2.68 | 95 |
+| 67 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.24 | 171 |
+| 68 | `designer_window.py` | `Z-Modules\icon-layout\app\designer_window.py` | Python 脚本 | 16.69 | 467 |
+| 69 | `icon-layout_config.json` | `Z-Modules\icon-layout\app\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
+| 70 | `layout_canvas.py` | `Z-Modules\icon-layout\app\layout_canvas.py` | Python 脚本 | 13.42 | 360 |
+| 71 | `qt_compat.py` | `Z-Modules\icon-layout\app\qt_compat.py` | Python 脚本 | 4.3 | 125 |
+| 72 | `PwaConfig.ahk` | `Z-Modules\pwa-manager\PwaConfig.ahk` | AutoHotkey 脚本 | 4.52 | 132 |
+| 73 | `PwaModeConverter.ahk` | `Z-Modules\pwa-manager\PwaModeConverter.ahk` | AutoHotkey 脚本 | 4.8 | 117 |
+| 74 | `PwaSlotTransfer.ahk` | `Z-Modules\pwa-manager\PwaSlotTransfer.ahk` | AutoHotkey 脚本 | 7.41 | 189 |
+| 75 | `PwaUiaHelper.ahk` | `Z-Modules\pwa-manager\PwaUiaHelper.ahk` | AutoHotkey 脚本 | 5.54 | 140 |
+| 76 | `PwaUrlExtractor.ahk` | `Z-Modules\pwa-manager\PwaUrlExtractor.ahk` | AutoHotkey 脚本 | 17.4 | 451 |
+| 77 | `PwaWindowGuard.ahk` | `Z-Modules\pwa-manager\PwaWindowGuard.ahk` | AutoHotkey 脚本 | 6.63 | 196 |
+| 78 | `SsAiUpload.ahk` | `Z-Modules\sitesearch\SsAiUpload.ahk` | AutoHotkey 脚本 | 22.88 | 711 |
+| 79 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
+| 80 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
+| 81 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 17.05 | 506 |
+| 82 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 14.51 | 382 |
+| 83 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 16.84 | 481 |
+| 84 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
+| 85 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
+| 86 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
+| 87 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
 
 ---
 
 ## 💻 本卷代码正文详情 (Part 3/3)
 
-### 50. `Z-Modules\browser\CalcPlot3DSearch.ahk`
+### 51. `Z-Modules\browser\CalcPlot3DSearch.ahk`
 
 * **文件名**：`CalcPlot3DSearch.ahk`
 * **相对路径**：`Z-Modules\browser\CalcPlot3DSearch.ahk`
@@ -339,7 +339,7 @@ TriggerCalcPlot3DNewWindow(*) => CalcPlot3DSearch.Execute()
 
 ---
 
-### 51. `Z-Modules\browser\KuboSearch.ahk`
+### 52. `Z-Modules\browser\KuboSearch.ahk`
 
 * **文件名**：`KuboSearch.ahk`
 * **相对路径**：`Z-Modules\browser\KuboSearch.ahk`
@@ -529,7 +529,7 @@ TriggerKuboHome(*)   => KuboSearch.OpenHome()
 
 ---
 
-### 52. `Z-Modules\browser\PcbSearch.ahk`
+### 53. `Z-Modules\browser\PcbSearch.ahk`
 
 * **文件名**：`PcbSearch.ahk`
 * **相对路径**：`Z-Modules\browser\PcbSearch.ahk`
@@ -656,7 +656,7 @@ TriggerPcbSearchAll(*) => PcbSearch.Execute()  ; 兼容 RadialCluster.ahk 旧右
 
 ---
 
-### 53. `Z-Modules\browser\SemiconductorSearch.ahk`
+### 54. `Z-Modules\browser\SemiconductorSearch.ahk`
 
 * **文件名**：`SemiconductorSearch.ahk`
 * **相对路径**：`Z-Modules\browser\SemiconductorSearch.ahk`
@@ -1024,7 +1024,7 @@ TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
 
 ---
 
-### 54. `Z-Modules\externaltools\EtAppLaunchers.ahk`
+### 55. `Z-Modules\externaltools\EtAppLaunchers.ahk`
 
 * **文件名**：`EtAppLaunchers.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtAppLaunchers.ahk`
@@ -1234,7 +1234,7 @@ TriggerWeChat(*) {
 
 ---
 
-### 55. `Z-Modules\externaltools\EtBrowserAndPwa.ahk`
+### 56. `Z-Modules\externaltools\EtBrowserAndPwa.ahk`
 
 * **文件名**：`EtBrowserAndPwa.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtBrowserAndPwa.ahk`
@@ -1717,7 +1717,7 @@ TriggerWpsTingji(*) {
 
 ---
 
-### 56. `Z-Modules\externaltools\EtDevTools.ahk`
+### 57. `Z-Modules\externaltools\EtDevTools.ahk`
 
 * **文件名**：`EtDevTools.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtDevTools.ahk`
@@ -2059,7 +2059,7 @@ OpenExplorerInVSCode() {
 
 ---
 
-### 57. `Z-Modules\externaltools\EtExplorerAndCommon.ahk`
+### 58. `Z-Modules\externaltools\EtExplorerAndCommon.ahk`
 
 * **文件名**：`EtExplorerAndCommon.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtExplorerAndCommon.ahk`
@@ -2257,7 +2257,7 @@ GetActiveExplorerPath() {
 
 ---
 
-### 58. `Z-Modules\externaltools\EtMarkText.ahk`
+### 59. `Z-Modules\externaltools\EtMarkText.ahk`
 
 * **文件名**：`EtMarkText.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtMarkText.ahk`
@@ -2547,7 +2547,7 @@ GetMarkTextExePath() {
 
 ---
 
-### 59. `Z-Modules\externaltools\EtQuickFind.ahk`
+### 60. `Z-Modules\externaltools\EtQuickFind.ahk`
 
 * **文件名**：`EtQuickFind.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtQuickFind.ahk`
@@ -2749,7 +2749,7 @@ TriggerFindNextAction(*) {
 
 ---
 
-### 60. `Z-Modules\icon-layout\icon-layout_config.json`
+### 61. `Z-Modules\icon-layout\icon-layout_config.json`
 
 * **文件名**：`icon-layout_config.json`
 * **相对路径**：`Z-Modules\icon-layout\icon-layout_config.json`
@@ -2760,7 +2760,7 @@ TriggerFindNextAction(*) {
 ````json
 {
   "transparency": 15,
-  "lock_aspect": false,
+  "lock_aspect": true,
   "auto_save": true,
   "auto_reload_ahk": true,
   "show_polar_grid": true,
@@ -2772,7 +2772,7 @@ TriggerFindNextAction(*) {
 
 ---
 
-### 61. `Z-Modules\icon-layout\icon_layout.py`
+### 62. `Z-Modules\icon-layout\icon_layout.py`
 
 * **文件名**：`icon_layout.py`
 * **相对路径**：`Z-Modules\icon-layout\icon_layout.py`
@@ -2815,7 +2815,7 @@ if __name__ == "__main__":
 
 ---
 
-### 62. `Z-Modules\icon-layout\run_test_Python.bat`
+### 63. `Z-Modules\icon-layout\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\icon-layout\run_test_Python.bat`
@@ -2903,7 +2903,7 @@ cmd /k
 
 ---
 
-### 63. `Z-Modules\icon-layout\app\__init__.py`
+### 64. `Z-Modules\icon-layout\app\__init__.py`
 
 * **文件名**：`__init__.py`
 * **相对路径**：`Z-Modules\icon-layout\app\__init__.py`
@@ -2918,7 +2918,7 @@ cmd /k
 
 ---
 
-### 64. `Z-Modules\icon-layout\app\ahk_sync.py`
+### 65. `Z-Modules\icon-layout\app\ahk_sync.py`
 
 * **文件名**：`ahk_sync.py`
 * **相对路径**：`Z-Modules\icon-layout\app\ahk_sync.py`
@@ -3538,7 +3538,7 @@ class CodebaseSyncEngine:
 
 ---
 
-### 65. `Z-Modules\icon-layout\app\config_store.py`
+### 66. `Z-Modules\icon-layout\app\config_store.py`
 
 * **文件名**：`config_store.py`
 * **相对路径**：`Z-Modules\icon-layout\app\config_store.py`
@@ -3646,13 +3646,13 @@ def send_toast_notification(text: str, duration: int = 1600, tip_type: str = "in
 
 ---
 
-### 66. `Z-Modules\icon-layout\app\constants.py`
+### 67. `Z-Modules\icon-layout\app\constants.py`
 
 * **文件名**：`constants.py`
 * **相对路径**：`Z-Modules\icon-layout\app\constants.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\constants.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：170 行
+* **代码行数**：171 行
 
 ````python
 # -*- coding: utf-8 -*-
@@ -3717,7 +3717,7 @@ PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
 # ------------------------------------------------------------------------------
-# Human-friendly Display Labels (All 67 RadialCluster items)
+# Human-friendly Display Labels (All 68 RadialCluster items)
 # ------------------------------------------------------------------------------
 FRIENDLY_LABELS = {
     "prompt_manager": "提示词库",
@@ -3787,6 +3787,7 @@ FRIENDLY_LABELS = {
     "kubo": "酷播影视搜索",
     "wps": "WPS 云盘",
     "wps_tingji": "WPS 听记",
+    "az": "AZNude 搜索",
 }
 
 # ------------------------------------------------------------------------------
@@ -3829,7 +3830,7 @@ def enforce_single_instance():
 
 ---
 
-### 67. `Z-Modules\icon-layout\app\designer_window.py`
+### 68. `Z-Modules\icon-layout\app\designer_window.py`
 
 * **文件名**：`designer_window.py`
 * **相对路径**：`Z-Modules\icon-layout\app\designer_window.py`
@@ -4309,7 +4310,7 @@ class LayoutDesigner(QWidget):
 
 ---
 
-### 68. `Z-Modules\icon-layout\app\icon-layout_config.json`
+### 69. `Z-Modules\icon-layout\app\icon-layout_config.json`
 
 * **文件名**：`icon-layout_config.json`
 * **相对路径**：`Z-Modules\icon-layout\app\icon-layout_config.json`
@@ -4332,7 +4333,7 @@ class LayoutDesigner(QWidget):
 
 ---
 
-### 69. `Z-Modules\icon-layout\app\layout_canvas.py`
+### 70. `Z-Modules\icon-layout\app\layout_canvas.py`
 
 * **文件名**：`layout_canvas.py`
 * **相对路径**：`Z-Modules\icon-layout\app\layout_canvas.py`
@@ -4705,7 +4706,7 @@ class LayoutCanvas(QWidget):
 
 ---
 
-### 70. `Z-Modules\icon-layout\app\qt_compat.py`
+### 71. `Z-Modules\icon-layout\app\qt_compat.py`
 
 * **文件名**：`qt_compat.py`
 * **相对路径**：`Z-Modules\icon-layout\app\qt_compat.py`
@@ -4843,7 +4844,7 @@ def has_mod(mods, flag) -> bool:
 
 ---
 
-### 71. `Z-Modules\pwa-manager\PwaConfig.ahk`
+### 72. `Z-Modules\pwa-manager\PwaConfig.ahk`
 
 * **文件名**：`PwaConfig.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaConfig.ahk`
@@ -4988,7 +4989,7 @@ class PwaConfig {
 
 ---
 
-### 72. `Z-Modules\pwa-manager\PwaModeConverter.ahk`
+### 73. `Z-Modules\pwa-manager\PwaModeConverter.ahk`
 
 * **文件名**：`PwaModeConverter.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaModeConverter.ahk`
@@ -5118,7 +5119,7 @@ class PwaModeConverter {
 
 ---
 
-### 73. `Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
+### 74. `Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
 
 * **文件名**：`PwaSlotTransfer.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
@@ -5320,7 +5321,7 @@ class PwaSlotTransfer {
 
 ---
 
-### 74. `Z-Modules\pwa-manager\PwaUiaHelper.ahk`
+### 75. `Z-Modules\pwa-manager\PwaUiaHelper.ahk`
 
 * **文件名**：`PwaUiaHelper.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaUiaHelper.ahk`
@@ -5473,7 +5474,7 @@ class PwaUiaHelper {
 
 ---
 
-### 75. `Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
+### 76. `Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
 
 * **文件名**：`PwaUrlExtractor.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
@@ -5937,7 +5938,7 @@ class PwaUrlExtractor {
 
 ---
 
-### 76. `Z-Modules\pwa-manager\PwaWindowGuard.ahk`
+### 77. `Z-Modules\pwa-manager\PwaWindowGuard.ahk`
 
 * **文件名**：`PwaWindowGuard.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaWindowGuard.ahk`
@@ -6146,7 +6147,7 @@ class PwaWindowGuard {
 
 ---
 
-### 77. `Z-Modules\sitesearch\SsAiUpload.ahk`
+### 78. `Z-Modules\sitesearch\SsAiUpload.ahk`
 
 * **文件名**：`SsAiUpload.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsAiUpload.ahk`
@@ -6870,7 +6871,7 @@ TriggerOpenAIUploadNewWindow(customText := "", autoSend := false) {
 
 ---
 
-### 78. `Z-Modules\sitesearch\SsDesktopTools.ahk`
+### 79. `Z-Modules\sitesearch\SsDesktopTools.ahk`
 
 * **文件名**：`SsDesktopTools.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsDesktopTools.ahk`
@@ -6981,7 +6982,7 @@ SearchAnytxtWithClipboard() {
 
 ---
 
-### 79. `Z-Modules\sitesearch\SsEditorActions.ahk`
+### 80. `Z-Modules\sitesearch\SsEditorActions.ahk`
 
 * **文件名**：`SsEditorActions.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsEditorActions.ahk`
@@ -7319,7 +7320,7 @@ GetTargetWindowUnderMouse(screenX, screenY) {
 
 ---
 
-### 80. `Z-Modules\sitesearch\SsGoogleLens.ahk`
+### 81. `Z-Modules\sitesearch\SsGoogleLens.ahk`
 
 * **文件名**：`SsGoogleLens.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsGoogleLens.ahk`
@@ -7839,7 +7840,7 @@ GetClipboardImageFiles() {
 
 ---
 
-### 81. `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
+### 82. `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
 
 * **文件名**：`SsTriggerAndPrompt.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
@@ -8234,7 +8235,7 @@ OpenPromptUI(*)            => OpenSitePromptManager("gemini")
 
 ---
 
-### 82. `Z-Modules\sitesearch\SsWebSearch.ahk`
+### 83. `Z-Modules\sitesearch\SsWebSearch.ahk`
 
 * **文件名**：`SsWebSearch.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsWebSearch.ahk`
@@ -8728,7 +8729,7 @@ TriggerYouGlish(*) {
 
 ---
 
-### 83. `Z-Modules\symbol-input\run_symbol.vbs`
+### 84. `Z-Modules\symbol-input\run_symbol.vbs`
 
 * **文件名**：`run_symbol.vbs`
 * **相对路径**：`Z-Modules\symbol-input\run_symbol.vbs`
@@ -8754,7 +8755,7 @@ WshShell.Run cmd, 0, False
 
 ---
 
-### 84. `Z-Modules\symbol-input\run_test_Python.bat`
+### 85. `Z-Modules\symbol-input\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\symbol-input\run_test_Python.bat`
@@ -8837,7 +8838,7 @@ exit
 
 ---
 
-### 85. `Z-Modules\symbol-input\symbol_input.py`
+### 86. `Z-Modules\symbol-input\symbol_input.py`
 
 * **文件名**：`symbol_input.py`
 * **相对路径**：`Z-Modules\symbol-input\symbol_input.py`
@@ -9961,7 +9962,7 @@ if __name__ == "__main__":
 
 ---
 
-### 86. `Z-Modules\symbol-input\symbols_config.json`
+### 87. `Z-Modules\symbol-input\symbols_config.json`
 
 * **文件名**：`symbols_config.json`
 * **相对路径**：`Z-Modules\symbol-input\symbols_config.json`
