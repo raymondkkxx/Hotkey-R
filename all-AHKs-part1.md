@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-28 23:00:35  
+> **生成时间**：2026-12-29 12:52:41  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
 > **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7949** 行 | 源码大小 **347.52 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26917** 行 | 源码总大小：**1027.45 KB**  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26999** 行 | 源码总大小：**1030.09 KB**  
 
 ---
 
@@ -12,8 +12,8 @@
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7949 | 347.52 |
-| 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9454 | 343.2 |
-| 3/3 | `all-AHKs-part3.md` | 50 ~ 86 | 37 | 9514 | 336.73 |
+| 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9476 | 344.07 |
+| 3/3 | `all-AHKs-part3.md` | 50 ~ 86 | 37 | 9574 | 338.51 |
 
 ---
 
@@ -803,10 +803,10 @@ global CFG_WindowsListSize      := "w49 h43"
 global CFG_FindOffsetX          := -46      ; 查找图标 (find.png, h42)：紧邻复制图标左侧，左键 Ctrl+F 搜索剪贴板文本 / 右键 F3 查找下一个
 global CFG_FindOffsetY          := -6
 global CFG_FindSize             := "w50 h42"
-global CFG_CopyOffsetX          := -35      ; 复制图标 (h44)：紧邻中心偏下左侧
+global CFG_CopyOffsetX          := -75      ; 复制图标 (h44)：紧邻中心偏下左侧
 global CFG_CopyOffsetY          := 38
 global CFG_CopySize             := "w42 h42"
-global CFG_PasteOffsetX         := -73        ; 粘贴图标 (h44)：紧邻复制图标右侧
+global CFG_PasteOffsetX         := -28        ; 粘贴图标 (h44)：紧邻复制图标右侧
 global CFG_PasteOffsetY         := 39
 global CFG_PasteSize            := "w33 h40"
 global CFG_BackspaceOffsetX     := 10       ; 删除退格图标 (h44)：位于粘贴图标右侧

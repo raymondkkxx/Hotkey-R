@@ -215,6 +215,8 @@ global URL_Kubo               := "https://kubb.tv/"
 global URL_KuboSearch         := "https://kubb.tv/search/{q}"
 global URL_Vidhub             := "https://vidhub.cc/"
 global URL_VidhubSearch       := "https://vidhub.cc/vodsearch/-------------.html?wd={q}"
+global URL_Az                 := "https://www.aznude.com/"
+global URL_AzSearch           := "https://www.aznude.com/search.html?q={q}"
 
 ; --- 外部软件动态探测 ---
 global APP_Telegram := EnvGet("APPDATA") "\Telegram Desktop\Telegram.exe"

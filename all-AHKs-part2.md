@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-28 23:00:35  
+> **生成时间**：2026-12-29 12:52:41  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 49** | **17** 个文件 | **9454** 行 | 源码大小 **343.2 KB**）  
-> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26917** 行 | 源码总大小：**1027.45 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 49** | **17** 个文件 | **9476** 行 | 源码大小 **344.07 KB**）  
+> **全局总计**：共 **3** 卷 | **86** 个模块与脚本 | 总行数：**26999** 行 | 源码总大小：**1030.09 KB**  
 
 ---
 
@@ -12,8 +12,8 @@
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7949 | 347.52 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 49 | 17 | 9454 | 343.2 |
-| 3/3 | `all-AHKs-part3.md` | 50 ~ 86 | 37 | 9514 | 336.73 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 49 | 17 | 9476 | 344.07 |
+| 3/3 | `all-AHKs-part3.md` | 50 ~ 86 | 37 | 9574 | 338.51 |
 
 ---
 
@@ -31,7 +31,7 @@
 | 40 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 2.75 | 117 |
 | 41 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.16 | 182 |
 | 42 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 9.75 | 279 |
-| 43 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 17.73 | 559 |
+| 43 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 18.6 | 581 |
 | 44 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
 | 45 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
 | 46 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
@@ -5667,7 +5667,7 @@ NavigateBackUnderMouse(fromSideButton := false) {
 * **相对路径**：`Z-Modules\Hotkeys\HkWindowAndTile.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys\HkWindowAndTile.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：559 行
+* **代码行数**：581 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -5739,6 +5739,28 @@ F2 & a::SysUtils.SmartRun(APP_QuickStart)
 F2 & w::RunChromePWA(URL_WpsSuji)
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
+
+; --- 1.1 Win + H / S / C / G 打开桌面指定项目（$ 强制走键盘钩子，屏蔽系统原功能） ---
+#HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused)
+$#h::HandleWinDesktopShortcut("Hotkey-R", "h")
+$#s::HandleWinDesktopShortcut("software-guide", "s")
+$#c::HandleWinDesktopShortcut("career", "c")
+$#g::HandleWinDesktopShortcut("graduation-project", "g")
+#HotIf
+
+HandleWinDesktopShortcut(itemName, keyName) {
+    static lastLaunchTicks := Map()
+    nowTick := A_TickCount
+    lastTick := lastLaunchTicks.Has(itemName) ? lastLaunchTicks[itemName] : 0
+
+    ; 防长按连发重复弹出多个窗口，同时持续拦截按键防止触发系统原功能
+    if (lastTick == 0 || (nowTick - lastTick >= 450)) {
+        lastLaunchTicks[itemName] := nowTick
+        SetTimer(OpenDesktopItemTop.Bind(itemName), -1)
+    }
+
+    KeyWait(keyName, "T2.0")
+}
 
 ; --- 2. Win + 鼠标左键 (短击切换槽位/最小化，长按窗口列表) ---
 #HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused) && !IsAppsKeySideButtonActive() && !IsHomeSideButtonActive()
