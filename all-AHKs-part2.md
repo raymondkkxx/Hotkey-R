@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-29 16:32:38  
+> **生成时间**：2026-12-30 11:15:09  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 49** | **17** 个文件 | **9553** 行 | 源码大小 **348.15 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27238** 行 | 源码总大小：**1040.58 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 49** | **17** 个文件 | **9622** 行 | 源码大小 **350.69 KB**）  
+> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27307** 行 | 源码总大小：**1043.12 KB**  
 
 ---
 
@@ -12,7 +12,7 @@
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7965 | 348.68 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 49 | 17 | 9553 | 348.15 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 49 | 17 | 9622 | 350.69 |
 | 3/3 | `all-AHKs-part3.md` | 50 ~ 87 | 38 | 9720 | 343.75 |
 
 ---
@@ -27,7 +27,7 @@
 | 36 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
 | 37 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 11.55 | 272 |
 | 38 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 11.18 | 432 |
-| 39 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 21.23 | 585 |
+| 39 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 23.77 | 654 |
 | 40 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 2.75 | 117 |
 | 41 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.16 | 182 |
 | 42 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 10.05 | 284 |
@@ -4452,7 +4452,7 @@ $!Left::NavigateBackUnderMouse(false)
 * **相对路径**：`Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：585 行
+* **代码行数**：654 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4899,7 +4899,7 @@ LButton:: {
 RButton:: {
     global g_HomeKeyComboUsed, g_HomePromptFiredThisHold, g_LastHomePromptTick, g_LastHomeDownTick
     global g_DragStartX := 0, g_DragStartY := 0, g_DragStartTime := 0, g_RButtonTapCount := 0
-    global HOME_MAX_HOLD_MS
+    global HOME_MAX_HOLD_MS, HOME_RBUTTON_HOLD_MS
 
     maxHoldMs := IsSet(HOME_MAX_HOLD_MS) ? HOME_MAX_HOLD_MS : 3500
     if (!GetKeyState("Home", "P") && GetKeyState("Home") && (g_LastHomeDownTick > 0) && (A_TickCount - g_LastHomeDownTick >= maxHoldMs)) {
@@ -4913,18 +4913,25 @@ RButton:: {
 
     g_HomeKeyComboUsed := true
 
-    if (g_HomePromptFiredThisHold || (A_TickCount - g_LastHomePromptTick < 500)) {
+    if (g_HomePromptFiredThisHold || (g_LastHomePromptTick > 0 && (A_TickCount - g_LastHomePromptTick < 500))) {
         KeyWait("RButton", "T0.5")
         return
     }
 
-    isShortClick := KeyWait("RButton", "T0.35")
+    holdMs := IsSet(HOME_RBUTTON_HOLD_MS) ? HOME_RBUTTON_HOLD_MS : 350
+    isShortClick := KeyWait("RButton", "T" . (holdMs / 1000.0))
     if (!isShortClick) {
+        if (!g_HomePromptFiredThisHold) {
+            g_HomePromptFiredThisHold := true
+            g_LastHomePromptTick := A_TickCount
+            SetTimer(() => TriggerCopyQByHotkey(), -1)
+        }
         KeyWait("RButton", "T10.0")
+        g_LastHomePromptTick := A_TickCount
         return
     }
 
-    if (g_HomePromptFiredThisHold || (A_TickCount - g_LastHomePromptTick < 500))
+    if (g_HomePromptFiredThisHold || (g_LastHomePromptTick > 0 && (A_TickCount - g_LastHomePromptTick < 500)))
         return
 
     g_HomePromptFiredThisHold := true
@@ -5039,6 +5046,68 @@ HandleHomeKey(*) {
         g_LastHomeDownTick          := 0
         g_LastHomeUpTick            := A_TickCount
     }
+}
+
+TriggerCopyQByHotkey() {
+    global APP_CopyQ
+    RadialCluster.HideAll()
+
+    copyqPid := ProcessExist("copyq.exe")
+    if (!copyqPid) {
+        TriggerCopyQ()
+        return
+    }
+
+    wasActive  := WinActive("ahk_exe copyq.exe") ? true : false
+    wasVisible := WinExist("ahk_exe copyq.exe") ? true : false
+
+    ; 仅释放标准修饰键，严禁发送 {Home Up} 导致 AHK 逻辑 Home 状态与物理状态脱节
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{LWin Up}{RWin Up}{Alt Up}")
+    Sleep(15)
+    ; 同时指定虚拟键 vk43 与扫描码 sc02E，兼容中英文输入法及底层快捷键监听
+    SendEvent("{LAlt Down}")
+    Sleep(20)
+    SendEvent("{vk43sc02E}")
+    Sleep(20)
+    SendEvent("{LAlt Up}")
+
+    ; 若触发前 CopyQ 已处于前台，说明 Alt+C 可能用于关闭/切换菜单，不做强制 show 兜底
+    if (wasActive)
+        return
+
+    ; 检测 Alt+C 是否成功唤起 CopyQ（主窗口激活或从托盘变为可见）
+    if (WinWaitActive("ahk_exe copyq.exe", , 0.25))
+        return
+    if (!wasVisible && WinExist("ahk_exe copyq.exe"))
+        return
+
+    ; Alt+C 未响应时，直接通过 copyq.exe show 兜底唤起并提示
+    copyqPath := ""
+    if (IsSet(APP_CopyQ) && APP_CopyQ != "" && FileExist(APP_CopyQ)) {
+        copyqPath := APP_CopyQ
+    } else {
+        oldDHW := DetectHiddenWindows(true)
+        try copyqPath := WinGetProcessPath("ahk_pid " . copyqPid)
+        DetectHiddenWindows(oldDHW)
+    }
+
+    if (copyqPath != "" && FileExist(copyqPath)) {
+        SplitPath(copyqPath,, &workDir)
+        try {
+            Run('"' copyqPath '" show', workDir)
+            if WinWait("ahk_exe copyq.exe", , 2) {
+                Sleep(40)
+                SysUtils.BringToTop(WinExist("ahk_exe copyq.exe"))
+            }
+            SysUtils.ShowTip("ℹ️ Alt+C 未响应，已直接唤起 CopyQ", 1400)
+            return
+        } catch as err {
+            SysUtils.ShowTip("❌ 唤起 CopyQ 失败：" . err.Message, -2200)
+            return
+        }
+    }
+
+    SysUtils.ShowTip("⚠️ Alt+C 未唤起 CopyQ，且未定位到 copyq.exe 路径", -2200)
 }
 ````
 
