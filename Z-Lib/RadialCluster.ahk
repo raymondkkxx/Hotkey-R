@@ -208,7 +208,7 @@ class RadialCluster {
         this.AddItem("math",         "CalcPlot3DLauncher",      ICON_Math,        CFG_MathOffsetX,        CFG_MathOffsetY,        "TriggerCalcPlot3DSearch",   "TriggerCalcPlot3DNewWindow", "w56 h44", "Math")
 
         ; 6.5 TI 参考设计 / PCB 搜索 (左键带 famid 过滤，右键全品类搜索，普通网页窗口打开)
-        this.AddItem("pcb",          "PcbRefDesignSearcher",    ICON_Pcb,         CFG_PcbOffsetX,         CFG_PcbOffsetY,         "TriggerPcbSearch",          "TriggerPcbSearchAll",        "w29 h44", "PCB")
+        this.AddItem("pcb",          "PcbRefDesignSearcher",    ICON_Pcb,         CFG_PcbOffsetX,         CFG_PcbOffsetY,         "TriggerPcbSearch",          "TriggerPcbSearchAll",        "w45 h66", "PCB")
 
         ; 7. 翻译、纯英英英词典与生词沉淀
         this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "w51 h46")

@@ -115,14 +115,14 @@ global CFG_AnnaOffsetY          := -4
 global CFG_AnnaSize             := "w105 h36"
 
 ; [硬件工程师元器件与芯片资料搜索：半岛小芯 + 立创商城]
-global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
+global CFG_SemiconductorOffsetX := 155      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
 global CFG_SemiconductorOffsetY := -170
 global CFG_SemiconductorSize    := "w64 h62"
 
 ; [TI 参考设计 / PCB 搜索 (pcb.png)：位于悬浮面板右上角，紧邻半导体图标右侧]
-global CFG_PcbOffsetX           := 235      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
-global CFG_PcbOffsetY           := -161
-global CFG_PcbSize              := "w29 h44"
+global CFG_PcbOffsetX           := 220      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
+global CFG_PcbOffsetY           := -175
+global CFG_PcbSize              := "w45 h66"
 
 ; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
 global CFG_MathOffsetX          := 204      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位

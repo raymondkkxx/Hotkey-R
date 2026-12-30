@@ -1,5 +1,5 @@
 {
-  "active_index": 6,
+  "active_index": 8,
   "presets": [
     {
       "name": "Reddit真实讨论",
@@ -40,6 +40,11 @@
       "name": "痞客邦",
       "mode": "suffix",
       "content": " 痞客邦"
+    },
+    {
+      "name": "是什么意思",
+      "mode": "suffix",
+      "content": "是什么意思"
     }
   ]
 }
