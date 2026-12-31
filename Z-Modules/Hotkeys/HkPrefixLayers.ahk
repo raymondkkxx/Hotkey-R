@@ -7,6 +7,7 @@
 ; --- 1. 反引号 ( ` ) 复合导航映射层 (PWA 已移交 JSON 动态管理) ---
 ` & q::SysUtils.SmartRun(APP_QuickOpenURL)
 ` & 1::OpenChromeNewWindow()
+` & 4::RunXournalPP()
 ` & 8::SysUtils.SmartRun(APP_Telegram)
 ` & 9::SysUtils.SmartRun(APP_Restart)
 ` & 0::SysUtils.SmartRun(APP_Shutdown)
@@ -19,7 +20,7 @@
 ` & v::OpenExplorerInVSCode()
 ` & w::SysUtils.SmartRun(APP_WorkBuddy)
 ` & s::RunCreateShortcut()
-` & r::RunXournalPP()
+` & r::RunChromePWA(URL_Reddit)
 ` & b::LaunchCreateBlank()
 ` & y::RunChromePWA(URL_YouTube)
 

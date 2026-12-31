@@ -25,7 +25,7 @@
     "prefix": "`",
     "key": "4",
     "url": "https://gitee.com/dashboard/projects",
-    "enabled": true
+    "enabled": false
   },
   {
     "name": "YouTube",

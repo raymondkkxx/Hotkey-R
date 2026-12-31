@@ -51,8 +51,8 @@ class WtmWinUtil {
         "allegro.exe", true,
         "orcad.exe", true,
         "proteus.exe", true,
-        "xournalpp.exe", true,
-        "xournalpp-wrapper.exe", true,
+        ; "xournalpp.exe", true,          ; 已移除忽略，启用新开窗口自动槽位吸附
+        ; "xournalpp-wrapper.exe", true,  ; 已移除忽略，启用新开窗口自动槽位吸附
         "wacom_tabletuser.exe", true,
         "wacomcenter.exe", true,
         "wacom_desktopcenter.exe", true,
