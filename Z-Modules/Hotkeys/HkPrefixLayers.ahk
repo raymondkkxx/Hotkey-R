@@ -21,6 +21,7 @@
 ` & s::RunCreateShortcut()
 ` & r::RunXournalPP()
 ` & b::LaunchCreateBlank()
+` & y::RunChromePWA(URL_YouTube)
 
 ` & vkBC::LaunchSymbolInput(0)
 ` & vkBE::LaunchSymbolInput(1)
@@ -98,7 +99,9 @@ ResetBacktickTapCount() {
 }
 \ & f::OpenFirefoxNewWindow()
 \ & e::OpenEdgeNewWindow()
-\ & s::SysUtils.SmartRun(APP_StartupQuickAdd)
+\ & i::SysUtils.SmartRun(APP_FuckIDM)
+; \ & s::SysUtils.SmartRun(APP_StartupQuickAdd)  ; 已释放给 \ + s (APP_SecurityCenter)
+\ & s::SysUtils.SmartRun(APP_SecurityCenter)
 \ & RButton::WindowTileManager.CycleAllSlotsClockwise()
 
 TriggerPauseScript(*) {

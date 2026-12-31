@@ -212,7 +212,7 @@ global CFG_PauseSize            := "w29 h28"
 ; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
 global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
 global CFG_MaximizeOffsetY      := 86
-global CFG_MaximizeSize         := "w41 h45"
+global CFG_MaximizeSize         := "w39 h39"
 
 global CFG_PinWindowOffsetX     := -105
 global CFG_PinWindowOffsetY     := 130
@@ -291,8 +291,8 @@ global CFG_AzSize               := "w38 h38"
 
 ; [Google Scholar 学术搜索 (google-scholar.png)：紧邻 az 右侧空位，可通过 icon_layout.py 拖动微调]
 global CFG_GoogleScholarOffsetX := 90
-global CFG_GoogleScholarOffsetY := -155
-global CFG_GoogleScholarSize    := "w44 h44"
+global CFG_GoogleScholarOffsetY := -158
+global CFG_GoogleScholarSize    := "w53 h49"
 
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35

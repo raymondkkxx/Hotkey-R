@@ -187,7 +187,7 @@ class RadialCluster {
         this.AddItem("google",         "GoogleSearcher",          ICON_Google,        CFG_GoogleOffsetX,        CFG_GoogleOffsetY,        "TriggerGoogleSearch",        "OpenGooglePromptUI",        "w46 h46")
         this.AddItem("google_image",   "GoogleImageSearcher",     ICON_GoogleImage,   CFG_GoogleImageOffsetX,   CFG_GoogleImageOffsetY,   "TriggerGoogleImageSearch",   "",                          "w46 h46")
         this.AddItem("google_lens",    "GoogleLensSearcher",      ICON_GoogleLens,    CFG_GoogleLensOffsetX,    CFG_GoogleLensOffsetY,    "TriggerGoogleLensPwa",       "TriggerGoogleLensCapture",  "w45 h45", "Lens")
-        this.AddItem("google_scholar", "GoogleScholarSearcher",   ICON_GoogleScholar, CFG_GoogleScholarOffsetX, CFG_GoogleScholarOffsetY, "TriggerGoogleScholarSearch", "OpenGoogleScholarPromptUI", "w44 h44", "学术")
+        this.AddItem("google_scholar", "GoogleScholarSearcher",   ICON_GoogleScholar, CFG_GoogleScholarOffsetX, CFG_GoogleScholarOffsetY, "TriggerGoogleScholarSearch", "OpenGoogleScholarPromptUI", "w53 h49", "学术")
 
         ; 5. Edge 与 Firefox 悬浮搜索
         this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "w44 h44", "Edge")
@@ -242,7 +242,7 @@ class RadialCluster {
         this.AddItem("pause",        "PauseScriptLauncher",     ICON_Pause,       CFG_PauseOffsetX,       CFG_PauseOffsetY,       "TriggerPauseScript",        "",                        "w29 h28", "暂停")
 
         ; 12. 桌面全量分屏与窗口控制
-        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "w41 h45", "最大")
+        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "w39 h39", "最大")
         this.AddItem("pin_window",   "TogglePinHoverWindow",    ICON_PinWindow,   CFG_PinWindowOffsetX,   CFG_PinWindowOffsetY,   "TriggerTogglePinWindow",    "",                        "w44 h44", "钉")
         this.AddItem("show_desktop", "MinimizeMonitorWindows",  ICON_Desktop,     CFG_DesktopOffsetX,     CFG_DesktopOffsetY,     "TriggerMinimizeMonitorAll", "",                        "w43 h42", "桌面")
         this.AddItem("tile_1",       "TileMaximizeAll",         ICON_Tile1,       CFG_Tile1OffsetX,       CFG_Tile1OffsetY,       "TriggerTile1",              "",                        "w23 h38", "1")

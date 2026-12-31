@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-31 14:18:18  
+> **生成时间**：2026-12-31 16:32:46  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7965** 行 | 源码大小 **348.68 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27345** 行 | 源码总大小：**1045.06 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7984** 行 | 源码大小 **351.17 KB**）  
+> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27436** 行 | 源码总大小：**1050.97 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7965 | 348.68 |
-| 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9622 | 350.69 |
-| 3/3 | `all-AHKs-part3.md` | 50 ~ 87 | 38 | 9758 | 345.69 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7984 | 351.17 |
+| 2/3 | `all-AHKs-part2.md` | 33 ~ 50 | 18 | 9767 | 355.9 |
+| 3/3 | `all-AHKs-part3.md` | 51 ~ 87 | 37 | 9685 | 343.9 |
 
 ---
 
@@ -22,17 +22,17 @@
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
 | 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.35 | 137 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 22.24 | 392 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 24.52 | 412 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.41 | 144 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 23.25 | 401 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 24.76 | 417 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.98 | 146 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 4.28 | 105 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 22.89 | 283 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 23.23 | 284 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 52.13 | 1296 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
-| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 11.39 | 147 |
+| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 11.71 | 149 |
 | 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.85 | 254 |
 | 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 14.12 | 330 |
 | 15 | `RcHotkeys.ahk` | `Z-Lib\radialcluster\RcHotkeys.ahk` | AutoHotkey 脚本 | 1.84 | 50 |
@@ -214,7 +214,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：392 行
+* **代码行数**：401 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -339,6 +339,11 @@ global PATH_GooglePromptBat           := A_ScriptDir "\Z-Python\search-info\sear
 global PATH_GoogleEditor              := A_ScriptDir "\Z-Python\search-info\search-add-suffix\google\google_prompt_manager.py"
 global PATH_GoogleActivePrompt        := A_ScriptDir "\Z-Python\search-info\search-add-suffix\google\active_prompt.txt"
 
+global PATH_GoogleScholarPromptVbs    := A_ScriptDir "\Z-Python\search-info\search-add-suffix\google-scholar\run_google_scholar_manager.vbs"
+global PATH_GoogleScholarPromptBat    := A_ScriptDir "\Z-Python\search-info\search-add-suffix\google-scholar\run_google_scholar_manager.bat"
+global PATH_GoogleScholarEditor       := A_ScriptDir "\Z-Python\search-info\search-add-suffix\google-scholar\google_scholar_prompt_manager.py"
+global PATH_GoogleScholarActivePrompt := A_ScriptDir "\Z-Python\search-info\search-add-suffix\google-scholar\active_prompt.txt"
+
 global PATH_ZhihuPromptBat            := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zhihu\run_zhihu_manager.bat"
 global PATH_ZhihuEditor               := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zhihu\zhihu_prompt_manager.py"
 global PATH_ZhihuActivePrompt         := A_ScriptDir "\Z-Python\search-info\search-add-suffix\zhihu\active_prompt.txt"
@@ -398,44 +403,48 @@ global PATH_LauncherManagerPy         := A_ScriptDir "\all_for_ahk\programNfolde
 global PATH_LauncherManagerVbs        := A_ScriptDir "\all_for_ahk\programNfolder-launcher-manager\run.vbs"
 
 ; --- 常用网络服务 URL ---
-global URL_Gemini             := "https://gemini.google.com/app"
-global URL_Claude             := "https://claude.ai/new"
-global URL_ChatGPT            := "https://chatgpt.com/"
-global URL_GoogleLens         := "https://lens.google.com/"
-global URL_YouGlish           := "https://youglish.com/"
-global URL_DouYin             := "https://www.douyin.com/"
-global URL_TikTok             := "https://www.tiktok.com/"
-global URL_YouTube            := "https://www.youtube.com/"
-global URL_Bilibili           := "https://www.bilibili.com/"
-global URL_Xiaohongshu        := "https://www.xiaohongshu.com/"
-global URL_Github             := "https://github.com/repos?q=owner%3A%40me+sort%3Aupdated"
-global URL_GithubTrending     := "https://github.com/trending"
-global URL_GiteeProjects      := "https://gitee.com/dashboard/projects"
-global URL_Zhihu              := "https://www.zhihu.com/"
-global URL_Reddit             := "https://www.reddit.com/"
-global URL_GoogleCalendar     := "https://calendar.google.com/calendar/u/0/r?pli=1"
-global URL_Yopu               := "https://yopu.co/explore#view=category&subView=artist"
-global URL_X                  := "https://x.com/explore"
-global URL_Threads            := "https://www.threads.com/?hl=en"
-global URL_WPS                := "https://www.kdocs.cn/?show=all"
-global URL_WpsSuji            := "https://suji.wps.cn/"
-global URL_WpsDrive           := "https://www.kdocs.cn/mine/605766337559"
-global URL_KnowledgeFXG       := "https://en.knowledgefxg.com/"
-global URL_ZLibrary           := "https://1lib.sk/"
-global URL_Anna               := "https://welib.gl/" ; 替代原 Anna's Archive
-global URL_Semiee             := "https://www.semiee.com/"
-global URL_Szlcsc             := "https://www.szlcsc.com/"
-global URL_SemiconductorKdocs := "https://www.kdocs.cn/l/chiA9neXsr1C"
-global URL_CalcPlot3D         := "https://c3d.libretexts.org/CalcPlot3D/index.html"
-global URL_TiRefDesign        := "https://www.ti.com.cn/cn/reference-designs/index.html"
-global URL_TiRefDesignSearch  := "https://www.ti.com.cn/cn/reference-designs/index.html#search?keyword={q}"
-global URL_BaiduNetdisk       := "https://pan.baidu.com/disk/main#/index?category=all"
-global URL_Kubo               := "https://kubb.tv/"
-global URL_KuboSearch         := "https://kubb.tv/search/{q}"
-global URL_Vidhub             := "https://vidhub.cc/"
-global URL_VidhubSearch       := "https://vidhub.cc/vodsearch/-------------.html?wd={q}"
-global URL_Az                 := "https://www.aznude.com/"
-global URL_AzSearch           := "https://www.aznude.com/search.html?q={q}"
+global URL_Gemini              := "https://gemini.google.com/app"
+global URL_Claude              := "https://claude.ai/new"
+global URL_ChatGPT             := "https://chatgpt.com/"
+global URL_GoogleLens          := "https://lens.google.com/"
+global URL_GoogleScholar       := "https://scholar.google.com/"
+global URL_GoogleScholarSearch := "https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q={q}"
+global URL_Cnki                := "https://www.cnki.net/"
+global URL_CnkiSearch          := "https://kns.cnki.net/kns8s/defaultresult/index?crossids=YSTT4HG0%2CLSTPFY1C%2CEMRPGLPA%2CJUP3MUPD%2CMPMFIG1A%2CWQ0UVIAA%2CBLZOG7CK%2CPWFIRAGL%2CNLBO1Z6R%2CNN3FJMUV&korder=SU&kw={q}"
+global URL_YouGlish            := "https://youglish.com/"
+global URL_DouYin              := "https://www.douyin.com/"
+global URL_TikTok              := "https://www.tiktok.com/"
+global URL_YouTube             := "https://www.youtube.com/"
+global URL_Bilibili            := "https://www.bilibili.com/"
+global URL_Xiaohongshu         := "https://www.xiaohongshu.com/"
+global URL_Github              := "https://github.com/repos?q=owner%3A%40me+sort%3Aupdated"
+global URL_GithubTrending      := "https://github.com/trending"
+global URL_GiteeProjects       := "https://gitee.com/dashboard/projects"
+global URL_Zhihu               := "https://www.zhihu.com/"
+global URL_Reddit              := "https://www.reddit.com/"
+global URL_GoogleCalendar      := "https://calendar.google.com/calendar/u/0/r?pli=1"
+global URL_Yopu                := "https://yopu.co/explore#view=category&subView=artist"
+global URL_X                   := "https://x.com/explore"
+global URL_Threads             := "https://www.threads.com/?hl=en"
+global URL_WPS                 := "https://www.kdocs.cn/?show=all"
+global URL_WpsSuji             := "https://suji.wps.cn/"
+global URL_WpsDrive            := "https://www.kdocs.cn/mine/605766337559"
+global URL_KnowledgeFXG        := "https://en.knowledgefxg.com/"
+global URL_ZLibrary            := "https://1lib.sk/"
+global URL_Anna                := "https://welib.gl/" ; 替代原 Anna's Archive
+global URL_Semiee              := "https://www.semiee.com/"
+global URL_Szlcsc              := "https://www.szlcsc.com/"
+global URL_SemiconductorKdocs  := "https://www.kdocs.cn/l/chiA9neXsr1C"
+global URL_CalcPlot3D          := "https://c3d.libretexts.org/CalcPlot3D/index.html"
+global URL_TiRefDesign         := "https://www.ti.com.cn/cn/reference-designs/index.html"
+global URL_TiRefDesignSearch   := "https://www.ti.com.cn/cn/reference-designs/index.html#search?keyword={q}"
+global URL_BaiduNetdisk        := "https://pan.baidu.com/disk/main#/index?category=all"
+global URL_Kubo                := "https://kubb.tv/"
+global URL_KuboSearch          := "https://kubb.tv/search/{q}"
+global URL_Vidhub              := "https://vidhub.cc/"
+global URL_VidhubSearch        := "https://vidhub.cc/vodsearch/-------------.html?wd={q}"
+global URL_Az                  := "https://www.aznude.com/"
+global URL_AzSearch            := "https://www.aznude.com/search.html?q={q}"
 
 ; --- 外部软件动态探测 ---
 global APP_Telegram := EnvGet("APPDATA") "\Telegram Desktop\Telegram.exe"
@@ -619,7 +628,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：412 行
+* **代码行数**：417 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -836,7 +845,7 @@ global CFG_PauseSize            := "w29 h28"
 ; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
 global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
 global CFG_MaximizeOffsetY      := 86
-global CFG_MaximizeSize         := "w41 h45"
+global CFG_MaximizeSize         := "w39 h39"
 
 global CFG_PinWindowOffsetX     := -105
 global CFG_PinWindowOffsetY     := 130
@@ -912,6 +921,11 @@ global CFG_WpsTingjiSize        := "w39 h39"
 global CFG_AzOffsetX            := 130
 global CFG_AzOffsetY            := 133
 global CFG_AzSize               := "w38 h38"
+
+; [Google Scholar 学术搜索 (google-scholar.png)：紧邻 az 右侧空位，可通过 icon_layout.py 拖动微调]
+global CFG_GoogleScholarOffsetX := 90
+global CFG_GoogleScholarOffsetY := -158
+global CFG_GoogleScholarSize    := "w53 h49"
 
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
@@ -1044,7 +1058,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：144 行
+* **代码行数**：146 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1054,28 +1068,29 @@ global g_CycleMonitor           := 0
 ; ==============================================================================
 
 global SITE_CONFIGS := Map(
-    "gemini",        { dir: "Gemini",        bat: PATH_GeminiPromptBat,      py: PATH_GeminiEditor,      prompt: PATH_ActivePrompt,            name: "Gemini" },
-    "douyin",        { dir: "douyin",        bat: PATH_DouYinPromptBat,      py: PATH_DouYinEditor,      prompt: PATH_DouYinActivePrompt,      name: "抖音",     url: "https://www.douyin.com/search/{q}",         app: true },
-    "tiktok",        { dir: "tiktok",        bat: PATH_TikTokPromptBat,      py: PATH_TikTokEditor,      prompt: PATH_TikTokActivePrompt,      name: "TikTok",   url: "https://www.tiktok.com/search?q={q}",         app: true },
-    "x",             { dir: "x",             bat: PATH_XPromptBat,           py: PATH_XEditor,           prompt: PATH_XActivePrompt,           name: "X",        url: "https://x.com/search?q={q}",                app: true },
-    "reddit",        { dir: "reddit",        bat: PATH_RedditPromptBat,      py: PATH_RedditEditor,      prompt: PATH_RedditActivePrompt,      name: "Reddit",   url: "https://www.reddit.com/search/?q={q}",      app: true },
-    "bilibili",      { dir: "bilibili",      bat: PATH_BilibiliPromptBat,    py: PATH_BilibiliEditor,    prompt: PATH_BilibiliActivePrompt,    name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}", app: true },
-    "xiaohongshu",   { dir: "xiaohongshu",   bat: PATH_XiaohongshuPromptBat, py: PATH_XiaohongshuEditor, prompt: PATH_XiaohongshuActivePrompt, name: "小红书",   url: "https://www.xiaohongshu.com/search_result?keyword={q}&source=web_search_result_notes", app: true },
-    "youtube",       { dir: "youtube",       bat: PATH_YouTubePromptBat,     py: PATH_YouTubeEditor,     prompt: PATH_YouTubeActivePrompt,     name: "YouTube",  url: "https://www.youtube.com/results?search_query={q}", app: true },
-    "github",        { dir: "github",        bat: PATH_GithubPromptBat,      py: PATH_GithubEditor,      prompt: PATH_GithubActivePrompt,      name: "GitHub",   url: "https://github.com/search?q={q}&type=repositories", app: true },
-    "zhihu",         { dir: "zhihu",         bat: PATH_ZhihuPromptBat,       py: PATH_ZhihuEditor,       prompt: PATH_ZhihuActivePrompt,       name: "知乎",     url: "https://www.zhihu.com/search?type=content&q={q}", app: true },
-    "google",        { dir: "google",        bat: PATH_GooglePromptBat,      py: PATH_GoogleEditor,      prompt: PATH_GoogleActivePrompt,      name: "Google",   url: "https://www.google.com/search?q={q}",       app: false },
-    "edge",          { dir: "edge",          vbs: PATH_EdgePromptVbs,        bat: PATH_EdgePromptBat,        py: PATH_EdgeEditor,        prompt: PATH_EdgeActivePrompt,        name: "Edge",     url: "", app: false },
-    "firefox",       { dir: "firefox",       vbs: PATH_FirefoxPromptVbs,     bat: PATH_FirefoxPromptBat,     py: PATH_FirefoxEditor,     prompt: PATH_FirefoxActivePrompt,     name: "Firefox",  url: "", app: false },
-    "quick-all",     { dir: "quick-all",     vbs: PATH_QuickAllPromptVbs,    bat: PATH_QuickAllPromptBat,    py: PATH_QuickAllEditor,    prompt: PATH_QuickAllActivePrompt,    name: "聚合搜索", url: "", app: false },
-    "shopping",      { dir: "shopping",      vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
-    "zlibrary",      { dir: "zlibrary",      vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
-    "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "WeLib", url: "https://welib.gl/search?q={q}", app: false },
-    "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
-    "math",          { dir: "math",          vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false },
-    "pcb",           { dir: "pcb",           vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false },
-    "kubo",          { dir: "kubo",          vbs: "", bat: "", py: "", prompt: "", name: "酷播", url: URL_KuboSearch, app: false },
-    "az",            { dir: "az",            vbs: "", bat: "", py: "", prompt: "", name: "AZNude", url: URL_AzSearch, app: false }
+    "gemini",         { dir: "Gemini",         bat: PATH_GeminiPromptBat,           py: PATH_GeminiEditor,        prompt: PATH_ActivePrompt,              name: "Gemini" },
+    "douyin",         { dir: "douyin",         bat: PATH_DouYinPromptBat,           py: PATH_DouYinEditor,        prompt: PATH_DouYinActivePrompt,        name: "抖音",     url: "https://www.douyin.com/search/{q}",         app: true },
+    "tiktok",         { dir: "tiktok",         bat: PATH_TikTokPromptBat,           py: PATH_TikTokEditor,        prompt: PATH_TikTokActivePrompt,        name: "TikTok",   url: "https://www.tiktok.com/search?q={q}",         app: true },
+    "x",              { dir: "x",              bat: PATH_XPromptBat,                py: PATH_XEditor,             prompt: PATH_XActivePrompt,             name: "X",        url: "https://x.com/search?q={q}",                app: true },
+    "reddit",         { dir: "reddit",         bat: PATH_RedditPromptBat,           py: PATH_RedditEditor,        prompt: PATH_RedditActivePrompt,        name: "Reddit",   url: "https://www.reddit.com/search/?q={q}",      app: true },
+    "bilibili",       { dir: "bilibili",       bat: PATH_BilibiliPromptBat,         py: PATH_BilibiliEditor,      prompt: PATH_BilibiliActivePrompt,      name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}", app: true },
+    "xiaohongshu",    { dir: "xiaohongshu",    bat: PATH_XiaohongshuPromptBat,      py: PATH_XiaohongshuEditor,   prompt: PATH_XiaohongshuActivePrompt,   name: "小红书",   url: "https://www.xiaohongshu.com/search_result?keyword={q}&source=web_search_result_notes", app: true },
+    "youtube",        { dir: "youtube",        bat: PATH_YouTubePromptBat,          py: PATH_YouTubeEditor,       prompt: PATH_YouTubeActivePrompt,       name: "YouTube",  url: "https://www.youtube.com/results?search_query={q}", app: true },
+    "github",         { dir: "github",         bat: PATH_GithubPromptBat,           py: PATH_GithubEditor,        prompt: PATH_GithubActivePrompt,        name: "GitHub",   url: "https://github.com/search?q={q}&type=repositories", app: true },
+    "zhihu",          { dir: "zhihu",          bat: PATH_ZhihuPromptBat,            py: PATH_ZhihuEditor,         prompt: PATH_ZhihuActivePrompt,         name: "知乎",     url: "https://www.zhihu.com/search?type=content&q={q}", app: true },
+    "google",         { dir: "google",         bat: PATH_GooglePromptBat,           py: PATH_GoogleEditor,        prompt: PATH_GoogleActivePrompt,        name: "Google",   url: "https://www.google.com/search?q={q}",       app: false },
+    "google-scholar", { dir: "google-scholar", vbs: PATH_GoogleScholarPromptVbs,    bat: PATH_GoogleScholarPromptBat, py: PATH_GoogleScholarEditor, prompt: PATH_GoogleScholarActivePrompt, name: "Google Scholar", url: URL_GoogleScholarSearch, app: false },
+    "edge",           { dir: "edge",           vbs: PATH_EdgePromptVbs,             bat: PATH_EdgePromptBat,      py: PATH_EdgeEditor,                prompt: PATH_EdgeActivePrompt,          name: "Edge",     url: "", app: false },
+    "firefox",        { dir: "firefox",        vbs: PATH_FirefoxPromptVbs,          bat: PATH_FirefoxPromptBat,   py: PATH_FirefoxEditor,             prompt: PATH_FirefoxActivePrompt,       name: "Firefox",  url: "", app: false },
+    "quick-all",      { dir: "quick-all",      vbs: PATH_QuickAllPromptVbs,         bat: PATH_QuickAllPromptBat,  py: PATH_QuickAllEditor,            prompt: PATH_QuickAllActivePrompt,      name: "聚合搜索", url: "", app: false },
+    "shopping",       { dir: "shopping",       vbs: PATH_ShoppingPromptVbs,         bat: PATH_ShoppingPromptBat,  py: PATH_ShoppingEditor,            prompt: PATH_ShoppingActivePrompt,      name: "电商搜索", url: "", app: false },
+    "zlibrary",       { dir: "zlibrary",       vbs: PATH_ZLibraryPromptVbs,         bat: PATH_ZLibraryPromptBat,  py: PATH_ZLibraryEditor,            prompt: PATH_ZLibraryActivePrompt,      name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
+    "anna",           { dir: "anna",           vbs: PATH_AnnaPromptVbs,             bat: PATH_AnnaPromptBat,      py: PATH_AnnaEditor,                prompt: PATH_AnnaActivePrompt,          name: "WeLib", url: "https://welib.gl/search?q={q}", app: false },
+    "semiconductor",  { dir: "semiconductor",  vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
+    "math",           { dir: "math",           vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false },
+    "pcb",            { dir: "pcb",            vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false },
+    "kubo",           { dir: "kubo",           vbs: "", bat: "", py: "", prompt: "", name: "酷播", url: URL_KuboSearch, app: false },
+    "az",             { dir: "az",             vbs: "", bat: "", py: "", prompt: "", name: "AZNude", url: URL_AzSearch, app: false }
 )
 
 ; --- 通用图标多级动态寻踪器 (仅基于相对路径，不依赖任何用户名) ---
@@ -1142,6 +1157,7 @@ if !FileExist(ICON_YouTube) {
 
 ; --- 搜索引擎与视觉识别图标 ---
 global ICON_Google        := ResolveIconPath("google.png")
+global ICON_GoogleScholar := ResolveIconPath("google-scholar.png", PATH_AppDir "photo\google_scholar.png")
 global ICON_GoogleImage   := ResolveIconPath("google_image.png")
 global ICON_GoogleLens    := ResolveIconPath("google-lens.png", PATH_AppDir "photo\google_lens.png")
 global ICON_Edge          := ResolveIconPath("edge.png")
@@ -1607,7 +1623,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：283 行
+* **代码行数**：284 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1787,18 +1803,19 @@ class RadialCluster {
         this.AddItem("excerpt",      "ExcerptSaver",            ICON_Excerpt,     CFG_ExcerptOffsetX,     CFG_ExcerptOffsetY,     "TriggerExcerptSave",        "TriggerExcerptSaveNew",   "w34 h44", "摘")
 
         ; 4. 长短视频与全网搜索
-        this.AddItem("douyin",       "DouYinSearcher",          ICON_DouYin,      CFG_DouYinOffsetX,      CFG_DouYinOffsetY,      "TriggerDouYinSearch",       "OpenDouYinPromptUI",      "w38 h42")
-        this.AddItem("tiktok",       "TikTokSearcher",          ICON_TikTok,      CFG_TikTokOffsetX,      CFG_TikTokOffsetY,      "TriggerTikTokSearch",       "OpenTikTokPromptUI",      "w38 h50", "TT")
-        this.AddItem("x",            "XSearcher",               ICON_X,           CFG_XOffsetX,           CFG_XOffsetY,           "TriggerXSearch",            "OpenXPromptUI",           "w46 h45", "X")
-        this.AddItem("reddit",       "RedditSearcher",          ICON_Reddit,      CFG_RedditOffsetX,      CFG_RedditOffsetY,      "TriggerRedditSearch",       "OpenRedditPromptUI",      "w41 h42", "RD")
-        this.AddItem("zhihu",        "ZhihuSearcher",           ICON_Zhihu,       CFG_ZhihuOffsetX,       CFG_ZhihuOffsetY,       "TriggerZhihuSearch",        "OpenZhihuPromptUI",       "w44 h44", "知")
-        this.AddItem("bilibili",     "BilibiliSearcher",        ICON_Bilibili,    CFG_BilibiliOffsetX,    CFG_BilibiliOffsetY,    "TriggerBilibiliSearch",     "OpenBilibiliPromptUI",    "w75 h37")
-        this.AddItem("xiaohongshu",  "XiaohongshuSearcher",     ICON_Xiaohongshu, CFG_XiaohongshuOffsetX, CFG_XiaohongshuOffsetY, "TriggerXiaohongshuSearch",  "OpenXiaohongshuPromptUI", "w45 h44", "红书")
-        this.AddItem("youtube",      "YouTubeSearcher",         ICON_YouTube,     CFG_YouTubeOffsetX,     CFG_YouTubeOffsetY,     "TriggerYouTubeSearch",      "OpenYouTubePromptUI",     "w89 h37", "▶ YT")
-        this.AddItem("github",       "GithubSearcher",          ICON_Github,      CFG_GithubOffsetX,      CFG_GithubOffsetY,      "TriggerGithubSearch",       "OpenGithubPromptUI",      "w47 h44", "GH")
-        this.AddItem("google",       "GoogleSearcher",          ICON_Google,      CFG_GoogleOffsetX,      CFG_GoogleOffsetY,      "TriggerGoogleSearch",       "OpenGooglePromptUI",      "w46 h46")
-        this.AddItem("google_image", "GoogleImageSearcher",     ICON_GoogleImage, CFG_GoogleImageOffsetX, CFG_GoogleImageOffsetY, "TriggerGoogleImageSearch", "",                        "w46 h46")
-        this.AddItem("google_lens",  "GoogleLensSearcher",      ICON_GoogleLens,  CFG_GoogleLensOffsetX,  CFG_GoogleLensOffsetY,  "TriggerGoogleLensPwa",      "TriggerGoogleLensCapture", "w45 h45", "Lens")
+        this.AddItem("douyin",         "DouYinSearcher",          ICON_DouYin,        CFG_DouYinOffsetX,        CFG_DouYinOffsetY,        "TriggerDouYinSearch",        "OpenDouYinPromptUI",        "w38 h42")
+        this.AddItem("tiktok",         "TikTokSearcher",          ICON_TikTok,        CFG_TikTokOffsetX,        CFG_TikTokOffsetY,        "TriggerTikTokSearch",        "OpenTikTokPromptUI",        "w38 h50", "TT")
+        this.AddItem("x",              "XSearcher",               ICON_X,             CFG_XOffsetX,             CFG_XOffsetY,             "TriggerXSearch",             "OpenXPromptUI",             "w46 h45", "X")
+        this.AddItem("reddit",         "RedditSearcher",          ICON_Reddit,        CFG_RedditOffsetX,        CFG_RedditOffsetY,        "TriggerRedditSearch",        "OpenRedditPromptUI",        "w41 h42", "RD")
+        this.AddItem("zhihu",          "ZhihuSearcher",           ICON_Zhihu,         CFG_ZhihuOffsetX,         CFG_ZhihuOffsetY,         "TriggerZhihuSearch",         "OpenZhihuPromptUI",         "w44 h44", "知")
+        this.AddItem("bilibili",       "BilibiliSearcher",        ICON_Bilibili,      CFG_BilibiliOffsetX,      CFG_BilibiliOffsetY,      "TriggerBilibiliSearch",      "OpenBilibiliPromptUI",      "w75 h37")
+        this.AddItem("xiaohongshu",    "XiaohongshuSearcher",     ICON_Xiaohongshu,   CFG_XiaohongshuOffsetX,   CFG_XiaohongshuOffsetY,   "TriggerXiaohongshuSearch",   "OpenXiaohongshuPromptUI",   "w45 h44", "红书")
+        this.AddItem("youtube",        "YouTubeSearcher",         ICON_YouTube,       CFG_YouTubeOffsetX,       CFG_YouTubeOffsetY,       "TriggerYouTubeSearch",       "OpenYouTubePromptUI",       "w89 h37", "▶ YT")
+        this.AddItem("github",         "GithubSearcher",          ICON_Github,        CFG_GithubOffsetX,        CFG_GithubOffsetY,        "TriggerGithubSearch",        "OpenGithubPromptUI",        "w47 h44", "GH")
+        this.AddItem("google",         "GoogleSearcher",          ICON_Google,        CFG_GoogleOffsetX,        CFG_GoogleOffsetY,        "TriggerGoogleSearch",        "OpenGooglePromptUI",        "w46 h46")
+        this.AddItem("google_image",   "GoogleImageSearcher",     ICON_GoogleImage,   CFG_GoogleImageOffsetX,   CFG_GoogleImageOffsetY,   "TriggerGoogleImageSearch",   "",                          "w46 h46")
+        this.AddItem("google_lens",    "GoogleLensSearcher",      ICON_GoogleLens,    CFG_GoogleLensOffsetX,    CFG_GoogleLensOffsetY,    "TriggerGoogleLensPwa",       "TriggerGoogleLensCapture",  "w45 h45", "Lens")
+        this.AddItem("google_scholar", "GoogleScholarSearcher",   ICON_GoogleScholar, CFG_GoogleScholarOffsetX, CFG_GoogleScholarOffsetY, "TriggerGoogleScholarSearch", "OpenGoogleScholarPromptUI", "w53 h49", "学术")
 
         ; 5. Edge 与 Firefox 悬浮搜索
         this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "w44 h44", "Edge")
@@ -1853,7 +1870,7 @@ class RadialCluster {
         this.AddItem("pause",        "PauseScriptLauncher",     ICON_Pause,       CFG_PauseOffsetX,       CFG_PauseOffsetY,       "TriggerPauseScript",        "",                        "w29 h28", "暂停")
 
         ; 12. 桌面全量分屏与窗口控制
-        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "w41 h45", "最大")
+        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "w39 h39", "最大")
         this.AddItem("pin_window",   "TogglePinHoverWindow",    ICON_PinWindow,   CFG_PinWindowOffsetX,   CFG_PinWindowOffsetY,   "TriggerTogglePinWindow",    "",                        "w44 h44", "钉")
         this.AddItem("show_desktop", "MinimizeMonitorWindows",  ICON_Desktop,     CFG_DesktopOffsetX,     CFG_DesktopOffsetY,     "TriggerMinimizeMonitorAll", "",                        "w43 h42", "桌面")
         this.AddItem("tile_1",       "TileMaximizeAll",         ICON_Tile1,       CFG_Tile1OffsetX,       CFG_Tile1OffsetY,       "TriggerTile1",              "",                        "w23 h38", "1")
@@ -4007,7 +4024,7 @@ TriggerMinimizeMonitorAll(*) {
 * **相对路径**：`Z-Lib\radialcluster\RcAliases.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcAliases.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：147 行
+* **代码行数**：149 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4021,142 +4038,144 @@ HideAllFloatingGuis(*)                 => RadialCluster.HideAll()
 GetHoveredFloatingGui()                => RadialCluster.GetHovered()
 IsRecordOriginalPending()              => RadialCluster.IsRecordOriginalPending()
 
-ShowPadlockIcon(duration := -1)      => RadialCluster.ShowItem("padlock", duration)
-HidePadlockIcon(*)                     => RadialCluster.HideItem("padlock")
-ShowPromptManagerIcon(duration := -1)=> RadialCluster.ShowItem("prompt_manager", duration)
-HidePromptManagerIcon(*)               => RadialCluster.HideItem("prompt_manager")
-ShowPromptIcon(duration := -1)       => RadialCluster.ShowItem("prompt", duration)
-HidePromptIcon(*)                      => RadialCluster.HideItem("prompt")
-ShowSnipastePasteIcon(duration := -1)=> RadialCluster.ShowItem("snipaste_paste", duration)
-HideSnipastePasteIcon(*)               => RadialCluster.HideItem("snipaste_paste")
-ShowOpenAIIcon(duration := -1)       => RadialCluster.ShowItem("openai", duration)
-HideOpenAIIcon(*)                      => RadialCluster.HideItem("openai")
-ShowWeChatIcon(duration := -1)       => RadialCluster.ShowItem("wechat", duration)
-HideWeChatIcon(*)                      => RadialCluster.HideItem("wechat")
-ShowFloatingIcon(duration := -1)     => RadialCluster.ShowItem("gemini", duration)
-HideFloatingIcon(*)                    => RadialCluster.HideItem("gemini")
-ShowClaudeIcon(duration := -1)       => RadialCluster.ShowItem("claude", duration)
-HideClaudeIcon(*)                      => RadialCluster.HideItem("claude")
-ShowQuickAllIcon(duration := -1)     => RadialCluster.ShowItem("quick-all", duration)
-HideQuickAllIcon(*)                    => RadialCluster.HideItem("quick-all")
-ShowPixPinIcon(duration := -1)       => RadialCluster.ShowItem("pixpin", duration)
-HidePixPinIcon(*)                      => RadialCluster.HideItem("pixpin")
-ShowSnipasteIcon(duration := -1)     => RadialCluster.ShowItem("snipaste", duration)
-HideSnipasteIcon(*)                    => RadialCluster.HideItem("snipaste")
-ShowOcrIcon(duration := -1)          => RadialCluster.ShowItem("ocr", duration)
-HideOcrIcon(*)                         => RadialCluster.HideItem("ocr")
-ShowExcerptIcon(duration := -1)      => RadialCluster.ShowItem("excerpt", duration)
-HideExcerptIcon(*)                     => RadialCluster.HideItem("excerpt")
-ShowDouYinIcon(duration := -1)       => RadialCluster.ShowItem("douyin", duration)
-HideDouYinIcon(*)                      => RadialCluster.HideItem("douyin")
-ShowTikTokIcon(duration := -1)       => RadialCluster.ShowItem("tiktok", duration)
-HideTikTokIcon(*)                      => RadialCluster.HideItem("tiktok")
-ShowXIcon(duration := -1)            => RadialCluster.ShowItem("x", duration)
-HideXIcon(*)                           => RadialCluster.HideItem("x")
-ShowRedditIcon(duration := -1)       => RadialCluster.ShowItem("reddit", duration)
-HideRedditIcon(*)                      => RadialCluster.HideItem("reddit")
-ShowZhihuIcon(duration := -1)        => RadialCluster.ShowItem("zhihu", duration)
-HideZhihuIcon(*)                       => RadialCluster.HideItem("zhihu")
-ShowBilibiliIcon(duration := -1)     => RadialCluster.ShowItem("bilibili", duration)
-HideBilibiliIcon(*)                    => RadialCluster.HideItem("bilibili")
-ShowXiaohongshuIcon(duration := -1)  => RadialCluster.ShowItem("xiaohongshu", duration)
-HideXiaohongshuIcon(*)                 => RadialCluster.HideItem("xiaohongshu")
-ShowYouTubeIcon(duration := -1)      => RadialCluster.ShowItem("youtube", duration)
-HideYouTubeIcon(*)                     => RadialCluster.HideItem("youtube")
-ShowGithubIcon(duration := -1)       => RadialCluster.ShowItem("github", duration)
-HideGithubIcon(*)                      => RadialCluster.HideItem("github")
-ShowGoogleIcon(duration := -1)       => RadialCluster.ShowItem("google", duration)
-HideGoogleIcon(*)                      => RadialCluster.HideItem("google")
-ShowGoogleImageIcon(duration := -1)  => RadialCluster.ShowItem("google_image", duration)
-HideGoogleImageIcon(*)                 => RadialCluster.HideItem("google_image")
-ShowGoogleLensIcon(duration := -1)   => RadialCluster.ShowItem("google_lens", duration)
-HideGoogleLensIcon(*)                  => RadialCluster.HideItem("google_lens")
-ShowEdgeIcon(duration := -1)         => RadialCluster.ShowItem("edge", duration)
-HideEdgeIcon(*)                        => RadialCluster.HideItem("edge")
-ShowFirefoxIcon(duration := -1)      => RadialCluster.ShowItem("firefox", duration)
-HideFirefoxIcon(*)                     => RadialCluster.HideItem("firefox")
-ShowShoppingIcon(duration := -1)     => RadialCluster.ShowItem("shopping", duration)
-HideShoppingIcon(*)                    => RadialCluster.HideItem("shopping")
-ShowZLibraryIcon(duration := -1)     => RadialCluster.ShowItem("zlibrary", duration)
-HideZLibraryIcon(*)                    => RadialCluster.HideItem("zlibrary")
-ShowAnnaIcon(duration := -1)         => RadialCluster.ShowItem("anna", duration)
-HideAnnaIcon(*)                        => RadialCluster.HideItem("anna")
-ShowSemiconductorIcon(duration := -1)=> RadialCluster.ShowItem("semiconductor", duration)
-HideSemiconductorIcon(*)               => RadialCluster.HideItem("semiconductor")
-ShowMathIcon(duration := -1)         => RadialCluster.ShowItem("math", duration)
-HideMathIcon(*)                        => RadialCluster.HideItem("math")
-ShowPcbIcon(duration := -1)          => RadialCluster.ShowItem("pcb", duration)
-HidePcbIcon(*)                         => RadialCluster.HideItem("pcb")
-ShowTranslateIcon(duration := -1)    => RadialCluster.ShowItem("translate", duration)
-HideTranslateIcon(*)                   => RadialCluster.HideItem("translate")
-ShowEnglishDictIcon(duration := -1)  => RadialCluster.ShowItem("english_dict", duration)
-HideEnglishDictIcon(*)                 => RadialCluster.HideItem("english_dict")
-ShowYouGlishIcon(duration := -1)     => RadialCluster.ShowItem("youglish", duration)
-HideYouGlishIcon(*)                    => RadialCluster.HideItem("youglish")
-ShowKokoroTtsIcon(duration := -1)    => RadialCluster.ShowItem("kokoro_tts", duration)
-HideKokoroTtsIcon(*)                   => RadialCluster.HideItem("kokoro_tts")
-ShowChatTtsIcon(duration := -1)      => RadialCluster.ShowItem("chat_tts", duration)
-HideChatTtsIcon(*)                     => RadialCluster.HideItem("chat_tts")
-ShowOriginalIcon(duration := -1)     => RadialCluster.ShowItem("original", duration)
-HideOriginalIcon(*)                    => RadialCluster.HideItem("original")
-ShowEverythingIcon(duration := -1)   => RadialCluster.ShowItem("everything", duration)
-HideEverythingIcon(*)                  => RadialCluster.HideItem("everything")
-ShowAnytxtIcon(duration := -1)       => RadialCluster.ShowItem("anytxt", duration)
-HideAnytxtIcon(*)                      => RadialCluster.HideItem("anytxt")
-ShowPwaIcon(duration := -1)          => RadialCluster.ShowItem("pwa", duration)
-HidePwaIcon(*)                         => RadialCluster.HideItem("pwa")
-ShowWindowsListIcon(duration := -1)  => RadialCluster.ShowItem("windows_list", duration)
-HideWindowsListIcon(*)                 => RadialCluster.HideItem("windows_list")
-ShowFindIcon(duration := -1)         => RadialCluster.ShowItem("find", duration)
-HideFindIcon(*)                        => RadialCluster.HideItem("find")
-ShowCopyIcon(duration := -1)         => RadialCluster.ShowItem("copy", duration)
-HideCopyIcon(*)                        => RadialCluster.HideItem("copy")
-ShowPasteIcon(duration := -1)        => RadialCluster.ShowItem("paste", duration)
-HidePasteIcon(*)                       => RadialCluster.HideItem("paste")
-ShowBackspaceIcon(duration := -1)    => RadialCluster.ShowItem("backspace", duration)
-HideBackspaceIcon(*)                   => RadialCluster.HideItem("backspace")
-ShowUndoIcon(duration := -1)         => RadialCluster.ShowItem("undo", duration)
-HideUndoIcon(*)                        => RadialCluster.HideItem("undo")
-ShowCopyQIcon(duration := -1)        => RadialCluster.ShowItem("copyq", duration)
-HideCopyQIcon(*)                       => RadialCluster.HideItem("copyq")
-ShowWeTypeIcon(duration := -1)       => RadialCluster.ShowItem("wetype", duration)
-HideWeTypeIcon(*)                      => RadialCluster.HideItem("wetype")
-ShowPauseIcon(duration := -1)        => RadialCluster.ShowItem("pause", duration)
-HidePauseIcon(*)                       => RadialCluster.HideItem("pause")
-ShowMaximizeIcon(duration := -1)     => RadialCluster.ShowItem("maximize_win", duration)
-HideMaximizeIcon(*)                    => RadialCluster.HideItem("maximize_win")
-ShowPinWindowIcon(duration := -1)    => RadialCluster.ShowItem("pin_window", duration)
-HidePinWindowIcon(*)                   => RadialCluster.HideItem("pin_window")
-ShowDesktopIcon(duration := -1)      => RadialCluster.ShowItem("show_desktop", duration)
-HideDesktopIcon(*)                     => RadialCluster.HideItem("show_desktop")
-ShowTile1Icon(duration := -1)        => RadialCluster.ShowItem("tile_1", duration)
-HideTile1Icon(*)                       => RadialCluster.HideItem("tile_1")
-ShowTile2Icon(duration := -1)        => RadialCluster.ShowItem("tile_2", duration)
-HideTile2Icon(*)                       => RadialCluster.HideItem("tile_2")
-ShowTile3Icon(duration := -1)        => RadialCluster.ShowItem("tile_3", duration)
-HideTile3Icon(*)                       => RadialCluster.HideItem("tile_3")
-ShowTile4Icon(duration := -1)        => RadialCluster.ShowItem("tile_4", duration)
-HideTile4Icon(*)                       => RadialCluster.HideItem("tile_4")
-ShowTile5Icon(duration := -1)        => RadialCluster.ShowItem("tile_5", duration)
-HideTile5Icon(*)                       => RadialCluster.HideItem("tile_5")
-ShowTile6Icon(duration := -1)        => RadialCluster.ShowItem("tile_6", duration)
-HideTile6Icon(*)                       => RadialCluster.HideItem("tile_6")
-ShowVSCodeIcon(duration := -1)       => RadialCluster.ShowItem("vscode", duration)
-HideVSCodeIcon(*)                      => RadialCluster.HideItem("vscode")
-ShowPowerShellIcon(duration := -1)   => RadialCluster.ShowItem("powershell", duration)
-HidePowerShellIcon(*)                => RadialCluster.HideItem("powershell")
-ShowCloseSessionIcon(duration := -1) => RadialCluster.ShowItem("close_session", duration)
-HideCloseSessionIcon(*)              => RadialCluster.HideItem("close_session")
-ShowBaiduNetdiskIcon(duration := -1) => RadialCluster.ShowItem("baidunetdisk", duration)
-HideBaiduNetdiskIcon(*)              => RadialCluster.HideItem("baidunetdisk")
-ShowKuboIcon(duration := -1)         => RadialCluster.ShowItem("kubo", duration)
-HideKuboIcon(*)                      => RadialCluster.HideItem("kubo")
-ShowWpsIcon(duration := -1)          => RadialCluster.ShowItem("wps", duration)
-HideWpsIcon(*)                       => RadialCluster.HideItem("wps")
-ShowWpsTingjiIcon(duration := -1)    => RadialCluster.ShowItem("wps_tingji", duration)
-HideWpsTingjiIcon(*)                 => RadialCluster.HideItem("wps_tingji")
-ShowAzIcon(duration := -1)           => RadialCluster.ShowItem("az", duration)
-HideAzIcon(*)                        => RadialCluster.HideItem("az")
+ShowPadlockIcon(duration := -1)       => RadialCluster.ShowItem("padlock", duration)
+HidePadlockIcon(*)                      => RadialCluster.HideItem("padlock")
+ShowPromptManagerIcon(duration := -1) => RadialCluster.ShowItem("prompt_manager", duration)
+HidePromptManagerIcon(*)                => RadialCluster.HideItem("prompt_manager")
+ShowPromptIcon(duration := -1)        => RadialCluster.ShowItem("prompt", duration)
+HidePromptIcon(*)                       => RadialCluster.HideItem("prompt")
+ShowSnipastePasteIcon(duration := -1) => RadialCluster.ShowItem("snipaste_paste", duration)
+HideSnipastePasteIcon(*)                => RadialCluster.HideItem("snipaste_paste")
+ShowOpenAIIcon(duration := -1)        => RadialCluster.ShowItem("openai", duration)
+HideOpenAIIcon(*)                       => RadialCluster.HideItem("openai")
+ShowWeChatIcon(duration := -1)        => RadialCluster.ShowItem("wechat", duration)
+HideWeChatIcon(*)                       => RadialCluster.HideItem("wechat")
+ShowFloatingIcon(duration := -1)      => RadialCluster.ShowItem("gemini", duration)
+HideFloatingIcon(*)                     => RadialCluster.HideItem("gemini")
+ShowClaudeIcon(duration := -1)        => RadialCluster.ShowItem("claude", duration)
+HideClaudeIcon(*)                       => RadialCluster.HideItem("claude")
+ShowQuickAllIcon(duration := -1)      => RadialCluster.ShowItem("quick-all", duration)
+HideQuickAllIcon(*)                     => RadialCluster.HideItem("quick-all")
+ShowPixPinIcon(duration := -1)        => RadialCluster.ShowItem("pixpin", duration)
+HidePixPinIcon(*)                       => RadialCluster.HideItem("pixpin")
+ShowSnipasteIcon(duration := -1)      => RadialCluster.ShowItem("snipaste", duration)
+HideSnipasteIcon(*)                     => RadialCluster.HideItem("snipaste")
+ShowOcrIcon(duration := -1)           => RadialCluster.ShowItem("ocr", duration)
+HideOcrIcon(*)                          => RadialCluster.HideItem("ocr")
+ShowExcerptIcon(duration := -1)       => RadialCluster.ShowItem("excerpt", duration)
+HideExcerptIcon(*)                      => RadialCluster.HideItem("excerpt")
+ShowDouYinIcon(duration := -1)        => RadialCluster.ShowItem("douyin", duration)
+HideDouYinIcon(*)                       => RadialCluster.HideItem("douyin")
+ShowTikTokIcon(duration := -1)        => RadialCluster.ShowItem("tiktok", duration)
+HideTikTokIcon(*)                       => RadialCluster.HideItem("tiktok")
+ShowXIcon(duration := -1)             => RadialCluster.ShowItem("x", duration)
+HideXIcon(*)                            => RadialCluster.HideItem("x")
+ShowRedditIcon(duration := -1)        => RadialCluster.ShowItem("reddit", duration)
+HideRedditIcon(*)                       => RadialCluster.HideItem("reddit")
+ShowZhihuIcon(duration := -1)         => RadialCluster.ShowItem("zhihu", duration)
+HideZhihuIcon(*)                        => RadialCluster.HideItem("zhihu")
+ShowBilibiliIcon(duration := -1)      => RadialCluster.ShowItem("bilibili", duration)
+HideBilibiliIcon(*)                     => RadialCluster.HideItem("bilibili")
+ShowXiaohongshuIcon(duration := -1)   => RadialCluster.ShowItem("xiaohongshu", duration)
+HideXiaohongshuIcon(*)                  => RadialCluster.HideItem("xiaohongshu")
+ShowYouTubeIcon(duration := -1)       => RadialCluster.ShowItem("youtube", duration)
+HideYouTubeIcon(*)                      => RadialCluster.HideItem("youtube")
+ShowGithubIcon(duration := -1)        => RadialCluster.ShowItem("github", duration)
+HideGithubIcon(*)                       => RadialCluster.HideItem("github")
+ShowGoogleIcon(duration := -1)        => RadialCluster.ShowItem("google", duration)
+HideGoogleIcon(*)                       => RadialCluster.HideItem("google")
+ShowGoogleImageIcon(duration := -1)   => RadialCluster.ShowItem("google_image", duration)
+HideGoogleImageIcon(*)                  => RadialCluster.HideItem("google_image")
+ShowGoogleLensIcon(duration := -1)    => RadialCluster.ShowItem("google_lens", duration)
+HideGoogleLensIcon(*)                   => RadialCluster.HideItem("google_lens")
+ShowGoogleScholarIcon(duration := -1) => RadialCluster.ShowItem("google_scholar", duration)
+HideGoogleScholarIcon(*)                => RadialCluster.HideItem("google_scholar")
+ShowEdgeIcon(duration := -1)          => RadialCluster.ShowItem("edge", duration)
+HideEdgeIcon(*)                         => RadialCluster.HideItem("edge")
+ShowFirefoxIcon(duration := -1)       => RadialCluster.ShowItem("firefox", duration)
+HideFirefoxIcon(*)                      => RadialCluster.HideItem("firefox")
+ShowShoppingIcon(duration := -1)      => RadialCluster.ShowItem("shopping", duration)
+HideShoppingIcon(*)                     => RadialCluster.HideItem("shopping")
+ShowZLibraryIcon(duration := -1)      => RadialCluster.ShowItem("zlibrary", duration)
+HideZLibraryIcon(*)                     => RadialCluster.HideItem("zlibrary")
+ShowAnnaIcon(duration := -1)          => RadialCluster.ShowItem("anna", duration)
+HideAnnaIcon(*)                         => RadialCluster.HideItem("anna")
+ShowSemiconductorIcon(duration := -1) => RadialCluster.ShowItem("semiconductor", duration)
+HideSemiconductorIcon(*)                => RadialCluster.HideItem("semiconductor")
+ShowMathIcon(duration := -1)          => RadialCluster.ShowItem("math", duration)
+HideMathIcon(*)                         => RadialCluster.HideItem("math")
+ShowPcbIcon(duration := -1)           => RadialCluster.ShowItem("pcb", duration)
+HidePcbIcon(*)                          => RadialCluster.HideItem("pcb")
+ShowTranslateIcon(duration := -1)     => RadialCluster.ShowItem("translate", duration)
+HideTranslateIcon(*)                    => RadialCluster.HideItem("translate")
+ShowEnglishDictIcon(duration := -1)   => RadialCluster.ShowItem("english_dict", duration)
+HideEnglishDictIcon(*)                  => RadialCluster.HideItem("english_dict")
+ShowYouGlishIcon(duration := -1)      => RadialCluster.ShowItem("youglish", duration)
+HideYouGlishIcon(*)                     => RadialCluster.HideItem("youglish")
+ShowKokoroTtsIcon(duration := -1)     => RadialCluster.ShowItem("kokoro_tts", duration)
+HideKokoroTtsIcon(*)                    => RadialCluster.HideItem("kokoro_tts")
+ShowChatTtsIcon(duration := -1)       => RadialCluster.ShowItem("chat_tts", duration)
+HideChatTtsIcon(*)                      => RadialCluster.HideItem("chat_tts")
+ShowOriginalIcon(duration := -1)      => RadialCluster.ShowItem("original", duration)
+HideOriginalIcon(*)                     => RadialCluster.HideItem("original")
+ShowEverythingIcon(duration := -1)    => RadialCluster.ShowItem("everything", duration)
+HideEverythingIcon(*)                   => RadialCluster.HideItem("everything")
+ShowAnytxtIcon(duration := -1)        => RadialCluster.ShowItem("anytxt", duration)
+HideAnytxtIcon(*)                       => RadialCluster.HideItem("anytxt")
+ShowPwaIcon(duration := -1)           => RadialCluster.ShowItem("pwa", duration)
+HidePwaIcon(*)                          => RadialCluster.HideItem("pwa")
+ShowWindowsListIcon(duration := -1)   => RadialCluster.ShowItem("windows_list", duration)
+HideWindowsListIcon(*)                  => RadialCluster.HideItem("windows_list")
+ShowFindIcon(duration := -1)          => RadialCluster.ShowItem("find", duration)
+HideFindIcon(*)                         => RadialCluster.HideItem("find")
+ShowCopyIcon(duration := -1)          => RadialCluster.ShowItem("copy", duration)
+HideCopyIcon(*)                         => RadialCluster.HideItem("copy")
+ShowPasteIcon(duration := -1)         => RadialCluster.ShowItem("paste", duration)
+HidePasteIcon(*)                        => RadialCluster.HideItem("paste")
+ShowBackspaceIcon(duration := -1)     => RadialCluster.ShowItem("backspace", duration)
+HideBackspaceIcon(*)                    => RadialCluster.HideItem("backspace")
+ShowUndoIcon(duration := -1)          => RadialCluster.ShowItem("undo", duration)
+HideUndoIcon(*)                         => RadialCluster.HideItem("undo")
+ShowCopyQIcon(duration := -1)         => RadialCluster.ShowItem("copyq", duration)
+HideCopyQIcon(*)                        => RadialCluster.HideItem("copyq")
+ShowWeTypeIcon(duration := -1)        => RadialCluster.ShowItem("wetype", duration)
+HideWeTypeIcon(*)                       => RadialCluster.HideItem("wetype")
+ShowPauseIcon(duration := -1)         => RadialCluster.ShowItem("pause", duration)
+HidePauseIcon(*)                        => RadialCluster.HideItem("pause")
+ShowMaximizeIcon(duration := -1)      => RadialCluster.ShowItem("maximize_win", duration)
+HideMaximizeIcon(*)                     => RadialCluster.HideItem("maximize_win")
+ShowPinWindowIcon(duration := -1)     => RadialCluster.ShowItem("pin_window", duration)
+HidePinWindowIcon(*)                    => RadialCluster.HideItem("pin_window")
+ShowDesktopIcon(duration := -1)       => RadialCluster.ShowItem("show_desktop", duration)
+HideDesktopIcon(*)                      => RadialCluster.HideItem("show_desktop")
+ShowTile1Icon(duration := -1)         => RadialCluster.ShowItem("tile_1", duration)
+HideTile1Icon(*)                        => RadialCluster.HideItem("tile_1")
+ShowTile2Icon(duration := -1)         => RadialCluster.ShowItem("tile_2", duration)
+HideTile2Icon(*)                        => RadialCluster.HideItem("tile_2")
+ShowTile3Icon(duration := -1)         => RadialCluster.ShowItem("tile_3", duration)
+HideTile3Icon(*)                        => RadialCluster.HideItem("tile_3")
+ShowTile4Icon(duration := -1)         => RadialCluster.ShowItem("tile_4", duration)
+HideTile4Icon(*)                        => RadialCluster.HideItem("tile_4")
+ShowTile5Icon(duration := -1)         => RadialCluster.ShowItem("tile_5", duration)
+HideTile5Icon(*)                        => RadialCluster.HideItem("tile_5")
+ShowTile6Icon(duration := -1)         => RadialCluster.ShowItem("tile_6", duration)
+HideTile6Icon(*)                        => RadialCluster.HideItem("tile_6")
+ShowVSCodeIcon(duration := -1)        => RadialCluster.ShowItem("vscode", duration)
+HideVSCodeIcon(*)                       => RadialCluster.HideItem("vscode")
+ShowPowerShellIcon(duration := -1)    => RadialCluster.ShowItem("powershell", duration)
+HidePowerShellIcon(*)                   => RadialCluster.HideItem("powershell")
+ShowCloseSessionIcon(duration := -1)  => RadialCluster.ShowItem("close_session", duration)
+HideCloseSessionIcon(*)                 => RadialCluster.HideItem("close_session")
+ShowBaiduNetdiskIcon(duration := -1)  => RadialCluster.ShowItem("baidunetdisk", duration)
+HideBaiduNetdiskIcon(*)                 => RadialCluster.HideItem("baidunetdisk")
+ShowKuboIcon(duration := -1)          => RadialCluster.ShowItem("kubo", duration)
+HideKuboIcon(*)                         => RadialCluster.HideItem("kubo")
+ShowWpsIcon(duration := -1)           => RadialCluster.ShowItem("wps", duration)
+HideWpsIcon(*)                          => RadialCluster.HideItem("wps")
+ShowWpsTingjiIcon(duration := -1)     => RadialCluster.ShowItem("wps_tingji", duration)
+HideWpsTingjiIcon(*)                    => RadialCluster.HideItem("wps_tingji")
+ShowAzIcon(duration := -1)            => RadialCluster.ShowItem("az", duration)
+HideAzIcon(*)                           => RadialCluster.HideItem("az")
 ````
 
 ---

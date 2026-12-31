@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\sitesearch\SsWebSearch.ahk
-; 说明: 聚合搜索、电商比价、单站搜索、Edge/Firefox、Google 图片/学术、Z-Library/WeLib 与 YouGlish
+; 说明: 聚合搜索、电商比价、单站搜索、Edge/Firefox、Google 图片/学术+知网、Z-Library/WeLib 与 YouGlish
 ; ==============================================================================
 
 TriggerQuickAllSearch(*) {
@@ -355,26 +355,36 @@ TriggerGoogleImageSearch(*) {
 }
 
 TriggerGoogleScholarSearch(*) {
-    global g_LastCopiedText, PATH_Chrome, URL_GoogleScholar, URL_GoogleScholarSearch, PATH_GoogleScholarActivePrompt
+    global g_LastCopiedText, PATH_Chrome
+    global URL_GoogleScholar, URL_GoogleScholarSearch, PATH_GoogleScholarActivePrompt
+    global URL_Cnki, URL_CnkiSearch
     RadialCluster.HideAll()
 
     clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
     rawText := (clipText != "") ? clipText : Trim(g_LastCopiedText, " `t`r`n")
 
-    homeUrl := (IsSet(URL_GoogleScholar) && URL_GoogleScholar != "")
+    scholarHome := (IsSet(URL_GoogleScholar) && URL_GoogleScholar != "")
         ? URL_GoogleScholar
         : "https://scholar.google.com/"
-    searchTpl := (IsSet(URL_GoogleScholarSearch) && URL_GoogleScholarSearch != "")
+    scholarTpl := (IsSet(URL_GoogleScholarSearch) && URL_GoogleScholarSearch != "")
         ? URL_GoogleScholarSearch
         : "https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q={q}"
+
+    cnkiHome := (IsSet(URL_Cnki) && URL_Cnki != "")
+        ? URL_Cnki
+        : "https://www.cnki.net/"
+    cnkiTpl := (IsSet(URL_CnkiSearch) && URL_CnkiSearch != "")
+        ? URL_CnkiSearch
+        : "https://kns.cnki.net/kns8s/defaultresult/index?crossids=YSTT4HG0%2CLSTPFY1C%2CEMRPGLPA%2CJUP3MUPD%2CMPMFIG1A%2CWQ0UVIAA%2CBLZOG7CK%2CPWFIRAGL%2CNLBO1Z6R%2CNN3FJMUV&korder=SU&kw={q}"
+
     browserExe := FileExist(PATH_Chrome) ? ('"' PATH_Chrome '"') : "chrome.exe"
 
     if (rawText == "") {
         try {
-            Run(browserExe . ' --new-window "' . homeUrl . '"')
-            SysUtils.ShowTip("🎓 剪贴板为空，已直接打开 Google Scholar 首页", 1500)
+            Run(browserExe . ' --new-window "' . scholarHome . '" "' . cnkiHome . '"')
+            SysUtils.ShowTip("🎓 剪贴板为空，已打开 Google Scholar & 中国知网首页", 1600)
         } catch as err {
-            SysUtils.ShowTip("❌ 打开 Google Scholar 失败: " . err.Message, 2000)
+            SysUtils.ShowTip("❌ 打开 Google Scholar / 中国知网失败: " . err.Message, 2200)
         }
         return
     }
@@ -392,13 +402,23 @@ TriggerGoogleScholarSearch(*) {
     if (finalQuery == "")
         finalQuery := rawText
 
-    encodedQuery := SysUtils.UriEncode(finalQuery)
-    finalUrl := StrReplace(searchTpl, "{q}", encodedQuery)
+    ; 若前后缀含 Google 专属语法 (site:/filetype:/allintitle:/大写 OR 等)，知网侧自动回退为原始关键词
+    affixOnly := StrReplace(template, "{text}", "")
+    hasGoogleOnlySyntax := RegExMatch(affixOnly, "i)(^|[\s(])(site|filetype|ext|allintitle|intitle|inurl|allinurl|intext|allintext|author|source|related):|(?-i:\bOR\b)")
+    cnkiQuery := hasGoogleOnlySyntax ? rawText : finalQuery
+
+    scholarUrl := StrReplace(scholarTpl, "{q}", SysUtils.UriEncode(finalQuery))
+    cnkiUrl    := StrReplace(cnkiTpl, "{q}", SysUtils.UriEncode(cnkiQuery))
 
     try {
-        Run(browserExe . ' --new-window "' . finalUrl . '"')
+        Run(browserExe . ' --new-window "' . scholarUrl . '" "' . cnkiUrl . '"')
+        preview := (StrLen(rawText) > 24) ? (SubStr(rawText, 1, 24) . "…") : rawText
+        tipMsg := hasGoogleOnlySyntax
+            ? ("🎓 学术搜索（知网已用原词）：" . preview)
+            : ("🎓 学术搜索（Scholar + 知网）：" . preview)
+        SysUtils.ShowTip(tipMsg, 1600)
     } catch as err {
-        SysUtils.ShowTip("❌ 打开 Google Scholar 搜索失败: " . err.Message, 2500)
+        SysUtils.ShowTip("❌ 打开 Google Scholar / 中国知网搜索失败: " . err.Message, 2500)
     }
 }
 

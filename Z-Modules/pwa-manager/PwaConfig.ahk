@@ -1,23 +1,17 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\pwa-manager\PwaConfig.ahk
-; 说明: PWA 配置读取解析 (htmlfile JSON.parse + 正则兜底) 与自定义/F2+c 热键动态注册
+; 说明: PWA 配置读取解析 (htmlfile JSON.parse + 正则兜底) 与自定义热键动态注册
 ; ==============================================================================
 
 class PwaConfig {
     static registeredHotkeys := []
 
-    ; --- 启动时初始化并挂载所有已启用的 PWA 快捷键与 F2 + c 双向转换热键 ---
+    ; --- 启动时初始化并挂载所有已启用的 PWA 快捷键 ---
     static Init() {
         global PATH_PWAConfigs
         configs := this.LoadConfigs(PATH_PWAConfigs)
         this.RegisterAll(configs)
-
-        ; 固定挂载 F2 + c 为 Chrome 标签页 <-> 应用窗口双向互转热键 (高优先级防覆盖)
-        try {
-            Hotkey("F2 & c", (*) => PwaModeConverter.ToggleChromeAppMode(false), "On")
-            this.registeredHotkeys.Push("F2 & c")
-        }
     }
 
     ; --- 读取并解析 pwa_configs.json ---
@@ -113,7 +107,7 @@ class PwaConfig {
                 continue
             }
 
-            ; 保留 F2 & c 专用于 Chrome 标签页/应用窗口双向转换
+            ; 保留 F2 & c 专用于代码打包工具 (LaunchCodePacker)，防止被 pwa_configs.json 覆盖
             if (prefix == "F2" && StrLower(item.key) == "c") {
                 continue
             }

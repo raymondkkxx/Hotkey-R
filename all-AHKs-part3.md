@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-31 14:18:18  
+> **生成时间**：2026-12-31 16:32:46  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **50 ~ 87** | **38** 个文件 | **9758** 行 | 源码大小 **345.69 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27345** 行 | 源码总大小：**1045.06 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **51 ~ 87** | **37** 个文件 | **9685** 行 | 源码大小 **343.9 KB**）  
+> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27436** 行 | 源码总大小：**1050.97 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7965 | 348.68 |
-| 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9622 | 350.69 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 50 ~ 87 | 38 | 9758 | 345.69 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7984 | 351.17 |
+| 2/3 | `all-AHKs-part2.md` | 33 ~ 50 | 18 | 9767 | 355.9 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 51 ~ 87 | 37 | 9685 | 343.9 |
 
 ---
 
@@ -21,7 +21,6 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 50 | `AzSearch.ahk` | `Z-Modules\browser\AzSearch.ahk` | AutoHotkey 脚本 | 5.21 | 145 |
 | 51 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
 | 52 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
 | 53 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
@@ -38,7 +37,7 @@
 | 64 | `__init__.py` | `Z-Modules\icon-layout\app\__init__.py` | Python 脚本 | 0.1 | 2 |
 | 65 | `ahk_sync.py` | `Z-Modules\icon-layout\app\ahk_sync.py` | Python 脚本 | 24.17 | 607 |
 | 66 | `config_store.py` | `Z-Modules\icon-layout\app\config_store.py` | Python 脚本 | 2.68 | 95 |
-| 67 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.24 | 171 |
+| 67 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.29 | 172 |
 | 68 | `designer_window.py` | `Z-Modules\icon-layout\app\designer_window.py` | Python 脚本 | 16.69 | 467 |
 | 69 | `icon-layout_config.json` | `Z-Modules\icon-layout\app\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
 | 70 | `layout_canvas.py` | `Z-Modules\icon-layout\app\layout_canvas.py` | Python 脚本 | 13.42 | 360 |
@@ -53,8 +52,8 @@
 | 79 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
 | 80 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
 | 81 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 17.05 | 506 |
-| 82 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 14.51 | 382 |
-| 83 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 16.84 | 481 |
+| 82 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 14.72 | 385 |
+| 83 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 20.0 | 549 |
 | 84 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
 | 85 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
 | 86 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
@@ -63,164 +62,6 @@
 ---
 
 ## 💻 本卷代码正文详情 (Part 3/3)
-
-### 50. `Z-Modules\browser\AzSearch.ahk`
-
-* **文件名**：`AzSearch.ahk`
-* **相对路径**：`Z-Modules\browser\AzSearch.ahk`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\browser\AzSearch.ahk`
-* **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：145 行
-
-````autohotkey
-#Requires AutoHotkey v2.0
-; ==============================================================================
-; 文件: Z-Modules\browser\AzSearch.ahk
-; 说明: AZNude 站点搜索 (az.png) 独立普通浏览器窗口调度模块
-;       - 左键：搜索剪贴板/最近划词文本 (https://www.aznude.com/search.html?q={q})，为空时打开首页
-;       - 右键：直接打开首页 (https://www.aznude.com/)
-; ==============================================================================
-
-class AzSearch {
-    static isBusy := false
-
-    ; --- 提取剪贴板 / 最近划词文本 (兼容多行收敛与图片剪贴板拦截) ---
-    static ExtractSearchKeyword(&isImageOnly := false) {
-        global g_LastCopiedText
-        isImageOnly := false
-
-        rawClip := SysUtils.SafeGetClipboard()
-        trimmed := Trim(rawClip, " `t`r`n")
-
-        if (trimmed == "") {
-            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
-             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
-             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
-                isImageOnly := true
-                return ""
-            }
-            trimmed := Trim(g_LastCopiedText, " `t`r`n")
-        }
-
-        if (trimmed == "")
-            return ""
-
-        keyword := RegExReplace(trimmed, "[\r\n\t]+", " ")
-        keyword := RegExReplace(keyword, "\s{2,}", " ")
-        keyword := Trim(keyword, " ")
-
-        if (StrLen(keyword) > 200)
-            keyword := SubStr(keyword, 1, 200)
-
-        return keyword
-    }
-
-    ; --- 解析用于普通网页窗口打开的浏览器可执行路径 (Chrome 优先，Edge 兜底) ---
-    static ResolveBrowserExe() {
-        global PATH_Chrome, PATH_Edge
-        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
-            return PATH_Chrome
-
-        chromeCandidates := [
-            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
-            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
-            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
-        ]
-        for p in chromeCandidates {
-            if (p != "" && FileExist(p))
-                return p
-        }
-
-        if (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge))
-            return PATH_Edge
-
-        return "chrome.exe"
-    }
-
-    ; --- 构建搜索 URL (UTF-8 URL 编码) ---
-    static BuildSearchUrl(keyword) {
-        global URL_Az, URL_AzSearch
-        encoded := SysUtils.UriEncode(keyword)
-
-        if (IsSet(URL_AzSearch) && URL_AzSearch != "")
-            return StrReplace(URL_AzSearch, "{q}", encoded)
-
-        baseUrl := (IsSet(URL_Az) && URL_Az != "")
-            ? RTrim(URL_Az, "/")
-            : "https://www.aznude.com"
-        return baseUrl . "/search.html?q=" . encoded
-    }
-
-    ; --- 内部方法：使用普通浏览器新窗口 (--new-window，不加 --app) 打开目标地址 ---
-    static OpenUrlWindow(targetUrl, tipText) {
-        browserExe := this.ResolveBrowserExe()
-        newWinFlag := InStr(StrLower(browserExe), "firefox.exe") ? "-new-window" : "--new-window"
-
-        try {
-            Run('"' . browserExe . '" ' . newWinFlag . ' "' . targetUrl . '"')
-            SysUtils.ShowTip(tipText, 1600)
-        } catch as err {
-            SysUtils.ShowTip("❌ 启动浏览器打开 AZNude 失败：" . err.Message, 2200)
-        }
-    }
-
-    ; --- 右键入口：直接打开 AZNude 首页 ---
-    static OpenHome(*) {
-        global URL_Az
-        RadialCluster.HideAll()
-
-        if (this.isBusy)
-            return
-
-        this.isBusy := true
-        try {
-            homeUrl := (IsSet(URL_Az) && URL_Az != "") ? URL_Az : "https://www.aznude.com/"
-            this.OpenUrlWindow(homeUrl, "🔎 已打开 AZNude 首页")
-        } finally {
-            this.isBusy := false
-        }
-    }
-
-    ; --- 左键主调度入口：在普通浏览器新窗口执行搜索 ---
-    static Execute(*) {
-        global URL_Az
-        RadialCluster.HideAll()
-
-        if (this.isBusy)
-            return
-
-        isImageOnly := false
-        keyword := this.ExtractSearchKeyword(&isImageOnly)
-        if (keyword == "" && isImageOnly) {
-            SysUtils.ShowTip("⚠️ 当前剪贴板为图片，无可用搜索文本", 1500)
-            return
-        }
-
-        this.isBusy := true
-        try {
-            if (keyword == "") {
-                homeUrl := (IsSet(URL_Az) && URL_Az != "") ? URL_Az : "https://www.aznude.com/"
-                this.OpenUrlWindow(homeUrl, "🔎 剪贴板为空，已打开 AZNude 首页")
-                return
-            }
-
-            targetUrl := this.BuildSearchUrl(keyword)
-            preview := (StrLen(keyword) > 28) ? (SubStr(keyword, 1, 28) . "…") : keyword
-            this.OpenUrlWindow(targetUrl, "🔎 AZNude 搜索：" . preview)
-        } finally {
-            this.isBusy := false
-        }
-    }
-}
-
-; ==============================================================================
-;           【全局悬浮图标回调入口】
-; ==============================================================================
-TriggerAzSearch(*) => AzSearch.Execute()
-TriggerAzHome(*)   => AzSearch.OpenHome()
-````
-
----
 
 ### 51. `Z-Modules\browser\CalcPlot3DSearch.ahk`
 
@@ -3849,7 +3690,7 @@ def send_toast_notification(text: str, duration: int = 1600, tip_type: str = "in
 * **相对路径**：`Z-Modules\icon-layout\app\constants.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\constants.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：171 行
+* **代码行数**：172 行
 
 ````python
 # -*- coding: utf-8 -*-
@@ -3914,7 +3755,7 @@ PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
 # ------------------------------------------------------------------------------
-# Human-friendly Display Labels (All 68 RadialCluster items)
+# Human-friendly Display Labels (All 69 RadialCluster items)
 # ------------------------------------------------------------------------------
 FRIENDLY_LABELS = {
     "prompt_manager": "提示词库",
@@ -3942,6 +3783,7 @@ FRIENDLY_LABELS = {
     "google": "Google 搜索",
     "google_image": "Google 图片搜索",
     "google_lens": "Google Lens",
+    "google_scholar": "Google Scholar 学术",
     "edge": "Edge 搜索",
     "firefox": "Firefox 搜索",
     "shopping": "电商比价 (淘/闲/京)",
@@ -8043,7 +7885,7 @@ GetClipboardImageFiles() {
 * **相对路径**：`Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：382 行
+* **代码行数**：385 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -8134,7 +7976,7 @@ class TriggerFlagWatcher {
             this.exitRegistered := true
         }
 
-        ; 启动时先做一次兜底检查，处理重载前残留的待执行旗语
+        ; 启动时先先做一次兜底检查，处理重载前残留的待执行旗语
         CheckBookUrlHotReload()
         this.CheckSuffixFlags()
 
@@ -8285,6 +8127,8 @@ class TriggerFlagWatcher {
                         TriggerZLibrarySearch()
                     case "anna":
                         TriggerAnnaSearch()
+                    case "google-scholar":
+                        TriggerGoogleScholarSearch()
                     default:
                         ExecuteSiteSearch(entry.key)
                 }
@@ -8410,24 +8254,25 @@ OpenSitePromptManager(siteKey) {
     MsgBox("找不到 " cfg.name " 提示词管理器：`n" (cfg.HasOwnProp("py") ? cfg.py : ""), "缺少文件")
 }
 
-OpenQuickAllPromptUI(*)    => OpenSitePromptManager("quick-all")
-OpenGeminiPromptUI(*)      => OpenSitePromptManager("gemini")
-OpenDouYinPromptUI(*)      => OpenSitePromptManager("douyin")
-OpenTikTokPromptUI(*)      => OpenSitePromptManager("tiktok")
-OpenXPromptUI(*)           => OpenSitePromptManager("x")
-OpenRedditPromptUI(*)      => OpenSitePromptManager("reddit")
-OpenBilibiliPromptUI(*)    => OpenSitePromptManager("bilibili")
-OpenXiaohongshuPromptUI(*) => OpenSitePromptManager("xiaohongshu")
-OpenYouTubePromptUI(*)     => OpenSitePromptManager("youtube")
-OpenGithubPromptUI(*)      => OpenSitePromptManager("github")
-OpenGooglePromptUI(*)      => OpenSitePromptManager("google")
-OpenZhihuPromptUI(*)       => OpenSitePromptManager("zhihu")
-OpenEdgePromptUI(*)        => OpenSitePromptManager("edge")
-OpenFirefoxPromptUI(*)     => OpenSitePromptManager("firefox")
-OpenShoppingPromptUI(*)    => OpenSitePromptManager("shopping")
-OpenZLibraryPromptUI(*)    => OpenSitePromptManager("zlibrary")
-OpenAnnaPromptUI(*)        => OpenSitePromptManager("anna")
-OpenPromptUI(*)            => OpenSitePromptManager("gemini")
+OpenQuickAllPromptUI(*)      => OpenSitePromptManager("quick-all")
+OpenGeminiPromptUI(*)        => OpenSitePromptManager("gemini")
+OpenDouYinPromptUI(*)        => OpenSitePromptManager("douyin")
+OpenTikTokPromptUI(*)        => OpenSitePromptManager("tiktok")
+OpenXPromptUI(*)             => OpenSitePromptManager("x")
+OpenRedditPromptUI(*)        => OpenSitePromptManager("reddit")
+OpenBilibiliPromptUI(*)      => OpenSitePromptManager("bilibili")
+OpenXiaohongshuPromptUI(*)   => OpenSitePromptManager("xiaohongshu")
+OpenYouTubePromptUI(*)       => OpenSitePromptManager("youtube")
+OpenGithubPromptUI(*)        => OpenSitePromptManager("github")
+OpenGooglePromptUI(*)        => OpenSitePromptManager("google")
+OpenGoogleScholarPromptUI(*) => OpenSitePromptManager("google-scholar")
+OpenZhihuPromptUI(*)         => OpenSitePromptManager("zhihu")
+OpenEdgePromptUI(*)          => OpenSitePromptManager("edge")
+OpenFirefoxPromptUI(*)       => OpenSitePromptManager("firefox")
+OpenShoppingPromptUI(*)      => OpenSitePromptManager("shopping")
+OpenZLibraryPromptUI(*)      => OpenSitePromptManager("zlibrary")
+OpenAnnaPromptUI(*)          => OpenSitePromptManager("anna")
+OpenPromptUI(*)              => OpenSitePromptManager("gemini")
 ````
 
 ---
@@ -8438,13 +8283,13 @@ OpenPromptUI(*)            => OpenSitePromptManager("gemini")
 * **相对路径**：`Z-Modules\sitesearch\SsWebSearch.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\sitesearch\SsWebSearch.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：481 行
+* **代码行数**：549 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\sitesearch\SsWebSearch.ahk
-; 说明: 聚合搜索、电商比价、单站搜索、Edge/Firefox、Google 图片、Z-Library/WeLib 与 YouGlish
+; 说明: 聚合搜索、电商比价、单站搜索、Edge/Firefox、Google 图片/学术+知网、Z-Library/WeLib 与 YouGlish
 ; ==============================================================================
 
 TriggerQuickAllSearch(*) {
@@ -8794,6 +8639,74 @@ TriggerGoogleImageSearch(*) {
         Run(browserExe ' --new-window "' finalUrl '"')
     } catch {
         MsgBox("打开 Google 图片搜索失败：`n" finalUrl, "错误")
+    }
+}
+
+TriggerGoogleScholarSearch(*) {
+    global g_LastCopiedText, PATH_Chrome
+    global URL_GoogleScholar, URL_GoogleScholarSearch, PATH_GoogleScholarActivePrompt
+    global URL_Cnki, URL_CnkiSearch
+    RadialCluster.HideAll()
+
+    clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+    rawText := (clipText != "") ? clipText : Trim(g_LastCopiedText, " `t`r`n")
+
+    scholarHome := (IsSet(URL_GoogleScholar) && URL_GoogleScholar != "")
+        ? URL_GoogleScholar
+        : "https://scholar.google.com/"
+    scholarTpl := (IsSet(URL_GoogleScholarSearch) && URL_GoogleScholarSearch != "")
+        ? URL_GoogleScholarSearch
+        : "https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q={q}"
+
+    cnkiHome := (IsSet(URL_Cnki) && URL_Cnki != "")
+        ? URL_Cnki
+        : "https://www.cnki.net/"
+    cnkiTpl := (IsSet(URL_CnkiSearch) && URL_CnkiSearch != "")
+        ? URL_CnkiSearch
+        : "https://kns.cnki.net/kns8s/defaultresult/index?crossids=YSTT4HG0%2CLSTPFY1C%2CEMRPGLPA%2CJUP3MUPD%2CMPMFIG1A%2CWQ0UVIAA%2CBLZOG7CK%2CPWFIRAGL%2CNLBO1Z6R%2CNN3FJMUV&korder=SU&kw={q}"
+
+    browserExe := FileExist(PATH_Chrome) ? ('"' PATH_Chrome '"') : "chrome.exe"
+
+    if (rawText == "") {
+        try {
+            Run(browserExe . ' --new-window "' . scholarHome . '" "' . cnkiHome . '"')
+            SysUtils.ShowTip("🎓 剪贴板为空，已打开 Google Scholar & 中国知网首页", 1600)
+        } catch as err {
+            SysUtils.ShowTip("❌ 打开 Google Scholar / 中国知网失败: " . err.Message, 2200)
+        }
+        return
+    }
+
+    template := (IsSet(PATH_GoogleScholarActivePrompt) && FileExist(PATH_GoogleScholarActivePrompt))
+        ? Trim(FileRead(PATH_GoogleScholarActivePrompt, "UTF-8"), " `t`r`n")
+        : "{text}"
+    if (template == "")
+        template := "{text}"
+
+    finalQuery := InStr(template, "{text}")
+        ? StrReplace(template, "{text}", rawText)
+        : (rawText . " " . template)
+    finalQuery := Trim(RegExReplace(finalQuery, "\s+", " "))
+    if (finalQuery == "")
+        finalQuery := rawText
+
+    ; 若前后缀含 Google 专属语法 (site:/filetype:/allintitle:/大写 OR 等)，知网侧自动回退为原始关键词
+    affixOnly := StrReplace(template, "{text}", "")
+    hasGoogleOnlySyntax := RegExMatch(affixOnly, "i)(^|[\s(])(site|filetype|ext|allintitle|intitle|inurl|allinurl|intext|allintext|author|source|related):|(?-i:\bOR\b)")
+    cnkiQuery := hasGoogleOnlySyntax ? rawText : finalQuery
+
+    scholarUrl := StrReplace(scholarTpl, "{q}", SysUtils.UriEncode(finalQuery))
+    cnkiUrl    := StrReplace(cnkiTpl, "{q}", SysUtils.UriEncode(cnkiQuery))
+
+    try {
+        Run(browserExe . ' --new-window "' . scholarUrl . '" "' . cnkiUrl . '"')
+        preview := (StrLen(rawText) > 24) ? (SubStr(rawText, 1, 24) . "…") : rawText
+        tipMsg := hasGoogleOnlySyntax
+            ? ("🎓 学术搜索（知网已用原词）：" . preview)
+            : ("🎓 学术搜索（Scholar + 知网）：" . preview)
+        SysUtils.ShowTip(tipMsg, 1600)
+    } catch as err {
+        SysUtils.ShowTip("❌ 打开 Google Scholar / 中国知网搜索失败: " . err.Message, 2500)
     }
 }
 
