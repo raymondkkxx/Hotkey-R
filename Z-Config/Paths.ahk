@@ -361,6 +361,11 @@ global APP_NotificationServerPy  := A_ScriptDir "\Z-Modules\notification_server.
 global APP_WindowListServerPy    := A_ScriptDir "\Z-Modules\window_list_server.py"
 global APP_PinnedClusterServerPy := A_ScriptDir "\Z-Modules\pinned_cluster_server.py"
 
+global PATH_NewsDir              := A_ScriptDir "\Z-Modules\news"
+global PATH_NewsConfig           := A_ScriptDir "\Z-Modules\news\news_config.json"
+global PATH_NewsManagerVbs       := A_ScriptDir "\Z-Modules\news\run_news_manager.vbs"
+global APP_NewsManagerPy         := A_ScriptDir "\Z-Modules\news\news_manager.py"
+
 global PATH_PromptDir            := A_ScriptDir "\Z-Resources\prompts"
 global APP_PromptServerPy        := A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py"
 

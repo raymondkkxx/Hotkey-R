@@ -147,3 +147,5 @@ ShowWpsTingjiIcon(duration := -1)     => RadialCluster.ShowItem("wps_tingji", du
 HideWpsTingjiIcon(*)                    => RadialCluster.HideItem("wps_tingji")
 ShowAzIcon(duration := -1)            => RadialCluster.ShowItem("az", duration)
 HideAzIcon(*)                           => RadialCluster.HideItem("az")
+ShowNewsTechIcon(duration := -1)      => RadialCluster.ShowItem("news_tech", duration)
+HideNewsTechIcon(*)                     => RadialCluster.HideItem("news_tech")

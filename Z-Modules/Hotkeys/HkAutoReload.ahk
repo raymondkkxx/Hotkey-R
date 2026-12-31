@@ -118,6 +118,9 @@ AutoReloadPythonScript(activeTitle) {
         } else if InStr(activeTitle, "prompt_server") {
             targetPyPath := APP_PromptServerPy
             targetPyName := "prompt_server.py"
+        } else if InStr(activeTitle, "news_manager") {
+            targetPyPath := APP_NewsManagerPy
+            targetPyName := "news_manager.py"
         } else if InStr(activeTitle, "bat_launcher_builder") {
             targetPyPath := APP_BatLauncherBuilderPy
             targetPyName := "bat_launcher_builder.py"
@@ -166,6 +169,10 @@ AutoReloadPythonScript(activeTitle) {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
             Sleep(250)
             SysUtils.ShowTip("📝 " . pyFileName . " 语法检测通过！`n提示词管理服务已自动热重载完成。", -2200)
+        } else if (pyFileName = "news_manager.py") {
+            RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir, true, "--background")
+            Sleep(250)
+            SysUtils.ShowTip("📰 " . pyFileName . " 语法检测通过！`n新闻网站管理服务已自动热重载完成。", -2200)
         } else if (pyFileName = "lens_server.py") {
             RestartLensServerProcess()
             SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`nGoogle Lens 后台服务已自动热重载完成。", -2500)
@@ -203,7 +210,7 @@ ResolvePythonScriptPath(pyName, fullTitle) {
     if (pyName == "")
         return ""
 
-    global APP_GoogleLensServerPy, APP_NotificationServerPy, APP_WindowListServerPy, APP_PinnedClusterServerPy, APP_PromptServerPy, APP_PWAManagerPy, APP_LauncherManagerPy, APP_BatLauncherBuilderPy, APP_VbsLauncherBuilderPy
+    global APP_GoogleLensServerPy, APP_NotificationServerPy, APP_WindowListServerPy, APP_PinnedClusterServerPy, APP_PromptServerPy, APP_NewsManagerPy, APP_PWAManagerPy, APP_LauncherManagerPy, APP_BatLauncherBuilderPy, APP_VbsLauncherBuilderPy
     global APP_TranslatorEnPy, APP_TranslatorCnPy, APP_TranslateReplacePy, APP_CodePacker, APP_CodePackGeneratorPy, APP_CreateBlank, APP_CreateShortcut, APP_CopyTemplate, APP_AssetsGalleryMd, APP_SymbolInputPy
 
     knownPaths := [
@@ -215,6 +222,8 @@ ResolvePythonScriptPath(pyName, fullTitle) {
         A_ScriptDir "\Z-Modules\pinned_cluster_server.py",
         IsSet(APP_PromptServerPy) ? APP_PromptServerPy : "",
         A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py",
+        IsSet(APP_NewsManagerPy) ? APP_NewsManagerPy : "",
+        A_ScriptDir "\Z-Modules\news\news_manager.py",
         IsSet(APP_BatLauncherBuilderPy) ? APP_BatLauncherBuilderPy : "",
         A_ScriptDir "\Z-Python\launcher\bat_launcher_builder\bat_launcher_builder.py",
         IsSet(APP_VbsLauncherBuilderPy) ? APP_VbsLauncherBuilderPy : "",
@@ -258,14 +267,17 @@ ResolvePythonInterpreter(workDir := "") {
     return SysUtils.ResolveValidPython(workDir)
 }
 
-RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound := true) {
+RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound := true, extraArgs := "") {
     psKill := "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*" . scriptName . "*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
     try RunWait('powershell.exe -NoProfile -WindowStyle Hidden -Command "' . psKill . '"', , "Hide")
     Sleep(120)
 
     if (restartIfNotFound) {
         pywExe := SysUtils.ResolveValidPythonw(workDir)
-        try Run('"' pywExe '" "' scriptPath '"', workDir, "Hide")
+        cmd := '"' pywExe '" "' scriptPath '"'
+        if (extraArgs != "")
+            cmd .= ' ' extraArgs
+        try Run(cmd, workDir, "Hide")
         return true
     }
     return false

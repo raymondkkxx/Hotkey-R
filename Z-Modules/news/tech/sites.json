@@ -1,0 +1,63 @@
+{
+  "id": "tech",
+  "name": "Tech 新闻",
+  "icon": "news-tech.png",
+  "description": "科技、AI、开源与创投资讯聚合",
+  "browser": "chrome",
+  "sites": [
+    {
+      "name": "NewsNow | 关注",
+      "url": "https://newsnow.busiyi.world/c/focus",
+      "enabled": true,
+      "note": "聚合热点关注"
+    },
+    {
+      "name": "Hacker News 中文摘要",
+      "url": "https://zeli.app/zh",
+      "enabled": true,
+      "note": "每日 AI / HN 中文摘要"
+    },
+    {
+      "name": "Daily Papers - Hugging Face",
+      "url": "https://huggingface.co/papers",
+      "enabled": true,
+      "note": "每日热门 AI 论文"
+    },
+    {
+      "name": "Hacker News",
+      "url": "https://news.ycombinator.com",
+      "enabled": true,
+      "note": "HN 英文原站"
+    },
+    {
+      "name": "Product Hunt",
+      "url": "https://www.producthunt.com",
+      "enabled": true,
+      "note": "新产品发布榜单"
+    },
+    {
+      "name": "GitHub Trending (Daily)",
+      "url": "https://github.com/trending?since=daily",
+      "enabled": true,
+      "note": "GitHub 每日趋势仓库"
+    },
+    {
+      "name": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai",
+      "enabled": true,
+      "note": "AI 模型与 API 性能评测"
+    },
+    {
+      "name": "crunch news - Google Search",
+      "url": "https://www.google.com/search?q=crunch+news",
+      "enabled": true,
+      "note": "已清理截断的搜索附加参数"
+    },
+    {
+      "name": "Crunchbase News",
+      "url": "https://news.crunchbase.com/page/1/",
+      "enabled": true,
+      "note": "创投与初创公司资讯"
+    }
+  ]
+}

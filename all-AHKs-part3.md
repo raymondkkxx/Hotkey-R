@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-31 16:32:46  
+> **生成时间**：2026-12-31 17:04:27  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **51 ~ 87** | **37** 个文件 | **9685** 行 | 源码大小 **343.9 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27436** 行 | 源码总大小：**1050.97 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **51 ~ 87** | **37** 个文件 | **9679** 行 | 源码大小 **343.62 KB**）  
+> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27375** 行 | 源码总大小：**1049.79 KB**  
 
 ---
 
@@ -12,8 +12,8 @@
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7984 | 351.17 |
-| 2/3 | `all-AHKs-part2.md` | 33 ~ 50 | 18 | 9767 | 355.9 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 51 ~ 87 | 37 | 9685 | 343.9 |
+| 2/3 | `all-AHKs-part2.md` | 33 ~ 50 | 18 | 9712 | 355.0 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 51 ~ 87 | 37 | 9679 | 343.62 |
 
 ---
 
@@ -42,7 +42,7 @@
 | 69 | `icon-layout_config.json` | `Z-Modules\icon-layout\app\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
 | 70 | `layout_canvas.py` | `Z-Modules\icon-layout\app\layout_canvas.py` | Python 脚本 | 13.42 | 360 |
 | 71 | `qt_compat.py` | `Z-Modules\icon-layout\app\qt_compat.py` | Python 脚本 | 4.3 | 125 |
-| 72 | `PwaConfig.ahk` | `Z-Modules\pwa-manager\PwaConfig.ahk` | AutoHotkey 脚本 | 4.52 | 132 |
+| 72 | `PwaConfig.ahk` | `Z-Modules\pwa-manager\PwaConfig.ahk` | AutoHotkey 脚本 | 4.24 | 126 |
 | 73 | `PwaModeConverter.ahk` | `Z-Modules\pwa-manager\PwaModeConverter.ahk` | AutoHotkey 脚本 | 4.8 | 117 |
 | 74 | `PwaSlotTransfer.ahk` | `Z-Modules\pwa-manager\PwaSlotTransfer.ahk` | AutoHotkey 脚本 | 7.41 | 189 |
 | 75 | `PwaUiaHelper.ahk` | `Z-Modules\pwa-manager\PwaUiaHelper.ahk` | AutoHotkey 脚本 | 5.54 | 140 |
@@ -4889,29 +4889,23 @@ def has_mod(mods, flag) -> bool:
 * **相对路径**：`Z-Modules\pwa-manager\PwaConfig.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pwa-manager\PwaConfig.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：132 行
+* **代码行数**：126 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\pwa-manager\PwaConfig.ahk
-; 说明: PWA 配置读取解析 (htmlfile JSON.parse + 正则兜底) 与自定义/F2+c 热键动态注册
+; 说明: PWA 配置读取解析 (htmlfile JSON.parse + 正则兜底) 与自定义热键动态注册
 ; ==============================================================================
 
 class PwaConfig {
     static registeredHotkeys := []
 
-    ; --- 启动时初始化并挂载所有已启用的 PWA 快捷键与 F2 + c 双向转换热键 ---
+    ; --- 启动时初始化并挂载所有已启用的 PWA 快捷键 ---
     static Init() {
         global PATH_PWAConfigs
         configs := this.LoadConfigs(PATH_PWAConfigs)
         this.RegisterAll(configs)
-
-        ; 固定挂载 F2 + c 为 Chrome 标签页 <-> 应用窗口双向互转热键 (高优先级防覆盖)
-        try {
-            Hotkey("F2 & c", (*) => PwaModeConverter.ToggleChromeAppMode(false), "On")
-            this.registeredHotkeys.Push("F2 & c")
-        }
     }
 
     ; --- 读取并解析 pwa_configs.json ---
@@ -5007,7 +5001,7 @@ class PwaConfig {
                 continue
             }
 
-            ; 保留 F2 & c 专用于 Chrome 标签页/应用窗口双向转换
+            ; 保留 F2 & c 专用于代码打包工具 (LaunchCodePacker)，防止被 pwa_configs.json 覆盖
             if (prefix == "F2" && StrLower(item.key) == "c") {
                 continue
             }

@@ -273,6 +273,9 @@ class RadialCluster {
 
         ; 19. AZNude 站点搜索 (az.png：左键搜索剪贴板关键词/为空打开首页，右键打开首页，普通浏览器新窗口)
         this.AddItem("az",           "AzSearcher",              ICON_Az,          CFG_AzOffsetX,          CFG_AzOffsetY,          "TriggerAzSearch",           "TriggerAzHome",              "w38 h38", "AZ")
+
+        ; 20. Tech 新闻网站集合 (news-tech.png：左键在普通网页窗口打开全部启用网站，右键呼出管理面板)
+        this.AddItem("news_tech",    "NewsTechLauncher",        ICON_NewsTech,    CFG_NewsTechOffsetX,    CFG_NewsTechOffsetY,    "TriggerNewsTech",           "TriggerNewsTechManage",      "w44 h44", "新闻")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {

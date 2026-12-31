@@ -144,3 +144,10 @@ global ICON_Tile4         := ResolveIconPath("4.png")
 global ICON_Tile5         := ResolveIconPath("5.png")
 global ICON_Tile6         := ResolveIconPath("6.png")
 global ICON_CloseSession  := ResolveIconPath("close-session.png")
+
+; --- 新闻网站集合图标 ---
+global ICON_NewsTech      := ResolveIconPath(
+    "news-tech.png",
+    A_ScriptDir "\Z-Modules\news\tech\news-tech.png",
+    A_ScriptDir "\Z-Modules\news\news-tech.png"
+)

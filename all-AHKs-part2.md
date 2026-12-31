@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-31 16:32:46  
+> **生成时间**：2026-12-31 17:04:27  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 50** | **18** 个文件 | **9767** 行 | 源码大小 **355.9 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27436** 行 | 源码总大小：**1050.97 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 50** | **18** 个文件 | **9712** 行 | 源码大小 **355.0 KB**）  
+> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27375** 行 | 源码总大小：**1049.79 KB**  
 
 ---
 
@@ -12,8 +12,8 @@
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7984 | 351.17 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 50 | 18 | 9767 | 355.9 |
-| 3/3 | `all-AHKs-part3.md` | 51 ~ 87 | 37 | 9685 | 343.9 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 50 | 18 | 9712 | 355.0 |
+| 3/3 | `all-AHKs-part3.md` | 51 ~ 87 | 37 | 9679 | 343.62 |
 
 ---
 
@@ -28,16 +28,16 @@
 | 37 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 11.55 | 272 |
 | 38 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 11.18 | 432 |
 | 39 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 23.77 | 654 |
-| 40 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 2.75 | 117 |
-| 41 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.16 | 182 |
+| 40 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 1.51 | 57 |
+| 41 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.35 | 186 |
 | 42 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 10.05 | 284 |
-| 43 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 18.6 | 581 |
+| 43 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 18.62 | 582 |
 | 44 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
 | 45 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
 | 46 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
 | 47 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
 | 48 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 39.29 | 1044 |
-| 49 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.12 | 554 |
+| 49 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.25 | 554 |
 | 50 | `AzSearch.ahk` | `Z-Modules\browser\AzSearch.ahk` | AutoHotkey 脚本 | 5.21 | 145 |
 
 ---
@@ -5120,7 +5120,7 @@ TriggerCopyQByHotkey() {
 * **相对路径**：`Z-Modules\Hotkeys\HkMultiTap.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys\HkMultiTap.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：117 行
+* **代码行数**：57 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -5131,19 +5131,9 @@ TriggerCopyQByHotkey() {
 
 RegisterMultiTap("q",       3, TripleQAction)
 RegisterMultiTap("z",       4, QuadZAction)
-RegisterMultiTap("r",       3, TripleRAction)
-RegisterMultiTap("y",       3, TripleYAction)
 RegisterMultiTap("e",       4, QuadEAction)
 RegisterMultiTap("Space",   4, QuadSpaceAction)
-RegisterMultiTap("n",       5, PentaNAction)
-RegisterMultiTap("m",       4, QuadMAction)
-RegisterMultiTap("g",       4, QuadGAction)
 RegisterMultiTap("d",       4, QuadDAction, 280, 200, LongPressDAction, D_LONG_PRESS_MS)
-RegisterMultiTap("c",       4, QuadCAction)
-RegisterMultiTap("s",       4, QuadSAction)
-RegisterMultiTap("v",       4, QuadVAction)
-RegisterMultiTap("i",       4, QuadIAction)
-RegisterMultiTap("p",       4, QuadPAction)
 
 TripleQAction() {
     Send("{Backspace 3}")
@@ -5155,16 +5145,6 @@ QuadZAction() {
     RunChromePWA(URL_ZLibrary)
 }
 
-TripleRAction() {
-    Send("{Backspace 3}")
-    RunChromePWA(URL_Reddit)
-}
-
-TripleYAction() {
-    Send("{Backspace 3}")
-    RunChromePWA(URL_YouTube)
-}
-
 QuadEAction() {
     Send("{Backspace 4}")
     SearchEverythingWithClipboard()
@@ -5174,21 +5154,6 @@ QuadSpaceAction() {
     Send("{Ctrl Up}{Shift Up}{Alt Up}{Backspace 3}")
     Sleep(150)
     TranslateAll()
-}
-
-PentaNAction() {
-    Send("{Backspace 5}")
-    SysUtils.SmartRun(APP_Notepad)
-}
-
-QuadMAction() {
-    Send("{Backspace 4}")
-    OpenNewMarkTextWindow()
-}
-
-QuadGAction() {
-    Send("{Backspace 4}")
-    RunChromePWA(URL_GithubTrending)
 }
 
 QuadDAction() {
@@ -5215,31 +5180,6 @@ TripleRButtonAction() {
     Sleep(60)
     ManualCopyAndShowIcons("^c")
 }
-
-QuadCAction() {
-    Send("{Backspace 4}")
-    LaunchCodePacker()
-}
-
-QuadPAction() {
-    Send("{Backspace 4}")
-    LaunchAssetsGalleryMd()
-}
-
-QuadSAction() {
-    Send("{Backspace 4}")
-    SysUtils.SmartRun(APP_SecurityCenter)
-}
-
-QuadVAction() {
-    Send("{Backspace 4}")
-    OpenVoiceRecorder()
-}
-
-QuadIAction() {
-    Send("{Backspace 4}")
-    SysUtils.SmartRun(APP_FuckIDM)
-}
 ````
 
 ---
@@ -5250,7 +5190,7 @@ QuadIAction() {
 * **相对路径**：`Z-Modules\Hotkeys\HkPrefixLayers.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys\HkPrefixLayers.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：182 行
+* **代码行数**：186 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -5262,6 +5202,7 @@ QuadIAction() {
 ; --- 1. 反引号 ( ` ) 复合导航映射层 (PWA 已移交 JSON 动态管理) ---
 ` & q::SysUtils.SmartRun(APP_QuickOpenURL)
 ` & 1::OpenChromeNewWindow()
+` & 4::RunXournalPP()
 ` & 8::SysUtils.SmartRun(APP_Telegram)
 ` & 9::SysUtils.SmartRun(APP_Restart)
 ` & 0::SysUtils.SmartRun(APP_Shutdown)
@@ -5274,8 +5215,9 @@ QuadIAction() {
 ` & v::OpenExplorerInVSCode()
 ` & w::SysUtils.SmartRun(APP_WorkBuddy)
 ` & s::RunCreateShortcut()
-` & r::RunXournalPP()
+` & r::RunChromePWA(URL_Reddit)
 ` & b::LaunchCreateBlank()
+` & y::RunChromePWA(URL_YouTube)
 
 ` & vkBC::LaunchSymbolInput(0)
 ` & vkBE::LaunchSymbolInput(1)
@@ -5353,7 +5295,9 @@ ResetBacktickTapCount() {
 }
 \ & f::OpenFirefoxNewWindow()
 \ & e::OpenEdgeNewWindow()
-\ & s::SysUtils.SmartRun(APP_StartupQuickAdd)
+\ & i::SysUtils.SmartRun(APP_FuckIDM)
+; \ & s::SysUtils.SmartRun(APP_StartupQuickAdd)  ; 已释放给 \ + s (APP_SecurityCenter)
+\ & s::SysUtils.SmartRun(APP_SecurityCenter)
 \ & RButton::WindowTileManager.CycleAllSlotsClockwise()
 
 TriggerPauseScript(*) {
@@ -5742,7 +5686,7 @@ NavigateBackUnderMouse(fromSideButton := false) {
 * **相对路径**：`Z-Modules\Hotkeys\HkWindowAndTile.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys\HkWindowAndTile.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：581 行
+* **代码行数**：582 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -5814,6 +5758,7 @@ F2 & a::SysUtils.SmartRun(APP_QuickStart)
 F2 & w::RunChromePWA(URL_WpsSuji)
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
+F2 & c::LaunchCodePacker()
 
 ; --- 1.1 Win + H / S / C / G 打开桌面指定项目（$ 强制走键盘钩子，屏蔽系统原功能） ---
 #HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused)
@@ -9383,8 +9328,8 @@ class WtmWinUtil {
         "allegro.exe", true,
         "orcad.exe", true,
         "proteus.exe", true,
-        "xournalpp.exe", true,
-        "xournalpp-wrapper.exe", true,
+        ; "xournalpp.exe", true,          ; 已移除忽略，启用新开窗口自动槽位吸附
+        ; "xournalpp-wrapper.exe", true,  ; 已移除忽略，启用新开窗口自动槽位吸附
         "wacom_tabletuser.exe", true,
         "wacomcenter.exe", true,
         "wacom_desktopcenter.exe", true,
@@ -9884,7 +9829,6 @@ class WtmWinUtil {
         }
     }
 }
-
 ````
 
 ---
