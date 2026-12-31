@@ -543,3 +543,5 @@
 [2026-12-29 12:28:12] [Notice] Another process holds the mutex. Exiting duplicate instance.
 [2026-12-29 12:28:25] /compress_clipboard error: Main thread execution timed out
 [2026-12-30 17:20:21] === Google Lens Modern UI Service Started (Standalone Single-File Edition) ===
+[2026-12-30 19:55:35] ImageGrab.grabclipboard check warning: failed to open clipboard
+[2026-12-31 09:33:42] === Google Lens Modern UI Service Started (Standalone Single-File Edition) ===

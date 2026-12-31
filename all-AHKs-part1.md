@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-30 11:15:09  
+> **生成时间**：2026-12-31 09:53:17  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
 > **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7965** 行 | 源码大小 **348.68 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27307** 行 | 源码总大小：**1043.12 KB**  
+> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27345** 行 | 源码总大小：**1045.06 KB**  
 
 ---
 
@@ -13,7 +13,7 @@
 | :---: | :--- | :---: | :---: | :---: | :---: |
 | 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7965 | 348.68 |
 | 2/3 | `all-AHKs-part2.md` | 33 ~ 49 | 17 | 9622 | 350.69 |
-| 3/3 | `all-AHKs-part3.md` | 50 ~ 87 | 38 | 9720 | 343.75 |
+| 3/3 | `all-AHKs-part3.md` | 50 ~ 87 | 38 | 9758 | 345.69 |
 
 ---
 
@@ -739,14 +739,14 @@ global CFG_AnnaOffsetY          := -4
 global CFG_AnnaSize             := "w105 h36"
 
 ; [硬件工程师元器件与芯片资料搜索：半岛小芯 + 立创商城]
-global CFG_SemiconductorOffsetX := 165      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
+global CFG_SemiconductorOffsetX := 155      ; 硬件搜索 (h42)：紧邻 Z-Library 右侧、Shopping 下方空位
 global CFG_SemiconductorOffsetY := -170
 global CFG_SemiconductorSize    := "w64 h62"
 
 ; [TI 参考设计 / PCB 搜索 (pcb.png)：位于悬浮面板右上角，紧邻半导体图标右侧]
-global CFG_PcbOffsetX           := 235      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
-global CFG_PcbOffsetY           := -161
-global CFG_PcbSize              := "w29 h44"
+global CFG_PcbOffsetX           := 220      ; PCB / TI 参考设计 (h44)：右上角，与 semiconductor 垂直居中对齐
+global CFG_PcbOffsetY           := -175
+global CFG_PcbSize              := "w45 h66"
 
 ; [3D 数学函数绘图：CalcPlot3D (gi + 全选 + 粘贴)]
 global CFG_MathOffsetX          := 204      ; CalcPlot3D 数学绘图 (math.png)：位于 Edge 下方、VS Code 右侧空位
@@ -1820,7 +1820,7 @@ class RadialCluster {
         this.AddItem("math",         "CalcPlot3DLauncher",      ICON_Math,        CFG_MathOffsetX,        CFG_MathOffsetY,        "TriggerCalcPlot3DSearch",   "TriggerCalcPlot3DNewWindow", "w56 h44", "Math")
 
         ; 6.5 TI 参考设计 / PCB 搜索 (左键带 famid 过滤，右键全品类搜索，普通网页窗口打开)
-        this.AddItem("pcb",          "PcbRefDesignSearcher",    ICON_Pcb,         CFG_PcbOffsetX,         CFG_PcbOffsetY,         "TriggerPcbSearch",          "TriggerPcbSearchAll",        "w29 h44", "PCB")
+        this.AddItem("pcb",          "PcbRefDesignSearcher",    ICON_Pcb,         CFG_PcbOffsetX,         CFG_PcbOffsetY,         "TriggerPcbSearch",          "TriggerPcbSearchAll",        "w45 h66", "PCB")
 
         ; 7. 翻译、纯英英英词典与生词沉淀
         this.AddItem("translate",    "TranslateSearcher",       ICON_Translate,   CFG_TranslateOffsetX,   CFG_TranslateOffsetY,   "TriggerDeepSeekTranslate",  "",                        "w51 h46")
