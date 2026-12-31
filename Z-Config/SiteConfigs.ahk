@@ -5,28 +5,29 @@
 ; ==============================================================================
 
 global SITE_CONFIGS := Map(
-    "gemini",        { dir: "Gemini",        bat: PATH_GeminiPromptBat,      py: PATH_GeminiEditor,      prompt: PATH_ActivePrompt,            name: "Gemini" },
-    "douyin",        { dir: "douyin",        bat: PATH_DouYinPromptBat,      py: PATH_DouYinEditor,      prompt: PATH_DouYinActivePrompt,      name: "抖音",     url: "https://www.douyin.com/search/{q}",         app: true },
-    "tiktok",        { dir: "tiktok",        bat: PATH_TikTokPromptBat,      py: PATH_TikTokEditor,      prompt: PATH_TikTokActivePrompt,      name: "TikTok",   url: "https://www.tiktok.com/search?q={q}",         app: true },
-    "x",             { dir: "x",             bat: PATH_XPromptBat,           py: PATH_XEditor,           prompt: PATH_XActivePrompt,           name: "X",        url: "https://x.com/search?q={q}",                app: true },
-    "reddit",        { dir: "reddit",        bat: PATH_RedditPromptBat,      py: PATH_RedditEditor,      prompt: PATH_RedditActivePrompt,      name: "Reddit",   url: "https://www.reddit.com/search/?q={q}",      app: true },
-    "bilibili",      { dir: "bilibili",      bat: PATH_BilibiliPromptBat,    py: PATH_BilibiliEditor,    prompt: PATH_BilibiliActivePrompt,    name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}", app: true },
-    "xiaohongshu",   { dir: "xiaohongshu",   bat: PATH_XiaohongshuPromptBat, py: PATH_XiaohongshuEditor, prompt: PATH_XiaohongshuActivePrompt, name: "小红书",   url: "https://www.xiaohongshu.com/search_result?keyword={q}&source=web_search_result_notes", app: true },
-    "youtube",       { dir: "youtube",       bat: PATH_YouTubePromptBat,     py: PATH_YouTubeEditor,     prompt: PATH_YouTubeActivePrompt,     name: "YouTube",  url: "https://www.youtube.com/results?search_query={q}", app: true },
-    "github",        { dir: "github",        bat: PATH_GithubPromptBat,      py: PATH_GithubEditor,      prompt: PATH_GithubActivePrompt,      name: "GitHub",   url: "https://github.com/search?q={q}&type=repositories", app: true },
-    "zhihu",         { dir: "zhihu",         bat: PATH_ZhihuPromptBat,       py: PATH_ZhihuEditor,       prompt: PATH_ZhihuActivePrompt,       name: "知乎",     url: "https://www.zhihu.com/search?type=content&q={q}", app: true },
-    "google",        { dir: "google",        bat: PATH_GooglePromptBat,      py: PATH_GoogleEditor,      prompt: PATH_GoogleActivePrompt,      name: "Google",   url: "https://www.google.com/search?q={q}",       app: false },
-    "edge",          { dir: "edge",          vbs: PATH_EdgePromptVbs,        bat: PATH_EdgePromptBat,        py: PATH_EdgeEditor,        prompt: PATH_EdgeActivePrompt,        name: "Edge",     url: "", app: false },
-    "firefox",       { dir: "firefox",       vbs: PATH_FirefoxPromptVbs,     bat: PATH_FirefoxPromptBat,     py: PATH_FirefoxEditor,     prompt: PATH_FirefoxActivePrompt,     name: "Firefox",  url: "", app: false },
-    "quick-all",     { dir: "quick-all",     vbs: PATH_QuickAllPromptVbs,    bat: PATH_QuickAllPromptBat,    py: PATH_QuickAllEditor,    prompt: PATH_QuickAllActivePrompt,    name: "聚合搜索", url: "", app: false },
-    "shopping",      { dir: "shopping",      vbs: PATH_ShoppingPromptVbs,    bat: PATH_ShoppingPromptBat,    py: PATH_ShoppingEditor,    prompt: PATH_ShoppingActivePrompt,    name: "电商搜索", url: "", app: false },
-    "zlibrary",      { dir: "zlibrary",      vbs: PATH_ZLibraryPromptVbs,    bat: PATH_ZLibraryPromptBat,    py: PATH_ZLibraryEditor,    prompt: PATH_ZLibraryActivePrompt,    name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
-    "anna",          { dir: "anna",          vbs: PATH_AnnaPromptVbs,        bat: PATH_AnnaPromptBat,        py: PATH_AnnaEditor,        prompt: PATH_AnnaActivePrompt,        name: "WeLib", url: "https://welib.gl/search?q={q}", app: false },
-    "semiconductor", { dir: "semiconductor", vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
-    "math",          { dir: "math",          vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false },
-    "pcb",           { dir: "pcb",           vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false },
-    "kubo",          { dir: "kubo",          vbs: "", bat: "", py: "", prompt: "", name: "酷播", url: URL_KuboSearch, app: false },
-    "az",            { dir: "az",            vbs: "", bat: "", py: "", prompt: "", name: "AZNude", url: URL_AzSearch, app: false }
+    "gemini",         { dir: "Gemini",         bat: PATH_GeminiPromptBat,           py: PATH_GeminiEditor,        prompt: PATH_ActivePrompt,              name: "Gemini" },
+    "douyin",         { dir: "douyin",         bat: PATH_DouYinPromptBat,           py: PATH_DouYinEditor,        prompt: PATH_DouYinActivePrompt,        name: "抖音",     url: "https://www.douyin.com/search/{q}",         app: true },
+    "tiktok",         { dir: "tiktok",         bat: PATH_TikTokPromptBat,           py: PATH_TikTokEditor,        prompt: PATH_TikTokActivePrompt,        name: "TikTok",   url: "https://www.tiktok.com/search?q={q}",         app: true },
+    "x",              { dir: "x",              bat: PATH_XPromptBat,                py: PATH_XEditor,             prompt: PATH_XActivePrompt,             name: "X",        url: "https://x.com/search?q={q}",                app: true },
+    "reddit",         { dir: "reddit",         bat: PATH_RedditPromptBat,           py: PATH_RedditEditor,        prompt: PATH_RedditActivePrompt,        name: "Reddit",   url: "https://www.reddit.com/search/?q={q}",      app: true },
+    "bilibili",       { dir: "bilibili",       bat: PATH_BilibiliPromptBat,         py: PATH_BilibiliEditor,      prompt: PATH_BilibiliActivePrompt,      name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}", app: true },
+    "xiaohongshu",    { dir: "xiaohongshu",    bat: PATH_XiaohongshuPromptBat,      py: PATH_XiaohongshuEditor,   prompt: PATH_XiaohongshuActivePrompt,   name: "小红书",   url: "https://www.xiaohongshu.com/search_result?keyword={q}&source=web_search_result_notes", app: true },
+    "youtube",        { dir: "youtube",        bat: PATH_YouTubePromptBat,          py: PATH_YouTubeEditor,       prompt: PATH_YouTubeActivePrompt,       name: "YouTube",  url: "https://www.youtube.com/results?search_query={q}", app: true },
+    "github",         { dir: "github",         bat: PATH_GithubPromptBat,           py: PATH_GithubEditor,        prompt: PATH_GithubActivePrompt,        name: "GitHub",   url: "https://github.com/search?q={q}&type=repositories", app: true },
+    "zhihu",          { dir: "zhihu",          bat: PATH_ZhihuPromptBat,            py: PATH_ZhihuEditor,         prompt: PATH_ZhihuActivePrompt,         name: "知乎",     url: "https://www.zhihu.com/search?type=content&q={q}", app: true },
+    "google",         { dir: "google",         bat: PATH_GooglePromptBat,           py: PATH_GoogleEditor,        prompt: PATH_GoogleActivePrompt,        name: "Google",   url: "https://www.google.com/search?q={q}",       app: false },
+    "google-scholar", { dir: "google-scholar", vbs: PATH_GoogleScholarPromptVbs,    bat: PATH_GoogleScholarPromptBat, py: PATH_GoogleScholarEditor, prompt: PATH_GoogleScholarActivePrompt, name: "Google Scholar", url: URL_GoogleScholarSearch, app: false },
+    "edge",           { dir: "edge",           vbs: PATH_EdgePromptVbs,             bat: PATH_EdgePromptBat,      py: PATH_EdgeEditor,                prompt: PATH_EdgeActivePrompt,          name: "Edge",     url: "", app: false },
+    "firefox",        { dir: "firefox",        vbs: PATH_FirefoxPromptVbs,          bat: PATH_FirefoxPromptBat,   py: PATH_FirefoxEditor,             prompt: PATH_FirefoxActivePrompt,       name: "Firefox",  url: "", app: false },
+    "quick-all",      { dir: "quick-all",      vbs: PATH_QuickAllPromptVbs,         bat: PATH_QuickAllPromptBat,  py: PATH_QuickAllEditor,            prompt: PATH_QuickAllActivePrompt,      name: "聚合搜索", url: "", app: false },
+    "shopping",       { dir: "shopping",       vbs: PATH_ShoppingPromptVbs,         bat: PATH_ShoppingPromptBat,  py: PATH_ShoppingEditor,            prompt: PATH_ShoppingActivePrompt,      name: "电商搜索", url: "", app: false },
+    "zlibrary",       { dir: "zlibrary",       vbs: PATH_ZLibraryPromptVbs,         bat: PATH_ZLibraryPromptBat,  py: PATH_ZLibraryEditor,            prompt: PATH_ZLibraryActivePrompt,      name: "Z-Library", url: "https://1lib.sk/s/{q}", app: false },
+    "anna",           { dir: "anna",           vbs: PATH_AnnaPromptVbs,             bat: PATH_AnnaPromptBat,      py: PATH_AnnaEditor,                prompt: PATH_AnnaActivePrompt,          name: "WeLib", url: "https://welib.gl/search?q={q}", app: false },
+    "semiconductor",  { dir: "semiconductor",  vbs: "", bat: "", py: "", prompt: "", name: "硬件搜索", url: "", app: false },
+    "math",           { dir: "math",           vbs: "", bat: "", py: "", prompt: "", name: "CalcPlot3D", url: "https://c3d.libretexts.org/CalcPlot3D/index.html", app: false },
+    "pcb",            { dir: "pcb",            vbs: "", bat: "", py: "", prompt: "", name: "TI 参考设计", url: URL_TiRefDesignSearch, app: false },
+    "kubo",           { dir: "kubo",           vbs: "", bat: "", py: "", prompt: "", name: "酷播", url: URL_KuboSearch, app: false },
+    "az",             { dir: "az",             vbs: "", bat: "", py: "", prompt: "", name: "AZNude", url: URL_AzSearch, app: false }
 )
 
 ; --- 通用图标多级动态寻踪器 (仅基于相对路径，不依赖任何用户名) ---
@@ -93,6 +94,7 @@ if !FileExist(ICON_YouTube) {
 
 ; --- 搜索引擎与视觉识别图标 ---
 global ICON_Google        := ResolveIconPath("google.png")
+global ICON_GoogleScholar := ResolveIconPath("google-scholar.png", PATH_AppDir "photo\google_scholar.png")
 global ICON_GoogleImage   := ResolveIconPath("google_image.png")
 global ICON_GoogleLens    := ResolveIconPath("google-lens.png", PATH_AppDir "photo\google_lens.png")
 global ICON_Edge          := ResolveIconPath("edge.png")

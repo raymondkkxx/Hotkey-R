@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\sitesearch\SsWebSearch.ahk
-; 说明: 聚合搜索、电商比价、单站搜索、Edge/Firefox、Google 图片、Z-Library/WeLib 与 YouGlish
+; 说明: 聚合搜索、电商比价、单站搜索、Edge/Firefox、Google 图片/学术、Z-Library/WeLib 与 YouGlish
 ; ==============================================================================
 
 TriggerQuickAllSearch(*) {
@@ -351,6 +351,54 @@ TriggerGoogleImageSearch(*) {
         Run(browserExe ' --new-window "' finalUrl '"')
     } catch {
         MsgBox("打开 Google 图片搜索失败：`n" finalUrl, "错误")
+    }
+}
+
+TriggerGoogleScholarSearch(*) {
+    global g_LastCopiedText, PATH_Chrome, URL_GoogleScholar, URL_GoogleScholarSearch, PATH_GoogleScholarActivePrompt
+    RadialCluster.HideAll()
+
+    clipText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+    rawText := (clipText != "") ? clipText : Trim(g_LastCopiedText, " `t`r`n")
+
+    homeUrl := (IsSet(URL_GoogleScholar) && URL_GoogleScholar != "")
+        ? URL_GoogleScholar
+        : "https://scholar.google.com/"
+    searchTpl := (IsSet(URL_GoogleScholarSearch) && URL_GoogleScholarSearch != "")
+        ? URL_GoogleScholarSearch
+        : "https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q={q}"
+    browserExe := FileExist(PATH_Chrome) ? ('"' PATH_Chrome '"') : "chrome.exe"
+
+    if (rawText == "") {
+        try {
+            Run(browserExe . ' --new-window "' . homeUrl . '"')
+            SysUtils.ShowTip("🎓 剪贴板为空，已直接打开 Google Scholar 首页", 1500)
+        } catch as err {
+            SysUtils.ShowTip("❌ 打开 Google Scholar 失败: " . err.Message, 2000)
+        }
+        return
+    }
+
+    template := (IsSet(PATH_GoogleScholarActivePrompt) && FileExist(PATH_GoogleScholarActivePrompt))
+        ? Trim(FileRead(PATH_GoogleScholarActivePrompt, "UTF-8"), " `t`r`n")
+        : "{text}"
+    if (template == "")
+        template := "{text}"
+
+    finalQuery := InStr(template, "{text}")
+        ? StrReplace(template, "{text}", rawText)
+        : (rawText . " " . template)
+    finalQuery := Trim(RegExReplace(finalQuery, "\s+", " "))
+    if (finalQuery == "")
+        finalQuery := rawText
+
+    encodedQuery := SysUtils.UriEncode(finalQuery)
+    finalUrl := StrReplace(searchTpl, "{q}", encodedQuery)
+
+    try {
+        Run(browserExe . ' --new-window "' . finalUrl . '"')
+    } catch as err {
+        SysUtils.ShowTip("❌ 打开 Google Scholar 搜索失败: " . err.Message, 2500)
     }
 }
 

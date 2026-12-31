@@ -86,7 +86,7 @@ class TriggerFlagWatcher {
             this.exitRegistered := true
         }
 
-        ; 启动时先做一次兜底检查，处理重载前残留的待执行旗语
+        ; 启动时先先做一次兜底检查，处理重载前残留的待执行旗语
         CheckBookUrlHotReload()
         this.CheckSuffixFlags()
 
@@ -237,6 +237,8 @@ class TriggerFlagWatcher {
                         TriggerZLibrarySearch()
                     case "anna":
                         TriggerAnnaSearch()
+                    case "google-scholar":
+                        TriggerGoogleScholarSearch()
                     default:
                         ExecuteSiteSearch(entry.key)
                 }
@@ -362,21 +364,22 @@ OpenSitePromptManager(siteKey) {
     MsgBox("找不到 " cfg.name " 提示词管理器：`n" (cfg.HasOwnProp("py") ? cfg.py : ""), "缺少文件")
 }
 
-OpenQuickAllPromptUI(*)    => OpenSitePromptManager("quick-all")
-OpenGeminiPromptUI(*)      => OpenSitePromptManager("gemini")
-OpenDouYinPromptUI(*)      => OpenSitePromptManager("douyin")
-OpenTikTokPromptUI(*)      => OpenSitePromptManager("tiktok")
-OpenXPromptUI(*)           => OpenSitePromptManager("x")
-OpenRedditPromptUI(*)      => OpenSitePromptManager("reddit")
-OpenBilibiliPromptUI(*)    => OpenSitePromptManager("bilibili")
-OpenXiaohongshuPromptUI(*) => OpenSitePromptManager("xiaohongshu")
-OpenYouTubePromptUI(*)     => OpenSitePromptManager("youtube")
-OpenGithubPromptUI(*)      => OpenSitePromptManager("github")
-OpenGooglePromptUI(*)      => OpenSitePromptManager("google")
-OpenZhihuPromptUI(*)       => OpenSitePromptManager("zhihu")
-OpenEdgePromptUI(*)        => OpenSitePromptManager("edge")
-OpenFirefoxPromptUI(*)     => OpenSitePromptManager("firefox")
-OpenShoppingPromptUI(*)    => OpenSitePromptManager("shopping")
-OpenZLibraryPromptUI(*)    => OpenSitePromptManager("zlibrary")
-OpenAnnaPromptUI(*)        => OpenSitePromptManager("anna")
-OpenPromptUI(*)            => OpenSitePromptManager("gemini")
+OpenQuickAllPromptUI(*)      => OpenSitePromptManager("quick-all")
+OpenGeminiPromptUI(*)        => OpenSitePromptManager("gemini")
+OpenDouYinPromptUI(*)        => OpenSitePromptManager("douyin")
+OpenTikTokPromptUI(*)        => OpenSitePromptManager("tiktok")
+OpenXPromptUI(*)             => OpenSitePromptManager("x")
+OpenRedditPromptUI(*)        => OpenSitePromptManager("reddit")
+OpenBilibiliPromptUI(*)      => OpenSitePromptManager("bilibili")
+OpenXiaohongshuPromptUI(*)   => OpenSitePromptManager("xiaohongshu")
+OpenYouTubePromptUI(*)       => OpenSitePromptManager("youtube")
+OpenGithubPromptUI(*)        => OpenSitePromptManager("github")
+OpenGooglePromptUI(*)        => OpenSitePromptManager("google")
+OpenGoogleScholarPromptUI(*) => OpenSitePromptManager("google-scholar")
+OpenZhihuPromptUI(*)         => OpenSitePromptManager("zhihu")
+OpenEdgePromptUI(*)          => OpenSitePromptManager("edge")
+OpenFirefoxPromptUI(*)       => OpenSitePromptManager("firefox")
+OpenShoppingPromptUI(*)      => OpenSitePromptManager("shopping")
+OpenZLibraryPromptUI(*)      => OpenSitePromptManager("zlibrary")
+OpenAnnaPromptUI(*)          => OpenSitePromptManager("anna")
+OpenPromptUI(*)              => OpenSitePromptManager("gemini")

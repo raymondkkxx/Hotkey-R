@@ -60,7 +60,7 @@ PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
 # ------------------------------------------------------------------------------
-# Human-friendly Display Labels (All 68 RadialCluster items)
+# Human-friendly Display Labels (All 69 RadialCluster items)
 # ------------------------------------------------------------------------------
 FRIENDLY_LABELS = {
     "prompt_manager": "提示词库",
@@ -88,6 +88,7 @@ FRIENDLY_LABELS = {
     "google": "Google 搜索",
     "google_image": "Google 图片搜索",
     "google_lens": "Google Lens",
+    "google_scholar": "Google Scholar 学术",
     "edge": "Edge 搜索",
     "firefox": "Firefox 搜索",
     "shopping": "电商比价 (淘/闲/京)",

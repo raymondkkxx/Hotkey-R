@@ -1,0 +1,45 @@
+{
+  "active_index": 7,
+  "presets": [
+    {
+      "name": "PDF全文论文",
+      "mode": "suffix",
+      "content": "filetype:pdf"
+    },
+    {
+      "name": "综述论文 (Review/Survey)",
+      "mode": "suffix",
+      "content": "review OR survey"
+    },
+    {
+      "name": "arXiv 预印本",
+      "mode": "suffix",
+      "content": "site:arxiv.org"
+    },
+    {
+      "name": "IEEE Xplore",
+      "mode": "suffix",
+      "content": "site:ieeexplore.ieee.org"
+    },
+    {
+      "name": "ACM 数字图书馆",
+      "mode": "suffix",
+      "content": "site:dl.acm.org"
+    },
+    {
+      "name": "Nature / Science 期刊",
+      "mode": "suffix",
+      "content": "(site:nature.com OR site:science.org)"
+    },
+    {
+      "name": "仅检索标题 (allintitle)",
+      "mode": "prefix",
+      "content": "allintitle:"
+    },
+    {
+      "name": "无后缀常规搜索",
+      "mode": "suffix",
+      "content": ""
+    }
+  ]
+}

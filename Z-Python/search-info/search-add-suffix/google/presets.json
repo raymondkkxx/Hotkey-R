@@ -1,5 +1,5 @@
 {
-  "active_index": 8,
+  "active_index": 6,
   "presets": [
     {
       "name": "Reddit真实讨论",
@@ -45,6 +45,11 @@
       "name": "是什么意思",
       "mode": "suffix",
       "content": "是什么意思"
+    },
+    {
+      "name": "怎么用",
+      "mode": "suffix",
+      "content": "怎么用"
     }
   ]
 }
