@@ -50,6 +50,11 @@
       "name": "怎么用",
       "mode": "suffix",
       "content": "怎么用"
+    },
+    {
+      "name": "az",
+      "mode": "suffix",
+      "content": "aznude"
     }
   ]
 }

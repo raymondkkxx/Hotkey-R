@@ -183,17 +183,24 @@ $!+\::TriggerEnglishDictFromClipboard()
 
 $F11::TranslateSelected()
 
-; --- F12：单击任务管理器 (^+{Esc}) / 快速 4 连击运行 start-with-windows.bat ---
+; --- F12：单击（鼠标在 Chrome 普通窗口 -> 开发者工具；其余位置 -> 任务管理器 ^+{Esc}）/ 快速 4 连击运行 start-with-windows.bat ---
 $F12::HandleF12Key()
 
 HandleF12Key(*) {
-    global g_F12TapCount
+    global g_F12TapCount, g_F12TargetChromeHwnd
+
+    ; 仅在首击瞬间锁定鼠标下方窗口，避免等待 300ms 连击判定期间鼠标移开导致误判
+    if (g_F12TapCount == 0) {
+        g_F12TargetChromeHwnd := GetNormalChromeWindowUnderMouse()
+    }
+
     KeyWait("F12", "T2.0")
 
     g_F12TapCount++
 
     if (g_F12TapCount >= 4) {
         g_F12TapCount := 0
+        g_F12TargetChromeHwnd := 0
         SetTimer(ProcessSingleF12, 0)
         RunStartWithWindowsBat()
         return
@@ -203,12 +210,138 @@ HandleF12Key(*) {
 }
 
 ProcessSingleF12() {
-    global g_F12TapCount
+    global g_F12TapCount, g_F12TargetChromeHwnd
     tapCount := g_F12TapCount
+    targetChromeHwnd := g_F12TargetChromeHwnd
     g_F12TapCount := 0
+    g_F12TargetChromeHwnd := 0
 
     if (tapCount == 1) {
-        Send("^+{Esc}")
+        if (targetChromeHwnd) {
+            if WinExist("ahk_id " . targetChromeHwnd) {
+                OpenChromeDevTools(targetChromeHwnd)
+            }
+        } else {
+            Send("^+{Esc}")
+        }
+    }
+}
+
+GetNormalChromeWindowUnderMouse() {
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&mX, &mY, &rawHwnd)
+    CoordMode("Mouse", oldCoord)
+
+    targetHwnd := WindowCycle.ResolveTargetWindowAtPoint(mX, mY, rawHwnd)
+    if (!targetHwnd)
+        return 0
+
+    return IsNormalChromeWindow(targetHwnd) ? targetHwnd : 0
+}
+
+IsNormalChromeWindow(hwnd) {
+    if (!hwnd || !WinExist("ahk_id " . hwnd))
+        return false
+
+    proc := ""
+    cls  := ""
+    try {
+        proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+        cls  := WinGetClass("ahk_id " . hwnd)
+    } catch {
+        return false
+    }
+
+    if (proc != "chrome.exe" || cls != "Chrome_WidgetWin_1")
+        return false
+
+    ; 排除附属子弹窗与扩展浮窗
+    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+    if (owner != 0)
+        return false
+
+    exStyle := 0
+    try exStyle := WinGetExStyle("ahk_id " . hwnd)
+    catch
+        return false
+    if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+        return false
+
+    minMax := 0
+    try minMax := WinGetMinMax("ahk_id " . hwnd)
+    catch
+        return false
+    if (minMax == -1)
+        return false
+
+    ww := 0, wh := 0
+    try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+    catch
+        return false
+    if (ww < 200 || wh < 150)
+        return false
+
+    title := ""
+    try title := Trim(WinGetTitle("ahk_id " . hwnd))
+    catch
+        return false
+    if (title == "")
+        return false
+
+    ; 排除独立的开发者工具窗口与画中画窗口
+    if RegExMatch(title, "i)^(DevTools|开发者工具)(\s|-|$)")
+        return false
+    if RegExMatch(title, "i)^(Picture in picture|Picture-in-Picture|画中画)(\s|$)")
+        return false
+
+    ; 目标窗口无响应时直接返回 false，确保 F12 仍可立即呼出任务管理器
+    if SysUtils.IsWindowHung(hwnd)
+        return false
+
+    ; 复用 PWAManager 的 UIA 探测逻辑，区分普通浏览器窗口与 --app/PWA 独立窗口
+    hasVisibleBrowserChrome := false
+    hasWebAppToolbar := false
+    omniboxUrl := ""
+    PWAManager.InspectBrowserFrameUia(hwnd, &hasVisibleBrowserChrome, &hasWebAppToolbar, &omniboxUrl)
+
+    if (hasVisibleBrowserChrome)
+        return true
+    if (hasWebAppToolbar)
+        return false
+
+    ; UIA 未命中（例如 F11 全屏或瞬态未就绪）时回退至标题特征判定（兼容无痕/访客普通窗口）
+    return RegExMatch(title, "i)(\s-\sGoogle Chrome(\s*-\s*(Incognito|无痕|Guest|访客)|\s*[（(](Incognito|无痕|Guest|访客)[）)])?|^Google Chrome)$") ? true : false
+}
+
+OpenChromeDevTools(targetHwnd) {
+    global g_FloatingGuisActive
+    if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+        return
+
+    if (g_FloatingGuisActive)
+        RadialCluster.HideAll()
+
+    if (WinActive("A") != targetHwnd) {
+        SysUtils.BringToTop(targetHwnd)
+        if !WinWaitActive("ahk_id " . targetHwnd, , 0.45)
+            return
+        Sleep(25)
+    }
+
+    if (WinActive("A") != targetHwnd)
+        return
+
+    ; 发送 Ctrl+Shift+I (vk49) 开关开发者工具，避免向外部监听 (如 f12_guard.exe) 注入额外 F12 按键
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+    Sleep(15)
+    try {
+        SendEvent("{Ctrl Down}{Shift Down}")
+        Sleep(15)
+        SendEvent("{vk49}")
+        Sleep(15)
+    } finally {
+        SendEvent("{Shift Up}{Ctrl Up}")
     }
 }
 

@@ -39,28 +39,9 @@ LaunchDeveloperTemplateSelector() {
     }
 }
 
+; --- 统一委托给新版 Z-Modules\code-pack.ahk (run.vbs + 锁定当前资源管理器目录) ---
 LaunchCodePacker() {
-    global APP_CodePacker
-    if !FileExist(APP_CodePacker) {
-        SysUtils.ShowTip("❌ 未找到代码打包脚本：`n" . APP_CodePacker, -2500)
-        return
-    }
-
-    SplitPath(APP_CodePacker,, &workDir)
-    pyExe := SysUtils.ResolveValidPythonw(workDir)
-    if (pyExe = "pythonw.exe")
-        pyExe := ResolvePythonExe(workDir)
-
-    targetDir := GetBestExplorerPath()
-
-    try {
-        Run('"' pyExe '" "' APP_CodePacker '" "' targetDir '"', workDir)
-        isDesktop := (targetDir == A_Desktop)
-        tipMsg := isDesktop ? "🚀 代码打包工作台已启动 (默认桌面)" : ("📁 已锁定目录：`n" . targetDir)
-        SysUtils.ShowTip(tipMsg, -2000)
-    } catch as err {
-        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
-    }
+    CodePack.Launch(true)
 }
 
 LaunchAssetsGalleryMd() {

@@ -151,3 +151,6 @@ global ICON_NewsTech      := ResolveIconPath(
     A_ScriptDir "\Z-Modules\news\tech\news-tech.png",
     A_ScriptDir "\Z-Modules\news\news-tech.png"
 )
+
+; --- CodeContext 代码打包工具图标 ---
+global ICON_CodePack      := ResolveIconPath("code-pack.png")

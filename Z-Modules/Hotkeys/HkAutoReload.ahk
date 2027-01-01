@@ -240,7 +240,7 @@ ResolvePythonScriptPath(pyName, fullTitle) {
         A_ScriptDir "\Z-Modules\icon-layout\icon-layout.py",
         IsSet(APP_AssetsGalleryMd) ? APP_AssetsGalleryMd : "",
         IsSet(APP_CodePacker) ? APP_CodePacker : "",
-        A_ScriptDir "\Z-Python\codes\codes_pack\codes_pack.py",
+        A_ScriptDir "\Z-Modules\code-pack\codes_pack.py",
         IsSet(APP_CodePackGeneratorPy) ? APP_CodePackGeneratorPy : "",
         A_ScriptDir "\Z-Python\codes\code-pack-script-generator\code-pack-script-generator.py",
         IsSet(APP_CreateBlank) ? APP_CreateBlank : "",

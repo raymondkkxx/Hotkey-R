@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2027-01-01 15:04:38  
+> **生成时间**：2027-01-01 16:50:15  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 35** | **35** 个文件 | **9630** 行 | 源码大小 **412.41 KB**）  
-> **全局总计**：共 **3** 卷 | **103** 个模块与脚本 | 总行数：**31923** 行 | 源码总大小：**1219.12 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 36** | **36** 个文件 | **10146** 行 | 源码大小 **432.63 KB**）  
+> **全局总计**：共 **3** 卷 | **123** 个模块与脚本 | 总行数：**37534** 行 | 源码总大小：**1416.28 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 35 | 35 | 9630 | 412.41 |
-| 2/3 | `all-AHKs-part2.md` | 36 ~ 64 | 29 | 11214 | 405.03 |
-| 3/3 | `all-AHKs-part3.md` | 65 ~ 103 | 39 | 11079 | 401.68 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 36 | 36 | 10146 | 432.63 |
+| 2/3 | `all-AHKs-part2.md` | 37 ~ 73 | 37 | 13805 | 497.47 |
+| 3/3 | `all-AHKs-part3.md` | 74 ~ 123 | 50 | 13583 | 486.18 |
 
 ---
 
@@ -31,7 +31,7 @@
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
 | 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 23.57 | 287 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 52.13 | 1296 |
-| 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
+| 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 49.63 | 1293 |
 | 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 11.88 | 151 |
 | 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.85 | 254 |
 | 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 14.12 | 330 |
@@ -56,6 +56,7 @@
 | 33 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
 | 34 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
 | 35 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
+| 36 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
 
 ---
 
@@ -3258,7 +3259,7 @@ EnsureNotificationServerRunning() => SysUtils.EnsureNotificationServerRunning()
 * **相对路径**：`Z-Lib\WindowCycle.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\WindowCycle.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：781 行
+* **代码行数**：1293 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -3270,6 +3271,11 @@ EnsureNotificationServerRunning() => SysUtils.EnsureNotificationServerRunning()
 class WindowCycle {
     ; 按 HMONITOR 记录由 desktop.png 最小化的窗口，兜底跨屏最大化窗口 rcNormalPosition 偏移场景
     static lastDesktopMinimized := Map()
+
+    ; 按 HMONITOR 独立记录 Win+D 状态快照：窗口状态 (0/1)、坐标尺寸、显示器句柄、Z 序与活动窗口
+    static winDSnapshot        := Map()  ; hwnd -> { minMax, x, y, w, h, monHandle, zOrder }
+    static winDOrderByMon      := Map()  ; hMon -> Array<hwnd>
+    static winDLastActiveByMon := Map()  ; hMon -> hwnd
 
     ; --- 当前显示器内窗口焦点历史循环轮换 ---
     static Cycle() {
@@ -3446,6 +3452,24 @@ class WindowCycle {
         return DllCall("User32\MonitorFromWindow", "Ptr", hwnd, "UInt", 2, "Ptr")
     }
 
+    ; --- 根据 HMONITOR 句柄读取显示器工作区边界 (校验显示器是否仍然在线) ---
+    static GetMonitorWorkAreaByHandle(hMon, &wL, &wT, &wR, &wB) {
+        wL := 0, wT := 0, wR := 0, wB := 0
+        if (!hMon)
+            return false
+
+        mi := Buffer(40, 0)
+        NumPut("UInt", 40, mi, 0)
+        if !DllCall("User32\GetMonitorInfoW", "Ptr", hMon, "Ptr", mi)
+            return false
+
+        wL := NumGet(mi, 20, "Int")
+        wT := NumGet(mi, 24, "Int")
+        wR := NumGet(mi, 28, "Int")
+        wB := NumGet(mi, 32, "Int")
+        return (wR > wL && wB > wT)
+    }
+
     ; --- 校验是否为可操作的普通可见应用窗口 ---
     static IsValidNormalWindow(hwnd, myPID := 0) {
         if (!hwnd || !WinExist("ahk_id " . hwnd))
@@ -3494,6 +3518,494 @@ class WindowCycle {
             return false
 
         return true
+    }
+
+    ; --- 校验是否为 Win+D 可管理的常规桌面应用窗口 (排除桌面挂件/PecoFence 无窗口组件/悬浮工具栏) ---
+    static IsValidWinDWindow(hwnd, myPID := 0) {
+        if !this.IsValidNormalWindow(hwnd, myPID)
+            return false
+
+        cls     := ""
+        title   := ""
+        style   := 0
+        exStyle := 0
+        minMax  := 0
+        try {
+            cls     := WinGetClass("ahk_id " . hwnd)
+            title   := Trim(WinGetTitle("ahk_id " . hwnd))
+            style   := WinGetStyle("ahk_id " . hwnd)
+            exStyle := WinGetExStyle("ahk_id " . hwnd)
+            minMax  := WinGetMinMax("ahk_id " . hwnd)
+        } catch {
+            return false
+        }
+
+        if (title == "" || title == "RaymondPinnedCluster")
+            return false
+
+        if (cls == "TopLevelWindowForOverflowXamlIsland" || InStr(cls, "Popup"))
+            return false
+
+        ; 跳过子窗口 (WS_CHILD) 与无焦点浮层 (未显式声明 WS_EX_APPWINDOW)
+        if (style & 0x40000000)
+            return false
+
+        hasAppWindow := (exStyle & 0x00040000) != 0  ; WS_EX_APPWINDOW
+        if ((exStyle & 0x08000000) && !hasAppWindow) ; WS_EX_NOACTIVATE
+            return false
+
+        ; 跳过附着于桌面 (Progman/WorkerW) 的桌面栅栏/挂件
+        parentHwnd := DllCall("User32\GetParent", "Ptr", hwnd, "Ptr")
+        if (parentHwnd) {
+            pCls := ""
+            try pCls := WinGetClass("ahk_id " . parentHwnd)
+            if (pCls == "Progman" || pCls == "WorkerW")
+                return false
+        }
+
+        ; 跳过隶属于桌面或可见主窗口的子对话框 (主窗口最小化/恢复时会自动跟随)
+        ownerHwnd := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr") ; GW_OWNER
+        if (ownerHwnd && !hasAppWindow) {
+            oCls := ""
+            try oCls := WinGetClass("ahk_id " . ownerHwnd)
+            if (oCls == "Progman" || oCls == "WorkerW")
+                return false
+            if DllCall("User32\IsWindowVisible", "Ptr", ownerHwnd)
+                return false
+        }
+
+        ; 仅接管具备最小化按钮、标准标题栏菜单或显式声明为应用窗口的真实窗体
+        hasCaption := (style & 0x00C00000) == 0x00C00000 ; WS_CAPTION
+        hasSysMenu := (style & 0x00080000) != 0          ; WS_SYSMENU
+        hasMinBox  := (style & 0x00020000) != 0          ; WS_MINIMIZEBOX
+        if !(hasMinBox || (hasCaption && hasSysMenu) || hasAppWindow)
+            return false
+
+        ; 专属保护：过滤 PecoFence 无窗口桌面栅栏组件 (放行 PecoFence Settings)
+        procName := ""
+        try procName := WinGetProcessName("ahk_id " . hwnd)
+        if (procName != "" && RegExMatch(procName, "i)pecofence") && !this.IsStandardAppWindow(hwnd))
+            return false
+
+        ; 尺寸校验 (最小化窗口读取 rcNormalPosition，兼容主屏左侧负坐标副屏)
+        if (minMax == -1) {
+            wp := Buffer(44, 0)
+            NumPut("UInt", 44, wp, 0)
+            if !DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp)
+                return false
+            rcL := NumGet(wp, 28, "Int")
+            rcT := NumGet(wp, 32, "Int")
+            rcR := NumGet(wp, 36, "Int")
+            rcB := NumGet(wp, 40, "Int")
+            if ((rcR - rcL) <= 60 || (rcB - rcT) <= 60)
+                return false
+        } else {
+            wx := 0, wy := 0, ww := 0, wh := 0
+            try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+            catch
+                return false
+            if (ww <= 60 || wh <= 60 || wx <= -10000 || wy <= -10000)
+                return false
+        }
+
+        return true
+    }
+
+    ; --- 清理已销毁或已被用户提前恢复的 Win+D 快照与分屏记录 ---
+    static PruneWinDState() {
+        stale := []
+        for h, _ in this.winDSnapshot {
+            if (!h || !WinExist("ahk_id " . h)) {
+                stale.Push(h)
+                continue
+            }
+            try {
+                if (WinGetMinMax("ahk_id " . h) != -1)
+                    stale.Push(h)
+            } catch {
+                stale.Push(h)
+            }
+        }
+        for h in stale {
+            if this.winDSnapshot.Has(h)
+                this.winDSnapshot.Delete(h)
+        }
+
+        emptyMons := []
+        for monKey, ordList in this.winDOrderByMon {
+            kept := []
+            for h in ordList {
+                if (this.winDSnapshot.Has(h) && this.winDSnapshot[h].monHandle == monKey)
+                    kept.Push(h)
+            }
+            if (kept.Length == 0)
+                emptyMons.Push(monKey)
+            else
+                this.winDOrderByMon[monKey] := kept
+        }
+        for monKey in emptyMons {
+            if this.winDOrderByMon.Has(monKey)
+                this.winDOrderByMon.Delete(monKey)
+        }
+
+        staleActMons := []
+        for monKey, actHwnd in this.winDLastActiveByMon {
+            if (!actHwnd || !this.winDSnapshot.Has(actHwnd) || this.winDSnapshot[actHwnd].monHandle != monKey)
+                staleActMons.Push(monKey)
+        }
+        for monKey in staleActMons {
+            if this.winDLastActiveByMon.Has(monKey)
+                this.winDLastActiveByMon.Delete(monKey)
+        }
+    }
+
+    static RemoveHwndFromOtherWinDMonitors(keepMonHandle, hwndSet) {
+        if (hwndSet.Count == 0)
+            return
+
+        emptyMons := []
+        for monKey, ordList in this.winDOrderByMon {
+            if (monKey == keepMonHandle)
+                continue
+            filtered := []
+            for h in ordList {
+                if !hwndSet.Has(h)
+                    filtered.Push(h)
+            }
+            if (filtered.Length == 0)
+                emptyMons.Push(monKey)
+            else
+                this.winDOrderByMon[monKey] := filtered
+        }
+        for monKey in emptyMons {
+            if this.winDOrderByMon.Has(monKey)
+                this.winDOrderByMon.Delete(monKey)
+        }
+
+        staleAct := []
+        for monKey, actHwnd in this.winDLastActiveByMon {
+            if (monKey != keepMonHandle && hwndSet.Has(actHwnd))
+                staleAct.Push(monKey)
+        }
+        for monKey in staleAct {
+            if this.winDLastActiveByMon.Has(monKey)
+                this.winDLastActiveByMon.Delete(monKey)
+        }
+    }
+
+    static CaptureWinDSnapshot(hwnd, minMax, monHandle, zOrder) {
+        wx := 0, wy := 0, ww := 0, wh := 0
+        try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+        return {
+            minMax: minMax,
+            x: wx,
+            y: wy,
+            w: ww,
+            h: wh,
+            monHandle: monHandle,
+            zOrder: zOrder
+        }
+    }
+
+    static MinimizeSingleWindow(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        if SysUtils.IsWindowHung(hwnd) {
+            DllCall("User32\ShowWindowAsync", "Ptr", hwnd, "Int", 7) ; SW_SHOWMINNOACTIVE
+            return true
+        }
+
+        try {
+            if (WinGetMinMax("ahk_id " . hwnd) == -1)
+                return true
+
+            ; 优先 SW_SHOWMINNOACTIVE (7)，避免批量最小化期间中间窗口闪烁抢焦点
+            DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 7)
+            if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) != -1)
+                WinMinimize("ahk_id " . hwnd)
+            if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) != -1)
+                DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 6) ; SW_MINIMIZE 兜底
+
+            return (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) == -1)
+        } catch {
+            return false
+        }
+    }
+
+    static RestoreSingleWindow(hwnd, snap := "") {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        ; 恢复期间短暂抑制 WindowTileManager 自动吸附，避免触发置顶槽位驱逐或 Win+Tab 弹跳
+        if IsSet(WindowTileManager)
+            WindowTileManager.SuppressAutoTile(hwnd, 1000)
+
+        if SysUtils.IsWindowHung(hwnd) {
+            DllCall("User32\ShowWindowAsync", "Ptr", hwnd, "Int", 9) ; SW_RESTORE
+            return true
+        }
+
+        try {
+            if (WinGetMinMax("ahk_id " . hwnd) != -1)
+                return false
+
+            WinRestore("ahk_id " . hwnd)
+            if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) == -1)
+                DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 9) ; SW_RESTORE 兜底
+
+            if (!WinExist("ahk_id " . hwnd) || WinGetMinMax("ahk_id " . hwnd) == -1)
+                return false
+
+            if IsObject(snap) {
+                curMinMax := WinGetMinMax("ahk_id " . hwnd)
+                wL := 0, wT := 0, wR := 0, wB := 0
+                hasMon := this.GetMonitorWorkAreaByHandle(snap.monHandle, &wL, &wT, &wR, &wB)
+
+                if (snap.minMax == 1) {
+                    curMonH := DllCall("User32\MonitorFromWindow", "Ptr", hwnd, "UInt", 2, "Ptr")
+                    if (curMinMax != 1 || (hasMon && curMonH && curMonH != snap.monHandle)) {
+                        if (curMinMax == 1) {
+                            DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 1) ; SW_SHOWNORMAL
+                            Sleep(10)
+                        }
+                        if (hasMon) {
+                            WinMove(wL, wT, wR - wL, wB - wT, "ahk_id " . hwnd)
+                            Sleep(10)
+                        }
+                        WinMaximize("ahk_id " . hwnd)
+                        if (WinExist("ahk_id " . hwnd) && WinGetMinMax("ahk_id " . hwnd) != 1)
+                            DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 3) ; SW_MAXIMIZE 兜底
+                    }
+                } else if (snap.minMax == 0) {
+                    if (curMinMax == 1) {
+                        DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 1) ; SW_SHOWNORMAL
+                        Sleep(10)
+                    }
+                    if (hasMon && snap.w > 60 && snap.h > 60 && snap.x > -10000 && snap.y > -10000) {
+                        cx := 0, cy := 0, cw := 0, ch := 0
+                        WinGetPos(&cx, &cy, &cw, &ch, "ahk_id " . hwnd)
+                        if (Abs(cx - snap.x) > 2 || Abs(cy - snap.y) > 2 || Abs(cw - snap.w) > 2 || Abs(ch - snap.h) > 2) {
+                            WinMove(snap.x, snap.y, snap.w, snap.h, "ahk_id " . hwnd)
+                        }
+                    }
+                }
+            }
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    static ClearFromDesktopMinCache(hwndSet) {
+        if (hwndSet.Count == 0 || this.lastDesktopMinimized.Count == 0)
+            return
+
+        emptyMons := []
+        for monKey, prevList in this.lastDesktopMinimized {
+            filtered := []
+            for h in prevList {
+                if (!hwndSet.Has(h) && WinExist("ahk_id " . h))
+                    filtered.Push(h)
+            }
+            if (filtered.Length == 0)
+                emptyMons.Push(monKey)
+            else
+                this.lastDesktopMinimized[monKey] := filtered
+        }
+        for monKey in emptyMons {
+            if this.lastDesktopMinimized.Has(monKey)
+                this.lastDesktopMinimized.Delete(monKey)
+        }
+    }
+
+    ; --- Win+D 仅作用于当前鼠标所在屏幕：有窗口则最小化本屏窗口；无可见窗口且有最小化窗口则恢复本屏至原大小与位置 ---
+    static ToggleShowDesktopOnMouseMonitor() {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        ; 使用 Win32 原生 HMONITOR 句柄锁定鼠标所在显示器 (MONITOR_DEFAULTTONEAREST = 2)
+        pt := ((mY & 0xFFFFFFFF) << 32) | (mX & 0xFFFFFFFF)
+        targetMonHandle := DllCall("User32\MonitorFromPoint", "Int64", pt, "UInt", 2, "Ptr")
+        if !targetMonHandle
+            return
+
+        this.PruneWinDState()
+
+        myPID := ProcessExist()
+        visibleWins   := []
+        minimizedWins := []
+        seenMinMap    := Map()
+
+        for hwnd in WinGetList() {
+            if !this.IsValidWinDWindow(hwnd, myPID)
+                continue
+
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . hwnd)
+            catch
+                continue
+
+            ; 对已被 Win+D 记录的最小化窗口优先使用快照里的显示器句柄 (避免跨屏最大化窗口 rcNormalPosition 偏移)
+            winMonHandle := 0
+            if (minMax == -1 && this.winDSnapshot.Has(hwnd)) {
+                snapMon := this.winDSnapshot[hwnd].monHandle
+                tmpL := 0, tmpT := 0, tmpR := 0, tmpB := 0
+                if this.GetMonitorWorkAreaByHandle(snapMon, &tmpL, &tmpT, &tmpR, &tmpB)
+                    winMonHandle := snapMon
+            }
+            if (!winMonHandle)
+                winMonHandle := this.GetWindowMonitorHandle(hwnd)
+
+            if (winMonHandle != targetMonHandle)
+                continue
+
+            if (minMax == -1) {
+                minimizedWins.Push(hwnd)
+                seenMinMap[hwnd] := true
+            } else {
+                visibleWins.Push({ hwnd: hwnd, minMax: minMax })
+            }
+        }
+
+        ; 分支 A：当前鼠标所在屏幕仍有非最小化窗口 -> 仅最小化本屏窗口并记录本屏快照
+        if (visibleWins.Length > 0) {
+            fgHwnd         := DllCall("User32\GetForegroundWindow", "Ptr")
+            minimizedCount := 0
+            newOrder       := []
+            newlyMinSet    := Map()
+            newActive      := 0
+
+            for idx, item in visibleWins {
+                hwnd := item.hwnd
+                snap := this.CaptureWinDSnapshot(hwnd, item.minMax, targetMonHandle, idx)
+
+                if IsSet(WindowTileManager) {
+                    WindowTileManager.CancelPendingAutoTile(hwnd)
+                    WindowTileManager.CancelEnforceForHwnd(hwnd)
+                }
+
+                if this.MinimizeSingleWindow(hwnd) {
+                    this.winDSnapshot[hwnd] := snap
+                    newOrder.Push(hwnd)
+                    newlyMinSet[hwnd] := true
+                    minimizedCount++
+                    if (hwnd == fgHwnd)
+                        newActive := hwnd
+                }
+            }
+
+            if (minimizedCount > 0) {
+                this.ClearFromDesktopMinCache(newlyMinSet)
+                this.RemoveHwndFromOtherWinDMonitors(targetMonHandle, newlyMinSet)
+
+                ; 若当前屏幕此前仍有由 Win+D 最小化且未恢复的窗口，追加至列表尾部保持原有层级
+                if (this.winDOrderByMon.Has(targetMonHandle)) {
+                    for h in this.winDOrderByMon[targetMonHandle] {
+                        if (!newlyMinSet.Has(h) && this.winDSnapshot.Has(h) && this.winDSnapshot[h].monHandle == targetMonHandle)
+                            newOrder.Push(h)
+                    }
+                }
+                this.winDOrderByMon[targetMonHandle]      := newOrder
+                this.winDLastActiveByMon[targetMonHandle] := newActive ? newActive : newOrder[1]
+
+                ; 仅当前台焦点原本就在被最小化的当前屏幕时，才切换至 Progman，避免干扰其它屏幕焦点
+                if (fgHwnd && newlyMinSet.Has(fgHwnd) && WinExist("ahk_class Progman")) {
+                    try WinActivate("ahk_class Progman")
+                }
+                SysUtils.ShowTip("🖥️ 已最小化当前屏幕的 " . minimizedCount . " 个窗口", 1400)
+                return
+            }
+
+            SysUtils.ShowTip("⚠ 未能最小化当前屏幕窗口", 1200)
+            return
+        }
+
+        ; 分支 B：当前屏幕无可见窗口且存在最小化窗口 -> 合并本屏 desktop.png 缓存并按逆 Z 序恢复原大小与位置
+        if (this.lastDesktopMinimized.Has(targetMonHandle)) {
+            for cachedHwnd in this.lastDesktopMinimized[targetMonHandle] {
+                if (seenMinMap.Has(cachedHwnd) || !WinExist("ahk_id " . cachedHwnd))
+                    continue
+                if (this.winDSnapshot.Has(cachedHwnd) && this.winDSnapshot[cachedHwnd].monHandle != targetMonHandle)
+                    continue
+                if !this.IsValidWinDWindow(cachedHwnd, myPID)
+                    continue
+                minMax := 0
+                try minMax := WinGetMinMax("ahk_id " . cachedHwnd)
+                if (minMax == -1) {
+                    minimizedWins.Push(cachedHwnd)
+                    seenMinMap[cachedHwnd] := true
+                }
+            }
+        }
+
+        if (minimizedWins.Length > 0) {
+            monOrder := this.winDOrderByMon.Has(targetMonHandle) ? this.winDOrderByMon[targetMonHandle] : []
+            inOrderSet := Map()
+            for h in monOrder {
+                inOrderSet[h] := true
+            }
+
+            restoreQueue := []
+
+            ; 1. 先恢复非本次 monOrder 记录的本屏最小化窗口 (如手动最小化或 desktop.png 最小化)
+            idx := minimizedWins.Length
+            while (idx >= 1) {
+                hwnd := minimizedWins[idx]
+                idx--
+                if (!inOrderSet.Has(hwnd))
+                    restoreQueue.Push(hwnd)
+            }
+
+            ; 2. 再按 monOrder 逆序恢复 (从底层到顶层)，还原当前屏幕最小化前的层叠先后顺序
+            idx := monOrder.Length
+            while (idx >= 1) {
+                hwnd := monOrder[idx]
+                idx--
+                if (seenMinMap.Has(hwnd))
+                    restoreQueue.Push(hwnd)
+            }
+
+            restoredCount   := 0
+            topRestoredHwnd := 0
+            restoredSet     := Map()
+
+            for hwnd in restoreQueue {
+                snap := this.winDSnapshot.Has(hwnd) ? this.winDSnapshot[hwnd] : ""
+                if this.RestoreSingleWindow(hwnd, snap) {
+                    restoredCount++
+                    restoredSet[hwnd] := true
+                    topRestoredHwnd := hwnd
+                }
+            }
+
+            monLastActive := this.winDLastActiveByMon.Has(targetMonHandle) ? this.winDLastActiveByMon[targetMonHandle] : 0
+            focusHwnd := 0
+            if (monLastActive && restoredSet.Has(monLastActive) && WinExist("ahk_id " . monLastActive))
+                focusHwnd := monLastActive
+            else if (topRestoredHwnd && WinExist("ahk_id " . topRestoredHwnd))
+                focusHwnd := topRestoredHwnd
+
+            this.ClearFromDesktopMinCache(restoredSet)
+            for h, _ in restoredSet {
+                if this.winDSnapshot.Has(h)
+                    this.winDSnapshot.Delete(h)
+            }
+            this.PruneWinDState()
+
+            if (focusHwnd) {
+                SysUtils.BringToTop(focusHwnd)
+            }
+
+            if (restoredCount > 0) {
+                SysUtils.ShowTip("🔄 已恢复当前屏幕的 " . restoredCount . " 个窗口", 1400)
+                return
+            }
+        }
+
+        SysUtils.ShowTip("ℹ 当前屏幕没有可操作的窗口", 1200)
     }
 
     ; --- 解析屏幕坐标下方真正的顶层目标窗口 (兼容浮窗刚隐藏瞬间的 Z 序穿透) ---
@@ -4022,8 +4534,9 @@ class WindowCycle {
 #j::WindowCycle.RestoreAllMinimized()
 
 ; 全局别名与悬浮图标触发入口
-CycleMonitorWindows(*) => WindowCycle.Cycle()
-ResetCycleState()      => WindowCycle.ResetState()
+CycleMonitorWindows(*)            => WindowCycle.Cycle()
+ResetCycleState()                 => WindowCycle.ResetState()
+TriggerToggleShowDesktopMonitor(*) => WindowCycle.ToggleShowDesktopOnMouseMonitor()
 
 TriggerMaximizeWindow(*) {
     RadialCluster.HideAll()
@@ -10148,6 +10661,23 @@ def main():
 
 if __name__ == "__main__":
     main()
+````
+
+---
+
+### 36. `Z-Modules\window_list_config.json`
+
+* **文件名**：`window_list_config.json`
+* **相对路径**：`Z-Modules\window_list_config.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\window_list_config.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：4 行
+
+````json
+{
+  "transparency": 15,
+  "sort_mode": "app_group"
+}
 ````
 
 ---

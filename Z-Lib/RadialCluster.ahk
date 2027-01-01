@@ -276,6 +276,9 @@ class RadialCluster {
 
         ; 20. Tech 新闻网站集合 (news-tech.png：左键在普通网页窗口打开全部启用网站，右键呼出管理面板)
         this.AddItem("news_tech",    "NewsTechLauncher",        ICON_NewsTech,    CFG_NewsTechOffsetX,    CFG_NewsTechOffsetY,    "TriggerNewsTech",           "TriggerNewsTechManage",      "w44 h44", "新闻")
+
+        ; 21. CodeContext 代码打包工具 (code-pack.png / F2 + c：运行 Z-Modules\code-pack\run.vbs 并锁定当前资源管理器目录)
+        this.AddItem("code_pack",    "CodePackLauncher",        ICON_CodePack,    CFG_CodePackOffsetX,    CFG_CodePackOffsetY,    "TriggerCodePack",           "",                           "w44 h44", "打包")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {

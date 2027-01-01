@@ -29,9 +29,10 @@ global g_ArrowHoldState := Map(
 )
 
 ; --- F12 / End 连击状态 ---
-global g_F12TapCount   := 0
-global g_EndTapCount   := 0
-global g_EndIsTextMode := false
+global g_F12TapCount         := 0
+global g_F12TargetChromeHwnd := 0
+global g_EndTapCount         := 0
+global g_EndIsTextMode       := false
 
 ; --- 鼠标右键长按/三击状态 ---
 global g_RButtonTapCount       := 0

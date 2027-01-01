@@ -60,7 +60,7 @@ PALETTE_ORANGE_LIGHT = "#FB923C"
 PALETTE_ORANGE_DEEP = "#9A3412"
 
 # ------------------------------------------------------------------------------
-# Human-friendly Display Labels (All 69 RadialCluster items)
+# Human-friendly Display Labels (RadialCluster items)
 # ------------------------------------------------------------------------------
 FRIENDLY_LABELS = {
     "prompt_manager": "提示词库",
@@ -132,6 +132,7 @@ FRIENDLY_LABELS = {
     "wps": "WPS 云盘",
     "wps_tingji": "WPS 听记",
     "az": "AZNude 搜索",
+    "code_pack": "CodeContext 代码打包",
 }
 
 # ------------------------------------------------------------------------------

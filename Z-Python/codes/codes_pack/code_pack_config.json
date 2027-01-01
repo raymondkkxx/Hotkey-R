@@ -1,0 +1,11 @@
+{
+  "transparency": 20,
+  "always_on_top": true,
+  "auto_copy_file": true,
+  "toast_enabled": true,
+  "scan_all_text": false,
+  "reveal_prompt": false,
+  "output_dir": "C:\\Users\\raymond\\Desktop",
+  "window_width": 980,
+  "window_height": 720
+}

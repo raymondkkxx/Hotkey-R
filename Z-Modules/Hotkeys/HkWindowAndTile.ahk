@@ -67,7 +67,7 @@ F2 & a::SysUtils.SmartRun(APP_QuickStart)
 F2 & w::RunChromePWA(URL_WpsSuji)
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
-F2 & c::LaunchCodePacker()
+F2 & c::TriggerCodePack()  ; 调用 Z-Modules\code-pack.ahk 启动 Z-Modules\code-pack\run.vbs
 
 ; --- 1.1 Win + D 仅最小化/恢复当前鼠标所在屏幕 & Win + H / S / C / G 打开桌面指定项目（$ 强制走键盘钩子，屏蔽系统原功能） ---
 #HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused)

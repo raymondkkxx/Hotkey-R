@@ -299,6 +299,11 @@ global CFG_NewsTechOffsetX      := -155
 global CFG_NewsTechOffsetY      := 130
 global CFG_NewsTechSize         := "w44 h44"
 
+; [CodeContext 代码打包工具 (code-pack.png / F2 + c)：运行 Z-Modules\code-pack\run.vbs 并锁定当前资源管理器目录，可通过 icon_layout.py 拖动微调]
+global CFG_CodePackOffsetX      := -205
+global CFG_CodePackOffsetY      := 130
+global CFG_CodePackSize         := "w44 h44"
+
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
 global MIN_DRAG_Y                   := 45

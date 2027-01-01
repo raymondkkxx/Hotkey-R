@@ -341,7 +341,9 @@ global APP_TranslatorCnPy        := A_ScriptDir "\English-Learning\translator\tr
 global APP_TranslateReplacePy    := A_ScriptDir "\English-Learning\translator\replace\replace.py"
 
 global APP_AssetsGalleryMd       := A_ScriptDir "\all_for_ahk\pic-md\assets_gallery_md.py"
-global APP_CodePacker            := A_ScriptDir "\Z-Python\codes\codes_pack\codes_pack.py"
+global APP_CodePackDir           := A_ScriptDir "\Z-Modules\code-pack"
+global APP_CodePackVbs           := A_ScriptDir "\Z-Modules\code-pack\run.vbs"
+global APP_CodePacker            := A_ScriptDir "\Z-Modules\code-pack\codes_pack.py"
 global APP_CodePackGeneratorVBS  := A_ScriptDir "\Z-Python\codes\code-pack-script-generator\run.vbs"
 global APP_CodePackGeneratorPy   := A_ScriptDir "\Z-Python\codes\code-pack-script-generator\code-pack-script-generator.py"
 global APP_BatLauncherBuilderVBS := A_ScriptDir "\Z-Python\launcher\bat_launcher_builder\run.vbs"

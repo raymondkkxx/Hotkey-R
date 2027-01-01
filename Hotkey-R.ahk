@@ -35,7 +35,7 @@ if !A_IsAdmin {
 #Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
 #Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
 
-; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager, NewsManager) ---
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager, NewsManager, code-pack) ---
 #Include Z-Modules\ClipboardWatcher.ahk
 #Include Z-Modules\TranslateService.ahk
 #Include Z-Modules\SiteSearch.ahk
@@ -50,6 +50,7 @@ if !A_IsAdmin {
 #Include Z-Modules\PromptManager.ahk
 #Include Z-Modules\PinnedClusterManager.ahk
 #Include Z-Modules\NewsManager.ahk
+#Include "Z-Modules\code-pack.ahk"
 
 ; --- 4. 键盘/鼠标与快捷键总表 (Hotkeys) ---
 #Include Z-Modules\Hotkeys.ahk
