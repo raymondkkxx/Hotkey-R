@@ -1,10 +1,11 @@
 # -*- coding: utf-8 -*-
 """
 Modern Qt UI Components & Tray Badge Renderer:
-  - Tray icon loader & dynamic numeric badge painter
-  - ModernToastWidget (frameless non-activating toast near cursor)
+  - Tray icon loader, grayscale pause-mode icon & dynamic numeric badge painter
+  - ModernToastWidget (frameless non-activating toast near cursor or screen center)
   - BatchLensMenuDialog (compact main bar, collapsible Setting panel,
     custom root/folder naming, quick location switcher, Plan-A reset)
+  - PauseSaveManagerDialog (dedicated pause-mode save location management panel)
 """
 
 from __future__ import annotations
@@ -18,7 +19,10 @@ from .config_store import (
     SCRIPT_DIR,
     PROJECT_DIR,
     HOTKEY_ROOT_DIR,
+    IMAGE_EXTENSIONS,
+    PAUSE_IMG_SEQ_RE,
     log,
+    _norm_path,
     clamp_transparency,
     clamp_max_images,
     sanitize_folder_name,
@@ -26,6 +30,7 @@ from .config_store import (
     load_saved_transparency,
     load_max_images_per_md,
     get_pictures_dir,
+    get_desktop_dir,
     load_capture_root_dir_raw,
     get_capture_root_dir,
     save_capture_root_dir,
@@ -38,6 +43,12 @@ from .config_store import (
     find_or_prepare_custom_named_dir,
     get_active_capture_status,
     list_archive_folders_in_root,
+    load_recent_pause_save_dirs,
+    save_pause_save_dir,
+    reset_pause_save_dir,
+    resolve_pause_save_dir_info,
+    get_next_pause_image_index,
+    peek_next_pause_screenshot_name,
 )
 from .qt_compat import (
     QTimer,
@@ -83,6 +94,10 @@ from .qt_compat import (
     ALIGN_CENTER,
     ELIDE_MIDDLE,
     ELIDE_RIGHT,
+    IMG_FORMAT_ARGB32,
+    IMG_FORMAT_GRAYSCALE8,
+    COMP_SOURCE_OVER,
+    COMP_DEST_IN,
     EV_MOUSE_MOVE,
     EV_MOUSE_PRESS,
     EV_MOUSE_RELEASE,
@@ -109,7 +124,7 @@ from .image_archive import HAS_PIL, Image, ImageGrab
 
 
 # ------------------------------------------------------------------------------
-# 1. Tray Icon Loader & Dynamic Numeric Badge Renderer
+# 1. Tray Icon Loader, Grayscale Converter & Dynamic Numeric Badge Renderer
 # ------------------------------------------------------------------------------
 def create_fallback_icon() -> QIcon:
     pix = QPixmap(64, 64)
@@ -142,6 +157,32 @@ def resolve_tray_icon() -> QIcon:
             if not ic.isNull():
                 return ic
     return create_fallback_icon()
+
+
+def make_grayscale_icon(base_icon: QIcon) -> QIcon:
+    """Convert base_icon to a crisp grayscale QIcon while preserving alpha."""
+    size = 64
+    base_pix = base_icon.pixmap(size, size)
+    if base_pix.isNull():
+        return base_icon
+
+    gray_img = (
+        base_pix.toImage()
+        .convertToFormat(IMG_FORMAT_GRAYSCALE8)
+        .convertToFormat(IMG_FORMAT_ARGB32)
+    )
+    canvas = QPixmap(size, size)
+    canvas.fill(COLOR_TRANSPARENT)
+
+    painter = QPainter(canvas)
+    painter.setRenderHint(RENDER_AA, True)
+    painter.setRenderHint(RENDER_SMOOTH, True)
+    painter.setCompositionMode(COMP_SOURCE_OVER)
+    painter.drawImage(0, 0, gray_img)
+    painter.setCompositionMode(COMP_DEST_IN)
+    painter.drawPixmap(0, 0, size, size, base_pix)
+    painter.end()
+    return QIcon(canvas)
 
 
 def render_badged_tray_icon(base_icon: QIcon, count: int, limit: int) -> QIcon:
@@ -238,11 +279,18 @@ class ModernToastWidget(QWidget):
         self.timer.setSingleShot(True)
         self.timer.timeout.connect(self.hide)
 
-    def display(self, text: str, duration_ms: int = 1600, tip_type: str = "info"):
+    def display_center(self, text: str, duration_ms: int = 3000, tip_type: str = "info"):
+        self.display(text, duration_ms, tip_type, center=True)
+
+    def display(self, text: str, duration_ms: int = 1600, tip_type: str = "info", center: bool = False):
         try:
             self.timer.stop()
 
-            if tip_type == "success" or "成功" in text or "已" in text:
+            if tip_type == "pause":
+                accent = "#71717A"
+                pill_bg = "#F4F4F5"
+                tag = "PAUSE"
+            elif tip_type == "success" or "成功" in text or "已" in text:
                 accent = PALETTE_ORANGE
                 pill_bg = "rgba(194, 65, 12, 24)"
                 tag = "OK"
@@ -277,13 +325,17 @@ class ModernToastWidget(QWidget):
             sc = QApplication.screenAt(cursor_pos) or QApplication.primaryScreen()
             if sc is not None:
                 screen = sc.availableGeometry()
-                target_x = cursor_pos.x() + 16
-                target_y = cursor_pos.y() + 16
+                if center:
+                    target_x = screen.center().x() - self.width() // 2
+                    target_y = screen.center().y() - self.height() // 2
+                else:
+                    target_x = cursor_pos.x() + 16
+                    target_y = cursor_pos.y() + 16
 
-                if target_x + self.width() > screen.right():
-                    target_x = cursor_pos.x() - self.width() - 8
-                if target_y + self.height() > screen.bottom():
-                    target_y = cursor_pos.y() - self.height() - 8
+                    if target_x + self.width() > screen.right():
+                        target_x = cursor_pos.x() - self.width() - 8
+                    if target_y + self.height() > screen.bottom():
+                        target_y = cursor_pos.y() - self.height() - 8
 
                 self.move(target_x, target_y)
 
@@ -294,7 +346,7 @@ class ModernToastWidget(QWidget):
 
 
 # ------------------------------------------------------------------------------
-# 3. Main Control Panel & Collapsible Setting Dialog
+# 3. Main Control Panel & Collapsible Setting Dialog (Non-Paused Unchanged)
 # ------------------------------------------------------------------------------
 class BatchLensMenuDialog(QWidget):
     CARD_BTN_WIDTH = 336
@@ -1636,3 +1688,870 @@ class BatchLensMenuDialog(QWidget):
                 self.main_app.process_archive([Path(x) for x in files], open_markdown=True)
         finally:
             self.is_file_dialog_open = False
+
+
+# ------------------------------------------------------------------------------
+# 4. Dedicated Pause-Mode Save Location Manager Panel (Gray Icon Only)
+# ------------------------------------------------------------------------------
+def _count_pause_seq_images(target_dir: Path) -> int:
+    """Count image files inside target_dir matching '<seq>-<YYYYMMDD>.<ext>'."""
+    if not target_dir.is_dir():
+        return 0
+    count = 0
+    try:
+        with os.scandir(target_dir) as it:
+            for entry in it:
+                try:
+                    if not entry.is_file():
+                        continue
+                    stem, ext = os.path.splitext(entry.name)
+                    if ext.lower() in IMAGE_EXTENSIONS and PAUSE_IMG_SEQ_RE.match(stem):
+                        count += 1
+                except Exception:
+                    continue
+    except Exception:
+        pass
+    return count
+
+
+class PauseSaveManagerDialog(QWidget):
+    CARD_WIDTH = 368
+
+    def __init__(self, main_app):
+        super().__init__()
+        self.main_app = main_app
+        self.transparency = load_saved_transparency()
+        self.is_file_dialog_open = False
+        self._is_dragging = False
+        self._drag_offset = None
+        self._prev_mouse_down = False
+        self._last_view_sig = None
+        self._last_recent_sig = None
+
+        self.setWindowFlags(FLAG_FRAMELESS_TOOL)
+        self.setAttribute(WA_TRANSLUCENT)
+        self.setMouseTracking(True)
+
+        self.outside_click_timer = QTimer(self)
+        self.outside_click_timer.setInterval(35)
+        self.outside_click_timer.timeout.connect(self._check_outside_click)
+
+        self.live_refresh_timer = QTimer(self)
+        self.live_refresh_timer.setInterval(900)
+        self.live_refresh_timer.timeout.connect(self._poll_live_status)
+
+        self.init_ui()
+        self.apply_theme()
+        QApplication.instance().installEventFilter(self)
+
+    def init_ui(self):
+        self.layout_outer = QVBoxLayout(self)
+        self.layout_outer.setContentsMargins(12, 12, 12, 12)
+
+        self.card = QWidget(self)
+        self.card.setObjectName("pauseMgrCard")
+        self.card.setFixedWidth(self.CARD_WIDTH)
+        self.card.setMouseTracking(True)
+
+        self.shadow = QGraphicsDropShadowEffect(self)
+        self.shadow.setBlurRadius(26)
+        self.shadow.setColor(QColor(24, 24, 27, 48))
+        self.shadow.setOffset(0, 6)
+        self.card.setGraphicsEffect(self.shadow)
+
+        self.card_layout = QVBoxLayout(self.card)
+        self.card_layout.setContentsMargins(14, 12, 14, 12)
+        self.card_layout.setSpacing(8)
+
+        # --- Draggable Header ---
+        self.header_bar = QWidget(self.card)
+        self.header_bar.setCursor(CURSOR_SIZEALL)
+        header_layout = QHBoxLayout(self.header_bar)
+        header_layout.setContentsMargins(2, 0, 2, 0)
+        header_layout.setSpacing(7)
+
+        self.badge_lbl = QLabel("PAUSE", self.header_bar)
+        self.badge_lbl.setFont(make_ui_font(8.0, bold=True))
+
+        self.title_lbl = QLabel("暂停保存位置管理", self.header_bar)
+        self.title_lbl.setFont(make_ui_font(8.8, bold=True))
+
+        self.close_x_btn = QPushButton("×", self.header_bar)
+        self.close_x_btn.setFixedSize(24, 24)
+        self.close_x_btn.setCursor(CURSOR_POINTER)
+        self.close_x_btn.setToolTip("关闭 (Esc)")
+        self.close_x_btn.setFont(make_ui_font(12, bold=True))
+        self.close_x_btn.clicked.connect(self.hide)
+
+        header_layout.addWidget(self.badge_lbl)
+        header_layout.addWidget(self.title_lbl)
+        header_layout.addStretch(1)
+        header_layout.addWidget(self.close_x_btn)
+        self.card_layout.addWidget(self.header_bar)
+
+        # --- Current Target Status Card ---
+        self.info_box = QFrame(self.card)
+        self.info_box.setObjectName("pauseInfoBox")
+        info_layout = QVBoxLayout(self.info_box)
+        info_layout.setContentsMargins(10, 9, 10, 9)
+        info_layout.setSpacing(5)
+
+        info_top = QHBoxLayout()
+        info_top.setContentsMargins(0, 0, 0, 0)
+        info_top.setSpacing(6)
+
+        self.mode_pill_lbl = QLabel("默认 · 桌面根目录", self.info_box)
+        self.mode_pill_lbl.setFont(make_ui_font(7.5, bold=True))
+
+        self.seq_count_lbl = QLabel("已有 0 张", self.info_box)
+        self.seq_count_lbl.setFont(make_ui_font(7.5, bold=False))
+
+        self.next_name_lbl = QLabel("001-20270101.png", self.info_box)
+        self.next_name_lbl.setFont(make_ui_font(7.6, bold=True))
+
+        info_top.addWidget(self.mode_pill_lbl)
+        info_top.addWidget(self.seq_count_lbl)
+        info_top.addStretch(1)
+        info_top.addWidget(self.next_name_lbl)
+        info_layout.addLayout(info_top)
+
+        self.cur_path_lbl = QLabel("", self.info_box)
+        self.cur_path_lbl.setFont(make_ui_font(7.9, bold=False))
+        info_layout.addWidget(self.cur_path_lbl)
+
+        self.fallback_warn_lbl = QLabel("", self.info_box)
+        self.fallback_warn_lbl.setFont(make_ui_font(7.4, bold=False))
+        self.fallback_warn_lbl.setVisible(False)
+        info_layout.addWidget(self.fallback_warn_lbl)
+
+        self.card_layout.addWidget(self.info_box)
+
+        # --- Primary Action Buttons ---
+        action_row = QHBoxLayout()
+        action_row.setContentsMargins(0, 0, 0, 0)
+        action_row.setSpacing(6)
+
+        self.btn_pick = QPushButton("选择文件夹...", self.card)
+        self.btn_pick.setCursor(CURSOR_POINTER)
+        self.btn_pick.setToolTip("浏览并设置任意保存目录")
+        self.btn_pick.setFont(make_ui_font(8.0, bold=True))
+        self.btn_pick.clicked.connect(self.act_choose_folder)
+
+        self.btn_reset = QPushButton("恢复桌面默认", self.card)
+        self.btn_reset.setCursor(CURSOR_POINTER)
+        self.btn_reset.setToolTip("一键切回默认位置：桌面根目录")
+        self.btn_reset.setFont(make_ui_font(8.0, bold=True))
+        self.btn_reset.clicked.connect(self.act_reset_default)
+
+        self.btn_open = QPushButton("打开目录", self.card)
+        self.btn_open.setCursor(CURSOR_POINTER)
+        self.btn_open.setToolTip("在资源管理器中打开当前暂停保存位置")
+        self.btn_open.setFont(make_ui_font(8.0, bold=False))
+        self.btn_open.clicked.connect(self.act_open_current_dir)
+
+        action_row.addWidget(self.btn_pick, 1)
+        action_row.addWidget(self.btn_reset, 1)
+        action_row.addWidget(self.btn_open)
+        self.card_layout.addLayout(action_row)
+
+        # --- Quick Path / Subfolder Input Row ---
+        path_row = QHBoxLayout()
+        path_row.setContentsMargins(0, 0, 0, 0)
+        path_row.setSpacing(5)
+
+        self.path_edit = QLineEdit(self.card)
+        self.path_edit.setPlaceholderText("粘贴完整路径，或输入新建子文件夹名")
+        self.path_edit.setFont(make_ui_font(7.8, bold=False))
+        self.path_edit.returnPressed.connect(self.act_apply_path_input)
+
+        self.btn_apply_path = QPushButton("应用", self.card)
+        self.btn_apply_path.setCursor(CURSOR_POINTER)
+        self.btn_apply_path.setToolTip("完整路径不存在将自动创建；纯名称将在当前目录下新建子文件夹")
+        self.btn_apply_path.setFont(make_ui_font(7.8, bold=True))
+        self.btn_apply_path.clicked.connect(self.act_apply_path_input)
+
+        path_row.addWidget(self.path_edit, 1)
+        path_row.addWidget(self.btn_apply_path)
+        self.card_layout.addLayout(path_row)
+
+        self.divider = QFrame(self.card)
+        self.divider.setFixedHeight(1)
+        self.card_layout.addWidget(self.divider)
+
+        # --- Recent Custom Locations Section ---
+        recent_hdr = QHBoxLayout()
+        recent_hdr.setContentsMargins(2, 0, 2, 0)
+        recent_hdr.setSpacing(6)
+
+        self.recent_title_lbl = QLabel("最近自定义位置", self.card)
+        self.recent_title_lbl.setFont(make_ui_font(8.0, bold=True))
+
+        self.recent_count_lbl = QLabel("0", self.card)
+        self.recent_count_lbl.setFont(make_ui_font(7.4, bold=False))
+
+        self.btn_clear_recent = QPushButton("清空", self.card)
+        self.btn_clear_recent.setCursor(CURSOR_POINTER)
+        self.btn_clear_recent.setToolTip("清空最近自定义位置记录（不影响当前生效目录）")
+        self.btn_clear_recent.setFont(make_ui_font(7.4, bold=True))
+        self.btn_clear_recent.clicked.connect(self.act_clear_recent_dirs)
+
+        recent_hdr.addWidget(self.recent_title_lbl)
+        recent_hdr.addWidget(self.recent_count_lbl)
+        recent_hdr.addStretch(1)
+        recent_hdr.addWidget(self.btn_clear_recent)
+        self.card_layout.addLayout(recent_hdr)
+
+        self.recent_panel = QFrame(self.card)
+        self.recent_panel.setObjectName("pauseRecentPanel")
+        self.recent_list_layout = QVBoxLayout(self.recent_panel)
+        self.recent_list_layout.setContentsMargins(6, 6, 6, 6)
+        self.recent_list_layout.setSpacing(4)
+        self.card_layout.addWidget(self.recent_panel)
+
+        # --- Footer ---
+        footer = QHBoxLayout()
+        footer.setContentsMargins(2, 2, 2, 0)
+        footer.setSpacing(6)
+
+        self.hint_lbl = QLabel("全局累计编号 · 固定 .png · Esc 关闭", self.card)
+        self.hint_lbl.setFont(make_ui_font(7.4, bold=False))
+
+        self.btn_close = QPushButton("关闭", self.card)
+        self.btn_close.setCursor(CURSOR_POINTER)
+        self.btn_close.setFont(make_ui_font(8.0, bold=True))
+        self.btn_close.clicked.connect(self.hide)
+
+        footer.addWidget(self.hint_lbl)
+        footer.addStretch(1)
+        footer.addWidget(self.btn_close)
+        self.card_layout.addLayout(footer)
+
+        self.layout_outer.addWidget(self.card)
+        QShortcut(QKeySequence("Esc"), self, self.hide)
+
+    def _clear_recent_rows(self):
+        while self.recent_list_layout.count():
+            item = self.recent_list_layout.takeAt(0)
+            w = item.widget()
+            if w is not None:
+                w.deleteLater()
+
+    def _notify_main_app_changed(self):
+        if hasattr(self.main_app, "on_pause_save_dir_changed"):
+            self.main_app.on_pause_save_dir_changed()
+
+    def _poll_live_status(self):
+        if not self.isVisible():
+            return
+        if not getattr(self.main_app, "_pause_lens_upload", False):
+            self.hide()
+            return
+        self.refresh_view(force=False)
+
+    def apply_theme(self):
+        self.transparency = load_saved_transparency()
+        t = clamp_transparency(self.transparency)
+        opacity_pct = 100 - t
+        is_dark = (t > 0)
+
+        rose_accent = PALETTE_ROSE_LIGHT if is_dark else PALETTE_ROSE
+        orange_accent = PALETTE_ORANGE_LIGHT if is_dark else PALETTE_ORANGE
+        rose_pill_bg = "rgba(244, 63, 94, 34)" if is_dark else "rgba(225, 29, 72, 24)"
+        orange_pill_bg = "rgba(251, 146, 60, 34)" if is_dark else "rgba(194, 65, 12, 22)"
+        neutral_bg = "rgba(255, 255, 255, 18)" if is_dark else "#F4F4F5"
+        neutral_hv = "rgba(255, 255, 255, 30)" if is_dark else "#E4E4E7"
+        disabled_fg = "#71717A" if is_dark else "#A1A1AA"
+
+        if not is_dark:
+            self.shadow.setEnabled(True)
+            self.card.setStyleSheet(f"""
+                QWidget#pauseMgrCard {{
+                    {FONT_STYLE_BASE}
+                    background-color: #FFFFFF;
+                    border: none;
+                    border-radius: 12px;
+                }}
+            """)
+            title_fg = PALETTE_BLACK
+            sub_fg = PALETTE_BLACK_SUB
+            box_bg = "#FAFAFA"
+            box_border = "1px solid #E4E4E7"
+            div_col = "#E4E4E7"
+            input_bg = "#FFFFFF"
+            input_border = "#D4D4D8"
+            badge_bg = "#E4E4E7"
+            badge_fg = PALETTE_BLACK
+        else:
+            self.shadow.setEnabled(False)
+            card_alpha = max(13, int(round(255 * opacity_pct / 100.0)))
+            edge_alpha = max(16, min(52, int(card_alpha * 0.22)))
+            sub_alpha = max(14, min(34, int(card_alpha * 0.16)))
+            self.card.setStyleSheet(f"""
+                QWidget#pauseMgrCard {{
+                    {FONT_STYLE_BASE}
+                    background-color: rgba(18, 20, 24, {card_alpha});
+                    border: 1px solid rgba(255, 255, 255, {edge_alpha});
+                    border-radius: 12px;
+                }}
+            """)
+            title_fg = "#F4F4F5"
+            sub_fg = "#A1A1AA"
+            box_bg = f"rgba(255, 255, 255, {sub_alpha})"
+            box_border = f"1px solid rgba(255, 255, 255, {max(16, min(44, int(card_alpha * 0.20)))})"
+            div_col = "rgba(255, 255, 255, 28)"
+            input_bg = "rgba(255, 255, 255, 22)"
+            input_border = "rgba(255, 255, 255, 42)"
+            badge_bg = "rgba(161, 161, 170, 48)"
+            badge_fg = "#F4F4F5"
+
+        self.badge_lbl.setStyleSheet(
+            f"{FONT_STYLE_BASE} color: {badge_fg}; background: {badge_bg}; "
+            f"border-radius: 5px; padding: 2px 7px;"
+        )
+        self.title_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {title_fg}; background: transparent;")
+        self.cur_path_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {title_fg}; background: transparent;")
+        self.seq_count_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {sub_fg}; background: transparent;")
+        self.recent_title_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {title_fg}; background: transparent;")
+        self.recent_count_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {sub_fg}; background: transparent;")
+        self.hint_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {sub_fg}; background: transparent;")
+        self.fallback_warn_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {rose_accent}; background: transparent;")
+
+        self.next_name_lbl.setStyleSheet(
+            f"{FONT_STYLE_BASE} color: {orange_accent}; background: {orange_pill_bg}; "
+            f"border-radius: 5px; padding: 2px 6px;"
+        )
+
+        self.info_box.setStyleSheet(f"""
+            QFrame#pauseInfoBox {{
+                background-color: {box_bg};
+                border: {box_border};
+                border-radius: 8px;
+            }}
+        """)
+        self.recent_panel.setStyleSheet(f"""
+            QFrame#pauseRecentPanel {{
+                background-color: {box_bg};
+                border: {box_border};
+                border-radius: 8px;
+            }}
+        """)
+        self.divider.setStyleSheet(f"background-color: {div_col}; border: none;")
+
+        self.close_x_btn.setStyleSheet(f"""
+            QPushButton {{
+                {FONT_STYLE_BASE}
+                background-color: transparent;
+                color: {sub_fg};
+                border: none;
+                border-radius: 6px;
+            }}
+            QPushButton:hover {{
+                background-color: rgba(225, 29, 72, 32);
+                color: {rose_accent};
+            }}
+        """)
+
+        self.btn_pick.setStyleSheet(f"""
+            QPushButton {{
+                {FONT_STYLE_BASE}
+                background-color: {orange_pill_bg};
+                color: {orange_accent};
+                border: none;
+                border-radius: 7px;
+                padding: 6px 10px;
+            }}
+            QPushButton:hover {{
+                background-color: {PALETTE_ORANGE};
+                color: #FFFFFF;
+            }}
+        """)
+        self.btn_reset.setStyleSheet(f"""
+            QPushButton {{
+                {FONT_STYLE_BASE}
+                background-color: {rose_pill_bg};
+                color: {rose_accent};
+                border: none;
+                border-radius: 7px;
+                padding: 6px 10px;
+            }}
+            QPushButton:hover {{
+                background-color: {PALETTE_ROSE};
+                color: #FFFFFF;
+            }}
+            QPushButton:disabled {{
+                background-color: {neutral_bg};
+                color: {disabled_fg};
+            }}
+        """)
+        self.btn_open.setStyleSheet(f"""
+            QPushButton {{
+                {FONT_STYLE_BASE}
+                background-color: {neutral_bg};
+                color: {title_fg};
+                border: none;
+                border-radius: 7px;
+                padding: 6px 10px;
+            }}
+            QPushButton:hover {{
+                background-color: {orange_pill_bg};
+                color: {orange_accent};
+            }}
+        """)
+        self.path_edit.setStyleSheet(f"""
+            QLineEdit {{
+                {FONT_STYLE_BASE}
+                background-color: {input_bg};
+                color: {title_fg};
+                border: 1px solid {input_border};
+                border-radius: 6px;
+                padding: 4px 8px;
+            }}
+            QLineEdit:focus {{
+                border: 1px solid {orange_accent};
+            }}
+        """)
+        self.btn_apply_path.setStyleSheet(f"""
+            QPushButton {{
+                {FONT_STYLE_BASE}
+                background-color: {neutral_bg};
+                color: {title_fg};
+                border: none;
+                border-radius: 6px;
+                padding: 4px 11px;
+            }}
+            QPushButton:hover {{
+                background-color: {orange_pill_bg};
+                color: {orange_accent};
+            }}
+        """)
+        self.btn_clear_recent.setStyleSheet(f"""
+            QPushButton {{
+                {FONT_STYLE_BASE}
+                background-color: transparent;
+                color: {sub_fg};
+                border: none;
+                border-radius: 5px;
+                padding: 2px 6px;
+            }}
+            QPushButton:hover {{
+                background-color: {rose_pill_bg};
+                color: {rose_accent};
+            }}
+            QPushButton:disabled {{
+                color: {disabled_fg};
+            }}
+        """)
+        self.btn_close.setStyleSheet(f"""
+            QPushButton {{
+                {FONT_STYLE_BASE}
+                background-color: {neutral_bg};
+                color: {title_fg};
+                border: none;
+                border-radius: 6px;
+                padding: 4px 14px;
+            }}
+            QPushButton:hover {{
+                background-color: {neutral_hv};
+            }}
+        """)
+
+    def refresh_view(self, force: bool = False):
+        is_dark = (self.transparency > 0)
+        info = resolve_pause_save_dir_info(create_if_missing=False)
+        cur_dir: Path = info["dir_path"]
+        next_name = peek_next_pause_screenshot_name(cur_dir)
+        seq_cnt = _count_pause_seq_images(cur_dir)
+        active_norm = _norm_path(cur_dir)
+        desktop_norm = _norm_path(get_desktop_dir())
+
+        recent_entries = []
+        for raw_p in load_recent_pause_save_dirs():
+            p = Path(raw_p)
+            if _norm_path(p) == desktop_norm:
+                continue
+            exists = p.is_dir()
+            nxt_idx = get_next_pause_image_index(p) if exists else 0
+            recent_entries.append((raw_p, p, exists, nxt_idx))
+
+        recent_sig = tuple((r, ex, ni, _norm_path(p) == active_norm) for r, p, ex, ni in recent_entries)
+        view_sig = (
+            info["full_path"], info["configured_raw"], info["is_default"],
+            info["fallback"], next_name, seq_cnt, recent_sig, self.transparency,
+        )
+        if not force and view_sig == self._last_view_sig:
+            return
+        self._last_view_sig = view_sig
+
+        rose_accent = PALETTE_ROSE_LIGHT if is_dark else PALETTE_ROSE
+        orange_accent = PALETTE_ORANGE_LIGHT if is_dark else PALETTE_ORANGE
+        rose_pill_bg = "rgba(244, 63, 94, 34)" if is_dark else "rgba(225, 29, 72, 24)"
+        orange_pill_bg = "rgba(251, 146, 60, 34)" if is_dark else "rgba(194, 65, 12, 22)"
+        neutral_pill_bg = "rgba(255, 255, 255, 20)" if is_dark else "rgba(24, 24, 27, 14)"
+        sub_fg = "#A1A1AA" if is_dark else PALETTE_BLACK_SUB
+        title_fg = "#F4F4F5" if is_dark else PALETTE_BLACK
+
+        if info["fallback"]:
+            self.mode_pill_lbl.setText("已回退桌面")
+            self.mode_pill_lbl.setStyleSheet(
+                f"{FONT_STYLE_BASE} color: {rose_accent}; background: {rose_pill_bg}; "
+                f"border-radius: 5px; padding: 2px 6px;"
+            )
+            self.fallback_warn_lbl.setVisible(True)
+            fm_w = QFontMetrics(self.fallback_warn_lbl.font())
+            self.fallback_warn_lbl.setText(
+                fm_w.elidedText(f"原路径不可用: {info['configured_raw']}", ELIDE_MIDDLE, 315)
+            )
+            self.fallback_warn_lbl.setToolTip(info["configured_raw"])
+        elif info["is_default"]:
+            self.mode_pill_lbl.setText("默认 · 桌面根目录")
+            self.mode_pill_lbl.setStyleSheet(
+                f"{FONT_STYLE_BASE} color: {sub_fg}; background: {neutral_pill_bg}; "
+                f"border-radius: 5px; padding: 2px 6px;"
+            )
+            self.fallback_warn_lbl.setVisible(False)
+        else:
+            self.mode_pill_lbl.setText("自定义目录")
+            self.mode_pill_lbl.setStyleSheet(
+                f"{FONT_STYLE_BASE} color: {orange_accent}; background: {orange_pill_bg}; "
+                f"border-radius: 5px; padding: 2px 6px;"
+            )
+            self.fallback_warn_lbl.setVisible(False)
+
+        self.seq_count_lbl.setText(f"已有 {seq_cnt} 张编号图")
+        self.next_name_lbl.setText(f"下次 {next_name}")
+        fm_p = QFontMetrics(self.cur_path_lbl.font())
+        self.cur_path_lbl.setText(fm_p.elidedText(info["full_path"], ELIDE_MIDDLE, 316))
+        self.cur_path_lbl.setToolTip(info["full_path"])
+
+        is_clean_default = info["is_default"] and not info["fallback"]
+        self.btn_reset.setEnabled(not is_clean_default)
+        self.btn_reset.setText("已在桌面默认" if is_clean_default else "恢复桌面默认")
+
+        self.recent_count_lbl.setText(f"({len(recent_entries)}/8)")
+        self.btn_clear_recent.setEnabled(bool(recent_entries))
+
+        rebuild_key = (recent_sig, is_dark, active_norm)
+        if force or rebuild_key != self._last_recent_sig:
+            prev_len = len(self._last_recent_sig[0]) if self._last_recent_sig else -1
+            self._last_recent_sig = rebuild_key
+            self._rebuild_recent_rows(recent_entries, active_norm, is_dark)
+            if prev_len != len(recent_entries) or force:
+                self.adjustSize()
+        elif force:
+            self.adjustSize()
+
+    def _rebuild_recent_rows(self, entries: list, active_norm: str, is_dark: bool):
+        self._clear_recent_rows()
+        sub_fg = "#A1A1AA" if is_dark else PALETTE_BLACK_SUB
+        title_fg = "#F4F4F5" if is_dark else PALETTE_BLACK
+        orange_accent = PALETTE_ORANGE_LIGHT if is_dark else PALETTE_ORANGE
+        rose_accent = PALETTE_ROSE_LIGHT if is_dark else PALETTE_ROSE
+        orange_bg = "rgba(251, 146, 60, 32)" if is_dark else "rgba(194, 65, 12, 20)"
+        rose_bg = "rgba(244, 63, 94, 32)" if is_dark else "rgba(225, 29, 72, 20)"
+        row_bg = "rgba(255, 255, 255, 12)" if is_dark else "#FFFFFF"
+        row_border = "rgba(255, 255, 255, 20)" if is_dark else "#E4E4E7"
+
+        if not entries:
+            empty_lbl = QLabel("暂无历史自定义目录，选择后会自动记录在此", self.recent_panel)
+            empty_lbl.setFont(make_ui_font(7.6, bold=False))
+            empty_lbl.setAlignment(ALIGN_CENTER)
+            empty_lbl.setStyleSheet(f"{FONT_STYLE_BASE} color: {sub_fg}; padding: 10px 4px; background: transparent;")
+            self.recent_list_layout.addWidget(empty_lbl)
+            return
+
+        fm = QFontMetrics(make_ui_font(7.8, bold=False))
+        for raw_p, p, exists, nxt_idx in entries:
+            is_active = exists and (_norm_path(p) == active_norm)
+            row_w = QWidget(self.recent_panel)
+            row_l = QHBoxLayout(row_w)
+            row_l.setContentsMargins(0, 0, 0, 0)
+            row_l.setSpacing(4)
+
+            parent_lbl = p.parent.name or str(p.parent).rstrip("\\/")
+            name_lbl = p.name or str(p)
+            base_text = f"{parent_lbl}/{name_lbl}" if parent_lbl and parent_lbl != name_lbl else name_lbl
+            mark = "✓ " if is_active else ""
+            btn_text = fm.elidedText(f"{mark}{base_text}", ELIDE_RIGHT, 224)
+
+            btn_item = QPushButton(btn_text, row_w)
+            btn_item.setFont(make_ui_font(7.8, bold=is_active))
+            btn_item.setEnabled(exists)
+            btn_item.setCursor(CURSOR_POINTER)
+            btn_item.setToolTip(f"{raw_p}\n" + (f"下次序号: {nxt_idx:03d}" if exists else "目录已不存在"))
+
+            if is_active:
+                btn_item.setStyleSheet(f"""
+                    QPushButton {{
+                        {FONT_STYLE_BASE}
+                        background-color: {orange_bg};
+                        color: {orange_accent};
+                        border: 1px solid {orange_accent};
+                        border-radius: 6px;
+                        padding: 5px 8px;
+                        text-align: left;
+                    }}
+                """)
+            else:
+                btn_item.setStyleSheet(f"""
+                    QPushButton {{
+                        {FONT_STYLE_BASE}
+                        background-color: {row_bg};
+                        color: {title_fg};
+                        border: 1px solid {row_border};
+                        border-radius: 6px;
+                        padding: 5px 8px;
+                        text-align: left;
+                    }}
+                    QPushButton:hover {{
+                        background-color: {orange_bg};
+                        color: {orange_accent};
+                        border: 1px solid {orange_accent};
+                    }}
+                    QPushButton:disabled {{
+                        color: {sub_fg};
+                    }}
+                """)
+
+            btn_item.clicked.connect(lambda checked=False, target=p: self._apply_directory(target))
+
+            tag_lbl = QLabel(f"#{nxt_idx:03d}" if exists else "失效", row_w)
+            tag_lbl.setFont(make_ui_font(7.2, bold=True))
+            tag_lbl.setFixedWidth(40)
+            tag_lbl.setAlignment(ALIGN_CENTER)
+            if exists:
+                tag_lbl.setStyleSheet(
+                    f"{FONT_STYLE_BASE} color: {sub_fg}; background: transparent;"
+                )
+            else:
+                tag_lbl.setStyleSheet(
+                    f"{FONT_STYLE_BASE} color: {rose_accent}; background: {rose_bg}; "
+                    f"border-radius: 4px; padding: 2px 3px;"
+                )
+
+            btn_del = QPushButton("×", row_w)
+            btn_del.setFixedSize(22, 22)
+            btn_del.setCursor(CURSOR_POINTER)
+            btn_del.setToolTip("从历史记录中移除")
+            btn_del.setFont(make_ui_font(9.5, bold=True))
+            btn_del.setStyleSheet(f"""
+                QPushButton {{
+                    {FONT_STYLE_BASE}
+                    background-color: transparent;
+                    color: {sub_fg};
+                    border: none;
+                    border-radius: 5px;
+                }}
+                QPushButton:hover {{
+                    background-color: {rose_bg};
+                    color: {rose_accent};
+                }}
+            """)
+            btn_del.clicked.connect(lambda checked=False, rp=raw_p: self.act_remove_recent_dir(rp))
+
+            row_l.addWidget(btn_item, 1)
+            row_l.addWidget(tag_lbl)
+            row_l.addWidget(btn_del)
+            self.recent_list_layout.addWidget(row_w)
+
+    # --- Actions ---
+    def _apply_directory(self, folder_path: Path):
+        if not getattr(self.main_app, "_pause_lens_upload", False):
+            g_bridge.show_toast_signal.emit("仅在暂停状态（灰标）下可修改保存位置", 1800, "error")
+            self.hide()
+            return
+        try:
+            if not folder_path.is_dir():
+                g_bridge.show_toast_signal.emit("目标目录不存在", 1800, "error")
+                self.refresh_view(force=True)
+                return
+            save_pause_save_dir(str(folder_path), record_recent=True)
+            self.refresh_view(force=True)
+            self._notify_main_app_changed()
+            info = resolve_pause_save_dir_info(create_if_missing=False)
+            next_name = peek_next_pause_screenshot_name(info["dir_path"])
+            if info["is_default"]:
+                msg = f"已切回默认桌面根目录 · 下次 {next_name}"
+            else:
+                msg = f"已设为 [{info['display_name']}] · 下次 {next_name}"
+            g_bridge.show_toast_signal.emit(msg, 2100, "success")
+        except Exception as e:
+            log(f"PauseSaveManagerDialog._apply_directory error: {e}")
+            g_bridge.show_toast_signal.emit("修改保存位置失败", 1800, "error")
+
+    def act_choose_folder(self):
+        self.is_file_dialog_open = True
+        try:
+            info = resolve_pause_save_dir_info(create_if_missing=False)
+            start_dir = str(info["dir_path"]) if info["dir_path"].is_dir() else str(get_desktop_dir())
+            picked = QFileDialog.getExistingDirectory(self, "选择暂停模式截图保存目录", start_dir)
+            if picked:
+                self._apply_directory(Path(picked))
+        finally:
+            self.is_file_dialog_open = False
+            if self.isVisible():
+                self.raise_()
+                self.activateWindow()
+
+    def act_reset_default(self):
+        if not getattr(self.main_app, "_pause_lens_upload", False):
+            self.hide()
+            return
+        reset_pause_save_dir()
+        self.refresh_view(force=True)
+        self._notify_main_app_changed()
+        next_name = peek_next_pause_screenshot_name(get_desktop_dir())
+        g_bridge.show_toast_signal.emit(f"已一键恢复默认桌面根目录 · 下次 {next_name}", 2100, "success")
+
+    def act_open_current_dir(self):
+        try:
+            target = resolve_pause_save_dir_info(create_if_missing=True)["dir_path"]
+            os.startfile(str(target))
+        except Exception as e:
+            log(f"PauseSaveManagerDialog.act_open_current_dir error: {e}")
+            g_bridge.show_toast_signal.emit("打开目录失败", 1600, "error")
+
+    def act_apply_path_input(self):
+        raw = self.path_edit.text().strip().strip('"')
+        if not raw:
+            g_bridge.show_toast_signal.emit("请输入完整目录路径或新子文件夹名", 1800, "error")
+            return
+
+        cand = Path(raw)
+        if cand.is_absolute():
+            target = cand
+        elif not any(ch in raw for ch in ("\\", "/", ":")):
+            clean = sanitize_folder_name(raw)
+            if not clean:
+                g_bridge.show_toast_signal.emit("文件夹名称无效", 1800, "error")
+                return
+            base_dir = resolve_pause_save_dir_info(create_if_missing=False)["dir_path"]
+            target = base_dir / clean
+        else:
+            g_bridge.show_toast_signal.emit("请输入完整绝对路径或纯子文件夹名", 1900, "error")
+            return
+
+        try:
+            if target.exists() and not target.is_dir():
+                g_bridge.show_toast_signal.emit("该路径已存在但不是文件夹", 1800, "error")
+                return
+            target.mkdir(parents=True, exist_ok=True)
+        except Exception as e:
+            log(f"PauseSaveManagerDialog mkdir failed for {target}: {e}")
+            g_bridge.show_toast_signal.emit("创建或访问目录失败", 1800, "error")
+            return
+
+        self.path_edit.clear()
+        self.path_edit.clearFocus()
+        self._apply_directory(target)
+
+    def act_remove_recent_dir(self, raw_path: str):
+        norm_del = _norm_path(raw_path)
+        kept = [p for p in load_recent_pause_save_dirs() if _norm_path(p) != norm_del]
+        update_config_dict(recent_pause_save_dirs=kept)
+        self.refresh_view(force=True)
+
+    def act_clear_recent_dirs(self):
+        update_config_dict(recent_pause_save_dirs=[])
+        self.refresh_view(force=True)
+        g_bridge.show_toast_signal.emit("已清空历史自定义位置", 1600, "success")
+
+    # --- Open, Drag & Outside-Click Dismissal ---
+    def open_panel(self, anchor_pos: QPoint | None = None):
+        if not getattr(self.main_app, "_pause_lens_upload", False):
+            g_bridge.show_toast_signal.emit("仅在暂停状态（灰标）下可修改保存位置", 1800, "error")
+            return
+
+        self.apply_theme()
+        self._last_view_sig = None
+        self.refresh_view(force=True)
+        self.adjustSize()
+
+        if anchor_pos is not None:
+            cx, cy = anchor_pos.x(), anchor_pos.y()
+        else:
+            pt = wintypes.POINT()
+            if user32.GetCursorPos(ctypes.byref(pt)):
+                cx, cy = pt.x, pt.y
+            else:
+                cpos = QCursor.pos()
+                cx, cy = cpos.x(), cpos.y()
+
+        sc = QApplication.screenAt(QPoint(cx, cy)) or QApplication.primaryScreen()
+        if sc is not None:
+            avail = sc.availableGeometry()
+            pos_x = max(avail.left() + 10, min(cx - self.width() // 2, avail.right() - self.width() - 10))
+            if (cy - avail.top()) < (avail.bottom() - cy):
+                pos_y = max(avail.top() + 10, min(cy - 18, avail.bottom() - self.height() - 10))
+            else:
+                pos_y = max(avail.top() + 10, min(cy - self.height() + 18, avail.bottom() - self.height() - 10))
+            self.move(pos_x, pos_y)
+
+        self._prev_mouse_down = bool(
+            (user32.GetAsyncKeyState(0x01) & 0x8000)
+            or (user32.GetAsyncKeyState(0x02) & 0x8000)
+            or (user32.GetAsyncKeyState(0x04) & 0x8000)
+        )
+
+        self.show()
+        self.raise_()
+        self.activateWindow()
+        self.outside_click_timer.start()
+        self.live_refresh_timer.start()
+
+    def _check_outside_click(self):
+        try:
+            if not self.isVisible() or self.is_file_dialog_open:
+                self._prev_mouse_down = False
+                return
+
+            l_down = bool(user32.GetAsyncKeyState(0x01) & 0x8000)
+            r_down = bool(user32.GetAsyncKeyState(0x02) & 0x8000)
+            m_down = bool(user32.GetAsyncKeyState(0x04) & 0x8000)
+            any_down = l_down or r_down or m_down
+
+            if any_down and not self._prev_mouse_down:
+                self._prev_mouse_down = True
+                if not self.frameGeometry().contains(QCursor.pos()):
+                    self.hide()
+                    return
+            elif not any_down:
+                self._prev_mouse_down = False
+        except Exception:
+            pass
+
+    def hideEvent(self, event):
+        self.outside_click_timer.stop()
+        self.live_refresh_timer.stop()
+        self._is_dragging = False
+        self._drag_offset = None
+        self._prev_mouse_down = False
+        super().hideEvent(event)
+
+    def eventFilter(self, obj, event):
+        try:
+            if not self.isVisible():
+                return super().eventFilter(obj, event)
+
+            ev_type = event.type()
+            if ev_type in (EV_MOUSE_MOVE, EV_MOUSE_PRESS, EV_MOUSE_RELEASE):
+                if isinstance(obj, QWidget) and (obj is self or self.isAncestorOf(obj)):
+                    gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
+                    lpos = self.mapFromGlobal(gpos)
+
+                    if ev_type == EV_MOUSE_PRESS and event.button() == MOUSE_LEFT:
+                        child = self.childAt(lpos)
+                        if not isinstance(child, (QPushButton, QLineEdit)):
+                            self._is_dragging = True
+                            self._drag_offset = gpos - self.frameGeometry().topLeft()
+                            return True
+                    elif ev_type == EV_MOUSE_MOVE and self._is_dragging and self._drag_offset is not None:
+                        self.move(gpos - self._drag_offset)
+                        return True
+                    elif ev_type == EV_MOUSE_RELEASE and event.button() == MOUSE_LEFT and self._is_dragging:
+                        self._is_dragging = False
+                        self._drag_offset = None
+                        return True
+        except Exception:
+            pass
+
+        return super().eventFilter(obj, event)

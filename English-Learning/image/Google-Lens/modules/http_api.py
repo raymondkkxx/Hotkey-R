@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Local HTTP Backend Microservice (127.0.0.1:15056).
-Handles AHK bridge endpoints: /ping, /show_menu, /capture, /compress_clipboard,
-/lens, /toast, and /hide_toast.
+Handles AHK bridge endpoints: /ping, /show_menu, /capture, /toggle_pause,
+/compress_clipboard, /lens, /toast, and /hide_toast.
 """
 
 from __future__ import annotations
@@ -21,6 +21,14 @@ from .image_archive import (
     set_clipboard_image_clean,
     compress_clipboard_or_path_on_main,
 )
+
+_toggle_pause_handler = None
+
+
+def register_toggle_pause_handler(handler):
+    """Register main-thread callback invoked by /toggle_pause (avoids circular imports)."""
+    global _toggle_pause_handler
+    _toggle_pause_handler = handler
 
 
 class ReusableHTTPServer(HTTPServer):
@@ -50,6 +58,18 @@ class LensHttpHandler(BaseHTTPRequestHandler):
     def _send_ok(self, body: str = "OK"):
         self._send_text(200, body)
 
+    def _handle_toggle_pause(self):
+        try:
+            handler = _toggle_pause_handler
+            new_paused = run_on_main_sync(
+                lambda: handler() if callable(handler) else False,
+                timeout=3.0,
+            )
+            self._send_ok(json.dumps({"ok": True, "paused": bool(new_paused)}))
+        except Exception as e:
+            log(f"/toggle_pause error: {e}")
+            self._send_text(500, "ERROR")
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path in ("/ping", "/health"):
@@ -64,6 +84,10 @@ class LensHttpHandler(BaseHTTPRequestHandler):
         if parsed.path in ("/capture", "/screenshot"):
             g_bridge.start_capture_signal.emit()
             self._send_ok("OK")
+            return
+
+        if parsed.path == "/toggle_pause":
+            self._handle_toggle_pause()
             return
 
         if parsed.path == "/compress_clipboard":
@@ -172,6 +196,10 @@ class LensHttpHandler(BaseHTTPRequestHandler):
         if parsed.path in ("/capture", "/screenshot"):
             g_bridge.start_capture_signal.emit()
             self._send_ok("OK")
+            return
+
+        if parsed.path == "/toggle_pause":
+            self._handle_toggle_pause()
             return
 
         self._send_text(404, "NOT_FOUND")

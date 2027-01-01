@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 Image normalization, dynamic JPEG compression, clean Qt OLE clipboard writing,
-and ArchiveManager handling both [1] shared capture archiving (with custom folder,
-001.png naming, <folder>.md, _2 rollover) and [2]~[5] independent batch archiving.
+pause-mode PNG screenshot saver (<NNN>-<YYYYMMDD>.png), and ArchiveManager
+handling both [1] shared capture archiving (with custom folder, 001.png naming,
+<folder>.md, _2 rollover) and [2]~[5] independent batch archiving.
 """
 
 from __future__ import annotations
@@ -43,6 +44,8 @@ from .config_store import (
     extract_markdown_table_rows,
     allocate_next_folder_path,
     find_or_prepare_custom_named_dir,
+    resolve_pause_save_dir_info,
+    allocate_pause_screenshot_path,
 )
 from .qt_compat import QApplication, QImage, IMG_FORMAT_RGB888, g_bridge
 
@@ -208,7 +211,62 @@ def compress_clipboard_or_path_on_main(target_path_str: str = "", max_bytes: int
 
 
 # ------------------------------------------------------------------------------
-# 3. ArchiveManager ([1] Capture Archive & [2]~[5] Independent Batch Archive)
+# 3. Pause-Mode Screenshot Saver (Gray Tray Icon Only)
+# ------------------------------------------------------------------------------
+def save_paused_screenshot(
+    img_paths: list[Path] | None = None,
+    clip_bitmap=None,
+    qimage_capture: QImage | None = None,
+) -> tuple[Path | None, dict]:
+    """
+    Save a paused-mode screenshot to the configured pause_save_dir (default: Desktop root)
+    using sequential date naming: '<NNN>-<YYYYMMDD>.png'.
+    Non-PNG source files are converted to valid PNG data.
+    Returns (saved_path_or_None, dir_info).
+    """
+    dir_info = resolve_pause_save_dir_info(create_if_missing=True)
+    target_dir: Path = dir_info["dir_path"]
+    dest = allocate_pause_screenshot_path(target_dir)
+    saved_path: Path | None = None
+
+    if qimage_capture is not None and not qimage_capture.isNull():
+        if qimage_capture.save(str(dest), "PNG"):
+            saved_path = dest
+    elif clip_bitmap is not None:
+        work_im = (
+            clip_bitmap.convert("RGBA" if "A" in clip_bitmap.mode else "RGB")
+            if clip_bitmap.mode not in ("RGB", "RGBA", "L", "LA", "P", "1")
+            else clip_bitmap
+        )
+        work_im.save(dest, format="PNG")
+        if dest.is_file():
+            saved_path = dest
+    elif img_paths:
+        src = img_paths[0]
+        if src.is_file():
+            if src.suffix.lower() == ".png":
+                dest.write_bytes(src.read_bytes())
+                saved_path = dest
+            else:
+                if HAS_PIL:
+                    try:
+                        with Image.open(src) as im:
+                            if im.mode not in ("RGB", "RGBA", "L", "LA", "P", "1"):
+                                im = im.convert("RGBA" if "A" in im.mode else "RGB")
+                            im.save(dest, format="PNG")
+                            saved_path = dest
+                    except Exception as e:
+                        log(f"save_paused_screenshot PIL convert warning: {e}")
+                if saved_path is None:
+                    qimg = QImage(str(src.resolve()))
+                    if not qimg.isNull() and qimg.save(str(dest), "PNG"):
+                        saved_path = dest
+
+    return saved_path, dir_info
+
+
+# ------------------------------------------------------------------------------
+# 4. ArchiveManager ([1] Capture Archive & [2]~[5] Independent Batch Archive)
 # ------------------------------------------------------------------------------
 class ArchiveManager:
     def create_new_capture_folder(

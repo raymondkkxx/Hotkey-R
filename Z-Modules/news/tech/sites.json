@@ -18,6 +18,18 @@
       "note": "每日 AI / HN 中文摘要"
     },
     {
+      "name": "tophub.today",
+      "url": "https://tophub.today/c/all?&p=1",
+      "enabled": true,
+      "note": "相当全"
+    },
+    {
+      "name": "Buzzing",
+      "url": "https://www.buzzing.cc/#hn",
+      "enabled": true,
+      "note": "外网信息中文解读"
+    },
+    {
       "name": "Daily Papers - Hugging Face",
       "url": "https://huggingface.co/papers",
       "enabled": true,

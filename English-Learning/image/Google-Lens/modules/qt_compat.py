@@ -80,6 +80,10 @@ if hasattr(Qt, "WindowType"):
     ELIDE_MIDDLE = Qt.TextElideMode.ElideMiddle
     ELIDE_RIGHT = Qt.TextElideMode.ElideRight
     IMG_FORMAT_RGB888 = QImage.Format.Format_RGB888
+    IMG_FORMAT_ARGB32 = QImage.Format.Format_ARGB32
+    IMG_FORMAT_GRAYSCALE8 = QImage.Format.Format_Grayscale8
+    COMP_SOURCE_OVER = QPainter.CompositionMode.CompositionMode_SourceOver
+    COMP_DEST_IN = QPainter.CompositionMode.CompositionMode_DestinationIn
     EV_MOUSE_MOVE = QtCore.QEvent.Type.MouseMove
     EV_MOUSE_PRESS = QtCore.QEvent.Type.MouseButtonPress
     EV_MOUSE_RELEASE = QtCore.QEvent.Type.MouseButtonRelease
@@ -107,6 +111,10 @@ else:
     ELIDE_MIDDLE = Qt.ElideMiddle
     ELIDE_RIGHT = Qt.ElideRight
     IMG_FORMAT_RGB888 = QImage.Format_RGB888
+    IMG_FORMAT_ARGB32 = QImage.Format_ARGB32
+    IMG_FORMAT_GRAYSCALE8 = QImage.Format_Grayscale8
+    COMP_SOURCE_OVER = QPainter.CompositionMode_SourceOver
+    COMP_DEST_IN = QPainter.CompositionMode_DestinationIn
     EV_MOUSE_MOVE = QtCore.QEvent.MouseMove
     EV_MOUSE_PRESS = QtCore.QEvent.MouseButtonPress
     EV_MOUSE_RELEASE = QtCore.QEvent.MouseButtonRelease
@@ -142,6 +150,7 @@ def make_ui_font(pt_size: float, bold: bool = False) -> QFont:
 class AppBridge(QtCore.QObject):
     """Cross-thread Qt signal hub used by HTTP worker threads and Win32 workers."""
     show_toast_signal = Signal(str, int, str)
+    show_center_toast_signal = Signal(str, int, str)
     hide_toast_signal = Signal()
     show_menu_signal = Signal(dict)
     start_capture_signal = Signal()

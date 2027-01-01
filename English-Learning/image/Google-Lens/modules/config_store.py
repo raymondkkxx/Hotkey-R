@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """
 Constants, logging, exception hooks, persistent JSON config management,
-Direction-A custom root/folder naming, _2 auto-rollover, and real-time image counting.
+Direction-A custom root/folder naming, _2 auto-rollover, real-time image counting,
+and pause-mode save directory & sequential date naming helpers.
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ LENS_URL = "https://lens.google.com/"
 DEFAULT_TRANSPARENCY = 0          # 0% = pure white opaque, 1%~95% = dark translucent
 DEFAULT_MAX_IMAGES_PER_MD = 50    # Auto-rollover to _2/_3 folder when count reaches this limit
 MAX_RECENT_DIRS = 12
+MAX_RECENT_PAUSE_DIRS = 8
 CLIPBOARD_WATCH_TIMEOUT_SEC = 60.0
 CAPTURE_COOLDOWN_SEC = 0.85
 KEY_RELEASE_MAX_WAIT_SEC = 0.55
@@ -37,7 +39,7 @@ WIN_RESERVED_NAMES = {
     *(f"LPT{i}" for i in range(1, 10)),
 }
 
-# modules/config_store.py -> parent.parent is English-Learning/image/Google-lens/
+# modules/config_store.py -> parent.parent is English-Learning/image/Google-Lens/
 SCRIPT_DIR = Path(__file__).resolve().parent.parent
 PROJECT_DIR = SCRIPT_DIR.parent
 
@@ -59,6 +61,7 @@ MD_TABLE_ROW_RE = re.compile(r"^\|\s*\*\*(\d+)\*\*\s*\|")
 NUMERIC_IMG_RE = re.compile(r"^(\d+)$")
 LEGACY_SCREENSHOT_IMG_RE = re.compile(r"^screenshot_(\d+)$", re.IGNORECASE)
 ROLLOVER_SUFFIX_RE = re.compile(r"^(.*)_([2-9]|[1-9]\d{1,2})$")
+PAUSE_IMG_SEQ_RE = re.compile(r"^(\d+)-\d{8}$")
 
 
 # ------------------------------------------------------------------------------
@@ -93,8 +96,12 @@ def install_global_exception_hooks():
 
 
 # ------------------------------------------------------------------------------
-# Value Formatting & Clamping Helpers
+# Value Formatting, Path Normalization & Clamping Helpers
 # ------------------------------------------------------------------------------
+def _norm_path(path_val: str | Path) -> str:
+    return os.path.normcase(os.path.normpath(str(path_val)))
+
+
 def format_bytes_human(num_bytes: int) -> str:
     kb = num_bytes / 1024.0
     if kb < 1024.0:
@@ -168,11 +175,22 @@ def load_max_images_per_md() -> int:
     return DEFAULT_MAX_IMAGES_PER_MD
 
 
-def get_pictures_dir() -> Path:
-    """
-    Resolve Windows system Pictures directory via SHGetKnownFolderPath(FOLDERID_Pictures),
-    falling back to Path.home() / 'Pictures'.
-    """
+def load_pause_lens_upload() -> bool:
+    data = load_config_dict()
+    return bool(data.get("pause_lens_upload", False))
+
+
+def save_pause_lens_upload(paused: bool):
+    update_config_dict(pause_lens_upload=bool(paused))
+
+
+# ------------------------------------------------------------------------------
+# Windows Known Folders Resolution
+# ------------------------------------------------------------------------------
+def _get_known_folder_path(
+    d1: int, d2: int, d3: int, d4: tuple[int, ...], fallback_name: str
+) -> Path:
+    """Resolve a Windows Known Folder via SHGetKnownFolderPath, with Path.home() fallback."""
     try:
         class GUID(ctypes.Structure):
             _fields_ = [
@@ -182,12 +200,7 @@ def get_pictures_dir() -> Path:
                 ("Data4", wintypes.BYTE * 8),
             ]
 
-        folder_id = GUID(
-            0x33E28130,
-            0x4E1E,
-            0x4676,
-            (wintypes.BYTE * 8)(0x83, 0x5A, 0x98, 0x39, 0x5C, 0x3B, 0xC3, 0xBB),
-        )
+        folder_id = GUID(d1, d2, d3, (wintypes.BYTE * 8)(*d4))
         p_path = ctypes.c_wchar_p()
         shell32 = ctypes.WinDLL("shell32", use_last_error=True)
         ole32 = ctypes.WinDLL("ole32", use_last_error=True)
@@ -207,11 +220,212 @@ def get_pictures_dir() -> Path:
     except Exception:
         pass
 
-    fallback = Path.home() / "Pictures"
+    fallback = Path.home() / fallback_name
     fallback.mkdir(parents=True, exist_ok=True)
     return fallback
 
 
+def get_pictures_dir() -> Path:
+    """Resolve Windows system Pictures directory (FOLDERID_Pictures)."""
+    return _get_known_folder_path(
+        0x33E28130, 0x4E1E, 0x4676, (0x83, 0x5A, 0x98, 0x39, 0x5C, 0x3B, 0xC3, 0xBB), "Pictures"
+    )
+
+
+def get_desktop_dir() -> Path:
+    """Resolve Windows system Desktop directory (FOLDERID_Desktop)."""
+    return _get_known_folder_path(
+        0xB4BFCC3A, 0xDB2C, 0x424C, (0xB0, 0x29, 0x7F, 0xE9, 0x9A, 0x87, 0xC6, 0x41), "Desktop"
+    )
+
+
+# ------------------------------------------------------------------------------
+# Pause-Mode Save Directory & Sequential Date Naming (Gray Icon Only)
+# ------------------------------------------------------------------------------
+def load_pause_save_dir_raw() -> str:
+    data = load_config_dict()
+    val = data.get("pause_save_dir", "")
+    return str(val).strip() if val else ""
+
+
+def load_recent_pause_save_dirs() -> list[str]:
+    data = load_config_dict()
+    raw = data.get("recent_pause_save_dirs", [])
+    if not isinstance(raw, list):
+        return []
+    out = []
+    seen = set()
+    for item in raw:
+        s = str(item).strip()
+        if not s:
+            continue
+        norm = _norm_path(s)
+        if norm not in seen:
+            seen.add(norm)
+            out.append(s)
+    return out[:MAX_RECENT_PAUSE_DIRS]
+
+
+def record_recent_pause_save_dir(dir_path: Path):
+    try:
+        target = dir_path.resolve()
+        norm_target = _norm_path(target)
+        if norm_target == _norm_path(get_desktop_dir()):
+            return
+        existing = load_recent_pause_save_dirs()
+        new_list = [str(target)]
+        for item in existing:
+            if _norm_path(item) != norm_target:
+                new_list.append(item)
+        update_config_dict(recent_pause_save_dirs=new_list[:MAX_RECENT_PAUSE_DIRS])
+    except Exception as e:
+        log(f"record_recent_pause_save_dir error: {e}")
+
+
+def save_pause_save_dir(path_str: str, record_recent: bool = True):
+    """Persist custom pause-mode save directory; Desktop root resets to default ''."""
+    raw = str(path_str or "").strip()
+    if not raw:
+        update_config_dict(pause_save_dir="")
+        return
+    try:
+        target = Path(raw).resolve()
+    except Exception:
+        target = Path(raw)
+
+    if _norm_path(target) == _norm_path(get_desktop_dir()):
+        update_config_dict(pause_save_dir="")
+        return
+
+    update_config_dict(pause_save_dir=str(target))
+    if record_recent and target.is_dir():
+        record_recent_pause_save_dir(target)
+
+
+def reset_pause_save_dir():
+    """One-click restore of paused screenshot location back to Desktop root."""
+    update_config_dict(pause_save_dir="")
+
+
+def resolve_pause_save_dir_info(create_if_missing: bool = False) -> dict:
+    """
+    Resolve effective pause-mode save directory without touching non-paused config.
+    Returns dict with dir_path, configured_raw, is_default, fallback, display_name, full_path.
+    """
+    desktop_dir = get_desktop_dir()
+    raw = load_pause_save_dir_raw()
+
+    if not raw:
+        return {
+            "dir_path": desktop_dir,
+            "configured_raw": "",
+            "is_default": True,
+            "fallback": False,
+            "display_name": "桌面根目录",
+            "full_path": str(desktop_dir),
+        }
+
+    cand = Path(raw)
+    if _norm_path(cand) == _norm_path(desktop_dir):
+        return {
+            "dir_path": desktop_dir,
+            "configured_raw": "",
+            "is_default": True,
+            "fallback": False,
+            "display_name": "桌面根目录",
+            "full_path": str(desktop_dir),
+        }
+
+    if cand.is_dir():
+        return {
+            "dir_path": cand,
+            "configured_raw": raw,
+            "is_default": False,
+            "fallback": False,
+            "display_name": cand.name or str(cand),
+            "full_path": str(cand),
+        }
+
+    if create_if_missing:
+        try:
+            cand.mkdir(parents=True, exist_ok=True)
+            if cand.is_dir():
+                return {
+                    "dir_path": cand,
+                    "configured_raw": raw,
+                    "is_default": False,
+                    "fallback": False,
+                    "display_name": cand.name or str(cand),
+                    "full_path": str(cand),
+                }
+        except Exception as e:
+            log(f"resolve_pause_save_dir_info mkdir failed for {cand}: {e}")
+
+    return {
+        "dir_path": desktop_dir,
+        "configured_raw": raw,
+        "is_default": True,
+        "fallback": True,
+        "display_name": "桌面根目录 (原自定义目录不可用)",
+        "full_path": str(desktop_dir),
+    }
+
+
+def get_pause_save_dir(create_if_missing: bool = False) -> Path:
+    return resolve_pause_save_dir_info(create_if_missing=create_if_missing)["dir_path"]
+
+
+def get_next_pause_image_index(target_dir: Path) -> int:
+    """
+    Scan target_dir directly and return max existing sequence number + 1
+    for image files matching '<seq>-<YYYYMMDD>.<ext>'.
+    Global cumulative increment across dates; deleted images never lower max index.
+    """
+    max_num = 0
+    if not target_dir.is_dir():
+        return 1
+    try:
+        with os.scandir(target_dir) as it:
+            for entry in it:
+                try:
+                    if not entry.is_file():
+                        continue
+                    stem, ext = os.path.splitext(entry.name)
+                    if ext.lower() not in IMAGE_EXTENSIONS:
+                        continue
+                    m = PAUSE_IMG_SEQ_RE.match(stem)
+                    if m:
+                        val = int(m.group(1))
+                        if val > max_num:
+                            max_num = val
+                except Exception:
+                    continue
+    except Exception as e:
+        log(f"get_next_pause_image_index error: {e}")
+    return max_num + 1
+
+
+def allocate_pause_screenshot_path(target_dir: Path, date_str: str | None = None) -> Path:
+    """
+    Build the next unique paused-mode screenshot path:
+      <NNN>-<YYYYMMDD>.png  (zero-padded to 3 digits below 1000; 1000+ expands naturally).
+    """
+    stamp = date_str if date_str else time.strftime("%Y%m%d")
+    next_idx = get_next_pause_image_index(target_dir)
+    cand = target_dir / f"{next_idx:03d}-{stamp}.png"
+    while cand.exists():
+        next_idx += 1
+        cand = target_dir / f"{next_idx:03d}-{stamp}.png"
+    return cand
+
+
+def peek_next_pause_screenshot_name(target_dir: Path, date_str: str | None = None) -> str:
+    return allocate_pause_screenshot_path(target_dir, date_str=date_str).name
+
+
+# ------------------------------------------------------------------------------
+# Non-Paused Capture Config (Unchanged)
+# ------------------------------------------------------------------------------
 def load_capture_root_dir_raw() -> str:
     data = load_config_dict()
     val = data.get("capture_root_dir", "")
@@ -257,7 +471,7 @@ def load_recent_capture_dirs() -> list[str]:
         s = str(item).strip()
         if not s:
             continue
-        norm = os.path.normcase(os.path.normpath(s))
+        norm = _norm_path(s)
         if norm not in seen:
             seen.add(norm)
             out.append(s)
@@ -267,11 +481,11 @@ def load_recent_capture_dirs() -> list[str]:
 def record_recent_capture_dir(dir_path: Path):
     try:
         target = str(dir_path.resolve())
-        norm_target = os.path.normcase(os.path.normpath(target))
+        norm_target = _norm_path(target)
         existing = load_recent_capture_dirs()
         new_list = [target]
         for item in existing:
-            if os.path.normcase(os.path.normpath(item)) != norm_target:
+            if _norm_path(item) != norm_target:
                 new_list.append(item)
         update_config_dict(recent_capture_dirs=new_list[:MAX_RECENT_DIRS])
     except Exception as e:
@@ -328,7 +542,7 @@ def reset_capture_defaults_plan_a():
 
 
 # ------------------------------------------------------------------------------
-# Archive Inspection, Naming & Real-Time Image Counting
+# Archive Inspection, Naming & Real-Time Image Counting (Non-Paused Unchanged)
 # ------------------------------------------------------------------------------
 def get_archive_md_path(archive_dir: Path) -> Path:
     """

@@ -285,7 +285,7 @@ global CFG_WpsTingjiOffsetY     := -152
 global CFG_WpsTingjiSize        := "w39 h39"
 
 ; [AZNude 站点搜索 (az.png)：位于顶部 wps-tingji 与 semiconductor 之间空位，可通过 icon_layout.py 拖动微调]
-global CFG_AzOffsetX            := 130
+global CFG_AzOffsetX            := 135
 global CFG_AzOffsetY            := 133
 global CFG_AzSize               := "w38 h38"
 
