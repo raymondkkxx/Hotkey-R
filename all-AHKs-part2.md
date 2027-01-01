@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-31 17:04:27  
+> **生成时间**：2027-01-01 15:04:38  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **33 ~ 50** | **18** 个文件 | **9712** 行 | 源码大小 **355.0 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27375** 行 | 源码总大小：**1049.79 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **36 ~ 64** | **29** 个文件 | **11214** 行 | 源码大小 **405.03 KB**）  
+> **全局总计**：共 **3** 卷 | **103** 个模块与脚本 | 总行数：**31923** 行 | 源码总大小：**1219.12 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 32 | 32 | 7984 | 351.17 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 33 ~ 50 | 18 | 9712 | 355.0 |
-| 3/3 | `all-AHKs-part3.md` | 51 ~ 87 | 37 | 9679 | 343.62 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 35 | 35 | 9630 | 412.41 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 36 ~ 64 | 29 | 11214 | 405.03 |
+| 3/3 | `all-AHKs-part3.md` | 65 ~ 103 | 39 | 11079 | 401.68 |
 
 ---
 
@@ -21,1274 +21,41 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 33 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
-| 34 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
-| 35 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
-| 36 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
-| 37 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 11.55 | 272 |
-| 38 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 11.18 | 432 |
-| 39 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 23.77 | 654 |
-| 40 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 1.51 | 57 |
-| 41 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.35 | 186 |
-| 42 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 10.05 | 284 |
-| 43 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 18.62 | 582 |
-| 44 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
-| 45 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
-| 46 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
-| 47 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
-| 48 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 39.29 | 1044 |
-| 49 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.25 | 554 |
-| 50 | `AzSearch.ahk` | `Z-Modules\browser\AzSearch.ahk` | AutoHotkey 脚本 | 5.21 | 145 |
+| 36 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
+| 37 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
+| 38 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 12.23 | 284 |
+| 39 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 11.18 | 432 |
+| 40 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 23.77 | 654 |
+| 41 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 1.51 | 57 |
+| 42 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.35 | 186 |
+| 43 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 10.05 | 284 |
+| 44 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 18.62 | 582 |
+| 45 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
+| 46 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
+| 47 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
+| 48 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
+| 49 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 39.29 | 1044 |
+| 50 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.25 | 554 |
+| 51 | `AzSearch.ahk` | `Z-Modules\browser\AzSearch.ahk` | AutoHotkey 脚本 | 5.21 | 145 |
+| 52 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
+| 53 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
+| 54 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
+| 55 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 14.79 | 355 |
+| 56 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 5.91 | 197 |
+| 57 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 17.78 | 508 |
+| 58 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 11.17 | 329 |
+| 59 | `EtExplorerAndCommon.ahk` | `Z-Modules\externaltools\EtExplorerAndCommon.ahk` | AutoHotkey 脚本 | 5.37 | 184 |
+| 60 | `EtMarkText.ahk` | `Z-Modules\externaltools\EtMarkText.ahk` | AutoHotkey 脚本 | 9.2 | 277 |
+| 61 | `EtQuickFind.ahk` | `Z-Modules\externaltools\EtQuickFind.ahk` | AutoHotkey 脚本 | 6.19 | 189 |
+| 62 | `icon-layout_config.json` | `Z-Modules\icon-layout\icon-layout_config.json` | JSON 配置文件 | 0.21 | 10 |
+| 63 | `icon_layout.py` | `Z-Modules\icon-layout\icon_layout.py` | Python 脚本 | 0.83 | 30 |
+| 64 | `run_test_Python.bat` | `Z-Modules\icon-layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
 
 ---
 
 ## 💻 本卷代码正文详情 (Part 2/3)
 
-### 33. `Z-Modules\pinned_cluster_config.json`
-
-* **文件名**：`pinned_cluster_config.json`
-* **相对路径**：`Z-Modules\pinned_cluster_config.json`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_config.json`
-* **文件类型**：JSON 配置文件 (`.json`)
-* **代码行数**：3 行
-
-````json
-{
-  "transparency": 95
-}
-````
-
----
-
-### 34. `Z-Modules\pinned_cluster_server.py`
-
-* **文件名**：`pinned_cluster_server.py`
-* **相对路径**：`Z-Modules\pinned_cluster_server.py`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_server.py`
-* **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：1215 行
-
-````python
-# -*- coding: utf-8 -*-
-"""
-Pinned Radial Cluster Window Service for Hotkey-R Project
-Path: Z-Modules/pinned_cluster_server.py
-Port: 127.0.0.1:15060
-"""
-
-import os
-import re
-import sys
-import json
-import time
-import socket
-import atexit
-import subprocess
-import threading
-from pathlib import Path
-from http.server import HTTPServer, BaseHTTPRequestHandler
-
-import ctypes
-from ctypes import wintypes
-
-PORT = 15060
-DEFAULT_TRANSPARENCY = 30      # Default 30% transparency (70% opacity)
-EDGE_PADDING = 10              # Strict 10px padding around icon bounding box
-WINDOW_TITLE = "RaymondPinnedCluster"
-ACTION_MSG_NAME = "RAYMOND_PINNED_CLUSTER_ACTION"
-
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_DIR = SCRIPT_DIR.parent
-CONFIG_FILE = SCRIPT_DIR / "pinned_cluster_config.json"
-ACTION_FILE = SCRIPT_DIR / "pinned_action.json"
-MUTEX_NAME = "Local\\Raymond_PinnedClusterService_Mutex_15060"
-
-# ------------------------------------------------------------------------------
-# 1. Win32 API & Single Instance Guard
-# ------------------------------------------------------------------------------
-kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
-user32 = ctypes.WinDLL("user32", use_last_error=True)
-
-class MONITORINFOEXW(ctypes.Structure):
-    _fields_ = [
-        ("cbSize", wintypes.DWORD),
-        ("rcMonitor", wintypes.RECT),
-        ("rcWork", wintypes.RECT),
-        ("dwFlags", wintypes.DWORD),
-        ("szDevice", wintypes.WCHAR * 32),
-    ]
-
-kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
-kernel32.CreateMutexW.restype = wintypes.HANDLE
-kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
-kernel32.CloseHandle.restype = wintypes.BOOL
-
-user32.MonitorFromPoint.argtypes = [wintypes.POINT, wintypes.DWORD]
-user32.MonitorFromPoint.restype = wintypes.HMONITOR
-user32.GetMonitorInfoW.argtypes = [wintypes.HMONITOR, ctypes.POINTER(MONITORINFOEXW)]
-user32.GetMonitorInfoW.restype = wintypes.BOOL
-user32.GetCursorPos.argtypes = [ctypes.POINTER(wintypes.POINT)]
-user32.GetCursorPos.restype = wintypes.BOOL
-user32.SetWindowPos.argtypes = [
-    wintypes.HWND, wintypes.HWND,
-    ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
-    wintypes.UINT
-]
-user32.SetWindowPos.restype = wintypes.BOOL
-user32.GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]
-user32.GetWindowLongPtrW.restype = ctypes.c_ssize_t
-user32.SetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_ssize_t]
-user32.SetWindowLongPtrW.restype = ctypes.c_ssize_t
-user32.RegisterWindowMessageW.argtypes = [wintypes.LPCWSTR]
-user32.RegisterWindowMessageW.restype = wintypes.UINT
-user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
-user32.PostMessageW.restype = wintypes.BOOL
-user32.IsWindow.argtypes = [wintypes.HWND]
-user32.IsWindow.restype = wintypes.BOOL
-
-WM_PINNED_ACTION = user32.RegisterWindowMessageW(ACTION_MSG_NAME)
-g_mutex = None
-
-
-def enforce_strict_single_instance():
-    global g_mutex
-    try:
-        with socket.create_connection(("127.0.0.1", PORT), timeout=0.25) as s:
-            s.sendall(b"GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
-            resp = s.recv(512)
-            if b"OK" in resp:
-                sys.exit(0)
-    except Exception:
-        pass
-
-    g_mutex = kernel32.CreateMutexW(None, True, MUTEX_NAME)
-    if ctypes.get_last_error() == 183:
-        sys.exit(0)
-
-
-enforce_strict_single_instance()
-
-
-def cleanup_mutex():
-    global g_mutex
-    if g_mutex:
-        kernel32.CloseHandle(g_mutex)
-        g_mutex = None
-
-
-atexit.register(cleanup_mutex)
-
-
-# ------------------------------------------------------------------------------
-# 2. Qt Adaptive Import (PySide6 / PyQt6 / PyQt5)
-# ------------------------------------------------------------------------------
-try:
-    from PySide6 import QtCore, QtGui, QtWidgets
-    from PySide6.QtCore import Qt, QTimer, Signal, QRect
-    from PySide6.QtWidgets import (
-        QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-        QPushButton, QMenu, QSystemTrayIcon, QSlider, QFrame
-    )
-    from PySide6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush
-except ImportError:
-    try:
-        from PyQt6 import QtCore, QtGui, QtWidgets
-        from PyQt6.QtCore import Qt, QTimer, pyqtSignal as Signal, QRect
-        from PyQt6.QtWidgets import (
-            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-            QPushButton, QMenu, QSystemTrayIcon, QSlider, QFrame
-        )
-        from PyQt6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush
-    except ImportError:
-        from PyQt5 import QtCore, QtGui, QtWidgets
-        from PyQt5.QtCore import Qt, QTimer, pyqtSignal as Signal, QRect
-        from PyQt5.QtWidgets import (
-            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
-            QPushButton, QMenu, QSystemTrayIcon, QSlider, QFrame
-        )
-        from PyQt5.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush
-
-if hasattr(Qt, "WindowType"):
-    FLAG_POPUP = (
-        Qt.WindowType.FramelessWindowHint
-        | Qt.WindowType.WindowStaysOnTopHint
-        | Qt.WindowType.Tool
-    )
-    if hasattr(Qt.WindowType, "WindowDoesNotAcceptFocus"):
-        FLAG_POPUP |= Qt.WindowType.WindowDoesNotAcceptFocus
-    WA_TRANSLUCENT = Qt.WidgetAttribute.WA_TranslucentBackground
-    CURSOR_POINTER = Qt.CursorShape.PointingHandCursor
-    CURSOR_SIZEALL = Qt.CursorShape.SizeAllCursor
-    MOUSE_LEFT = Qt.MouseButton.LeftButton
-    MOUSE_RIGHT = Qt.MouseButton.RightButton
-    TRAY_TRIGGER = QSystemTrayIcon.ActivationReason.Trigger
-    ORIENT_HORIZONTAL = Qt.Orientation.Horizontal
-    ALIGN_CENTER = Qt.AlignmentFlag.AlignCenter
-    SMOOTH_TRANSFORM = Qt.TransformationMode.SmoothTransformation
-    KEEP_ASPECT = Qt.AspectRatioMode.KeepAspectRatio
-else:
-    FLAG_POPUP = Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
-    if hasattr(Qt, "WindowDoesNotAcceptFocus"):
-        FLAG_POPUP |= Qt.WindowDoesNotAcceptFocus
-    WA_TRANSLUCENT = Qt.WA_TranslucentBackground
-    CURSOR_POINTER = Qt.PointingHandCursor
-    CURSOR_SIZEALL = Qt.SizeAllCursor
-    MOUSE_LEFT = Qt.LeftButton
-    MOUSE_RIGHT = Qt.RightButton
-    TRAY_TRIGGER = QSystemTrayIcon.Trigger
-    ORIENT_HORIZONTAL = Qt.Horizontal
-    ALIGN_CENTER = Qt.AlignCenter
-    SMOOTH_TRANSFORM = Qt.SmoothTransformation
-    KEEP_ASPECT = Qt.KeepAspectRatio
-
-FONT_STYLE_BASE = 'font-family: "Consolas", "Microsoft YaHei UI", monospace;'
-PALETTE_BLACK = "#18181B"
-PALETTE_ROSE = "#E11D48"
-PALETTE_ROSE_LIGHT = "#FB7185"
-PALETTE_ORANGE = "#C2410C"
-PALETTE_ORANGE_LIGHT = "#FB923C"
-BLOOD_ORANGE = "#FF4500"
-BLOOD_ORANGE_HOVER = "#FF6A33"
-BLOOD_ORANGE_ACTIVE = "#DC2626"
-
-
-def make_ui_font(pt_size: float, bold: bool = False) -> QFont:
-    f = QFont()
-    f.setFamilies(["Consolas", "Microsoft YaHei UI"])
-    f.setPointSizeF(pt_size)
-    if bold:
-        f.setBold(True)
-    return f
-
-
-def clamp_transparency(val: int) -> int:
-    try:
-        v = int(val)
-    except Exception:
-        v = DEFAULT_TRANSPARENCY
-    return max(0, min(95, v))
-
-
-def load_saved_transparency() -> int:
-    if CONFIG_FILE.exists():
-        try:
-            data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-            if isinstance(data, dict) and "transparency" in data:
-                return clamp_transparency(data["transparency"])
-        except Exception:
-            pass
-    return DEFAULT_TRANSPARENCY
-
-
-def save_transparency_config(transparency: int):
-    try:
-        data = {}
-        if CONFIG_FILE.exists():
-            try:
-                old = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
-                if isinstance(old, dict):
-                    data = old
-            except Exception:
-                pass
-        data["transparency"] = clamp_transparency(transparency)
-        CONFIG_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    except Exception:
-        pass
-
-
-def resolve_tray_icon() -> QIcon:
-    candidates = [
-        PROJECT_DIR / "Z-Resources" / "photo" / "padlock.png",
-        PROJECT_DIR / "photo" / "padlock.png",
-        PROJECT_DIR / "Z-Resources" / "photo" / "raymond.png",
-    ]
-    for p in candidates:
-        if p.exists():
-            ico = QIcon(str(p))
-            if not ico.isNull():
-                return ico
-
-    pm = QPixmap(32, 32)
-    pm.fill(Qt.GlobalColor.transparent if hasattr(Qt, "GlobalColor") else Qt.transparent)
-    painter = QPainter(pm)
-    painter.setRenderHint(
-        QPainter.RenderHint.Antialiasing if hasattr(QPainter, "RenderHint") else QPainter.Antialiasing
-    )
-    painter.setBrush(QBrush(QColor(PALETTE_BLACK)))
-    painter.setPen(Qt.PenStyle.NoPen if hasattr(Qt, "PenStyle") else Qt.NoPen)
-    painter.drawRoundedRect(4, 12, 24, 16, 4, 4)
-    painter.setBrush(QBrush(QColor(PALETTE_ROSE)))
-    painter.drawRoundedRect(10, 4, 12, 10, 5, 5)
-    painter.end()
-    return QIcon(pm)
-
-
-def _resolve_icon_candidate(raw_token: str) -> str:
-    """Resolve an AHK icon filename or relative path fragment to an existing image file."""
-    cleaned = raw_token.strip().strip('"').strip("'").lstrip("\\/")
-    if not cleaned:
-        return ""
-
-    # Normalize relative fragments such as "Z-Resources\photo\foo.png" or "photo\foo.png"
-    rel_path = Path(cleaned)
-    candidates = []
-    if rel_path.is_absolute():
-        candidates.append(rel_path)
-    else:
-        candidates.append(PROJECT_DIR / rel_path)
-        name_only = rel_path.name
-        candidates.extend([
-            PROJECT_DIR / "Z-Resources" / "photo" / name_only,
-            PROJECT_DIR / "photo" / name_only,
-            PROJECT_DIR / name_only,
-        ])
-
-    for cand in candidates:
-        if cand.is_file():
-            return str(cand)
-    return ""
-
-
-def _parse_ahk_icon_map(site_cfg_path: Path) -> dict:
-    """Parse ICON_* definitions (both ResolveIconPath(...) and direct paths) from SiteConfigs.ahk."""
-    icons_map = {}
-    if not site_cfg_path.exists():
-        return icons_map
-
-    text = site_cfg_path.read_text(encoding="utf-8", errors="ignore")
-    # Strip single-line ';' comments so commented paths don't interfere
-    text_no_comments = re.sub(r'(?m)(?:^|\s);[^\r\n]*', '', text)
-
-    # 1. Match single-line or multi-line ResolveIconPath("a.png", ... "b.png")
-    resolve_pat = re.compile(
-        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*ResolveIconPath\s*\((.*?)\)',
-        re.DOTALL,
-    )
-    for m in resolve_pat.finditer(text_no_comments):
-        var_name = m.group(1)
-        args_body = m.group(2)
-        for qm in re.finditer(r'"([^"\r\n]+)"', args_body):
-            resolved = _resolve_icon_candidate(qm.group(1))
-            if resolved:
-                icons_map[var_name] = resolved
-                break
-
-    # 2. Fallback: direct path assignments containing image filenames (e.g. A_ScriptDir "\...\foo.png")
-    direct_pat = re.compile(
-        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*([^\r\n]+)'
-    )
-    for m in direct_pat.finditer(text_no_comments):
-        var_name = m.group(1)
-        if var_name in icons_map:
-            continue
-        rhs = m.group(2)
-        for qm in re.finditer(r'"([^"\r\n]+\.(?:png|ico|jpg|jpeg|bmp|webp))"', rhs, re.IGNORECASE):
-            resolved = _resolve_icon_candidate(qm.group(1))
-            if resolved:
-                icons_map[var_name] = resolved
-                break
-
-    return icons_map
-
-
-# ------------------------------------------------------------------------------
-# 3. Fallback AHK Cluster Definition Loader (Syncs with Settings/SiteConfigs/RadialCluster)
-# ------------------------------------------------------------------------------
-def load_cluster_items_from_ahk() -> list:
-    settings_path = PROJECT_DIR / "Z-Config" / "Settings.ahk"
-    site_cfg_path = PROJECT_DIR / "Z-Config" / "SiteConfigs.ahk"
-    cluster_path = PROJECT_DIR / "Z-Lib" / "RadialCluster.ahk"
-
-    vars_map = {}
-    if settings_path.exists():
-        text = settings_path.read_text(encoding="utf-8", errors="ignore")
-        for m in re.finditer(r'global\s+(CFG_[A-Za-z0-9_]+)\s*:=\s*([^\r\n;]+)', text):
-            name = m.group(1)
-            raw_val = m.group(2).strip()
-            if raw_val.startswith('"') and raw_val.endswith('"'):
-                vars_map[name] = raw_val.strip('"')
-            else:
-                try:
-                    vars_map[name] = int(raw_val)
-                except ValueError:
-                    vars_map[name] = raw_val
-
-    icons_map = _parse_ahk_icon_map(site_cfg_path)
-
-    items = []
-    if cluster_path.exists():
-        text = cluster_path.read_text(encoding="utf-8", errors="ignore")
-        pattern = re.compile(
-            r'this\.AddItem\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*(ICON_[A-Za-z0-9_]+)\s*,'
-            r'\s*(CFG_[A-Za-z0-9_]+)\s*,\s*(CFG_[A-Za-z0-9_]+)\s*,\s*"([^"]*)"\s*,'
-            r'\s*"([^"]*)"\s*(?:,\s*"([^"]*)")?\s*(?:,\s*"([^"]*)")?\s*(?:,\s*(true|false))?'
-        )
-        for m in pattern.finditer(text):
-            item_id = m.group(1)
-            if item_id == "original":
-                continue
-            title = m.group(2)
-            icon_var = m.group(3)
-            off_x = vars_map.get(m.group(4), 0)
-            off_y = vars_map.get(m.group(5), 0)
-            size_opt = m.group(8) or "h44 w-1"
-            fallback = m.group(9) or item_id
-            is_special = (m.group(10) == "true")
-
-            if not isinstance(off_x, int) or not isinstance(off_y, int):
-                continue
-            if off_y >= 230:
-                continue
-
-            h_match = re.search(r'h(\d+)', size_opt)
-            target_h = int(h_match.group(1)) if h_match else 44
-            icon_path = icons_map.get(icon_var, "")
-
-            w, h = target_h, target_h
-            if icon_path and os.path.exists(icon_path):
-                pm = QPixmap(icon_path)
-                if not pm.isNull() and pm.height() > 0:
-                    w = max(16, int(round(pm.width() * (target_h / pm.height()))))
-                    h = target_h
-
-            rel_x = off_x - w if is_special else off_x
-            rel_y = off_y - (h // 2) if is_special else off_y
-
-            items.append({
-                "id": item_id,
-                "title": title,
-                "icon_path": icon_path,
-                "x": rel_x,
-                "y": rel_y,
-                "w": w,
-                "h": h,
-                "fallback": fallback,
-            })
-
-    if not any(it["id"] == "padlock" for it in items):
-        pad_path = ""
-        for base in (PROJECT_DIR / "Z-Resources" / "photo", PROJECT_DIR / "photo"):
-            cand = base / "padlock.png"
-            if cand.exists():
-                pad_path = str(cand)
-                break
-        items.append({
-            "id": "padlock",
-            "title": "Unpin Cluster",
-            "icon_path": pad_path,
-            "x": 182,
-            "y": -162,
-            "w": 42,
-            "h": 42,
-            "fallback": "Lock",
-        })
-
-    return items
-
-
-# ------------------------------------------------------------------------------
-# 4. Interactive Cluster Icon Widget
-# ------------------------------------------------------------------------------
-class ClusterIconButton(QLabel):
-    clicked = Signal(str, str)  # (item_id, "left" | "right")
-
-    def __init__(self, item: dict, is_dark: bool = True, parent=None):
-        super().__init__(parent)
-        self.item_id = item["id"]
-        self.item_title = item.get("title", self.item_id)
-        self.icon_path = item.get("icon_path", "")
-        self.fallback = item.get("fallback", self.item_id)
-        self.target_w = max(16, int(item.get("w", 44)))
-        self.target_h = max(16, int(item.get("h", 44)))
-        self.is_dark = is_dark
-
-        self.setFixedSize(self.target_w, self.target_h)
-        self.setAlignment(ALIGN_CENTER)
-        self.setCursor(CURSOR_POINTER)
-        self.setToolTip(
-            "取消固定并关闭窗口" if self.item_id == "padlock" else self.item_title
-        )
-
-        self._load_visual()
-        self.update_theme(is_dark)
-
-    def _load_visual(self):
-        resolved_path = self.icon_path
-        if not (resolved_path and os.path.exists(resolved_path)) and resolved_path:
-            resolved_path = _resolve_icon_candidate(os.path.basename(resolved_path))
-
-        if resolved_path and os.path.exists(resolved_path):
-            pm = QPixmap(resolved_path)
-            if not pm.isNull():
-                scaled = pm.scaled(
-                    self.target_w,
-                    self.target_h,
-                    KEEP_ASPECT,
-                    SMOOTH_TRANSFORM,
-                )
-                self.setPixmap(scaled)
-                return
-        self.setText(self.fallback)
-        self.setFont(make_ui_font(8.0, bold=True))
-        self.setMaximumWidth(16777215)
-        self.adjustSize()
-        self.setFixedSize(max(self.target_w, self.width() + 6), self.target_h)
-
-    def update_theme(self, is_dark: bool):
-        self.is_dark = is_dark
-        fg = "#F4F4F5" if is_dark else PALETTE_BLACK
-        hover_bg = (
-            "rgba(244, 63, 94, 48)"
-            if self.item_id == "padlock"
-            else ("rgba(255, 255, 255, 32)" if is_dark else "rgba(24, 24, 27, 20)")
-        )
-        self.setStyleSheet(f"""
-            QLabel {{
-                {FONT_STYLE_BASE}
-                color: {fg};
-                background-color: transparent;
-                border-radius: 7px;
-            }}
-            QLabel:hover {{
-                background-color: {hover_bg};
-            }}
-        """)
-
-    def mousePressEvent(self, event):
-        btn = event.button()
-        if btn in (MOUSE_LEFT, MOUSE_RIGHT):
-            event.accept()
-            return
-        super().mousePressEvent(event)
-
-    def mouseReleaseEvent(self, event):
-        btn = event.button()
-        if btn == MOUSE_LEFT:
-            event.accept()
-            if self.rect().contains(event.pos()):
-                self.clicked.emit(self.item_id, "left")
-            return
-        if btn == MOUSE_RIGHT:
-            event.accept()
-            if self.rect().contains(event.pos()):
-                self.clicked.emit(self.item_id, "right")
-            return
-        super().mouseReleaseEvent(event)
-
-
-# ------------------------------------------------------------------------------
-# 5. Thread-Safe HTTP Bridge & Pinned Cluster Window
-# ------------------------------------------------------------------------------
-class PinnedBridge(QtCore.QObject):
-    show_signal = Signal(dict)
-    move_signal = Signal(dict)
-    hide_signal = Signal()
-    toggle_setting_signal = Signal()
-
-
-g_bridge = PinnedBridge()
-
-
-class PinnedClusterWindow(QWidget):
-    def __init__(self):
-        super().__init__()
-        self.setWindowTitle(WINDOW_TITLE)
-        self.setWindowFlags(FLAG_POPUP)
-        self.setAttribute(WA_TRANSLUCENT)
-        self.setMouseTracking(True)
-
-        self.transparency = load_saved_transparency()
-        self.is_setting_open = False
-        self.ahk_hwnd = 0
-        self.icon_widgets = []
-
-        self._is_dragging = False
-        self._drag_offset = None
-
-        self.save_config_timer = QTimer(self)
-        self.save_config_timer.setSingleShot(True)
-        self.save_config_timer.timeout.connect(
-            lambda: save_transparency_config(self.transparency)
-        )
-
-        self.init_ui()
-        self.apply_transparency_theme(self.transparency, save=False)
-
-    def init_ui(self):
-        outer = QVBoxLayout(self)
-        outer.setContentsMargins(0, 0, 0, 0)
-        outer.setSpacing(0)
-
-        self.card = QWidget(self)
-        self.card.setObjectName("mainCard")
-        self.card.setMouseTracking(True)
-        outer.addWidget(self.card)
-
-        # Top-right borderless "setting" text button in blood-orange color
-        self.setting_btn = QPushButton("setting", self.card)
-        self.setting_btn.setFlat(True)
-        self.setting_btn.setCursor(CURSOR_POINTER)
-        self.setting_btn.setToolTip("Setting (\u900f\u660e\u5ea6\u8c03\u8282)")
-        self.setting_btn.setFont(make_ui_font(8.5, bold=True))
-        self.setting_btn.adjustSize()
-        self.setting_btn.setFixedSize(max(48, self.setting_btn.width() + 2), 20)
-        self.setting_btn.clicked.connect(self.toggle_setting_panel)
-
-        # Collapsible Setting Panel (opens right below the top-right "setting" text)
-        self.setting_panel = QFrame(self.card)
-        self.setting_panel.setObjectName("settingPanel")
-        self.setting_panel.setVisible(False)
-        self.setting_panel.setFixedSize(256, 92)
-
-        cp_layout = QVBoxLayout(self.setting_panel)
-        cp_layout.setContentsMargins(10, 8, 10, 8)
-        cp_layout.setSpacing(6)
-
-        cp_top = QHBoxLayout()
-        cp_top.setContentsMargins(0, 0, 0, 0)
-        cp_top.setSpacing(6)
-
-        self.cp_title_lbl = QLabel("Setting \u00b7 \u900f\u660e\u5ea6", self.setting_panel)
-        self.cp_title_lbl.setFont(make_ui_font(8.5, bold=True))
-
-        self.opacity_val_lbl = QLabel("", self.setting_panel)
-        self.opacity_val_lbl.setFont(make_ui_font(8.0, bold=True))
-
-        cp_top.addWidget(self.cp_title_lbl)
-        cp_top.addStretch(1)
-        cp_top.addWidget(self.opacity_val_lbl)
-        cp_layout.addLayout(cp_top)
-
-        self.opacity_slider = QSlider(ORIENT_HORIZONTAL, self.setting_panel)
-        self.opacity_slider.setRange(0, 95)
-        self.opacity_slider.setSingleStep(1)
-        self.opacity_slider.setPageStep(5)
-        self.opacity_slider.setValue(self.transparency)
-        self.opacity_slider.setCursor(CURSOR_POINTER)
-        self.opacity_slider.valueChanged.connect(self.on_opacity_slider_changed)
-        cp_layout.addWidget(self.opacity_slider)
-
-        preset_row = QHBoxLayout()
-        preset_row.setContentsMargins(0, 0, 0, 0)
-        preset_row.setSpacing(4)
-
-        presets = [
-            ("0%\u767d", 0),
-            ("20%", 20),
-            ("30%", 30),
-            ("50%", 50),
-            ("80%", 80),
-        ]
-        self.preset_buttons = []
-        for label_txt, preset_val in presets:
-            btn = QPushButton(label_txt, self.setting_panel)
-            btn.setCursor(CURSOR_POINTER)
-            btn.setFont(make_ui_font(7.5, bold=True))
-            btn.clicked.connect(
-                lambda checked=False, v=preset_val: self.set_transparency_from_preset(v)
-            )
-            preset_row.addWidget(btn)
-            self.preset_buttons.append((btn, preset_val))
-
-        cp_layout.addLayout(preset_row)
-
-    def _apply_noactivate_topmost(self):
-        hwnd = int(self.winId()) if self.winId() else 0
-        if not hwnd:
-            return
-        GWL_EXSTYLE = -20
-        WS_EX_TOPMOST = 0x00000008
-        WS_EX_TOOLWINDOW = 0x00000080
-        WS_EX_NOACTIVATE = 0x08000000
-        ex_style = user32.GetWindowLongPtrW(hwnd, GWL_EXSTYLE)
-        new_style = ex_style | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
-        if new_style != ex_style:
-            user32.SetWindowLongPtrW(hwnd, GWL_EXSTYLE, new_style)
-        # HWND_TOPMOST (-1), SWP_NOSIZE(0x01) | SWP_NOMOVE(0x02) | SWP_NOACTIVATE(0x10) | SWP_SHOWWINDOW(0x40) = 0x0053
-        user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x0053)
-
-    def _clamp_to_cursor_screen(self, desired_x: int, desired_y: int, card_w: int, card_h: int):
-        """
-        Strictly clamp the window rect within the available work area of the monitor
-        where the mouse cursor is currently located, preventing any edge overflow.
-        """
-        q_pos = QCursor.pos()
-        screen = QApplication.screenAt(q_pos) or QApplication.primaryScreen()
-        if screen is not None:
-            avail = screen.availableGeometry()
-            wL = avail.left()
-            wT = avail.top()
-            wR = avail.left() + avail.width()
-            wB = avail.top() + avail.height()
-        else:
-            pt = wintypes.POINT()
-            user32.GetCursorPos(ctypes.byref(pt))
-            hmon = user32.MonitorFromPoint(pt, 2)
-            mi = MONITORINFOEXW()
-            mi.cbSize = ctypes.sizeof(MONITORINFOEXW)
-            if user32.GetMonitorInfoW(hmon, ctypes.byref(mi)):
-                wL, wT, wR, wB = mi.rcWork.left, mi.rcWork.top, mi.rcWork.right, mi.rcWork.bottom
-            else:
-                wL, wT, wR, wB = 0, 0, 1920, 1080
-
-        margin = 6
-        max_x = max(wL + margin, wR - card_w - margin)
-        max_y = max(wT + margin, wB - card_h - margin)
-        clamped_x = max(wL + margin, min(desired_x, max_x))
-        clamped_y = max(wT + margin, min(desired_y, max_y))
-        return clamped_x, clamped_y
-
-    def rebuild_icons(self, items: list):
-        for w in self.icon_widgets:
-            w.hide()
-            w.deleteLater()
-        self.icon_widgets.clear()
-
-        if not items:
-            items = load_cluster_items_from_ahk()
-
-        valid_items = [
-            it for it in items
-            if int(it.get("w", 0)) > 0 and int(it.get("h", 0)) > 0
-        ]
-        if not valid_items:
-            return None
-
-        min_x = min(int(it["x"]) for it in valid_items)
-        min_y = min(int(it["y"]) for it in valid_items)
-        max_x = max(int(it["x"]) + int(it["w"]) for it in valid_items)
-        max_y = max(int(it["y"]) + int(it["h"]) for it in valid_items)
-
-        content_w = max_x - min_x
-        content_h = max_y - min_y
-
-        card_w = content_w + EDGE_PADDING * 2
-        card_h = content_h + EDGE_PADDING * 2
-
-        is_dark = (self.transparency > 0)
-        placed_rects = []
-
-        for it in valid_items:
-            lx = EDGE_PADDING + (int(it["x"]) - min_x)
-            ly = EDGE_PADDING + (int(it["y"]) - min_y)
-            btn = ClusterIconButton(it, is_dark=is_dark, parent=self.card)
-            btn.move(lx, ly)
-            btn.clicked.connect(self.on_icon_clicked)
-            btn.show()
-            self.icon_widgets.append(btn)
-            placed_rects.append(QRect(lx, ly, btn.width(), btn.height()))
-
-        # Place borderless blood-orange "setting" text in top-right corner (10px from top & right edges)
-        sb_w = self.setting_btn.width()
-        sb_h = self.setting_btn.height()
-        sb_x = card_w - EDGE_PADDING - sb_w
-        sb_y = EDGE_PADDING
-        sb_rect = QRect(sb_x - 3, sb_y - 3, sb_w + 6, sb_h + 6)
-
-        # If top-right corner ever collides with an icon, shift left to nearest free slot
-        if any(sb_rect.intersects(r) for r in placed_rects):
-            for step_x in range(sb_x - 8, EDGE_PADDING, -8):
-                cand_rect = QRect(step_x - 3, sb_y - 3, sb_w + 6, sb_h + 6)
-                if not any(cand_rect.intersects(r) for r in placed_rects):
-                    sb_x = step_x
-                    break
-
-        self.setting_btn.move(sb_x, sb_y)
-        self.setting_btn.raise_()
-
-        # Position collapsible setting panel directly below the top-right "setting" button
-        sp_w = self.setting_panel.width()
-        sp_x = max(EDGE_PADDING, min(card_w - EDGE_PADDING - sp_w, sb_x + sb_w - sp_w))
-        sp_y = sb_y + sb_h + 6
-        self.setting_panel.move(sp_x, sp_y)
-        self.setting_panel.raise_()
-
-        self.card.setFixedSize(card_w, card_h)
-        self.setFixedSize(card_w, card_h)
-
-        return min_x, min_y, card_w, card_h
-
-    def show_cluster(self, payload: dict):
-        if "ahk_hwnd" in payload:
-            try:
-                self.ahk_hwnd = int(payload["ahk_hwnd"])
-            except Exception:
-                pass
-
-        items = payload.get("items") or []
-        anchor_x = int(payload.get("anchor_x", 0))
-        anchor_y = int(payload.get("anchor_y", 0))
-
-        # Toggle off if already visible and user clicks padlock again
-        if payload.get("toggle", False) and self.isVisible():
-            self.hide_cluster()
-            return
-
-        bounds = self.rebuild_icons(items)
-        if not bounds:
-            return
-        min_x, min_y, card_w, card_h = bounds
-
-        if anchor_x == 0 and anchor_y == 0:
-            q_pos = QCursor.pos()
-            desired_x = q_pos.x() - (card_w // 2)
-            desired_y = q_pos.y() - (card_h // 2)
-        else:
-            desired_x = anchor_x + min_x - EDGE_PADDING
-            desired_y = anchor_y + min_y - EDGE_PADDING
-
-        target_x, target_y = self._clamp_to_cursor_screen(desired_x, desired_y, card_w, card_h)
-        self.move(target_x, target_y)
-        self.show()
-        self._apply_noactivate_topmost()
-
-    def move_near_mouse(self, payload: dict):
-        """
-        When already pinned, move the pinned window near the current mouse position
-        and clamp strictly within the mouse's current monitor work area.
-        """
-        if "ahk_hwnd" in payload:
-            try:
-                self.ahk_hwnd = int(payload["ahk_hwnd"])
-            except Exception:
-                pass
-
-        items = payload.get("items") or []
-        if items:
-            bounds = self.rebuild_icons(items)
-            if not bounds:
-                return
-            _, _, card_w, card_h = bounds
-        else:
-            if not self.icon_widgets:
-                bounds = self.rebuild_icons([])
-                if not bounds:
-                    return
-            card_w = self.width()
-            card_h = self.height()
-
-        q_pos = QCursor.pos()
-        desired_x = q_pos.x() - (card_w // 2)
-        desired_y = q_pos.y() - (card_h // 2)
-
-        target_x, target_y = self._clamp_to_cursor_screen(desired_x, desired_y, card_w, card_h)
-        self.move(target_x, target_y)
-        if not self.isVisible():
-            self.show()
-        self._apply_noactivate_topmost()
-
-    def hide_cluster(self):
-        self.is_setting_open = False
-        self.setting_panel.setVisible(False)
-        self._update_setting_btn_style()
-        self.hide()
-
-    def on_icon_clicked(self, item_id: str, button: str):
-        if item_id == "padlock":
-            self.hide_cluster()
-            self._dispatch_to_ahk("padlock", "unpin")
-            return
-
-        # Keep pinned window visible & topmost, execute AHK action in background
-        self._dispatch_to_ahk(item_id, button)
-        QTimer.singleShot(40, self._apply_noactivate_topmost)
-
-    def _dispatch_to_ahk(self, item_id: str, button: str):
-        try:
-            tmp_file = ACTION_FILE.with_suffix(".tmp")
-            data = json.dumps(
-                {"id": item_id, "button": button, "ts": time.time()},
-                ensure_ascii=False,
-            )
-            tmp_file.write_text(data, encoding="utf-8")
-            os.replace(str(tmp_file), str(ACTION_FILE))
-        except Exception:
-            pass
-
-        if WM_PINNED_ACTION:
-            target_hwnd = self.ahk_hwnd if (self.ahk_hwnd and user32.IsWindow(self.ahk_hwnd)) else 0xFFFF
-            user32.PostMessageW(target_hwnd, WM_PINNED_ACTION, 0, 0)
-
-    # --- Setting Panel & Borderless Blood-Orange "setting" Text ---
-    def toggle_setting_panel(self):
-        self.is_setting_open = not self.is_setting_open
-        self.setting_panel.setVisible(self.is_setting_open)
-        if self.is_setting_open:
-            self.setting_panel.raise_()
-        self._update_setting_btn_style()
-
-    def _update_setting_btn_style(self):
-        text_col = BLOOD_ORANGE_ACTIVE if self.is_setting_open else BLOOD_ORANGE
-        self.setting_btn.setStyleSheet(f"""
-            QPushButton {{
-                {FONT_STYLE_BASE}
-                background-color: transparent;
-                color: {text_col};
-                border: none;
-                outline: none;
-                padding: 0px 2px;
-            }}
-            QPushButton:hover {{
-                background-color: transparent;
-                color: {BLOOD_ORANGE_HOVER};
-                border: none;
-            }}
-            QPushButton:pressed {{
-                background-color: transparent;
-                color: {BLOOD_ORANGE_ACTIVE};
-                border: none;
-            }}
-        """)
-
-    def on_opacity_slider_changed(self, value: int):
-        self.apply_transparency_theme(value, save=True)
-
-    def set_transparency_from_preset(self, value: int):
-        clamped = clamp_transparency(value)
-        if self.opacity_slider.value() != clamped:
-            self.opacity_slider.setValue(clamped)
-        else:
-            self.apply_transparency_theme(clamped, save=True)
-
-    def apply_transparency_theme(self, transparency: int, save: bool = True):
-        t = clamp_transparency(transparency)
-        self.transparency = t
-        opacity_pct = 100 - t
-        is_dark = (t > 0)
-
-        if t == 0:
-            self.opacity_val_lbl.setText("0% (\u767d\u5e95)")
-        elif t == 95:
-            self.opacity_val_lbl.setText("95% (\u6700\u4f4e5%)")
-        else:
-            self.opacity_val_lbl.setText(f"{t}% (\u53ef\u89c1{opacity_pct}%)")
-
-        rose_pill_bg = "rgba(255, 69, 0, 34)" if is_dark else "rgba(255, 69, 0, 22)"
-        self.cp_title_lbl.setStyleSheet(
-            f"{FONT_STYLE_BASE} color: {BLOOD_ORANGE}; background: transparent; border: none;"
-        )
-        self.opacity_val_lbl.setStyleSheet(
-            f"{FONT_STYLE_BASE} color: {BLOOD_ORANGE}; background: {rose_pill_bg}; "
-            f"border-radius: 5px; padding: 2px 6px;"
-        )
-
-        groove_bg = "rgba(255, 255, 255, 34)" if is_dark else "rgba(24, 24, 27, 38)"
-        handle_bg = "#18181B" if is_dark else "#FFFFFF"
-        self.opacity_slider.setStyleSheet(f"""
-            QSlider::groove:horizontal {{
-                height: 5px;
-                background: {groove_bg};
-                border-radius: 2px;
-            }}
-            QSlider::sub-page:horizontal {{
-                background: {BLOOD_ORANGE};
-                border-radius: 2px;
-            }}
-            QSlider::handle:horizontal {{
-                background: {handle_bg};
-                border: 2px solid {BLOOD_ORANGE};
-                width: 13px;
-                height: 13px;
-                margin: -4px 0;
-                border-radius: 7px;
-            }}
-            QSlider::handle:horizontal:hover {{
-                border: 2px solid {BLOOD_ORANGE_HOVER};
-            }}
-        """)
-
-        for btn, p_val in self.preset_buttons:
-            is_cur = (p_val == t)
-            if is_cur:
-                btn.setStyleSheet(f"""
-                    QPushButton {{
-                        {FONT_STYLE_BASE}
-                        background-color: {BLOOD_ORANGE};
-                        color: #FFFFFF;
-                        border: none;
-                        border-radius: 5px;
-                        padding: 3px 5px;
-                    }}
-                """)
-            else:
-                p_bg = "rgba(255, 255, 255, 18)" if is_dark else "rgba(24, 24, 27, 14)"
-                p_fg = "#E4E4E7" if is_dark else PALETTE_BLACK
-                p_hv = "rgba(255, 69, 0, 34)" if is_dark else "rgba(255, 69, 0, 22)"
-                btn.setStyleSheet(f"""
-                    QPushButton {{
-                        {FONT_STYLE_BASE}
-                        background-color: {p_bg};
-                        color: {p_fg};
-                        border: none;
-                        border-radius: 5px;
-                        padding: 3px 5px;
-                    }}
-                    QPushButton:hover {{
-                        background-color: {p_hv};
-                        color: {BLOOD_ORANGE};
-                    }}
-                """)
-
-        if not is_dark:
-            # 0% Transparency -> Pure White Solid Background (#FFFFFF)
-            self.card.setStyleSheet(f"""
-                QWidget#mainCard {{
-                    {FONT_STYLE_BASE}
-                    background-color: #FFFFFF;
-                    border: 1px solid #E4E4E7;
-                    border-radius: 12px;
-                }}
-            """)
-            cp_bg = "#FAFAFA"
-            cp_border = "1px solid #E4E4E7"
-        else:
-            # >0% Transparency -> Crystal-Clear Dark Black-Gray Glass (Default 30% -> alpha 179)
-            card_alpha = max(13, int(round(255 * opacity_pct / 100.0)))
-            edge_alpha = max(16, min(52, int(card_alpha * 0.22)))
-            self.card.setStyleSheet(f"""
-                QWidget#mainCard {{
-                    {FONT_STYLE_BASE}
-                    background-color: rgba(18, 20, 24, {card_alpha});
-                    border: 1px solid rgba(255, 255, 255, {edge_alpha});
-                    border-radius: 12px;
-                }}
-            """)
-            cp_bg = "rgba(24, 26, 32, 236)"
-            cp_border = "1px solid rgba(255, 255, 255, 42)"
-
-        self.setting_panel.setStyleSheet(f"""
-            QFrame#settingPanel {{
-                background-color: {cp_bg};
-                border: {cp_border};
-                border-radius: 8px;
-            }}
-        """)
-
-        self._update_setting_btn_style()
-        for w in self.icon_widgets:
-            w.update_theme(is_dark)
-
-        if save:
-            self.save_config_timer.start(220)
-
-    # --- Drag-to-Move & Double-Click Empty Area to Close ---
-    def _is_empty_area_at(self, local_pos) -> bool:
-        child = self.childAt(local_pos)
-        if isinstance(child, (ClusterIconButton, QPushButton, QSlider)):
-            return False
-        if child is not None and (child is self.setting_panel or self.setting_panel.isAncestorOf(child)):
-            return False
-        return True
-
-    def mousePressEvent(self, event):
-        if event.button() == MOUSE_LEFT:
-            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
-            lpos = self.mapFromGlobal(gpos)
-            if self._is_empty_area_at(lpos):
-                self._is_dragging = True
-                self._drag_offset = gpos - self.frameGeometry().topLeft()
-                self.setCursor(CURSOR_SIZEALL)
-                event.accept()
-                return
-        super().mousePressEvent(event)
-
-    def mouseDoubleClickEvent(self, event):
-        if event.button() == MOUSE_LEFT:
-            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
-            lpos = self.mapFromGlobal(gpos)
-            if self._is_empty_area_at(lpos):
-                self._is_dragging = False
-                self._drag_offset = None
-                self.unsetCursor()
-                self.hide_cluster()
-                self._dispatch_to_ahk("padlock", "unpin")
-                event.accept()
-                return
-        super().mouseDoubleClickEvent(event)
-
-    def mouseMoveEvent(self, event):
-        if self._is_dragging and self._drag_offset is not None:
-            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
-            self.move(gpos - self._drag_offset)
-            event.accept()
-            return
-        super().mouseMoveEvent(event)
-
-    def mouseReleaseEvent(self, event):
-        if event.button() == MOUSE_LEFT and self._is_dragging:
-            self._is_dragging = False
-            self._drag_offset = None
-            self.unsetCursor()
-            event.accept()
-            return
-        super().mouseReleaseEvent(event)
-
-    def closeEvent(self, event):
-        event.ignore()
-        self.hide_cluster()
-
-
-# ------------------------------------------------------------------------------
-# 6. System Tray Controller
-# ------------------------------------------------------------------------------
-class PinnedClusterTrayController:
-    def __init__(self, app: QApplication, window: PinnedClusterWindow):
-        self.app = app
-        self.window = window
-        self.tray = QSystemTrayIcon(resolve_tray_icon(), self.app)
-        self.tray.setToolTip("Raymond Pinned Cluster Service (Port 15060)")
-
-        self.menu = QMenu()
-        self.menu.setFont(make_ui_font(9, bold=False))
-        self.menu.setStyleSheet(f"""
-            QMenu {{
-                {FONT_STYLE_BASE}
-                background-color: #181A1F;
-                border: 1px solid rgba(255, 255, 255, 36);
-                border-radius: 8px;
-                padding: 4px;
-            }}
-            QMenu::item {{
-                padding: 6px 18px;
-                border-radius: 5px;
-                color: #F4F4F5;
-            }}
-            QMenu::item:selected {{
-                background-color: rgba(255, 69, 0, 42);
-                color: {BLOOD_ORANGE};
-            }}
-        """)
-
-        act_show = self.menu.addAction("Show Pinned Cluster")
-        act_hide = self.menu.addAction("Hide Pinned Cluster")
-        self.menu.addSeparator()
-        act_reload = self.menu.addAction("Reload Service")
-        act_exit = self.menu.addAction("Exit Service")
-
-        act_show.triggered.connect(lambda: self.window.show_cluster({}))
-        act_hide.triggered.connect(self.window.hide_cluster)
-        act_reload.triggered.connect(self.reload_service)
-        act_exit.triggered.connect(self.exit_service)
-
-        self.tray.setContextMenu(self.menu)
-        self.tray.activated.connect(self.on_tray_activated)
-        self.tray.show()
-
-    def on_tray_activated(self, reason):
-        if reason == TRAY_TRIGGER:
-            if self.window.isVisible():
-                self.window.hide_cluster()
-            else:
-                self.window.show_cluster({})
-
-    def reload_service(self):
-        cleanup_mutex()
-        pyw = sys.executable
-        if pyw.lower().endswith("python.exe"):
-            cand = Path(pyw).with_name("pythonw.exe")
-            if cand.exists():
-                pyw = str(cand)
-        creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
-        subprocess.Popen([pyw, str(Path(__file__).resolve())], cwd=str(SCRIPT_DIR), creationflags=creation_flags)
-        self.tray.hide()
-        self.app.quit()
-
-    def exit_service(self):
-        self.tray.hide()
-        cleanup_mutex()
-        self.app.quit()
-
-
-# ------------------------------------------------------------------------------
-# 7. Local HTTP Control Server (127.0.0.1:15060)
-# ------------------------------------------------------------------------------
-class RequestHandler(BaseHTTPRequestHandler):
-    def log_message(self, format, *args):
-        pass
-
-    def _send_ok(self, body: str = "OK"):
-        data = body.encode("utf-8")
-        self.send_response(200)
-        self.send_header("Content-Type", "text/plain; charset=utf-8")
-        self.send_header("Content-Length", str(len(data)))
-        self.end_headers()
-        self.wfile.write(data)
-
-    def do_GET(self):
-        if self.path == "/ping":
-            self._send_ok("OK")
-        elif self.path == "/show":
-            g_bridge.show_signal.emit({})
-            self._send_ok("OK")
-        elif self.path == "/move":
-            g_bridge.move_signal.emit({})
-            self._send_ok("OK")
-        elif self.path == "/hide":
-            g_bridge.hide_signal.emit()
-            self._send_ok("OK")
-        elif self.path == "/setting":
-            g_bridge.toggle_setting_signal.emit()
-            self._send_ok("OK")
-        else:
-            self._send_ok("READY")
-
-    def do_POST(self):
-        content_len = int(self.headers.get("Content-Length", 0))
-        raw = self.rfile.read(content_len).decode("utf-8", errors="ignore") if content_len > 0 else "{}"
-        try:
-            payload = json.loads(raw)
-            if not isinstance(payload, dict):
-                payload = {}
-        except Exception:
-            payload = {}
-
-        if self.path == "/show":
-            g_bridge.show_signal.emit(payload)
-            self._send_ok("OK")
-        elif self.path == "/move":
-            g_bridge.move_signal.emit(payload)
-            self._send_ok("OK")
-        elif self.path == "/hide":
-            g_bridge.hide_signal.emit()
-            self._send_ok("OK")
-        elif self.path == "/setting":
-            g_bridge.toggle_setting_signal.emit()
-            self._send_ok("OK")
-        else:
-            self._send_ok("OK")
-
-
-def run_http_server():
-    server = HTTPServer(("127.0.0.1", PORT), RequestHandler)
-    server.serve_forever()
-
-
-def main():
-    app = QApplication(sys.argv)
-    app.setQuitOnLastWindowClosed(False)
-    app.setWindowIcon(resolve_tray_icon())
-
-    win = PinnedClusterWindow()
-    g_bridge.show_signal.connect(win.show_cluster)
-    g_bridge.move_signal.connect(win.move_near_mouse)
-    g_bridge.hide_signal.connect(win.hide_cluster)
-    g_bridge.toggle_setting_signal.connect(win.toggle_setting_panel)
-
-    tray_ctrl = PinnedClusterTrayController(app, win)
-
-    t = threading.Thread(target=run_http_server, daemon=True)
-    t.start()
-
-    sys.exit(app.exec())
-
-
-if __name__ == "__main__":
-    main()
-````
-
----
-
-### 35. `Z-Modules\window_list_config.json`
+### 36. `Z-Modules\window_list_config.json`
 
 * **文件名**：`window_list_config.json`
 * **相对路径**：`Z-Modules\window_list_config.json`
@@ -1305,7 +72,7 @@ if __name__ == "__main__":
 
 ---
 
-### 36. `Z-Modules\window_list_server.py`
+### 37. `Z-Modules\window_list_server.py`
 
 * **文件名**：`window_list_server.py`
 * **相对路径**：`Z-Modules\window_list_server.py`
@@ -3716,13 +2483,13 @@ if __name__ == "__main__":
 
 ---
 
-### 37. `Z-Modules\Hotkeys\HkAutoReload.ahk`
+### 38. `Z-Modules\Hotkeys\HkAutoReload.ahk`
 
 * **文件名**：`HkAutoReload.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkAutoReload.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys\HkAutoReload.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：272 行
+* **代码行数**：284 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -3845,6 +2612,9 @@ AutoReloadPythonScript(activeTitle) {
         } else if InStr(activeTitle, "prompt_server") {
             targetPyPath := APP_PromptServerPy
             targetPyName := "prompt_server.py"
+        } else if InStr(activeTitle, "news_manager") {
+            targetPyPath := APP_NewsManagerPy
+            targetPyName := "news_manager.py"
         } else if InStr(activeTitle, "bat_launcher_builder") {
             targetPyPath := APP_BatLauncherBuilderPy
             targetPyName := "bat_launcher_builder.py"
@@ -3893,6 +2663,10 @@ AutoReloadPythonScript(activeTitle) {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
             Sleep(250)
             SysUtils.ShowTip("📝 " . pyFileName . " 语法检测通过！`n提示词管理服务已自动热重载完成。", -2200)
+        } else if (pyFileName = "news_manager.py") {
+            RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir, true, "--background")
+            Sleep(250)
+            SysUtils.ShowTip("📰 " . pyFileName . " 语法检测通过！`n新闻网站管理服务已自动热重载完成。", -2200)
         } else if (pyFileName = "lens_server.py") {
             RestartLensServerProcess()
             SysUtils.ShowTip("🐍 " . pyFileName . " 语法检测通过！`nGoogle Lens 后台服务已自动热重载完成。", -2500)
@@ -3930,7 +2704,7 @@ ResolvePythonScriptPath(pyName, fullTitle) {
     if (pyName == "")
         return ""
 
-    global APP_GoogleLensServerPy, APP_NotificationServerPy, APP_WindowListServerPy, APP_PinnedClusterServerPy, APP_PromptServerPy, APP_PWAManagerPy, APP_LauncherManagerPy, APP_BatLauncherBuilderPy, APP_VbsLauncherBuilderPy
+    global APP_GoogleLensServerPy, APP_NotificationServerPy, APP_WindowListServerPy, APP_PinnedClusterServerPy, APP_PromptServerPy, APP_NewsManagerPy, APP_PWAManagerPy, APP_LauncherManagerPy, APP_BatLauncherBuilderPy, APP_VbsLauncherBuilderPy
     global APP_TranslatorEnPy, APP_TranslatorCnPy, APP_TranslateReplacePy, APP_CodePacker, APP_CodePackGeneratorPy, APP_CreateBlank, APP_CreateShortcut, APP_CopyTemplate, APP_AssetsGalleryMd, APP_SymbolInputPy
 
     knownPaths := [
@@ -3942,6 +2716,8 @@ ResolvePythonScriptPath(pyName, fullTitle) {
         A_ScriptDir "\Z-Modules\pinned_cluster_server.py",
         IsSet(APP_PromptServerPy) ? APP_PromptServerPy : "",
         A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py",
+        IsSet(APP_NewsManagerPy) ? APP_NewsManagerPy : "",
+        A_ScriptDir "\Z-Modules\news\news_manager.py",
         IsSet(APP_BatLauncherBuilderPy) ? APP_BatLauncherBuilderPy : "",
         A_ScriptDir "\Z-Python\launcher\bat_launcher_builder\bat_launcher_builder.py",
         IsSet(APP_VbsLauncherBuilderPy) ? APP_VbsLauncherBuilderPy : "",
@@ -3985,24 +2761,26 @@ ResolvePythonInterpreter(workDir := "") {
     return SysUtils.ResolveValidPython(workDir)
 }
 
-RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound := true) {
+RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound := true, extraArgs := "") {
     psKill := "Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like '*" . scriptName . "*' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"
     try RunWait('powershell.exe -NoProfile -WindowStyle Hidden -Command "' . psKill . '"', , "Hide")
     Sleep(120)
 
     if (restartIfNotFound) {
         pywExe := SysUtils.ResolveValidPythonw(workDir)
-        try Run('"' pywExe '" "' scriptPath '"', workDir, "Hide")
+        cmd := '"' pywExe '" "' scriptPath '"'
+        if (extraArgs != "")
+            cmd .= ' ' extraArgs
+        try Run(cmd, workDir, "Hide")
         return true
     }
     return false
 }
-
 ````
 
 ---
 
-### 38. `Z-Modules\Hotkeys\HkFunctionKeys.ahk`
+### 39. `Z-Modules\Hotkeys\HkFunctionKeys.ahk`
 
 * **文件名**：`HkFunctionKeys.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkFunctionKeys.ahk`
@@ -4447,7 +3225,7 @@ $!Left::NavigateBackUnderMouse(false)
 
 ---
 
-### 39. `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
+### 40. `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
 
 * **文件名**：`HkMouseAndSideButtons.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
@@ -5114,7 +3892,7 @@ TriggerCopyQByHotkey() {
 
 ---
 
-### 40. `Z-Modules\Hotkeys\HkMultiTap.ahk`
+### 41. `Z-Modules\Hotkeys\HkMultiTap.ahk`
 
 * **文件名**：`HkMultiTap.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkMultiTap.ahk`
@@ -5184,7 +3962,7 @@ TripleRButtonAction() {
 
 ---
 
-### 41. `Z-Modules\Hotkeys\HkPrefixLayers.ahk`
+### 42. `Z-Modules\Hotkeys\HkPrefixLayers.ahk`
 
 * **文件名**：`HkPrefixLayers.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkPrefixLayers.ahk`
@@ -5383,7 +4161,7 @@ ResetBackslashTapCount() {
 
 ---
 
-### 42. `Z-Modules\Hotkeys\HkState.ahk`
+### 43. `Z-Modules\Hotkeys\HkState.ahk`
 
 * **文件名**：`HkState.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkState.ahk`
@@ -5680,7 +4458,7 @@ NavigateBackUnderMouse(fromSideButton := false) {
 
 ---
 
-### 43. `Z-Modules\Hotkeys\HkWindowAndTile.ahk`
+### 44. `Z-Modules\Hotkeys\HkWindowAndTile.ahk`
 
 * **文件名**：`HkWindowAndTile.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkWindowAndTile.ahk`
@@ -6275,7 +5053,7 @@ OnArrowKeyDown(dir) {
 
 ---
 
-### 44. `Z-Modules\WindowTileManager\WtmAutoTile.ahk`
+### 45. `Z-Modules\WindowTileManager\WtmAutoTile.ahk`
 
 * **文件名**：`WtmAutoTile.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmAutoTile.ahk`
@@ -7031,7 +5809,7 @@ class WtmAutoTile {
 
 ---
 
-### 45. `Z-Modules\WindowTileManager\WtmGeometry.ahk`
+### 46. `Z-Modules\WindowTileManager\WtmGeometry.ahk`
 
 * **文件名**：`WtmGeometry.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmGeometry.ahk`
@@ -7554,7 +6332,7 @@ class WtmGeometry {
 
 ---
 
-### 46. `Z-Modules\WindowTileManager\WtmPinManager.ahk`
+### 47. `Z-Modules\WindowTileManager\WtmPinManager.ahk`
 
 * **文件名**：`WtmPinManager.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmPinManager.ahk`
@@ -8000,7 +6778,7 @@ class WtmPinManager {
 
 ---
 
-### 47. `Z-Modules\WindowTileManager\WtmState.ahk`
+### 48. `Z-Modules\WindowTileManager\WtmState.ahk`
 
 * **文件名**：`WtmState.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmState.ahk`
@@ -8209,7 +6987,7 @@ class WtmState {
 
 ---
 
-### 48. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
+### 49. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
 
 * **文件名**：`WtmTileActions.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmTileActions.ahk`
@@ -9266,7 +8044,7 @@ class WtmTileActions {
 
 ---
 
-### 49. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
+### 50. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
 
 * **文件名**：`WtmWinUtil.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmWinUtil.ahk`
@@ -9833,7 +8611,7 @@ class WtmWinUtil {
 
 ---
 
-### 50. `Z-Modules\browser\AzSearch.ahk`
+### 51. `Z-Modules\browser\AzSearch.ahk`
 
 * **文件名**：`AzSearch.ahk`
 * **相对路径**：`Z-Modules\browser\AzSearch.ahk`
@@ -9987,6 +8765,2884 @@ class AzSearch {
 ; ==============================================================================
 TriggerAzSearch(*) => AzSearch.Execute()
 TriggerAzHome(*)   => AzSearch.OpenHome()
+````
+
+---
+
+### 52. `Z-Modules\browser\CalcPlot3DSearch.ahk`
+
+* **文件名**：`CalcPlot3DSearch.ahk`
+* **相对路径**：`Z-Modules\browser\CalcPlot3DSearch.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\browser\CalcPlot3DSearch.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：263 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\browser\CalcPlot3DSearch.ahk
+; 说明: CalcPlot3D 3D 数学绘图独立普通窗口调度模块
+;       始终新建独立普通 Chrome 窗口 -> 句柄差集锁定新窗口 -> gi 聚焦输入框 -> 全选 -> 粘贴 -> Enter 回车
+; ==============================================================================
+
+class CalcPlot3DSearch {
+    static isBusy := false
+
+    ; --- 提取剪贴板数学表达式文本 (兼容多行表达式收敛与图像拦截) ---
+    static ExtractMathExpression(&isImageOnly := false) {
+        global g_LastCopiedText
+        isImageOnly := false
+
+        rawClip := SysUtils.SafeGetClipboard()
+        trimmed := Trim(rawClip, " `t`r`n")
+
+        if (trimmed == "") {
+            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+                isImageOnly := true
+                return ""
+            }
+            trimmed := Trim(g_LastCopiedText, " `t`r`n")
+        }
+
+        if (trimmed == "")
+            return ""
+
+        ; 将多行表达式收敛为单行（CalcPlot3D 函数输入框为单行 <input>）
+        expr := RegExReplace(trimmed, "[\r\n\t]+", " ")
+        expr := RegExReplace(expr, "\s{2,}", " ")
+        return Trim(expr, " ")
+    }
+
+    ; --- 解析 Chrome 可执行文件路径 ---
+    static ResolveChromeExe() {
+        global PATH_Chrome
+        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+            return PATH_Chrome
+
+        candidates := [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ]
+        for p in candidates {
+            if (p != "" && FileExist(p))
+                return p
+        }
+        return "chrome.exe"
+    }
+
+    ; --- 采集当前所有 Chrome 顶层窗口句柄集合 (用于启动后差集捕获新窗口) ---
+    static GetAllChromeTopWindows() {
+        winMap := Map()
+        for hwnd in WinGetList("ahk_exe chrome.exe") {
+            if !WinExist("ahk_id " . hwnd)
+                continue
+            cls := ""
+            try cls := WinGetClass("ahk_id " . hwnd)
+            if (cls == "Chrome_WidgetWin_1") {
+                winMap[hwnd] := true
+            }
+        }
+        return winMap
+    }
+
+    ; --- 校验是否为合法的新建独立普通浏览器窗口 (排除子弹窗/工具浮窗/已存在PWA) ---
+    static IsValidNewBrowserWindow(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+
+        proc := ""
+        cls  := ""
+        try {
+            proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+            cls  := WinGetClass("ahk_id " . hwnd)
+        } catch {
+            return false
+        }
+
+        if (proc != "chrome.exe" || cls != "Chrome_WidgetWin_1")
+            return false
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            return false
+
+        ; 排除附属子弹窗/扩展浮窗
+        owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+        if (owner != 0)
+            return false
+
+        exStyle := 0
+        try exStyle := WinGetExStyle("ahk_id " . hwnd)
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            return false
+
+        ww := 0, wh := 0
+        try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+        if (ww < 200 || wh < 150)
+            return false
+
+        return true
+    }
+
+    ; --- 轮询等待并返回刚创建的全新 Chrome 窗口句柄 ---
+    static WaitForNewChromeWindow(existingHwnds, timeoutMs := 8000) {
+        startTick := A_TickCount
+        while (A_TickCount - startTick < timeoutMs) {
+            for hwnd in WinGetList("ahk_exe chrome.exe") {
+                if existingHwnds.Has(hwnd)
+                    continue
+                if this.IsValidNewBrowserWindow(hwnd) {
+                    return hwnd
+                }
+            }
+            Sleep(50)
+        }
+        return 0
+    }
+
+    ; --- 等待新窗口完成目标网页导航与标题提交 ---
+    static WaitForPageLoaded(hwnd, timeoutMs := 8000) {
+        startTick := A_TickCount
+        while (A_TickCount - startTick < timeoutMs) {
+            if !WinExist("ahk_id " . hwnd)
+                return false
+
+            title := ""
+            try title := Trim(WinGetTitle("ahk_id " . hwnd))
+
+            ; 排除空白新标签页过渡状态，确认已开始/完成加载目标网页
+            if (title != ""
+             && !RegExMatch(title, "i)^(New Tab|新标签页|Untitled|无标题|about:blank)(\s*-\s*Google Chrome)?$")) {
+                if (InStr(title, "CalcPlot3D") || InStr(title, "LibreTexts") || InStr(title, "c3d.libretexts.org")) {
+                    return true
+                }
+                ; 若标题已更新为具体网页标题且已过 600ms，亦视为页面已提交
+                if (A_TickCount - startTick >= 600) {
+                    return true
+                }
+            }
+            Sleep(80)
+        }
+        return WinExist("ahk_id " . hwnd) ? true : false
+    }
+
+    ; --- 在确认激活的目标新窗口中执行 gi -> Ctrl+A -> Ctrl+V -> Enter ---
+    static FocusInputAndPaste(targetHwnd, exprText) {
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        SysUtils.BringToTop(targetHwnd)
+        WinWaitActive("ahk_id " . targetHwnd, , 2.0)
+
+        ; 严格门控：确保当前前台焦点窗口就是刚打开的新普通网页窗口，绝不误传给其它窗口
+        if (WinActive("A") != targetHwnd) {
+            SysUtils.ShowTip("⚠️ 未能聚焦到新建的 CalcPlot3D 窗口，已取消输入", 1800)
+            return
+        }
+
+        rawClip := SysUtils.SafeGetClipboard()
+        needRestoreClip := false
+        oldClip := ""
+
+        if (rawClip !== exprText) {
+            oldClip := SysUtils.SafeGetClipboardAll()
+            ClipboardWatcher.SuppressAutoImage(1500)
+            if SysUtils.SafeSetClipboard(exprText) {
+                needRestoreClip := true
+            }
+        }
+
+        try {
+            ; 1. 彻底释放粘滞修饰键，防止 g / i 变成组合快捷键
+            SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+            Sleep(35)
+
+            ; 2. 触发 Vimium 快捷键 gi 聚焦页面首个输入框
+            SendEvent("g")
+            Sleep(65)
+            SendEvent("i")
+            Sleep(130)
+
+            ; 3. 全选输入框已有内容 (Ctrl+A) -> 粘贴剪贴板文本 (Ctrl+V) -> 回车确认 ({Enter})
+            SendEvent("^a")
+            Sleep(50)
+            SendEvent("^v")
+            Sleep(70)
+            SendEvent("{Enter}")
+            Sleep(50)
+
+            preview := (StrLen(exprText) > 28) ? (SubStr(exprText, 1, 28) . "…") : exprText
+            SysUtils.ShowTip("📐 已填入并绘制：" . preview, 1500)
+        } finally {
+            if (needRestoreClip && IsObject(oldClip)) {
+                ClipboardWatcher.SuppressAutoImage(1500)
+                SysUtils.SafeSetClipboard(oldClip)
+            }
+        }
+    }
+
+    ; --- 主调度入口：始终使用新的独立普通网页窗口打开并自动填入剪贴板文本 ---
+    static Execute(*) {
+        global URL_CalcPlot3D
+        RadialCluster.HideAll()
+
+        if (this.isBusy)
+            return
+
+        isImageOnly := false
+        exprText := this.ExtractMathExpression(&isImageOnly)
+        if (exprText == "") {
+            SysUtils.ShowTip(isImageOnly ? "⚠️ 当前剪贴板为图片，无可用数学表达式文本" : "⚠️ 剪贴板中无有效文本", 1500)
+            return
+        }
+
+        this.isBusy := true
+        try {
+            targetUrl := (IsSet(URL_CalcPlot3D) && URL_CalcPlot3D != "")
+                ? URL_CalcPlot3D
+                : "https://c3d.libretexts.org/CalcPlot3D/index.html"
+
+            chromeExe := this.ResolveChromeExe()
+
+            ; 1. 启动前记录现有全部 Chrome 顶层句柄，杜绝与 Gemini PWA 等已有窗口混淆
+            existingHwnds := this.GetAllChromeTopWindows()
+
+            ; 2. 强制以新的独立普通浏览器窗口打开目标网址 (--new-window，不加 --app)
+            try {
+                Run('"' . chromeExe . '" --new-window "' . targetUrl . '"')
+            } catch as err {
+                SysUtils.ShowTip("❌ 启动 Chrome 打开 CalcPlot3D 失败：" . err.Message, 2200)
+                return
+            }
+
+            ; 3. 捕获新增的独立普通浏览器窗口句柄
+            newHwnd := this.WaitForNewChromeWindow(existingHwnds, 8000)
+            if (!newHwnd) {
+                SysUtils.ShowTip("⚠️ 等待新建 CalcPlot3D 窗口超时", 1800)
+                return
+            }
+
+            ; 4. 等待网页加载提交并留出前端渲染与 Vimium 注入时间
+            this.WaitForPageLoaded(newHwnd, 8000)
+            Sleep(1200)
+
+            ; 5. 聚焦新窗口并执行 gi + 全选 + 粘贴 + Enter
+            this.FocusInputAndPaste(newHwnd, exprText)
+        } finally {
+            this.isBusy := false
+        }
+    }
+}
+
+; ==============================================================================
+;           【全局悬浮图标回调入口】
+; ==============================================================================
+TriggerCalcPlot3DSearch(*)    => CalcPlot3DSearch.Execute()
+TriggerCalcPlot3DNewWindow(*) => CalcPlot3DSearch.Execute()
+````
+
+---
+
+### 53. `Z-Modules\browser\KuboSearch.ahk`
+
+* **文件名**：`KuboSearch.ahk`
+* **相对路径**：`Z-Modules\browser\KuboSearch.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\browser\KuboSearch.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：177 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\browser\KuboSearch.ahk
+; 说明: 影视多站点聚合搜索 (kubo.png) 独立普通浏览器窗口调度模块
+;       同一个普通浏览器新窗口 (--new-window) 同时打开酷播 + Vidhub：
+;       - 左键：搜索剪贴板/最近划词影视名称，为空时打开两个站点首页
+;       - 右键：直接打开两个站点首页
+; ==============================================================================
+
+class KuboSearch {
+    static isBusy := false
+
+    ; --- 返回需要在同一个普通浏览器窗口中同时打开的影视站点列表 ---
+    ; {q} 会被替换为 UTF-8 URL 编码后的关键词；为空时打开 homeUrl
+    static GetSites() {
+        global URL_Kubo, URL_KuboSearch, URL_Vidhub, URL_VidhubSearch
+
+        kuboHome := (IsSet(URL_Kubo) && URL_Kubo != "") ? URL_Kubo : "https://kubb.tv/"
+        kuboSearch := (IsSet(URL_KuboSearch) && URL_KuboSearch != "")
+            ? URL_KuboSearch
+            : (RTrim(kuboHome, "/") . "/search/{q}")
+
+        vidhubHome := (IsSet(URL_Vidhub) && URL_Vidhub != "") ? URL_Vidhub : "https://vidhub.cc/"
+        vidhubSearch := (IsSet(URL_VidhubSearch) && URL_VidhubSearch != "")
+            ? URL_VidhubSearch
+            : (RTrim(vidhubHome, "/") . "/vodsearch/-------------.html?wd={q}")
+
+        return [
+            {
+                name: "酷播",
+                searchUrl: kuboSearch,
+                homeUrl: kuboHome
+            },
+            {
+                name: "Vidhub",
+                searchUrl: vidhubSearch,
+                homeUrl: vidhubHome
+            }
+        ]
+    }
+
+    ; --- 提取剪贴板 / 最近划词文本 (兼容多行收敛与图片剪贴板拦截) ---
+    static ExtractSearchKeyword(&isImageOnly := false) {
+        global g_LastCopiedText
+        isImageOnly := false
+
+        rawClip := SysUtils.SafeGetClipboard()
+        trimmed := Trim(rawClip, " `t`r`n")
+
+        if (trimmed == "") {
+            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+                isImageOnly := true
+                return ""
+            }
+            trimmed := Trim(g_LastCopiedText, " `t`r`n")
+        }
+
+        if (trimmed == "")
+            return ""
+
+        keyword := RegExReplace(trimmed, "[\r\n\t]+", " ")
+        keyword := RegExReplace(keyword, "\s{2,}", " ")
+        keyword := Trim(keyword, " ")
+
+        if (StrLen(keyword) > 200)
+            keyword := SubStr(keyword, 1, 200)
+
+        return keyword
+    }
+
+    ; --- 解析用于普通网页窗口打开的浏览器可执行路径 (Chrome 优先，Edge 兜底) ---
+    static ResolveBrowserExe() {
+        global PATH_Chrome, PATH_Edge
+        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+            return PATH_Chrome
+
+        chromeCandidates := [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ]
+        for p in chromeCandidates {
+            if (p != "" && FileExist(p))
+                return p
+        }
+
+        if (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge))
+            return PATH_Edge
+
+        return "chrome.exe"
+    }
+
+    ; --- 拼接多站点命令行 URL 参数 (同一个窗口多标签打开) ---
+    static BuildUrlArgs(encodedQuery := "") {
+        urlArgs := ""
+        for site in this.GetSites() {
+            targetUrl := (encodedQuery != "")
+                ? StrReplace(site.searchUrl, "{q}", encodedQuery)
+                : site.homeUrl
+            urlArgs .= ' "' . targetUrl . '"'
+        }
+        return urlArgs
+    }
+
+    ; --- 内部方法：使用普通浏览器新窗口 (--new-window，不加 --app) 同时打开全部站点 ---
+    static OpenSitesWindow(encodedQuery := "", keyword := "", fromEmptyClip := false) {
+        browserExe := this.ResolveBrowserExe()
+        urlArgs := this.BuildUrlArgs(encodedQuery)
+        newWinFlag := InStr(browserExe, "firefox.exe") ? "-new-window" : "--new-window"
+
+        try {
+            Run('"' . browserExe . '" ' . newWinFlag . urlArgs)
+            if (encodedQuery != "") {
+                preview := (StrLen(keyword) > 28) ? (SubStr(keyword, 1, 28) . "…") : keyword
+                SysUtils.ShowTip("🎬 影视搜索（酷播 + Vidhub）：" . preview, 1600)
+            } else {
+                tipMsg := fromEmptyClip
+                    ? "🎬 剪贴板为空，已打开酷播 & Vidhub 首页"
+                    : "🎬 已打开酷播 & Vidhub 首页"
+                SysUtils.ShowTip(tipMsg, 1600)
+            }
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动浏览器打开影视站点失败：" . err.Message, 2200)
+        }
+    }
+
+    ; --- 右键入口：直接打开酷播 & Vidhub 首页 ---
+    static OpenHome(*) {
+        RadialCluster.HideAll()
+
+        if (this.isBusy)
+            return
+
+        this.isBusy := true
+        try {
+            this.OpenSitesWindow("", "", false)
+        } finally {
+            this.isBusy := false
+        }
+    }
+
+    ; --- 左键主调度入口：在同一个普通浏览器新窗口同时搜索酷播 + Vidhub ---
+    static Execute(*) {
+        RadialCluster.HideAll()
+
+        if (this.isBusy)
+            return
+
+        isImageOnly := false
+        keyword := this.ExtractSearchKeyword(&isImageOnly)
+        if (keyword == "" && isImageOnly) {
+            SysUtils.ShowTip("⚠️ 当前剪贴板为图片，无可用搜索文本", 1500)
+            return
+        }
+
+        this.isBusy := true
+        try {
+            if (keyword == "") {
+                this.OpenSitesWindow("", "", true)
+                return
+            }
+
+            encoded := SysUtils.UriEncode(keyword)
+            this.OpenSitesWindow(encoded, keyword, false)
+        } finally {
+            this.isBusy := false
+        }
+    }
+}
+
+; ==============================================================================
+;           【全局悬浮图标回调入口】
+; ==============================================================================
+TriggerKuboSearch(*) => KuboSearch.Execute()
+TriggerKuboHome(*)   => KuboSearch.OpenHome()
+````
+
+---
+
+### 54. `Z-Modules\browser\PcbSearch.ahk`
+
+* **文件名**：`PcbSearch.ahk`
+* **相对路径**：`Z-Modules\browser\PcbSearch.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\browser\PcbSearch.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：114 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\browser\PcbSearch.ahk
+; 说明: TI 参考设计库 (pcb.png) 独立普通浏览器窗口搜索模块
+;       统一使用无 famid 过滤的全品类搜索：#search?keyword={q}
+; ==============================================================================
+
+class PcbSearch {
+    static isBusy := false
+
+    ; --- 提取剪贴板 / 最近划词文本 (兼容多行收敛与图片剪贴板拦截) ---
+    static ExtractSearchKeyword(&isImageOnly := false) {
+        global g_LastCopiedText
+        isImageOnly := false
+
+        rawClip := SysUtils.SafeGetClipboard()
+        trimmed := Trim(rawClip, " `t`r`n")
+
+        if (trimmed == "") {
+            if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+             || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+                isImageOnly := true
+                return ""
+            }
+            trimmed := Trim(g_LastCopiedText, " `t`r`n")
+        }
+
+        if (trimmed == "")
+            return ""
+
+        keyword := RegExReplace(trimmed, "[\r\n\t]+", " ")
+        keyword := RegExReplace(keyword, "\s{2,}", " ")
+        keyword := Trim(keyword, " ")
+
+        if (StrLen(keyword) > 200)
+            keyword := SubStr(keyword, 1, 200)
+
+        return keyword
+    }
+
+    ; --- 解析用于普通网页窗口打开的浏览器可执行路径 (Chrome 优先，Edge 兜底) ---
+    static ResolveBrowserExe() {
+        global PATH_Chrome, PATH_Edge
+        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+            return PATH_Chrome
+
+        chromeCandidates := [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ]
+        for p in chromeCandidates {
+            if (p != "" && FileExist(p))
+                return p
+        }
+
+        if (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge))
+            return PATH_Edge
+
+        return "chrome.exe"
+    }
+
+    ; --- 构建 TI 参考设计搜索 URL (UTF-8 URL 编码，无 famid 过滤) ---
+    static BuildSearchUrl(keyword) {
+        global URL_TiRefDesign, URL_TiRefDesignSearch
+        encoded := SysUtils.UriEncode(keyword)
+
+        if (IsSet(URL_TiRefDesignSearch) && URL_TiRefDesignSearch != "")
+            return StrReplace(URL_TiRefDesignSearch, "{q}", encoded)
+
+        baseUrl := (IsSet(URL_TiRefDesign) && URL_TiRefDesign != "")
+            ? URL_TiRefDesign
+            : "https://www.ti.com.cn/cn/reference-designs/index.html"
+        return baseUrl . "#search?keyword=" . encoded
+    }
+
+    ; --- 主调度入口：始终使用普通浏览器新窗口 (--new-window，不加 --app) 打开 ---
+    static Execute(*) {
+        RadialCluster.HideAll()
+
+        if (this.isBusy)
+            return
+
+        isImageOnly := false
+        keyword := this.ExtractSearchKeyword(&isImageOnly)
+        if (keyword == "") {
+            SysUtils.ShowTip(isImageOnly ? "⚠️ 当前剪贴板为图片，无可用搜索文本" : "⚠️ 剪贴板中无有效搜索文本", 1500)
+            return
+        }
+
+        this.isBusy := true
+        try {
+            targetUrl := this.BuildSearchUrl(keyword)
+            browserExe := this.ResolveBrowserExe()
+
+            try {
+                Run('"' . browserExe . '" --new-window "' . targetUrl . '"')
+                preview := (StrLen(keyword) > 28) ? (SubStr(keyword, 1, 28) . "…") : keyword
+                SysUtils.ShowTip("🔧 TI 参考设计：" . preview, 1500)
+            } catch as err {
+                SysUtils.ShowTip("❌ 启动浏览器打开 TI 参考设计失败：" . err.Message, 2200)
+            }
+        } finally {
+            this.isBusy := false
+        }
+    }
+}
+
+; ==============================================================================
+;           【全局悬浮图标回调入口】
+; ==============================================================================
+TriggerPcbSearch(*)    => PcbSearch.Execute()
+TriggerPcbSearchAll(*) => PcbSearch.Execute()  ; 兼容 RadialCluster.ahk 旧右键绑定，避免未改该文件时报错
+````
+
+---
+
+### 55. `Z-Modules\browser\SemiconductorSearch.ahk`
+
+* **文件名**：`SemiconductorSearch.ahk`
+* **相对路径**：`Z-Modules\browser\SemiconductorSearch.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\browser\SemiconductorSearch.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：355 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\browser\SemiconductorSearch.ahk
+; 说明: 硬件工程师专属元器件与芯片资料多站点普通窗口聚合搜索
+;       顺序: 立创商城 (第 1 优先展示) -> 半导小芯 (第 2) -> 金山文档 (第 3 固定页面)
+; ==============================================================================
+
+class SemiconductorSearch {
+    static focusTimerFn       := ""
+    static focusDeadline      := 0
+    static focusExeName       := ""
+    static focusExisting      := Map()
+    static focusTargetHwnd    := 0
+    static focusVerifyCount   := 0
+    static focusNextCheck     := 0
+    static focusExpectedTabs  := 3
+
+    ; --- 返回需要在一个普通浏览器窗口中同时打开的硬件资料站点列表 ---
+    ; {q} 会被替换为 URL 编码后的剪贴板关键词；不含 {q} 的网址 (如金山文档) 直接打开固定页面
+    static GetSites() {
+        global URL_Semiee, URL_Szlcsc, URL_SemiconductorKdocs
+        szlcscHome := (IsSet(URL_Szlcsc) && URL_Szlcsc != "") ? URL_Szlcsc : "https://www.szlcsc.com/"
+        semieeHome := (IsSet(URL_Semiee) && URL_Semiee != "") ? URL_Semiee : "https://www.semiee.com/"
+        kdocsUrl   := (IsSet(URL_SemiconductorKdocs) && URL_SemiconductorKdocs != "")
+            ? URL_SemiconductorKdocs
+            : "https://www.kdocs.cn/l/chiA9neXsr1C"
+
+        return [
+            {
+                name: "立创商城",
+                searchUrl: "https://so.szlcsc.com/global.html?k={q}",
+                homeUrl: szlcscHome
+            },
+            {
+                name: "半导小芯",
+                searchUrl: "https://www.semiee.com/search?searchModel={q}",
+                homeUrl: semieeHome
+            },
+            {
+                name: "金山文档",
+                searchUrl: kdocsUrl,
+                homeUrl: kdocsUrl
+            }
+        ]
+    }
+
+    ; --- 获取并清洗剪贴板搜索关键词 ---
+    static GetSearchQuery() {
+        global g_LastCopiedText
+        rawText := Trim(SysUtils.SafeGetClipboard(), " `t`r`n")
+        if (rawText == "" && IsSet(g_LastCopiedText) && g_LastCopiedText != "") {
+            rawText := Trim(g_LastCopiedText, " `t`r`n")
+        }
+        ; 将多行换行与连续空白归一化为单个空格，避免型号换行导致 URL 异常
+        cleanText := RegExReplace(rawText, "\s+", " ")
+        return Trim(cleanText)
+    }
+
+    ; --- 解析普通桌面浏览器可执行文件路径 ---
+    static ResolveBrowserExe() {
+        global PATH_Chrome, PATH_Edge
+        if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+            return PATH_Chrome
+
+        candidates := [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles") "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe",
+            (IsSet(PATH_Edge) ? PATH_Edge : ""),
+            EnvGet("ProgramFiles(x86)") "\Microsoft\Edge\Application\msedge.exe",
+            EnvGet("ProgramFiles") "\Microsoft\Edge\Application\msedge.exe"
+        ]
+        for p in candidates {
+            if (p != "" && FileExist(p))
+                return p
+        }
+        return ""
+    }
+
+    ; --- 采集目标浏览器的顶层窗口句柄集合 (用于差集锁定新窗口) ---
+    static GetBrowserTopWindows(exeName, isBaseline := false) {
+        winMap := Map()
+        if (exeName == "")
+            return winMap
+
+        targetCls := InStr(StrLower(exeName), "firefox") ? "MozillaWindowClass" : "Chrome_WidgetWin_1"
+        try {
+            for hwnd in WinGetList("ahk_exe " . exeName) {
+                if !WinExist("ahk_id " . hwnd)
+                    continue
+                cls := ""
+                try cls := WinGetClass("ahk_id " . hwnd)
+                if (cls != targetCls)
+                    continue
+
+                if (!isBaseline) {
+                    if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+                        continue
+                    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+                    if (owner != 0)
+                        continue
+                    w := 0, h := 0
+                    try WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+                    if (w < 200 || h < 150)
+                        continue
+                }
+                winMap[hwnd] := true
+            }
+        }
+        return winMap
+    }
+
+    ; --- 停止标签页焦点校验定时器并重置状态 ---
+    static StopFocusTimer() {
+        if (this.focusTimerFn != "")
+            try SetTimer(this.focusTimerFn, 0)
+        this.focusDeadline     := 0
+        this.focusExeName      := ""
+        this.focusExisting     := Map()
+        this.focusTargetHwnd   := 0
+        this.focusVerifyCount  := 0
+        this.focusNextCheck    := 0
+        this.focusExpectedTabs := 3
+    }
+
+    ; --- 启动非阻塞轮询，确保新建 Chromium 窗口优先展示第 1 个标签页 (立创商城) ---
+    static StartFocusFirstTab(exeName, existingHwnds, expectedTabCount := 3) {
+        if (exeName == "" || InStr(StrLower(exeName), "firefox"))
+            return
+        this.StopFocusTimer()
+        this.focusExeName      := exeName
+        this.focusExisting     := existingHwnds
+        this.focusDeadline     := A_TickCount + 6000
+        this.focusTargetHwnd   := 0
+        this.focusVerifyCount  := 0
+        this.focusNextCheck    := 0
+        this.focusExpectedTabs := Max(2, expectedTabCount)
+        if (this.focusTimerFn == "")
+            this.focusTimerFn := () => SemiconductorSearch.PollAndFocusFirstTab()
+        SetTimer(this.focusTimerFn, 100)
+    }
+
+    static PollAndFocusFirstTab() {
+        if (this.focusDeadline == 0 || A_TickCount >= this.focusDeadline) {
+            this.StopFocusTimer()
+            return
+        }
+
+        if (!this.focusTargetHwnd) {
+            curWins := this.GetBrowserTopWindows(this.focusExeName, false)
+            for hwnd, _ in curWins {
+                if !this.focusExisting.Has(hwnd) {
+                    this.focusTargetHwnd := hwnd
+                    break
+                }
+            }
+            if (!this.focusTargetHwnd)
+                return
+        }
+
+        if !WinExist("ahk_id " . this.focusTargetHwnd) {
+            this.StopFocusTimer()
+            return
+        }
+
+        if (this.focusNextCheck > 0 && A_TickCount < this.focusNextCheck)
+            return
+
+        tabCount := 0
+        if this.SelectFirstTabViaUia(this.focusTargetHwnd, &tabCount) {
+            if (tabCount >= this.focusExpectedTabs || A_TickCount >= this.focusDeadline - 2000) {
+                this.focusVerifyCount++
+                if (this.focusVerifyCount >= 2) {
+                    this.StopFocusTimer()
+                    return
+                }
+            }
+            ; 约 350ms 后复检一次，防止后续标签页创建完毕时短暂抢占焦点
+            this.focusNextCheck := A_TickCount + 350
+        }
+    }
+
+    ; --- 通过 Windows UIA 静默选中立创商城标签页 (不发送 Ctrl+1，避免触发 PixPin 截图热键) ---
+    static SelectFirstTabViaUia(hwnd, &tabCount) {
+        tabCount := 0
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return false
+        if (!IsSet(PwaUiaHelper))
+            return false
+
+        try {
+            uia := PwaUiaHelper.CreateUia()
+            if (!uia)
+                return false
+
+            pRoot := 0
+            ComCall(6, uia, "Ptr", hwnd, "Ptr*", &pRoot) ; ElementFromHandle
+            if (!pRoot)
+                return false
+
+            try {
+                pTabStrip := PwaUiaHelper.FindUiaElementByClassName(uia, pRoot, "TabStrip")
+                if (!pTabStrip)
+                    return false
+
+                try {
+                    ; UIA_ControlTypePropertyId (30003) == UIA_TabItemControlTypeId (50019)
+                    pCondTab := PwaUiaHelper.CreateIntCondition(uia, 30003, 50019)
+                    if (!pCondTab)
+                        return false
+
+                    try {
+                        pArr := 0
+                        ; TreeScope_Descendants = 4
+                        ComCall(6, pTabStrip, "Int", 4, "Ptr", pCondTab, "Ptr*", &pArr)
+                        if (!pArr)
+                            return false
+
+                        try {
+                            len := 0
+                            ComCall(3, pArr, "Int*", &len)
+                            tabCount := len
+                            if (len < 2)
+                                return false
+
+                            pMatchedTab  := 0
+                            pLeftmostTab := 0
+                            minLeft      := 0x7FFFFFFF
+                            minTop       := 0x7FFFFFFF
+
+                            try {
+                                Loop len {
+                                    pTab := 0
+                                    ComCall(4, pArr, "Int", A_Index - 1, "Ptr*", &pTab)
+                                    if (!pTab)
+                                        continue
+
+                                    keepTab := false
+                                    try {
+                                        tabName := PwaUiaHelper.ReadUiaStringProp(pTab, 30005) ; UIA_NamePropertyId
+                                        if (!pMatchedTab && tabName != "" && RegExMatch(tabName, "i)(立创|szlcsc|lcsc)")) {
+                                            pMatchedTab := pTab
+                                            keepTab := true
+                                        }
+
+                                        rectBuf := Buffer(16, 0)
+                                        if (ComCall(43, pTab, "Ptr", rectBuf) == 0) {
+                                            rL := NumGet(rectBuf, 0, "Int")
+                                            rT := NumGet(rectBuf, 4, "Int")
+                                            rR := NumGet(rectBuf, 8, "Int")
+                                            ; 兼容横排标签栏 (比较 left) 与竖排标签栏 (同 left 时比较 top)
+                                            if (rR > rL && (rL < minLeft || (rL == minLeft && rT < minTop))) {
+                                                minLeft := rL
+                                                minTop  := rT
+                                                if (pLeftmostTab && pLeftmostTab != pMatchedTab)
+                                                    ObjRelease(pLeftmostTab)
+                                                pLeftmostTab := pTab
+                                                keepTab := true
+                                            }
+                                        }
+                                    } finally {
+                                        if (!keepTab)
+                                            ObjRelease(pTab)
+                                    }
+                                }
+
+                                ; 优先选中标题/地址匹配立创商城的标签页，否则兜底选中第 1 个标签页
+                                pTargetTab := pMatchedTab ? pMatchedTab : pLeftmostTab
+                                if (!pTargetTab)
+                                    return false
+
+                                ; UIA_SelectionItemPatternId = 10010
+                                pSelItem := 0
+                                try ComCall(16, pTargetTab, "Int", 10010, "Ptr*", &pSelItem)
+                                if (!pSelItem)
+                                    return false
+
+                                try {
+                                    isSelected := 0
+                                    try ComCall(6, pSelItem, "Int*", &isSelected) ; get_CurrentIsSelected
+                                    if (!isSelected)
+                                        ComCall(3, pSelItem) ; Select()
+                                    return true
+                                } finally {
+                                    ObjRelease(pSelItem)
+                                }
+                            } finally {
+                                if (pMatchedTab && pMatchedTab != pLeftmostTab)
+                                    ObjRelease(pMatchedTab)
+                                if (pLeftmostTab)
+                                    ObjRelease(pLeftmostTab)
+                            }
+                        } finally {
+                            ObjRelease(pArr)
+                        }
+                    } finally {
+                        ObjRelease(pCondTab)
+                    }
+                } finally {
+                    ObjRelease(pTabStrip)
+                }
+            } finally {
+                ObjRelease(pRoot)
+            }
+        } catch {
+            return false
+        }
+    }
+
+    ; --- 在单个普通浏览器窗口中打开全部配置网页并执行搜索 ---
+    static SearchFromClipboard(*) {
+        RadialCluster.HideAll()
+
+        browserExe := this.ResolveBrowserExe()
+        if (browserExe == "") {
+            SysUtils.ShowTip("❌ 未找到可用的 Chrome / Edge 浏览器", -2200)
+            return
+        }
+
+        query := this.GetSearchQuery()
+        encodedQuery := (query != "") ? SysUtils.UriEncode(query) : ""
+
+        sites := this.GetSites()
+        urlArgs := ""
+        for site in sites {
+            targetUrl := (encodedQuery != "")
+                ? StrReplace(site.searchUrl, "{q}", encodedQuery)
+                : site.homeUrl
+            urlArgs .= ' "' . targetUrl . '"'
+        }
+
+        SplitPath(browserExe, &exeName)
+        isFirefox := InStr(StrLower(exeName), "firefox")
+        existingHwnds := isFirefox ? Map() : this.GetBrowserTopWindows(exeName, true)
+        newWinFlag := isFirefox ? "-new-window" : "--new-window"
+
+        try {
+            Run('"' . browserExe . '" ' . newWinFlag . urlArgs)
+            if (!isFirefox)
+                this.StartFocusFirstTab(exeName, existingHwnds, sites.Length)
+            if (query != "") {
+                preview := (StrLen(query) > 28) ? (SubStr(query, 1, 28) . "...") : query
+                SysUtils.ShowTip("🔌 硬件资料检索（立创优先）：" . preview, 1600)
+            } else {
+                SysUtils.ShowTip("🔌 已打开立创商城、半导小芯 & 金山文档", 1600)
+            }
+        } catch as err {
+            this.StopFocusTimer()
+            SysUtils.ShowTip("❌ 打开硬件检索窗口失败：" . err.Message, -2200)
+        }
+    }
+}
+
+; 供 RadialCluster 与 PinnedClusterManager 调用的全局触发入口
+TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
+````
+
+---
+
+### 56. `Z-Modules\externaltools\EtAppLaunchers.ahk`
+
+* **文件名**：`EtAppLaunchers.ahk`
+* **相对路径**：`Z-Modules\externaltools\EtAppLaunchers.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\externaltools\EtAppLaunchers.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：197 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\externaltools\EtAppLaunchers.ahk
+; 说明: 桌面文件夹/指定项目置顶打开、录音机、记事本自动保存、CopyQ、微信输入法与微信快速唤起
+; ==============================================================================
+
+OpenDesktopFolderTop() {
+    OpenFolderWindowTop(A_Desktop)
+}
+
+OpenDesktopItemTop(itemName) {
+    cleanName := Trim(String(itemName), " `t`r`n\/")
+    if (cleanName == "")
+        return
+
+    desktopRoot := RTrim(A_Desktop, "\")
+    targetPath  := desktopRoot "\" cleanName
+
+    ; 1. 优先作为桌面文件夹打开（沿用 #e 的置顶与自动分屏逻辑）
+    if DirExist(targetPath) {
+        OpenFolderWindowTop(targetPath, cleanName)
+        return
+    }
+
+    ; 2. 若桌面上是同名文件（无后缀或已带后缀），直接调起
+    exactAttr := FileExist(targetPath)
+    if (exactAttr != "" && !InStr(exactAttr, "D")) {
+        SysUtils.SmartRun(targetPath)
+        return
+    }
+
+    ; 3. 兜底匹配桌面上的同名快捷方式 (.lnk) 或其它常规文件
+    lnkPath := targetPath ".lnk"
+    if FileExist(lnkPath) {
+        try {
+            Run('"' lnkPath '"')
+        } catch as err {
+            SysUtils.ShowTip("❌ 打开快捷方式失败：" . err.Message, -2200)
+        }
+        return
+    }
+
+    matchedFile := ""
+    Loop Files, targetPath ".*", "F" {
+        if (A_LoopFileAttrib ~= "[HS]")
+            continue
+        matchedFile := A_LoopFileFullPath
+        break
+    }
+    if (matchedFile != "") {
+        SysUtils.SmartRun(matchedFile)
+        return
+    }
+
+    SysUtils.ShowTip("⚠️ 桌面上未找到：" . cleanName . "`n(" . targetPath . ")", -2200)
+}
+
+OpenFolderWindowTop(folderPath, displayName := "") {
+    if !DirExist(folderPath) {
+        label := (displayName != "") ? displayName : folderPath
+        SysUtils.ShowTip("⚠️ 文件夹不存在：" . label . "`n" . folderPath, -2200)
+        return
+    }
+
+    existingWins := Map()
+    try {
+        for hwnd in WinGetList("ahk_class CabinetWClass") {
+            existingWins[hwnd] := true
+        }
+    }
+
+    try {
+        Run('explorer.exe /n, "' . folderPath . '"')
+    } catch as err {
+        SysUtils.ShowTip("❌ 打开文件夹失败：" . err.Message, -2200)
+        return
+    }
+
+    newHwnd := 0
+    startTime := A_TickCount
+    while (A_TickCount - startTime < 3000) {
+        try {
+            for hwnd in WinGetList("ahk_class CabinetWClass") {
+                if !existingWins.Has(hwnd) {
+                    newHwnd := hwnd
+                    break 2
+                }
+            }
+        }
+        Sleep(50)
+    }
+
+    if (newHwnd && WinExist("ahk_id " . newHwnd)) {
+        SysUtils.BringToTop(newHwnd)
+        WindowTileManager.ScheduleAutoTile(newHwnd, 40)
+    } else {
+        if WinExist("ahk_class CabinetWClass") {
+            WinActivate("ahk_class CabinetWClass")
+        }
+    }
+}
+
+OpenVoiceRecorder() {
+    global APP_VoiceRecorder
+    if (APP_VoiceRecorder != "" && FileExist(APP_VoiceRecorder)) {
+        try {
+            Run('"' APP_VoiceRecorder '"')
+            return
+        }
+    }
+    try {
+        Run("explorer.exe shell:AppsFolder\Microsoft.WindowsSoundRecorder_8wekyb3d8bbwe!App")
+    } catch as err {
+        SysUtils.ShowTip("无法启动录音机：" . err.Message)
+    }
+}
+
+AutoSaveNotepad() {
+    if (!WinActive("ahk_exe Notepad.exe") || (A_TimeIdleKeyboard < 2000)) {
+        return
+    }
+    if (GetKeyState("Ctrl") || GetKeyState("Shift") || GetKeyState("Alt")) {
+        return
+    }
+    title := WinGetTitle("A")
+    if (InStr(title, "•") || InStr(title, "*")) {
+        try {
+            PostMessage(0x0111, 3, 0, , "ahk_exe Notepad.exe")
+        } catch {
+            SendKeyDelay := A_KeyDelay
+            SetKeyDelay(10, 10)
+            ControlSend("{Ctrl down}s{Ctrl up}", , "ahk_exe Notepad.exe")
+            SetKeyDelay(SendKeyDelay)
+        }
+        SysUtils.ShowTip("已自动保存")
+    }
+}
+
+; ==============================================================================
+;           【CopyQ 剪贴板历史管理器快速唤起】
+; ==============================================================================
+
+TriggerCopyQ(*) {
+    global APP_CopyQ
+    RadialCluster.HideAll()
+
+    if !FileExist(APP_CopyQ) {
+        SysUtils.ShowTip("❌ 未找到 CopyQ 程序：`n" . APP_CopyQ, -2500)
+        return
+    }
+
+    if hwnd := WinExist("ahk_exe copyq.exe") {
+        SysUtils.BringToTop(hwnd)
+        return
+    }
+
+    SplitPath(APP_CopyQ,, &workDir)
+    try {
+        Run('"' APP_CopyQ '" show', workDir)
+        if WinWait("ahk_exe copyq.exe", , 3) {
+            Sleep(50)
+            SysUtils.BringToTop(WinExist("ahk_exe copyq.exe"))
+        }
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 CopyQ 失败：" . err.Message, -2500)
+    }
+}
+
+; ==============================================================================
+;           【微信输入法快速启动】
+; ==============================================================================
+
+TriggerWeType(*) {
+    global APP_WeType
+    RadialCluster.HideAll()
+
+    if !FileExist(APP_WeType) {
+        SysUtils.ShowTip("❌ 未找到微信输入法快捷方式：`n" . APP_WeType, -2500)
+        return
+    }
+
+    try {
+        Run('"' APP_WeType '"')
+        SysUtils.ShowTip("⌨️ 正在打开微信输入法...", -1500)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动微信输入法失败：" . err.Message, -2500)
+    }
+}
+
+; ==============================================================================
+;           【微信快速打开 (Ctrl+Alt+W)】
+; ==============================================================================
+
+TriggerWeChat(*) {
+    RadialCluster.HideAll()
+    SendEvent("^!w")
+}
+````
+
+---
+
+### 57. `Z-Modules\externaltools\EtBrowserAndPwa.ahk`
+
+* **文件名**：`EtBrowserAndPwa.ahk`
+* **相对路径**：`Z-Modules\externaltools\EtBrowserAndPwa.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\externaltools\EtBrowserAndPwa.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：508 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\externaltools\EtBrowserAndPwa.ahk
+; 说明: 浏览器新窗口唤起、Chrome PWA 强开与管理器调起、
+;       鼠标所在窗口快捷关闭/恢复标签页 (close-session.png)、百度网盘 PWA、WPS 云盘与 WPS 听记普通网页窗口
+; ==============================================================================
+
+OpenChromeNewWindow() {
+    global PATH_Chrome
+    targetExe := (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome)) ? PATH_Chrome : ""
+    if (targetExe == "") {
+        for p in [A_ProgramFiles "\Google\Chrome\Application\chrome.exe", EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe"] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 浏览器")
+        return
+    }
+    try {
+        Run('"' targetExe '" --new-window')
+    } catch as err {
+        SysUtils.ShowTip("启动 Chrome 失败: " . err.Message)
+    }
+}
+
+OpenFirefoxNewWindow() {
+    global PATH_Firefox
+    targetExe := (IsSet(PATH_Firefox) && PATH_Firefox != "" && FileExist(PATH_Firefox)) ? PATH_Firefox : ""
+    if (targetExe == "") {
+        for p in [A_ProgramFiles "\Mozilla Firefox\firefox.exe", EnvGet("ProgramFiles(x86)") "\Mozilla Firefox\firefox.exe"] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Firefox 浏览器")
+        return
+    }
+    try {
+        Run('"' targetExe '" -new-window')
+    } catch as err {
+        SysUtils.ShowTip("启动 Firefox 失败: " . err.Message)
+    }
+}
+
+OpenEdgeNewWindow() {
+    global PATH_Edge
+    targetExe := (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge)) ? PATH_Edge : ""
+    if (targetExe == "") {
+        for p in [EnvGet("ProgramFiles(x86)") "\Microsoft\Edge\Application\msedge.exe", A_ProgramFiles "\Microsoft\Edge\Application\msedge.exe"] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Edge 浏览器")
+        return
+    }
+    try {
+        Run('"' targetExe '" --new-window')
+    } catch as err {
+        SysUtils.ShowTip("启动 Edge 失败: " . err.Message)
+    }
+}
+
+; --- 无论按几次，无脑新开独立 PWA 窗口 (--new-window --app) ---
+RunChromePWA(URL) {
+    global PATH_Chrome
+    if (PATH_Chrome != "" && FileExist(PATH_Chrome)) {
+        try {
+            Run('"' PATH_Chrome '" --new-window --app="' URL '"')
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动 PWA 失败: " . err.Message, -2000)
+        }
+    } else {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 浏览器`n" . PATH_Chrome, -2500)
+    }
+}
+
+; --- 调起 Python PWA 可视化管理器 ---
+LaunchPWAManager() {
+    global PATH_PWAManagerVbs, PATH_PWAManagerPy
+    SplitPath(PATH_PWAManagerPy,, &workDir)
+
+    if FileExist(PATH_PWAManagerVbs) {
+        try {
+            Run('wscript.exe "' PATH_PWAManagerVbs '"', workDir)
+            SysUtils.ShowTip("⚙️ 正在打开 PWA 快捷启动管理器...", -1200)
+            return
+        }
+    }
+
+    if FileExist(PATH_PWAManagerPy) {
+        pywExe := SysUtils.ResolveValidPythonw(workDir)
+        try {
+            Run('"' pywExe '" "' PATH_PWAManagerPy '"', workDir)
+            SysUtils.ShowTip("⚙️ 正在打开 PWA 快捷启动管理器...", -1200)
+            return
+        }
+    }
+
+    SysUtils.ShowTip("❌ 未找到 PWA 管理器脚本：`n" . PATH_PWAManagerPy, -2500)
+}
+
+; ==============================================================================
+;           【鼠标所在窗口标签页快捷关闭 / 恢复 (close-session.png)】
+;   - 支持任意常规应用窗口 (浏览器、PWA、VS Code、资源管理器、记事本、Obsidian、WPS 等)
+;   - 空间位置优先：以唤起悬浮面板时的初始鼠标坐标为参考点精准定位；固定面板触发时穿透至当前鼠标下方窗口
+;   - 左键发送 Ctrl+W，右键发送 Ctrl+Shift+T；静默执行无 Toast 提示，刷新 3s 专属保活延时并恢复面板置顶
+; ==============================================================================
+
+IsValidTabTargetWindow(hwnd, myPID := 0) {
+    if (!hwnd || !WinExist("ahk_id " . hwnd))
+        return false
+
+    if (!myPID)
+        myPID := ProcessExist()
+
+    try {
+        if (WinGetPID("ahk_id " . hwnd) == myPID)
+            return false
+    } catch {
+        return false
+    }
+
+    title := ""
+    try title := Trim(WinGetTitle("ahk_id " . hwnd))
+    catch
+        return false
+    if (title == "" || title == "RaymondPinnedCluster")
+        return false
+
+    if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+        return false
+
+    minMax := 0
+    try minMax := WinGetMinMax("ahk_id " . hwnd)
+    catch
+        return false
+    if (minMax == -1)
+        return false
+
+    cloaked := 0
+    DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+    if (cloaked != 0)
+        return false
+
+    exStyle := 0
+    try exStyle := WinGetExStyle("ahk_id " . hwnd)
+    catch
+        return false
+    if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+        return false
+
+    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+    if (owner != 0 && !(exStyle & 0x00040000))
+        return false
+
+    ww := 0, wh := 0
+    try WinGetPos(,, &ww, &wh, "ahk_id " . hwnd)
+    catch
+        return false
+    if (ww < 150 || wh < 120)
+        return false
+
+    static skipClasses := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "XamlExplorerHostIslandWindow", true,
+        "Shell_InputSwitchTopLevelWindow", true,
+        "NotifyIconOverflowWindow", true,
+        "TopLevelWindowForOverflowXamlIsland", true,
+        "TaskListThumbnailWnd", true,
+        "MultitaskingViewFrame", true,
+        "ForegroundStaging", true
+    )
+
+    cls := ""
+    try cls := WinGetClass("ahk_id " . hwnd)
+    catch
+        return false
+    if (cls == "" || skipClasses.Has(cls) || InStr(cls, "Tray"))
+        return false
+
+    ; 尊重全局关闭黑名单配置 (如拦截 PecoFence 无窗口桌面组件，放行 PecoFence Settings)
+    try {
+        if (IsSet(WindowCycle) && WindowCycle.IsWindowCloseBlacklisted(hwnd))
+            return false
+    }
+
+    proc := ""
+    try proc := StrLower(WinGetProcessName("ahk_id " . hwnd))
+    catch
+        return false
+
+    ; 仅在浏览器进程中排除独立开发者工具 (DevTools) 与画中画 (Picture-in-Picture)，允许普通窗口与 PWA 独立窗口
+    isBrowser := ((proc == "chrome.exe" || proc == "msedge.exe") && cls == "Chrome_WidgetWin_1")
+              || (proc == "firefox.exe" && cls == "MozillaWindowClass")
+    if (isBrowser) {
+        if RegExMatch(title, "i)^(DevTools|开发者工具)(\s|-|$)")
+            return false
+        if RegExMatch(title, "i)^(Picture in picture|Picture-in-Picture|画中画)(\s|$)")
+            return false
+    }
+
+    return true
+}
+
+ResolveTabTargetWindow() {
+    global g_LastActiveTargetWin
+    myPID := ProcessExist()
+
+    ; 优先使用鼠标唤起悬浮面板时的初始位置作为空间参考点；从固定面板触发时回退到当前鼠标位置
+    refX := 0, refY := 0
+    if (RadialCluster.hasInvokePos) {
+        refX := RadialCluster.invokeMouseX
+        refY := RadialCluster.invokeMouseY
+    } else {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&refX, &refY)
+        CoordMode("Mouse", oldCoord)
+    }
+
+    static shellClasses := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "XamlExplorerHostIslandWindow", true,
+        "Shell_InputSwitchTopLevelWindow", true,
+        "TaskListThumbnailWnd", true,
+        "MultitaskingViewFrame", true,
+        "ForegroundStaging", true
+    )
+
+    static taskbarClasses := Map(
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "NotifyIconOverflowWindow", true,
+        "TopLevelWindowForOverflowXamlIsland", true
+    )
+
+    ; 1. 空间位置优先：沿 Z 序命中参考点正下方最顶层的常规应用窗口
+    for hwnd in WinGetList() {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            continue
+
+        try {
+            if (WinGetPID("ahk_id " . hwnd) == myPID)
+                continue
+        } catch {
+            continue
+        }
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            continue
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            continue
+        if (minMax == -1)
+            continue
+
+        cloaked := 0
+        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+        if (cloaked != 0)
+            continue
+
+        cls := ""
+        try cls := WinGetClass("ahk_id " . hwnd)
+        catch
+            continue
+
+        title := ""
+        try title := Trim(WinGetTitle("ahk_id " . hwnd))
+        catch
+            continue
+        if (title == "RaymondPinnedCluster")
+            continue
+
+        wx := 0, wy := 0, ww := 0, wh := 0
+        try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+        catch
+            continue
+        if (ww <= 0 || wh <= 0)
+            continue
+
+        if (refX >= wx && refX < (wx + ww) && refY >= wy && refY < (wy + wh)) {
+            ; 若参考点落在任务栏/托盘上（例如从托盘图标呼出），跳出并回退至当前前景/最近窗口
+            if (taskbarClasses.Has(cls))
+                break
+
+            exStyle := 0
+            try exStyle := WinGetExStyle("ahk_id " . hwnd)
+            catch
+                continue
+            if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+                continue
+
+            if (cls == "" || shellClasses.Has(cls) || InStr(cls, "Tray") || title == "")
+                continue
+
+            owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+            if (owner != 0 && !(exStyle & 0x00040000))
+                continue
+
+            if (ww < 150 || wh < 120)
+                continue
+
+            ; 正下方最顶层的真实窗口通过校验则返回；若为关闭黑名单组件或浏览器 DevTools/画中画则直接拦截，避免误关下层窗口标签
+            if (IsValidTabTargetWindow(hwnd, myPID))
+                return hwnd
+            return 0
+        }
+    }
+
+    ; 2. 参考点位于任务栏/托盘或无可用应用窗口（如桌面空白处）时，回退至当前前景窗口
+    actHwnd := WinActive("A")
+    if (actHwnd) {
+        rootAct := DllCall("User32\GetAncestor", "Ptr", actHwnd, "UInt", 2, "Ptr")
+        candAct := (rootAct && WinExist("ahk_id " . rootAct)) ? rootAct : actHwnd
+        if (IsValidTabTargetWindow(candAct, myPID))
+            return candAct
+    }
+
+    ; 3. 再回退至最近活动目标窗口
+    if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
+        rootLast := DllCall("User32\GetAncestor", "Ptr", g_LastActiveTargetWin, "UInt", 2, "Ptr")
+        candLast := (rootLast && WinExist("ahk_id " . rootLast)) ? rootLast : g_LastActiveTargetWin
+        if (IsValidTabTargetWindow(candLast, myPID))
+            return candLast
+    }
+
+    return 0
+}
+
+SendTabShortcut(actionType := "close") {
+    global g_FloatingGuisActive
+    static isBusy := false
+
+    if (isBusy)
+        return
+
+    isBusy := true
+    try {
+        targetHwnd := ResolveTabTargetWindow()
+        if (!targetHwnd || !WinExist("ahk_id " . targetHwnd))
+            return
+
+        wasActive := (WinActive("A") == targetHwnd)
+        if (!wasActive) {
+            SysUtils.BringToTop(targetHwnd)
+            WinWaitActive("ahk_id " . targetHwnd, , 0.35)
+        }
+
+        ; 严格焦点门控：仅当前台窗口确实是已校验的目标窗口时才发送快捷键
+        if (!WinExist("ahk_id " . targetHwnd) || WinActive("A") != targetHwnd || !IsValidTabTargetWindow(targetHwnd))
+            return
+
+        procName := ""
+        try procName := StrLower(WinGetProcessName("ahk_id " . targetHwnd))
+        isSlowFocusApp := (procName == "code.exe" || procName == "cursor.exe" || procName == "windsurf.exe"
+                        || procName == "antigravity.exe" || procName == "marktext.exe" || procName == "obsidian.exe"
+                        || procName == "chrome.exe" || procName == "msedge.exe" || procName == "firefox.exe"
+                        || procName == "typora.exe" || procName == "notion.exe" || procName == "wps.exe"
+                        || procName == "et.exe" || procName == "wpp.exe")
+        Sleep(wasActive ? 15 : (isSlowFocusApp ? 55 : 25))
+
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(10)
+
+        if (actionType == "restore") {
+            ; vk54 = T，确保中英文输入法下均稳定触发 Ctrl+Shift+T
+            SendEvent("{Ctrl Down}{Shift Down}")
+            Sleep(15)
+            SendEvent("{vk54}")
+            Sleep(15)
+            SendEvent("{Shift Up}{Ctrl Up}")
+        } else {
+            ; vk57 = W，确保中英文输入法下均稳定触发 Ctrl+W
+            SendEvent("{Ctrl Down}")
+            Sleep(15)
+            SendEvent("{vk57}")
+            Sleep(15)
+            SendEvent("{Ctrl Up}")
+        }
+    } finally {
+        isBusy := false
+        if (g_FloatingGuisActive) {
+            RadialCluster.ExtendDisplay(RadialCluster.GetCloseSessionDuration())
+        }
+    }
+}
+
+; 保持全局回调名与 RadialCluster.ahk 注册表兼容
+; 左键：向鼠标所在窗口发送 Ctrl+W
+TriggerCloseBrowserTab(*) => SendTabShortcut("close")
+
+; 右键：向鼠标所在窗口发送 Ctrl+Shift+T
+TriggerRestoreBrowserTab(*) => SendTabShortcut("restore")
+
+; ==============================================================================
+;           【百度网盘 PWA 独立网页窗口 (baidunetdisk.png / \ + b)】
+; ==============================================================================
+
+TriggerBaiduNetdiskPwa(*) {
+    global URL_BaiduNetdisk
+    RadialCluster.HideAll()
+    targetUrl := (IsSet(URL_BaiduNetdisk) && URL_BaiduNetdisk != "")
+        ? URL_BaiduNetdisk
+        : "https://pan.baidu.com/disk/main#/index?category=all"
+    RunChromePWA(targetUrl)
+}
+
+; ==============================================================================
+;           【WPS 云盘普通网页窗口 (wps.png)】
+; ==============================================================================
+
+TriggerWpsDrive(*) {
+    global URL_WpsDrive, PATH_Chrome, PATH_Edge
+    RadialCluster.HideAll()
+    targetUrl := (IsSet(URL_WpsDrive) && URL_WpsDrive != "")
+        ? URL_WpsDrive
+        : "https://www.kdocs.cn/mine/605766337559"
+
+    targetExe := (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome)) ? PATH_Chrome : ""
+    if (targetExe == "") {
+        for p in [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+    if (targetExe == "" && IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge)) {
+        targetExe := PATH_Edge
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 或 Edge 浏览器", -2000)
+        return
+    }
+
+    try {
+        Run('"' targetExe '" --new-window "' targetUrl '"')
+    } catch as err {
+        SysUtils.ShowTip("❌ 打开 WPS 云盘失败: " . err.Message, -2000)
+    }
+}
+
+; ==============================================================================
+;           【WPS 听记/速记普通网页窗口 (wps-tingji.png)】
+; ==============================================================================
+
+TriggerWpsTingji(*) {
+    global URL_WpsSuji, PATH_Chrome, PATH_Edge
+    RadialCluster.HideAll()
+    targetUrl := (IsSet(URL_WpsSuji) && URL_WpsSuji != "")
+        ? URL_WpsSuji
+        : "https://suji.wps.cn/"
+
+    targetExe := (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome)) ? PATH_Chrome : ""
+    if (targetExe == "") {
+        for p in [
+            EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+            A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+            EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+        ] {
+            if (p != "" && FileExist(p)) {
+                targetExe := p
+                break
+            }
+        }
+    }
+    if (targetExe == "" && IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge)) {
+        targetExe := PATH_Edge
+    }
+
+    if (targetExe == "" || !FileExist(targetExe)) {
+        SysUtils.ShowTip("无法启动：未在系统中找到 Chrome 或 Edge 浏览器", -2000)
+        return
+    }
+
+    try {
+        Run('"' targetExe '" --new-window "' targetUrl '"')
+    } catch as err {
+        SysUtils.ShowTip("❌ 打开 WPS 听记失败: " . err.Message, -2000)
+    }
+}
+````
+
+---
+
+### 58. `Z-Modules\externaltools\EtDevTools.ahk`
+
+* **文件名**：`EtDevTools.ahk`
+* **相对路径**：`Z-Modules\externaltools\EtDevTools.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\externaltools\EtDevTools.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：329 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\externaltools\EtDevTools.ahk
+; 说明: 工程模板复制、代码打包、图片表格、空白文件创建、脚本源码剪贴板复制、
+;       快捷方式生成器、PowerShell 智能唤起与 VS Code 目录联动
+; ==============================================================================
+
+QuickCopyLastTemplate() {
+    global APP_CopyTemplate
+    if !FileExist(APP_CopyTemplate) {
+        SysUtils.ShowTip("❌ 未找到模板选择器脚本：`n" . APP_CopyTemplate, -2500)
+        return
+    }
+
+    SplitPath(APP_CopyTemplate,, &workDir)
+    pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+    try {
+        Run('"' pywExe '" "' APP_CopyTemplate '" --last', workDir, "Hide")
+    } catch as err {
+        SysUtils.ShowTip("❌ 快速复制启动失败：" . err.Message, -2500)
+    }
+}
+
+LaunchDeveloperTemplateSelector() {
+    global APP_CopyTemplate
+    if !FileExist(APP_CopyTemplate) {
+        SysUtils.ShowTip("❌ 未找到模板选择器脚本：`n" . APP_CopyTemplate, -2500)
+        return
+    }
+
+    SplitPath(APP_CopyTemplate,, &workDir)
+    pyExe := ResolvePythonExe(workDir)
+
+    try {
+        Run('cmd.exe /c start "Developer Template Selector" "' pyExe '" "' APP_CopyTemplate '"', workDir)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+    }
+}
+
+LaunchCodePacker() {
+    global APP_CodePacker
+    if !FileExist(APP_CodePacker) {
+        SysUtils.ShowTip("❌ 未找到代码打包脚本：`n" . APP_CodePacker, -2500)
+        return
+    }
+
+    SplitPath(APP_CodePacker,, &workDir)
+    pyExe := SysUtils.ResolveValidPythonw(workDir)
+    if (pyExe = "pythonw.exe")
+        pyExe := ResolvePythonExe(workDir)
+
+    targetDir := GetBestExplorerPath()
+
+    try {
+        Run('"' pyExe '" "' APP_CodePacker '" "' targetDir '"', workDir)
+        isDesktop := (targetDir == A_Desktop)
+        tipMsg := isDesktop ? "🚀 代码打包工作台已启动 (默认桌面)" : ("📁 已锁定目录：`n" . targetDir)
+        SysUtils.ShowTip(tipMsg, -2000)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+    }
+}
+
+LaunchAssetsGalleryMd() {
+    global APP_AssetsGalleryMd
+    if !FileExist(APP_AssetsGalleryMd) {
+        SysUtils.ShowTip("❌ 未找到图片表格生成器脚本：`n" . APP_AssetsGalleryMd, -2500)
+        return
+    }
+
+    SplitPath(APP_AssetsGalleryMd,, &workDir)
+    pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+    targetDir := GetBestExplorerPath()
+    cleanTarget := RTrim(targetDir, "\")
+    if (StrLen(cleanTarget) == 2 && SubStr(cleanTarget, 2, 1) == ":")
+        cleanTarget .= "\"
+
+    try {
+        Run('"' pywExe '" "' APP_AssetsGalleryMd '" "' cleanTarget '"', workDir)
+        isDesktop := (RTrim(cleanTarget, "\") == RTrim(A_Desktop, "\"))
+        tipMsg := isDesktop ? "🖼️ 图片表格生成器已启动 (默认桌面)" : ("🖼️ 已锁定目录：`n" . cleanTarget)
+        SysUtils.ShowTip(tipMsg, -2000)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+    }
+}
+
+LaunchCreateBlank() {
+    global APP_CreateBlank, APP_PowerShell
+    if !FileExist(APP_CreateBlank) {
+        SysUtils.ShowTip("❌ 未找到空白文件生成器脚本：`n" . APP_CreateBlank, -2500)
+        return
+    }
+
+    SplitPath(APP_CreateBlank,, &workDir)
+    pyExe := ResolvePythonExe(workDir)
+
+    targetDir := GetBestExplorerPath()
+    cleanTarget := RTrim(targetDir, "\")
+
+    safePy     := StrReplace(pyExe, "'", "''")
+    safeScript := StrReplace(APP_CreateBlank, "'", "''")
+    safeTarget := StrReplace(cleanTarget, "'", "''")
+
+    innerCmd := "& '" safePy "' '" safeScript "' '" safeTarget "'"
+
+    isDesktop := (cleanTarget == RTrim(A_Desktop, "\"))
+    tipMsg := isDesktop ? "📄 已定位【桌面】准备新建空白文件..." : ("📁 已定位当前目录准备新建：`n" . cleanTarget)
+    SysUtils.ShowTip(tipMsg, -1800)
+
+    try {
+        if (FileExist(APP_PowerShell) && InStr(APP_PowerShell, "wt.exe")) {
+            Run('"' APP_PowerShell '" -d "' cleanTarget '" powershell.exe -NoLogo -ExecutionPolicy Bypass -Command "' innerCmd '"', cleanTarget)
+        } else {
+            Run('wt.exe -d "' cleanTarget '" powershell.exe -NoLogo -ExecutionPolicy Bypass -Command "' innerCmd '"', cleanTarget)
+        }
+    } catch {
+        try {
+            Run('powershell.exe -NoLogo -ExecutionPolicy Bypass -Command "' innerCmd '"', cleanTarget)
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+        }
+    }
+}
+
+; ==============================================================================
+;           【脚本源码剪贴板复制、快捷方式与常用工具】
+; ==============================================================================
+
+CopyScriptToClipboard() {
+    targetPath := FindTargetScript()
+    if (targetPath == "") {
+        SysUtils.ShowTip("❌ 未找到 run_test_Python.bat 或 run_test.bat`n请确认文件存在于项目目录中", -3000)
+        return
+    }
+
+    SplitPath(targetPath, &fileName)
+
+    fileText := ""
+    try {
+        fileText := FileRead(targetPath, "UTF-8")
+    } catch {
+        try {
+            fileText := FileRead(targetPath)
+        }
+    }
+
+    success := SetClipboardFileAndText(targetPath, fileText)
+
+    if success {
+        SysUtils.ShowTip("📋 已复制 " . fileName . " 到剪贴板！`n📁 资源管理器中按 Ctrl+V 可直接粘贴文件`n📝 编辑器中按 Ctrl+V 可直接粘贴脚本源码", -3000)
+    } else {
+        SysUtils.SafeSetClipboard(fileText)
+        SysUtils.ShowTip("📋 已复制 " . fileName . " 文本内容到剪贴板！", -2000)
+    }
+}
+
+FindTargetScript() {
+    names := ["run_test_Python.bat", "run_test.bat"]
+
+    quickDirs := [
+        A_ScriptDir "\.bat\",
+        A_ScriptDir "\",
+        A_ScriptDir "\python\",
+        A_ScriptDir "\scripts\"
+    ]
+    for name in names {
+        for dir in quickDirs {
+            checkPath := dir . name
+            if FileExist(checkPath)
+                return checkPath
+        }
+    }
+
+    for name in names {
+        Loop Files, A_ScriptDir "\" name, "R" {
+            return A_LoopFileFullPath
+        }
+    }
+
+    Loop Files, A_ScriptDir "\*run_test*.bat", "R" {
+        return A_LoopFileFullPath
+    }
+
+    for name in names {
+        if FileExist(A_Desktop "\" name)
+            return A_Desktop "\" name
+        if FileExist(A_Desktop "\.bat\" name)
+            return A_Desktop "\.bat\" name
+    }
+
+    return ""
+}
+
+SetClipboardFileAndText(filePath, fileText) {
+    if !FileExist(filePath)
+        return false
+
+    dropSize := 20 + (StrLen(filePath) + 2) * 2
+    hDrop := DllCall("GlobalAlloc", "UInt", 0x0042, "UPtr", dropSize, "Ptr")
+    if (hDrop) {
+        pDrop := DllCall("GlobalLock", "Ptr", hDrop, "Ptr")
+        NumPut("UInt", 20, pDrop, 0)
+        NumPut("UInt", 1, pDrop, 16)
+        StrPut(filePath, pDrop + 20, "UTF-16")
+        DllCall("GlobalUnlock", "Ptr", hDrop)
+    }
+
+    hText := 0
+    if (fileText != "") {
+        textSize := (StrLen(fileText) + 1) * 2
+        hText := DllCall("GlobalAlloc", "UInt", 0x0042, "UPtr", textSize, "Ptr")
+        if (hText) {
+            pText := DllCall("GlobalLock", "Ptr", hText, "Ptr")
+            StrPut(fileText, pText, "UTF-16")
+            DllCall("GlobalUnlock", "Ptr", hText)
+        }
+    }
+
+    opened := false
+    Loop 10 {
+        if DllCall("OpenClipboard", "Ptr", A_ScriptHwnd) {
+            opened := true
+            break
+        }
+        Sleep(20)
+    }
+
+    if (!opened) {
+        if (hDrop)
+            DllCall("GlobalFree", "Ptr", hDrop)
+        if (hText)
+            DllCall("GlobalFree", "Ptr", hText)
+        return false
+    }
+
+    DllCall("EmptyClipboard")
+    if (hDrop)
+        DllCall("SetClipboardData", "UInt", 15, "Ptr", hDrop)
+    if (hText)
+        DllCall("SetClipboardData", "UInt", 13, "Ptr", hText)
+    DllCall("CloseClipboard")
+    return true
+}
+
+RunCreateShortcut() {
+    global APP_CreateShortcut
+    if !FileExist(APP_CreateShortcut) {
+        SysUtils.ShowTip("❌ 未找到脚本文件：`n" . APP_CreateShortcut, -2500)
+        return
+    }
+
+    SplitPath(APP_CreateShortcut,, &workDir)
+    pyExe := ResolvePythonExe(workDir)
+
+    targetPath := GetActiveExplorerPath()
+    paramArg := (targetPath != "") ? (' "' targetPath '"') : ""
+
+    try {
+        Run('cmd.exe /c start "Shortcut Creator" "' pyExe '" "' APP_CreateShortcut '"' paramArg, workDir)
+        if (targetPath != "") {
+            isDir := InStr(FileExist(targetPath), "D")
+            SysUtils.ShowTip((isDir ? "📁 已锁定目录：" : "📄 已锁定文件：") . "`n" . targetPath, -2000)
+        } else {
+            SysUtils.ShowTip("🚀 已启动快捷方式生成器", -1500)
+        }
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+    }
+}
+
+OpenPowerShellSmart() {
+    global APP_PowerShell
+    targetDir := GetBestExplorerPath()
+    cleanTarget := RTrim(targetDir, "\")
+    isDriveRoot := (StrLen(cleanTarget) == 2 && SubStr(cleanTarget, 2, 1) == ":")
+
+    psExe := (IsSet(APP_PowerShell) && APP_PowerShell != "" && FileExist(APP_PowerShell))
+        ? APP_PowerShell
+        : (A_WinDir "\System32\WindowsPowerShell\v1.0\powershell.exe")
+
+    try {
+        if InStr(psExe, "wt.exe") {
+            ; Windows Terminal 命令行参数中，盘符根目录需转义为 "C:\\" 避免 \" 吞掉闭合引号
+            wtDirArg := isDriveRoot ? (cleanTarget . "\\") : cleanTarget
+            Run('"' psExe '" -d "' wtDirArg '"')
+        } else {
+            workDir := isDriveRoot ? (cleanTarget . "\") : cleanTarget
+            Run('"' psExe '"', workDir)
+        }
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 PowerShell 失败：" . err.Message, -2500)
+    }
+}
+
+; 悬浮图标 powershell.png 回调入口 (直接调用底层逻辑，不模拟键盘输入)
+TriggerPowerShell(*) {
+    RadialCluster.HideAll()
+    OpenPowerShellSmart()
+}
+
+; ==============================================================================
+;           【VS Code 智能唤起联动 (最近资源管理器目录 / 桌面回退)】
+; ==============================================================================
+
+OpenExplorerInVSCode() {
+    global APP_VSCode
+    targetDir := GetBestExplorerPath()
+    cleanTarget := RTrim(targetDir, "\")
+
+    vscodeExe := (IsSet(APP_VSCode) && APP_VSCode != "") ? APP_VSCode : "code"
+
+    try {
+        Run('"' vscodeExe '" "' cleanTarget '"')
+        isDesktop := (cleanTarget == RTrim(A_Desktop, "\"))
+        tipMsg := isDesktop ? "💻 已在 VS Code 打开【桌面】" : ("💻 已在 VS Code 打开目录：`n" . cleanTarget)
+        SysUtils.ShowTip(tipMsg, -2000)
+    } catch {
+        try {
+            Run('cmd.exe /c code "' cleanTarget '"', , "Hide")
+            SysUtils.ShowTip("💻 正在启动 VS Code...", -1500)
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动 VS Code 失败：" . err.Message, -2500)
+        }
+    }
+}
+````
+
+---
+
+### 59. `Z-Modules\externaltools\EtExplorerAndCommon.ahk`
+
+* **文件名**：`EtExplorerAndCommon.ahk`
+* **相对路径**：`Z-Modules\externaltools\EtExplorerAndCommon.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\externaltools\EtExplorerAndCommon.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：184 行
+
+````autohotkey
+﻿#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\externaltools\EtExplorerAndCommon.ahk
+; 说明: Python 解释器探测与资源管理器目录智能感测引擎 (单窗口 / 多窗口MRU / 桌面回退)
+; ==============================================================================
+
+; --- 内部辅助：统一委托 SysUtils.ResolveValidPython (避开 Inkscape 等精简 Python 与旧 "D" 枚举缺陷) ---
+ResolvePythonExe(workDir := "") {
+    return SysUtils.ResolveValidPython(workDir)
+}
+
+; ==============================================================================
+;           【资源管理器目录智能感测引擎 (单窗口 / 多窗口MRU / 桌面回退)】
+; ==============================================================================
+
+GetBestExplorerPath() {
+    validExplorers := GetValidExplorerWindows()
+
+    if (validExplorers.Length == 0) {
+        return A_Desktop
+    }
+
+    targetHwnd := validExplorers[1]
+    folderPath := GetExplorerDisplayedPath(targetHwnd)
+
+    if (folderPath != "" && InStr(FileExist(folderPath), "D")) {
+        return folderPath
+    }
+
+    if (validExplorers.Length > 1) {
+        for idx, hwnd in validExplorers {
+            if (idx == 1)
+                continue
+            altPath := GetExplorerDisplayedPath(hwnd)
+            if (altPath != "" && InStr(FileExist(altPath), "D"))
+                return altPath
+        }
+    }
+
+    return A_Desktop
+}
+
+GetValidExplorerWindows() {
+    validList := []
+
+    for hwnd in WinGetList("ahk_class CabinetWClass") {
+        if !WinExist("ahk_id " . hwnd)
+            continue
+
+        if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+            continue
+
+        cloaked := 0
+        DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+        if (cloaked != 0)
+            continue
+
+        exStyle := WinGetExStyle("ahk_id " . hwnd)
+        if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+            continue
+
+        if (WinGetMinMax("ahk_id " . hwnd) != -1) {
+            WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+            if (w < 100 || h < 100)
+                continue
+        }
+
+        validList.Push(hwnd)
+    }
+
+    return validList
+}
+
+GetExplorerDisplayedPath(targetHwnd) {
+    if !targetHwnd || !WinExist("ahk_id " . targetHwnd)
+        return ""
+
+    try {
+        shell := ComObject("Shell.Application")
+        activeTabPath := ""
+        firstValidPath := ""
+
+        for win in shell.Windows {
+            if !win
+                continue
+
+            wHwnd := 0
+            try wHwnd := win.HWND
+            if (wHwnd != targetHwnd)
+                continue
+
+            curPath := ""
+            try curPath := win.Document.Folder.Self.Path
+            if (curPath == "" || !InStr(FileExist(curPath), "D"))
+                continue
+
+            if (firstValidPath == "")
+                firstValidPath := curPath
+
+            if IsExplorerTabActive(win) {
+                activeTabPath := curPath
+                break
+            }
+        }
+
+        if (activeTabPath != "")
+            return activeTabPath
+        if (firstValidPath != "")
+            return firstValidPath
+    }
+
+    return GetExplorerAddressBarPath(targetHwnd)
+}
+
+IsExplorerTabActive(win) {
+    try {
+        sp := ComObjQuery(win, "{6d5140c1-7436-11ce-8034-00aa00248321}")
+        if !sp
+            return false
+
+        guidService := Buffer(16)
+        DllCall("ole32\CLSIDFromString", "Str", "{4C96BE40-915C-11CF-99D3-00AA004AE837}", "Ptr", guidService)
+        iidSB := Buffer(16)
+        DllCall("ole32\CLSIDFromString", "Str", "{000214E2-0000-0000-C000-000000000046}", "Ptr", iidSB)
+
+        pSB := 0
+        hr := ComCall(3, sp, "Ptr", guidService, "Ptr", iidSB, "Ptr*", &pSB)
+        if (hr == 0 && pSB) {
+            tabHwnd := 0
+            ComCall(3, pSB, "Ptr*", &tabHwnd)
+            ObjRelease(pSB)
+
+            if (tabHwnd && DllCall("User32\IsWindowVisible", "Ptr", tabHwnd))
+                return true
+        }
+    }
+    return false
+}
+
+GetExplorerAddressBarPath(hwnd) {
+    if !hwnd || !WinExist("ahk_id " . hwnd)
+        return ""
+
+    candidateControls := [
+        "Address Band Root",
+        "ToolbarWindow323",
+        "ToolbarWindow322",
+        "Edit1"
+    ]
+    for ctrl in candidateControls {
+        try {
+            txt := ControlGetText(ctrl, "ahk_id " . hwnd)
+            if (txt != "") {
+                cleanTxt := RegExReplace(txt, "^(地址:\s*|Address:\s*)", "")
+                cleanTxt := Trim(cleanTxt, " `t`r`n")
+                if (cleanTxt != "" && InStr(FileExist(cleanTxt), "D"))
+                    return cleanTxt
+            }
+        }
+    }
+    return ""
+}
+
+GetActiveExplorerPath() {
+    explorerHwnd := WinActive("ahk_class CabinetWClass")
+    if (!explorerHwnd)
+        return ""
+
+    try {
+        shell := ComObject("Shell.Application")
+        for win in shell.Windows {
+            if (win.HWND == explorerHwnd) {
+                sel := win.Document.SelectedItems()
+                if (sel.Count > 0) {
+                    for item in sel {
+                        return item.Path
+                    }
+                }
+                return win.Document.Folder.Self.Path
+            }
+        }
+    }
+    return ""
+}
+
+````
+
+---
+
+### 60. `Z-Modules\externaltools\EtMarkText.ahk`
+
+* **文件名**：`EtMarkText.ahk`
+* **相对路径**：`Z-Modules\externaltools\EtMarkText.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\externaltools\EtMarkText.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：277 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\externaltools\EtMarkText.ahk
+; 说明: MarkText 最近焦点窗口巡检、划词摘抄追加/新建独立文件与强聚焦激活
+; ==============================================================================
+
+; --- 定时记录 MarkText 最近活动窗口 ---
+TrackActiveMarkText() {
+    global g_LastMarkTextHwnd
+    if actHwnd := WinActive("ahk_exe marktext.exe") {
+        if IsValidMarkTextWindow(actHwnd)
+            g_LastMarkTextHwnd := actHwnd
+    }
+}
+
+; --- MarkText 划词摘抄左键入口 (有窗口则追加，无窗口则新建) ---
+TriggerExcerptSave(*) {
+    global g_LastCopiedText, g_LastActiveTargetWin
+    RadialCluster.HideAll()
+
+    rawText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (rawText == "") {
+        SysUtils.ShowTip("⚠️ 未检测到有效摘抄文本", -1500)
+        return
+    }
+
+    ; 1. 记录触发摘抄的源窗口 (如 Chrome 浏览器)
+    sourceHwnd := (g_LastActiveTargetWin && WinExist("ahk_id " . g_LastActiveTargetWin)) ? g_LastActiveTargetWin : WinActive("A")
+    if (sourceHwnd && WinGetProcessName("ahk_id " . sourceHwnd) = "marktext.exe") {
+        sourceHwnd := 0
+    }
+
+    ; 2. 探测 MarkText 顶层真身窗口 (MRU 优先)
+    mruHwnd := GetMruMarkTextHwnd()
+
+    if (!mruHwnd) {
+        CreateAndOpenNewExcerptFile(rawText)
+        return
+    }
+
+    ; 强行穿透前台锁，唤醒目标 MarkText 并追加文本
+    if !ActivateAndFocusMarkText(mruHwnd) {
+        SysUtils.ShowTip("❌ 唤醒并聚焦 MarkText 失败", -1500)
+        return
+    }
+
+    oldClip := SysUtils.SafeGetClipboardAll()
+    SysUtils.SafeSetClipboard(rawText)
+    if !ClipWait(0.5, 1) {
+        SysUtils.SafeSetClipboard(oldClip)
+        SysUtils.ShowTip("❌ 剪贴板设置失败", -1500)
+        return
+    }
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+    Sleep(40)
+
+    ; 3. 移动到文末 -> 单次 Shift+Enter 软换行 (仅加入一个换行符，避免段落空行) -> 粘贴文本
+    SetKeyDelay(20, 20)
+    SendEvent("^{End}")
+    Sleep(50)
+    SendEvent("+{Enter}")
+    Sleep(50)
+    SendEvent("^v")
+    Sleep(250)
+    SetKeyDelay(10, -1)
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+
+    SysUtils.SafeSetClipboard(oldClip)
+    SysUtils.ShowTip("📋 已追加摘抄至 MarkText", -2000)
+
+    ; 4. 平滑恢复到原本的源窗口
+    if (sourceHwnd && WinExist("ahk_id " . sourceHwnd)) {
+        Sleep(60)
+        SysUtils.BringToTop(sourceHwnd)
+    }
+}
+
+; --- MarkText 划词摘抄右键入口 (强制新建独立文件，无视是否已开窗口) ---
+TriggerExcerptSaveNew(*) {
+    global g_LastCopiedText
+    RadialCluster.HideAll()
+
+    rawText := Trim(g_LastCopiedText != "" ? g_LastCopiedText : SysUtils.SafeGetClipboard(), " `t`r`n")
+    if (rawText == "") {
+        SysUtils.ShowTip("⚠️ 未检测到有效摘抄文本", -1500)
+        return
+    }
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+    CreateAndOpenNewExcerptFile(rawText)
+}
+
+; --- 通用：在桌面创建独立 Markdown 文件并使用 MarkText 打开 ---
+CreateAndOpenNewExcerptFile(rawText) {
+    cleanTitle := SubStr(rawText, 1, 20)
+    cleanTitle := RegExReplace(cleanTitle, '[\\/:*?"<>|\r\n\t]+', "_")
+    cleanTitle := Trim(cleanTitle, " _`t`r`n")
+    if (cleanTitle == "") {
+        cleanTitle := "摘抄_" . FormatTime(A_Now, "yyyyMMdd_HHmm")
+    }
+
+    basePath := A_Desktop "\" cleanTitle
+    targetFile := basePath . ".md"
+    if FileExist(targetFile) {
+        idx := 1
+        while FileExist(basePath . "_" . idx . ".md") {
+            idx++
+        }
+        targetFile := basePath . "_" . idx . ".md"
+    }
+
+    try {
+        FileAppend(rawText . "`n", targetFile, "UTF-8")
+    } catch as err {
+        SysUtils.ShowTip("❌ 创建摘抄文件失败: " . err.Message, -2500)
+        return
+    }
+
+    realExe := GetMarkTextExePath()
+    try {
+        Run('"' realExe '" "' targetFile '"')
+        SysUtils.ShowTip("📝 已新建独立摘抄文件：`n" . cleanTitle . ".md", -2000)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 MarkText 失败: " . err.Message, -2500)
+    }
+}
+
+; --- 突破 Windows 前台锁与最小化状态，强行激活并物理聚焦 MarkText 编辑区 ---
+ActivateAndFocusMarkText(hwnd) {
+    if !hwnd || !WinExist("ahk_id " . hwnd)
+        return false
+
+    if (WinGetMinMax("ahk_id " . hwnd) == -1) {
+        DllCall("User32\ShowWindow", "Ptr", hwnd, "Int", 9)
+        Sleep(100)
+    }
+
+    hCurWnd := DllCall("User32\GetForegroundWindow", "Ptr")
+    curThread := DllCall("Kernel32\GetCurrentThreadId", "UInt")
+    fgThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hCurWnd, "Ptr", 0, "UInt")
+    appThread := DllCall("User32\GetWindowThreadProcessId", "Ptr", hwnd, "Ptr", 0, "UInt")
+
+    if (fgThread != 0 && fgThread != curThread)
+        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 1)
+    if (appThread != 0 && appThread != curThread)
+        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", appThread, "Int", 1)
+
+    DllCall("User32\keybd_event", "UChar", 0x12, "UChar", 0, "UInt", 0, "UPtr", 0)
+    DllCall("User32\keybd_event", "UChar", 0x12, "UChar", 0, "UInt", 2, "UPtr", 0)
+
+    DllCall("User32\BringWindowToTop", "Ptr", hwnd)
+    DllCall("User32\SetForegroundWindow", "Ptr", hwnd)
+    WinActivate("ahk_id " . hwnd)
+
+    if (fgThread != 0 && fgThread != curThread)
+        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", fgThread, "Int", 0)
+    if (appThread != 0 && appThread != curThread)
+        DllCall("User32\AttachThreadInput", "UInt", curThread, "UInt", appThread, "Int", 0)
+
+    if !WinWaitActive("ahk_id " . hwnd, , 2) {
+        WinActivate("ahk_id " . hwnd)
+        Sleep(100)
+    }
+
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&oldX, &oldY)
+    WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+
+    clickX := wx + Round(ww * 0.5)
+    clickY := wy + Round(wh * 0.4)
+
+    DllCall("User32\SetCursorPos", "Int", clickX, "Int", clickY)
+    DllCall("User32\mouse_event", "UInt", 0x0002, "UInt", 0, "UInt", 0, "UInt", 0, "UPtr", 0)
+    DllCall("User32\mouse_event", "UInt", 0x0004, "UInt", 0, "UInt", 0, "UInt", 0, "UPtr", 0)
+    DllCall("User32\SetCursorPos", "Int", oldX, "Int", oldY)
+
+    Sleep(120)
+    return true
+}
+
+GetMruMarkTextHwnd() {
+    global g_LastMarkTextHwnd
+
+    if (g_LastMarkTextHwnd && WinExist("ahk_id " . g_LastMarkTextHwnd)) {
+        if IsValidMarkTextWindow(g_LastMarkTextHwnd)
+            return g_LastMarkTextHwnd
+    }
+
+    for hwnd in WinGetList("ahk_exe marktext.exe") {
+        if IsValidMarkTextWindow(hwnd) {
+            g_LastMarkTextHwnd := hwnd
+            return hwnd
+        }
+    }
+    return 0
+}
+
+IsValidMarkTextWindow(hwnd) {
+    if !WinExist("ahk_id " . hwnd)
+        return false
+
+    title := WinGetTitle("ahk_id " . hwnd)
+    if (title == "")
+        return false
+
+    exStyle := WinGetExStyle("ahk_id " . hwnd)
+    if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+        return false
+
+    class := WinGetClass("ahk_id " . hwnd)
+    if (class != "Chrome_WidgetWin_1" && !InStr(class, "Widget"))
+        return false
+
+    owner := DllCall("User32\GetWindow", "Ptr", hwnd, "UInt", 4, "Ptr")
+    if (owner != 0 && DllCall("User32\IsWindowVisible", "Ptr", owner))
+        return false
+
+    if (WinGetMinMax("ahk_id " . hwnd) != -1) {
+        WinGetPos(,, &w, &h, "ahk_id " . hwnd)
+        if (w < 200 || h < 200)
+            return false
+    }
+
+    return true
+}
+
+OpenNewMarkTextWindow() {
+    mruHwnd := GetMruMarkTextHwnd()
+
+    if (mruHwnd) {
+        if ActivateAndFocusMarkText(mruHwnd) {
+            SendEvent("{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+            Sleep(60)
+            SetKeyDelay(35, 35)
+            SendEvent("{Ctrl Down}{Shift Down}n{Shift Up}{Ctrl Up}")
+            SetKeyDelay(10, -1)
+            SysUtils.ShowTip("🪟 已打开 MarkText 新窗口", -1500)
+            return
+        }
+    }
+
+    realExe := GetMarkTextExePath()
+    try {
+        Run('"' realExe '"')
+        SysUtils.ShowTip("🚀 正在启动 MarkText 新窗口...", -1500)
+    } catch as err {
+        SysUtils.ShowTip("❌ 启动 MarkText 失败: " . err.Message, -2500)
+    }
+}
+
+GetMarkTextExePath() {
+    global APP_MarkText
+    if hwnd := WinExist("ahk_exe marktext.exe") {
+        try {
+            procPath := WinGetProcessPath("ahk_id " . hwnd)
+            if FileExist(procPath)
+                return procPath
+        }
+    }
+    if FileExist(APP_MarkText)
+        return APP_MarkText
+
+    candidates := [
+        EnvGet("LOCALAPPDATA") "\Programs\marktext\MarkText.exe",
+        EnvGet("LOCALAPPDATA") "\Programs\MarkText\MarkText.exe",
+        EnvGet("ProgramFiles") "\MarkText\MarkText.exe",
+        EnvGet("ProgramFiles") "\marktext\marktext.exe",
+        EnvGet("ProgramFiles(x86)") "\MarkText\MarkText.exe"
+    ]
+    for p in candidates {
+        if (p != "" && FileExist(p))
+            return p
+    }
+    return "marktext.exe"
+}
+````
+
+---
+
+### 61. `Z-Modules\externaltools\EtQuickFind.ahk`
+
+* **文件名**：`EtQuickFind.ahk`
+* **相对路径**：`Z-Modules\externaltools\EtQuickFind.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\externaltools\EtQuickFind.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：189 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\externaltools\EtQuickFind.ahk
+; 说明: 当前激活窗口极速 Ctrl+F 剪贴板内容查询与 F3 查找下一个 (find.png)
+; ==============================================================================
+
+IsValidFindTargetWindow(hwnd, myPID := 0) {
+    if (!hwnd || !WinExist("ahk_id " . hwnd))
+        return false
+
+    if (!myPID)
+        myPID := ProcessExist()
+
+    try {
+        if (WinGetPID("ahk_id " . hwnd) == myPID)
+            return false
+    } catch {
+        return false
+    }
+
+    cls := ""
+    try cls := WinGetClass("ahk_id " . hwnd)
+    static shellClasses := Map(
+        "Progman", true,
+        "WorkerW", true,
+        "Shell_TrayWnd", true,
+        "Shell_SecondaryTrayWnd", true,
+        "Windows.UI.Core.CoreWindow", true,
+        "XamlExplorerHostIslandWindow", true,
+        "NotifyIconOverflowWindow", true,
+        "MultitaskingViewFrame", true,
+        "ForegroundStaging", true
+    )
+    if (cls == "" || shellClasses.Has(cls))
+        return false
+
+    return true
+}
+
+ResolveFindTargetWindow() {
+    global g_LastActiveTargetWin
+    myPID := ProcessExist()
+
+    ; 1. 优先锁定当前激活窗口（自动穿透子控件至顶层主窗口）
+    actHwnd := WinActive("A")
+    if (actHwnd) {
+        rootHwnd := DllCall("User32\GetAncestor", "Ptr", actHwnd, "UInt", 2, "Ptr")
+        candHwnd := (rootHwnd && WinExist("ahk_id " . rootHwnd)) ? rootHwnd : actHwnd
+        if IsValidFindTargetWindow(candHwnd, myPID)
+            return candHwnd
+    }
+
+    ; 2. 失焦或从托盘呼出时，回退至最近划词/活动目标窗口
+    if (IsSet(g_LastActiveTargetWin) && g_LastActiveTargetWin) {
+        rootLast := DllCall("User32\GetAncestor", "Ptr", g_LastActiveTargetWin, "UInt", 2, "Ptr")
+        candLast := (rootLast && WinExist("ahk_id " . rootLast)) ? rootLast : g_LastActiveTargetWin
+        if IsValidFindTargetWindow(candLast, myPID)
+            return candLast
+    }
+
+    ; 3. 兜底检测鼠标指针所在窗口
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(,, &hoverHwnd)
+    CoordMode("Mouse", oldCoord)
+
+    if (hoverHwnd) {
+        rootHover := DllCall("User32\GetAncestor", "Ptr", hoverHwnd, "UInt", 2, "Ptr")
+        candHover := (rootHover && WinExist("ahk_id " . rootHover)) ? rootHover : hoverHwnd
+        if IsValidFindTargetWindow(candHover, myPID)
+            return candHover
+    }
+
+    return 0
+}
+
+ExtractFindQueryText(&isImageOnly := false) {
+    global g_LastCopiedText
+    isImageOnly := false
+
+    ; 1. 若剪贴板为资源管理器复制的文件 (CF_HDROP: 15)，提取首个有效文件名作为搜索词
+    if DllCall("IsClipboardFormatAvailable", "UInt", 15) {
+        rawPaths := SysUtils.SafeGetClipboard()
+        if (rawPaths != "") {
+            lines := StrSplit(rawPaths, "`n", "`r")
+            for line in lines {
+                cleanPath := Trim(line, ' "`t')
+                if (cleanPath != "" && FileExist(cleanPath)) {
+                    SplitPath(cleanPath, &outFileName)
+                    if (outFileName != "")
+                        return outFileName
+                }
+            }
+        }
+    }
+
+    ; 2. 读取当前剪贴板纯文本
+    rawClip := SysUtils.SafeGetClipboard()
+    trimmed := Trim(rawClip, " `t`r`n")
+
+    if (trimmed == "") {
+        ; 检测是否为纯位图图像 (CF_BITMAP: 2, CF_DIB: 8, CF_DIBV5: 17)
+        if (DllCall("IsClipboardFormatAvailable", "UInt", 2)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 8)
+         || DllCall("IsClipboardFormatAvailable", "UInt", 17)) {
+            isImageOnly := true
+            return ""
+        }
+        trimmed := Trim(g_LastCopiedText, " `t`r`n")
+    }
+
+    if (trimmed == "")
+        return ""
+
+    ; 3. 多行与连续空白收敛为单空格，并限制最大长度防止撑爆单行搜索框
+    queryText := RegExReplace(trimmed, "[\r\n\t]+", " ")
+    queryText := RegExReplace(queryText, "\s{2,}", " ")
+    queryText := Trim(queryText, " ")
+
+    if (StrLen(queryText) > 200)
+        queryText := SubStr(queryText, 1, 200)
+
+    return queryText
+}
+
+; --- 左键点击 find.png：在目标窗口触发 Ctrl+F 并自动填入剪贴板查询词 ---
+TriggerFindAction(*) {
+    RadialCluster.HideAll()
+
+    isImageOnly := false
+    queryText := ExtractFindQueryText(&isImageOnly)
+    if (queryText == "") {
+        SysUtils.ShowTip(isImageOnly ? "⚠️ 当前剪贴板为图片，无可用查找文本" : "⚠️ 剪贴板中无有效查询文本", 1500)
+        return
+    }
+
+    targetHwnd := ResolveFindTargetWindow()
+    if (targetHwnd) {
+        SysUtils.BringToTop(targetHwnd)
+        WinWaitActive("ahk_id " . targetHwnd, , 0.45)
+        Sleep(25)
+    }
+
+    rawClip := SysUtils.SafeGetClipboard()
+    needRestoreClip := false
+    oldClip := ""
+    if (rawClip !== queryText) {
+        oldClip := SysUtils.SafeGetClipboardAll()
+        ClipboardWatcher.SuppressAutoImage(1200)
+        if SysUtils.SafeSetClipboard(queryText) {
+            needRestoreClip := true
+        }
+    }
+
+    try {
+        SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+        Sleep(20)
+        SendEvent("^f")
+        Sleep(120)
+        SendEvent("^a")
+        Sleep(25)
+        SendEvent("^v")
+        Sleep(45)
+
+        preview := (StrLen(queryText) > 24) ? (SubStr(queryText, 1, 24) . "…") : queryText
+        SysUtils.ShowTip("🔍 已查找：" . preview, 1200)
+    } finally {
+        if (needRestoreClip && IsObject(oldClip)) {
+            ClipboardWatcher.SuppressAutoImage(1200)
+            SysUtils.SafeSetClipboard(oldClip)
+        }
+    }
+}
+
+; --- 右键点击 find.png：在当前激活窗口发送 F3 跳转到下一个匹配项 ---
+TriggerFindNextAction(*) {
+    RadialCluster.HideAll()
+
+    targetHwnd := ResolveFindTargetWindow()
+    if (targetHwnd) {
+        SysUtils.BringToTop(targetHwnd)
+        WinWaitActive("ahk_id " . targetHwnd, , 0.45)
+        Sleep(20)
+    }
+
+    SendEvent("{Blind}{Ctrl Up}{Shift Up}{Alt Up}{LWin Up}{RWin Up}")
+    Sleep(15)
+    SendEvent("{F3}")
+}
+````
+
+---
+
+### 62. `Z-Modules\icon-layout\icon-layout_config.json`
+
+* **文件名**：`icon-layout_config.json`
+* **相对路径**：`Z-Modules\icon-layout\icon-layout_config.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\icon-layout_config.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：10 行
+
+````json
+{
+  "transparency": 15,
+  "lock_aspect": false,
+  "auto_save": true,
+  "auto_reload_ahk": true,
+  "show_polar_grid": true,
+  "snap_guides": true,
+  "show_panel_bounds": true,
+  "preview_mode": "full"
+}
+````
+
+---
+
+### 63. `Z-Modules\icon-layout\icon_layout.py`
+
+* **文件名**：`icon_layout.py`
+* **相对路径**：`Z-Modules\icon-layout\icon_layout.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\icon_layout.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：30 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Visual Radial Cluster Layout Designer for Hotkey-R Project
+Path: Z-Modules/icon-layout/icon-layout.py
+Companion Style: Z-Modules/window_list_server.py (Pure White / Dark Glass, Rose & Orange Accents)
+"""
+
+import sys
+from pathlib import Path
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from app.constants import enforce_single_instance
+from app.qt_compat import QApplication, make_ui_font
+from app.designer_window import LayoutDesigner
+
+
+def main():
+    enforce_single_instance()
+    app = QApplication.instance() or QApplication(sys.argv)
+    app.setFont(make_ui_font(9))
+    win = LayoutDesigner()
+    win.show()
+    sys.exit(app.exec() if hasattr(app, "exec") else app.exec_())
+
+
+if __name__ == "__main__":
+    main()
+````
+
+---
+
+### 64. `Z-Modules\icon-layout\run_test_Python.bat`
+
+* **文件名**：`run_test_Python.bat`
+* **相对路径**：`Z-Modules\icon-layout\run_test_Python.bat`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\run_test_Python.bat`
+* **文件类型**：Windows 批处理 (`.bat`)
+* **代码行数**：75 行
+
+````batch
+@echo off
+chcp 65001 >nul
+cd /d "%~dp0"
+setlocal enabledelayedexpansion
+
+set "py_count=0"
+
+:: 遍历当前目录下的所有 .py 文件并记录编号
+for %%f in (*.py) do (
+    set /a py_count+=1
+    set "py_!py_count!=%%f"
+)
+
+:: 判断文件数量
+if !py_count! equ 0 goto :no_py
+if !py_count! equ 1 (
+    set "target_py=!py_1!"
+    goto :run_py
+)
+
+:: 存在多个 Python 文件时，进入交互选择菜单
+:select_py
+cls
+echo ========================================================
+echo 检测到当前目录下存在 !py_count! 个 Python 脚本，请选择：
+echo ========================================================
+for /l %%i in (1, 1, !py_count!) do (
+    echo   [%%i] !py_%%i!
+)
+echo ========================================================
+echo.
+
+set "choice="
+set /p "choice=请输入要运行的脚本序号 (1-!py_count!): "
+
+:: 校验输入有效性
+if not defined choice goto :invalid_choice
+for /f "delims=0123456789" %%a in ("!choice!") do goto :invalid_choice
+if !choice! lss 1 goto :invalid_choice
+if !choice! gtr !py_count! goto :invalid_choice
+
+set "target_py=!py_%choice%!"
+goto :run_py
+
+:invalid_choice
+echo.
+echo [错误] 输入的序号无效，按任意键重新选择...
+pause >nul
+goto :select_py
+
+:run_py
+echo.
+echo ========================================================
+echo [已选定] !target_py!
+echo [运行中] 正在启动 Python 脚本...
+echo ========================================================
+echo.
+
+:: 运行选定的 Python 脚本
+python "!target_py!"
+
+echo.
+echo ========================================================
+echo [提示] 脚本执行完毕。终端保持就绪状态，可继续输入命令。
+echo ========================================================
+goto :keep_terminal
+
+:no_py
+echo ========================================================
+echo [错误] 当前目录下未找到任何 .py 文件！
+echo ========================================================
+goto :keep_terminal
+
+:keep_terminal
+cmd /k
 ````
 
 ---

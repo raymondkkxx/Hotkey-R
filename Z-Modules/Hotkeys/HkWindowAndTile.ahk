@@ -1,7 +1,7 @@
 #Requires AutoHotkey v2.0
 ; ==============================================================================
 ; 文件: Z-Modules\Hotkeys\HkWindowAndTile.ahk
-; 说明: F2/Win 分屏平铺、Win/Alt+左键槽位切换、长按 Esc+左键关标签、方向键+左键组合
+; 说明: F2/Win 分屏平铺、Win+D 当前屏最小化/恢复、Win/Alt+左键槽位切换、长按 Esc+左键关标签、方向键+左键组合
 ; ==============================================================================
 
 ; --- 1. 桌面全量分屏与槽位定向移动 (F2/Win 生态 & Windows Zoom) ---
@@ -69,13 +69,37 @@ F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Men
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
 F2 & c::LaunchCodePacker()
 
-; --- 1.1 Win + H / S / C / G 打开桌面指定项目（$ 强制走键盘钩子，屏蔽系统原功能） ---
+; --- 1.1 Win + D 仅最小化/恢复当前鼠标所在屏幕 & Win + H / S / C / G 打开桌面指定项目（$ 强制走键盘钩子，屏蔽系统原功能） ---
 #HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused)
+$#d::HandleWinD()
 $#h::HandleWinDesktopShortcut("Hotkey-R", "h")
 $#s::HandleWinDesktopShortcut("software-guide", "s")
 $#c::HandleWinDesktopShortcut("career", "c")
 $#g::HandleWinDesktopShortcut("graduation-project", "g")
 #HotIf
+
+HandleWinD() {
+    static lastFireTick := 0
+    static isRunning := false
+    if (isRunning)
+        return
+
+    nowTick := A_TickCount
+    if (lastFireTick > 0 && (nowTick - lastFireTick < 250)) {
+        KeyWait("d", "T2.0")
+        return
+    }
+
+    isRunning := true
+    lastFireTick := nowTick
+    try {
+        RadialCluster.HideAll()
+        WindowCycle.ToggleShowDesktopOnMouseMonitor()
+        KeyWait("d", "T2.0")
+    } finally {
+        isRunning := false
+    }
+}
 
 HandleWinDesktopShortcut(itemName, keyName) {
     static lastLaunchTicks := Map()

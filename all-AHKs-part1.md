@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2026-12-31 17:04:27  
+> **生成时间**：2027-01-01 15:04:38  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 32** | **32** 个文件 | **7984** 行 | 源码大小 **351.17 KB**）  
-> **全局总计**：共 **3** 卷 | **87** 个模块与脚本 | 总行数：**27375** 行 | 源码总大小：**1049.79 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 35** | **35** 个文件 | **9630** 行 | 源码大小 **412.41 KB**）  
+> **全局总计**：共 **3** 卷 | **103** 个模块与脚本 | 总行数：**31923** 行 | 源码总大小：**1219.12 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 32 | 32 | 7984 | 351.17 |
-| 2/3 | `all-AHKs-part2.md` | 33 ~ 50 | 18 | 9712 | 355.0 |
-| 3/3 | `all-AHKs-part3.md` | 51 ~ 87 | 37 | 9679 | 343.62 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 35 | 35 | 9630 | 412.41 |
+| 2/3 | `all-AHKs-part2.md` | 36 ~ 64 | 29 | 11214 | 405.03 |
+| 3/3 | `all-AHKs-part3.md` | 65 ~ 103 | 39 | 11079 | 401.68 |
 
 ---
 
@@ -21,18 +21,18 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.35 | 137 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 23.25 | 401 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 24.76 | 417 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 10.98 | 146 |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.54 | 141 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 23.57 | 406 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 25.12 | 423 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 11.19 | 153 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 4.28 | 105 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 23.23 | 284 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 23.57 | 287 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 52.13 | 1296 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 29.47 | 781 |
-| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 11.71 | 149 |
+| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 11.88 | 151 |
 | 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.85 | 254 |
 | 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 14.12 | 330 |
 | 15 | `RcHotkeys.ahk` | `Z-Lib\radialcluster\RcHotkeys.ahk` | AutoHotkey 脚本 | 1.84 | 50 |
@@ -45,14 +45,17 @@
 | 22 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
 | 23 | `Hotkeys.ahk` | `Z-Modules\Hotkeys.ahk` | AutoHotkey 脚本 | 0.86 | 17 |
 | 24 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
-| 25 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 4.55 | 72 |
-| 26 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 13.99 | 371 |
-| 27 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.8 | 322 |
-| 28 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
-| 29 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
-| 30 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 3.12 | 88 |
-| 31 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.1 | 146 |
-| 32 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
+| 25 | `NewsManager.ahk` | `Z-Modules\NewsManager.ahk` | AutoHotkey 脚本 | 15.02 | 401 |
+| 26 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 4.55 | 72 |
+| 27 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 13.99 | 371 |
+| 28 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.8 | 322 |
+| 29 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
+| 30 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
+| 31 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 3.12 | 88 |
+| 32 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.1 | 146 |
+| 33 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
+| 34 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
+| 35 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
 
 ---
 
@@ -64,7 +67,7 @@
 * **相对路径**：`Hotkey-R.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Hotkey-R.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：137 行
+* **代码行数**：141 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -104,7 +107,7 @@ if !A_IsAdmin {
 #Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
 #Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
 
-; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager) ---
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager, NewsManager) ---
 #Include Z-Modules\ClipboardWatcher.ahk
 #Include Z-Modules\TranslateService.ahk
 #Include Z-Modules\SiteSearch.ahk
@@ -118,6 +121,7 @@ if !A_IsAdmin {
 #Include Z-Modules\WindowListManager.ahk
 #Include Z-Modules\PromptManager.ahk
 #Include Z-Modules\PinnedClusterManager.ahk
+#Include Z-Modules\NewsManager.ahk
 
 ; --- 4. 键盘/鼠标与快捷键总表 (Hotkeys) ---
 #Include Z-Modules\Hotkeys.ahk
@@ -170,7 +174,10 @@ SetTimer(() => PromptManager.EnsureServerRunning(false), -950)
 PinnedClusterManager.Init()
 SetTimer(() => PinnedClusterManager.EnsureServerRunning(false), -1050)
 
-; 14. 脚本平滑热重载巡检与反馈浮窗
+; 14. 非阻塞预热新闻网站集合管理微服务 (127.0.0.1:15061)
+SetTimer(() => NewsManager.EnsureServerRunning(false), -1150)
+
+; 15. 脚本平滑热重载巡检与反馈浮窗
 if FileExist(PATH_ReloadFlag) {
     try FileDelete(PATH_ReloadFlag)
     SetTimer(() => SysUtils.ShowReloadSuccessGui(), -150)
@@ -214,7 +221,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：401 行
+* **代码行数**：406 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -580,6 +587,11 @@ global APP_NotificationServerPy  := A_ScriptDir "\Z-Modules\notification_server.
 global APP_WindowListServerPy    := A_ScriptDir "\Z-Modules\window_list_server.py"
 global APP_PinnedClusterServerPy := A_ScriptDir "\Z-Modules\pinned_cluster_server.py"
 
+global PATH_NewsDir              := A_ScriptDir "\Z-Modules\news"
+global PATH_NewsConfig           := A_ScriptDir "\Z-Modules\news\news_config.json"
+global PATH_NewsManagerVbs       := A_ScriptDir "\Z-Modules\news\run_news_manager.vbs"
+global APP_NewsManagerPy         := A_ScriptDir "\Z-Modules\news\news_manager.py"
+
 global PATH_PromptDir            := A_ScriptDir "\Z-Resources\prompts"
 global APP_PromptServerPy        := A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py"
 
@@ -628,7 +640,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：417 行
+* **代码行数**：423 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -918,7 +930,7 @@ global CFG_WpsTingjiOffsetY     := -152
 global CFG_WpsTingjiSize        := "w39 h39"
 
 ; [AZNude 站点搜索 (az.png)：位于顶部 wps-tingji 与 semiconductor 之间空位，可通过 icon_layout.py 拖动微调]
-global CFG_AzOffsetX            := 130
+global CFG_AzOffsetX            := 135
 global CFG_AzOffsetY            := 133
 global CFG_AzSize               := "w38 h38"
 
@@ -926,6 +938,11 @@ global CFG_AzSize               := "w38 h38"
 global CFG_GoogleScholarOffsetX := 90
 global CFG_GoogleScholarOffsetY := -158
 global CFG_GoogleScholarSize    := "w53 h49"
+
+; [Tech 新闻网站集合 (news-tech.png)：左键打开全部启用网站，右键呼出管理面板，可通过 icon_layout.py 拖动微调]
+global CFG_NewsTechOffsetX      := -155
+global CFG_NewsTechOffsetY      := 130
+global CFG_NewsTechSize         := "w44 h44"
 
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
@@ -986,6 +1003,7 @@ global PORT_Notification        := "15057"  ; 独立通知中心微服务端口
 global PORT_WindowList          := "15058"  ; 桌面窗口列表管理微服务端口
 global PORT_PromptManager       := "15059"  ; 独立提示词管理微服务端口
 global PORT_PinnedCluster       := "15060"  ; 固定置顶悬浮图标窗口微服务端口
+global PORT_NewsManager         := "15061"  ; 新闻网站集合管理微服务端口
 
 ; --- 核心路径与临时标记 ---
 global PATH_AppDir              := A_ScriptDir "\Z-Resources\"
@@ -1058,7 +1076,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：146 行
+* **代码行数**：153 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1207,6 +1225,13 @@ global ICON_Tile4         := ResolveIconPath("4.png")
 global ICON_Tile5         := ResolveIconPath("5.png")
 global ICON_Tile6         := ResolveIconPath("6.png")
 global ICON_CloseSession  := ResolveIconPath("close-session.png")
+
+; --- 新闻网站集合图标 ---
+global ICON_NewsTech      := ResolveIconPath(
+    "news-tech.png",
+    A_ScriptDir "\Z-Modules\news\tech\news-tech.png",
+    A_ScriptDir "\Z-Modules\news\news-tech.png"
+)
 ````
 
 ---
@@ -1623,7 +1648,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：284 行
+* **代码行数**：287 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1901,6 +1926,9 @@ class RadialCluster {
 
         ; 19. AZNude 站点搜索 (az.png：左键搜索剪贴板关键词/为空打开首页，右键打开首页，普通浏览器新窗口)
         this.AddItem("az",           "AzSearcher",              ICON_Az,          CFG_AzOffsetX,          CFG_AzOffsetY,          "TriggerAzSearch",           "TriggerAzHome",              "w38 h38", "AZ")
+
+        ; 20. Tech 新闻网站集合 (news-tech.png：左键在普通网页窗口打开全部启用网站，右键呼出管理面板)
+        this.AddItem("news_tech",    "NewsTechLauncher",        ICON_NewsTech,    CFG_NewsTechOffsetX,    CFG_NewsTechOffsetY,    "TriggerNewsTech",           "TriggerNewsTechManage",      "w44 h44", "新闻")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -4024,7 +4052,7 @@ TriggerMinimizeMonitorAll(*) {
 * **相对路径**：`Z-Lib\radialcluster\RcAliases.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcAliases.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：149 行
+* **代码行数**：151 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4176,6 +4204,8 @@ ShowWpsTingjiIcon(duration := -1)     => RadialCluster.ShowItem("wps_tingji", du
 HideWpsTingjiIcon(*)                    => RadialCluster.HideItem("wps_tingji")
 ShowAzIcon(duration := -1)            => RadialCluster.ShowItem("az", duration)
 HideAzIcon(*)                           => RadialCluster.HideItem("az")
+ShowNewsTechIcon(duration := -1)      => RadialCluster.ShowItem("news_tech", duration)
+HideNewsTechIcon(*)                     => RadialCluster.HideItem("news_tech")
 ````
 
 ---
@@ -6473,7 +6503,421 @@ class LauncherManager {
 
 ---
 
-### 25. `Z-Modules\PWAManager.ahk`
+### 25. `Z-Modules\NewsManager.ahk`
+
+* **文件名**：`NewsManager.ahk`
+* **相对路径**：`Z-Modules\NewsManager.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\NewsManager.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：401 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\NewsManager.ahk
+; 说明: 新闻网站集合管理器 AHK 桥接引擎 (端口 127.0.0.1:15061)
+;       - 左键图标：优先请求本地 HTTP /open，服务未就绪时直接解析 sites.json 用普通网页窗口批量打开
+;       - 右键图标：呼出独立新闻管理面板并定位到对应分类文件夹
+;       - 启动时以 --background 非阻塞预热，配合 30s 冷却防重复拉起
+; ==============================================================================
+
+class NewsManager {
+    static lastServerLaunchTick := 0
+    static serverLaunchCooldown := 30000
+    static isOpening            := false
+
+    static GetPort() {
+        global PORT_NewsManager
+        return IsSet(PORT_NewsManager) ? PORT_NewsManager : "15061"
+    }
+
+    static GetNewsDir() {
+        global PATH_NewsDir
+        return (IsSet(PATH_NewsDir) && PATH_NewsDir != "") ? PATH_NewsDir : (A_ScriptDir "\Z-Modules\news")
+    }
+
+    static GetConfigFile() {
+        global PATH_NewsConfig
+        return (IsSet(PATH_NewsConfig) && PATH_NewsConfig != "") ? PATH_NewsConfig : (this.GetNewsDir() "\news_config.json")
+    }
+
+    static GetServerScript() {
+        global APP_NewsManagerPy
+        return (IsSet(APP_NewsManagerPy) && APP_NewsManagerPy != "") ? APP_NewsManagerPy : (this.GetNewsDir() "\news_manager.py")
+    }
+
+    static NormalizeCategoryId(catId := "tech") {
+        cid := StrLower(Trim(String(catId), " `t`r`n"))
+        if (cid != "" && RegExMatch(cid, "^[a-z0-9][a-z0-9_-]*$"))
+            return cid
+        return ""
+    }
+
+    ; --- 呼出新闻管理面板 (可指定默认选中的分类或直接展开 setting 面板) ---
+    static Show(catId := "", openSetting := false) {
+        global PATH_NewsManagerVbs
+        RadialCluster.HideAll()
+
+        cid := (catId != "") ? this.NormalizeCategoryId(catId) : ""
+        port := this.GetPort()
+
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&mX, &mY)
+        CoordMode("Mouse", oldCoord)
+
+        endpoint := openSetting ? "/setting" : "/show"
+        payload := '{"category": "' . HttpHelper.EscapeJson(cid) . '", "x": ' . mX . ', "y": ' . mY . '}'
+
+        DllCall("User32\AllowSetForegroundWindow", "Int", -1)
+        res := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 200)
+        if (res != "" && InStr(res, "OK"))
+            return true
+
+        if this.EnsureServerRunning(true) {
+            res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 450)
+            if (res2 != "" && InStr(res2, "OK"))
+                return true
+        }
+
+        ; 最终兜底：直接通过 VBS 或 pythonw 拉起前台面板
+        serverScript := this.GetServerScript()
+        SplitPath(serverScript, , &workDir)
+        argStr := openSetting ? "--setting" : "--show"
+        if (cid != "")
+            argStr .= ' --category "' . cid . '"'
+
+        vbsPath := (IsSet(PATH_NewsManagerVbs) && PATH_NewsManagerVbs != "")
+            ? PATH_NewsManagerVbs
+            : (this.GetNewsDir() "\run_news_manager.vbs")
+        if FileExist(vbsPath) {
+            try {
+                Run('wscript.exe "' . vbsPath . '" ' . argStr, workDir)
+                return true
+            }
+        }
+
+        if FileExist(serverScript) {
+            pywExe := SysUtils.ResolveValidPythonw(workDir)
+            try {
+                Run('"' . pywExe . '" "' . serverScript . '" ' . argStr, workDir, "Hide")
+                return true
+            }
+        }
+
+        SysUtils.ShowTip("⚠️ 新闻管理面板服务未响应 (端口 " . port . ")", -2000)
+        return false
+    }
+
+    ; --- 用普通浏览器窗口打开指定分类下全部已启用的新闻网站 ---
+    static OpenCategory(catId := "tech") {
+        RadialCluster.HideAll()
+
+        if (this.isOpening)
+            return
+
+        cid := this.NormalizeCategoryId(catId)
+        if (cid == "")
+            cid := "tech"
+
+        this.isOpening := true
+        try {
+            port := this.GetPort()
+            payload := '{"category": "' . HttpHelper.EscapeJson(cid) . '"}'
+            res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/open", payload, false, 200)
+            if (res != "" && InStr(res, "OK"))
+                return
+
+            ; 服务未就绪时由 AHK 直接解析 sites.json 秒开，并异步预热后台服务
+            this.OpenCategoryDirect(cid)
+            SetTimer(() => NewsManager.EnsureServerRunning(false), -50)
+        } finally {
+            this.isOpening := false
+        }
+    }
+
+    ; --- 直接读取 Z-Modules\news\<catId>\sites.json 并在普通网页窗口批量打开 ---
+    static OpenCategoryDirect(catId := "tech") {
+        sitesFile := this.GetNewsDir() "\" catId "\sites.json"
+        if !FileExist(sitesFile) {
+            SysUtils.ShowTip("⚠️ 未找到新闻分类配置：`n" . sitesFile, 2200)
+            return false
+        }
+
+        content := ""
+        try content := FileRead(sitesFile, "UTF-8")
+        if (Trim(content, " `t`r`n") == "") {
+            SysUtils.ShowTip("⚠️ 新闻分类配置为空：" . catId, 2000)
+            return false
+        }
+
+        defaultBrowser := this.LoadDefaultBrowser()
+        parsed := this.ParseSitesJson(content, catId, defaultBrowser)
+        if (parsed.urls.Length == 0) {
+            SysUtils.ShowTip("⚠️ 分类 [" . parsed.name . "] 下没有已启用的有效网站", 2000)
+            return false
+        }
+
+        browserExe := this.ResolveBrowserExe(parsed.browser)
+        if (browserExe == "") {
+            SysUtils.ShowTip("❌ 未在系统中找到可用的 Chrome / Edge / Firefox 浏览器", 2200)
+            return false
+        }
+
+        urlArgs := ""
+        for u in parsed.urls {
+            safeUrl := StrReplace(u, '"', "%22")
+            urlArgs .= ' "' . safeUrl . '"'
+        }
+
+        newWinFlag := InStr(StrLower(browserExe), "firefox.exe") ? "-new-window" : "--new-window"
+        try {
+            Run('"' . browserExe . '" ' . newWinFlag . urlArgs)
+            SysUtils.ShowTip("📰 已在普通网页窗口打开 [" . parsed.name . "] 的 " . parsed.urls.Length . " 个网站", 1800)
+            return true
+        } catch as err {
+            SysUtils.ShowTip("❌ 打开新闻网站失败：" . err.Message, 2200)
+            return false
+        }
+    }
+
+    static LoadDefaultBrowser() {
+        cfgFile := this.GetConfigFile()
+        if !FileExist(cfgFile)
+            return "chrome"
+
+        content := ""
+        try content := FileRead(cfgFile, "UTF-8")
+        if (content == "")
+            return "chrome"
+
+        if RegExMatch(content, 'i)"default_browser"\s*:\s*"(chrome|edge|firefox)"', &m)
+            return StrLower(m[1])
+        return "chrome"
+    }
+
+    static ParseSitesJson(content, fallbackName := "tech", defaultBrowser := "chrome") {
+        res := { name: fallbackName, browser: defaultBrowser, urls: [] }
+
+        ; 1. 优先使用 Windows htmlfile COM 原生 JSON.parse
+        try {
+            html := ComObject("htmlfile")
+            html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+            jsObj := html.parentWindow.JSON.parse(content)
+
+            try {
+                rawName := jsObj.name
+                if (Type(rawName) == "String" && Trim(rawName) != "")
+                    res.name := Trim(rawName)
+            }
+            try {
+                rawBrowser := jsObj.browser
+                if (Type(rawBrowser) == "String" && RegExMatch(Trim(rawBrowser), "i)^(chrome|edge|firefox)$"))
+                    res.browser := StrLower(Trim(rawBrowser))
+            }
+
+            jsSites := jsObj
+            try {
+                if IsObject(jsObj.sites)
+                    jsSites := jsObj.sites
+            }
+
+            len := 0
+            try len := Integer(jsSites.length)
+            Loop len {
+                item := jsSites[A_Index - 1]
+                isEnabled := true
+                try {
+                    rawEn := item.enabled
+                    if (rawEn != "")
+                        isEnabled := rawEn ? true : false
+                }
+                if (!isEnabled)
+                    continue
+
+                rawUrl := ""
+                try rawUrl := item.url
+                if (Type(rawUrl) != "String")
+                    continue
+                cleanUrl := this.SanitizeUrl(rawUrl)
+                if (cleanUrl != "")
+                    res.urls.Push(cleanUrl)
+            }
+            return res
+        }
+
+        ; 2. 兜底回退：正则容错解析
+        return this.ParseSitesJsonFallback(content, fallbackName, defaultBrowser)
+    }
+
+    static ParseSitesJsonFallback(content, fallbackName := "tech", defaultBrowser := "chrome") {
+        res := { name: fallbackName, browser: defaultBrowser, urls: [] }
+
+        sitesPos := InStr(content, '"sites"')
+        headPart := (sitesPos > 1) ? SubStr(content, 1, sitesPos - 1) : content
+        if RegExMatch(headPart, '"name"\s*:\s*"([^"]+)"', &mName)
+            res.name := this.UnescapeJsonStr(mName[1])
+        if RegExMatch(headPart, 'i)"browser"\s*:\s*"(chrome|edge|firefox)"', &mBr)
+            res.browser := StrLower(mBr[1])
+
+        pos := 1
+        while RegExMatch(content, 's)\{([^{}]+)\}', &blockMatch, pos) {
+            block := blockMatch[1]
+            pos := blockMatch.Pos + blockMatch.Len
+
+            if !RegExMatch(block, '"url"\s*:\s*"([^"]+)"', &mUrl)
+                continue
+
+            isEnabled := true
+            if RegExMatch(block, 'i)"enabled"\s*:\s*(true|false)', &mEn)
+                isEnabled := (StrLower(mEn[1]) == "true")
+            if (!isEnabled)
+                continue
+
+            cleanUrl := this.SanitizeUrl(this.UnescapeJsonStr(mUrl[1]))
+            if (cleanUrl != "")
+                res.urls.Push(cleanUrl)
+        }
+        return res
+    }
+
+    static SanitizeUrl(rawUrl) {
+        u := Trim(RegExReplace(String(rawUrl), "[\r\n\t]+", ""), " ")
+        if (u == "")
+            return ""
+        if (SubStr(u, 1, 2) == "//")
+            u := "https:" . u
+        else if !InStr(u, "://")
+            u := "https://" . u
+        u := StrReplace(StrReplace(u, " ", "%20"), '"', "%22")
+        if !RegExMatch(u, "i)^https?://")
+            return ""
+        return u
+    }
+
+    static UnescapeJsonStr(str) {
+        str := StrReplace(str, "\/", "/")
+        str := StrReplace(str, '\"', '"')
+        str := StrReplace(str, "\\", "\")
+        return str
+    }
+
+    static ResolveBrowserExe(browserPref := "chrome") {
+        global PATH_Chrome, PATH_Edge, PATH_Firefox
+
+        pref := StrLower(Trim(String(browserPref)))
+        if (pref != "edge" && pref != "firefox")
+            pref := "chrome"
+
+        order := [pref]
+        for b in ["chrome", "edge", "firefox"] {
+            if (b != pref)
+                order.Push(b)
+        }
+
+        for b in order {
+            switch b {
+                case "chrome":
+                    if (IsSet(PATH_Chrome) && PATH_Chrome != "" && FileExist(PATH_Chrome))
+                        return PATH_Chrome
+                    for p in [
+                        EnvGet("LOCALAPPDATA") "\Google\Chrome\Application\chrome.exe",
+                        A_ProgramFiles "\Google\Chrome\Application\chrome.exe",
+                        EnvGet("ProgramFiles(x86)") "\Google\Chrome\Application\chrome.exe"
+                    ] {
+                        if (p != "" && FileExist(p))
+                            return p
+                    }
+                case "edge":
+                    if (IsSet(PATH_Edge) && PATH_Edge != "" && FileExist(PATH_Edge))
+                        return PATH_Edge
+                    for p in [
+                        EnvGet("ProgramFiles(x86)") "\Microsoft\Edge\Application\msedge.exe",
+                        A_ProgramFiles "\Microsoft\Edge\Application\msedge.exe",
+                        EnvGet("LOCALAPPDATA") "\Microsoft\Edge\Application\msedge.exe"
+                    ] {
+                        if (p != "" && FileExist(p))
+                            return p
+                    }
+                case "firefox":
+                    if (IsSet(PATH_Firefox) && PATH_Firefox != "" && FileExist(PATH_Firefox))
+                        return PATH_Firefox
+                    for p in [
+                        A_ProgramFiles "\Mozilla Firefox\firefox.exe",
+                        EnvGet("ProgramFiles(x86)") "\Mozilla Firefox\firefox.exe",
+                        EnvGet("LOCALAPPDATA") "\Mozilla Firefox\firefox.exe"
+                    ] {
+                        if (p != "" && FileExist(p))
+                            return p
+                    }
+            }
+        }
+        return ""
+    }
+
+    ; --- 确保本地 Python 新闻管理服务后台运行 (127.0.0.1:15061，30s 冷却 + 非阻塞可选) ---
+    static EnsureServerRunning(waitReady := true) {
+        port := this.GetPort()
+
+        try {
+            http := ComObject("WinHttp.WinHttpRequest.5.1")
+            http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+            http.SetTimeouts(80, 80, 80, 120)
+            http.Send()
+            if (http.Status == 200) {
+                this.lastServerLaunchTick := 0
+                return true
+            }
+        }
+
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
+            return false
+
+        serverScript := this.GetServerScript()
+        if !FileExist(serverScript)
+            return false
+
+        this.lastServerLaunchTick := A_TickCount
+        SplitPath(serverScript, , &workDir)
+        pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+        try {
+            Run('"' . pywExe . '" "' . serverScript . '" --background', workDir, "Hide")
+            if (!waitReady)
+                return false
+
+            Loop 20 {
+                Sleep(100)
+                try {
+                    http := ComObject("WinHttp.WinHttpRequest.5.1")
+                    http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+                    http.SetTimeouts(80, 80, 80, 120)
+                    http.Send()
+                    if (http.Status == 200) {
+                        this.lastServerLaunchTick := 0
+                        return true
+                    }
+                }
+            }
+        } catch {
+            return false
+        }
+        return false
+    }
+}
+
+; --- 全局回调别名 (供 RadialCluster 悬浮图标与后续新分类复用) ---
+TriggerNewsTech(*)             => NewsManager.OpenCategory("tech")
+TriggerNewsTechManage(*)       => NewsManager.Show("tech")
+TriggerNewsCategory(catId)     => NewsManager.OpenCategory(catId)
+OpenNewsCategoryManager(catId) => NewsManager.Show(catId)
+TriggerNewsManager(*)          => NewsManager.Show("")
+OpenNewsManagerSetting(*)      => NewsManager.Show("", true)
+````
+
+---
+
+### 26. `Z-Modules\PWAManager.ahk`
 
 * **文件名**：`PWAManager.ahk`
 * **相对路径**：`Z-Modules\PWAManager.ahk`
@@ -6558,7 +7002,7 @@ TriggerToggleChromeAppMode(*) => PWAManager.ToggleChromeAppMode(true)
 
 ---
 
-### 26. `Z-Modules\PinnedClusterManager.ahk`
+### 27. `Z-Modules\PinnedClusterManager.ahk`
 
 * **文件名**：`PinnedClusterManager.ahk`
 * **相对路径**：`Z-Modules\PinnedClusterManager.ahk`
@@ -6943,7 +7387,7 @@ TriggerPinRadialCluster(*) => PinnedClusterManager.ShowFromRadialCluster()
 
 ---
 
-### 27. `Z-Modules\PromptManager.ahk`
+### 28. `Z-Modules\PromptManager.ahk`
 
 * **文件名**：`PromptManager.ahk`
 * **相对路径**：`Z-Modules\PromptManager.ahk`
@@ -7279,7 +7723,7 @@ OpenPromptManagerSetting(*) => PromptManager.Show(true)
 
 ---
 
-### 28. `Z-Modules\SiteSearch.ahk`
+### 29. `Z-Modules\SiteSearch.ahk`
 
 * **文件名**：`SiteSearch.ahk`
 * **相对路径**：`Z-Modules\SiteSearch.ahk`
@@ -7307,7 +7751,7 @@ OpenPromptManagerSetting(*) => PromptManager.Show(true)
 
 ---
 
-### 29. `Z-Modules\TranslateService.ahk`
+### 30. `Z-Modules\TranslateService.ahk`
 
 * **文件名**：`TranslateService.ahk`
 * **相对路径**：`Z-Modules\TranslateService.ahk`
@@ -7614,7 +8058,7 @@ TriggerChatTTS(*) {
 
 ---
 
-### 30. `Z-Modules\WindowListManager.ahk`
+### 31. `Z-Modules\WindowListManager.ahk`
 
 * **文件名**：`WindowListManager.ahk`
 * **相对路径**：`Z-Modules\WindowListManager.ahk`
@@ -7716,7 +8160,7 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 
 ---
 
-### 31. `Z-Modules\WindowTileManager.ahk`
+### 32. `Z-Modules\WindowTileManager.ahk`
 
 * **文件名**：`WindowTileManager.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
@@ -7875,7 +8319,7 @@ TriggerTile6(*) => WindowTileManager.Tile(6)
 
 ---
 
-### 32. `Z-Modules\notification_server.py`
+### 33. `Z-Modules\notification_server.py`
 
 * **文件名**：`notification_server.py`
 * **相对路径**：`Z-Modules\notification_server.py`
@@ -8451,6 +8895,1250 @@ def main():
     g_bridge.play_sound_signal.connect(SoundPlayer.play)
 
     tray_ctrl = NotificationTrayController(app, toast)
+
+    t = threading.Thread(target=run_http_server, daemon=True)
+    t.start()
+
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()
+````
+
+---
+
+### 34. `Z-Modules\pinned_cluster_config.json`
+
+* **文件名**：`pinned_cluster_config.json`
+* **相对路径**：`Z-Modules\pinned_cluster_config.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_config.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：3 行
+
+````json
+{
+  "transparency": 95
+}
+````
+
+---
+
+### 35. `Z-Modules\pinned_cluster_server.py`
+
+* **文件名**：`pinned_cluster_server.py`
+* **相对路径**：`Z-Modules\pinned_cluster_server.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\pinned_cluster_server.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：1215 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Pinned Radial Cluster Window Service for Hotkey-R Project
+Path: Z-Modules/pinned_cluster_server.py
+Port: 127.0.0.1:15060
+"""
+
+import os
+import re
+import sys
+import json
+import time
+import socket
+import atexit
+import subprocess
+import threading
+from pathlib import Path
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+import ctypes
+from ctypes import wintypes
+
+PORT = 15060
+DEFAULT_TRANSPARENCY = 30      # Default 30% transparency (70% opacity)
+EDGE_PADDING = 10              # Strict 10px padding around icon bounding box
+WINDOW_TITLE = "RaymondPinnedCluster"
+ACTION_MSG_NAME = "RAYMOND_PINNED_CLUSTER_ACTION"
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = SCRIPT_DIR.parent
+CONFIG_FILE = SCRIPT_DIR / "pinned_cluster_config.json"
+ACTION_FILE = SCRIPT_DIR / "pinned_action.json"
+MUTEX_NAME = "Local\\Raymond_PinnedClusterService_Mutex_15060"
+
+# ------------------------------------------------------------------------------
+# 1. Win32 API & Single Instance Guard
+# ------------------------------------------------------------------------------
+kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+user32 = ctypes.WinDLL("user32", use_last_error=True)
+
+class MONITORINFOEXW(ctypes.Structure):
+    _fields_ = [
+        ("cbSize", wintypes.DWORD),
+        ("rcMonitor", wintypes.RECT),
+        ("rcWork", wintypes.RECT),
+        ("dwFlags", wintypes.DWORD),
+        ("szDevice", wintypes.WCHAR * 32),
+    ]
+
+kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
+kernel32.CreateMutexW.restype = wintypes.HANDLE
+kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+kernel32.CloseHandle.restype = wintypes.BOOL
+
+user32.MonitorFromPoint.argtypes = [wintypes.POINT, wintypes.DWORD]
+user32.MonitorFromPoint.restype = wintypes.HMONITOR
+user32.GetMonitorInfoW.argtypes = [wintypes.HMONITOR, ctypes.POINTER(MONITORINFOEXW)]
+user32.GetMonitorInfoW.restype = wintypes.BOOL
+user32.GetCursorPos.argtypes = [ctypes.POINTER(wintypes.POINT)]
+user32.GetCursorPos.restype = wintypes.BOOL
+user32.SetWindowPos.argtypes = [
+    wintypes.HWND, wintypes.HWND,
+    ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+    wintypes.UINT
+]
+user32.SetWindowPos.restype = wintypes.BOOL
+user32.GetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int]
+user32.GetWindowLongPtrW.restype = ctypes.c_ssize_t
+user32.SetWindowLongPtrW.argtypes = [wintypes.HWND, ctypes.c_int, ctypes.c_ssize_t]
+user32.SetWindowLongPtrW.restype = ctypes.c_ssize_t
+user32.RegisterWindowMessageW.argtypes = [wintypes.LPCWSTR]
+user32.RegisterWindowMessageW.restype = wintypes.UINT
+user32.PostMessageW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+user32.PostMessageW.restype = wintypes.BOOL
+user32.IsWindow.argtypes = [wintypes.HWND]
+user32.IsWindow.restype = wintypes.BOOL
+
+WM_PINNED_ACTION = user32.RegisterWindowMessageW(ACTION_MSG_NAME)
+g_mutex = None
+
+
+def enforce_strict_single_instance():
+    global g_mutex
+    try:
+        with socket.create_connection(("127.0.0.1", PORT), timeout=0.25) as s:
+            s.sendall(b"GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n")
+            resp = s.recv(512)
+            if b"OK" in resp:
+                sys.exit(0)
+    except Exception:
+        pass
+
+    g_mutex = kernel32.CreateMutexW(None, True, MUTEX_NAME)
+    if ctypes.get_last_error() == 183:
+        sys.exit(0)
+
+
+enforce_strict_single_instance()
+
+
+def cleanup_mutex():
+    global g_mutex
+    if g_mutex:
+        kernel32.CloseHandle(g_mutex)
+        g_mutex = None
+
+
+atexit.register(cleanup_mutex)
+
+
+# ------------------------------------------------------------------------------
+# 2. Qt Adaptive Import (PySide6 / PyQt6 / PyQt5)
+# ------------------------------------------------------------------------------
+try:
+    from PySide6 import QtCore, QtGui, QtWidgets
+    from PySide6.QtCore import Qt, QTimer, Signal, QRect
+    from PySide6.QtWidgets import (
+        QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
+        QPushButton, QMenu, QSystemTrayIcon, QSlider, QFrame
+    )
+    from PySide6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush
+except ImportError:
+    try:
+        from PyQt6 import QtCore, QtGui, QtWidgets
+        from PyQt6.QtCore import Qt, QTimer, pyqtSignal as Signal, QRect
+        from PyQt6.QtWidgets import (
+            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
+            QPushButton, QMenu, QSystemTrayIcon, QSlider, QFrame
+        )
+        from PyQt6.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush
+    except ImportError:
+        from PyQt5 import QtCore, QtGui, QtWidgets
+        from PyQt5.QtCore import Qt, QTimer, pyqtSignal as Signal, QRect
+        from PyQt5.QtWidgets import (
+            QApplication, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
+            QPushButton, QMenu, QSystemTrayIcon, QSlider, QFrame
+        )
+        from PyQt5.QtGui import QIcon, QFont, QCursor, QColor, QPixmap, QPainter, QBrush
+
+if hasattr(Qt, "WindowType"):
+    FLAG_POPUP = (
+        Qt.WindowType.FramelessWindowHint
+        | Qt.WindowType.WindowStaysOnTopHint
+        | Qt.WindowType.Tool
+    )
+    if hasattr(Qt.WindowType, "WindowDoesNotAcceptFocus"):
+        FLAG_POPUP |= Qt.WindowType.WindowDoesNotAcceptFocus
+    WA_TRANSLUCENT = Qt.WidgetAttribute.WA_TranslucentBackground
+    CURSOR_POINTER = Qt.CursorShape.PointingHandCursor
+    CURSOR_SIZEALL = Qt.CursorShape.SizeAllCursor
+    MOUSE_LEFT = Qt.MouseButton.LeftButton
+    MOUSE_RIGHT = Qt.MouseButton.RightButton
+    TRAY_TRIGGER = QSystemTrayIcon.ActivationReason.Trigger
+    ORIENT_HORIZONTAL = Qt.Orientation.Horizontal
+    ALIGN_CENTER = Qt.AlignmentFlag.AlignCenter
+    SMOOTH_TRANSFORM = Qt.TransformationMode.SmoothTransformation
+    KEEP_ASPECT = Qt.AspectRatioMode.KeepAspectRatio
+else:
+    FLAG_POPUP = Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | Qt.Tool
+    if hasattr(Qt, "WindowDoesNotAcceptFocus"):
+        FLAG_POPUP |= Qt.WindowDoesNotAcceptFocus
+    WA_TRANSLUCENT = Qt.WA_TranslucentBackground
+    CURSOR_POINTER = Qt.PointingHandCursor
+    CURSOR_SIZEALL = Qt.SizeAllCursor
+    MOUSE_LEFT = Qt.LeftButton
+    MOUSE_RIGHT = Qt.RightButton
+    TRAY_TRIGGER = QSystemTrayIcon.Trigger
+    ORIENT_HORIZONTAL = Qt.Horizontal
+    ALIGN_CENTER = Qt.AlignCenter
+    SMOOTH_TRANSFORM = Qt.SmoothTransformation
+    KEEP_ASPECT = Qt.KeepAspectRatio
+
+FONT_STYLE_BASE = 'font-family: "Consolas", "Microsoft YaHei UI", monospace;'
+PALETTE_BLACK = "#18181B"
+PALETTE_ROSE = "#E11D48"
+PALETTE_ROSE_LIGHT = "#FB7185"
+PALETTE_ORANGE = "#C2410C"
+PALETTE_ORANGE_LIGHT = "#FB923C"
+BLOOD_ORANGE = "#FF4500"
+BLOOD_ORANGE_HOVER = "#FF6A33"
+BLOOD_ORANGE_ACTIVE = "#DC2626"
+
+
+def make_ui_font(pt_size: float, bold: bool = False) -> QFont:
+    f = QFont()
+    f.setFamilies(["Consolas", "Microsoft YaHei UI"])
+    f.setPointSizeF(pt_size)
+    if bold:
+        f.setBold(True)
+    return f
+
+
+def clamp_transparency(val: int) -> int:
+    try:
+        v = int(val)
+    except Exception:
+        v = DEFAULT_TRANSPARENCY
+    return max(0, min(95, v))
+
+
+def load_saved_transparency() -> int:
+    if CONFIG_FILE.exists():
+        try:
+            data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and "transparency" in data:
+                return clamp_transparency(data["transparency"])
+        except Exception:
+            pass
+    return DEFAULT_TRANSPARENCY
+
+
+def save_transparency_config(transparency: int):
+    try:
+        data = {}
+        if CONFIG_FILE.exists():
+            try:
+                old = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+                if isinstance(old, dict):
+                    data = old
+            except Exception:
+                pass
+        data["transparency"] = clamp_transparency(transparency)
+        CONFIG_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def resolve_tray_icon() -> QIcon:
+    candidates = [
+        PROJECT_DIR / "Z-Resources" / "photo" / "padlock.png",
+        PROJECT_DIR / "photo" / "padlock.png",
+        PROJECT_DIR / "Z-Resources" / "photo" / "raymond.png",
+    ]
+    for p in candidates:
+        if p.exists():
+            ico = QIcon(str(p))
+            if not ico.isNull():
+                return ico
+
+    pm = QPixmap(32, 32)
+    pm.fill(Qt.GlobalColor.transparent if hasattr(Qt, "GlobalColor") else Qt.transparent)
+    painter = QPainter(pm)
+    painter.setRenderHint(
+        QPainter.RenderHint.Antialiasing if hasattr(QPainter, "RenderHint") else QPainter.Antialiasing
+    )
+    painter.setBrush(QBrush(QColor(PALETTE_BLACK)))
+    painter.setPen(Qt.PenStyle.NoPen if hasattr(Qt, "PenStyle") else Qt.NoPen)
+    painter.drawRoundedRect(4, 12, 24, 16, 4, 4)
+    painter.setBrush(QBrush(QColor(PALETTE_ROSE)))
+    painter.drawRoundedRect(10, 4, 12, 10, 5, 5)
+    painter.end()
+    return QIcon(pm)
+
+
+def _resolve_icon_candidate(raw_token: str) -> str:
+    """Resolve an AHK icon filename or relative path fragment to an existing image file."""
+    cleaned = raw_token.strip().strip('"').strip("'").lstrip("\\/")
+    if not cleaned:
+        return ""
+
+    # Normalize relative fragments such as "Z-Resources\photo\foo.png" or "photo\foo.png"
+    rel_path = Path(cleaned)
+    candidates = []
+    if rel_path.is_absolute():
+        candidates.append(rel_path)
+    else:
+        candidates.append(PROJECT_DIR / rel_path)
+        name_only = rel_path.name
+        candidates.extend([
+            PROJECT_DIR / "Z-Resources" / "photo" / name_only,
+            PROJECT_DIR / "photo" / name_only,
+            PROJECT_DIR / name_only,
+        ])
+
+    for cand in candidates:
+        if cand.is_file():
+            return str(cand)
+    return ""
+
+
+def _parse_ahk_icon_map(site_cfg_path: Path) -> dict:
+    """Parse ICON_* definitions (both ResolveIconPath(...) and direct paths) from SiteConfigs.ahk."""
+    icons_map = {}
+    if not site_cfg_path.exists():
+        return icons_map
+
+    text = site_cfg_path.read_text(encoding="utf-8", errors="ignore")
+    # Strip single-line ';' comments so commented paths don't interfere
+    text_no_comments = re.sub(r'(?m)(?:^|\s);[^\r\n]*', '', text)
+
+    # 1. Match single-line or multi-line ResolveIconPath("a.png", ... "b.png")
+    resolve_pat = re.compile(
+        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*ResolveIconPath\s*\((.*?)\)',
+        re.DOTALL,
+    )
+    for m in resolve_pat.finditer(text_no_comments):
+        var_name = m.group(1)
+        args_body = m.group(2)
+        for qm in re.finditer(r'"([^"\r\n]+)"', args_body):
+            resolved = _resolve_icon_candidate(qm.group(1))
+            if resolved:
+                icons_map[var_name] = resolved
+                break
+
+    # 2. Fallback: direct path assignments containing image filenames (e.g. A_ScriptDir "\...\foo.png")
+    direct_pat = re.compile(
+        r'(?:global\s+)?(ICON_[A-Za-z0-9_]+)\s*:=\s*([^\r\n]+)'
+    )
+    for m in direct_pat.finditer(text_no_comments):
+        var_name = m.group(1)
+        if var_name in icons_map:
+            continue
+        rhs = m.group(2)
+        for qm in re.finditer(r'"([^"\r\n]+\.(?:png|ico|jpg|jpeg|bmp|webp))"', rhs, re.IGNORECASE):
+            resolved = _resolve_icon_candidate(qm.group(1))
+            if resolved:
+                icons_map[var_name] = resolved
+                break
+
+    return icons_map
+
+
+# ------------------------------------------------------------------------------
+# 3. Fallback AHK Cluster Definition Loader (Syncs with Settings/SiteConfigs/RadialCluster)
+# ------------------------------------------------------------------------------
+def load_cluster_items_from_ahk() -> list:
+    settings_path = PROJECT_DIR / "Z-Config" / "Settings.ahk"
+    site_cfg_path = PROJECT_DIR / "Z-Config" / "SiteConfigs.ahk"
+    cluster_path = PROJECT_DIR / "Z-Lib" / "RadialCluster.ahk"
+
+    vars_map = {}
+    if settings_path.exists():
+        text = settings_path.read_text(encoding="utf-8", errors="ignore")
+        for m in re.finditer(r'global\s+(CFG_[A-Za-z0-9_]+)\s*:=\s*([^\r\n;]+)', text):
+            name = m.group(1)
+            raw_val = m.group(2).strip()
+            if raw_val.startswith('"') and raw_val.endswith('"'):
+                vars_map[name] = raw_val.strip('"')
+            else:
+                try:
+                    vars_map[name] = int(raw_val)
+                except ValueError:
+                    vars_map[name] = raw_val
+
+    icons_map = _parse_ahk_icon_map(site_cfg_path)
+
+    items = []
+    if cluster_path.exists():
+        text = cluster_path.read_text(encoding="utf-8", errors="ignore")
+        pattern = re.compile(
+            r'this\.AddItem\(\s*"([^"]+)"\s*,\s*"([^"]+)"\s*,\s*(ICON_[A-Za-z0-9_]+)\s*,'
+            r'\s*(CFG_[A-Za-z0-9_]+)\s*,\s*(CFG_[A-Za-z0-9_]+)\s*,\s*"([^"]*)"\s*,'
+            r'\s*"([^"]*)"\s*(?:,\s*"([^"]*)")?\s*(?:,\s*"([^"]*)")?\s*(?:,\s*(true|false))?'
+        )
+        for m in pattern.finditer(text):
+            item_id = m.group(1)
+            if item_id == "original":
+                continue
+            title = m.group(2)
+            icon_var = m.group(3)
+            off_x = vars_map.get(m.group(4), 0)
+            off_y = vars_map.get(m.group(5), 0)
+            size_opt = m.group(8) or "h44 w-1"
+            fallback = m.group(9) or item_id
+            is_special = (m.group(10) == "true")
+
+            if not isinstance(off_x, int) or not isinstance(off_y, int):
+                continue
+            if off_y >= 230:
+                continue
+
+            h_match = re.search(r'h(\d+)', size_opt)
+            target_h = int(h_match.group(1)) if h_match else 44
+            icon_path = icons_map.get(icon_var, "")
+
+            w, h = target_h, target_h
+            if icon_path and os.path.exists(icon_path):
+                pm = QPixmap(icon_path)
+                if not pm.isNull() and pm.height() > 0:
+                    w = max(16, int(round(pm.width() * (target_h / pm.height()))))
+                    h = target_h
+
+            rel_x = off_x - w if is_special else off_x
+            rel_y = off_y - (h // 2) if is_special else off_y
+
+            items.append({
+                "id": item_id,
+                "title": title,
+                "icon_path": icon_path,
+                "x": rel_x,
+                "y": rel_y,
+                "w": w,
+                "h": h,
+                "fallback": fallback,
+            })
+
+    if not any(it["id"] == "padlock" for it in items):
+        pad_path = ""
+        for base in (PROJECT_DIR / "Z-Resources" / "photo", PROJECT_DIR / "photo"):
+            cand = base / "padlock.png"
+            if cand.exists():
+                pad_path = str(cand)
+                break
+        items.append({
+            "id": "padlock",
+            "title": "Unpin Cluster",
+            "icon_path": pad_path,
+            "x": 182,
+            "y": -162,
+            "w": 42,
+            "h": 42,
+            "fallback": "Lock",
+        })
+
+    return items
+
+
+# ------------------------------------------------------------------------------
+# 4. Interactive Cluster Icon Widget
+# ------------------------------------------------------------------------------
+class ClusterIconButton(QLabel):
+    clicked = Signal(str, str)  # (item_id, "left" | "right")
+
+    def __init__(self, item: dict, is_dark: bool = True, parent=None):
+        super().__init__(parent)
+        self.item_id = item["id"]
+        self.item_title = item.get("title", self.item_id)
+        self.icon_path = item.get("icon_path", "")
+        self.fallback = item.get("fallback", self.item_id)
+        self.target_w = max(16, int(item.get("w", 44)))
+        self.target_h = max(16, int(item.get("h", 44)))
+        self.is_dark = is_dark
+
+        self.setFixedSize(self.target_w, self.target_h)
+        self.setAlignment(ALIGN_CENTER)
+        self.setCursor(CURSOR_POINTER)
+        self.setToolTip(
+            "取消固定并关闭窗口" if self.item_id == "padlock" else self.item_title
+        )
+
+        self._load_visual()
+        self.update_theme(is_dark)
+
+    def _load_visual(self):
+        resolved_path = self.icon_path
+        if not (resolved_path and os.path.exists(resolved_path)) and resolved_path:
+            resolved_path = _resolve_icon_candidate(os.path.basename(resolved_path))
+
+        if resolved_path and os.path.exists(resolved_path):
+            pm = QPixmap(resolved_path)
+            if not pm.isNull():
+                scaled = pm.scaled(
+                    self.target_w,
+                    self.target_h,
+                    KEEP_ASPECT,
+                    SMOOTH_TRANSFORM,
+                )
+                self.setPixmap(scaled)
+                return
+        self.setText(self.fallback)
+        self.setFont(make_ui_font(8.0, bold=True))
+        self.setMaximumWidth(16777215)
+        self.adjustSize()
+        self.setFixedSize(max(self.target_w, self.width() + 6), self.target_h)
+
+    def update_theme(self, is_dark: bool):
+        self.is_dark = is_dark
+        fg = "#F4F4F5" if is_dark else PALETTE_BLACK
+        hover_bg = (
+            "rgba(244, 63, 94, 48)"
+            if self.item_id == "padlock"
+            else ("rgba(255, 255, 255, 32)" if is_dark else "rgba(24, 24, 27, 20)")
+        )
+        self.setStyleSheet(f"""
+            QLabel {{
+                {FONT_STYLE_BASE}
+                color: {fg};
+                background-color: transparent;
+                border-radius: 7px;
+            }}
+            QLabel:hover {{
+                background-color: {hover_bg};
+            }}
+        """)
+
+    def mousePressEvent(self, event):
+        btn = event.button()
+        if btn in (MOUSE_LEFT, MOUSE_RIGHT):
+            event.accept()
+            return
+        super().mousePressEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        btn = event.button()
+        if btn == MOUSE_LEFT:
+            event.accept()
+            if self.rect().contains(event.pos()):
+                self.clicked.emit(self.item_id, "left")
+            return
+        if btn == MOUSE_RIGHT:
+            event.accept()
+            if self.rect().contains(event.pos()):
+                self.clicked.emit(self.item_id, "right")
+            return
+        super().mouseReleaseEvent(event)
+
+
+# ------------------------------------------------------------------------------
+# 5. Thread-Safe HTTP Bridge & Pinned Cluster Window
+# ------------------------------------------------------------------------------
+class PinnedBridge(QtCore.QObject):
+    show_signal = Signal(dict)
+    move_signal = Signal(dict)
+    hide_signal = Signal()
+    toggle_setting_signal = Signal()
+
+
+g_bridge = PinnedBridge()
+
+
+class PinnedClusterWindow(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle(WINDOW_TITLE)
+        self.setWindowFlags(FLAG_POPUP)
+        self.setAttribute(WA_TRANSLUCENT)
+        self.setMouseTracking(True)
+
+        self.transparency = load_saved_transparency()
+        self.is_setting_open = False
+        self.ahk_hwnd = 0
+        self.icon_widgets = []
+
+        self._is_dragging = False
+        self._drag_offset = None
+
+        self.save_config_timer = QTimer(self)
+        self.save_config_timer.setSingleShot(True)
+        self.save_config_timer.timeout.connect(
+            lambda: save_transparency_config(self.transparency)
+        )
+
+        self.init_ui()
+        self.apply_transparency_theme(self.transparency, save=False)
+
+    def init_ui(self):
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
+
+        self.card = QWidget(self)
+        self.card.setObjectName("mainCard")
+        self.card.setMouseTracking(True)
+        outer.addWidget(self.card)
+
+        # Top-right borderless "setting" text button in blood-orange color
+        self.setting_btn = QPushButton("setting", self.card)
+        self.setting_btn.setFlat(True)
+        self.setting_btn.setCursor(CURSOR_POINTER)
+        self.setting_btn.setToolTip("Setting (\u900f\u660e\u5ea6\u8c03\u8282)")
+        self.setting_btn.setFont(make_ui_font(8.5, bold=True))
+        self.setting_btn.adjustSize()
+        self.setting_btn.setFixedSize(max(48, self.setting_btn.width() + 2), 20)
+        self.setting_btn.clicked.connect(self.toggle_setting_panel)
+
+        # Collapsible Setting Panel (opens right below the top-right "setting" text)
+        self.setting_panel = QFrame(self.card)
+        self.setting_panel.setObjectName("settingPanel")
+        self.setting_panel.setVisible(False)
+        self.setting_panel.setFixedSize(256, 92)
+
+        cp_layout = QVBoxLayout(self.setting_panel)
+        cp_layout.setContentsMargins(10, 8, 10, 8)
+        cp_layout.setSpacing(6)
+
+        cp_top = QHBoxLayout()
+        cp_top.setContentsMargins(0, 0, 0, 0)
+        cp_top.setSpacing(6)
+
+        self.cp_title_lbl = QLabel("Setting \u00b7 \u900f\u660e\u5ea6", self.setting_panel)
+        self.cp_title_lbl.setFont(make_ui_font(8.5, bold=True))
+
+        self.opacity_val_lbl = QLabel("", self.setting_panel)
+        self.opacity_val_lbl.setFont(make_ui_font(8.0, bold=True))
+
+        cp_top.addWidget(self.cp_title_lbl)
+        cp_top.addStretch(1)
+        cp_top.addWidget(self.opacity_val_lbl)
+        cp_layout.addLayout(cp_top)
+
+        self.opacity_slider = QSlider(ORIENT_HORIZONTAL, self.setting_panel)
+        self.opacity_slider.setRange(0, 95)
+        self.opacity_slider.setSingleStep(1)
+        self.opacity_slider.setPageStep(5)
+        self.opacity_slider.setValue(self.transparency)
+        self.opacity_slider.setCursor(CURSOR_POINTER)
+        self.opacity_slider.valueChanged.connect(self.on_opacity_slider_changed)
+        cp_layout.addWidget(self.opacity_slider)
+
+        preset_row = QHBoxLayout()
+        preset_row.setContentsMargins(0, 0, 0, 0)
+        preset_row.setSpacing(4)
+
+        presets = [
+            ("0%\u767d", 0),
+            ("20%", 20),
+            ("30%", 30),
+            ("50%", 50),
+            ("80%", 80),
+        ]
+        self.preset_buttons = []
+        for label_txt, preset_val in presets:
+            btn = QPushButton(label_txt, self.setting_panel)
+            btn.setCursor(CURSOR_POINTER)
+            btn.setFont(make_ui_font(7.5, bold=True))
+            btn.clicked.connect(
+                lambda checked=False, v=preset_val: self.set_transparency_from_preset(v)
+            )
+            preset_row.addWidget(btn)
+            self.preset_buttons.append((btn, preset_val))
+
+        cp_layout.addLayout(preset_row)
+
+    def _apply_noactivate_topmost(self):
+        hwnd = int(self.winId()) if self.winId() else 0
+        if not hwnd:
+            return
+        GWL_EXSTYLE = -20
+        WS_EX_TOPMOST = 0x00000008
+        WS_EX_TOOLWINDOW = 0x00000080
+        WS_EX_NOACTIVATE = 0x08000000
+        ex_style = user32.GetWindowLongPtrW(hwnd, GWL_EXSTYLE)
+        new_style = ex_style | WS_EX_TOPMOST | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE
+        if new_style != ex_style:
+            user32.SetWindowLongPtrW(hwnd, GWL_EXSTYLE, new_style)
+        # HWND_TOPMOST (-1), SWP_NOSIZE(0x01) | SWP_NOMOVE(0x02) | SWP_NOACTIVATE(0x10) | SWP_SHOWWINDOW(0x40) = 0x0053
+        user32.SetWindowPos(hwnd, -1, 0, 0, 0, 0, 0x0053)
+
+    def _clamp_to_cursor_screen(self, desired_x: int, desired_y: int, card_w: int, card_h: int):
+        """
+        Strictly clamp the window rect within the available work area of the monitor
+        where the mouse cursor is currently located, preventing any edge overflow.
+        """
+        q_pos = QCursor.pos()
+        screen = QApplication.screenAt(q_pos) or QApplication.primaryScreen()
+        if screen is not None:
+            avail = screen.availableGeometry()
+            wL = avail.left()
+            wT = avail.top()
+            wR = avail.left() + avail.width()
+            wB = avail.top() + avail.height()
+        else:
+            pt = wintypes.POINT()
+            user32.GetCursorPos(ctypes.byref(pt))
+            hmon = user32.MonitorFromPoint(pt, 2)
+            mi = MONITORINFOEXW()
+            mi.cbSize = ctypes.sizeof(MONITORINFOEXW)
+            if user32.GetMonitorInfoW(hmon, ctypes.byref(mi)):
+                wL, wT, wR, wB = mi.rcWork.left, mi.rcWork.top, mi.rcWork.right, mi.rcWork.bottom
+            else:
+                wL, wT, wR, wB = 0, 0, 1920, 1080
+
+        margin = 6
+        max_x = max(wL + margin, wR - card_w - margin)
+        max_y = max(wT + margin, wB - card_h - margin)
+        clamped_x = max(wL + margin, min(desired_x, max_x))
+        clamped_y = max(wT + margin, min(desired_y, max_y))
+        return clamped_x, clamped_y
+
+    def rebuild_icons(self, items: list):
+        for w in self.icon_widgets:
+            w.hide()
+            w.deleteLater()
+        self.icon_widgets.clear()
+
+        if not items:
+            items = load_cluster_items_from_ahk()
+
+        valid_items = [
+            it for it in items
+            if int(it.get("w", 0)) > 0 and int(it.get("h", 0)) > 0
+        ]
+        if not valid_items:
+            return None
+
+        min_x = min(int(it["x"]) for it in valid_items)
+        min_y = min(int(it["y"]) for it in valid_items)
+        max_x = max(int(it["x"]) + int(it["w"]) for it in valid_items)
+        max_y = max(int(it["y"]) + int(it["h"]) for it in valid_items)
+
+        content_w = max_x - min_x
+        content_h = max_y - min_y
+
+        card_w = content_w + EDGE_PADDING * 2
+        card_h = content_h + EDGE_PADDING * 2
+
+        is_dark = (self.transparency > 0)
+        placed_rects = []
+
+        for it in valid_items:
+            lx = EDGE_PADDING + (int(it["x"]) - min_x)
+            ly = EDGE_PADDING + (int(it["y"]) - min_y)
+            btn = ClusterIconButton(it, is_dark=is_dark, parent=self.card)
+            btn.move(lx, ly)
+            btn.clicked.connect(self.on_icon_clicked)
+            btn.show()
+            self.icon_widgets.append(btn)
+            placed_rects.append(QRect(lx, ly, btn.width(), btn.height()))
+
+        # Place borderless blood-orange "setting" text in top-right corner (10px from top & right edges)
+        sb_w = self.setting_btn.width()
+        sb_h = self.setting_btn.height()
+        sb_x = card_w - EDGE_PADDING - sb_w
+        sb_y = EDGE_PADDING
+        sb_rect = QRect(sb_x - 3, sb_y - 3, sb_w + 6, sb_h + 6)
+
+        # If top-right corner ever collides with an icon, shift left to nearest free slot
+        if any(sb_rect.intersects(r) for r in placed_rects):
+            for step_x in range(sb_x - 8, EDGE_PADDING, -8):
+                cand_rect = QRect(step_x - 3, sb_y - 3, sb_w + 6, sb_h + 6)
+                if not any(cand_rect.intersects(r) for r in placed_rects):
+                    sb_x = step_x
+                    break
+
+        self.setting_btn.move(sb_x, sb_y)
+        self.setting_btn.raise_()
+
+        # Position collapsible setting panel directly below the top-right "setting" button
+        sp_w = self.setting_panel.width()
+        sp_x = max(EDGE_PADDING, min(card_w - EDGE_PADDING - sp_w, sb_x + sb_w - sp_w))
+        sp_y = sb_y + sb_h + 6
+        self.setting_panel.move(sp_x, sp_y)
+        self.setting_panel.raise_()
+
+        self.card.setFixedSize(card_w, card_h)
+        self.setFixedSize(card_w, card_h)
+
+        return min_x, min_y, card_w, card_h
+
+    def show_cluster(self, payload: dict):
+        if "ahk_hwnd" in payload:
+            try:
+                self.ahk_hwnd = int(payload["ahk_hwnd"])
+            except Exception:
+                pass
+
+        items = payload.get("items") or []
+        anchor_x = int(payload.get("anchor_x", 0))
+        anchor_y = int(payload.get("anchor_y", 0))
+
+        # Toggle off if already visible and user clicks padlock again
+        if payload.get("toggle", False) and self.isVisible():
+            self.hide_cluster()
+            return
+
+        bounds = self.rebuild_icons(items)
+        if not bounds:
+            return
+        min_x, min_y, card_w, card_h = bounds
+
+        if anchor_x == 0 and anchor_y == 0:
+            q_pos = QCursor.pos()
+            desired_x = q_pos.x() - (card_w // 2)
+            desired_y = q_pos.y() - (card_h // 2)
+        else:
+            desired_x = anchor_x + min_x - EDGE_PADDING
+            desired_y = anchor_y + min_y - EDGE_PADDING
+
+        target_x, target_y = self._clamp_to_cursor_screen(desired_x, desired_y, card_w, card_h)
+        self.move(target_x, target_y)
+        self.show()
+        self._apply_noactivate_topmost()
+
+    def move_near_mouse(self, payload: dict):
+        """
+        When already pinned, move the pinned window near the current mouse position
+        and clamp strictly within the mouse's current monitor work area.
+        """
+        if "ahk_hwnd" in payload:
+            try:
+                self.ahk_hwnd = int(payload["ahk_hwnd"])
+            except Exception:
+                pass
+
+        items = payload.get("items") or []
+        if items:
+            bounds = self.rebuild_icons(items)
+            if not bounds:
+                return
+            _, _, card_w, card_h = bounds
+        else:
+            if not self.icon_widgets:
+                bounds = self.rebuild_icons([])
+                if not bounds:
+                    return
+            card_w = self.width()
+            card_h = self.height()
+
+        q_pos = QCursor.pos()
+        desired_x = q_pos.x() - (card_w // 2)
+        desired_y = q_pos.y() - (card_h // 2)
+
+        target_x, target_y = self._clamp_to_cursor_screen(desired_x, desired_y, card_w, card_h)
+        self.move(target_x, target_y)
+        if not self.isVisible():
+            self.show()
+        self._apply_noactivate_topmost()
+
+    def hide_cluster(self):
+        self.is_setting_open = False
+        self.setting_panel.setVisible(False)
+        self._update_setting_btn_style()
+        self.hide()
+
+    def on_icon_clicked(self, item_id: str, button: str):
+        if item_id == "padlock":
+            self.hide_cluster()
+            self._dispatch_to_ahk("padlock", "unpin")
+            return
+
+        # Keep pinned window visible & topmost, execute AHK action in background
+        self._dispatch_to_ahk(item_id, button)
+        QTimer.singleShot(40, self._apply_noactivate_topmost)
+
+    def _dispatch_to_ahk(self, item_id: str, button: str):
+        try:
+            tmp_file = ACTION_FILE.with_suffix(".tmp")
+            data = json.dumps(
+                {"id": item_id, "button": button, "ts": time.time()},
+                ensure_ascii=False,
+            )
+            tmp_file.write_text(data, encoding="utf-8")
+            os.replace(str(tmp_file), str(ACTION_FILE))
+        except Exception:
+            pass
+
+        if WM_PINNED_ACTION:
+            target_hwnd = self.ahk_hwnd if (self.ahk_hwnd and user32.IsWindow(self.ahk_hwnd)) else 0xFFFF
+            user32.PostMessageW(target_hwnd, WM_PINNED_ACTION, 0, 0)
+
+    # --- Setting Panel & Borderless Blood-Orange "setting" Text ---
+    def toggle_setting_panel(self):
+        self.is_setting_open = not self.is_setting_open
+        self.setting_panel.setVisible(self.is_setting_open)
+        if self.is_setting_open:
+            self.setting_panel.raise_()
+        self._update_setting_btn_style()
+
+    def _update_setting_btn_style(self):
+        text_col = BLOOD_ORANGE_ACTIVE if self.is_setting_open else BLOOD_ORANGE
+        self.setting_btn.setStyleSheet(f"""
+            QPushButton {{
+                {FONT_STYLE_BASE}
+                background-color: transparent;
+                color: {text_col};
+                border: none;
+                outline: none;
+                padding: 0px 2px;
+            }}
+            QPushButton:hover {{
+                background-color: transparent;
+                color: {BLOOD_ORANGE_HOVER};
+                border: none;
+            }}
+            QPushButton:pressed {{
+                background-color: transparent;
+                color: {BLOOD_ORANGE_ACTIVE};
+                border: none;
+            }}
+        """)
+
+    def on_opacity_slider_changed(self, value: int):
+        self.apply_transparency_theme(value, save=True)
+
+    def set_transparency_from_preset(self, value: int):
+        clamped = clamp_transparency(value)
+        if self.opacity_slider.value() != clamped:
+            self.opacity_slider.setValue(clamped)
+        else:
+            self.apply_transparency_theme(clamped, save=True)
+
+    def apply_transparency_theme(self, transparency: int, save: bool = True):
+        t = clamp_transparency(transparency)
+        self.transparency = t
+        opacity_pct = 100 - t
+        is_dark = (t > 0)
+
+        if t == 0:
+            self.opacity_val_lbl.setText("0% (\u767d\u5e95)")
+        elif t == 95:
+            self.opacity_val_lbl.setText("95% (\u6700\u4f4e5%)")
+        else:
+            self.opacity_val_lbl.setText(f"{t}% (\u53ef\u89c1{opacity_pct}%)")
+
+        rose_pill_bg = "rgba(255, 69, 0, 34)" if is_dark else "rgba(255, 69, 0, 22)"
+        self.cp_title_lbl.setStyleSheet(
+            f"{FONT_STYLE_BASE} color: {BLOOD_ORANGE}; background: transparent; border: none;"
+        )
+        self.opacity_val_lbl.setStyleSheet(
+            f"{FONT_STYLE_BASE} color: {BLOOD_ORANGE}; background: {rose_pill_bg}; "
+            f"border-radius: 5px; padding: 2px 6px;"
+        )
+
+        groove_bg = "rgba(255, 255, 255, 34)" if is_dark else "rgba(24, 24, 27, 38)"
+        handle_bg = "#18181B" if is_dark else "#FFFFFF"
+        self.opacity_slider.setStyleSheet(f"""
+            QSlider::groove:horizontal {{
+                height: 5px;
+                background: {groove_bg};
+                border-radius: 2px;
+            }}
+            QSlider::sub-page:horizontal {{
+                background: {BLOOD_ORANGE};
+                border-radius: 2px;
+            }}
+            QSlider::handle:horizontal {{
+                background: {handle_bg};
+                border: 2px solid {BLOOD_ORANGE};
+                width: 13px;
+                height: 13px;
+                margin: -4px 0;
+                border-radius: 7px;
+            }}
+            QSlider::handle:horizontal:hover {{
+                border: 2px solid {BLOOD_ORANGE_HOVER};
+            }}
+        """)
+
+        for btn, p_val in self.preset_buttons:
+            is_cur = (p_val == t)
+            if is_cur:
+                btn.setStyleSheet(f"""
+                    QPushButton {{
+                        {FONT_STYLE_BASE}
+                        background-color: {BLOOD_ORANGE};
+                        color: #FFFFFF;
+                        border: none;
+                        border-radius: 5px;
+                        padding: 3px 5px;
+                    }}
+                """)
+            else:
+                p_bg = "rgba(255, 255, 255, 18)" if is_dark else "rgba(24, 24, 27, 14)"
+                p_fg = "#E4E4E7" if is_dark else PALETTE_BLACK
+                p_hv = "rgba(255, 69, 0, 34)" if is_dark else "rgba(255, 69, 0, 22)"
+                btn.setStyleSheet(f"""
+                    QPushButton {{
+                        {FONT_STYLE_BASE}
+                        background-color: {p_bg};
+                        color: {p_fg};
+                        border: none;
+                        border-radius: 5px;
+                        padding: 3px 5px;
+                    }}
+                    QPushButton:hover {{
+                        background-color: {p_hv};
+                        color: {BLOOD_ORANGE};
+                    }}
+                """)
+
+        if not is_dark:
+            # 0% Transparency -> Pure White Solid Background (#FFFFFF)
+            self.card.setStyleSheet(f"""
+                QWidget#mainCard {{
+                    {FONT_STYLE_BASE}
+                    background-color: #FFFFFF;
+                    border: 1px solid #E4E4E7;
+                    border-radius: 12px;
+                }}
+            """)
+            cp_bg = "#FAFAFA"
+            cp_border = "1px solid #E4E4E7"
+        else:
+            # >0% Transparency -> Crystal-Clear Dark Black-Gray Glass (Default 30% -> alpha 179)
+            card_alpha = max(13, int(round(255 * opacity_pct / 100.0)))
+            edge_alpha = max(16, min(52, int(card_alpha * 0.22)))
+            self.card.setStyleSheet(f"""
+                QWidget#mainCard {{
+                    {FONT_STYLE_BASE}
+                    background-color: rgba(18, 20, 24, {card_alpha});
+                    border: 1px solid rgba(255, 255, 255, {edge_alpha});
+                    border-radius: 12px;
+                }}
+            """)
+            cp_bg = "rgba(24, 26, 32, 236)"
+            cp_border = "1px solid rgba(255, 255, 255, 42)"
+
+        self.setting_panel.setStyleSheet(f"""
+            QFrame#settingPanel {{
+                background-color: {cp_bg};
+                border: {cp_border};
+                border-radius: 8px;
+            }}
+        """)
+
+        self._update_setting_btn_style()
+        for w in self.icon_widgets:
+            w.update_theme(is_dark)
+
+        if save:
+            self.save_config_timer.start(220)
+
+    # --- Drag-to-Move & Double-Click Empty Area to Close ---
+    def _is_empty_area_at(self, local_pos) -> bool:
+        child = self.childAt(local_pos)
+        if isinstance(child, (ClusterIconButton, QPushButton, QSlider)):
+            return False
+        if child is not None and (child is self.setting_panel or self.setting_panel.isAncestorOf(child)):
+            return False
+        return True
+
+    def mousePressEvent(self, event):
+        if event.button() == MOUSE_LEFT:
+            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
+            lpos = self.mapFromGlobal(gpos)
+            if self._is_empty_area_at(lpos):
+                self._is_dragging = True
+                self._drag_offset = gpos - self.frameGeometry().topLeft()
+                self.setCursor(CURSOR_SIZEALL)
+                event.accept()
+                return
+        super().mousePressEvent(event)
+
+    def mouseDoubleClickEvent(self, event):
+        if event.button() == MOUSE_LEFT:
+            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
+            lpos = self.mapFromGlobal(gpos)
+            if self._is_empty_area_at(lpos):
+                self._is_dragging = False
+                self._drag_offset = None
+                self.unsetCursor()
+                self.hide_cluster()
+                self._dispatch_to_ahk("padlock", "unpin")
+                event.accept()
+                return
+        super().mouseDoubleClickEvent(event)
+
+    def mouseMoveEvent(self, event):
+        if self._is_dragging and self._drag_offset is not None:
+            gpos = event.globalPosition().toPoint() if hasattr(event, "globalPosition") else event.globalPos()
+            self.move(gpos - self._drag_offset)
+            event.accept()
+            return
+        super().mouseMoveEvent(event)
+
+    def mouseReleaseEvent(self, event):
+        if event.button() == MOUSE_LEFT and self._is_dragging:
+            self._is_dragging = False
+            self._drag_offset = None
+            self.unsetCursor()
+            event.accept()
+            return
+        super().mouseReleaseEvent(event)
+
+    def closeEvent(self, event):
+        event.ignore()
+        self.hide_cluster()
+
+
+# ------------------------------------------------------------------------------
+# 6. System Tray Controller
+# ------------------------------------------------------------------------------
+class PinnedClusterTrayController:
+    def __init__(self, app: QApplication, window: PinnedClusterWindow):
+        self.app = app
+        self.window = window
+        self.tray = QSystemTrayIcon(resolve_tray_icon(), self.app)
+        self.tray.setToolTip("Raymond Pinned Cluster Service (Port 15060)")
+
+        self.menu = QMenu()
+        self.menu.setFont(make_ui_font(9, bold=False))
+        self.menu.setStyleSheet(f"""
+            QMenu {{
+                {FONT_STYLE_BASE}
+                background-color: #181A1F;
+                border: 1px solid rgba(255, 255, 255, 36);
+                border-radius: 8px;
+                padding: 4px;
+            }}
+            QMenu::item {{
+                padding: 6px 18px;
+                border-radius: 5px;
+                color: #F4F4F5;
+            }}
+            QMenu::item:selected {{
+                background-color: rgba(255, 69, 0, 42);
+                color: {BLOOD_ORANGE};
+            }}
+        """)
+
+        act_show = self.menu.addAction("Show Pinned Cluster")
+        act_hide = self.menu.addAction("Hide Pinned Cluster")
+        self.menu.addSeparator()
+        act_reload = self.menu.addAction("Reload Service")
+        act_exit = self.menu.addAction("Exit Service")
+
+        act_show.triggered.connect(lambda: self.window.show_cluster({}))
+        act_hide.triggered.connect(self.window.hide_cluster)
+        act_reload.triggered.connect(self.reload_service)
+        act_exit.triggered.connect(self.exit_service)
+
+        self.tray.setContextMenu(self.menu)
+        self.tray.activated.connect(self.on_tray_activated)
+        self.tray.show()
+
+    def on_tray_activated(self, reason):
+        if reason == TRAY_TRIGGER:
+            if self.window.isVisible():
+                self.window.hide_cluster()
+            else:
+                self.window.show_cluster({})
+
+    def reload_service(self):
+        cleanup_mutex()
+        pyw = sys.executable
+        if pyw.lower().endswith("python.exe"):
+            cand = Path(pyw).with_name("pythonw.exe")
+            if cand.exists():
+                pyw = str(cand)
+        creation_flags = getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
+        subprocess.Popen([pyw, str(Path(__file__).resolve())], cwd=str(SCRIPT_DIR), creationflags=creation_flags)
+        self.tray.hide()
+        self.app.quit()
+
+    def exit_service(self):
+        self.tray.hide()
+        cleanup_mutex()
+        self.app.quit()
+
+
+# ------------------------------------------------------------------------------
+# 7. Local HTTP Control Server (127.0.0.1:15060)
+# ------------------------------------------------------------------------------
+class RequestHandler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def _send_ok(self, body: str = "OK"):
+        data = body.encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_GET(self):
+        if self.path == "/ping":
+            self._send_ok("OK")
+        elif self.path == "/show":
+            g_bridge.show_signal.emit({})
+            self._send_ok("OK")
+        elif self.path == "/move":
+            g_bridge.move_signal.emit({})
+            self._send_ok("OK")
+        elif self.path == "/hide":
+            g_bridge.hide_signal.emit()
+            self._send_ok("OK")
+        elif self.path == "/setting":
+            g_bridge.toggle_setting_signal.emit()
+            self._send_ok("OK")
+        else:
+            self._send_ok("READY")
+
+    def do_POST(self):
+        content_len = int(self.headers.get("Content-Length", 0))
+        raw = self.rfile.read(content_len).decode("utf-8", errors="ignore") if content_len > 0 else "{}"
+        try:
+            payload = json.loads(raw)
+            if not isinstance(payload, dict):
+                payload = {}
+        except Exception:
+            payload = {}
+
+        if self.path == "/show":
+            g_bridge.show_signal.emit(payload)
+            self._send_ok("OK")
+        elif self.path == "/move":
+            g_bridge.move_signal.emit(payload)
+            self._send_ok("OK")
+        elif self.path == "/hide":
+            g_bridge.hide_signal.emit()
+            self._send_ok("OK")
+        elif self.path == "/setting":
+            g_bridge.toggle_setting_signal.emit()
+            self._send_ok("OK")
+        else:
+            self._send_ok("OK")
+
+
+def run_http_server():
+    server = HTTPServer(("127.0.0.1", PORT), RequestHandler)
+    server.serve_forever()
+
+
+def main():
+    app = QApplication(sys.argv)
+    app.setQuitOnLastWindowClosed(False)
+    app.setWindowIcon(resolve_tray_icon())
+
+    win = PinnedClusterWindow()
+    g_bridge.show_signal.connect(win.show_cluster)
+    g_bridge.move_signal.connect(win.move_near_mouse)
+    g_bridge.hide_signal.connect(win.hide_cluster)
+    g_bridge.toggle_setting_signal.connect(win.toggle_setting_panel)
+
+    tray_ctrl = PinnedClusterTrayController(app, win)
 
     t = threading.Thread(target=run_http_server, daemon=True)
     t.start()
