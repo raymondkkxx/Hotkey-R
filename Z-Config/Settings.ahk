@@ -80,11 +80,11 @@ global CFG_RedditSize           := "w41 h42"
 global CFG_DouYinOffsetX        := 51       ; 抖音 (h44)：2点半方向
 global CFG_DouYinOffsetY        := -55
 global CFG_DouYinSize           := "w38 h42"
-global CFG_GoogleOffsetX        := 149      ; Google 搜索 (37x37)：3点半方向
-global CFG_GoogleOffsetY        := 35
+global CFG_GoogleOffsetX        := 148      ; Google 搜索 (37x37)：3点半方向
+global CFG_GoogleOffsetY        := 32
 global CFG_GoogleSize           := "w46 h46"
-global CFG_GoogleImageOffsetX   := 99      ; Google 图片 (h52)：4点钟方向
-global CFG_GoogleImageOffsetY   := 35
+global CFG_GoogleImageOffsetX   := 200      ; Google 图片 (h52)：4点钟方向
+global CFG_GoogleImageOffsetY   := 32
 global CFG_GoogleImageSize      := "w46 h46"
 
 global CFG_GoogleLensOffsetX    := -210     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
@@ -92,9 +92,9 @@ global CFG_GoogleLensOffsetY    := -155
 global CFG_GoogleLensSize       := "w45 h45"
 
 ; [Edge 与 Firefox 默认引擎浏览器搜索 (紧邻 Google 附近布局)]
-global CFG_EdgeOffsetX          := 200      ; Edge 搜索：位于 Google 顺时针外侧
-global CFG_EdgeOffsetY          := 36
-global CFG_EdgeSize             := "w44 h44"
+global CFG_EdgeOffsetX          := -55      ; Edge 搜索：位于 Google 顺时针外侧
+global CFG_EdgeOffsetY          := 85
+global CFG_EdgeSize             := "w40 h40"
 global CFG_FirefoxOffsetX       := 311      ; Firefox 搜索：位于 Edge 下方，与全网搜索组呼应
 global CFG_FirefoxOffsetY       := 640
 global CFG_FirefoxSize          := "w43 h44"
@@ -210,9 +210,9 @@ global CFG_PauseOffsetY         := 0
 global CFG_PauseSize            := "w29 h28"
 
 ; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
-global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
-global CFG_MaximizeOffsetY      := 86
-global CFG_MaximizeSize         := "w39 h39"
+global CFG_MaximizeOffsetX      := 100      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
+global CFG_MaximizeOffsetY      := 36
+global CFG_MaximizeSize         := "w41 h42"
 
 global CFG_PinWindowOffsetX     := -105
 global CFG_PinWindowOffsetY     := 130
@@ -261,7 +261,7 @@ global CFG_PowerShellSize       := "w44 h34"
 
 ; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
 global CFG_CloseSessionOffsetX  := 55
-global CFG_CloseSessionOffsetY  := 40
+global CFG_CloseSessionOffsetY  := 39
 global CFG_CloseSessionSize     := "w39 h39"
 
 ; [百度网盘 PWA 独立网页窗口 (baidunetdisk.png)：位于顶部 WeChat 与 DouYin 之间、Github 上方空位，可通过 icon_layout.py 拖动微调]

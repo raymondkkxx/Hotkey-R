@@ -2,7 +2,7 @@
 """
 可折叠 Setting 设置面板 (参考 window_list_server.py):
 - 透明度滑块 (0% 白底实体 / 1%~95% 深灰黑通透玻璃) 与快捷预设
-- 常用行为开关: 置顶窗口 / 自动复制文件对象 / 扫描全部文本 / 15057 通知 / 完成后询问定位
+- 常用行为开关: 置顶窗口 / 自动复制文件对象 / 扫描全部文本 / 15057 通知 / 完成后询问定位 / 目录树 / 图片索引
 """
 
 from modules.config import AppConfig, clamp_transparency
@@ -104,7 +104,7 @@ class SettingPanel(QFrame):
         self.divider.setFixedHeight(1)
         root.addWidget(self.divider)
 
-        # ---- 行为开关组 (两行布局，适配最小窗口宽度) ----
+        # ---- 行为开关组 (三行布局，适配最小窗口宽度) ----
         self.option_checks: dict[str, QCheckBox] = {}
         options_rows = [
             [
@@ -115,6 +115,10 @@ class SettingPanel(QFrame):
             [
                 ("toast_enabled", "15057 Toast 通知", "向伴随通知服务推送状态提示"),
                 ("reveal_prompt", "打包后询问定位", "完成后弹窗询问是否在资源管理器选中文件"),
+            ],
+            [
+                ("include_dir_tree", "生成目录树", "在 Markdown 开头生成混合目录树（代码与 [IMG] 图片）"),
+                ("include_image_index", "生成图片索引", "扫描并独立列出图片索引表（含 .svg，仅索引不打包内容）"),
             ],
         ]
 

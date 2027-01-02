@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 业务交互动作控制器:
-- 文件夹/文件导入与树刷新
+- 文件夹/文件导入与树刷新 (同步展示图片索引数)
 - 工作区根目录与导出目录切换
 - 批量全选 / 全不选 / 反选 / 清空
 - Markdown 打包、CF_HDROP 文件对象自动写入剪贴板与资源管理器定位
@@ -51,17 +51,25 @@ class PackActionsController:
         self._tree.rebuild()
         self._on_refresh_metrics()
 
-        parts = [f"{source_label}新增 {res.added_count} 个文件"]
+        parts: list[str] = []
+        if res.added_count > 0 or res.added_images_count == 0:
+            parts.append(f"{source_label}新增 {res.added_count} 个文件")
+        if res.added_images_count > 0:
+            parts.append(f"索引图片 {res.added_images_count} 张")
         if res.skipped_count > 0:
             parts.append(f"跳过重复 {res.skipped_count}")
         if res.ignored_count > 0:
             parts.append(f"忽略不支持/二进制 {res.ignored_count}")
         msg = " · ".join(parts)
 
-        accent = "primary" if res.added_count > 0 else "orange"
+        accent = "primary" if (res.added_count > 0 or res.added_images_count > 0) else "orange"
         self._on_status(msg, accent)
-        if res.added_count > 0:
+        if res.added_count > 0 and res.added_images_count > 0:
+            self._on_notify(f"已导入 {res.added_count} 个文件 · 索引 {res.added_images_count} 张图片", "success")
+        elif res.added_count > 0:
             self._on_notify(f"已导入 {res.added_count} 个文件", "success")
+        elif res.added_images_count > 0:
+            self._on_notify(f"已索引 {res.added_images_count} 张图片", "info")
 
     def select_folder_dialog(self) -> None:
         target = QFileDialog.getExistingDirectory(
@@ -93,14 +101,20 @@ class PackActionsController:
             return
         new_root = Path(target).resolve()
         self._engine.set_project_root(new_root)
-        # 对落在新基准目录内的条目重算相对路径，外部目录保留原有层级
+        # 对落在新基准目录内的代码与图片条目重算相对路径，外部目录保留原有层级
         for p, entry in self._engine.entries.items():
             try:
                 entry.rel_path = p.relative_to(new_root).as_posix()
             except ValueError:
                 pass
+        for p, img_entry in self._engine.image_entries.items():
+            try:
+                img_entry.rel_path = p.relative_to(new_root).as_posix()
+            except ValueError:
+                pass
         self._on_refresh_workspace()
         self._tree.rebuild()
+        self._on_refresh_metrics()
         self._on_status(f"已切换基准目录: {new_root.name}", "primary")
 
     def change_output_directory(self) -> None:
@@ -139,16 +153,19 @@ class PackActionsController:
         self._on_status("已反转勾选状态", "primary")
 
     def clear_all(self) -> None:
-        if not self._engine.entries:
+        if not self._engine.entries and not self._engine.image_entries:
             return
         self._engine.clear_all()
         self._tree.rebuild()
         self._on_refresh_metrics()
-        self._on_status("列表已清空 · 可继续拖入新文件或文件夹", "normal")
+        self._on_status("列表与图片索引已清空 · 可继续拖入新文件或文件夹", "normal")
 
     # -------------------- 打包、剪贴板文件复制与定位 --------------------
     def generate_and_copy_pack(self) -> None:
-        result = self._engine.generate_markdown_pack()
+        result = self._engine.generate_markdown_pack(
+            include_dir_tree=self._config.include_dir_tree,
+            include_image_index=self._config.include_image_index,
+        )
         if not result.success or result.target_path is None:
             msg = result.error or "未知错误"
             self._on_status(f"打包失败: {msg}", "rose")
@@ -161,10 +178,11 @@ class PackActionsController:
             copied = copy_file_object_to_clipboard(target, hwnd=0)
 
         self._on_refresh_metrics()
+        img_suffix = f", {result.image_count} images" if result.image_count > 0 else ""
 
         if self._config.auto_copy_file:
             if copied:
-                msg = f"已生成并复制 .md 文件对象: {target.name} ({result.file_count} files) · 可直接 Ctrl+V"
+                msg = f"已生成并复制 .md 文件对象: {target.name} ({result.file_count} files{img_suffix}) · 可直接 Ctrl+V"
                 self._on_status(msg, "rose")
                 self._on_notify(f"已打包并复制文件: {target.name}", "success")
             else:
@@ -172,7 +190,7 @@ class PackActionsController:
                 self._on_status(msg, "orange")
                 self._on_notify(msg, "warning")
         else:
-            msg = f"已保存: {target.name} ({result.file_count} files)"
+            msg = f"已保存: {target.name} ({result.file_count} files{img_suffix})"
             self._on_status(msg, "primary")
             self._on_notify(msg, "info")
 
@@ -182,12 +200,14 @@ class PackActionsController:
                 if copied
                 else ("已关闭自动复制文件对象。" if not self._config.auto_copy_file else "文件已保存，但剪贴板写入失败。")
             )
+            img_line = f"索引图片: {result.image_count} 张\n" if result.image_count > 0 else ""
             ans = QMessageBox.question(
                 self._window,
                 "打包完成",
                 f"生成文件: {target.name}\n"
                 f"保存路径: {target.parent}\n"
-                f"包含文件: {result.file_count} 个 · {result.total_lines:,} 行\n\n"
+                f"包含文件: {result.file_count} 个 · {result.total_lines:,} 行\n"
+                f"{img_line}\n"
                 f"{copy_note}\n\n"
                 "是否在资源管理器中定位并选中该文件？",
                 MSG_YES | MSG_NO,

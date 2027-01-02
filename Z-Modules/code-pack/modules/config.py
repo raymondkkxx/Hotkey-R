@@ -67,6 +67,21 @@ IGNORE_DIRS = {
     ".mypy_cache",
 }
 
+# 常见图片资源后缀 (统一小写比对；.svg 强制仅归入图片索引，不作为代码打包)
+IMAGE_EXTS = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".ico",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".avif",
+    ".svg",
+}
+
 # 扩展名 -> Markdown 代码块语言映射
 LANG_MAP = {
     ".py": "python",
@@ -156,6 +171,8 @@ class AppConfig:
     toast_enabled: bool = True
     scan_all_text: bool = False
     reveal_prompt: bool = False
+    include_dir_tree: bool = True
+    include_image_index: bool = True
     output_dir: str = ""
     window_width: int = DEFAULT_WINDOW_WIDTH
     window_height: int = DEFAULT_WINDOW_HEIGHT
@@ -184,6 +201,8 @@ def load_app_config(config_path: Path = CONFIG_FILE) -> AppConfig:
                 "toast_enabled",
                 "scan_all_text",
                 "reveal_prompt",
+                "include_dir_tree",
+                "include_image_index",
             ):
                 setattr(cfg, key, bool(value))
             elif key == "output_dir":

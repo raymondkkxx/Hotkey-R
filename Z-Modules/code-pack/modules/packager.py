@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """
 核心业务引擎 (无 GUI 依赖):
-1. 混合文件/文件夹导入与跨盘符层级保留
+1. 混合文件/文件夹导入与跨盘符层级保留 (代码与图片独立登记)
 2. 二进制检测、元数据统计与 Token 估算
-3. Trie 多级目录树构建与 A-Z 排序
-4. 动态围栏 Markdown 打包与序号命名
+3. Trie 多级目录树构建与 Markdown 混合目录树渲染 (A-Z)
+4. 动态围栏 Markdown 打包、图片资产索引与序号命名
 """
 
 import os
@@ -14,10 +14,11 @@ from datetime import datetime
 from pathlib import Path, PurePosixPath
 from typing import Iterable, Optional
 
-from modules.config import IGNORE_DIRS, LANG_MAP, SPECIAL_FILENAMES
+from modules.config import IGNORE_DIRS, IMAGE_EXTS, LANG_MAP, SPECIAL_FILENAMES
 
 _PACK_SEQ_RE = re.compile(r"^codes_pack_(\d+)")
 _IGNORE_DIRS_LOWER = {d.lower() for d in IGNORE_DIRS}
+_IMAGE_EXTS_LOWER = {ext.lower() for ext in IMAGE_EXTS}
 
 
 @dataclass
@@ -34,6 +35,16 @@ class CodeFileEntry:
 
 
 @dataclass
+class ImageFileEntry:
+    path: Path
+    name: str
+    rel_path: str
+    size_bytes: int
+    size_label: str
+    ext: str
+
+
+@dataclass
 class TrieNode:
     name: str
     node_key: str
@@ -43,21 +54,31 @@ class TrieNode:
 
 
 @dataclass
+class _RenderTreeNode:
+    dirs: dict[str, "_RenderTreeNode"] = field(default_factory=dict)
+    items: list[tuple[str, str]] = field(default_factory=list)  # (sort_name, display_label)
+
+
+@dataclass
 class ImportResult:
     added_count: int = 0
+    added_images_count: int = 0
     skipped_count: int = 0
     ignored_count: int = 0
     added_files: list[Path] = field(default_factory=list)
+    added_images: list[Path] = field(default_factory=list)
 
 
 @dataclass
 class PackMetrics:
     total_files: int = 0
     included_files: int = 0
+    total_images: int = 0
     total_lines: int = 0
     total_chars: int = 0
     total_bytes: int = 0
     est_tokens: int = 0
+    image_bytes: int = 0
 
 
 @dataclass
@@ -65,6 +86,7 @@ class PackResult:
     success: bool
     target_path: Optional[Path] = None
     file_count: int = 0
+    image_count: int = 0
     total_lines: int = 0
     content_bytes: int = 0
     error: str = ""
@@ -89,6 +111,11 @@ def is_probably_binary(path: Path, sample_size: int = 2048) -> bool:
         return True
 
 
+def is_image_file(path: Path) -> bool:
+    """判断文件后缀是否属于常见图片资源（含 .svg）"""
+    return path.suffix.lower() in _IMAGE_EXTS_LOWER
+
+
 def detect_language(path: Path) -> str:
     """根据后缀或工程文件名推断 Markdown 代码块语言标签"""
     ext = path.suffix.lower()
@@ -98,7 +125,9 @@ def detect_language(path: Path) -> str:
 
 
 def is_supported_code_file(path: Path, scan_all_text: bool = False) -> bool:
-    """判断目录扫描时是否收录该文件"""
+    """判断目录扫描时是否收录该代码文件（排除图片后缀，确保 .svg 仅走索引）"""
+    if is_image_file(path):
+        return False
     ext = path.suffix.lower()
     name_lower = path.name.lower()
     if ext in LANG_MAP or name_lower in SPECIAL_FILENAMES:
@@ -116,6 +145,72 @@ def choose_markdown_fence(content: str) -> str:
     return "`" * (max(len(m) for m in matches) + 1)
 
 
+def build_directory_tree_text(
+    code_entries: Iterable[CodeFileEntry],
+    image_entries: Iterable[ImageFileEntry] = (),
+) -> str:
+    """
+    构建用于 Markdown 展示的 Unicode 混合目录树（目录优先、同级 A-Z）：
+    - 代码文件直接显示文件名
+    - 图片文件附加 [IMG, 大小] 标识
+    - 自动折叠顶层单一空目录链路，避免冗余缩进
+    """
+    root = _RenderTreeNode()
+    has_any = False
+
+    def _insert(rel_path: str, sort_name: str, label: str) -> None:
+        nonlocal has_any
+        normalized = rel_path.replace("\\", "/")
+        parts = [p for p in PurePosixPath(normalized).parts if p not in ("", "/", ".")]
+        if not parts:
+            parts = [sort_name]
+        curr = root
+        for folder in parts[:-1]:
+            if folder not in curr.dirs:
+                curr.dirs[folder] = _RenderTreeNode()
+            curr = curr.dirs[folder]
+        curr.items.append((sort_name, label))
+        has_any = True
+
+    for entry in code_entries:
+        _insert(entry.rel_path, entry.name, entry.name)
+
+    for img in image_entries:
+        _insert(img.rel_path, img.name, f"{img.name}  [IMG, {img.size_label}]")
+
+    if not has_any:
+        return ""
+
+    curr = root
+    prefix_parts: list[str] = []
+    while len(curr.dirs) == 1 and not curr.items:
+        only_dir_name, only_dir_node = next(iter(curr.dirs.items()))
+        prefix_parts.append(only_dir_name)
+        curr = only_dir_node
+
+    root_label = f"{'/'.join(prefix_parts)}/" if prefix_parts else "."
+    lines: list[str] = [root_label]
+
+    def _walk(node: _RenderTreeNode, prefix: str = "") -> None:
+        children: list[tuple[str, str, Optional[_RenderTreeNode]]] = []
+        for d_name in sorted(node.dirs.keys(), key=str.lower):
+            children.append(("dir", f"{d_name}/", node.dirs[d_name]))
+        for _s_name, disp in sorted(node.items, key=lambda x: (x[0].lower(), x[1].lower())):
+            children.append(("file", disp, None))
+
+        total = len(children)
+        for idx, (kind, disp, sub_node) in enumerate(children):
+            is_last = idx == total - 1
+            connector = "└── " if is_last else "├── "
+            lines.append(f"{prefix}{connector}{disp}")
+            if kind == "dir" and sub_node is not None:
+                ext_prefix = "    " if is_last else "│   "
+                _walk(sub_node, prefix + ext_prefix)
+
+    _walk(curr)
+    return "\n".join(lines)
+
+
 class CodePackagerEngine:
     def __init__(self, project_root: Path, output_dir: Path):
         self.project_root = Path(project_root).resolve()
@@ -123,6 +218,7 @@ class CodePackagerEngine:
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
         self.entries: dict[Path, CodeFileEntry] = {}
+        self.image_entries: dict[Path, ImageFileEntry] = {}
         self.last_generated_file: Optional[Path] = None
 
     def set_project_root(self, new_root: Path) -> None:
@@ -164,7 +260,11 @@ class CodePackagerEngine:
                 pass
 
         candidate = file_path.name
-        existing_rels = {e.rel_path for p, e in self.entries.items() if p != file_path}
+        existing_rels = {
+            e.rel_path for p, e in self.entries.items() if p != file_path
+        } | {
+            e.rel_path for p, e in self.image_entries.items() if p != file_path
+        }
         if candidate not in existing_rels:
             return candidate
 
@@ -174,15 +274,13 @@ class CodePackagerEngine:
 
         return file_path.as_posix().replace(":", "")
 
-    def _register_file(
+    def _register_image(
         self,
         file_path: Path,
         anchor_dir: Optional[Path] = None,
-        allow_unknown_ext: bool = False,
-        scan_all_text: bool = False,
     ) -> str:
         """
-        注册单个文件。
+        注册单个图片资源（轻量版，仅记录路径、格式与大小，不读取文件内容）。
         返回值: "added" | "skipped" | "ignored"
         """
         try:
@@ -191,6 +289,47 @@ class CodePackagerEngine:
             return "ignored"
 
         if not resolved.is_file():
+            return "ignored"
+        if not is_image_file(resolved):
+            return "ignored"
+        if resolved in self.image_entries:
+            return "skipped"
+
+        try:
+            size_bytes = resolved.stat().st_size
+        except OSError:
+            return "ignored"
+
+        rel_path = self._resolve_rel_path(resolved, anchor_dir=anchor_dir)
+        self.image_entries[resolved] = ImageFileEntry(
+            path=resolved,
+            name=resolved.name,
+            rel_path=rel_path,
+            size_bytes=size_bytes,
+            size_label=format_size(size_bytes),
+            ext=resolved.suffix.lower(),
+        )
+        return "added"
+
+    def _register_file(
+        self,
+        file_path: Path,
+        anchor_dir: Optional[Path] = None,
+        allow_unknown_ext: bool = False,
+        scan_all_text: bool = False,
+    ) -> str:
+        """
+        注册单个代码/文本文件。
+        返回值: "added" | "skipped" | "ignored"
+        """
+        try:
+            resolved = file_path.resolve()
+        except Exception:
+            return "ignored"
+
+        if not resolved.is_file():
+            return "ignored"
+        if is_image_file(resolved):
             return "ignored"
         if resolved in self.entries:
             return "skipped"
@@ -249,18 +388,28 @@ class CodePackagerEngine:
                 continue
 
             if target.is_file():
-                status = self._register_file(
-                    target,
-                    anchor_dir=None,
-                    allow_unknown_ext=True,
-                )
-                if status == "added":
-                    res.added_count += 1
-                    res.added_files.append(target)
-                elif status == "skipped":
-                    res.skipped_count += 1
+                if is_image_file(target):
+                    status = self._register_image(target, anchor_dir=None)
+                    if status == "added":
+                        res.added_images_count += 1
+                        res.added_images.append(target)
+                    elif status == "skipped":
+                        res.skipped_count += 1
+                    else:
+                        res.ignored_count += 1
                 else:
-                    res.ignored_count += 1
+                    status = self._register_file(
+                        target,
+                        anchor_dir=None,
+                        allow_unknown_ext=True,
+                    )
+                    if status == "added":
+                        res.added_count += 1
+                        res.added_files.append(target)
+                    elif status == "skipped":
+                        res.skipped_count += 1
+                    else:
+                        res.ignored_count += 1
 
             elif target.is_dir():
                 for root_str, dirs, files in os.walk(target):
@@ -272,24 +421,34 @@ class CodePackagerEngine:
                     root_path = Path(root_str)
                     for fname in sorted(files, key=str.lower):
                         f_path = root_path / fname
-                        status = self._register_file(
-                            f_path,
-                            anchor_dir=target,
-                            allow_unknown_ext=False,
-                            scan_all_text=scan_all_text,
-                        )
-                        if status == "added":
-                            res.added_count += 1
-                            res.added_files.append(f_path.resolve())
-                        elif status == "skipped":
-                            res.skipped_count += 1
+                        if is_image_file(f_path):
+                            status = self._register_image(f_path, anchor_dir=target)
+                            if status == "added":
+                                res.added_images_count += 1
+                                res.added_images.append(f_path.resolve())
+                            elif status == "skipped":
+                                res.skipped_count += 1
+                            else:
+                                res.ignored_count += 1
                         else:
-                            res.ignored_count += 1
+                            status = self._register_file(
+                                f_path,
+                                anchor_dir=target,
+                                allow_unknown_ext=False,
+                                scan_all_text=scan_all_text,
+                            )
+                            if status == "added":
+                                res.added_count += 1
+                                res.added_files.append(f_path.resolve())
+                            elif status == "skipped":
+                                res.skipped_count += 1
+                            else:
+                                res.ignored_count += 1
 
         return res
 
     def build_trie(self) -> TrieNode:
-        """根据当前 entries 构建多级目录树数据结构 (供 UI 树形视图渲染)"""
+        """根据当前代码 entries 构建多级目录树数据结构 (供 UI 树形视图渲染)"""
         root = TrieNode(name="", node_key="")
 
         for p, entry in self.entries.items():
@@ -313,18 +472,21 @@ class CodePackagerEngine:
         return root
 
     def calculate_metrics(self) -> PackMetrics:
-        """计算当前已选中文件的数量、行数、字符数、字节数与 Token 估算"""
+        """计算当前已选中代码文件的行数/字符/字节/Token 估算及图片统计"""
         inc = [e for e in self.entries.values() if e.included]
         total_lines = sum(e.lines for e in inc)
         total_chars = sum(e.chars for e in inc)
         total_bytes = sum(e.size_bytes for e in inc)
+        image_bytes = sum(img.size_bytes for img in self.image_entries.values())
         return PackMetrics(
             total_files=len(self.entries),
             included_files=len(inc),
+            total_images=len(self.image_entries),
             total_lines=total_lines,
             total_chars=total_chars,
             total_bytes=total_bytes,
             est_tokens=int(total_chars / 3.2),
+            image_bytes=image_bytes,
         )
 
     def calculate_next_filename(self) -> str:
@@ -353,8 +515,13 @@ class CodePackagerEngine:
         )
         return existing[0] if existing else None
 
-    def generate_markdown_pack(self, target_path: Optional[Path] = None) -> PackResult:
-        """将所有已勾选项打包为单个 Markdown 文件"""
+    def generate_markdown_pack(
+        self,
+        target_path: Optional[Path] = None,
+        include_dir_tree: bool = True,
+        include_image_index: bool = True,
+    ) -> PackResult:
+        """将所有已勾选代码文件与可选的目录树、图片索引打包为单个 Markdown 文件"""
         active = [e for e in self.entries.values() if e.included]
         if not active:
             return PackResult(success=False, error="当前未勾选任何文件。")
@@ -363,7 +530,19 @@ class CodePackagerEngine:
         out_path = Path(target_path) if target_path else (self.output_dir / self.calculate_next_filename())
 
         sorted_active = sorted(active, key=lambda e: (e.rel_path.lower(), e.name.lower()))
+        sorted_images = (
+            sorted(self.image_entries.values(), key=lambda e: (e.rel_path.lower(), e.name.lower()))
+            if include_image_index
+            else []
+        )
         metrics = self.calculate_metrics()
+
+        summary_parts = [f"{metrics.included_files} files"]
+        if sorted_images:
+            summary_parts.append(f"{len(sorted_images)} images")
+        summary_parts.append(f"{metrics.total_lines:,} lines")
+        summary_parts.append(f"~{metrics.est_tokens:,} tokens")
+        summary_line = " · ".join(summary_parts)
 
         try:
             parts: list[str] = [
@@ -371,10 +550,28 @@ class CodePackagerEngine:
                 f"- **Generated At**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n",
                 f"- **Root Workspace**: `{self.project_root.as_posix()}`\n",
                 f"- **Output Location**: `{out_path.as_posix()}`\n",
-                f"- **Summary**: {metrics.included_files} files · {metrics.total_lines:,} lines · ~{metrics.est_tokens:,} tokens\n\n",
-                "## Included Files Index (A-Z)\n",
+                f"- **Summary**: {summary_line}\n\n",
             ]
 
+            if include_dir_tree:
+                tree_text = build_directory_tree_text(sorted_active, sorted_images)
+                if tree_text:
+                    tree_fence = choose_markdown_fence(tree_text)
+                    parts.append("## Directory Structure\n\n")
+                    parts.append(f"{tree_fence}text\n{tree_text}\n{tree_fence}\n\n")
+
+            if include_image_index and sorted_images:
+                img_total_bytes = sum(img.size_bytes for img in sorted_images)
+                parts.append("## Image Assets Index\n\n")
+                parts.append(f"Total: {len(sorted_images)} images · {format_size(img_total_bytes)}\n\n")
+                parts.append("| # | Relative Path | Format | Size |\n")
+                parts.append("|---|---------------|--------|------|\n")
+                for idx, img in enumerate(sorted_images, 1):
+                    fmt = img.ext.lstrip(".").upper() or "IMAGE"
+                    parts.append(f"| {idx} | `{img.rel_path}` | `{fmt}` | {img.size_label} |\n")
+                parts.append("\n")
+
+            parts.append("## Included Files Index (A-Z)\n")
             for entry in sorted_active:
                 parts.append(f"- `{entry.rel_path}` ({entry.lines} lines, {entry.size_label})\n")
 
@@ -401,6 +598,7 @@ class CodePackagerEngine:
                 success=True,
                 target_path=out_path,
                 file_count=len(sorted_active),
+                image_count=len(sorted_images),
                 total_lines=metrics.total_lines,
                 content_bytes=len(full_content.encode("utf-8")),
             )
@@ -440,3 +638,4 @@ class CodePackagerEngine:
 
     def clear_all(self) -> None:
         self.entries.clear()
+        self.image_entries.clear()

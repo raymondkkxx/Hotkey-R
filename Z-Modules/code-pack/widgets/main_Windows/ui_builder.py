@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from modules.config import APP_NAME, APP_SUBTITLE, AppConfig
-from modules.packager import CodePackagerEngine
+from modules.packager import CodePackagerEngine, format_size
 from modules.qt_compat import (
     CURSOR_POINTER,
     CURSOR_SIZEALL,
@@ -80,6 +80,7 @@ class MainWindowUI:
     pill_count: QLabel
     pill_lines: QLabel
     pill_tokens: QLabel
+    pill_images: QLabel
 
     tree_frame: QFrame
     tree: FileTreeWidget
@@ -247,10 +248,14 @@ def build_main_window_ui(
     pill_tokens = QLabel("Tokens: ~0", card)
     pill_tokens.setFont(make_ui_font(8, bold=True))
 
+    pill_images = QLabel("Images: 0", card)
+    pill_images.setFont(make_ui_font(8, bold=True))
+
     filter_row.addWidget(search_input, 1)
     filter_row.addWidget(pill_count)
     filter_row.addWidget(pill_lines)
     filter_row.addWidget(pill_tokens)
+    filter_row.addWidget(pill_images)
     card_layout.addLayout(filter_row)
 
     # ---------------- 5. 多级可折叠三态勾选树 ----------------
@@ -375,6 +380,7 @@ def build_main_window_ui(
         pill_count=pill_count,
         pill_lines=pill_lines,
         pill_tokens=pill_tokens,
+        pill_images=pill_images,
         tree_frame=tree_frame,
         tree=tree,
         btn_add_dir=btn_add_dir,
@@ -458,6 +464,7 @@ def apply_main_window_theme(
     ui.pill_count.setStyleSheet(pill_badge_qss(tokens, variant="neutral"))
     ui.pill_lines.setStyleSheet(pill_badge_qss(tokens, variant="orange"))
     ui.pill_tokens.setStyleSheet(pill_badge_qss(tokens, variant="rose"))
+    ui.pill_images.setStyleSheet(pill_badge_qss(tokens, variant="dark"))
 
     ui.tree_frame.setStyleSheet(
         f"QFrame#treeContainer {{ background-color: {tokens.panel_bg}; "
@@ -496,6 +503,22 @@ def refresh_metrics_and_target(ui: MainWindowUI, engine: CodePackagerEngine) -> 
     ui.pill_count.setText(f"Selected: {m.included_files} / {m.total_files}")
     ui.pill_lines.setText(f"Lines: {m.total_lines:,}")
     ui.pill_tokens.setText(f"Tokens: ~{m.est_tokens:,}")
+    ui.pill_images.setText(f"Images: {m.total_images}")
+
+    if m.total_images > 0:
+        sorted_imgs = sorted(
+            engine.image_entries.values(),
+            key=lambda e: (e.rel_path.lower(), e.name.lower()),
+        )
+        preview_limit = 15
+        tip_lines = [f"已索引图片: {m.total_images} 张 ({format_size(m.image_bytes)})"]
+        for img in sorted_imgs[:preview_limit]:
+            tip_lines.append(f"• {img.rel_path} ({img.size_label})")
+        if m.total_images > preview_limit:
+            tip_lines.append(f"... 其余 {m.total_images - preview_limit} 张")
+        ui.pill_images.setToolTip("\n".join(tip_lines))
+    else:
+        ui.pill_images.setToolTip("当前未扫描到图片资源（导入或拖入时自动索引，含 .svg）")
 
     next_name = engine.calculate_next_filename()
     ui.pill_target.setText(f"Target: {next_name}")
