@@ -114,7 +114,61 @@
       "url": "https://www.xiaohongshu.com/search_result/?keyword={q}",
       "app": true,
       "enabled": false,
-      "icon": "search.png",
+      "icon": "xiaohongshu.png",
+      "is_gemini": false
+    },
+    {
+      "id": "21dianyuan",
+      "name": "世纪电源网",
+      "url": "https://search.21dianyuan.com/index/topic/w/{q}",
+      "app": true,
+      "enabled": false,
+      "icon": "semiconductor.png",
+      "is_gemini": false
+    },
+    {
+      "id": "mps",
+      "name": "MPS (Monolithic Power)",
+      "url": "https://www.monolithicpower.com/en/catalogsearch/result/?q={q}",
+      "app": true,
+      "enabled": false,
+      "icon": "semiconductor.png",
+      "is_gemini": false
+    },
+    {
+      "id": "dianyuan",
+      "name": "电源网",
+      "url": "https://www.dianyuan.com/search/bbs?keyword={q}",
+      "app": true,
+      "enabled": false,
+      "icon": "semiconductor.png",
+      "is_gemini": false
+    },
+    {
+      "id": "chongdiantou",
+      "name": "充电头网",
+      "url": "https://www.chongdiantou.com/search?s={q}",
+      "app": true,
+      "enabled": false,
+      "icon": "semiconductor.png",
+      "is_gemini": false
+    },
+    {
+      "id": "elecfans",
+      "name": "电子发烧友",
+      "url": "https://s.elecfans.com/s?type=1&keyword={q}",
+      "app": true,
+      "enabled": false,
+      "icon": "semiconductor.png",
+      "is_gemini": false
+    },
+    {
+      "id": "21ic",
+      "name": "21IC电子网",
+      "url": "https://search.21ic.com/so.php?type=bbs&keyword={q}&sc=",
+      "app": true,
+      "enabled": false,
+      "icon": "semiconductor.png",
       "is_gemini": false
     },
     {
@@ -225,6 +279,19 @@
         "google"
       ],
       "desc": ""
+    },
+    {
+      "id": "profile_electronics",
+      "name": "电子",
+      "enabled_ids": [
+        "21dianyuan",
+        "mps",
+        "dianyuan",
+        "chongdiantou",
+        "elecfans",
+        "21ic"
+      ],
+      "desc": "电子电源、硬件设计与充电技术社区检索"
     }
   ],
   "ui": {

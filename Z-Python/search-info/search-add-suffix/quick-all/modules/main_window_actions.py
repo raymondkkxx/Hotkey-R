@@ -297,10 +297,11 @@ class QuickAllWindowActionsMixin:
         self.save_all(sync_tasks=True, status_msg="已取消全部勾选")
 
     def reset_default_engines(self) -> None:
+        default_count = len(DEFAULT_ENGINES)
         ans = QMessageBox.question(
             self,
             "确认重置",
-            "确定恢复为默认的 10 个常用搜索配置吗？",
+            f"确定恢复为默认的 {default_count} 个常用搜索配置吗？",
             MSG_YES | MSG_NO,
         )
         if ans != MSG_YES:
@@ -308,7 +309,7 @@ class QuickAllWindowActionsMixin:
         self.engines = copy.deepcopy(DEFAULT_ENGINES)
         self.edt_engine_filter.clear()
         self.render_engine_list()
-        self.save_all(sync_tasks=True, status_msg="已恢复默认的 10 个常用搜索")
+        self.save_all(sync_tasks=True, status_msg=f"已恢复默认的 {default_count} 个常用搜索")
 
     # ------------------------------------------------------------------
     # 常用 PWA 窗口组合存档管理
