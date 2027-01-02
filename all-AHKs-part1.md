@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2027-01-02 22:36:53  
+> **生成时间**：2027-01-03 00:25:53  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 37** | **37** 个文件 | **10395** 行 | 源码大小 **442.94 KB**）  
-> **全局总计**：共 **3** 卷 | **124** 个模块与脚本 | 总行数：**38095** 行 | 源码总大小：**1439.4 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 38** | **38** 个文件 | **10754** 行 | 源码大小 **457.1 KB**）  
+> **全局总计**：共 **3** 卷 | **129** 个模块与脚本 | 总行数：**40473** 行 | 源码总大小：**1522.33 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 37 | 37 | 10395 | 442.94 |
-| 2/3 | `all-AHKs-part2.md` | 38 ~ 73 | 36 | 13610 | 491.84 |
-| 3/3 | `all-AHKs-part3.md` | 74 ~ 124 | 51 | 14090 | 504.62 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 38 | 38 | 10754 | 457.1 |
+| 2/3 | `all-AHKs-part2.md` | 39 ~ 76 | 38 | 14870 | 537.37 |
+| 3/3 | `all-AHKs-part3.md` | 77 ~ 129 | 53 | 14849 | 527.85 |
 
 ---
 
@@ -21,25 +21,25 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.58 | 142 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 23.71 | 408 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 25.42 | 428 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 11.3 | 156 |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.82 | 146 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 23.8 | 409 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 25.82 | 434 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 11.48 | 162 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 4.28 | 105 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 23.92 | 290 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 24.28 | 293 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 52.13 | 1296 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 49.63 | 1293 |
-| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 12.04 | 153 |
-| 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.85 | 254 |
+| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 12.21 | 155 |
+| 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.87 | 254 |
 | 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 14.12 | 330 |
 | 15 | `RcHotkeys.ahk` | `Z-Lib\radialcluster\RcHotkeys.ahk` | AutoHotkey 脚本 | 1.84 | 50 |
 | 16 | `RcInteraction.ahk` | `Z-Lib\radialcluster\RcInteraction.ahk` | AutoHotkey 脚本 | 8.88 | 210 |
 | 17 | `RcItem.ahk` | `Z-Lib\radialcluster\RcItem.ahk` | AutoHotkey 脚本 | 1.66 | 50 |
 | 18 | `RcLayout.ahk` | `Z-Lib\radialcluster\RcLayout.ahk` | AutoHotkey 脚本 | 2.75 | 78 |
-| 19 | `RcState.ahk` | `Z-Lib\radialcluster\RcState.ahk` | AutoHotkey 脚本 | 5.64 | 145 |
+| 19 | `RcState.ahk` | `Z-Lib\radialcluster\RcState.ahk` | AutoHotkey 脚本 | 5.96 | 153 |
 | 20 | `ClipboardWatcher.ahk` | `Z-Modules\ClipboardWatcher.ahk` | AutoHotkey 脚本 | 20.78 | 526 |
 | 21 | `ExternalTools.ahk` | `Z-Modules\ExternalTools.ahk` | AutoHotkey 脚本 | 0.79 | 14 |
 | 22 | `FastEscCloseMonitorWindows.ahk` | `Z-Modules\FastEscCloseMonitorWindows.ahk` | AutoHotkey 脚本 | 10.09 | 269 |
@@ -47,17 +47,18 @@
 | 24 | `LauncherManager.ahk` | `Z-Modules\LauncherManager.ahk` | AutoHotkey 脚本 | 6.57 | 192 |
 | 25 | `NewsManager.ahk` | `Z-Modules\NewsManager.ahk` | AutoHotkey 脚本 | 15.02 | 401 |
 | 26 | `PWAManager.ahk` | `Z-Modules\PWAManager.ahk` | AutoHotkey 脚本 | 4.55 | 72 |
-| 27 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 13.99 | 371 |
-| 28 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.8 | 322 |
-| 29 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
-| 30 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
-| 31 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 3.12 | 88 |
-| 32 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.1 | 146 |
-| 33 | `code-pack.ahk` | `Z-Modules\code-pack.ahk` | AutoHotkey 脚本 | 9.21 | 233 |
-| 34 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
-| 35 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
-| 36 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
-| 37 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
+| 27 | `PasteImageManager.ahk` | `Z-Modules\PasteImageManager.ahk` | AutoHotkey 脚本 | 12.09 | 323 |
+| 28 | `PinnedClusterManager.ahk` | `Z-Modules\PinnedClusterManager.ahk` | AutoHotkey 脚本 | 14.28 | 377 |
+| 29 | `PromptManager.ahk` | `Z-Modules\PromptManager.ahk` | AutoHotkey 脚本 | 11.8 | 322 |
+| 30 | `SiteSearch.ahk` | `Z-Modules\SiteSearch.ahk` | AutoHotkey 脚本 | 0.9 | 15 |
+| 31 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
+| 32 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 3.12 | 88 |
+| 33 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.1 | 146 |
+| 34 | `code-pack.ahk` | `Z-Modules\code-pack.ahk` | AutoHotkey 脚本 | 9.21 | 233 |
+| 35 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
+| 36 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
+| 37 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
+| 38 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
 
 ---
 
@@ -69,7 +70,7 @@
 * **相对路径**：`Hotkey-R.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Hotkey-R.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：142 行
+* **代码行数**：146 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -109,7 +110,7 @@ if !A_IsAdmin {
 #Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
 #Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
 
-; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager, NewsManager, code-pack) ---
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager, NewsManager, PasteImageManager, code-pack) ---
 #Include Z-Modules\ClipboardWatcher.ahk
 #Include Z-Modules\TranslateService.ahk
 #Include Z-Modules\SiteSearch.ahk
@@ -124,6 +125,7 @@ if !A_IsAdmin {
 #Include Z-Modules\PromptManager.ahk
 #Include Z-Modules\PinnedClusterManager.ahk
 #Include Z-Modules\NewsManager.ahk
+#Include Z-Modules\PasteImageManager.ahk
 #Include "Z-Modules\code-pack.ahk"
 
 ; --- 4. 键盘/鼠标与快捷键总表 (Hotkeys) ---
@@ -180,7 +182,10 @@ SetTimer(() => PinnedClusterManager.EnsureServerRunning(false), -1050)
 ; 14. 非阻塞预热新闻网站集合管理微服务 (127.0.0.1:15061)
 SetTimer(() => NewsManager.EnsureServerRunning(false), -1150)
 
-; 15. 脚本平滑热重载巡检与反馈浮窗
+; 15. 非阻塞启动并随主 AHK 重载平滑重启剪贴板图片无损粘贴 PNG 微服务 (127.0.0.1:15062)
+SetTimer(() => PasteImageManager.RestartServer(false), -1250)
+
+; 16. 脚本平滑热重载巡检与反馈浮窗
 if FileExist(PATH_ReloadFlag) {
     try FileDelete(PATH_ReloadFlag)
     SetTimer(() => SysUtils.ShowReloadSuccessGui(), -150)
@@ -224,7 +229,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：408 行
+* **代码行数**：409 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -591,6 +596,7 @@ global APP_GoogleLensServerPy    := A_ScriptDir "\English-Learning\image\Google-
 global APP_NotificationServerPy  := A_ScriptDir "\Z-Modules\notification_server.py"
 global APP_WindowListServerPy    := A_ScriptDir "\Z-Modules\window_list_server.py"
 global APP_PinnedClusterServerPy := A_ScriptDir "\Z-Modules\pinned_cluster_server.py"
+global APP_PasteImageServerPy    := A_ScriptDir "\Z-Modules\paste-image\paste_image_server.py"
 
 global PATH_NewsDir              := A_ScriptDir "\Z-Modules\news"
 global PATH_NewsConfig           := A_ScriptDir "\Z-Modules\news\news_config.json"
@@ -645,7 +651,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：428 行
+* **代码行数**：434 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -954,6 +960,11 @@ global CFG_CodePackOffsetX      := -205
 global CFG_CodePackOffsetY      := 130
 global CFG_CodePackSize         := "w44 h44"
 
+; [剪贴板图片无损粘贴为 PNG (paste-image.png)：紧邻 google_lens 左侧，左键粘贴至鼠标下资源管理器/桌面，右键另存为，可通过 icon_layout.py 拖动微调]
+global CFG_PasteImageOffsetX    := -260
+global CFG_PasteImageOffsetY    := -155
+global CFG_PasteImageSize       := "w44 h44"
+
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
 global MIN_DRAG_Y                   := 45
@@ -1014,6 +1025,7 @@ global PORT_WindowList          := "15058"  ; 桌面窗口列表管理微服务�
 global PORT_PromptManager       := "15059"  ; 独立提示词管理微服务端口
 global PORT_PinnedCluster       := "15060"  ; 固定置顶悬浮图标窗口微服务端口
 global PORT_NewsManager         := "15061"  ; 新闻网站集合管理微服务端口
+global PORT_PasteImage          := "15062"  ; 剪贴板图片无损粘贴 PNG 微服务端口
 
 ; --- 核心路径与临时标记 ---
 global PATH_AppDir              := A_ScriptDir "\Z-Resources\"
@@ -1086,7 +1098,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：156 行
+* **代码行数**：162 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1245,6 +1257,12 @@ global ICON_NewsTech      := ResolveIconPath(
 
 ; --- CodeContext 代码打包工具图标 ---
 global ICON_CodePack      := ResolveIconPath("code-pack.png")
+
+; --- 剪贴板图片无损粘贴为 PNG 图标 ---
+global ICON_PasteImage    := ResolveIconPath(
+    "paste-image.png",
+    A_ScriptDir "\Z-Modules\paste-image\paste-image.png"
+)
 ````
 
 ---
@@ -1661,7 +1679,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：290 行
+* **代码行数**：293 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1945,6 +1963,9 @@ class RadialCluster {
 
         ; 21. CodeContext 代码打包工具 (code-pack.png / F2 + c：运行 Z-Modules\code-pack\run.vbs 并锁定当前资源管理器目录)
         this.AddItem("code_pack",    "CodePackLauncher",        ICON_CodePack,    CFG_CodePackOffsetX,    CFG_CodePackOffsetY,    "TriggerCodePack",           "",                           "w44 h44", "打包")
+
+        ; 22. 剪贴板图片无损粘贴为 PNG (paste-image.png：左键粘贴至鼠标下资源管理器当前文件夹/桌面，右键另存为)
+        this.AddItem("paste_image",  "PasteImageToPng",         ICON_PasteImage,  CFG_PasteImageOffsetX,  CFG_PasteImageOffsetY,  "TriggerPasteImage",         "TriggerPasteImageSaveAs",    "w44 h44", "贴图PNG")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -4580,7 +4601,7 @@ TriggerMinimizeMonitorAll(*) {
 * **相对路径**：`Z-Lib\radialcluster\RcAliases.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcAliases.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：153 行
+* **代码行数**：155 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4736,6 +4757,8 @@ ShowNewsTechIcon(duration := -1)      => RadialCluster.ShowItem("news_tech", dur
 HideNewsTechIcon(*)                     => RadialCluster.HideItem("news_tech")
 ShowCodePackIcon(duration := -1)      => RadialCluster.ShowItem("code_pack", duration)
 HideCodePackIcon(*)                     => RadialCluster.HideItem("code_pack")
+ShowPasteImageIcon(duration := -1)    => RadialCluster.ShowItem("paste_image", duration)
+HidePasteImageIcon(*)                   => RadialCluster.HideItem("paste_image")
 ````
 
 ---
@@ -4886,7 +4909,7 @@ class RcController {
             if (isPureFile) {
                 isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "padlock")
             } else {
-                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
+                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "paste_image" || id == "padlock")
             }
             item.visible := (isTarget && item.offY < 230)
         }
@@ -5797,7 +5820,7 @@ class RcLayout {
 * **相对路径**：`Z-Lib\radialcluster\RcState.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcState.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：145 行
+* **代码行数**：153 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -5841,6 +5864,10 @@ class RcState {
     static invokeMouseX       := 0
     static invokeMouseY       := 0
     static hasInvokePos       := false
+    static lastInvokeMouseX   := 0
+    static lastInvokeMouseY   := 0
+    static lastInvokeTick     := 0
+    static hasLastInvokePos   := false
 
     static GetFullDisplayDuration() {
         global CFG_RadialFullDisplayMs
@@ -5885,9 +5912,13 @@ class RcState {
         CoordMode("Mouse", "Screen")
         MouseGetPos(&mX, &mY)
         CoordMode("Mouse", oldCoord)
-        this.invokeMouseX := mX
-        this.invokeMouseY := mY
-        this.hasInvokePos := true
+        this.invokeMouseX     := mX
+        this.invokeMouseY     := mY
+        this.hasInvokePos     := true
+        this.lastInvokeMouseX := mX
+        this.lastInvokeMouseY := mY
+        this.lastInvokeTick   := A_TickCount
+        this.hasLastInvokePos := true
     }
 
     ; --- 重置空白处双击追踪状态 ---
@@ -7532,13 +7563,349 @@ TriggerToggleChromeAppMode(*) => PWAManager.ToggleChromeAppMode(true)
 
 ---
 
-### 27. `Z-Modules\PinnedClusterManager.ahk`
+### 27. `Z-Modules\PasteImageManager.ahk`
+
+* **文件名**：`PasteImageManager.ahk`
+* **相对路径**：`Z-Modules\PasteImageManager.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\PasteImageManager.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：323 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\PasteImageManager.ahk
+; 说明: 剪贴板图片无损粘贴为 PNG 后台服务桥接引擎 (端口 127.0.0.1:15062)
+;       - 左键图标：定位鼠标所在资源管理器当前打开的标签页文件夹（无打开窗口则桌面）
+;       - 右键图标：弹出原生文件资源管理器另存为对话框，自定义保存地址与文件名
+;       - 随主 AHK 启动/重载优雅重启 Python 后台服务（无 PowerShell 开销）
+; ==============================================================================
+
+class PasteImageManager {
+    static isRestarting         := false
+    static lastServerLaunchTick := 0
+    static serverLaunchCooldown := 15000
+
+    static GetPort() {
+        global PORT_PasteImage
+        return IsSet(PORT_PasteImage) ? PORT_PasteImage : "15062"
+    }
+
+    static GetServerScript() {
+        global APP_PasteImageServerPy
+        return (IsSet(APP_PasteImageServerPy) && APP_PasteImageServerPy != "")
+            ? APP_PasteImageServerPy
+            : (A_ScriptDir "\Z-Modules\paste-image\paste_image_server.py")
+    }
+
+    static GetPidFile() {
+        serverScript := this.GetServerScript()
+        SplitPath(serverScript, , &workDir)
+        return RTrim(workDir, "\") "\paste_image.pid"
+    }
+
+    ; --- 探测坐标所属的 HMONITOR 句柄 ---
+    static GetMonitorHandleAtPoint(ptX, ptY) {
+        pt := ((ptY & 0xFFFFFFFF) << 32) | (ptX & 0xFFFFFFFF)
+        return DllCall("User32\MonitorFromPoint", "Int64", pt, "UInt", 2, "Ptr")
+    }
+
+    ; --- 探测窗口所属的 HMONITOR 句柄（兼容最小化窗口） ---
+    static GetWindowMonitorHandle(hwnd) {
+        if (!hwnd || !WinExist("ahk_id " . hwnd))
+            return 0
+
+        minMax := 0
+        try minMax := WinGetMinMax("ahk_id " . hwnd)
+        catch
+            return 0
+
+        if (minMax == -1) {
+            wp := Buffer(44, 0)
+            NumPut("UInt", 44, wp, 0)
+            if DllCall("User32\GetWindowPlacement", "Ptr", hwnd, "Ptr", wp) {
+                return DllCall("User32\MonitorFromRect", "Ptr", wp.Ptr + 28, "UInt", 2, "Ptr")
+            }
+            return 0
+        }
+        return DllCall("User32\MonitorFromWindow", "Ptr", hwnd, "UInt", 2, "Ptr")
+    }
+
+    ; --- 沿着 Z 序命中指定坐标正下方的资源管理器窗口（跳过本脚本与固定悬浮面板） ---
+    static FindExplorerAtPoint(refX, refY) {
+        myPID := ProcessExist()
+        static ignoreShell := Map(
+            "Progman", true,
+            "WorkerW", true,
+            "Shell_TrayWnd", true,
+            "Shell_SecondaryTrayWnd", true,
+            "Windows.UI.Core.CoreWindow", true,
+            "XamlExplorerHostIslandWindow", true,
+            "NotifyIconOverflowWindow", true,
+            "TopLevelWindowForOverflowXamlIsland", true,
+            "TaskListThumbnailWnd", true,
+            "MultitaskingViewFrame", true,
+            "ForegroundStaging", true
+        )
+
+        for hwnd in WinGetList() {
+            if (!hwnd || !WinExist("ahk_id " . hwnd))
+                continue
+
+            try {
+                if (WinGetPID("ahk_id " . hwnd) == myPID)
+                    continue
+            } catch {
+                continue
+            }
+
+            if !DllCall("User32\IsWindowVisible", "Ptr", hwnd)
+                continue
+
+            minMax := 0
+            try minMax := WinGetMinMax("ahk_id " . hwnd)
+            catch
+                continue
+            if (minMax == -1)
+                continue
+
+            cloaked := 0
+            DllCall("dwmapi\DwmGetWindowAttribute", "Ptr", hwnd, "UInt", 14, "UInt*", &cloaked, "UInt", 4)
+            if (cloaked != 0)
+                continue
+
+            title := ""
+            try title := Trim(WinGetTitle("ahk_id " . hwnd))
+            if (title == "RaymondPinnedCluster")
+                continue
+
+            cls := ""
+            try cls := WinGetClass("ahk_id " . hwnd)
+            if (cls == "" || ignoreShell.Has(cls))
+                continue
+
+            exStyle := 0
+            try exStyle := WinGetExStyle("ahk_id " . hwnd)
+            if ((exStyle & 0x00000080) && !(exStyle & 0x00040000))
+                continue
+
+            wx := 0, wy := 0, ww := 0, wh := 0
+            try WinGetPos(&wx, &wy, &ww, &wh, "ahk_id " . hwnd)
+            catch
+                continue
+            if (ww < 100 || wh < 100)
+                continue
+
+            if (refX >= wx && refX < (wx + ww) && refY >= wy && refY < (wy + wh)) {
+                if (cls == "CabinetWClass" || cls == "ExploreWClass")
+                    return hwnd
+                ; 正下方最顶层的常规应用窗口并非资源管理器
+                return 0
+            }
+        }
+        return 0
+    }
+
+    ; --- 综合定位目标文件夹（鼠标下资源管理器 > 同屏 MRU > 全局 MRU > 桌面） ---
+    static ResolveTargetFolder(&anchorX, &anchorY) {
+        oldCoord := A_CoordModeMouse
+        CoordMode("Mouse", "Screen")
+        MouseGetPos(&curX, &curY)
+        CoordMode("Mouse", oldCoord)
+
+        refX := curX
+        refY := curY
+        if (IsSet(RcState) && RcState.HasOwnProp("hasLastInvokePos") && RcState.hasLastInvokePos
+         && (A_TickCount - RcState.lastInvokeTick <= 10000)) {
+            refX := RcState.lastInvokeMouseX
+            refY := RcState.lastInvokeMouseY
+        }
+
+        anchorX := refX
+        anchorY := refY
+
+        ; 1. 优先取鼠标（或唤起悬浮面板瞬间）正下方的资源管理器当前标签页路径
+        hitHwnd := this.FindExplorerAtPoint(refX, refY)
+        if (!hitHwnd && (refX != curX || refY != curY)) {
+            hitHwnd := this.FindExplorerAtPoint(curX, curY)
+        }
+        if (hitHwnd) {
+            hitPath := GetExplorerDisplayedPath(hitHwnd)
+            if (hitPath != "" && InStr(FileExist(hitPath), "D"))
+                return hitPath
+        }
+
+        ; 2. 鼠标下不是资源管理器（如浏览器遮挡）时，回退至当前屏幕 MRU 资源管理器，其次全局 MRU
+        explorers := GetValidExplorerWindows()
+        if (explorers.Length > 0) {
+            targetMon := this.GetMonitorHandleAtPoint(refX, refY)
+            if (targetMon) {
+                for hwnd in explorers {
+                    if (this.GetWindowMonitorHandle(hwnd) == targetMon) {
+                        p := GetExplorerDisplayedPath(hwnd)
+                        if (p != "" && InStr(FileExist(p), "D"))
+                            return p
+                    }
+                }
+            }
+            for hwnd in explorers {
+                p := GetExplorerDisplayedPath(hwnd)
+                if (p != "" && InStr(FileExist(p), "D"))
+                    return p
+            }
+        }
+
+        ; 3. 没有任何打开的有效资源管理器时，自动回退桌面
+        return A_Desktop
+    }
+
+    ; --- 发送左键/右键动作到后台服务 ---
+    static Dispatch(endpoint := "/paste") {
+        port := this.GetPort()
+        anchorX := 0, anchorY := 0
+        targetDir := this.ResolveTargetFolder(&anchorX, &anchorY)
+
+        payload := '{"target_dir":"' . HttpHelper.EscapeJson(targetDir)
+            . '","x":' . anchorX
+            . ',"y":' . anchorY . '}'
+
+        DllCall("User32\AllowSetForegroundWindow", "Int", -1)
+        res := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 250)
+        if (res != "" && (InStr(res, "OK") || InStr(res, "BUSY")))
+            return true
+
+        if this.EnsureServerRunning(true) {
+            DllCall("User32\AllowSetForegroundWindow", "Int", -1)
+            res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . endpoint, payload, false, 600)
+            if (res2 != "" && (InStr(res2, "OK") || InStr(res2, "BUSY")))
+                return true
+        }
+
+        SysUtils.ShowTip("⚠️ 粘贴图片服务未响应 (端口 " . port . ")", -2000)
+        return false
+    }
+
+    ; --- 查询运行中服务 PID（失败返回 0） ---
+    static PingServer(&outPid) {
+        outPid := 0
+        port := this.GetPort()
+        try {
+            http := ComObject("WinHttp.WinHttpRequest.5.1")
+            http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+            http.SetTimeouts(80, 80, 80, 120)
+            http.Send()
+            if (http.Status == 200) {
+                resp := http.ResponseText
+                if RegExMatch(resp, '"pid"\s*:\s*(\d+)', &mPid)
+                    outPid := Integer(mPid[1])
+                return true
+            }
+        }
+        return false
+    }
+
+    ; --- 优雅停止旧进程并拉起全新服务（主 AHK 启动/重载及 py 保存热重载共用） ---
+    static RestartServer(waitReady := false) {
+        if (this.isRestarting)
+            return false
+
+        this.isRestarting := true
+        try {
+            port := this.GetPort()
+            oldPid := 0
+            isAlive := this.PingServer(&oldPid)
+
+            if (isAlive) {
+                HttpHelper.PostJson("http://127.0.0.1:" . port . "/shutdown", "{}", false, 200)
+                if (oldPid > 0) {
+                    closed := ProcessWaitClose(oldPid, 1.5)
+                    if (closed != 0) {
+                        try ProcessClose(oldPid)
+                        Sleep(80)
+                    }
+                } else {
+                    Sleep(150)
+                }
+            } else {
+                ; 若 /ping 未响应，检查残留 PID 文件（仅当进程命令行确认是本脚本时才清理）
+                pidFile := this.GetPidFile()
+                if FileExist(pidFile) {
+                    staleRaw := ""
+                    try staleRaw := Trim(FileRead(pidFile, "UTF-8"), " `t`r`n")
+                    if (staleRaw != "" && IsInteger(staleRaw)) {
+                        stalePid := Integer(staleRaw)
+                        if (stalePid > 0 && ProcessExist(stalePid)) {
+                            psKill := "if ((Get-CimInstance Win32_Process -Filter 'ProcessId=" . stalePid . "').CommandLine -like '*paste_image_server.py*') { Stop-Process -Id " . stalePid . " -Force -ErrorAction SilentlyContinue }"
+                            try RunWait('powershell.exe -NoProfile -WindowStyle Hidden -Command "' . psKill . '"', , "Hide")
+                            Sleep(80)
+                        }
+                    }
+                    try FileDelete(pidFile)
+                }
+            }
+
+            this.lastServerLaunchTick := 0
+            return this.SpawnServer(waitReady)
+        } finally {
+            this.isRestarting := false
+        }
+    }
+
+    static SpawnServer(waitReady := false) {
+        serverScript := this.GetServerScript()
+        if !FileExist(serverScript)
+            return false
+
+        this.lastServerLaunchTick := A_TickCount
+        SplitPath(serverScript, , &workDir)
+        pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+        try {
+            Run('"' . pywExe . '" "' . serverScript . '"', workDir, "Hide")
+            if (!waitReady)
+                return true
+
+            Loop 20 {
+                Sleep(80)
+                pid := 0
+                if this.PingServer(&pid) {
+                    this.lastServerLaunchTick := 0
+                    return true
+                }
+            }
+        } catch {
+            return false
+        }
+        return false
+    }
+
+    ; --- 确保服务在线（不强制重启，供点击时自愈） ---
+    static EnsureServerRunning(waitReady := true) {
+        pid := 0
+        if this.PingServer(&pid) {
+            this.lastServerLaunchTick := 0
+            return true
+        }
+        if (this.lastServerLaunchTick > 0 && (A_TickCount - this.lastServerLaunchTick < this.serverLaunchCooldown))
+            return false
+        return this.SpawnServer(waitReady)
+    }
+}
+
+; --- 全局回调入口（供 RadialCluster 悬浮图标左右键调用） ---
+TriggerPasteImage(*)       => PasteImageManager.Dispatch("/paste")
+TriggerPasteImageSaveAs(*) => PasteImageManager.Dispatch("/save_as")
+````
+
+---
+
+### 28. `Z-Modules\PinnedClusterManager.ahk`
 
 * **文件名**：`PinnedClusterManager.ahk`
 * **相对路径**：`Z-Modules\PinnedClusterManager.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\PinnedClusterManager.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：371 行
+* **代码行数**：377 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -7839,6 +8206,12 @@ class PinnedClusterManager {
                 }
             }
 
+            ; 从固定面板点击时清除临时圆盘的唤起坐标缓存，确保 paste-image.png 等按当前鼠标位置定位目标
+            if (IsSet(RcState)) {
+                RcState.hasLastInvokePos := false
+                RcState.lastInvokeTick   := 0
+            }
+
             RadialCluster.Init()
             if !RadialCluster.items.Has(itemId)
                 return
@@ -7912,12 +8285,11 @@ class PinnedClusterManager {
 
 ; --- 全局别名供 RadialCluster 悬浮图标 (padlock.png) 调用 ---
 TriggerPinRadialCluster(*) => PinnedClusterManager.ShowFromRadialCluster()
-
 ````
 
 ---
 
-### 28. `Z-Modules\PromptManager.ahk`
+### 29. `Z-Modules\PromptManager.ahk`
 
 * **文件名**：`PromptManager.ahk`
 * **相对路径**：`Z-Modules\PromptManager.ahk`
@@ -8253,7 +8625,7 @@ OpenPromptManagerSetting(*) => PromptManager.Show(true)
 
 ---
 
-### 29. `Z-Modules\SiteSearch.ahk`
+### 30. `Z-Modules\SiteSearch.ahk`
 
 * **文件名**：`SiteSearch.ahk`
 * **相对路径**：`Z-Modules\SiteSearch.ahk`
@@ -8281,7 +8653,7 @@ OpenPromptManagerSetting(*) => PromptManager.Show(true)
 
 ---
 
-### 30. `Z-Modules\TranslateService.ahk`
+### 31. `Z-Modules\TranslateService.ahk`
 
 * **文件名**：`TranslateService.ahk`
 * **相对路径**：`Z-Modules\TranslateService.ahk`
@@ -8588,7 +8960,7 @@ TriggerChatTTS(*) {
 
 ---
 
-### 31. `Z-Modules\WindowListManager.ahk`
+### 32. `Z-Modules\WindowListManager.ahk`
 
 * **文件名**：`WindowListManager.ahk`
 * **相对路径**：`Z-Modules\WindowListManager.ahk`
@@ -8690,7 +9062,7 @@ TriggerMonitorWindowList(*) => WindowListManager.Show()
 
 ---
 
-### 32. `Z-Modules\WindowTileManager.ahk`
+### 33. `Z-Modules\WindowTileManager.ahk`
 
 * **文件名**：`WindowTileManager.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager.ahk`
@@ -8849,7 +9221,7 @@ TriggerTile6(*) => WindowTileManager.Tile(6)
 
 ---
 
-### 33. `Z-Modules\code-pack.ahk`
+### 34. `Z-Modules\code-pack.ahk`
 
 * **文件名**：`code-pack.ahk`
 * **相对路径**：`Z-Modules\code-pack.ahk`
@@ -9095,7 +9467,7 @@ TriggerCodePack(*) => CodePack.Launch(true)
 
 ---
 
-### 34. `Z-Modules\notification_server.py`
+### 35. `Z-Modules\notification_server.py`
 
 * **文件名**：`notification_server.py`
 * **相对路径**：`Z-Modules\notification_server.py`
@@ -9684,7 +10056,7 @@ if __name__ == "__main__":
 
 ---
 
-### 35. `Z-Modules\pinned_cluster_config.json`
+### 36. `Z-Modules\pinned_cluster_config.json`
 
 * **文件名**：`pinned_cluster_config.json`
 * **相对路径**：`Z-Modules\pinned_cluster_config.json`
@@ -9700,7 +10072,7 @@ if __name__ == "__main__":
 
 ---
 
-### 36. `Z-Modules\pinned_cluster_server.py`
+### 37. `Z-Modules\pinned_cluster_server.py`
 
 * **文件名**：`pinned_cluster_server.py`
 * **相对路径**：`Z-Modules\pinned_cluster_server.py`
@@ -10928,7 +11300,7 @@ if __name__ == "__main__":
 
 ---
 
-### 37. `Z-Modules\window_list_config.json`
+### 38. `Z-Modules\window_list_config.json`
 
 * **文件名**：`window_list_config.json`
 * **相对路径**：`Z-Modules\window_list_config.json`

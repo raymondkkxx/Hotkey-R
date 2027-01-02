@@ -135,7 +135,7 @@ class RcController {
             if (isPureFile) {
                 isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "padlock")
             } else {
-                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "padlock")
+                isTarget := (id == "prompt" || id == "gemini" || id == "claude" || id == "openai" || id == "wechat" || id == "google_lens" || id == "snipaste_paste" || id == "paste_image" || id == "padlock")
             }
             item.visible := (isTarget && item.offY < 230)
         }

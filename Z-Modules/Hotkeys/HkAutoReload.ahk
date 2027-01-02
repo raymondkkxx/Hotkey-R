@@ -115,6 +115,21 @@ AutoReloadPythonScript(activeTitle) {
         } else if InStr(activeTitle, "pinned_cluster_server") {
             targetPyPath := APP_PinnedClusterServerPy
             targetPyName := "pinned_cluster_server.py"
+        } else if InStr(activeTitle, "paste_image_server") {
+            targetPyPath := APP_PasteImageServerPy
+            targetPyName := "paste_image_server.py"
+        } else if InStr(activeTitle, "png_codec") {
+            targetPyPath := A_ScriptDir "\Z-Modules\paste-image\modules\png_codec.py"
+            targetPyName := "png_codec.py"
+        } else if InStr(activeTitle, "naming") {
+            targetPyPath := A_ScriptDir "\Z-Modules\paste-image\modules\naming.py"
+            targetPyName := "naming.py"
+        } else if InStr(activeTitle, "clipboard") {
+            targetPyPath := A_ScriptDir "\Z-Modules\paste-image\modules\clipboard.py"
+            targetPyName := "clipboard.py"
+        } else if InStr(activeTitle, "dialogs") {
+            targetPyPath := A_ScriptDir "\Z-Modules\paste-image\modules\dialogs.py"
+            targetPyName := "dialogs.py"
         } else if InStr(activeTitle, "prompt_server") {
             targetPyPath := APP_PromptServerPy
             targetPyName := "prompt_server.py"
@@ -153,6 +168,8 @@ AutoReloadPythonScript(activeTitle) {
             return
         }
 
+        isPasteImageFile := (pyFileName = "paste_image_server.py") || InStr(StrLower(pyDir), "\paste-image")
+
         if (pyFileName = "notification_server.py") {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
             Sleep(250)
@@ -165,6 +182,10 @@ AutoReloadPythonScript(activeTitle) {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
             Sleep(250)
             SysUtils.ShowTip("📌 " . pyFileName . " 语法检测通过！`n固定悬浮图标服务已自动热重载完成。", -2200)
+        } else if (isPasteImageFile) {
+            PasteImageManager.RestartServer(false)
+            Sleep(250)
+            SysUtils.ShowTip("🖼️ " . pyFileName . " 语法检测通过！`n剪贴板图片粘贴服务已自动热重载完成。", -2200)
         } else if (pyFileName = "prompt_server.py") {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
             Sleep(250)
@@ -210,7 +231,11 @@ ResolvePythonScriptPath(pyName, fullTitle) {
     if (pyName == "")
         return ""
 
-    global APP_GoogleLensServerPy, APP_NotificationServerPy, APP_WindowListServerPy, APP_PinnedClusterServerPy, APP_PromptServerPy, APP_NewsManagerPy, APP_PWAManagerPy, APP_LauncherManagerPy, APP_BatLauncherBuilderPy, APP_VbsLauncherBuilderPy
+    ; 避免仅凭 config.py / __init__.py 标题误命中其他模块
+    if (StrLower(pyName) == "config.py" || StrLower(pyName) == "__init__.py")
+        return ""
+
+    global APP_GoogleLensServerPy, APP_NotificationServerPy, APP_WindowListServerPy, APP_PinnedClusterServerPy, APP_PasteImageServerPy, APP_PromptServerPy, APP_NewsManagerPy, APP_PWAManagerPy, APP_LauncherManagerPy, APP_BatLauncherBuilderPy, APP_VbsLauncherBuilderPy
     global APP_TranslatorEnPy, APP_TranslatorCnPy, APP_TranslateReplacePy, APP_CodePacker, APP_CodePackGeneratorPy, APP_CreateBlank, APP_CreateShortcut, APP_CopyTemplate, APP_AssetsGalleryMd, APP_SymbolInputPy
 
     knownPaths := [
@@ -220,6 +245,12 @@ ResolvePythonScriptPath(pyName, fullTitle) {
         A_ScriptDir "\Z-Modules\window_list_server.py",
         IsSet(APP_PinnedClusterServerPy) ? APP_PinnedClusterServerPy : "",
         A_ScriptDir "\Z-Modules\pinned_cluster_server.py",
+        IsSet(APP_PasteImageServerPy) ? APP_PasteImageServerPy : "",
+        A_ScriptDir "\Z-Modules\paste-image\paste_image_server.py",
+        A_ScriptDir "\Z-Modules\paste-image\modules\naming.py",
+        A_ScriptDir "\Z-Modules\paste-image\modules\png_codec.py",
+        A_ScriptDir "\Z-Modules\paste-image\modules\clipboard.py",
+        A_ScriptDir "\Z-Modules\paste-image\modules\dialogs.py",
         IsSet(APP_PromptServerPy) ? APP_PromptServerPy : "",
         A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py",
         IsSet(APP_NewsManagerPy) ? APP_NewsManagerPy : "",

@@ -304,6 +304,11 @@ global CFG_CodePackOffsetX      := -205
 global CFG_CodePackOffsetY      := 130
 global CFG_CodePackSize         := "w44 h44"
 
+; [剪贴板图片无损粘贴为 PNG (paste-image.png)：紧邻 google_lens 左侧，左键粘贴至鼠标下资源管理器/桌面，右键另存为，可通过 icon_layout.py 拖动微调]
+global CFG_PasteImageOffsetX    := -260
+global CFG_PasteImageOffsetY    := -155
+global CFG_PasteImageSize       := "w44 h44"
+
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
 global MIN_DRAG_Y                   := 45
@@ -364,6 +369,7 @@ global PORT_WindowList          := "15058"  ; 桌面窗口列表管理微服务�
 global PORT_PromptManager       := "15059"  ; 独立提示词管理微服务端口
 global PORT_PinnedCluster       := "15060"  ; 固定置顶悬浮图标窗口微服务端口
 global PORT_NewsManager         := "15061"  ; 新闻网站集合管理微服务端口
+global PORT_PasteImage          := "15062"  ; 剪贴板图片无损粘贴 PNG 微服务端口
 
 ; --- 核心路径与临时标记 ---
 global PATH_AppDir              := A_ScriptDir "\Z-Resources\"

@@ -39,6 +39,10 @@ class RcState {
     static invokeMouseX       := 0
     static invokeMouseY       := 0
     static hasInvokePos       := false
+    static lastInvokeMouseX   := 0
+    static lastInvokeMouseY   := 0
+    static lastInvokeTick     := 0
+    static hasLastInvokePos   := false
 
     static GetFullDisplayDuration() {
         global CFG_RadialFullDisplayMs
@@ -83,9 +87,13 @@ class RcState {
         CoordMode("Mouse", "Screen")
         MouseGetPos(&mX, &mY)
         CoordMode("Mouse", oldCoord)
-        this.invokeMouseX := mX
-        this.invokeMouseY := mY
-        this.hasInvokePos := true
+        this.invokeMouseX     := mX
+        this.invokeMouseY     := mY
+        this.hasInvokePos     := true
+        this.lastInvokeMouseX := mX
+        this.lastInvokeMouseY := mY
+        this.lastInvokeTick   := A_TickCount
+        this.hasLastInvokePos := true
     }
 
     ; --- 重置空白处双击追踪状态 ---

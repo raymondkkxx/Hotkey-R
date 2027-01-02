@@ -35,7 +35,7 @@ if !A_IsAdmin {
 #Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
 #Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
 
-; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager, NewsManager, code-pack) ---
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager, NewsManager, PasteImageManager, code-pack) ---
 #Include Z-Modules\ClipboardWatcher.ahk
 #Include Z-Modules\TranslateService.ahk
 #Include Z-Modules\SiteSearch.ahk
@@ -50,6 +50,7 @@ if !A_IsAdmin {
 #Include Z-Modules\PromptManager.ahk
 #Include Z-Modules\PinnedClusterManager.ahk
 #Include Z-Modules\NewsManager.ahk
+#Include Z-Modules\PasteImageManager.ahk
 #Include "Z-Modules\code-pack.ahk"
 
 ; --- 4. 键盘/鼠标与快捷键总表 (Hotkeys) ---
@@ -106,7 +107,10 @@ SetTimer(() => PinnedClusterManager.EnsureServerRunning(false), -1050)
 ; 14. 非阻塞预热新闻网站集合管理微服务 (127.0.0.1:15061)
 SetTimer(() => NewsManager.EnsureServerRunning(false), -1150)
 
-; 15. 脚本平滑热重载巡检与反馈浮窗
+; 15. 非阻塞启动并随主 AHK 重载平滑重启剪贴板图片无损粘贴 PNG 微服务 (127.0.0.1:15062)
+SetTimer(() => PasteImageManager.RestartServer(false), -1250)
+
+; 16. 脚本平滑热重载巡检与反馈浮窗
 if FileExist(PATH_ReloadFlag) {
     try FileDelete(PATH_ReloadFlag)
     SetTimer(() => SysUtils.ShowReloadSuccessGui(), -150)

@@ -362,6 +362,7 @@ global APP_GoogleLensServerPy    := A_ScriptDir "\English-Learning\image\Google-
 global APP_NotificationServerPy  := A_ScriptDir "\Z-Modules\notification_server.py"
 global APP_WindowListServerPy    := A_ScriptDir "\Z-Modules\window_list_server.py"
 global APP_PinnedClusterServerPy := A_ScriptDir "\Z-Modules\pinned_cluster_server.py"
+global APP_PasteImageServerPy    := A_ScriptDir "\Z-Modules\paste-image\paste_image_server.py"
 
 global PATH_NewsDir              := A_ScriptDir "\Z-Modules\news"
 global PATH_NewsConfig           := A_ScriptDir "\Z-Modules\news\news_config.json"

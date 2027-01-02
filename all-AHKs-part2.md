@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2027-01-02 22:36:53  
+> **生成时间**：2027-01-03 00:25:53  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **38 ~ 73** | **36** 个文件 | **13610** 行 | 源码大小 **491.84 KB**）  
-> **全局总计**：共 **3** 卷 | **124** 个模块与脚本 | 总行数：**38095** 行 | 源码总大小：**1439.4 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **39 ~ 76** | **38** 个文件 | **14870** 行 | 源码大小 **537.37 KB**）  
+> **全局总计**：共 **3** 卷 | **129** 个模块与脚本 | 总行数：**40473** 行 | 源码总大小：**1522.33 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 37 | 37 | 10395 | 442.94 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 38 ~ 73 | 36 | 13610 | 491.84 |
-| 3/3 | `all-AHKs-part3.md` | 74 ~ 124 | 51 | 14090 | 504.62 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 38 | 38 | 10754 | 457.1 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 39 ~ 76 | 38 | 14870 | 537.37 |
+| 3/3 | `all-AHKs-part3.md` | 77 ~ 129 | 53 | 14849 | 527.85 |
 
 ---
 
@@ -21,48 +21,50 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 38 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
-| 39 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 12.22 | 284 |
-| 40 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 15.28 | 565 |
-| 41 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 23.77 | 654 |
-| 42 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 1.51 | 57 |
-| 43 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.35 | 186 |
-| 44 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 10.1 | 285 |
-| 45 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 19.28 | 606 |
-| 46 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
-| 47 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
-| 48 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
-| 49 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
-| 50 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 39.29 | 1044 |
-| 51 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.25 | 554 |
-| 52 | `AzSearch.ahk` | `Z-Modules\browser\AzSearch.ahk` | AutoHotkey 脚本 | 5.21 | 145 |
-| 53 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
-| 54 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
-| 55 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
-| 56 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 14.79 | 355 |
-| 57 | `code_pack_config.json` | `Z-Modules\code-pack\code_pack_config.json` | JSON 配置文件 | 0.31 | 13 |
-| 58 | `codes_pack.py` | `Z-Modules\code-pack\codes_pack.py` | Python 脚本 | 6.69 | 187 |
-| 59 | `run.vbs` | `Z-Modules\code-pack\run.vbs` | VBScript 脚本 | 4.62 | 132 |
-| 60 | `run_test_Python.bat` | `Z-Modules\code-pack\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
-| 61 | `__init__.py` | `Z-Modules\code-pack\modules\__init__.py` | Python 脚本 | 0.41 | 9 |
-| 62 | `config.py` | `Z-Modules\code-pack\modules\config.py` | Python 脚本 | 6.16 | 237 |
-| 63 | `packager.py` | `Z-Modules\code-pack\modules\packager.py` | Python 脚本 | 23.35 | 641 |
-| 64 | `qt_compat.py` | `Z-Modules\code-pack\modules\qt_compat.py` | Python 脚本 | 10.43 | 362 |
-| 65 | `theme.py` | `Z-Modules\code-pack\modules\theme.py` | Python 脚本 | 16.63 | 512 |
-| 66 | `win_utils.py` | `Z-Modules\code-pack\modules\win_utils.py` | Python 脚本 | 14.78 | 428 |
-| 67 | `__init__.py` | `Z-Modules\code-pack\widgets\__init__.py` | Python 脚本 | 0.36 | 14 |
-| 68 | `drop_overlay.py` | `Z-Modules\code-pack\widgets\drop_overlay.py` | Python 脚本 | 3.72 | 116 |
-| 69 | `file_tree.py` | `Z-Modules\code-pack\widgets\file_tree.py` | Python 脚本 | 21.55 | 543 |
-| 70 | `setting_panel.py` | `Z-Modules\code-pack\widgets\setting_panel.py` | Python 脚本 | 7.88 | 202 |
-| 71 | `__init__.py` | `Z-Modules\code-pack\widgets\main_Windows\__init__.py` | Python 脚本 | 0.54 | 13 |
-| 72 | `drag_drop.py` | `Z-Modules\code-pack\widgets\main_Windows\drag_drop.py` | Python 脚本 | 11.16 | 313 |
-| 73 | `pack_actions.py` | `Z-Modules\code-pack\widgets\main_Windows\pack_actions.py` | Python 脚本 | 10.12 | 244 |
+| 39 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
+| 40 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 13.42 | 301 |
+| 41 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 15.28 | 565 |
+| 42 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 32.48 | 925 |
+| 43 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 1.51 | 57 |
+| 44 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.35 | 186 |
+| 45 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 10.1 | 285 |
+| 46 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 19.28 | 606 |
+| 47 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
+| 48 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
+| 49 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
+| 50 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
+| 51 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 39.29 | 1044 |
+| 52 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.25 | 554 |
+| 53 | `AzSearch.ahk` | `Z-Modules\browser\AzSearch.ahk` | AutoHotkey 脚本 | 5.21 | 145 |
+| 54 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
+| 55 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
+| 56 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
+| 57 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 14.79 | 355 |
+| 58 | `code_pack_config.json` | `Z-Modules\code-pack\code_pack_config.json` | JSON 配置文件 | 0.31 | 13 |
+| 59 | `codes_pack.py` | `Z-Modules\code-pack\codes_pack.py` | Python 脚本 | 6.69 | 187 |
+| 60 | `run.vbs` | `Z-Modules\code-pack\run.vbs` | VBScript 脚本 | 4.62 | 132 |
+| 61 | `run_test_Python.bat` | `Z-Modules\code-pack\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
+| 62 | `__init__.py` | `Z-Modules\code-pack\modules\__init__.py` | Python 脚本 | 0.41 | 9 |
+| 63 | `config.py` | `Z-Modules\code-pack\modules\config.py` | Python 脚本 | 6.16 | 237 |
+| 64 | `packager.py` | `Z-Modules\code-pack\modules\packager.py` | Python 脚本 | 23.35 | 641 |
+| 65 | `qt_compat.py` | `Z-Modules\code-pack\modules\qt_compat.py` | Python 脚本 | 10.43 | 362 |
+| 66 | `theme.py` | `Z-Modules\code-pack\modules\theme.py` | Python 脚本 | 16.63 | 512 |
+| 67 | `win_utils.py` | `Z-Modules\code-pack\modules\win_utils.py` | Python 脚本 | 14.78 | 428 |
+| 68 | `__init__.py` | `Z-Modules\code-pack\widgets\__init__.py` | Python 脚本 | 0.36 | 14 |
+| 69 | `drop_overlay.py` | `Z-Modules\code-pack\widgets\drop_overlay.py` | Python 脚本 | 3.72 | 116 |
+| 70 | `file_tree.py` | `Z-Modules\code-pack\widgets\file_tree.py` | Python 脚本 | 21.55 | 543 |
+| 71 | `setting_panel.py` | `Z-Modules\code-pack\widgets\setting_panel.py` | Python 脚本 | 7.88 | 202 |
+| 72 | `__init__.py` | `Z-Modules\code-pack\widgets\main_Windows\__init__.py` | Python 脚本 | 0.54 | 13 |
+| 73 | `drag_drop.py` | `Z-Modules\code-pack\widgets\main_Windows\drag_drop.py` | Python 脚本 | 11.16 | 313 |
+| 74 | `pack_actions.py` | `Z-Modules\code-pack\widgets\main_Windows\pack_actions.py` | Python 脚本 | 10.12 | 244 |
+| 75 | `ui_builder.py` | `Z-Modules\code-pack\widgets\main_Windows\ui_builder.py` | Python 脚本 | 19.05 | 525 |
+| 76 | `window.py` | `Z-Modules\code-pack\widgets\main_Windows\window.py` | Python 脚本 | 16.58 | 447 |
 
 ---
 
 ## 💻 本卷代码正文详情 (Part 2/3)
 
-### 38. `Z-Modules\window_list_server.py`
+### 39. `Z-Modules\window_list_server.py`
 
 * **文件名**：`window_list_server.py`
 * **相对路径**：`Z-Modules\window_list_server.py`
@@ -2473,13 +2475,13 @@ if __name__ == "__main__":
 
 ---
 
-### 39. `Z-Modules\Hotkeys\HkAutoReload.ahk`
+### 40. `Z-Modules\Hotkeys\HkAutoReload.ahk`
 
 * **文件名**：`HkAutoReload.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkAutoReload.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys\HkAutoReload.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：284 行
+* **代码行数**：301 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -2599,6 +2601,15 @@ AutoReloadPythonScript(activeTitle) {
         } else if InStr(activeTitle, "pinned_cluster_server") {
             targetPyPath := APP_PinnedClusterServerPy
             targetPyName := "pinned_cluster_server.py"
+        } else if InStr(activeTitle, "paste_image_core") {
+            targetPyPath := A_ScriptDir "\Z-Modules\paste-image\paste_image_core.py"
+            targetPyName := "paste_image_core.py"
+        } else if InStr(activeTitle, "paste_image_dialog") {
+            targetPyPath := A_ScriptDir "\Z-Modules\paste-image\paste_image_dialog.py"
+            targetPyName := "paste_image_dialog.py"
+        } else if InStr(activeTitle, "paste_image_server") {
+            targetPyPath := APP_PasteImageServerPy
+            targetPyName := "paste_image_server.py"
         } else if InStr(activeTitle, "prompt_server") {
             targetPyPath := APP_PromptServerPy
             targetPyName := "prompt_server.py"
@@ -2649,6 +2660,10 @@ AutoReloadPythonScript(activeTitle) {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
             Sleep(250)
             SysUtils.ShowTip("📌 " . pyFileName . " 语法检测通过！`n固定悬浮图标服务已自动热重载完成。", -2200)
+        } else if (pyFileName = "paste_image_server.py" || pyFileName = "paste_image_core.py" || pyFileName = "paste_image_dialog.py") {
+            PasteImageManager.RestartServer(false)
+            Sleep(250)
+            SysUtils.ShowTip("🖼️ " . pyFileName . " 语法检测通过！`n剪贴板图片粘贴服务已自动热重载完成。", -2200)
         } else if (pyFileName = "prompt_server.py") {
             RestartPythonProcessByScript(pyFileName, targetPyPath, pyDir)
             Sleep(250)
@@ -2694,7 +2709,7 @@ ResolvePythonScriptPath(pyName, fullTitle) {
     if (pyName == "")
         return ""
 
-    global APP_GoogleLensServerPy, APP_NotificationServerPy, APP_WindowListServerPy, APP_PinnedClusterServerPy, APP_PromptServerPy, APP_NewsManagerPy, APP_PWAManagerPy, APP_LauncherManagerPy, APP_BatLauncherBuilderPy, APP_VbsLauncherBuilderPy
+    global APP_GoogleLensServerPy, APP_NotificationServerPy, APP_WindowListServerPy, APP_PinnedClusterServerPy, APP_PasteImageServerPy, APP_PromptServerPy, APP_NewsManagerPy, APP_PWAManagerPy, APP_LauncherManagerPy, APP_BatLauncherBuilderPy, APP_VbsLauncherBuilderPy
     global APP_TranslatorEnPy, APP_TranslatorCnPy, APP_TranslateReplacePy, APP_CodePacker, APP_CodePackGeneratorPy, APP_CreateBlank, APP_CreateShortcut, APP_CopyTemplate, APP_AssetsGalleryMd, APP_SymbolInputPy
 
     knownPaths := [
@@ -2704,6 +2719,10 @@ ResolvePythonScriptPath(pyName, fullTitle) {
         A_ScriptDir "\Z-Modules\window_list_server.py",
         IsSet(APP_PinnedClusterServerPy) ? APP_PinnedClusterServerPy : "",
         A_ScriptDir "\Z-Modules\pinned_cluster_server.py",
+        IsSet(APP_PasteImageServerPy) ? APP_PasteImageServerPy : "",
+        A_ScriptDir "\Z-Modules\paste-image\paste_image_server.py",
+        A_ScriptDir "\Z-Modules\paste-image\paste_image_core.py",
+        A_ScriptDir "\Z-Modules\paste-image\paste_image_dialog.py",
         IsSet(APP_PromptServerPy) ? APP_PromptServerPy : "",
         A_ScriptDir "\Z-Python\AI\prompt-manager\prompt_server.py",
         IsSet(APP_NewsManagerPy) ? APP_NewsManagerPy : "",
@@ -2770,7 +2789,7 @@ RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound 
 
 ---
 
-### 40. `Z-Modules\Hotkeys\HkFunctionKeys.ahk`
+### 41. `Z-Modules\Hotkeys\HkFunctionKeys.ahk`
 
 * **文件名**：`HkFunctionKeys.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkFunctionKeys.ahk`
@@ -3348,13 +3367,13 @@ $!Left::NavigateBackUnderMouse(false)
 
 ---
 
-### 41. `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
+### 42. `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
 
 * **文件名**：`HkMouseAndSideButtons.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：654 行
+* **代码行数**：925 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -3823,10 +3842,11 @@ RButton:: {
     holdMs := IsSet(HOME_RBUTTON_HOLD_MS) ? HOME_RBUTTON_HOLD_MS : 350
     isShortClick := KeyWait("RButton", "T" . (holdMs / 1000.0))
     if (!isShortClick) {
+        ; 长按：打开「暂停保存位置管理」面板
         if (!g_HomePromptFiredThisHold) {
             g_HomePromptFiredThisHold := true
             g_LastHomePromptTick := A_TickCount
-            SetTimer(() => TriggerCopyQByHotkey(), -1)
+            SetTimer(() => OpenPauseSaveManagerByHotkey(), -1)
         }
         KeyWait("RButton", "T10.0")
         g_LastHomePromptTick := A_TickCount
@@ -3839,7 +3859,8 @@ RButton:: {
     g_HomePromptFiredThisHold := true
     g_LastHomePromptTick := A_TickCount
 
-    SetTimer(() => PromptManager.Show(), -1)
+    ; 短按：用文件资源管理器打开暂停时保存的目标文件夹
+    SetTimer(() => OpenPauseSaveDirByHotkey(), -1)
 }
 
 #HotIf
@@ -3950,6 +3971,275 @@ HandleHomeKey(*) {
     }
 }
 
+; --- 4. 侧键 (Home) + 右键：打开暂停保存目录 / 唤起暂停保存位置管理面板 ---
+OpenPauseSaveDirByHotkey() {
+    global PORT_GoogleLensService
+    RadialCluster.HideAll()
+
+    port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
+    targetPath    := ""
+    dispName      := ""
+    usedFallback  := false
+    gotFromServer := false
+
+    ; 1. 优先通过 Google Lens 本地服务解析当前生效目录并记录至常用文件夹(最近 5 个)
+    try {
+        http := ComObject("WinHttp.WinHttpRequest.5.1")
+        http.Open("GET", "http://127.0.0.1:" . port . "/pause_save_dir?create=1&record=1", false)
+        http.SetTimeouts(120, 150, 200, 350)
+        http.Send()
+        if (http.Status == 200) {
+            resp := http.ResponseText
+            if (ParsePauseDirJson(resp, &targetPath, &dispName, &usedFallback)) {
+                gotFromServer := true
+            }
+        }
+    }
+
+    ; 2. 服务未响应时直接读取 lens_config.json 离线解析，并后台静默唤醒服务
+    if (!gotFromServer || targetPath == "") {
+        cfgInfo      := ResolvePauseSaveDirFromConfig()
+        targetPath   := cfgInfo.path
+        dispName     := cfgInfo.displayName
+        usedFallback := cfgInfo.fallback
+        SetTimer(() => EnsurePauseLensServerQuiet(false), -30)
+    }
+
+    if (targetPath == "") {
+        targetPath := A_Desktop
+        dispName   := "桌面根目录"
+    }
+
+    if !DirExist(targetPath) {
+        try DirCreate(targetPath)
+    }
+    if !DirExist(targetPath) {
+        targetPath   := A_Desktop
+        dispName     := "桌面根目录"
+        usedFallback := true
+    }
+
+    OpenFolderWindowTop(targetPath, dispName)
+    if (usedFallback) {
+        SysUtils.ShowTip("📁 原暂停保存目录不可用，已打开桌面根目录", 1800)
+    }
+}
+
+OpenPauseSaveManagerByHotkey() {
+    global PORT_GoogleLensService
+    RadialCluster.HideAll()
+
+    port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
+
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&mX, &mY)
+    CoordMode("Mouse", oldCoord)
+
+    payload := '{"x": ' . mX . ', "y": ' . mY . '}'
+    DllCall("User32\AllowSetForegroundWindow", "Int", -1)
+
+    res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show_pause_mgr", payload, false, 250)
+    if (res != "" && InStr(res, "OK"))
+        return
+
+    if EnsurePauseLensServerQuiet(true) {
+        res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show_pause_mgr", payload, false, 600)
+        if (res2 != "" && InStr(res2, "OK"))
+            return
+    }
+
+    SysUtils.ShowTip("⚠️ Google Lens 服务未响应 (端口 " . port . ")，无法打开暂停保存位置管理面板", -2200)
+}
+
+ParsePauseDirJson(jsonStr, &outPath, &outDisp, &outFallback) {
+    outPath     := ""
+    outDisp     := ""
+    outFallback := false
+    if (Trim(String(jsonStr), " `t`r`n") == "")
+        return false
+
+    try {
+        html := ComObject("htmlfile")
+        html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+        obj := html.parentWindow.JSON.parse(jsonStr)
+        try {
+            if (Type(obj.path) == "String")
+                outPath := Trim(obj.path, " `t`r`n")
+        }
+        try {
+            if (Type(obj.display_name) == "String")
+                outDisp := Trim(obj.display_name, " `t`r`n")
+        }
+        try outFallback := (obj.fallback == true)
+        if (outPath != "")
+            return true
+    }
+
+    if RegExMatch(jsonStr, '"path"\s*:\s*"((?:\\.|[^"\\])*)"', &mP)
+        outPath := Trim(UnescapeSimpleJsonStr(mP[1]), " `t`r`n")
+    if RegExMatch(jsonStr, '"display_name"\s*:\s*"((?:\\.|[^"\\])*)"', &mD)
+        outDisp := Trim(UnescapeSimpleJsonStr(mD[1]), " `t`r`n")
+    if RegExMatch(jsonStr, 'i)"fallback"\s*:\s*true')
+        outFallback := true
+    return (outPath != "")
+}
+
+UnescapeSimpleJsonStr(str) {
+    out := ""
+    len := StrLen(str)
+    i := 1
+    while (i <= len) {
+        ch := SubStr(str, i, 1)
+        if (ch == "\" && i < len) {
+            nxt := SubStr(str, i + 1, 1)
+            if (nxt == "\") {
+                out .= "\"
+                i += 2
+                continue
+            } else if (nxt == '"') {
+                out .= '"'
+                i += 2
+                continue
+            } else if (nxt == "/") {
+                out .= "/"
+                i += 2
+                continue
+            } else if (nxt == "n") {
+                out .= "`n"
+                i += 2
+                continue
+            } else if (nxt == "r") {
+                out .= "`r"
+                i += 2
+                continue
+            } else if (nxt == "t") {
+                out .= "`t"
+                i += 2
+                continue
+            } else if (nxt == "u" && i + 5 <= len) {
+                hexStr := SubStr(str, i + 2, 4)
+                if RegExMatch(hexStr, "i)^[0-9a-f]{4}$") {
+                    out .= Chr(Integer("0x" . hexStr))
+                    i += 6
+                    continue
+                }
+            }
+        }
+        out .= ch
+        i += 1
+    }
+    return out
+}
+
+ResolvePauseSaveDirFromConfig() {
+    global APP_GoogleLensServerPy
+    res := { path: A_Desktop, displayName: "桌面根目录", fallback: false }
+
+    lensDir := A_ScriptDir "\English-Learning\image\Google-lens"
+    if (IsSet(APP_GoogleLensServerPy) && APP_GoogleLensServerPy != "") {
+        SplitPath(APP_GoogleLensServerPy, , &tmpDir)
+        if (tmpDir != "")
+            lensDir := tmpDir
+    }
+    cfgPath := RTrim(lensDir, "\") "\lens_config.json"
+    if !FileExist(cfgPath)
+        return res
+
+    rawJson := ""
+    try rawJson := FileRead(cfgPath, "UTF-8")
+    if (Trim(rawJson, " `t`r`n") == "")
+        return res
+
+    rawDir := ""
+    try {
+        html := ComObject("htmlfile")
+        html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+        obj := html.parentWindow.JSON.parse(rawJson)
+        try {
+            if (Type(obj.pause_save_dir) == "String")
+                rawDir := Trim(obj.pause_save_dir, " `t`r`n")
+        }
+    } catch {
+        if RegExMatch(rawJson, '"pause_save_dir"\s*:\s*"((?:\\.|[^"\\])*)"', &mDir) {
+            rawDir := Trim(UnescapeSimpleJsonStr(mDir[1]), " `t`r`n")
+        }
+    }
+
+    if (rawDir == "")
+        return res
+
+    cleanDesk := RTrim(A_Desktop, "\/")
+    cleanRaw  := RTrim(rawDir, "\/")
+    if (StrLower(cleanRaw) == StrLower(cleanDesk))
+        return res
+
+    if DirExist(rawDir) {
+        folderName := ""
+        if RegExMatch(cleanRaw, "^[A-Za-z]:$")
+            folderName := cleanRaw "\"
+        else
+            SplitPath(cleanRaw, &folderName)
+        return { path: rawDir, displayName: (folderName != "" ? folderName : rawDir), fallback: false }
+    }
+
+    return { path: A_Desktop, displayName: "桌面根目录", fallback: true }
+}
+
+EnsurePauseLensServerQuiet(waitReady := true) {
+    global PORT_GoogleLensService, APP_GoogleLensServerPy
+    static lastLaunchTick := 0
+    cooldownMs := 10000
+
+    port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
+    try {
+        http := ComObject("WinHttp.WinHttpRequest.5.1")
+        http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+        http.SetTimeouts(80, 80, 80, 120)
+        http.Send()
+        if (http.Status == 200) {
+            lastLaunchTick := 0
+            return true
+        }
+    }
+
+    if (lastLaunchTick > 0 && (A_TickCount - lastLaunchTick < cooldownMs))
+        return false
+
+    serverScript := (IsSet(APP_GoogleLensServerPy) && APP_GoogleLensServerPy != "")
+        ? APP_GoogleLensServerPy
+        : (A_ScriptDir "\English-Learning\image\Google-lens\lens_server.py")
+    if !FileExist(serverScript)
+        return false
+
+    lastLaunchTick := A_TickCount
+    SplitPath(serverScript, , &workDir)
+    pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+    try {
+        Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+        if (!waitReady)
+            return false
+
+        Loop 25 {
+            Sleep(120)
+            try {
+                http := ComObject("WinHttp.WinHttpRequest.5.1")
+                http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+                http.SetTimeouts(80, 80, 80, 120)
+                http.Send()
+                if (http.Status == 200) {
+                    lastLaunchTick := 0
+                    return true
+                }
+            }
+        }
+    } catch {
+        return false
+    }
+    return false
+}
+
 TriggerCopyQByHotkey() {
     global APP_CopyQ
     RadialCluster.HideAll()
@@ -4015,7 +4305,7 @@ TriggerCopyQByHotkey() {
 
 ---
 
-### 42. `Z-Modules\Hotkeys\HkMultiTap.ahk`
+### 43. `Z-Modules\Hotkeys\HkMultiTap.ahk`
 
 * **文件名**：`HkMultiTap.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkMultiTap.ahk`
@@ -4085,7 +4375,7 @@ TripleRButtonAction() {
 
 ---
 
-### 43. `Z-Modules\Hotkeys\HkPrefixLayers.ahk`
+### 44. `Z-Modules\Hotkeys\HkPrefixLayers.ahk`
 
 * **文件名**：`HkPrefixLayers.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkPrefixLayers.ahk`
@@ -4284,7 +4574,7 @@ ResetBackslashTapCount() {
 
 ---
 
-### 44. `Z-Modules\Hotkeys\HkState.ahk`
+### 45. `Z-Modules\Hotkeys\HkState.ahk`
 
 * **文件名**：`HkState.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkState.ahk`
@@ -4582,7 +4872,7 @@ NavigateBackUnderMouse(fromSideButton := false) {
 
 ---
 
-### 45. `Z-Modules\Hotkeys\HkWindowAndTile.ahk`
+### 46. `Z-Modules\Hotkeys\HkWindowAndTile.ahk`
 
 * **文件名**：`HkWindowAndTile.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkWindowAndTile.ahk`
@@ -5201,7 +5491,7 @@ OnArrowKeyDown(dir) {
 
 ---
 
-### 46. `Z-Modules\WindowTileManager\WtmAutoTile.ahk`
+### 47. `Z-Modules\WindowTileManager\WtmAutoTile.ahk`
 
 * **文件名**：`WtmAutoTile.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmAutoTile.ahk`
@@ -5957,7 +6247,7 @@ class WtmAutoTile {
 
 ---
 
-### 47. `Z-Modules\WindowTileManager\WtmGeometry.ahk`
+### 48. `Z-Modules\WindowTileManager\WtmGeometry.ahk`
 
 * **文件名**：`WtmGeometry.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmGeometry.ahk`
@@ -6480,7 +6770,7 @@ class WtmGeometry {
 
 ---
 
-### 48. `Z-Modules\WindowTileManager\WtmPinManager.ahk`
+### 49. `Z-Modules\WindowTileManager\WtmPinManager.ahk`
 
 * **文件名**：`WtmPinManager.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmPinManager.ahk`
@@ -6926,7 +7216,7 @@ class WtmPinManager {
 
 ---
 
-### 49. `Z-Modules\WindowTileManager\WtmState.ahk`
+### 50. `Z-Modules\WindowTileManager\WtmState.ahk`
 
 * **文件名**：`WtmState.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmState.ahk`
@@ -7135,7 +7425,7 @@ class WtmState {
 
 ---
 
-### 50. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
+### 51. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
 
 * **文件名**：`WtmTileActions.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmTileActions.ahk`
@@ -8192,7 +8482,7 @@ class WtmTileActions {
 
 ---
 
-### 51. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
+### 52. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
 
 * **文件名**：`WtmWinUtil.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmWinUtil.ahk`
@@ -8759,7 +9049,7 @@ class WtmWinUtil {
 
 ---
 
-### 52. `Z-Modules\browser\AzSearch.ahk`
+### 53. `Z-Modules\browser\AzSearch.ahk`
 
 * **文件名**：`AzSearch.ahk`
 * **相对路径**：`Z-Modules\browser\AzSearch.ahk`
@@ -8917,7 +9207,7 @@ TriggerAzHome(*)   => AzSearch.OpenHome()
 
 ---
 
-### 53. `Z-Modules\browser\CalcPlot3DSearch.ahk`
+### 54. `Z-Modules\browser\CalcPlot3DSearch.ahk`
 
 * **文件名**：`CalcPlot3DSearch.ahk`
 * **相对路径**：`Z-Modules\browser\CalcPlot3DSearch.ahk`
@@ -9193,7 +9483,7 @@ TriggerCalcPlot3DNewWindow(*) => CalcPlot3DSearch.Execute()
 
 ---
 
-### 54. `Z-Modules\browser\KuboSearch.ahk`
+### 55. `Z-Modules\browser\KuboSearch.ahk`
 
 * **文件名**：`KuboSearch.ahk`
 * **相对路径**：`Z-Modules\browser\KuboSearch.ahk`
@@ -9383,7 +9673,7 @@ TriggerKuboHome(*)   => KuboSearch.OpenHome()
 
 ---
 
-### 55. `Z-Modules\browser\PcbSearch.ahk`
+### 56. `Z-Modules\browser\PcbSearch.ahk`
 
 * **文件名**：`PcbSearch.ahk`
 * **相对路径**：`Z-Modules\browser\PcbSearch.ahk`
@@ -9510,7 +9800,7 @@ TriggerPcbSearchAll(*) => PcbSearch.Execute()  ; 兼容 RadialCluster.ahk 旧右
 
 ---
 
-### 56. `Z-Modules\browser\SemiconductorSearch.ahk`
+### 57. `Z-Modules\browser\SemiconductorSearch.ahk`
 
 * **文件名**：`SemiconductorSearch.ahk`
 * **相对路径**：`Z-Modules\browser\SemiconductorSearch.ahk`
@@ -9878,7 +10168,7 @@ TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
 
 ---
 
-### 57. `Z-Modules\code-pack\code_pack_config.json`
+### 58. `Z-Modules\code-pack\code_pack_config.json`
 
 * **文件名**：`code_pack_config.json`
 * **相对路径**：`Z-Modules\code-pack\code_pack_config.json`
@@ -9904,7 +10194,7 @@ TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
 
 ---
 
-### 58. `Z-Modules\code-pack\codes_pack.py`
+### 59. `Z-Modules\code-pack\codes_pack.py`
 
 * **文件名**：`codes_pack.py`
 * **相对路径**：`Z-Modules\code-pack\codes_pack.py`
@@ -10104,7 +10394,7 @@ if __name__ == "__main__":
 
 ---
 
-### 59. `Z-Modules\code-pack\run.vbs`
+### 60. `Z-Modules\code-pack\run.vbs`
 
 * **文件名**：`run.vbs`
 * **相对路径**：`Z-Modules\code-pack\run.vbs`
@@ -10249,7 +10539,7 @@ End Function
 
 ---
 
-### 60. `Z-Modules\code-pack\run_test_Python.bat`
+### 61. `Z-Modules\code-pack\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\code-pack\run_test_Python.bat`
@@ -10337,7 +10627,7 @@ cmd /k
 
 ---
 
-### 61. `Z-Modules\code-pack\modules\__init__.py`
+### 62. `Z-Modules\code-pack\modules\__init__.py`
 
 * **文件名**：`__init__.py`
 * **相对路径**：`Z-Modules\code-pack\modules\__init__.py`
@@ -10359,7 +10649,7 @@ CodeContext 核心与基础设施模块包:
 
 ---
 
-### 62. `Z-Modules\code-pack\modules\config.py`
+### 63. `Z-Modules\code-pack\modules\config.py`
 
 * **文件名**：`config.py`
 * **相对路径**：`Z-Modules\code-pack\modules\config.py`
@@ -10609,7 +10899,7 @@ def save_app_config(cfg: AppConfig, config_path: Path = CONFIG_FILE) -> bool:
 
 ---
 
-### 63. `Z-Modules\code-pack\modules\packager.py`
+### 64. `Z-Modules\code-pack\modules\packager.py`
 
 * **文件名**：`packager.py`
 * **相对路径**：`Z-Modules\code-pack\modules\packager.py`
@@ -11263,7 +11553,7 @@ class CodePackagerEngine:
 
 ---
 
-### 64. `Z-Modules\code-pack\modules\qt_compat.py`
+### 65. `Z-Modules\code-pack\modules\qt_compat.py`
 
 * **文件名**：`qt_compat.py`
 * **相对路径**：`Z-Modules\code-pack\modules\qt_compat.py`
@@ -11638,7 +11928,7 @@ def run_qt_app(app: QApplication) -> int:
 
 ---
 
-### 65. `Z-Modules\code-pack\modules\theme.py`
+### 66. `Z-Modules\code-pack\modules\theme.py`
 
 * **文件名**：`theme.py`
 * **相对路径**：`Z-Modules\code-pack\modules\theme.py`
@@ -12163,7 +12453,7 @@ def make_tree_icon(kind: str, is_dark: bool, active: bool = True) -> QIcon:
 
 ---
 
-### 66. `Z-Modules\code-pack\modules\win_utils.py`
+### 67. `Z-Modules\code-pack\modules\win_utils.py`
 
 * **文件名**：`win_utils.py`
 * **相对路径**：`Z-Modules\code-pack\modules\win_utils.py`
@@ -12604,7 +12894,7 @@ def send_toast_notification(
 
 ---
 
-### 67. `Z-Modules\code-pack\widgets\__init__.py`
+### 68. `Z-Modules\code-pack\widgets\__init__.py`
 
 * **文件名**：`__init__.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\__init__.py`
@@ -12631,7 +12921,7 @@ __all__ = [
 
 ---
 
-### 68. `Z-Modules\code-pack\widgets\drop_overlay.py`
+### 69. `Z-Modules\code-pack\widgets\drop_overlay.py`
 
 * **文件名**：`drop_overlay.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\drop_overlay.py`
@@ -12760,7 +13050,7 @@ class DropOverlay(QWidget):
 
 ---
 
-### 69. `Z-Modules\code-pack\widgets\file_tree.py`
+### 70. `Z-Modules\code-pack\widgets\file_tree.py`
 
 * **文件名**：`file_tree.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\file_tree.py`
@@ -13316,7 +13606,7 @@ class FileTreeWidget(QTreeWidget):
 
 ---
 
-### 70. `Z-Modules\code-pack\widgets\setting_panel.py`
+### 71. `Z-Modules\code-pack\widgets\setting_panel.py`
 
 * **文件名**：`setting_panel.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\setting_panel.py`
@@ -13531,7 +13821,7 @@ class SettingPanel(QFrame):
 
 ---
 
-### 71. `Z-Modules\code-pack\widgets\main_Windows\__init__.py`
+### 72. `Z-Modules\code-pack\widgets\main_Windows\__init__.py`
 
 * **文件名**：`__init__.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\__init__.py`
@@ -13557,7 +13847,7 @@ __all__ = ["CodePackMainWindow"]
 
 ---
 
-### 72. `Z-Modules\code-pack\widgets\main_Windows\drag_drop.py`
+### 73. `Z-Modules\code-pack\widgets\main_Windows\drag_drop.py`
 
 * **文件名**：`drag_drop.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\drag_drop.py`
@@ -13883,7 +14173,7 @@ class DragDropController:
 
 ---
 
-### 73. `Z-Modules\code-pack\widgets\main_Windows\pack_actions.py`
+### 74. `Z-Modules\code-pack\widgets\main_Windows\pack_actions.py`
 
 * **文件名**：`pack_actions.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\pack_actions.py`
@@ -14136,6 +14426,1004 @@ class PackActionsController:
     def reveal_target(self, target) -> None:
         if isinstance(target, Path):
             reveal_in_explorer(target)
+````
+
+---
+
+### 75. `Z-Modules\code-pack\widgets\main_Windows\ui_builder.py`
+
+* **文件名**：`ui_builder.py`
+* **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\ui_builder.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\widgets\main_Windows\ui_builder.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：525 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+主窗口界面构建与主题应用模块:
+- 装配无边框卡片、标题栏、工作区信息条、Setting 面板、筛选栏、树视图、工具栏与底栏
+- 统一管理 ThemeTokens -> QSS 样式映射与状态文案/统计胶囊刷新
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+from modules.config import APP_NAME, APP_SUBTITLE, AppConfig
+from modules.packager import CodePackagerEngine, format_size
+from modules.qt_compat import (
+    CURSOR_POINTER,
+    CURSOR_SIZEALL,
+    FOCUS_NO,
+    SP_EXPANDING,
+    SP_PREFERRED,
+    QColor,
+    QFrame,
+    QGraphicsDropShadowEffect,
+    QHBoxLayout,
+    QLabel,
+    QLineEdit,
+    QPushButton,
+    QVBoxLayout,
+    QWidget,
+    make_ui_font,
+)
+from modules.theme import (
+    ThemeTokens,
+    button_qss,
+    card_qss,
+    path_tag_qss,
+    pill_badge_qss,
+    search_input_qss,
+)
+from widgets.drop_overlay import DropOverlay
+from widgets.file_tree import FileTreeWidget
+from widgets.setting_panel import SettingPanel
+
+
+def elide_middle(text: str, max_len: int = 38) -> str:
+    """长路径中间省略，保留盘符头部与末端目录名"""
+    if len(text) <= max_len:
+        return text
+    keep = max(8, (max_len - 5) // 2)
+    return f"{text[:keep]} ... {text[-keep:]}"
+
+
+@dataclass
+class MainWindowUI:
+    outer_layout: QVBoxLayout
+    card: QWidget
+    shadow_effect: QGraphicsDropShadowEffect
+
+    header_bar: QWidget
+    lbl_title: QLabel
+    lbl_subtitle: QLabel
+    pill_target: QLabel
+    btn_pin: QPushButton
+    btn_setting: QPushButton
+    btn_min: QPushButton
+    btn_max: QPushButton
+    btn_close: QPushButton
+
+    workspace_bar: QWidget
+    lbl_root_key: QLabel
+    lbl_root_val: QLabel
+    btn_change_root: QPushButton
+    lbl_out_key: QLabel
+    lbl_out_val: QLabel
+    btn_change_out: QPushButton
+
+    setting_panel: SettingPanel
+
+    search_input: QLineEdit
+    pill_count: QLabel
+    pill_lines: QLabel
+    pill_tokens: QLabel
+    pill_images: QLabel
+
+    tree_frame: QFrame
+    tree: FileTreeWidget
+
+    btn_add_dir: QPushButton
+    btn_add_files: QPushButton
+    btn_expand: QPushButton
+    btn_collapse: QPushButton
+    btn_sel_all: QPushButton
+    btn_desel_all: QPushButton
+    btn_invert: QPushButton
+    btn_clear: QPushButton
+
+    bottom_divider: QFrame
+    lbl_status: QLabel
+    btn_reveal: QPushButton
+    btn_copy_latest: QPushButton
+    btn_pack: QPushButton
+
+    drop_overlay: DropOverlay
+
+
+def build_main_window_ui(
+    window: QWidget,
+    config: AppConfig,
+    engine: CodePackagerEngine,
+) -> MainWindowUI:
+    """构建主窗口全部子控件与布局，返回集中引用容器"""
+    outer_layout = QVBoxLayout(window)
+    outer_layout.setContentsMargins(10, 10, 10, 10)
+
+    card = QWidget(window)
+    card.setObjectName("mainCard")
+    card.setMouseTracking(True)
+
+    shadow_effect = QGraphicsDropShadowEffect(window)
+    shadow_effect.setBlurRadius(26)
+    shadow_effect.setOffset(0, 6)
+    shadow_effect.setColor(QColor(24, 24, 27, 48))
+    card.setGraphicsEffect(shadow_effect)
+
+    card_layout = QVBoxLayout(card)
+    card_layout.setContentsMargins(14, 12, 14, 12)
+    card_layout.setSpacing(8)
+
+    # ---------------- 1. 顶部可拖动标题栏 ----------------
+    header_bar = QWidget(card)
+    header_bar.setMouseTracking(True)
+    header_bar.setCursor(CURSOR_SIZEALL)
+    header_row = QHBoxLayout(header_bar)
+    header_row.setContentsMargins(2, 0, 0, 0)
+    header_row.setSpacing(7)
+
+    lbl_title = QLabel(APP_NAME, header_bar)
+    lbl_title.setFont(make_ui_font(12, bold=True))
+
+    lbl_subtitle = QLabel(APP_SUBTITLE, header_bar)
+    lbl_subtitle.setFont(make_ui_font(8, bold=False))
+
+    pill_target = QLabel("", header_bar)
+    pill_target.setFont(make_ui_font(8, bold=True))
+
+    btn_pin = QPushButton("Pin" if config.always_on_top else "Unpin", header_bar)
+    btn_pin.setCursor(CURSOR_POINTER)
+    btn_pin.setFocusPolicy(FOCUS_NO)
+    btn_pin.setFont(make_ui_font(8, bold=True))
+    btn_pin.setToolTip("切换窗口置顶状态 (默认置顶，方便连续拖放文件)")
+
+    btn_setting = QPushButton("setting", header_bar)
+    btn_setting.setCursor(CURSOR_POINTER)
+    btn_setting.setFocusPolicy(FOCUS_NO)
+    btn_setting.setFont(make_ui_font(8, bold=True))
+    btn_setting.setToolTip("展开/收起透明度与偏好设置")
+
+    btn_min = QPushButton("—", header_bar)
+    btn_min.setFixedSize(28, 24)
+    btn_min.setCursor(CURSOR_POINTER)
+    btn_min.setFocusPolicy(FOCUS_NO)
+    btn_min.setFont(make_ui_font(9, bold=True))
+    btn_min.setToolTip("最小化")
+
+    btn_max = QPushButton("□", header_bar)
+    btn_max.setFixedSize(28, 24)
+    btn_max.setCursor(CURSOR_POINTER)
+    btn_max.setFocusPolicy(FOCUS_NO)
+    btn_max.setFont(make_ui_font(9.5, bold=True))
+    btn_max.setToolTip("最大化 / 还原")
+
+    btn_close = QPushButton("×", header_bar)
+    btn_close.setFixedSize(30, 24)
+    btn_close.setCursor(CURSOR_POINTER)
+    btn_close.setFocusPolicy(FOCUS_NO)
+    btn_close.setFont(make_ui_font(12, bold=True))
+    btn_close.setToolTip("退出")
+
+    header_row.addWidget(lbl_title)
+    header_row.addWidget(lbl_subtitle)
+    header_row.addStretch(1)
+    header_row.addWidget(pill_target)
+    header_row.addWidget(btn_pin)
+    header_row.addWidget(btn_setting)
+    header_row.addWidget(btn_min)
+    header_row.addWidget(btn_max)
+    header_row.addWidget(btn_close)
+    card_layout.addWidget(header_bar)
+
+    # ---------------- 2. 工作区与导出目录信息条 ----------------
+    workspace_bar = QWidget(card)
+    ws_row = QHBoxLayout(workspace_bar)
+    ws_row.setContentsMargins(2, 0, 2, 0)
+    ws_row.setSpacing(6)
+
+    lbl_root_key = QLabel("Root:", workspace_bar)
+    lbl_root_key.setFont(make_ui_font(8, bold=True))
+    lbl_root_val = QLabel("", workspace_bar)
+    lbl_root_val.setFont(make_ui_font(8, bold=False))
+
+    btn_change_root = QPushButton("Switch", workspace_bar)
+    btn_change_root.setCursor(CURSOR_POINTER)
+    btn_change_root.setFocusPolicy(FOCUS_NO)
+    btn_change_root.setFont(make_ui_font(7.5, bold=True))
+    btn_change_root.setToolTip("切换工作区基准目录 (影响相对路径计算)")
+
+    lbl_out_key = QLabel("Export:", workspace_bar)
+    lbl_out_key.setFont(make_ui_font(8, bold=True))
+    lbl_out_val = QLabel("", workspace_bar)
+    lbl_out_val.setFont(make_ui_font(8, bold=False))
+
+    btn_change_out = QPushButton("Change", workspace_bar)
+    btn_change_out.setCursor(CURSOR_POINTER)
+    btn_change_out.setFocusPolicy(FOCUS_NO)
+    btn_change_out.setFont(make_ui_font(7.5, bold=True))
+    btn_change_out.setToolTip("更改生成的 Markdown 导出目录")
+
+    ws_row.addWidget(lbl_root_key)
+    ws_row.addWidget(lbl_root_val)
+    ws_row.addWidget(btn_change_root)
+    ws_row.addSpacing(10)
+    ws_row.addWidget(lbl_out_key)
+    ws_row.addWidget(lbl_out_val)
+    ws_row.addWidget(btn_change_out)
+    ws_row.addStretch(1)
+    card_layout.addWidget(workspace_bar)
+
+    # ---------------- 3. 可折叠 Setting 设置面板 ----------------
+    setting_panel = SettingPanel(config, card)
+    card_layout.addWidget(setting_panel)
+
+    # ---------------- 4. 无边框搜索框 + 统计胶囊 ----------------
+    filter_row = QHBoxLayout()
+    filter_row.setContentsMargins(0, 0, 0, 0)
+    filter_row.setSpacing(6)
+
+    search_input = QLineEdit(card)
+    search_input.setFont(make_ui_font(8.8, bold=False))
+    search_input.setPlaceholderText("filter files or folders (Ctrl+F)")
+    search_input.setClearButtonEnabled(True)
+
+    pill_count = QLabel("Selected: 0 / 0", card)
+    pill_count.setFont(make_ui_font(8, bold=True))
+
+    pill_lines = QLabel("Lines: 0", card)
+    pill_lines.setFont(make_ui_font(8, bold=True))
+
+    pill_tokens = QLabel("Tokens: ~0", card)
+    pill_tokens.setFont(make_ui_font(8, bold=True))
+
+    pill_images = QLabel("Images: 0", card)
+    pill_images.setFont(make_ui_font(8, bold=True))
+
+    filter_row.addWidget(search_input, 1)
+    filter_row.addWidget(pill_count)
+    filter_row.addWidget(pill_lines)
+    filter_row.addWidget(pill_tokens)
+    filter_row.addWidget(pill_images)
+    card_layout.addLayout(filter_row)
+
+    # ---------------- 5. 多级可折叠三态勾选树 ----------------
+    tree_frame = QFrame(card)
+    tree_frame.setObjectName("treeContainer")
+    tree_box = QVBoxLayout(tree_frame)
+    tree_box.setContentsMargins(4, 4, 4, 4)
+
+    tree = FileTreeWidget(engine, tree_frame)
+    tree_box.addWidget(tree)
+    card_layout.addWidget(tree_frame, 1)
+
+    # ---------------- 6. 快捷导入与树操作工具栏 ----------------
+    toolbar_row = QHBoxLayout()
+    toolbar_row.setContentsMargins(0, 0, 0, 0)
+    toolbar_row.setSpacing(6)
+
+    btn_add_dir = QPushButton("导入文件夹", card)
+    btn_add_dir.setToolTip("选择目录递归扫描 (Ctrl+O) · 也支持直接拖入多个文件夹")
+
+    btn_add_files = QPushButton("添加文件", card)
+    btn_add_files.setToolTip("多选添加任意文本/代码文件 (Ctrl+Shift+O)")
+
+    btn_expand = QPushButton("展开", card)
+    btn_collapse = QPushButton("折叠", card)
+    btn_sel_all = QPushButton("全选", card)
+    btn_desel_all = QPushButton("全不选", card)
+    btn_invert = QPushButton("反选", card)
+    btn_clear = QPushButton("清空", card)
+
+    for btn in (
+        btn_add_dir,
+        btn_add_files,
+        btn_expand,
+        btn_collapse,
+        btn_sel_all,
+        btn_desel_all,
+        btn_invert,
+        btn_clear,
+    ):
+        btn.setCursor(CURSOR_POINTER)
+        btn.setFocusPolicy(FOCUS_NO)
+        btn.setFont(make_ui_font(8, bold=True))
+
+    toolbar_row.addWidget(btn_add_dir)
+    toolbar_row.addWidget(btn_add_files)
+    toolbar_row.addSpacing(4)
+    toolbar_row.addWidget(btn_expand)
+    toolbar_row.addWidget(btn_collapse)
+    toolbar_row.addSpacing(4)
+    toolbar_row.addWidget(btn_sel_all)
+    toolbar_row.addWidget(btn_desel_all)
+    toolbar_row.addWidget(btn_invert)
+    toolbar_row.addStretch(1)
+    toolbar_row.addWidget(btn_clear)
+    card_layout.addLayout(toolbar_row)
+
+    # ---------------- 7. 底部状态与打包执行栏 ----------------
+    bottom_divider = QFrame(card)
+    bottom_divider.setFixedHeight(1)
+    card_layout.addWidget(bottom_divider)
+
+    footer_row = QHBoxLayout()
+    footer_row.setContentsMargins(2, 0, 0, 0)
+    footer_row.setSpacing(8)
+
+    lbl_status = QLabel("就绪 · 可直接拖入文件夹或文件导入", card)
+    lbl_status.setFont(make_ui_font(8.2, bold=False))
+    lbl_status.setSizePolicy(SP_EXPANDING, SP_PREFERRED)
+    lbl_status.setMinimumWidth(100)
+
+    btn_reveal = QPushButton("定位文件", card)
+    btn_reveal.setToolTip("在资源管理器中选中最近生成的 .md 文件")
+
+    btn_copy_latest = QPushButton("复制文件", card)
+    btn_copy_latest.setToolTip("将最近生成的 .md 文件对象重新写入剪贴板 (Ctrl+Shift+C)")
+
+    btn_pack = QPushButton("打包并复制文件", card)
+    btn_pack.setToolTip("生成 Markdown 归档并自动将文件对象写入剪贴板 (Ctrl+Enter)")
+
+    for btn in (btn_reveal, btn_copy_latest, btn_pack):
+        btn.setCursor(CURSOR_POINTER)
+        btn.setFocusPolicy(FOCUS_NO)
+    btn_reveal.setFont(make_ui_font(8.2, bold=True))
+    btn_copy_latest.setFont(make_ui_font(8.2, bold=True))
+    btn_pack.setFont(make_ui_font(8.8, bold=True))
+
+    footer_row.addWidget(lbl_status, 1)
+    footer_row.addWidget(btn_reveal)
+    footer_row.addWidget(btn_copy_latest)
+    footer_row.addWidget(btn_pack)
+    card_layout.addLayout(footer_row)
+
+    outer_layout.addWidget(card)
+
+    # 全局拖拽高亮遮罩层 (覆盖在 mainCard 上，不拦截鼠标事件)
+    drop_overlay = DropOverlay(card)
+    drop_overlay.setGeometry(card.rect())
+
+    return MainWindowUI(
+        outer_layout=outer_layout,
+        card=card,
+        shadow_effect=shadow_effect,
+        header_bar=header_bar,
+        lbl_title=lbl_title,
+        lbl_subtitle=lbl_subtitle,
+        pill_target=pill_target,
+        btn_pin=btn_pin,
+        btn_setting=btn_setting,
+        btn_min=btn_min,
+        btn_max=btn_max,
+        btn_close=btn_close,
+        workspace_bar=workspace_bar,
+        lbl_root_key=lbl_root_key,
+        lbl_root_val=lbl_root_val,
+        btn_change_root=btn_change_root,
+        lbl_out_key=lbl_out_key,
+        lbl_out_val=lbl_out_val,
+        btn_change_out=btn_change_out,
+        setting_panel=setting_panel,
+        search_input=search_input,
+        pill_count=pill_count,
+        pill_lines=pill_lines,
+        pill_tokens=pill_tokens,
+        pill_images=pill_images,
+        tree_frame=tree_frame,
+        tree=tree,
+        btn_add_dir=btn_add_dir,
+        btn_add_files=btn_add_files,
+        btn_expand=btn_expand,
+        btn_collapse=btn_collapse,
+        btn_sel_all=btn_sel_all,
+        btn_desel_all=btn_desel_all,
+        btn_invert=btn_invert,
+        btn_clear=btn_clear,
+        bottom_divider=bottom_divider,
+        lbl_status=lbl_status,
+        btn_reveal=btn_reveal,
+        btn_copy_latest=btn_copy_latest,
+        btn_pack=btn_pack,
+        drop_overlay=drop_overlay,
+    )
+
+
+def update_pin_button_style(ui: MainWindowUI, tokens: ThemeTokens, on_top: bool) -> None:
+    ui.btn_pin.setText("Pin" if on_top else "Unpin")
+    variant = "pin_active" if on_top else "neutral"
+    ui.btn_pin.setStyleSheet(button_qss(tokens, variant=variant, padding="3px 9px", radius=6))
+
+
+def update_setting_button_style(ui: MainWindowUI, tokens: ThemeTokens, is_open: bool) -> None:
+    variant = "toggle_active" if is_open else "neutral"
+    ui.btn_setting.setStyleSheet(button_qss(tokens, variant=variant, padding="3px 9px", radius=6))
+
+
+def apply_status_style(
+    ui: MainWindowUI,
+    tokens: ThemeTokens,
+    message: str,
+    accent: str = "normal",
+) -> None:
+    ui.lbl_status.setText(message)
+    ui.lbl_status.setToolTip(message)
+    if accent == "rose":
+        col = tokens.rose
+    elif accent == "orange":
+        col = tokens.orange
+    elif accent == "primary":
+        col = tokens.text_primary
+    else:
+        col = tokens.text_secondary
+    ui.lbl_status.setStyleSheet(f"color: {col}; background: transparent; border: none;")
+
+
+def apply_main_window_theme(
+    ui: MainWindowUI,
+    tokens: ThemeTokens,
+    always_on_top: bool,
+    is_setting_open: bool,
+    is_maximized: bool,
+) -> None:
+    """将 ThemeTokens 应用至主窗口全部控件与子组件"""
+    ui.shadow_effect.setEnabled((not tokens.is_dark) and (not is_maximized))
+    ui.card.setStyleSheet(card_qss(tokens, "mainCard"))
+
+    ui.lbl_title.setStyleSheet(f"color: {tokens.text_primary}; background: transparent; border: none;")
+    ui.lbl_subtitle.setStyleSheet(f"color: {tokens.text_muted}; background: transparent; border: none;")
+    ui.pill_target.setStyleSheet(pill_badge_qss(tokens, variant="dark"))
+
+    ui.lbl_root_key.setStyleSheet(f"color: {tokens.text_secondary}; background: transparent; border: none;")
+    ui.lbl_root_val.setStyleSheet(path_tag_qss(tokens, variant="neutral"))
+    ui.lbl_out_key.setStyleSheet(f"color: {tokens.text_secondary}; background: transparent; border: none;")
+    ui.lbl_out_val.setStyleSheet(path_tag_qss(tokens, variant="orange"))
+
+    ui.btn_change_root.setStyleSheet(button_qss(tokens, variant="neutral", padding="2px 7px", radius=5))
+    ui.btn_change_out.setStyleSheet(button_qss(tokens, variant="neutral", padding="2px 7px", radius=5))
+
+    update_pin_button_style(ui, tokens, always_on_top)
+    update_setting_button_style(ui, tokens, is_setting_open)
+
+    ui.btn_min.setStyleSheet(button_qss(tokens, variant="ghost", padding="2px 4px", radius=5))
+    ui.btn_max.setStyleSheet(button_qss(tokens, variant="ghost", padding="2px 4px", radius=5))
+    ui.btn_close.setStyleSheet(button_qss(tokens, variant="win_close", padding="2px 4px", radius=5))
+
+    ui.search_input.setStyleSheet(search_input_qss(tokens))
+    ui.pill_count.setStyleSheet(pill_badge_qss(tokens, variant="neutral"))
+    ui.pill_lines.setStyleSheet(pill_badge_qss(tokens, variant="orange"))
+    ui.pill_tokens.setStyleSheet(pill_badge_qss(tokens, variant="rose"))
+    ui.pill_images.setStyleSheet(pill_badge_qss(tokens, variant="dark"))
+
+    ui.tree_frame.setStyleSheet(
+        f"QFrame#treeContainer {{ background-color: {tokens.panel_bg}; "
+        f"border: {tokens.panel_border}; border-radius: 9px; }}"
+    )
+
+    ui.btn_add_dir.setStyleSheet(button_qss(tokens, variant="soft_orange", padding="5px 12px", radius=6))
+    ui.btn_add_files.setStyleSheet(button_qss(tokens, variant="neutral", padding="5px 12px", radius=6))
+    for btn in (ui.btn_expand, ui.btn_collapse, ui.btn_sel_all, ui.btn_desel_all, ui.btn_invert):
+        btn.setStyleSheet(button_qss(tokens, variant="neutral", padding="5px 10px", radius=6))
+    ui.btn_clear.setStyleSheet(button_qss(tokens, variant="soft_rose", padding="5px 11px", radius=6))
+
+    ui.bottom_divider.setStyleSheet(f"background-color: {tokens.divider}; border: none;")
+    ui.lbl_status.setStyleSheet(f"color: {tokens.text_secondary}; background: transparent; border: none;")
+    ui.btn_reveal.setStyleSheet(button_qss(tokens, variant="neutral", padding="6px 12px", radius=7))
+    ui.btn_copy_latest.setStyleSheet(button_qss(tokens, variant="soft_orange", padding="6px 12px", radius=7))
+    ui.btn_pack.setStyleSheet(button_qss(tokens, variant="primary_rose", padding="7px 16px", radius=7))
+
+    ui.setting_panel.apply_theme(tokens)
+    ui.drop_overlay.apply_theme(tokens)
+    ui.tree.apply_theme(tokens)
+
+
+def refresh_workspace_labels(ui: MainWindowUI, project_root: Path, output_dir: Path) -> None:
+    root_str = str(project_root)
+    ui.lbl_root_val.setText(elide_middle(root_str, 34))
+    ui.lbl_root_val.setToolTip(root_str)
+
+    out_str = str(output_dir)
+    ui.lbl_out_val.setText(elide_middle(out_str, 34))
+    ui.lbl_out_val.setToolTip(out_str)
+
+
+def refresh_metrics_and_target(ui: MainWindowUI, engine: CodePackagerEngine) -> None:
+    m = engine.calculate_metrics()
+    ui.pill_count.setText(f"Selected: {m.included_files} / {m.total_files}")
+    ui.pill_lines.setText(f"Lines: {m.total_lines:,}")
+    ui.pill_tokens.setText(f"Tokens: ~{m.est_tokens:,}")
+    ui.pill_images.setText(f"Images: {m.total_images}")
+
+    if m.total_images > 0:
+        sorted_imgs = sorted(
+            engine.image_entries.values(),
+            key=lambda e: (e.rel_path.lower(), e.name.lower()),
+        )
+        preview_limit = 15
+        tip_lines = [f"已索引图片: {m.total_images} 张 ({format_size(m.image_bytes)})"]
+        for img in sorted_imgs[:preview_limit]:
+            tip_lines.append(f"• {img.rel_path} ({img.size_label})")
+        if m.total_images > preview_limit:
+            tip_lines.append(f"... 其余 {m.total_images - preview_limit} 张")
+        ui.pill_images.setToolTip("\n".join(tip_lines))
+    else:
+        ui.pill_images.setToolTip("当前未扫描到图片资源（导入或拖入时自动索引，含 .svg）")
+
+    next_name = engine.calculate_next_filename()
+    ui.pill_target.setText(f"Target: {next_name}")
+    ui.pill_target.setToolTip(str(engine.output_dir / next_name))
+````
+
+---
+
+### 76. `Z-Modules\code-pack\widgets\main_Windows\window.py`
+
+* **文件名**：`window.py`
+* **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\window.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\widgets\main_Windows\window.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：447 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+CodeContext 主窗口装配器 (CodePackMainWindow):
+协调 UI 构建 (ui_builder)、业务动作 (pack_actions)、无边框外框 (window_chrome)
+与拖放控制器 (drag_drop)，管理信号绑定、快捷键、主题切换与窗口生命周期。
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Optional
+
+from modules.config import (
+    APP_NAME,
+    APP_SUBTITLE,
+    DEFAULT_WINDOW_HEIGHT,
+    DEFAULT_WINDOW_WIDTH,
+    MIN_WINDOW_HEIGHT,
+    MIN_WINDOW_WIDTH,
+    AppConfig,
+    clamp_transparency,
+    load_app_config,
+    save_app_config,
+)
+from modules.packager import CodePackagerEngine
+from modules.qt_compat import (
+    EV_RESIZE,
+    EV_WIN_STATE,
+    FLAG_FRAMELESS,
+    FLAG_MIN_BTN,
+    FLAG_TOPMOST,
+    FLAG_WINDOW,
+    KEY_ESC,
+    KEY_F5,
+    WA_TRANSLUCENT,
+    QApplication,
+    QCheckBox,
+    QComboBox,
+    QKeySequence,
+    QLineEdit,
+    QPushButton,
+    QShortcut,
+    QSlider,
+    QTimer,
+    QWidget,
+)
+from modules.theme import ThemeTokens, build_app_icon, build_theme_tokens
+from modules.win_utils import get_desktop_path, is_process_elevated, send_toast_notification
+from widgets.main_Windows.drag_drop import DragDropController
+from widgets.main_Windows.pack_actions import PackActionsController
+from widgets.main_Windows.ui_builder import (
+    MainWindowUI,
+    apply_main_window_theme,
+    apply_status_style,
+    build_main_window_ui,
+    refresh_metrics_and_target,
+    refresh_workspace_labels,
+    update_pin_button_style,
+    update_setting_button_style,
+)
+from widgets.main_Windows.window_chrome import (
+    WindowChromeController,
+    center_window_on_cursor_screen,
+    set_win32_topmost,
+)
+
+
+def _resolve_output_dir(configured_dir: str) -> Path:
+    """解析导出目录：优先使用配置值，无效或不可创建时回退真实桌面"""
+    if configured_dir:
+        try:
+            cand = Path(configured_dir).expanduser()
+            if cand.is_dir():
+                return cand.resolve()
+            if cand.parent.is_dir():
+                cand.mkdir(parents=True, exist_ok=True)
+                return cand.resolve()
+        except Exception:
+            pass
+    return get_desktop_path()
+
+
+class CodePackMainWindow(QWidget):
+    def __init__(
+        self,
+        project_root: Path,
+        initial_imports: Optional[list[Path]] = None,
+        config: Optional[AppConfig] = None,
+    ):
+        super().__init__()
+        self.config = config if config is not None else load_app_config()
+
+        output_dir = _resolve_output_dir(self.config.output_dir)
+        self.config.output_dir = str(output_dir)
+
+        self.engine = CodePackagerEngine(project_root=project_root, output_dir=output_dir)
+        self.tokens: ThemeTokens = build_theme_tokens(self.config.transparency)
+        self.is_setting_open = False
+        self._is_closing = False
+        self._is_elevated = is_process_elevated()
+        self._shortcuts: list[QShortcut] = []
+
+        # 防抖保存定时器
+        self.save_timer = QTimer(self)
+        self.save_timer.setSingleShot(True)
+        self.save_timer.timeout.connect(lambda: save_app_config(self.config))
+
+        self._configure_window()
+        self.ui: MainWindowUI = build_main_window_ui(self, self.config, self.engine)
+
+        # 子控制器装配
+        self.chrome = WindowChromeController(
+            window=self,
+            min_width=MIN_WINDOW_WIDTH,
+            min_height=MIN_WINDOW_HEIGHT,
+            interactive_check=self._is_interactive_widget,
+            on_toggle_maximize=self.toggle_maximize,
+            on_size_committed=self._on_window_size_committed,
+        )
+        self.chrome.set_header_bar(self.ui.header_bar)
+
+        self.actions = PackActionsController(
+            window=self,
+            engine=self.engine,
+            config=self.config,
+            tree=self.ui.tree,
+            on_status=self._set_status,
+            on_refresh_workspace=self._refresh_workspace_labels,
+            on_refresh_metrics=self._refresh_metrics_and_target,
+            on_schedule_save=self._schedule_save,
+            on_notify=self._notify,
+        )
+
+        self.drag_drop = DragDropController(
+            window=self,
+            overlay=self.ui.drop_overlay,
+            parent_card=self.ui.card,
+            is_elevated=self._is_elevated,
+            on_paths_dropped=self._on_paths_dropped,
+            on_elevated_ready=self._on_elevated_drop_ready,
+            is_closing_getter=lambda: self._is_closing,
+        )
+        self.drag_drop.configure_targets()
+
+        self._connect_signals()
+        self._init_shortcuts()
+        self._apply_theme(self.config.transparency, save=False)
+
+        self.setMinimumSize(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
+        init_w = max(MIN_WINDOW_WIDTH, self.config.window_width or DEFAULT_WINDOW_WIDTH)
+        init_h = max(MIN_WINDOW_HEIGHT, self.config.window_height or DEFAULT_WINDOW_HEIGHT)
+        self.resize(init_w, init_h)
+        center_window_on_cursor_screen(self, MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
+
+        self._refresh_workspace_labels()
+        self._refresh_metrics_and_target()
+
+        app = QApplication.instance()
+        if app is not None:
+            app.installEventFilter(self)
+
+        if initial_imports:
+            QTimer.singleShot(
+                80,
+                lambda p=list(initial_imports): self.actions.import_paths(p, source_label="命令行导入"),
+            )
+
+    # -------------------- 初始化与绑定 --------------------
+    def _configure_window(self) -> None:
+        self.setWindowTitle(f"{APP_NAME} — {APP_SUBTITLE}")
+        self.setWindowIcon(build_app_icon())
+
+        flags = FLAG_WINDOW | FLAG_FRAMELESS | FLAG_MIN_BTN
+        if self.config.always_on_top:
+            flags |= FLAG_TOPMOST
+        self.setWindowFlags(flags)
+        self.setAttribute(WA_TRANSLUCENT, True)
+        self.setAcceptDrops(not self._is_elevated)
+        self.setMouseTracking(True)
+
+    def _connect_signals(self) -> None:
+        ui = self.ui
+        # 标题栏
+        ui.btn_pin.clicked.connect(self._toggle_always_on_top)
+        ui.btn_setting.clicked.connect(self.toggle_setting_panel)
+        ui.btn_min.clicked.connect(self.showMinimized)
+        ui.btn_max.clicked.connect(self.toggle_maximize)
+        ui.btn_close.clicked.connect(self.close)
+
+        # 工作区与导出目录
+        ui.btn_change_root.clicked.connect(self.actions.change_root_directory)
+        ui.btn_change_out.clicked.connect(self.actions.change_output_directory)
+
+        # Setting 设置面板
+        ui.setting_panel.transparency_changed.connect(self._on_transparency_changed)
+        ui.setting_panel.option_changed.connect(self._on_option_changed)
+
+        # 搜索框与树视图
+        ui.search_input.textChanged.connect(ui.tree.set_filter)
+        ui.tree.state_changed.connect(self._on_tree_state_changed)
+        ui.tree.reveal_requested.connect(self.actions.reveal_target)
+        ui.tree.import_folder_requested.connect(self.actions.select_folder_dialog)
+        ui.tree.import_files_requested.connect(self.actions.select_files_dialog)
+
+        # 工具栏
+        ui.btn_add_dir.clicked.connect(self.actions.select_folder_dialog)
+        ui.btn_add_files.clicked.connect(self.actions.select_files_dialog)
+        ui.btn_expand.clicked.connect(ui.tree.expand_all_nodes)
+        ui.btn_collapse.clicked.connect(ui.tree.collapse_all_nodes)
+        ui.btn_sel_all.clicked.connect(self.actions.select_all)
+        ui.btn_desel_all.clicked.connect(self.actions.deselect_all)
+        ui.btn_invert.clicked.connect(self.actions.invert_selection)
+        ui.btn_clear.clicked.connect(self.actions.clear_all)
+
+        # 底部执行栏
+        ui.btn_reveal.clicked.connect(self.actions.reveal_latest_pack)
+        ui.btn_copy_latest.clicked.connect(self.actions.copy_latest_pack_manual)
+        ui.btn_pack.clicked.connect(self.actions.generate_and_copy_pack)
+
+    def _init_shortcuts(self) -> None:
+        bindings = [
+            ("Ctrl+O", self.actions.select_folder_dialog),
+            ("Ctrl+Shift+O", self.actions.select_files_dialog),
+            ("Ctrl+Return", self.actions.generate_and_copy_pack),
+            ("Ctrl+Enter", self.actions.generate_and_copy_pack),
+            ("Ctrl+S", self.actions.generate_and_copy_pack),
+            ("Ctrl+F", self._focus_filter),
+            ("Ctrl+Shift+C", self.actions.copy_latest_pack_manual),
+        ]
+        for seq, handler in bindings:
+            sc = QShortcut(QKeySequence(seq), self)
+            sc.activated.connect(handler)
+            self._shortcuts.append(sc)
+
+    # -------------------- 内部回调 --------------------
+    def _is_interactive_widget(self, widget: Optional[QWidget]) -> bool:
+        curr = widget
+        while curr is not None and curr is not self:
+            if isinstance(curr, (QPushButton, QLineEdit, QSlider, QCheckBox, QComboBox)):
+                return True
+            if curr is self.ui.tree:
+                return True
+            curr = curr.parentWidget()
+        return False
+
+    def _on_window_size_committed(self, width: int, height: int) -> None:
+        self.config.window_width = max(MIN_WINDOW_WIDTH, width)
+        self.config.window_height = max(MIN_WINDOW_HEIGHT, height)
+        self._schedule_save()
+
+    def _on_paths_dropped(self, paths: list[Path]) -> None:
+        if not self._is_closing and paths:
+            self.actions.import_paths(paths, source_label="拖放导入")
+
+    def _on_elevated_drop_ready(self) -> None:
+        if not self.engine.entries:
+            self._set_status("管理员模式已启用 WM_DROPFILES 兼容拖放 · 直接松开即可导入", "orange")
+
+    def _schedule_save(self) -> None:
+        self.save_timer.start(220)
+
+    def _set_status(self, message: str, accent: str = "normal") -> None:
+        apply_status_style(self.ui, self.tokens, message, accent=accent)
+
+    def _notify(self, text: str, tip_type: str = "info") -> None:
+        if self.config.toast_enabled:
+            send_toast_notification(text, duration=1800, tip_type=tip_type)
+
+    def _refresh_workspace_labels(self) -> None:
+        refresh_workspace_labels(self.ui, self.engine.project_root, self.engine.output_dir)
+
+    def _refresh_metrics_and_target(self) -> None:
+        refresh_metrics_and_target(self.ui, self.engine)
+
+    def _focus_filter(self) -> None:
+        self.ui.search_input.setFocus()
+        self.ui.search_input.selectAll()
+
+    def _on_tree_state_changed(self, note: str) -> None:
+        self._refresh_metrics_and_target()
+        if note:
+            self._set_status(note, "primary")
+
+    # -------------------- 主题、设置与窗口状态 --------------------
+    def _apply_theme(self, transparency: int, save: bool = True) -> None:
+        t = clamp_transparency(transparency)
+        self.config.transparency = t
+        self.tokens = build_theme_tokens(t)
+        apply_main_window_theme(
+            ui=self.ui,
+            tokens=self.tokens,
+            always_on_top=self.config.always_on_top,
+            is_setting_open=self.is_setting_open,
+            is_maximized=self.isMaximized(),
+        )
+        if save:
+            self._schedule_save()
+
+    def toggle_setting_panel(self) -> None:
+        self.is_setting_open = not self.is_setting_open
+        self.ui.setting_panel.setVisible(self.is_setting_open)
+        update_setting_button_style(self.ui, self.tokens, self.is_setting_open)
+
+    def _on_transparency_changed(self, value: int) -> None:
+        self._apply_theme(value, save=True)
+
+    def _on_option_changed(self, key: str, value: bool) -> None:
+        if hasattr(self.config, key):
+            setattr(self.config, key, bool(value))
+            if key == "always_on_top":
+                self._apply_always_on_top(bool(value))
+            self._schedule_save()
+
+    def _toggle_always_on_top(self) -> None:
+        new_state = not self.config.always_on_top
+        self.config.always_on_top = new_state
+        self.ui.setting_panel.sync_from_config(self.config)
+        self._apply_always_on_top(new_state)
+        self._schedule_save()
+
+    def _apply_always_on_top(self, on_top: bool) -> None:
+        update_pin_button_style(self.ui, self.tokens, on_top)
+        hwnd = 0
+        try:
+            hwnd = int(self.winId())
+        except Exception:
+            hwnd = 0
+
+        if not set_win32_topmost(hwnd, on_top):
+            was_max = self.isMaximized()
+            geom = self.geometry()
+            flags = FLAG_WINDOW | FLAG_FRAMELESS | FLAG_MIN_BTN
+            if on_top:
+                flags |= FLAG_TOPMOST
+            self.drag_drop.reset_native_state()
+            self.setWindowFlags(flags)
+            self.setAttribute(WA_TRANSLUCENT, True)
+            self.drag_drop.configure_targets()
+            if was_max:
+                self.showMaximized()
+            else:
+                self.setGeometry(geom)
+                self.show()
+            self.raise_()
+            if self._is_elevated:
+                QTimer.singleShot(80, self.drag_drop.install_elevated_support)
+
+        self._set_status("已开启窗口置顶" if on_top else "已取消窗口置顶", "orange" if on_top else "normal")
+
+    def toggle_maximize(self) -> None:
+        if self.isMaximized():
+            self.showNormal()
+        else:
+            self.showMaximized()
+
+    def _sync_window_state_ui(self) -> None:
+        if self.isMaximized():
+            self.ui.outer_layout.setContentsMargins(0, 0, 0, 0)
+            self.ui.btn_max.setText("❐")
+            self.ui.shadow_effect.setEnabled(False)
+        else:
+            self.ui.outer_layout.setContentsMargins(10, 10, 10, 10)
+            self.ui.btn_max.setText("□")
+            self.ui.shadow_effect.setEnabled(not self.tokens.is_dark)
+
+    # -------------------- 拖放与全局事件分发 --------------------
+    def dragEnterEvent(self, event) -> None:
+        self.drag_drop.handle_drag_enter(event)
+
+    def dragMoveEvent(self, event) -> None:
+        self.drag_drop.handle_drag_move(event)
+
+    def dragLeaveEvent(self, event) -> None:
+        if not self._is_elevated:
+            self.drag_drop.schedule_hide_overlay()
+        event.accept()
+
+    def dropEvent(self, event) -> None:
+        self.drag_drop.handle_drop(event)
+
+    def eventFilter(self, obj, event):
+        if self._is_closing:
+            return super().eventFilter(obj, event)
+
+        ev_type = event.type()
+        if obj is self.ui.card and ev_type == EV_RESIZE:
+            self.drag_drop.sync_overlay_geometry()
+            return super().eventFilter(obj, event)
+
+        if self.drag_drop.handle_event(ev_type, obj, event):
+            return True
+
+        if self.chrome.handle_mouse_event(ev_type, obj, event):
+            return True
+
+        return super().eventFilter(obj, event)
+
+    # -------------------- 键盘与生命周期 --------------------
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        if self._is_elevated:
+            self.drag_drop.install_elevated_support()
+            QTimer.singleShot(120, self.drag_drop.install_elevated_support)
+
+    def keyPressEvent(self, event) -> None:
+        key = event.key()
+        if key == KEY_ESC:
+            if self.ui.search_input.text():
+                self.ui.search_input.clear()
+                return
+            if self.is_setting_open:
+                self.toggle_setting_panel()
+                return
+        elif key == KEY_F5:
+            self.ui.tree.rebuild()
+            self._refresh_metrics_and_target()
+            self._set_status("已刷新目录树与统计", "normal")
+            return
+        super().keyPressEvent(event)
+
+    def changeEvent(self, event) -> None:
+        if event.type() == EV_WIN_STATE:
+            self._sync_window_state_ui()
+        super().changeEvent(event)
+
+    def resizeEvent(self, event) -> None:
+        super().resizeEvent(event)
+        self.drag_drop.sync_overlay_geometry()
+
+    def closeEvent(self, event) -> None:
+        self._is_closing = True
+        self.save_timer.stop()
+        self.chrome.reset()
+        self.drag_drop.cleanup()
+
+        app = QApplication.instance()
+        if app is not None:
+            try:
+                app.removeEventFilter(self)
+            except Exception:
+                pass
+
+        if not self.isMaximized():
+            self.config.window_width = max(MIN_WINDOW_WIDTH, self.width())
+            self.config.window_height = max(MIN_WINDOW_HEIGHT, self.height())
+        save_app_config(self.config)
+        super().closeEvent(event)
 ````
 
 ---

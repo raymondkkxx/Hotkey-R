@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 3/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2027-01-02 22:36:53  
+> **生成时间**：2027-01-03 00:25:53  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part3.md`（序号 **74 ~ 124** | **51** 个文件 | **14090** 行 | 源码大小 **504.62 KB**）  
-> **全局总计**：共 **3** 卷 | **124** 个模块与脚本 | 总行数：**38095** 行 | 源码总大小：**1439.4 KB**  
+> **当前分卷**：`all-AHKs-part3.md`（序号 **77 ~ 129** | **53** 个文件 | **14849** 行 | 源码大小 **527.85 KB**）  
+> **全局总计**：共 **3** 卷 | **129** 个模块与脚本 | 总行数：**40473** 行 | 源码总大小：**1522.33 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 37 | 37 | 10395 | 442.94 |
-| 2/3 | `all-AHKs-part2.md` | 38 ~ 73 | 36 | 13610 | 491.84 |
-| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 74 ~ 124 | 51 | 14090 | 504.62 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 38 | 38 | 10754 | 457.1 |
+| 2/3 | `all-AHKs-part2.md` | 39 ~ 76 | 38 | 14870 | 537.37 |
+| 3/3 | `all-AHKs-part3.md` **(当前卷)** | 77 ~ 129 | 53 | 14849 | 527.85 |
 
 ---
 
@@ -21,1061 +21,65 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 74 | `ui_builder.py` | `Z-Modules\code-pack\widgets\main_Windows\ui_builder.py` | Python 脚本 | 19.05 | 525 |
-| 75 | `window.py` | `Z-Modules\code-pack\widgets\main_Windows\window.py` | Python 脚本 | 16.58 | 447 |
-| 76 | `window_chrome.py` | `Z-Modules\code-pack\widgets\main_Windows\window_chrome.py` | Python 脚本 | 9.26 | 258 |
-| 77 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 5.91 | 197 |
-| 78 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 17.78 | 508 |
-| 79 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 10.52 | 310 |
-| 80 | `EtExplorerAndCommon.ahk` | `Z-Modules\externaltools\EtExplorerAndCommon.ahk` | AutoHotkey 脚本 | 5.37 | 184 |
-| 81 | `EtMarkText.ahk` | `Z-Modules\externaltools\EtMarkText.ahk` | AutoHotkey 脚本 | 9.2 | 277 |
-| 82 | `EtQuickFind.ahk` | `Z-Modules\externaltools\EtQuickFind.ahk` | AutoHotkey 脚本 | 6.19 | 189 |
-| 83 | `icon-layout_config.json` | `Z-Modules\icon-layout\icon-layout_config.json` | JSON 配置文件 | 0.21 | 10 |
-| 84 | `icon_layout.py` | `Z-Modules\icon-layout\icon_layout.py` | Python 脚本 | 0.83 | 30 |
-| 85 | `run_test_Python.bat` | `Z-Modules\icon-layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
-| 86 | `__init__.py` | `Z-Modules\icon-layout\app\__init__.py` | Python 脚本 | 0.1 | 2 |
-| 87 | `ahk_sync.py` | `Z-Modules\icon-layout\app\ahk_sync.py` | Python 脚本 | 24.17 | 607 |
-| 88 | `config_store.py` | `Z-Modules\icon-layout\app\config_store.py` | Python 脚本 | 2.68 | 95 |
-| 89 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.33 | 173 |
-| 90 | `designer_window.py` | `Z-Modules\icon-layout\app\designer_window.py` | Python 脚本 | 16.69 | 467 |
-| 91 | `icon-layout_config.json` | `Z-Modules\icon-layout\app\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
-| 92 | `layout_canvas.py` | `Z-Modules\icon-layout\app\layout_canvas.py` | Python 脚本 | 13.42 | 360 |
-| 93 | `qt_compat.py` | `Z-Modules\icon-layout\app\qt_compat.py` | Python 脚本 | 4.3 | 125 |
-| 94 | `news_config.json` | `Z-Modules\news\news_config.json` | JSON 配置文件 | 0.13 | 7 |
-| 95 | `news_manager.py` | `Z-Modules\news\news_manager.py` | Python 脚本 | 3.32 | 100 |
-| 96 | `run_news_manager.bat` | `Z-Modules\news\run_news_manager.bat` | Windows 批处理 | 1.8 | 70 |
-| 97 | `run_news_manager.vbs` | `Z-Modules\news\run_news_manager.vbs` | VBScript 脚本 | 2.16 | 69 |
-| 98 | `__init__.py` | `Z-Modules\news\app\__init__.py` | Python 脚本 | 0.1 | 2 |
-| 99 | `constants.py` | `Z-Modules\news\app\constants.py` | Python 脚本 | 9.51 | 274 |
-| 100 | `http_server.py` | `Z-Modules\news\app\http_server.py` | Python 脚本 | 5.5 | 151 |
-| 101 | `launcher.py` | `Z-Modules\news\app\launcher.py` | Python 脚本 | 6.38 | 193 |
-| 102 | `main_window.py` | `Z-Modules\news\app\main_window.py` | Python 脚本 | 67.39 | 1613 |
-| 103 | `qt_compat.py` | `Z-Modules\news\app\qt_compat.py` | Python 脚本 | 8.53 | 230 |
-| 104 | `store.py` | `Z-Modules\news\app\store.py` | Python 脚本 | 9.5 | 290 |
-| 105 | `theme.py` | `Z-Modules\news\app\theme.py` | Python 脚本 | 19.02 | 558 |
-| 106 | `tray.py` | `Z-Modules\news\app\tray.py` | Python 脚本 | 2.45 | 70 |
-| 107 | `widgets.py` | `Z-Modules\news\app\widgets.py` | Python 脚本 | 14.31 | 406 |
-| 108 | `sites.json` | `Z-Modules\news\tech\sites.json` | JSON 配置文件 | 1.96 | 75 |
-| 109 | `PwaConfig.ahk` | `Z-Modules\pwa-manager\PwaConfig.ahk` | AutoHotkey 脚本 | 4.24 | 126 |
-| 110 | `PwaModeConverter.ahk` | `Z-Modules\pwa-manager\PwaModeConverter.ahk` | AutoHotkey 脚本 | 4.8 | 117 |
-| 111 | `PwaSlotTransfer.ahk` | `Z-Modules\pwa-manager\PwaSlotTransfer.ahk` | AutoHotkey 脚本 | 7.41 | 189 |
-| 112 | `PwaUiaHelper.ahk` | `Z-Modules\pwa-manager\PwaUiaHelper.ahk` | AutoHotkey 脚本 | 5.54 | 140 |
-| 113 | `PwaUrlExtractor.ahk` | `Z-Modules\pwa-manager\PwaUrlExtractor.ahk` | AutoHotkey 脚本 | 17.4 | 451 |
-| 114 | `PwaWindowGuard.ahk` | `Z-Modules\pwa-manager\PwaWindowGuard.ahk` | AutoHotkey 脚本 | 6.63 | 196 |
-| 115 | `SsAiUpload.ahk` | `Z-Modules\sitesearch\SsAiUpload.ahk` | AutoHotkey 脚本 | 22.88 | 711 |
-| 116 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
-| 117 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
-| 118 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 17.05 | 506 |
-| 119 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 14.72 | 385 |
-| 120 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 20.0 | 549 |
-| 121 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
-| 122 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
-| 123 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
-| 124 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
+| 77 | `window_chrome.py` | `Z-Modules\code-pack\widgets\main_Windows\window_chrome.py` | Python 脚本 | 9.26 | 258 |
+| 78 | `EtAppLaunchers.ahk` | `Z-Modules\externaltools\EtAppLaunchers.ahk` | AutoHotkey 脚本 | 5.91 | 197 |
+| 79 | `EtBrowserAndPwa.ahk` | `Z-Modules\externaltools\EtBrowserAndPwa.ahk` | AutoHotkey 脚本 | 17.78 | 508 |
+| 80 | `EtDevTools.ahk` | `Z-Modules\externaltools\EtDevTools.ahk` | AutoHotkey 脚本 | 10.52 | 310 |
+| 81 | `EtExplorerAndCommon.ahk` | `Z-Modules\externaltools\EtExplorerAndCommon.ahk` | AutoHotkey 脚本 | 5.37 | 184 |
+| 82 | `EtMarkText.ahk` | `Z-Modules\externaltools\EtMarkText.ahk` | AutoHotkey 脚本 | 9.2 | 277 |
+| 83 | `EtQuickFind.ahk` | `Z-Modules\externaltools\EtQuickFind.ahk` | AutoHotkey 脚本 | 6.19 | 189 |
+| 84 | `icon-layout_config.json` | `Z-Modules\icon-layout\icon-layout_config.json` | JSON 配置文件 | 0.21 | 10 |
+| 85 | `icon_layout.py` | `Z-Modules\icon-layout\icon_layout.py` | Python 脚本 | 0.83 | 30 |
+| 86 | `run_test_Python.bat` | `Z-Modules\icon-layout\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
+| 87 | `__init__.py` | `Z-Modules\icon-layout\app\__init__.py` | Python 脚本 | 0.1 | 2 |
+| 88 | `ahk_sync.py` | `Z-Modules\icon-layout\app\ahk_sync.py` | Python 脚本 | 24.17 | 607 |
+| 89 | `config_store.py` | `Z-Modules\icon-layout\app\config_store.py` | Python 脚本 | 2.68 | 95 |
+| 90 | `constants.py` | `Z-Modules\icon-layout\app\constants.py` | Python 脚本 | 6.39 | 174 |
+| 91 | `designer_window.py` | `Z-Modules\icon-layout\app\designer_window.py` | Python 脚本 | 16.69 | 467 |
+| 92 | `icon-layout_config.json` | `Z-Modules\icon-layout\app\icon-layout_config.json` | JSON 配置文件 | 0.2 | 10 |
+| 93 | `layout_canvas.py` | `Z-Modules\icon-layout\app\layout_canvas.py` | Python 脚本 | 13.42 | 360 |
+| 94 | `qt_compat.py` | `Z-Modules\icon-layout\app\qt_compat.py` | Python 脚本 | 4.3 | 125 |
+| 95 | `news_config.json` | `Z-Modules\news\news_config.json` | JSON 配置文件 | 0.13 | 7 |
+| 96 | `news_manager.py` | `Z-Modules\news\news_manager.py` | Python 脚本 | 3.32 | 100 |
+| 97 | `run_news_manager.bat` | `Z-Modules\news\run_news_manager.bat` | Windows 批处理 | 1.8 | 70 |
+| 98 | `run_news_manager.vbs` | `Z-Modules\news\run_news_manager.vbs` | VBScript 脚本 | 2.16 | 69 |
+| 99 | `__init__.py` | `Z-Modules\news\app\__init__.py` | Python 脚本 | 0.1 | 2 |
+| 100 | `constants.py` | `Z-Modules\news\app\constants.py` | Python 脚本 | 9.51 | 274 |
+| 101 | `http_server.py` | `Z-Modules\news\app\http_server.py` | Python 脚本 | 5.5 | 151 |
+| 102 | `launcher.py` | `Z-Modules\news\app\launcher.py` | Python 脚本 | 6.38 | 193 |
+| 103 | `main_window.py` | `Z-Modules\news\app\main_window.py` | Python 脚本 | 67.39 | 1613 |
+| 104 | `qt_compat.py` | `Z-Modules\news\app\qt_compat.py` | Python 脚本 | 8.53 | 230 |
+| 105 | `store.py` | `Z-Modules\news\app\store.py` | Python 脚本 | 9.5 | 290 |
+| 106 | `theme.py` | `Z-Modules\news\app\theme.py` | Python 脚本 | 19.02 | 558 |
+| 107 | `tray.py` | `Z-Modules\news\app\tray.py` | Python 脚本 | 2.45 | 70 |
+| 108 | `widgets.py` | `Z-Modules\news\app\widgets.py` | Python 脚本 | 14.31 | 406 |
+| 109 | `sites.json` | `Z-Modules\news\tech\sites.json` | JSON 配置文件 | 1.96 | 75 |
+| 110 | `paste_image_config.json` | `Z-Modules\paste-image\paste_image_config.json` | JSON 配置文件 | 0.2 | 9 |
+| 111 | `paste_image_core.py` | `Z-Modules\paste-image\paste_image_core.py` | Python 脚本 | 34.04 | 921 |
+| 112 | `paste_image_dialog.py` | `Z-Modules\paste-image\paste_image_dialog.py` | Python 脚本 | 11.37 | 387 |
+| 113 | `paste_image_server.py` | `Z-Modules\paste-image\paste_image_server.py` | Python 脚本 | 13.19 | 413 |
+| 114 | `PwaConfig.ahk` | `Z-Modules\pwa-manager\PwaConfig.ahk` | AutoHotkey 脚本 | 4.24 | 126 |
+| 115 | `PwaModeConverter.ahk` | `Z-Modules\pwa-manager\PwaModeConverter.ahk` | AutoHotkey 脚本 | 4.8 | 117 |
+| 116 | `PwaSlotTransfer.ahk` | `Z-Modules\pwa-manager\PwaSlotTransfer.ahk` | AutoHotkey 脚本 | 7.41 | 189 |
+| 117 | `PwaUiaHelper.ahk` | `Z-Modules\pwa-manager\PwaUiaHelper.ahk` | AutoHotkey 脚本 | 5.54 | 140 |
+| 118 | `PwaUrlExtractor.ahk` | `Z-Modules\pwa-manager\PwaUrlExtractor.ahk` | AutoHotkey 脚本 | 17.4 | 451 |
+| 119 | `PwaWindowGuard.ahk` | `Z-Modules\pwa-manager\PwaWindowGuard.ahk` | AutoHotkey 脚本 | 6.63 | 196 |
+| 120 | `SsAiUpload.ahk` | `Z-Modules\sitesearch\SsAiUpload.ahk` | AutoHotkey 脚本 | 22.88 | 711 |
+| 121 | `SsDesktopTools.ahk` | `Z-Modules\sitesearch\SsDesktopTools.ahk` | AutoHotkey 脚本 | 3.02 | 98 |
+| 122 | `SsEditorActions.ahk` | `Z-Modules\sitesearch\SsEditorActions.ahk` | AutoHotkey 脚本 | 10.79 | 325 |
+| 123 | `SsGoogleLens.ahk` | `Z-Modules\sitesearch\SsGoogleLens.ahk` | AutoHotkey 脚本 | 17.05 | 506 |
+| 124 | `SsTriggerAndPrompt.ahk` | `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk` | AutoHotkey 脚本 | 14.72 | 385 |
+| 125 | `SsWebSearch.ahk` | `Z-Modules\sitesearch\SsWebSearch.ahk` | AutoHotkey 脚本 | 20.0 | 549 |
+| 126 | `run_symbol.vbs` | `Z-Modules\symbol-input\run_symbol.vbs` | VBScript 脚本 | 0.4 | 13 |
+| 127 | `run_test_Python.bat` | `Z-Modules\symbol-input\run_test_Python.bat` | Windows 批处理 | 1.8 | 70 |
+| 128 | `symbol_input.py` | `Z-Modules\symbol-input\symbol_input.py` | Python 脚本 | 42.82 | 1111 |
+| 129 | `symbols_config.json` | `Z-Modules\symbol-input\symbols_config.json` | JSON 配置文件 | 2.26 | 146 |
 
 ---
 
 ## 💻 本卷代码正文详情 (Part 3/3)
 
-### 74. `Z-Modules\code-pack\widgets\main_Windows\ui_builder.py`
-
-* **文件名**：`ui_builder.py`
-* **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\ui_builder.py`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\widgets\main_Windows\ui_builder.py`
-* **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：525 行
-
-````python
-# -*- coding: utf-8 -*-
-"""
-主窗口界面构建与主题应用模块:
-- 装配无边框卡片、标题栏、工作区信息条、Setting 面板、筛选栏、树视图、工具栏与底栏
-- 统一管理 ThemeTokens -> QSS 样式映射与状态文案/统计胶囊刷新
-"""
-
-from __future__ import annotations
-
-from dataclasses import dataclass
-from pathlib import Path
-
-from modules.config import APP_NAME, APP_SUBTITLE, AppConfig
-from modules.packager import CodePackagerEngine, format_size
-from modules.qt_compat import (
-    CURSOR_POINTER,
-    CURSOR_SIZEALL,
-    FOCUS_NO,
-    SP_EXPANDING,
-    SP_PREFERRED,
-    QColor,
-    QFrame,
-    QGraphicsDropShadowEffect,
-    QHBoxLayout,
-    QLabel,
-    QLineEdit,
-    QPushButton,
-    QVBoxLayout,
-    QWidget,
-    make_ui_font,
-)
-from modules.theme import (
-    ThemeTokens,
-    button_qss,
-    card_qss,
-    path_tag_qss,
-    pill_badge_qss,
-    search_input_qss,
-)
-from widgets.drop_overlay import DropOverlay
-from widgets.file_tree import FileTreeWidget
-from widgets.setting_panel import SettingPanel
-
-
-def elide_middle(text: str, max_len: int = 38) -> str:
-    """长路径中间省略，保留盘符头部与末端目录名"""
-    if len(text) <= max_len:
-        return text
-    keep = max(8, (max_len - 5) // 2)
-    return f"{text[:keep]} ... {text[-keep:]}"
-
-
-@dataclass
-class MainWindowUI:
-    outer_layout: QVBoxLayout
-    card: QWidget
-    shadow_effect: QGraphicsDropShadowEffect
-
-    header_bar: QWidget
-    lbl_title: QLabel
-    lbl_subtitle: QLabel
-    pill_target: QLabel
-    btn_pin: QPushButton
-    btn_setting: QPushButton
-    btn_min: QPushButton
-    btn_max: QPushButton
-    btn_close: QPushButton
-
-    workspace_bar: QWidget
-    lbl_root_key: QLabel
-    lbl_root_val: QLabel
-    btn_change_root: QPushButton
-    lbl_out_key: QLabel
-    lbl_out_val: QLabel
-    btn_change_out: QPushButton
-
-    setting_panel: SettingPanel
-
-    search_input: QLineEdit
-    pill_count: QLabel
-    pill_lines: QLabel
-    pill_tokens: QLabel
-    pill_images: QLabel
-
-    tree_frame: QFrame
-    tree: FileTreeWidget
-
-    btn_add_dir: QPushButton
-    btn_add_files: QPushButton
-    btn_expand: QPushButton
-    btn_collapse: QPushButton
-    btn_sel_all: QPushButton
-    btn_desel_all: QPushButton
-    btn_invert: QPushButton
-    btn_clear: QPushButton
-
-    bottom_divider: QFrame
-    lbl_status: QLabel
-    btn_reveal: QPushButton
-    btn_copy_latest: QPushButton
-    btn_pack: QPushButton
-
-    drop_overlay: DropOverlay
-
-
-def build_main_window_ui(
-    window: QWidget,
-    config: AppConfig,
-    engine: CodePackagerEngine,
-) -> MainWindowUI:
-    """构建主窗口全部子控件与布局，返回集中引用容器"""
-    outer_layout = QVBoxLayout(window)
-    outer_layout.setContentsMargins(10, 10, 10, 10)
-
-    card = QWidget(window)
-    card.setObjectName("mainCard")
-    card.setMouseTracking(True)
-
-    shadow_effect = QGraphicsDropShadowEffect(window)
-    shadow_effect.setBlurRadius(26)
-    shadow_effect.setOffset(0, 6)
-    shadow_effect.setColor(QColor(24, 24, 27, 48))
-    card.setGraphicsEffect(shadow_effect)
-
-    card_layout = QVBoxLayout(card)
-    card_layout.setContentsMargins(14, 12, 14, 12)
-    card_layout.setSpacing(8)
-
-    # ---------------- 1. 顶部可拖动标题栏 ----------------
-    header_bar = QWidget(card)
-    header_bar.setMouseTracking(True)
-    header_bar.setCursor(CURSOR_SIZEALL)
-    header_row = QHBoxLayout(header_bar)
-    header_row.setContentsMargins(2, 0, 0, 0)
-    header_row.setSpacing(7)
-
-    lbl_title = QLabel(APP_NAME, header_bar)
-    lbl_title.setFont(make_ui_font(12, bold=True))
-
-    lbl_subtitle = QLabel(APP_SUBTITLE, header_bar)
-    lbl_subtitle.setFont(make_ui_font(8, bold=False))
-
-    pill_target = QLabel("", header_bar)
-    pill_target.setFont(make_ui_font(8, bold=True))
-
-    btn_pin = QPushButton("Pin" if config.always_on_top else "Unpin", header_bar)
-    btn_pin.setCursor(CURSOR_POINTER)
-    btn_pin.setFocusPolicy(FOCUS_NO)
-    btn_pin.setFont(make_ui_font(8, bold=True))
-    btn_pin.setToolTip("切换窗口置顶状态 (默认置顶，方便连续拖放文件)")
-
-    btn_setting = QPushButton("setting", header_bar)
-    btn_setting.setCursor(CURSOR_POINTER)
-    btn_setting.setFocusPolicy(FOCUS_NO)
-    btn_setting.setFont(make_ui_font(8, bold=True))
-    btn_setting.setToolTip("展开/收起透明度与偏好设置")
-
-    btn_min = QPushButton("—", header_bar)
-    btn_min.setFixedSize(28, 24)
-    btn_min.setCursor(CURSOR_POINTER)
-    btn_min.setFocusPolicy(FOCUS_NO)
-    btn_min.setFont(make_ui_font(9, bold=True))
-    btn_min.setToolTip("最小化")
-
-    btn_max = QPushButton("□", header_bar)
-    btn_max.setFixedSize(28, 24)
-    btn_max.setCursor(CURSOR_POINTER)
-    btn_max.setFocusPolicy(FOCUS_NO)
-    btn_max.setFont(make_ui_font(9.5, bold=True))
-    btn_max.setToolTip("最大化 / 还原")
-
-    btn_close = QPushButton("×", header_bar)
-    btn_close.setFixedSize(30, 24)
-    btn_close.setCursor(CURSOR_POINTER)
-    btn_close.setFocusPolicy(FOCUS_NO)
-    btn_close.setFont(make_ui_font(12, bold=True))
-    btn_close.setToolTip("退出")
-
-    header_row.addWidget(lbl_title)
-    header_row.addWidget(lbl_subtitle)
-    header_row.addStretch(1)
-    header_row.addWidget(pill_target)
-    header_row.addWidget(btn_pin)
-    header_row.addWidget(btn_setting)
-    header_row.addWidget(btn_min)
-    header_row.addWidget(btn_max)
-    header_row.addWidget(btn_close)
-    card_layout.addWidget(header_bar)
-
-    # ---------------- 2. 工作区与导出目录信息条 ----------------
-    workspace_bar = QWidget(card)
-    ws_row = QHBoxLayout(workspace_bar)
-    ws_row.setContentsMargins(2, 0, 2, 0)
-    ws_row.setSpacing(6)
-
-    lbl_root_key = QLabel("Root:", workspace_bar)
-    lbl_root_key.setFont(make_ui_font(8, bold=True))
-    lbl_root_val = QLabel("", workspace_bar)
-    lbl_root_val.setFont(make_ui_font(8, bold=False))
-
-    btn_change_root = QPushButton("Switch", workspace_bar)
-    btn_change_root.setCursor(CURSOR_POINTER)
-    btn_change_root.setFocusPolicy(FOCUS_NO)
-    btn_change_root.setFont(make_ui_font(7.5, bold=True))
-    btn_change_root.setToolTip("切换工作区基准目录 (影响相对路径计算)")
-
-    lbl_out_key = QLabel("Export:", workspace_bar)
-    lbl_out_key.setFont(make_ui_font(8, bold=True))
-    lbl_out_val = QLabel("", workspace_bar)
-    lbl_out_val.setFont(make_ui_font(8, bold=False))
-
-    btn_change_out = QPushButton("Change", workspace_bar)
-    btn_change_out.setCursor(CURSOR_POINTER)
-    btn_change_out.setFocusPolicy(FOCUS_NO)
-    btn_change_out.setFont(make_ui_font(7.5, bold=True))
-    btn_change_out.setToolTip("更改生成的 Markdown 导出目录")
-
-    ws_row.addWidget(lbl_root_key)
-    ws_row.addWidget(lbl_root_val)
-    ws_row.addWidget(btn_change_root)
-    ws_row.addSpacing(10)
-    ws_row.addWidget(lbl_out_key)
-    ws_row.addWidget(lbl_out_val)
-    ws_row.addWidget(btn_change_out)
-    ws_row.addStretch(1)
-    card_layout.addWidget(workspace_bar)
-
-    # ---------------- 3. 可折叠 Setting 设置面板 ----------------
-    setting_panel = SettingPanel(config, card)
-    card_layout.addWidget(setting_panel)
-
-    # ---------------- 4. 无边框搜索框 + 统计胶囊 ----------------
-    filter_row = QHBoxLayout()
-    filter_row.setContentsMargins(0, 0, 0, 0)
-    filter_row.setSpacing(6)
-
-    search_input = QLineEdit(card)
-    search_input.setFont(make_ui_font(8.8, bold=False))
-    search_input.setPlaceholderText("filter files or folders (Ctrl+F)")
-    search_input.setClearButtonEnabled(True)
-
-    pill_count = QLabel("Selected: 0 / 0", card)
-    pill_count.setFont(make_ui_font(8, bold=True))
-
-    pill_lines = QLabel("Lines: 0", card)
-    pill_lines.setFont(make_ui_font(8, bold=True))
-
-    pill_tokens = QLabel("Tokens: ~0", card)
-    pill_tokens.setFont(make_ui_font(8, bold=True))
-
-    pill_images = QLabel("Images: 0", card)
-    pill_images.setFont(make_ui_font(8, bold=True))
-
-    filter_row.addWidget(search_input, 1)
-    filter_row.addWidget(pill_count)
-    filter_row.addWidget(pill_lines)
-    filter_row.addWidget(pill_tokens)
-    filter_row.addWidget(pill_images)
-    card_layout.addLayout(filter_row)
-
-    # ---------------- 5. 多级可折叠三态勾选树 ----------------
-    tree_frame = QFrame(card)
-    tree_frame.setObjectName("treeContainer")
-    tree_box = QVBoxLayout(tree_frame)
-    tree_box.setContentsMargins(4, 4, 4, 4)
-
-    tree = FileTreeWidget(engine, tree_frame)
-    tree_box.addWidget(tree)
-    card_layout.addWidget(tree_frame, 1)
-
-    # ---------------- 6. 快捷导入与树操作工具栏 ----------------
-    toolbar_row = QHBoxLayout()
-    toolbar_row.setContentsMargins(0, 0, 0, 0)
-    toolbar_row.setSpacing(6)
-
-    btn_add_dir = QPushButton("导入文件夹", card)
-    btn_add_dir.setToolTip("选择目录递归扫描 (Ctrl+O) · 也支持直接拖入多个文件夹")
-
-    btn_add_files = QPushButton("添加文件", card)
-    btn_add_files.setToolTip("多选添加任意文本/代码文件 (Ctrl+Shift+O)")
-
-    btn_expand = QPushButton("展开", card)
-    btn_collapse = QPushButton("折叠", card)
-    btn_sel_all = QPushButton("全选", card)
-    btn_desel_all = QPushButton("全不选", card)
-    btn_invert = QPushButton("反选", card)
-    btn_clear = QPushButton("清空", card)
-
-    for btn in (
-        btn_add_dir,
-        btn_add_files,
-        btn_expand,
-        btn_collapse,
-        btn_sel_all,
-        btn_desel_all,
-        btn_invert,
-        btn_clear,
-    ):
-        btn.setCursor(CURSOR_POINTER)
-        btn.setFocusPolicy(FOCUS_NO)
-        btn.setFont(make_ui_font(8, bold=True))
-
-    toolbar_row.addWidget(btn_add_dir)
-    toolbar_row.addWidget(btn_add_files)
-    toolbar_row.addSpacing(4)
-    toolbar_row.addWidget(btn_expand)
-    toolbar_row.addWidget(btn_collapse)
-    toolbar_row.addSpacing(4)
-    toolbar_row.addWidget(btn_sel_all)
-    toolbar_row.addWidget(btn_desel_all)
-    toolbar_row.addWidget(btn_invert)
-    toolbar_row.addStretch(1)
-    toolbar_row.addWidget(btn_clear)
-    card_layout.addLayout(toolbar_row)
-
-    # ---------------- 7. 底部状态与打包执行栏 ----------------
-    bottom_divider = QFrame(card)
-    bottom_divider.setFixedHeight(1)
-    card_layout.addWidget(bottom_divider)
-
-    footer_row = QHBoxLayout()
-    footer_row.setContentsMargins(2, 0, 0, 0)
-    footer_row.setSpacing(8)
-
-    lbl_status = QLabel("就绪 · 可直接拖入文件夹或文件导入", card)
-    lbl_status.setFont(make_ui_font(8.2, bold=False))
-    lbl_status.setSizePolicy(SP_EXPANDING, SP_PREFERRED)
-    lbl_status.setMinimumWidth(100)
-
-    btn_reveal = QPushButton("定位文件", card)
-    btn_reveal.setToolTip("在资源管理器中选中最近生成的 .md 文件")
-
-    btn_copy_latest = QPushButton("复制文件", card)
-    btn_copy_latest.setToolTip("将最近生成的 .md 文件对象重新写入剪贴板 (Ctrl+Shift+C)")
-
-    btn_pack = QPushButton("打包并复制文件", card)
-    btn_pack.setToolTip("生成 Markdown 归档并自动将文件对象写入剪贴板 (Ctrl+Enter)")
-
-    for btn in (btn_reveal, btn_copy_latest, btn_pack):
-        btn.setCursor(CURSOR_POINTER)
-        btn.setFocusPolicy(FOCUS_NO)
-    btn_reveal.setFont(make_ui_font(8.2, bold=True))
-    btn_copy_latest.setFont(make_ui_font(8.2, bold=True))
-    btn_pack.setFont(make_ui_font(8.8, bold=True))
-
-    footer_row.addWidget(lbl_status, 1)
-    footer_row.addWidget(btn_reveal)
-    footer_row.addWidget(btn_copy_latest)
-    footer_row.addWidget(btn_pack)
-    card_layout.addLayout(footer_row)
-
-    outer_layout.addWidget(card)
-
-    # 全局拖拽高亮遮罩层 (覆盖在 mainCard 上，不拦截鼠标事件)
-    drop_overlay = DropOverlay(card)
-    drop_overlay.setGeometry(card.rect())
-
-    return MainWindowUI(
-        outer_layout=outer_layout,
-        card=card,
-        shadow_effect=shadow_effect,
-        header_bar=header_bar,
-        lbl_title=lbl_title,
-        lbl_subtitle=lbl_subtitle,
-        pill_target=pill_target,
-        btn_pin=btn_pin,
-        btn_setting=btn_setting,
-        btn_min=btn_min,
-        btn_max=btn_max,
-        btn_close=btn_close,
-        workspace_bar=workspace_bar,
-        lbl_root_key=lbl_root_key,
-        lbl_root_val=lbl_root_val,
-        btn_change_root=btn_change_root,
-        lbl_out_key=lbl_out_key,
-        lbl_out_val=lbl_out_val,
-        btn_change_out=btn_change_out,
-        setting_panel=setting_panel,
-        search_input=search_input,
-        pill_count=pill_count,
-        pill_lines=pill_lines,
-        pill_tokens=pill_tokens,
-        pill_images=pill_images,
-        tree_frame=tree_frame,
-        tree=tree,
-        btn_add_dir=btn_add_dir,
-        btn_add_files=btn_add_files,
-        btn_expand=btn_expand,
-        btn_collapse=btn_collapse,
-        btn_sel_all=btn_sel_all,
-        btn_desel_all=btn_desel_all,
-        btn_invert=btn_invert,
-        btn_clear=btn_clear,
-        bottom_divider=bottom_divider,
-        lbl_status=lbl_status,
-        btn_reveal=btn_reveal,
-        btn_copy_latest=btn_copy_latest,
-        btn_pack=btn_pack,
-        drop_overlay=drop_overlay,
-    )
-
-
-def update_pin_button_style(ui: MainWindowUI, tokens: ThemeTokens, on_top: bool) -> None:
-    ui.btn_pin.setText("Pin" if on_top else "Unpin")
-    variant = "pin_active" if on_top else "neutral"
-    ui.btn_pin.setStyleSheet(button_qss(tokens, variant=variant, padding="3px 9px", radius=6))
-
-
-def update_setting_button_style(ui: MainWindowUI, tokens: ThemeTokens, is_open: bool) -> None:
-    variant = "toggle_active" if is_open else "neutral"
-    ui.btn_setting.setStyleSheet(button_qss(tokens, variant=variant, padding="3px 9px", radius=6))
-
-
-def apply_status_style(
-    ui: MainWindowUI,
-    tokens: ThemeTokens,
-    message: str,
-    accent: str = "normal",
-) -> None:
-    ui.lbl_status.setText(message)
-    ui.lbl_status.setToolTip(message)
-    if accent == "rose":
-        col = tokens.rose
-    elif accent == "orange":
-        col = tokens.orange
-    elif accent == "primary":
-        col = tokens.text_primary
-    else:
-        col = tokens.text_secondary
-    ui.lbl_status.setStyleSheet(f"color: {col}; background: transparent; border: none;")
-
-
-def apply_main_window_theme(
-    ui: MainWindowUI,
-    tokens: ThemeTokens,
-    always_on_top: bool,
-    is_setting_open: bool,
-    is_maximized: bool,
-) -> None:
-    """将 ThemeTokens 应用至主窗口全部控件与子组件"""
-    ui.shadow_effect.setEnabled((not tokens.is_dark) and (not is_maximized))
-    ui.card.setStyleSheet(card_qss(tokens, "mainCard"))
-
-    ui.lbl_title.setStyleSheet(f"color: {tokens.text_primary}; background: transparent; border: none;")
-    ui.lbl_subtitle.setStyleSheet(f"color: {tokens.text_muted}; background: transparent; border: none;")
-    ui.pill_target.setStyleSheet(pill_badge_qss(tokens, variant="dark"))
-
-    ui.lbl_root_key.setStyleSheet(f"color: {tokens.text_secondary}; background: transparent; border: none;")
-    ui.lbl_root_val.setStyleSheet(path_tag_qss(tokens, variant="neutral"))
-    ui.lbl_out_key.setStyleSheet(f"color: {tokens.text_secondary}; background: transparent; border: none;")
-    ui.lbl_out_val.setStyleSheet(path_tag_qss(tokens, variant="orange"))
-
-    ui.btn_change_root.setStyleSheet(button_qss(tokens, variant="neutral", padding="2px 7px", radius=5))
-    ui.btn_change_out.setStyleSheet(button_qss(tokens, variant="neutral", padding="2px 7px", radius=5))
-
-    update_pin_button_style(ui, tokens, always_on_top)
-    update_setting_button_style(ui, tokens, is_setting_open)
-
-    ui.btn_min.setStyleSheet(button_qss(tokens, variant="ghost", padding="2px 4px", radius=5))
-    ui.btn_max.setStyleSheet(button_qss(tokens, variant="ghost", padding="2px 4px", radius=5))
-    ui.btn_close.setStyleSheet(button_qss(tokens, variant="win_close", padding="2px 4px", radius=5))
-
-    ui.search_input.setStyleSheet(search_input_qss(tokens))
-    ui.pill_count.setStyleSheet(pill_badge_qss(tokens, variant="neutral"))
-    ui.pill_lines.setStyleSheet(pill_badge_qss(tokens, variant="orange"))
-    ui.pill_tokens.setStyleSheet(pill_badge_qss(tokens, variant="rose"))
-    ui.pill_images.setStyleSheet(pill_badge_qss(tokens, variant="dark"))
-
-    ui.tree_frame.setStyleSheet(
-        f"QFrame#treeContainer {{ background-color: {tokens.panel_bg}; "
-        f"border: {tokens.panel_border}; border-radius: 9px; }}"
-    )
-
-    ui.btn_add_dir.setStyleSheet(button_qss(tokens, variant="soft_orange", padding="5px 12px", radius=6))
-    ui.btn_add_files.setStyleSheet(button_qss(tokens, variant="neutral", padding="5px 12px", radius=6))
-    for btn in (ui.btn_expand, ui.btn_collapse, ui.btn_sel_all, ui.btn_desel_all, ui.btn_invert):
-        btn.setStyleSheet(button_qss(tokens, variant="neutral", padding="5px 10px", radius=6))
-    ui.btn_clear.setStyleSheet(button_qss(tokens, variant="soft_rose", padding="5px 11px", radius=6))
-
-    ui.bottom_divider.setStyleSheet(f"background-color: {tokens.divider}; border: none;")
-    ui.lbl_status.setStyleSheet(f"color: {tokens.text_secondary}; background: transparent; border: none;")
-    ui.btn_reveal.setStyleSheet(button_qss(tokens, variant="neutral", padding="6px 12px", radius=7))
-    ui.btn_copy_latest.setStyleSheet(button_qss(tokens, variant="soft_orange", padding="6px 12px", radius=7))
-    ui.btn_pack.setStyleSheet(button_qss(tokens, variant="primary_rose", padding="7px 16px", radius=7))
-
-    ui.setting_panel.apply_theme(tokens)
-    ui.drop_overlay.apply_theme(tokens)
-    ui.tree.apply_theme(tokens)
-
-
-def refresh_workspace_labels(ui: MainWindowUI, project_root: Path, output_dir: Path) -> None:
-    root_str = str(project_root)
-    ui.lbl_root_val.setText(elide_middle(root_str, 34))
-    ui.lbl_root_val.setToolTip(root_str)
-
-    out_str = str(output_dir)
-    ui.lbl_out_val.setText(elide_middle(out_str, 34))
-    ui.lbl_out_val.setToolTip(out_str)
-
-
-def refresh_metrics_and_target(ui: MainWindowUI, engine: CodePackagerEngine) -> None:
-    m = engine.calculate_metrics()
-    ui.pill_count.setText(f"Selected: {m.included_files} / {m.total_files}")
-    ui.pill_lines.setText(f"Lines: {m.total_lines:,}")
-    ui.pill_tokens.setText(f"Tokens: ~{m.est_tokens:,}")
-    ui.pill_images.setText(f"Images: {m.total_images}")
-
-    if m.total_images > 0:
-        sorted_imgs = sorted(
-            engine.image_entries.values(),
-            key=lambda e: (e.rel_path.lower(), e.name.lower()),
-        )
-        preview_limit = 15
-        tip_lines = [f"已索引图片: {m.total_images} 张 ({format_size(m.image_bytes)})"]
-        for img in sorted_imgs[:preview_limit]:
-            tip_lines.append(f"• {img.rel_path} ({img.size_label})")
-        if m.total_images > preview_limit:
-            tip_lines.append(f"... 其余 {m.total_images - preview_limit} 张")
-        ui.pill_images.setToolTip("\n".join(tip_lines))
-    else:
-        ui.pill_images.setToolTip("当前未扫描到图片资源（导入或拖入时自动索引，含 .svg）")
-
-    next_name = engine.calculate_next_filename()
-    ui.pill_target.setText(f"Target: {next_name}")
-    ui.pill_target.setToolTip(str(engine.output_dir / next_name))
-````
-
----
-
-### 75. `Z-Modules\code-pack\widgets\main_Windows\window.py`
-
-* **文件名**：`window.py`
-* **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\window.py`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\widgets\main_Windows\window.py`
-* **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：447 行
-
-````python
-# -*- coding: utf-8 -*-
-"""
-CodeContext 主窗口装配器 (CodePackMainWindow):
-协调 UI 构建 (ui_builder)、业务动作 (pack_actions)、无边框外框 (window_chrome)
-与拖放控制器 (drag_drop)，管理信号绑定、快捷键、主题切换与窗口生命周期。
-"""
-
-from __future__ import annotations
-
-from pathlib import Path
-from typing import Optional
-
-from modules.config import (
-    APP_NAME,
-    APP_SUBTITLE,
-    DEFAULT_WINDOW_HEIGHT,
-    DEFAULT_WINDOW_WIDTH,
-    MIN_WINDOW_HEIGHT,
-    MIN_WINDOW_WIDTH,
-    AppConfig,
-    clamp_transparency,
-    load_app_config,
-    save_app_config,
-)
-from modules.packager import CodePackagerEngine
-from modules.qt_compat import (
-    EV_RESIZE,
-    EV_WIN_STATE,
-    FLAG_FRAMELESS,
-    FLAG_MIN_BTN,
-    FLAG_TOPMOST,
-    FLAG_WINDOW,
-    KEY_ESC,
-    KEY_F5,
-    WA_TRANSLUCENT,
-    QApplication,
-    QCheckBox,
-    QComboBox,
-    QKeySequence,
-    QLineEdit,
-    QPushButton,
-    QShortcut,
-    QSlider,
-    QTimer,
-    QWidget,
-)
-from modules.theme import ThemeTokens, build_app_icon, build_theme_tokens
-from modules.win_utils import get_desktop_path, is_process_elevated, send_toast_notification
-from widgets.main_Windows.drag_drop import DragDropController
-from widgets.main_Windows.pack_actions import PackActionsController
-from widgets.main_Windows.ui_builder import (
-    MainWindowUI,
-    apply_main_window_theme,
-    apply_status_style,
-    build_main_window_ui,
-    refresh_metrics_and_target,
-    refresh_workspace_labels,
-    update_pin_button_style,
-    update_setting_button_style,
-)
-from widgets.main_Windows.window_chrome import (
-    WindowChromeController,
-    center_window_on_cursor_screen,
-    set_win32_topmost,
-)
-
-
-def _resolve_output_dir(configured_dir: str) -> Path:
-    """解析导出目录：优先使用配置值，无效或不可创建时回退真实桌面"""
-    if configured_dir:
-        try:
-            cand = Path(configured_dir).expanduser()
-            if cand.is_dir():
-                return cand.resolve()
-            if cand.parent.is_dir():
-                cand.mkdir(parents=True, exist_ok=True)
-                return cand.resolve()
-        except Exception:
-            pass
-    return get_desktop_path()
-
-
-class CodePackMainWindow(QWidget):
-    def __init__(
-        self,
-        project_root: Path,
-        initial_imports: Optional[list[Path]] = None,
-        config: Optional[AppConfig] = None,
-    ):
-        super().__init__()
-        self.config = config if config is not None else load_app_config()
-
-        output_dir = _resolve_output_dir(self.config.output_dir)
-        self.config.output_dir = str(output_dir)
-
-        self.engine = CodePackagerEngine(project_root=project_root, output_dir=output_dir)
-        self.tokens: ThemeTokens = build_theme_tokens(self.config.transparency)
-        self.is_setting_open = False
-        self._is_closing = False
-        self._is_elevated = is_process_elevated()
-        self._shortcuts: list[QShortcut] = []
-
-        # 防抖保存定时器
-        self.save_timer = QTimer(self)
-        self.save_timer.setSingleShot(True)
-        self.save_timer.timeout.connect(lambda: save_app_config(self.config))
-
-        self._configure_window()
-        self.ui: MainWindowUI = build_main_window_ui(self, self.config, self.engine)
-
-        # 子控制器装配
-        self.chrome = WindowChromeController(
-            window=self,
-            min_width=MIN_WINDOW_WIDTH,
-            min_height=MIN_WINDOW_HEIGHT,
-            interactive_check=self._is_interactive_widget,
-            on_toggle_maximize=self.toggle_maximize,
-            on_size_committed=self._on_window_size_committed,
-        )
-        self.chrome.set_header_bar(self.ui.header_bar)
-
-        self.actions = PackActionsController(
-            window=self,
-            engine=self.engine,
-            config=self.config,
-            tree=self.ui.tree,
-            on_status=self._set_status,
-            on_refresh_workspace=self._refresh_workspace_labels,
-            on_refresh_metrics=self._refresh_metrics_and_target,
-            on_schedule_save=self._schedule_save,
-            on_notify=self._notify,
-        )
-
-        self.drag_drop = DragDropController(
-            window=self,
-            overlay=self.ui.drop_overlay,
-            parent_card=self.ui.card,
-            is_elevated=self._is_elevated,
-            on_paths_dropped=self._on_paths_dropped,
-            on_elevated_ready=self._on_elevated_drop_ready,
-            is_closing_getter=lambda: self._is_closing,
-        )
-        self.drag_drop.configure_targets()
-
-        self._connect_signals()
-        self._init_shortcuts()
-        self._apply_theme(self.config.transparency, save=False)
-
-        self.setMinimumSize(MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
-        init_w = max(MIN_WINDOW_WIDTH, self.config.window_width or DEFAULT_WINDOW_WIDTH)
-        init_h = max(MIN_WINDOW_HEIGHT, self.config.window_height or DEFAULT_WINDOW_HEIGHT)
-        self.resize(init_w, init_h)
-        center_window_on_cursor_screen(self, MIN_WINDOW_WIDTH, MIN_WINDOW_HEIGHT)
-
-        self._refresh_workspace_labels()
-        self._refresh_metrics_and_target()
-
-        app = QApplication.instance()
-        if app is not None:
-            app.installEventFilter(self)
-
-        if initial_imports:
-            QTimer.singleShot(
-                80,
-                lambda p=list(initial_imports): self.actions.import_paths(p, source_label="命令行导入"),
-            )
-
-    # -------------------- 初始化与绑定 --------------------
-    def _configure_window(self) -> None:
-        self.setWindowTitle(f"{APP_NAME} — {APP_SUBTITLE}")
-        self.setWindowIcon(build_app_icon())
-
-        flags = FLAG_WINDOW | FLAG_FRAMELESS | FLAG_MIN_BTN
-        if self.config.always_on_top:
-            flags |= FLAG_TOPMOST
-        self.setWindowFlags(flags)
-        self.setAttribute(WA_TRANSLUCENT, True)
-        self.setAcceptDrops(not self._is_elevated)
-        self.setMouseTracking(True)
-
-    def _connect_signals(self) -> None:
-        ui = self.ui
-        # 标题栏
-        ui.btn_pin.clicked.connect(self._toggle_always_on_top)
-        ui.btn_setting.clicked.connect(self.toggle_setting_panel)
-        ui.btn_min.clicked.connect(self.showMinimized)
-        ui.btn_max.clicked.connect(self.toggle_maximize)
-        ui.btn_close.clicked.connect(self.close)
-
-        # 工作区与导出目录
-        ui.btn_change_root.clicked.connect(self.actions.change_root_directory)
-        ui.btn_change_out.clicked.connect(self.actions.change_output_directory)
-
-        # Setting 设置面板
-        ui.setting_panel.transparency_changed.connect(self._on_transparency_changed)
-        ui.setting_panel.option_changed.connect(self._on_option_changed)
-
-        # 搜索框与树视图
-        ui.search_input.textChanged.connect(ui.tree.set_filter)
-        ui.tree.state_changed.connect(self._on_tree_state_changed)
-        ui.tree.reveal_requested.connect(self.actions.reveal_target)
-        ui.tree.import_folder_requested.connect(self.actions.select_folder_dialog)
-        ui.tree.import_files_requested.connect(self.actions.select_files_dialog)
-
-        # 工具栏
-        ui.btn_add_dir.clicked.connect(self.actions.select_folder_dialog)
-        ui.btn_add_files.clicked.connect(self.actions.select_files_dialog)
-        ui.btn_expand.clicked.connect(ui.tree.expand_all_nodes)
-        ui.btn_collapse.clicked.connect(ui.tree.collapse_all_nodes)
-        ui.btn_sel_all.clicked.connect(self.actions.select_all)
-        ui.btn_desel_all.clicked.connect(self.actions.deselect_all)
-        ui.btn_invert.clicked.connect(self.actions.invert_selection)
-        ui.btn_clear.clicked.connect(self.actions.clear_all)
-
-        # 底部执行栏
-        ui.btn_reveal.clicked.connect(self.actions.reveal_latest_pack)
-        ui.btn_copy_latest.clicked.connect(self.actions.copy_latest_pack_manual)
-        ui.btn_pack.clicked.connect(self.actions.generate_and_copy_pack)
-
-    def _init_shortcuts(self) -> None:
-        bindings = [
-            ("Ctrl+O", self.actions.select_folder_dialog),
-            ("Ctrl+Shift+O", self.actions.select_files_dialog),
-            ("Ctrl+Return", self.actions.generate_and_copy_pack),
-            ("Ctrl+Enter", self.actions.generate_and_copy_pack),
-            ("Ctrl+S", self.actions.generate_and_copy_pack),
-            ("Ctrl+F", self._focus_filter),
-            ("Ctrl+Shift+C", self.actions.copy_latest_pack_manual),
-        ]
-        for seq, handler in bindings:
-            sc = QShortcut(QKeySequence(seq), self)
-            sc.activated.connect(handler)
-            self._shortcuts.append(sc)
-
-    # -------------------- 内部回调 --------------------
-    def _is_interactive_widget(self, widget: Optional[QWidget]) -> bool:
-        curr = widget
-        while curr is not None and curr is not self:
-            if isinstance(curr, (QPushButton, QLineEdit, QSlider, QCheckBox, QComboBox)):
-                return True
-            if curr is self.ui.tree:
-                return True
-            curr = curr.parentWidget()
-        return False
-
-    def _on_window_size_committed(self, width: int, height: int) -> None:
-        self.config.window_width = max(MIN_WINDOW_WIDTH, width)
-        self.config.window_height = max(MIN_WINDOW_HEIGHT, height)
-        self._schedule_save()
-
-    def _on_paths_dropped(self, paths: list[Path]) -> None:
-        if not self._is_closing and paths:
-            self.actions.import_paths(paths, source_label="拖放导入")
-
-    def _on_elevated_drop_ready(self) -> None:
-        if not self.engine.entries:
-            self._set_status("管理员模式已启用 WM_DROPFILES 兼容拖放 · 直接松开即可导入", "orange")
-
-    def _schedule_save(self) -> None:
-        self.save_timer.start(220)
-
-    def _set_status(self, message: str, accent: str = "normal") -> None:
-        apply_status_style(self.ui, self.tokens, message, accent=accent)
-
-    def _notify(self, text: str, tip_type: str = "info") -> None:
-        if self.config.toast_enabled:
-            send_toast_notification(text, duration=1800, tip_type=tip_type)
-
-    def _refresh_workspace_labels(self) -> None:
-        refresh_workspace_labels(self.ui, self.engine.project_root, self.engine.output_dir)
-
-    def _refresh_metrics_and_target(self) -> None:
-        refresh_metrics_and_target(self.ui, self.engine)
-
-    def _focus_filter(self) -> None:
-        self.ui.search_input.setFocus()
-        self.ui.search_input.selectAll()
-
-    def _on_tree_state_changed(self, note: str) -> None:
-        self._refresh_metrics_and_target()
-        if note:
-            self._set_status(note, "primary")
-
-    # -------------------- 主题、设置与窗口状态 --------------------
-    def _apply_theme(self, transparency: int, save: bool = True) -> None:
-        t = clamp_transparency(transparency)
-        self.config.transparency = t
-        self.tokens = build_theme_tokens(t)
-        apply_main_window_theme(
-            ui=self.ui,
-            tokens=self.tokens,
-            always_on_top=self.config.always_on_top,
-            is_setting_open=self.is_setting_open,
-            is_maximized=self.isMaximized(),
-        )
-        if save:
-            self._schedule_save()
-
-    def toggle_setting_panel(self) -> None:
-        self.is_setting_open = not self.is_setting_open
-        self.ui.setting_panel.setVisible(self.is_setting_open)
-        update_setting_button_style(self.ui, self.tokens, self.is_setting_open)
-
-    def _on_transparency_changed(self, value: int) -> None:
-        self._apply_theme(value, save=True)
-
-    def _on_option_changed(self, key: str, value: bool) -> None:
-        if hasattr(self.config, key):
-            setattr(self.config, key, bool(value))
-            if key == "always_on_top":
-                self._apply_always_on_top(bool(value))
-            self._schedule_save()
-
-    def _toggle_always_on_top(self) -> None:
-        new_state = not self.config.always_on_top
-        self.config.always_on_top = new_state
-        self.ui.setting_panel.sync_from_config(self.config)
-        self._apply_always_on_top(new_state)
-        self._schedule_save()
-
-    def _apply_always_on_top(self, on_top: bool) -> None:
-        update_pin_button_style(self.ui, self.tokens, on_top)
-        hwnd = 0
-        try:
-            hwnd = int(self.winId())
-        except Exception:
-            hwnd = 0
-
-        if not set_win32_topmost(hwnd, on_top):
-            was_max = self.isMaximized()
-            geom = self.geometry()
-            flags = FLAG_WINDOW | FLAG_FRAMELESS | FLAG_MIN_BTN
-            if on_top:
-                flags |= FLAG_TOPMOST
-            self.drag_drop.reset_native_state()
-            self.setWindowFlags(flags)
-            self.setAttribute(WA_TRANSLUCENT, True)
-            self.drag_drop.configure_targets()
-            if was_max:
-                self.showMaximized()
-            else:
-                self.setGeometry(geom)
-                self.show()
-            self.raise_()
-            if self._is_elevated:
-                QTimer.singleShot(80, self.drag_drop.install_elevated_support)
-
-        self._set_status("已开启窗口置顶" if on_top else "已取消窗口置顶", "orange" if on_top else "normal")
-
-    def toggle_maximize(self) -> None:
-        if self.isMaximized():
-            self.showNormal()
-        else:
-            self.showMaximized()
-
-    def _sync_window_state_ui(self) -> None:
-        if self.isMaximized():
-            self.ui.outer_layout.setContentsMargins(0, 0, 0, 0)
-            self.ui.btn_max.setText("❐")
-            self.ui.shadow_effect.setEnabled(False)
-        else:
-            self.ui.outer_layout.setContentsMargins(10, 10, 10, 10)
-            self.ui.btn_max.setText("□")
-            self.ui.shadow_effect.setEnabled(not self.tokens.is_dark)
-
-    # -------------------- 拖放与全局事件分发 --------------------
-    def dragEnterEvent(self, event) -> None:
-        self.drag_drop.handle_drag_enter(event)
-
-    def dragMoveEvent(self, event) -> None:
-        self.drag_drop.handle_drag_move(event)
-
-    def dragLeaveEvent(self, event) -> None:
-        if not self._is_elevated:
-            self.drag_drop.schedule_hide_overlay()
-        event.accept()
-
-    def dropEvent(self, event) -> None:
-        self.drag_drop.handle_drop(event)
-
-    def eventFilter(self, obj, event):
-        if self._is_closing:
-            return super().eventFilter(obj, event)
-
-        ev_type = event.type()
-        if obj is self.ui.card and ev_type == EV_RESIZE:
-            self.drag_drop.sync_overlay_geometry()
-            return super().eventFilter(obj, event)
-
-        if self.drag_drop.handle_event(ev_type, obj, event):
-            return True
-
-        if self.chrome.handle_mouse_event(ev_type, obj, event):
-            return True
-
-        return super().eventFilter(obj, event)
-
-    # -------------------- 键盘与生命周期 --------------------
-    def showEvent(self, event) -> None:
-        super().showEvent(event)
-        if self._is_elevated:
-            self.drag_drop.install_elevated_support()
-            QTimer.singleShot(120, self.drag_drop.install_elevated_support)
-
-    def keyPressEvent(self, event) -> None:
-        key = event.key()
-        if key == KEY_ESC:
-            if self.ui.search_input.text():
-                self.ui.search_input.clear()
-                return
-            if self.is_setting_open:
-                self.toggle_setting_panel()
-                return
-        elif key == KEY_F5:
-            self.ui.tree.rebuild()
-            self._refresh_metrics_and_target()
-            self._set_status("已刷新目录树与统计", "normal")
-            return
-        super().keyPressEvent(event)
-
-    def changeEvent(self, event) -> None:
-        if event.type() == EV_WIN_STATE:
-            self._sync_window_state_ui()
-        super().changeEvent(event)
-
-    def resizeEvent(self, event) -> None:
-        super().resizeEvent(event)
-        self.drag_drop.sync_overlay_geometry()
-
-    def closeEvent(self, event) -> None:
-        self._is_closing = True
-        self.save_timer.stop()
-        self.chrome.reset()
-        self.drag_drop.cleanup()
-
-        app = QApplication.instance()
-        if app is not None:
-            try:
-                app.removeEventFilter(self)
-            except Exception:
-                pass
-
-        if not self.isMaximized():
-            self.config.window_width = max(MIN_WINDOW_WIDTH, self.width())
-            self.config.window_height = max(MIN_WINDOW_HEIGHT, self.height())
-        save_app_config(self.config)
-        super().closeEvent(event)
-````
-
----
-
-### 76. `Z-Modules\code-pack\widgets\main_Windows\window_chrome.py`
+### 77. `Z-Modules\code-pack\widgets\main_Windows\window_chrome.py`
 
 * **文件名**：`window_chrome.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\window_chrome.py`
@@ -1346,7 +350,7 @@ class WindowChromeController:
 
 ---
 
-### 77. `Z-Modules\externaltools\EtAppLaunchers.ahk`
+### 78. `Z-Modules\externaltools\EtAppLaunchers.ahk`
 
 * **文件名**：`EtAppLaunchers.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtAppLaunchers.ahk`
@@ -1556,7 +560,7 @@ TriggerWeChat(*) {
 
 ---
 
-### 78. `Z-Modules\externaltools\EtBrowserAndPwa.ahk`
+### 79. `Z-Modules\externaltools\EtBrowserAndPwa.ahk`
 
 * **文件名**：`EtBrowserAndPwa.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtBrowserAndPwa.ahk`
@@ -2077,7 +1081,7 @@ TriggerWpsTingji(*) {
 
 ---
 
-### 79. `Z-Modules\externaltools\EtDevTools.ahk`
+### 80. `Z-Modules\externaltools\EtDevTools.ahk`
 
 * **文件名**：`EtDevTools.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtDevTools.ahk`
@@ -2400,7 +1404,7 @@ OpenExplorerInVSCode() {
 
 ---
 
-### 80. `Z-Modules\externaltools\EtExplorerAndCommon.ahk`
+### 81. `Z-Modules\externaltools\EtExplorerAndCommon.ahk`
 
 * **文件名**：`EtExplorerAndCommon.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtExplorerAndCommon.ahk`
@@ -2598,7 +1602,7 @@ GetActiveExplorerPath() {
 
 ---
 
-### 81. `Z-Modules\externaltools\EtMarkText.ahk`
+### 82. `Z-Modules\externaltools\EtMarkText.ahk`
 
 * **文件名**：`EtMarkText.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtMarkText.ahk`
@@ -2888,7 +1892,7 @@ GetMarkTextExePath() {
 
 ---
 
-### 82. `Z-Modules\externaltools\EtQuickFind.ahk`
+### 83. `Z-Modules\externaltools\EtQuickFind.ahk`
 
 * **文件名**：`EtQuickFind.ahk`
 * **相对路径**：`Z-Modules\externaltools\EtQuickFind.ahk`
@@ -3090,7 +2094,7 @@ TriggerFindNextAction(*) {
 
 ---
 
-### 83. `Z-Modules\icon-layout\icon-layout_config.json`
+### 84. `Z-Modules\icon-layout\icon-layout_config.json`
 
 * **文件名**：`icon-layout_config.json`
 * **相对路径**：`Z-Modules\icon-layout\icon-layout_config.json`
@@ -3113,7 +2117,7 @@ TriggerFindNextAction(*) {
 
 ---
 
-### 84. `Z-Modules\icon-layout\icon_layout.py`
+### 85. `Z-Modules\icon-layout\icon_layout.py`
 
 * **文件名**：`icon_layout.py`
 * **相对路径**：`Z-Modules\icon-layout\icon_layout.py`
@@ -3156,7 +2160,7 @@ if __name__ == "__main__":
 
 ---
 
-### 85. `Z-Modules\icon-layout\run_test_Python.bat`
+### 86. `Z-Modules\icon-layout\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\icon-layout\run_test_Python.bat`
@@ -3244,7 +2248,7 @@ cmd /k
 
 ---
 
-### 86. `Z-Modules\icon-layout\app\__init__.py`
+### 87. `Z-Modules\icon-layout\app\__init__.py`
 
 * **文件名**：`__init__.py`
 * **相对路径**：`Z-Modules\icon-layout\app\__init__.py`
@@ -3259,7 +2263,7 @@ cmd /k
 
 ---
 
-### 87. `Z-Modules\icon-layout\app\ahk_sync.py`
+### 88. `Z-Modules\icon-layout\app\ahk_sync.py`
 
 * **文件名**：`ahk_sync.py`
 * **相对路径**：`Z-Modules\icon-layout\app\ahk_sync.py`
@@ -3879,7 +2883,7 @@ class CodebaseSyncEngine:
 
 ---
 
-### 88. `Z-Modules\icon-layout\app\config_store.py`
+### 89. `Z-Modules\icon-layout\app\config_store.py`
 
 * **文件名**：`config_store.py`
 * **相对路径**：`Z-Modules\icon-layout\app\config_store.py`
@@ -3987,13 +2991,13 @@ def send_toast_notification(text: str, duration: int = 1600, tip_type: str = "in
 
 ---
 
-### 89. `Z-Modules\icon-layout\app\constants.py`
+### 90. `Z-Modules\icon-layout\app\constants.py`
 
 * **文件名**：`constants.py`
 * **相对路径**：`Z-Modules\icon-layout\app\constants.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\icon-layout\app\constants.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：173 行
+* **代码行数**：174 行
 
 ````python
 # -*- coding: utf-8 -*-
@@ -4035,7 +3039,7 @@ AHK_DEADZONE_R = 90
 
 DEFAULT_IMAGE_MODE_IDS = {
     "prompt", "gemini", "claude", "openai",
-    "wechat", "google_lens", "snipaste_paste", "padlock",
+    "wechat", "google_lens", "snipaste_paste", "paste_image", "padlock",
 }
 DEFAULT_PURE_FILE_MODE_IDS = {
     "prompt", "gemini", "claude", "openai", "padlock",
@@ -4131,6 +3135,7 @@ FRIENDLY_LABELS = {
     "wps_tingji": "WPS 听记",
     "az": "AZNude 搜索",
     "code_pack": "CodeContext 代码打包",
+    "paste_image": "粘贴图片为 PNG",
 }
 
 # ------------------------------------------------------------------------------
@@ -4173,7 +3178,7 @@ def enforce_single_instance():
 
 ---
 
-### 90. `Z-Modules\icon-layout\app\designer_window.py`
+### 91. `Z-Modules\icon-layout\app\designer_window.py`
 
 * **文件名**：`designer_window.py`
 * **相对路径**：`Z-Modules\icon-layout\app\designer_window.py`
@@ -4653,7 +3658,7 @@ class LayoutDesigner(QWidget):
 
 ---
 
-### 91. `Z-Modules\icon-layout\app\icon-layout_config.json`
+### 92. `Z-Modules\icon-layout\app\icon-layout_config.json`
 
 * **文件名**：`icon-layout_config.json`
 * **相对路径**：`Z-Modules\icon-layout\app\icon-layout_config.json`
@@ -4676,7 +3681,7 @@ class LayoutDesigner(QWidget):
 
 ---
 
-### 92. `Z-Modules\icon-layout\app\layout_canvas.py`
+### 93. `Z-Modules\icon-layout\app\layout_canvas.py`
 
 * **文件名**：`layout_canvas.py`
 * **相对路径**：`Z-Modules\icon-layout\app\layout_canvas.py`
@@ -5049,7 +4054,7 @@ class LayoutCanvas(QWidget):
 
 ---
 
-### 93. `Z-Modules\icon-layout\app\qt_compat.py`
+### 94. `Z-Modules\icon-layout\app\qt_compat.py`
 
 * **文件名**：`qt_compat.py`
 * **相对路径**：`Z-Modules\icon-layout\app\qt_compat.py`
@@ -5187,7 +4192,7 @@ def has_mod(mods, flag) -> bool:
 
 ---
 
-### 94. `Z-Modules\news\news_config.json`
+### 95. `Z-Modules\news\news_config.json`
 
 * **文件名**：`news_config.json`
 * **相对路径**：`Z-Modules\news\news_config.json`
@@ -5207,7 +4212,7 @@ def has_mod(mods, flag) -> bool:
 
 ---
 
-### 95. `Z-Modules\news\news_manager.py`
+### 96. `Z-Modules\news\news_manager.py`
 
 * **文件名**：`news_manager.py`
 * **相对路径**：`Z-Modules\news\news_manager.py`
@@ -5320,7 +4325,7 @@ if __name__ == "__main__":
 
 ---
 
-### 96. `Z-Modules\news\run_news_manager.bat`
+### 97. `Z-Modules\news\run_news_manager.bat`
 
 * **文件名**：`run_news_manager.bat`
 * **相对路径**：`Z-Modules\news\run_news_manager.bat`
@@ -5403,7 +4408,7 @@ exit
 
 ---
 
-### 97. `Z-Modules\news\run_news_manager.vbs`
+### 98. `Z-Modules\news\run_news_manager.vbs`
 
 * **文件名**：`run_news_manager.vbs`
 * **相对路径**：`Z-Modules\news\run_news_manager.vbs`
@@ -5485,7 +4490,7 @@ Set ws = Nothing
 
 ---
 
-### 98. `Z-Modules\news\app\__init__.py`
+### 99. `Z-Modules\news\app\__init__.py`
 
 * **文件名**：`__init__.py`
 * **相对路径**：`Z-Modules\news\app\__init__.py`
@@ -5500,7 +4505,7 @@ Set ws = Nothing
 
 ---
 
-### 99. `Z-Modules\news\app\constants.py`
+### 100. `Z-Modules\news\app\constants.py`
 
 * **文件名**：`constants.py`
 * **相对路径**：`Z-Modules\news\app\constants.py`
@@ -5787,7 +4792,7 @@ def bring_window_topmost_hwnd(hwnd: int):
 
 ---
 
-### 100. `Z-Modules\news\app\http_server.py`
+### 101. `Z-Modules\news\app\http_server.py`
 
 * **文件名**：`http_server.py`
 * **相对路径**：`Z-Modules\news\app\http_server.py`
@@ -5951,7 +4956,7 @@ class LocalHttpController:
 
 ---
 
-### 101. `Z-Modules\news\app\launcher.py`
+### 102. `Z-Modules\news\app\launcher.py`
 
 * **文件名**：`launcher.py`
 * **相对路径**：`Z-Modules\news\app\launcher.py`
@@ -6157,7 +5162,7 @@ def spawn_background_self(script_path: Path = ENTRY_SCRIPT, cwd_dir: Path = SCRI
 
 ---
 
-### 102. `Z-Modules\news\app\main_window.py`
+### 103. `Z-Modules\news\app\main_window.py`
 
 * **文件名**：`main_window.py`
 * **相对路径**：`Z-Modules\news\app\main_window.py`
@@ -7783,7 +6788,7 @@ class NewsManagerPopup(QWidget):
 
 ---
 
-### 103. `Z-Modules\news\app\qt_compat.py`
+### 104. `Z-Modules\news\app\qt_compat.py`
 
 * **文件名**：`qt_compat.py`
 * **相对路径**：`Z-Modules\news\app\qt_compat.py`
@@ -8026,7 +7031,7 @@ def resolve_tray_icon() -> QIcon:
 
 ---
 
-### 104. `Z-Modules\news\app\store.py`
+### 105. `Z-Modules\news\app\store.py`
 
 * **文件名**：`store.py`
 * **相对路径**：`Z-Modules\news\app\store.py`
@@ -8329,7 +7334,7 @@ def discover_icon_names(cat_id: str = "") -> list:
 
 ---
 
-### 105. `Z-Modules\news\app\theme.py`
+### 106. `Z-Modules\news\app\theme.py`
 
 * **文件名**：`theme.py`
 * **相对路径**：`Z-Modules\news\app\theme.py`
@@ -8900,7 +7905,7 @@ def build_popup_stylesheets(tokens: ThemeTokens) -> dict:
 
 ---
 
-### 106. `Z-Modules\news\app\tray.py`
+### 107. `Z-Modules\news\app\tray.py`
 
 * **文件名**：`tray.py`
 * **相对路径**：`Z-Modules\news\app\tray.py`
@@ -8983,7 +7988,7 @@ class NewsTrayController:
 
 ---
 
-### 107. `Z-Modules\news\app\widgets.py`
+### 108. `Z-Modules\news\app\widgets.py`
 
 * **文件名**：`widgets.py`
 * **相对路径**：`Z-Modules\news\app\widgets.py`
@@ -9402,7 +8407,7 @@ class SiteRowWidget(QWidget):
 
 ---
 
-### 108. `Z-Modules\news\tech\sites.json`
+### 109. `Z-Modules\news\tech\sites.json`
 
 * **文件名**：`sites.json`
 * **相对路径**：`Z-Modules\news\tech\sites.json`
@@ -9490,7 +8495,1789 @@ class SiteRowWidget(QWidget):
 
 ---
 
-### 109. `Z-Modules\pwa-manager\PwaConfig.ahk`
+### 110. `Z-Modules\paste-image\paste_image_config.json`
+
+* **文件名**：`paste_image_config.json`
+* **相对路径**：`Z-Modules\paste-image\paste_image_config.json`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\paste-image\paste_image_config.json`
+* **文件类型**：JSON 配置文件 (`.json`)
+* **代码行数**：9 行
+
+````json
+{
+  "transparency": 15,
+  "png_compress_level": 1,
+  "raw_png_passthrough": true,
+  "default_name_prefix": "paste_",
+  "show_preview": true,
+  "auto_trim_working_set": true,
+  "last_save_dir": ""
+}
+````
+
+---
+
+### 111. `Z-Modules\paste-image\paste_image_core.py`
+
+* **文件名**：`paste_image_core.py`
+* **相对路径**：`Z-Modules\paste-image\paste_image_core.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\paste-image\paste_image_core.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：921 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Core clipboard image extraction, lossless PNG conversion/passthrough,
+native Windows Save dialog, shell notification and memory trimming.
+Only standard library + Win32 ctypes are loaded at module import time.
+Pillow is lazy-imported strictly when converting non-PNG formats or decoding exotic DIBs.
+"""
+
+from __future__ import annotations
+
+import ctypes
+from ctypes import wintypes
+import datetime
+import gc
+import io
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import struct
+import threading
+import urllib.request
+import zlib
+
+# ------------------------------------------------------------------------------
+# Paths & Constants
+# ------------------------------------------------------------------------------
+SCRIPT_DIR = Path(__file__).resolve().parent
+CONFIG_FILE = SCRIPT_DIR / "paste_image_config.json"
+NOTIFICATION_PORT = 15057
+
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+
+IMAGE_EXTENSIONS = {
+    ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif",
+    ".jfif", ".tif", ".tiff", ".ico", ".avif",
+}
+
+RESERVED_WIN_NAMES = {
+    "con", "prn", "aux", "nul",
+    *(f"com{i}" for i in range(1, 10)),
+    *(f"lpt{i}" for i in range(1, 10)),
+}
+
+INVALID_FILENAME_RE = re.compile(r'[\\/:*?"<>|\x00-\x1f]')
+
+CF_BITMAP = 2
+CF_DIB = 8
+CF_HDROP = 15
+CF_DIBV5 = 17
+
+BI_RGB = 0
+BI_BITFIELDS = 3
+BI_ALPHABITFIELDS = 6
+
+OFN_OVERWRITEPROMPT = 0x00000002
+OFN_NOCHANGEDIR = 0x00000008
+OFN_PATHMUSTEXIST = 0x00000800
+OFN_EXPLORER = 0x00080000
+
+SHCNE_CREATE = 0x00000002
+SHCNE_UPDATEDIR = 0x00001000
+SHCNF_PATHW = 0x0005
+
+DEFAULT_CONFIG = {
+    "transparency": 15,
+    "png_compress_level": 1,
+    "raw_png_passthrough": True,
+    "default_name_prefix": "paste_",
+    "show_preview": True,
+    "auto_trim_working_set": True,
+    "last_save_dir": "",
+}
+
+# ------------------------------------------------------------------------------
+# Win32 API Declarations (64-bit pointer-safe)
+# ------------------------------------------------------------------------------
+kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+user32 = ctypes.WinDLL("user32", use_last_error=True)
+gdi32 = ctypes.WinDLL("gdi32", use_last_error=True)
+shell32 = ctypes.WinDLL("shell32", use_last_error=True)
+ole32 = ctypes.WinDLL("ole32", use_last_error=True)
+comdlg32 = ctypes.WinDLL("comdlg32", use_last_error=True)
+
+
+class GUID(ctypes.Structure):
+    _fields_ = [
+        ("Data1", wintypes.DWORD),
+        ("Data2", wintypes.WORD),
+        ("Data3", wintypes.WORD),
+        ("Data4", ctypes.c_ubyte * 8),
+    ]
+
+
+class MONITORINFOEXW(ctypes.Structure):
+    _fields_ = [
+        ("cbSize", wintypes.DWORD),
+        ("rcMonitor", wintypes.RECT),
+        ("rcWork", wintypes.RECT),
+        ("dwFlags", wintypes.DWORD),
+        ("szDevice", wintypes.WCHAR * 32),
+    ]
+
+
+class BITMAP(ctypes.Structure):
+    _fields_ = [
+        ("bmType", wintypes.LONG),
+        ("bmWidth", wintypes.LONG),
+        ("bmHeight", wintypes.LONG),
+        ("bmWidthBytes", wintypes.LONG),
+        ("bmPlanes", wintypes.WORD),
+        ("bmBitsPixel", wintypes.WORD),
+        ("bmBits", wintypes.LPVOID),
+    ]
+
+
+class BITMAPINFOHEADER(ctypes.Structure):
+    _fields_ = [
+        ("biSize", wintypes.DWORD),
+        ("biWidth", wintypes.LONG),
+        ("biHeight", wintypes.LONG),
+        ("biPlanes", wintypes.WORD),
+        ("biBitCount", wintypes.WORD),
+        ("biCompression", wintypes.DWORD),
+        ("biSizeImage", wintypes.DWORD),
+        ("biXPelsPerMeter", wintypes.LONG),
+        ("biYPelsPerMeter", wintypes.LONG),
+        ("biClrUsed", wintypes.DWORD),
+        ("biClrImportant", wintypes.DWORD),
+    ]
+
+
+class OPENFILENAMEW(ctypes.Structure):
+    _fields_ = [
+        ("lStructSize", wintypes.DWORD),
+        ("hwndOwner", wintypes.HWND),
+        ("hInstance", wintypes.HINSTANCE),
+        ("lpstrFilter", wintypes.LPWSTR),
+        ("lpstrCustomFilter", wintypes.LPWSTR),
+        ("nMaxCustFilter", wintypes.DWORD),
+        ("nFilterIndex", wintypes.DWORD),
+        ("lpstrFile", wintypes.LPWSTR),
+        ("nMaxFile", wintypes.DWORD),
+        ("lpstrFileTitle", wintypes.LPWSTR),
+        ("nMaxFileTitle", wintypes.DWORD),
+        ("lpstrInitialDir", wintypes.LPCWSTR),
+        ("lpstrTitle", wintypes.LPCWSTR),
+        ("Flags", wintypes.DWORD),
+        ("nFileOffset", wintypes.WORD),
+        ("nFileExtension", wintypes.WORD),
+        ("lpstrDefExt", wintypes.LPCWSTR),
+        ("lCustData", wintypes.LPARAM),
+        ("lpfnHook", wintypes.LPVOID),
+        ("lpTemplateName", wintypes.LPCWSTR),
+        ("pvReserved", wintypes.LPVOID),
+        ("dwReserved", wintypes.DWORD),
+        ("FlagsEx", wintypes.DWORD),
+    ]
+
+
+kernel32.GlobalLock.argtypes = [wintypes.HGLOBAL]
+kernel32.GlobalLock.restype = wintypes.LPVOID
+kernel32.GlobalUnlock.argtypes = [wintypes.HGLOBAL]
+kernel32.GlobalUnlock.restype = wintypes.BOOL
+kernel32.GlobalSize.argtypes = [wintypes.HGLOBAL]
+kernel32.GlobalSize.restype = ctypes.c_size_t
+kernel32.GetCurrentProcess.argtypes = []
+kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+kernel32.SetProcessWorkingSetSize.argtypes = [wintypes.HANDLE, ctypes.c_size_t, ctypes.c_size_t]
+kernel32.SetProcessWorkingSetSize.restype = wintypes.BOOL
+
+user32.OpenClipboard.argtypes = [wintypes.HWND]
+user32.OpenClipboard.restype = wintypes.BOOL
+user32.CloseClipboard.argtypes = []
+user32.CloseClipboard.restype = wintypes.BOOL
+user32.IsClipboardFormatAvailable.argtypes = [wintypes.UINT]
+user32.IsClipboardFormatAvailable.restype = wintypes.BOOL
+user32.GetClipboardData.argtypes = [wintypes.UINT]
+user32.GetClipboardData.restype = wintypes.HANDLE
+user32.RegisterClipboardFormatW.argtypes = [wintypes.LPCWSTR]
+user32.RegisterClipboardFormatW.restype = wintypes.UINT
+user32.GetDC.argtypes = [wintypes.HWND]
+user32.GetDC.restype = wintypes.HDC
+user32.ReleaseDC.argtypes = [wintypes.HWND, wintypes.HDC]
+user32.ReleaseDC.restype = ctypes.c_int
+user32.GetCursorPos.argtypes = [ctypes.POINTER(wintypes.POINT)]
+user32.GetCursorPos.restype = wintypes.BOOL
+user32.MonitorFromPoint.argtypes = [wintypes.POINT, wintypes.DWORD]
+user32.MonitorFromPoint.restype = wintypes.HMONITOR
+user32.GetMonitorInfoW.argtypes = [wintypes.HMONITOR, ctypes.POINTER(MONITORINFOEXW)]
+user32.GetMonitorInfoW.restype = wintypes.BOOL
+user32.CreateWindowExW.argtypes = [
+    wintypes.DWORD, wintypes.LPCWSTR, wintypes.LPCWSTR, wintypes.DWORD,
+    ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+    wintypes.HWND, wintypes.HMENU, wintypes.HINSTANCE, wintypes.LPVOID,
+]
+user32.CreateWindowExW.restype = wintypes.HWND
+user32.DestroyWindow.argtypes = [wintypes.HWND]
+user32.DestroyWindow.restype = wintypes.BOOL
+user32.SetForegroundWindow.argtypes = [wintypes.HWND]
+user32.SetForegroundWindow.restype = wintypes.BOOL
+
+gdi32.GetObjectW.argtypes = [wintypes.HGDIOBJ, ctypes.c_int, wintypes.LPVOID]
+gdi32.GetObjectW.restype = ctypes.c_int
+gdi32.GetDIBits.argtypes = [
+    wintypes.HDC, wintypes.HBITMAP, wintypes.UINT, wintypes.UINT,
+    wintypes.LPVOID, wintypes.LPVOID, wintypes.UINT,
+]
+gdi32.GetDIBits.restype = ctypes.c_int
+
+shell32.DragQueryFileW.argtypes = [wintypes.HANDLE, wintypes.UINT, wintypes.LPWSTR, wintypes.UINT]
+shell32.DragQueryFileW.restype = wintypes.UINT
+shell32.SHChangeNotify.argtypes = [ctypes.c_long, wintypes.UINT, wintypes.LPCWSTR, wintypes.LPCWSTR]
+shell32.SHChangeNotify.restype = None
+shell32.SHGetKnownFolderPath.argtypes = [
+    ctypes.POINTER(GUID), wintypes.DWORD, wintypes.HANDLE, ctypes.POINTER(ctypes.c_void_p)
+]
+shell32.SHGetKnownFolderPath.restype = ctypes.HRESULT
+
+ole32.CoTaskMemFree.argtypes = [wintypes.LPVOID]
+ole32.CoTaskMemFree.restype = None
+
+comdlg32.GetSaveFileNameW.argtypes = [ctypes.POINTER(OPENFILENAMEW)]
+comdlg32.GetSaveFileNameW.restype = wintypes.BOOL
+
+CF_PNG = user32.RegisterClipboardFormatW("PNG")
+
+# FOLDERID_Desktop = {B4BFCC3A-DB2C-424C-B029-7FE99A87C641}
+FOLDERID_DESKTOP = GUID(
+    0xB4BFCC3A, 0xDB2C, 0x424C,
+    (ctypes.c_ubyte * 8)(0xB0, 0x29, 0x7F, 0xE9, 0x9A, 0x87, 0xC6, 0x41),
+)
+
+
+# ------------------------------------------------------------------------------
+# Config & System Helpers
+# ------------------------------------------------------------------------------
+def load_config() -> dict:
+    cfg = dict(DEFAULT_CONFIG)
+    if CONFIG_FILE.is_file():
+        try:
+            loaded = json.loads(CONFIG_FILE.read_text(encoding="utf-8-sig"))
+            if isinstance(loaded, dict):
+                cfg.update(loaded)
+        except Exception:
+            pass
+    try:
+        cfg["transparency"] = max(0, min(95, int(cfg.get("transparency", 15))))
+    except Exception:
+        cfg["transparency"] = 15
+    try:
+        cfg["png_compress_level"] = max(0, min(9, int(cfg.get("png_compress_level", 1))))
+    except Exception:
+        cfg["png_compress_level"] = 1
+    cfg["raw_png_passthrough"] = bool(cfg.get("raw_png_passthrough", True))
+    cfg["show_preview"] = bool(cfg.get("show_preview", True))
+    cfg["auto_trim_working_set"] = bool(cfg.get("auto_trim_working_set", True))
+    prefix = str(cfg.get("default_name_prefix", "paste_"))
+    cfg["default_name_prefix"] = sanitize_stem(prefix) or "paste_"
+    cfg["last_save_dir"] = str(cfg.get("last_save_dir", "") or "")
+    return cfg
+
+
+def save_config_key(key: str, value) -> None:
+    try:
+        cfg = load_config()
+        cfg[key] = value
+        tmp = CONFIG_FILE.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps(cfg, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(str(tmp), str(CONFIG_FILE))
+    except Exception:
+        pass
+
+
+def send_toast(text: str, duration: int = 1800, tip_type: str = "info") -> None:
+    def _worker():
+        payload = json.dumps({
+            "text": text,
+            "duration": duration,
+            "type": tip_type,
+        }, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{NOTIFICATION_PORT}/toast",
+            data=payload,
+            headers={"Content-Type": "application/json; charset=utf-8"},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=0.35):
+                pass
+        except Exception:
+            pass
+
+    threading.Thread(target=_worker, daemon=True).start()
+
+
+def trim_working_set() -> None:
+    """Ask Windows to trim idle resident pages back to the standby list."""
+    try:
+        gc.collect()
+        kernel32.SetProcessWorkingSetSize(
+            kernel32.GetCurrentProcess(),
+            ctypes.c_size_t(-1),
+            ctypes.c_size_t(-1),
+        )
+    except Exception:
+        pass
+
+
+def get_real_desktop_path() -> Path:
+    p_path = ctypes.c_void_p()
+    try:
+        hr = shell32.SHGetKnownFolderPath(ctypes.byref(FOLDERID_DESKTOP), 0, None, ctypes.byref(p_path))
+        if hr == 0 and p_path.value:
+            val = ctypes.wstring_at(p_path.value)
+            if val and Path(val).is_dir():
+                return Path(val)
+    except Exception:
+        pass
+    finally:
+        if p_path.value:
+            ole32.CoTaskMemFree(p_path)
+    return Path.home() / "Desktop"
+
+
+def resolve_valid_target_dir(raw_dir: str) -> tuple[Path, bool]:
+    """Return (dir_path, used_desktop_fallback)."""
+    cleaned = str(raw_dir or "").strip().strip('"')
+    if cleaned:
+        p = Path(cleaned)
+        try:
+            if p.is_dir():
+                return p, False
+        except OSError:
+            pass
+    return get_real_desktop_path(), True
+
+
+def get_monitor_work_area(anchor_x: int = 0, anchor_y: int = 0) -> tuple[int, int, tuple[int, int, int, int]]:
+    if anchor_x == 0 and anchor_y == 0:
+        pt = wintypes.POINT()
+        if user32.GetCursorPos(ctypes.byref(pt)):
+            anchor_x, anchor_y = pt.x, pt.y
+    pt = wintypes.POINT(int(anchor_x), int(anchor_y))
+    hmon = user32.MonitorFromPoint(pt, 2)
+    mi = MONITORINFOEXW()
+    mi.cbSize = ctypes.sizeof(MONITORINFOEXW)
+    if user32.GetMonitorInfoW(hmon, ctypes.byref(mi)):
+        return (
+            anchor_x,
+            anchor_y,
+            (mi.rcWork.left, mi.rcWork.top, mi.rcWork.right, mi.rcWork.bottom),
+        )
+    return anchor_x, anchor_y, (0, 0, 1920, 1080)
+
+
+def notify_shell_created(file_path: Path) -> None:
+    try:
+        shell32.SHChangeNotify(SHCNE_CREATE, SHCNF_PATHW, str(file_path), None)
+    except Exception:
+        pass
+
+
+def notify_shell_dir_updated(dir_path: Path) -> None:
+    try:
+        shell32.SHChangeNotify(SHCNE_UPDATEDIR, SHCNF_PATHW, str(dir_path), None)
+    except Exception:
+        pass
+
+
+# ------------------------------------------------------------------------------
+# Filename Helpers & Atomic Write
+# ------------------------------------------------------------------------------
+def make_default_stem(prefix: str = "paste_") -> str:
+    ts = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+    return f"{prefix}{ts}"
+
+
+def sanitize_stem(raw_name: str) -> str:
+    name = str(raw_name or "").strip()
+    if name.lower().endswith(".png"):
+        name = name[:-4]
+    name = INVALID_FILENAME_RE.sub("_", name).strip(" .")
+    return name
+
+
+def validate_stem(raw_name: str) -> tuple[str, str]:
+    """Return (clean_stem, error_message). Empty error means valid."""
+    text = str(raw_name or "").strip()
+    if text.lower().endswith(".png"):
+        text = text[:-4].strip()
+    if not text:
+        return "", "文件名不能为空"
+    if INVALID_FILENAME_RE.search(text):
+        return "", r'不能包含 \ / : * ? " < > |'
+    clean = text.rstrip(" .")
+    if not clean:
+        return "", "文件名不能全为点或空格"
+    if clean.lower() in RESERVED_WIN_NAMES:
+        return "", f"'{clean}' 是 Windows 保留名称"
+    return clean, ""
+
+
+def make_unique_path(target_dir: Path, stem: str, ext: str = ".png") -> Path:
+    safe_stem = sanitize_stem(stem) or make_default_stem()
+    if not ext.startswith("."):
+        ext = "." + ext
+    candidate = target_dir / f"{safe_stem}{ext}"
+    if not candidate.exists():
+        return candidate
+    idx = 1
+    while True:
+        candidate = target_dir / f"{safe_stem}_{idx}{ext}"
+        if not candidate.exists():
+            return candidate
+        idx += 1
+
+
+def atomic_write_bytes(dest: Path, data: bytes) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.parent / f".{dest.name}.{os.getpid()}.tmp"
+    try:
+        with open(tmp, "wb") as f:
+            f.write(data)
+            f.flush()
+        os.replace(str(tmp), str(dest))
+    except Exception:
+        try:
+            if tmp.exists():
+                tmp.unlink()
+        except OSError:
+            pass
+        raise
+
+
+def copy_file_atomic(src: Path, dest: Path) -> bool:
+    """Lossless byte-exact copy. Returns False if src and dest are identical."""
+    try:
+        if os.path.normcase(os.path.abspath(str(src))) == os.path.normcase(os.path.abspath(str(dest))):
+            return False
+    except OSError:
+        pass
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.parent / f".{dest.name}.{os.getpid()}.tmp"
+    try:
+        shutil.copy2(str(src), str(tmp))
+        os.replace(str(tmp), str(dest))
+        return True
+    except Exception:
+        try:
+            if tmp.exists():
+                tmp.unlink()
+        except OSError:
+            pass
+        raise
+
+
+# ------------------------------------------------------------------------------
+# Pure-Python Lossless PNG Encoder & DIB/BMP Decoders
+# ------------------------------------------------------------------------------
+def _png_chunk(chunk_type: bytes, data: bytes) -> bytes:
+    crc = zlib.crc32(chunk_type)
+    crc = zlib.crc32(data, crc) & 0xFFFFFFFF
+    return struct.pack(">I", len(data)) + chunk_type + data + struct.pack(">I", crc)
+
+
+def get_png_dimensions(png_bytes: bytes) -> tuple[int, int]:
+    if len(png_bytes) >= 24 and png_bytes[:8] == PNG_SIGNATURE and png_bytes[12:16] == b"IHDR":
+        return struct.unpack(">II", png_bytes[16:24])
+    return 0, 0
+
+
+def _encode_png_raw(width: int, height: int, scanlines: bytes, color_type: int, compress_level: int) -> bytes:
+    ihdr = struct.pack(">IIBBBBB", width, height, 8, color_type, 0, 0, 0)
+    compressed = zlib.compress(scanlines, level=max(0, min(9, int(compress_level))))
+    return PNG_SIGNATURE + _png_chunk(b"IHDR", ihdr) + _png_chunk(b"IDAT", compressed) + _png_chunk(b"IEND", b"")
+
+
+def _dib_to_png_stdlib(dib_bytes: bytes, compress_level: int) -> tuple[bytes, int, int] | None:
+    """
+    Fast pure-Python lossless encoder for 24-bit/32-bit BI_RGB and standard 32-bit BI_BITFIELDS DIBs.
+    Uses C-level slice assignment in bytearray so even 4K screenshots encode quickly.
+    """
+    if len(dib_bytes) < 40:
+        return None
+    bi_size, width, raw_height, _planes, bit_count, compression = struct.unpack_from("<IiiHHI", dib_bytes, 0)
+    clr_used = struct.unpack_from("<I", dib_bytes, 32)[0]
+    if bi_size < 40 or width <= 0 or raw_height == 0:
+        return None
+
+    top_down = raw_height < 0
+    height = abs(raw_height)
+
+    # Validate mask layout for BI_BITFIELDS
+    if compression == BI_RGB:
+        palette_bytes = (clr_used * 4) if clr_used > 0 else 0
+        if bit_count <= 8:
+            return None
+        pixel_offset = bi_size + palette_bytes
+    elif compression in (BI_BITFIELDS, BI_ALPHABITFIELDS) and bit_count == 32:
+        if bi_size == 40:
+            mask_count = 4 if compression == BI_ALPHABITFIELDS else 3
+            if len(dib_bytes) < 40 + mask_count * 4:
+                return None
+            r_mask, g_mask, b_mask = struct.unpack_from("<III", dib_bytes, 40)
+            a_mask = struct.unpack_from("<I", dib_bytes, 52)[0] if mask_count == 4 else 0
+            pixel_offset = 40 + mask_count * 4 + (clr_used * 4 if clr_used > 0 else 0)
+        elif bi_size >= 56:
+            r_mask, g_mask, b_mask, a_mask = struct.unpack_from("<IIII", dib_bytes, 40)
+            pixel_offset = bi_size + (clr_used * 4 if clr_used > 0 else 0)
+        else:
+            return None
+        # Only fast-path standard BGRA/BGRX channel order
+        if (r_mask, g_mask, b_mask) != (0x00FF0000, 0x0000FF00, 0x000000FF) or a_mask not in (0, 0xFF000000):
+            return None
+    else:
+        return None
+
+    if bit_count not in (24, 32):
+        return None
+
+    row_stride = ((width * bit_count + 31) // 32) * 4
+    expected_pixels = row_stride * height
+    if bi_size >= 124 and len(dib_bytes) >= 120:
+        prof_data, prof_size = struct.unpack_from("<II", dib_bytes, 112)
+        if prof_data == pixel_offset and prof_size > 0:
+            if pixel_offset + prof_size + expected_pixels <= len(dib_bytes):
+                pixel_offset += prof_size
+
+    if pixel_offset + expected_pixels > len(dib_bytes):
+        return None
+
+    mv = memoryview(dib_bytes)
+    row_indices = range(height) if top_down else range(height - 1, -1, -1)
+
+    if bit_count == 24:
+        row_px_bytes = width * 3
+        scanline_len = 1 + row_px_bytes
+        out = bytearray(scanline_len * height)
+        for dst_y, src_y in enumerate(row_indices):
+            s_off = pixel_offset + src_y * row_stride
+            d_off = dst_y * scanline_len
+            row_view = mv[s_off : s_off + row_px_bytes]
+            out[d_off] = 0
+            out[d_off + 1 : d_off + scanline_len : 3] = row_view[2::3]
+            out[d_off + 2 : d_off + scanline_len : 3] = row_view[1::3]
+            out[d_off + 3 : d_off + scanline_len : 3] = row_view[0::3]
+        png_bytes = _encode_png_raw(width, height, bytes(out), color_type=2, compress_level=compress_level)
+        return png_bytes, width, height
+
+    # 32-bit BGRA: check if all alpha bytes are zero (common Win32 opaque screenshot quirk)
+    has_alpha = False
+    if compression == BI_RGB or (compression == BI_BITFIELDS and a_mask == 0xFF000000) or compression == BI_ALPHABITFIELDS:
+        zero_row = b"\x00" * width
+        row_px_bytes = width * 4
+        for src_y in row_indices:
+            s_off = pixel_offset + src_y * row_stride
+            if bytes(mv[s_off + 3 : s_off + row_px_bytes : 4]) != zero_row:
+                has_alpha = True
+                break
+
+    row_px_bytes = width * 4
+    if has_alpha:
+        scanline_len = 1 + width * 4
+        out = bytearray(scanline_len * height)
+        for dst_y, src_y in enumerate(row_indices):
+            s_off = pixel_offset + src_y * row_stride
+            d_off = dst_y * scanline_len
+            row_view = mv[s_off : s_off + row_px_bytes]
+            out[d_off] = 0
+            out[d_off + 1 : d_off + scanline_len : 4] = row_view[2::4]
+            out[d_off + 2 : d_off + scanline_len : 4] = row_view[1::4]
+            out[d_off + 3 : d_off + scanline_len : 4] = row_view[0::4]
+            out[d_off + 4 : d_off + scanline_len : 4] = row_view[3::4]
+        png_bytes = _encode_png_raw(width, height, bytes(out), color_type=6, compress_level=compress_level)
+        return png_bytes, width, height
+
+    # All-zero alpha or BGRX -> store opaque RGB (smaller & prevents invisible images)
+    scanline_len = 1 + width * 3
+    out = bytearray(scanline_len * height)
+    for dst_y, src_y in enumerate(row_indices):
+        s_off = pixel_offset + src_y * row_stride
+        d_off = dst_y * scanline_len
+        row_view = mv[s_off : s_off + row_px_bytes]
+        out[d_off] = 0
+        out[d_off + 1 : d_off + scanline_len : 3] = row_view[2::4]
+        out[d_off + 2 : d_off + scanline_len : 3] = row_view[1::4]
+        out[d_off + 3 : d_off + scanline_len : 3] = row_view[0::4]
+    png_bytes = _encode_png_raw(width, height, bytes(out), color_type=2, compress_level=compress_level)
+    return png_bytes, width, height
+
+
+def _build_bmp_file_bytes(dib_bytes: bytes) -> bytes:
+    bi_size = struct.unpack_from("<I", dib_bytes, 0)[0]
+    bit_count = struct.unpack_from("<H", dib_bytes, 14)[0]
+    compression = struct.unpack_from("<I", dib_bytes, 16)[0]
+    clr_used = struct.unpack_from("<I", dib_bytes, 32)[0]
+
+    if clr_used > 0:
+        palette_bytes = clr_used * 4
+    elif bit_count <= 8:
+        palette_bytes = (1 << bit_count) * 4
+    elif bi_size == 40 and compression == BI_BITFIELDS:
+        palette_bytes = 12
+    elif bi_size == 40 and compression == BI_ALPHABITFIELDS:
+        palette_bytes = 16
+    else:
+        palette_bytes = 0
+
+    pixel_offset = 14 + bi_size + palette_bytes
+    file_size = 14 + len(dib_bytes)
+    bfh = struct.pack("<2sIHHI", b"BM", file_size, 0, 0, pixel_offset)
+    return bfh + dib_bytes
+
+
+def dib_bytes_to_png(dib_bytes: bytes, compress_level: int = 1) -> tuple[bytes, int, int]:
+    """Decode CF_DIB / CF_DIBV5 to lossless PNG bytes."""
+    fast = _dib_to_png_stdlib(dib_bytes, compress_level)
+    if fast is not None:
+        return fast
+
+    # Fallback to lazy-imported Pillow for palette / 16-bit / exotic bitfield DIBs
+    from PIL import Image
+
+    bmp_bytes = _build_bmp_file_bytes(dib_bytes)
+    with Image.open(io.BytesIO(bmp_bytes)) as img:
+        img.load()
+        icc = img.info.get("icc_profile")
+        if img.mode == "RGBA":
+            if img.getextrema()[3] == (0, 0):
+                img = img.convert("RGB")
+        elif img.mode not in ("RGB", "RGBA", "L", "LA"):
+            img = img.convert("RGBA" if "A" in img.mode or "transparency" in img.info else "RGB")
+
+        buf = io.BytesIO()
+        kwargs = {"format": "PNG", "compress_level": max(0, min(9, int(compress_level)))}
+        if icc:
+            kwargs["icc_profile"] = icc
+        img.save(buf, **kwargs)
+        return buf.getvalue(), img.width, img.height
+
+
+def convert_image_file_to_png_bytes(src: Path, compress_level: int = 1) -> tuple[bytes, int, int]:
+    """Convert a non-PNG image file to lossless PNG bytes while preserving orientation & ICC."""
+    from PIL import Image, ImageOps
+
+    with Image.open(str(src)) as raw_img:
+        raw_img.load()
+        img = ImageOps.exif_transpose(raw_img)
+        icc = img.info.get("icc_profile") or raw_img.info.get("icc_profile")
+        dpi = img.info.get("dpi") or raw_img.info.get("dpi")
+
+        if img.mode in ("RGBA", "LA", "RGB", "L", "I;16", "I;16B", "I;16L", "I;16N"):
+            out_img = img
+        elif img.mode == "P":
+            out_img = img.convert("RGBA" if "transparency" in img.info else "RGB")
+        elif "A" in img.mode:
+            out_img = img.convert("RGBA")
+        else:
+            out_img = img.convert("RGB")
+
+        buf = io.BytesIO()
+        kwargs = {"format": "PNG", "compress_level": max(0, min(9, int(compress_level)))}
+        if icc:
+            kwargs["icc_profile"] = icc
+        if dpi:
+            kwargs["dpi"] = dpi
+        out_img.save(buf, **kwargs)
+        return buf.getvalue(), out_img.width, out_img.height
+
+
+# ------------------------------------------------------------------------------
+# Clipboard Snapshot Reader
+# ------------------------------------------------------------------------------
+def _read_global_handle_bytes(h_data: int) -> bytes:
+    if not h_data:
+        return b""
+    size = kernel32.GlobalSize(h_data)
+    if size <= 0:
+        return b""
+    ptr = kernel32.GlobalLock(h_data)
+    if not ptr:
+        return b""
+    try:
+        return ctypes.string_at(ptr, size)
+    finally:
+        kernel32.GlobalUnlock(h_data)
+
+
+def _read_cf_bitmap_as_dib(h_bmp: int) -> bytes:
+    if not h_bmp:
+        return b""
+    bmp = BITMAP()
+    if not gdi32.GetObjectW(h_bmp, ctypes.sizeof(BITMAP), ctypes.byref(bmp)):
+        return b""
+    w = int(bmp.bmWidth)
+    h = abs(int(bmp.bmHeight))
+    if w <= 0 or h <= 0:
+        return b""
+
+    bih = BITMAPINFOHEADER()
+    bih.biSize = ctypes.sizeof(BITMAPINFOHEADER)
+    bih.biWidth = w
+    bih.biHeight = -h  # top-down
+    bih.biPlanes = 1
+    bih.biBitCount = 32
+    bih.biCompression = BI_RGB
+
+    pixel_buf = ctypes.create_string_buffer(w * h * 4)
+    hdc = user32.GetDC(0)
+    try:
+        rows = gdi32.GetDIBits(hdc, h_bmp, 0, h, pixel_buf, ctypes.byref(bih), 0)
+    finally:
+        user32.ReleaseDC(0, hdc)
+    if not rows:
+        return b""
+    return bytes(bih) + pixel_buf.raw
+
+
+def read_clipboard_payload(compress_level: int = 1, raw_png_passthrough: bool = True) -> dict:
+    """
+    Snapshot clipboard image content immediately before showing any UI.
+    Returns one of:
+      {"kind": "files", "paths": [Path, ...]}
+      {"kind": "image", "png_bytes": bytes, "width": int, "height": int, "source_fmt": str}
+      {"kind": "empty", "reason": str}
+    """
+    opened = False
+    for _ in range(15):
+        if user32.OpenClipboard(0):
+            opened = True
+            break
+        ctypes.windll.kernel32.Sleep(20)
+
+    if not opened:
+        return {"kind": "empty", "reason": "剪贴板正被其他程序占用，请稍后重试"}
+
+    raw_png = b""
+    dib_bytes = b""
+    dib_fmt = ""
+    hdrop_paths: list[Path] = []
+    bmp_dib = b""
+
+    try:
+        # 1. Check CF_HDROP first (preserves exact source image files)
+        if user32.IsClipboardFormatAvailable(CF_HDROP):
+            h_drop = user32.GetClipboardData(CF_HDROP)
+            if h_drop:
+                count = shell32.DragQueryFileW(h_drop, 0xFFFFFFFF, None, 0)
+                for i in range(count):
+                    needed = shell32.DragQueryFileW(h_drop, i, None, 0)
+                    if needed > 0:
+                        buf = ctypes.create_unicode_buffer(needed + 1)
+                        shell32.DragQueryFileW(h_drop, i, buf, needed + 1)
+                        p = Path(buf.value)
+                        if p.is_file() and p.suffix.lower() in IMAGE_EXTENSIONS:
+                            hdrop_paths.append(p)
+
+        if not hdrop_paths:
+            # 2. Prefer registered "PNG" clipboard format (lossless raw PNG stream with alpha)
+            if CF_PNG and user32.IsClipboardFormatAvailable(CF_PNG):
+                data = _read_global_handle_bytes(user32.GetClipboardData(CF_PNG))
+                if data.startswith(PNG_SIGNATURE):
+                    raw_png = data
+
+            # 3. Fallback to CF_DIBV5 -> CF_DIB
+            if not raw_png and user32.IsClipboardFormatAvailable(CF_DIBV5):
+                dib_bytes = _read_global_handle_bytes(user32.GetClipboardData(CF_DIBV5))
+                if len(dib_bytes) >= 40:
+                    dib_fmt = "CF_DIBV5"
+
+            if not raw_png and not dib_bytes and user32.IsClipboardFormatAvailable(CF_DIB):
+                dib_bytes = _read_global_handle_bytes(user32.GetClipboardData(CF_DIB))
+                if len(dib_bytes) >= 40:
+                    dib_fmt = "CF_DIB"
+
+            # 4. Last resort: CF_BITMAP handle read via GetDIBits
+            if not raw_png and not dib_bytes and user32.IsClipboardFormatAvailable(CF_BITMAP):
+                bmp_dib = _read_cf_bitmap_as_dib(user32.GetClipboardData(CF_BITMAP))
+                if len(bmp_dib) >= 40:
+                    dib_bytes = bmp_dib
+                    dib_fmt = "CF_BITMAP"
+    finally:
+        user32.CloseClipboard()
+
+    if hdrop_paths:
+        return {"kind": "files", "paths": hdrop_paths}
+
+    if raw_png:
+        w, h = get_png_dimensions(raw_png)
+        if raw_png_passthrough:
+            return {"kind": "image", "png_bytes": raw_png, "width": w, "height": h, "source_fmt": "PNG"}
+        # Re-compress losslessly only if user explicitly disabled passthrough
+        try:
+            from PIL import Image
+
+            with Image.open(io.BytesIO(raw_png)) as im:
+                im.load()
+                icc = im.info.get("icc_profile")
+                out = io.BytesIO()
+                kwargs = {"format": "PNG", "compress_level": max(0, min(9, int(compress_level)))}
+                if icc:
+                    kwargs["icc_profile"] = icc
+                im.save(out, **kwargs)
+                return {"kind": "image", "png_bytes": out.getvalue(), "width": im.width, "height": im.height, "source_fmt": "PNG"}
+        except Exception:
+            return {"kind": "image", "png_bytes": raw_png, "width": w, "height": h, "source_fmt": "PNG"}
+
+    if dib_bytes:
+        try:
+            png_bytes, w, h = dib_bytes_to_png(dib_bytes, compress_level=compress_level)
+            return {"kind": "image", "png_bytes": png_bytes, "width": w, "height": h, "source_fmt": dib_fmt}
+        except Exception as exc:
+            return {"kind": "empty", "reason": f"解析剪贴板图片失败: {exc}"}
+
+    return {"kind": "empty", "reason": "剪贴板中没有有效图片或图片文件"}
+
+
+def save_image_file_as_png(
+    src: Path,
+    dest: Path,
+    compress_level: int = 1,
+    raw_png_passthrough: bool = True,
+) -> tuple[bool, str]:
+    """
+    Save an existing image file to dest as lossless PNG.
+    Returns (wrote_new_or_overwrote, status_note).
+    """
+    if src.suffix.lower() == ".png" and raw_png_passthrough:
+        copied = copy_file_atomic(src, dest)
+        if not copied:
+            return False, "源文件与目标路径相同，已保留原文件"
+        notify_shell_created(dest)
+        return True, f"已保存原画质 PNG: {dest.name}"
+
+    png_bytes, _w, _h = convert_image_file_to_png_bytes(src, compress_level=compress_level)
+    atomic_write_bytes(dest, png_bytes)
+    notify_shell_created(dest)
+    return True, f"已无损转为 PNG: {dest.name}"
+
+
+# ------------------------------------------------------------------------------
+# Native Windows Save As Dialog (comdlg32.GetSaveFileNameW)
+# ------------------------------------------------------------------------------
+def show_native_save_png_dialog(
+    initial_dir: Path,
+    default_filename: str,
+    anchor_x: int = 0,
+    anchor_y: int = 0,
+) -> Path | None:
+    """Open native Windows Explorer Save As dialog positioned on the active monitor."""
+    clean_name = sanitize_stem(default_filename) or make_default_stem()
+    init_file = f"{clean_name}.png"
+    file_buf = ctypes.create_unicode_buffer(init_file, 32768)
+    filter_buf = ctypes.create_unicode_buffer("PNG 图片 (*.png)\0*.png\0所有文件 (*.*)\0*.*\0\0")
+
+    ax, ay, _work = get_monitor_work_area(anchor_x, anchor_y)
+    # Create an invisible topmost owner window at the cursor coordinates so the dialog
+    # opens in the foreground on the correct monitor.
+    owner_hwnd = user32.CreateWindowExW(
+        0x00000008,  # WS_EX_TOPMOST
+        "STATIC", "", 0,
+        int(ax), int(ay), 0, 0,
+        None, None, None, None,
+    )
+    if owner_hwnd:
+        user32.SetForegroundWindow(owner_hwnd)
+
+    try:
+        ofn = OPENFILENAMEW()
+        ofn.lStructSize = ctypes.sizeof(OPENFILENAMEW)
+        ofn.hwndOwner = owner_hwnd
+        ofn.lpstrFilter = ctypes.cast(filter_buf, wintypes.LPWSTR)
+        ofn.nFilterIndex = 1
+        ofn.lpstrFile = ctypes.cast(file_buf, wintypes.LPWSTR)
+        ofn.nMaxFile = len(file_buf)
+        ofn.lpstrInitialDir = str(initial_dir) if initial_dir.is_dir() else str(get_real_desktop_path())
+        ofn.lpstrTitle = "另存为无损 PNG 图片"
+        ofn.Flags = OFN_OVERWRITEPROMPT | OFN_NOCHANGEDIR | OFN_PATHMUSTEXIST | OFN_EXPLORER
+        ofn.lpstrDefExt = "png"
+
+        ok = comdlg32.GetSaveFileNameW(ctypes.byref(ofn))
+        if not ok:
+            return None
+
+        chosen = file_buf.value.strip()
+        if not chosen:
+            return None
+        dest = Path(chosen)
+        if dest.suffix.lower() != ".png":
+            dest = dest.with_suffix(".png")
+        return dest
+    finally:
+        if owner_hwnd:
+            user32.DestroyWindow(owner_hwnd)
+
+
+def show_native_pick_folder_dialog(initial_dir: Path, title: str = "选择批量保存 PNG 的目标文件夹") -> Path | None:
+    """Lazy-import tkinter filedialog strictly for multi-file right-click save."""
+    import tkinter as tk
+    from tkinter import filedialog
+
+    root = tk.Tk()
+    root.withdraw()
+    root.attributes("-topmost", True)
+    try:
+        chosen = filedialog.askdirectory(
+            parent=root,
+            title=title,
+            initialdir=str(initial_dir) if initial_dir.is_dir() else str(get_real_desktop_path()),
+            mustexist=True,
+        )
+        if chosen:
+            return Path(chosen)
+        return None
+    finally:
+        try:
+            root.destroy()
+        except Exception:
+            pass
+````
+
+---
+
+### 112. `Z-Modules\paste-image\paste_image_dialog.py`
+
+* **文件名**：`paste_image_dialog.py`
+* **相对路径**：`Z-Modules\paste-image\paste_image_dialog.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\paste-image\paste_image_dialog.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：387 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Lightweight lazy-loaded tkinter naming popup for clipboard pixel images.
+Only imported on demand when the user left-clicks paste-image.png with raw bitmap data.
+Matches the Hotkey-R palette (Black / Rose / Orange, 0% white or 1%~95% dark glass).
+"""
+
+from __future__ import annotations
+
+import base64
+import ctypes
+import io
+import math
+from pathlib import Path
+import tkinter as tk
+
+from paste_image_core import (
+    get_monitor_work_area,
+    make_unique_path,
+    validate_stem,
+)
+
+user32 = ctypes.WinDLL("user32", use_last_error=True)
+dwmapi = ctypes.WinDLL("dwmapi", use_last_error=True)
+
+_active_root: tk.Tk | None = None
+
+
+def focus_active_dialog() -> bool:
+    """Bring an already-open naming dialog to the foreground."""
+    root = _active_root
+    if root is None:
+        return False
+    try:
+        wid = root.winfo_id()
+        parent = user32.GetParent(wid)
+        hwnd = parent if parent else wid
+        user32.SetForegroundWindow(hwnd)
+        root.after(0, lambda: (root.lift(), root.focus_force()))
+        return True
+    except Exception:
+        return False
+
+
+def _elide_middle(text: str, max_len: int = 48) -> str:
+    if len(text) <= max_len:
+        return text
+    keep = max(10, (max_len - 5) // 2)
+    return f"{text[:keep]} ... {text[-keep:]}"
+
+
+def _format_bytes(size: int) -> str:
+    if size < 1024:
+        return f"{size} B"
+    if size < 1024 * 1024:
+        return f"{size / 1024:.1f} KB"
+    return f"{size / (1024 * 1024):.2f} MB"
+
+
+def _apply_win11_round_corners(hwnd: int) -> None:
+    try:
+        pref = ctypes.c_int(2)  # DWMWCP_ROUND
+        dwmapi.DwmSetWindowAttribute(hwnd, 33, ctypes.byref(pref), ctypes.sizeof(pref))
+    except Exception:
+        pass
+
+
+def _build_thumbnail(master: tk.Misc, png_bytes: bytes, max_w: int = 396, max_h: int = 160):
+    """Return a Tk PhotoImage thumbnail without mutating the saved full-resolution bytes."""
+    try:
+        from PIL import Image, ImageTk
+
+        with Image.open(io.BytesIO(png_bytes)) as im:
+            im.load()
+            resample = getattr(getattr(Image, "Resampling", Image), "LANCZOS", Image.BICUBIC)
+            im.thumbnail((max_w, max_h), resample)
+            return ImageTk.PhotoImage(im, master=master)
+    except Exception:
+        pass
+
+    try:
+        raw_img = tk.PhotoImage(master=master, data=base64.b64encode(png_bytes))
+        w, h = raw_img.width(), raw_img.height()
+        if w > max_w or h > max_h:
+            factor = max(1, math.ceil(max(w / max_w, h / max_h)))
+            scaled = raw_img.subsample(factor, factor)
+            del raw_img
+            return scaled
+        return raw_img
+    except Exception:
+        return None
+
+
+def show_name_dialog(
+    target_dir: Path,
+    default_stem: str,
+    png_bytes: bytes,
+    img_width: int,
+    img_height: int,
+    source_fmt: str,
+    anchor_x: int,
+    anchor_y: int,
+    transparency: int = 15,
+    show_preview: bool = True,
+) -> Path | None:
+    """
+    Display naming popup and return final destination Path (auto-deduplicated),
+    or None if cancelled.
+    """
+    global _active_root
+
+    is_dark = int(transparency) > 0
+    if is_dark:
+        bg_card = "#16181D"
+        bg_panel = "#1F222A"
+        bg_input = "#262A34"
+        border_col = "#363B48"
+        fg_main = "#F4F4F5"
+        fg_sub = "#A1A1AA"
+        rose = "#FB7185"
+        orange = "#FB923C"
+        btn_rose_bg = "#E11D48"
+        btn_rose_hv = "#BE123C"
+        btn_idle_bg = "#262A34"
+        btn_idle_hv = "#323744"
+        win_alpha = max(0.55, (100 - min(95, max(0, int(transparency)))) / 100.0)
+    else:
+        bg_card = "#FFFFFF"
+        bg_panel = "#F4F4F5"
+        bg_input = "#FFFFFF"
+        border_col = "#D4D4D8"
+        fg_main = "#18181B"
+        fg_sub = "#52525B"
+        rose = "#E11D48"
+        orange = "#C2410C"
+        btn_rose_bg = "#E11D48"
+        btn_rose_hv = "#BE123C"
+        btn_idle_bg = "#F4F4F5"
+        btn_idle_hv = "#E4E4E7"
+        win_alpha = 1.0
+
+    result: list[Path | None] = [None]
+
+    root = tk.Tk()
+    _active_root = root
+    root.withdraw()
+    root.title("粘贴图片为 PNG")
+    root.overrideredirect(True)
+    root.attributes("-topmost", True)
+    if win_alpha < 0.999:
+        root.attributes("-alpha", win_alpha)
+    root.configure(bg=border_col)
+
+    card = tk.Frame(root, bg=bg_card, padx=16, pady=13)
+    card.pack(fill="both", expand=True, padx=1, pady=1)
+
+    drag_state = {"x": 0, "y": 0}
+
+    def start_drag(ev):
+        drag_state["x"] = ev.x_root - root.winfo_x()
+        drag_state["y"] = ev.y_root - root.winfo_y()
+
+    def do_drag(ev):
+        root.geometry(f"+{ev.x_root - drag_state['x']}+{ev.y_root - drag_state['y']}")
+
+    # --- Header Bar ---
+    header = tk.Frame(card, bg=bg_card, cursor="fleur")
+    header.pack(fill="x", pady=(0, 8))
+    header.bind("<ButtonPress-1>", start_drag)
+    header.bind("<B1-Motion>", do_drag)
+
+    title_lbl = tk.Label(
+        header,
+        text="粘贴图片为 PNG",
+        bg=bg_card,
+        fg=fg_main,
+        font=("Microsoft YaHei UI", 10, "bold"),
+        cursor="fleur",
+    )
+    title_lbl.pack(side="left")
+    title_lbl.bind("<ButtonPress-1>", start_drag)
+    title_lbl.bind("<B1-Motion>", do_drag)
+
+    dim_parts = []
+    if img_width > 0 and img_height > 0:
+        dim_parts.append(f"{img_width}×{img_height}")
+    dim_parts.append(_format_bytes(len(png_bytes)))
+    if source_fmt:
+        dim_parts.append(source_fmt)
+    meta_lbl = tk.Label(
+        header,
+        text="  ·  ".join(dim_parts),
+        bg=bg_panel,
+        fg=orange,
+        font=("Consolas", 8, "bold"),
+        padx=7,
+        pady=2,
+    )
+    meta_lbl.pack(side="left", padx=(10, 0))
+
+    def on_cancel(_ev=None):
+        result[0] = None
+        root.destroy()
+
+    close_btn = tk.Label(
+        header,
+        text="×",
+        bg=bg_card,
+        fg=fg_sub,
+        font=("Consolas", 13, "bold"),
+        padx=6,
+        cursor="hand2",
+    )
+    close_btn.pack(side="right")
+    close_btn.bind("<Button-1>", on_cancel)
+    close_btn.bind("<Enter>", lambda _e: close_btn.configure(fg=rose))
+    close_btn.bind("<Leave>", lambda _e: close_btn.configure(fg=fg_sub))
+
+    # --- Optional Thumbnail Preview ---
+    thumb_ref = [None]
+    if show_preview and png_bytes:
+        thumb = _build_thumbnail(card, png_bytes)
+        if thumb is not None:
+            thumb_ref[0] = thumb
+            preview_box = tk.Frame(card, bg=bg_panel, padx=6, pady=6)
+            preview_box.pack(fill="x", pady=(0, 9))
+            img_lbl = tk.Label(preview_box, image=thumb, bg=bg_panel, bd=0)
+            img_lbl.pack(anchor="center")
+
+    # --- Target Directory Info ---
+    dir_frame = tk.Frame(card, bg=bg_panel, padx=9, pady=5)
+    dir_frame.pack(fill="x", pady=(0, 9))
+    tk.Label(
+        dir_frame,
+        text="保存目录:",
+        bg=bg_panel,
+        fg=fg_sub,
+        font=("Microsoft YaHei UI", 8),
+    ).pack(side="left")
+    tk.Label(
+        dir_frame,
+        text=_elide_middle(str(target_dir), 46),
+        bg=bg_panel,
+        fg=fg_main,
+        font=("Consolas", 8),
+    ).pack(side="left", padx=(6, 0))
+
+    # --- Filename Input Row ---
+    input_wrap = tk.Frame(card, bg=border_col, padx=1, pady=1)
+    input_wrap.pack(fill="x")
+    input_inner = tk.Frame(input_wrap, bg=bg_input)
+    input_inner.pack(fill="x")
+
+    name_var = tk.StringVar(value=default_stem)
+    entry = tk.Entry(
+        input_inner,
+        textvariable=name_var,
+        bg=bg_input,
+        fg=fg_main,
+        insertbackground=rose,
+        selectbackground="#E11D48",
+        selectforeground="#FFFFFF",
+        relief="flat",
+        bd=0,
+        font=("Consolas", 10),
+    )
+    entry.pack(side="left", fill="x", expand=True, padx=(10, 4), pady=7)
+
+    tk.Label(
+        input_inner,
+        text=".png",
+        bg=bg_input,
+        fg=rose,
+        font=("Consolas", 10, "bold"),
+        padx=10,
+    ).pack(side="right")
+
+    # --- Live Validation Hint ---
+    hint_lbl = tk.Label(
+        card,
+        text="输入名称后按 Enter 保存，Esc 取消",
+        bg=bg_card,
+        fg=fg_sub,
+        font=("Microsoft YaHei UI", 8),
+        anchor="w",
+    )
+    hint_lbl.pack(fill="x", pady=(5, 10))
+
+    def refresh_hint(*_args):
+        clean, err = validate_stem(name_var.get())
+        if err:
+            hint_lbl.configure(text=err, fg=rose)
+            save_btn.configure(bg=btn_idle_bg, fg=fg_sub)
+            return
+        save_btn.configure(bg=btn_rose_bg, fg="#FFFFFF")
+        dest_plain = target_dir / f"{clean}.png"
+        if dest_plain.exists():
+            dedup = make_unique_path(target_dir, clean, ".png")
+            hint_lbl.configure(text=f"已存在同名文件，将自动保存为: {dedup.name}", fg=orange)
+        else:
+            hint_lbl.configure(text=f"将保存为: {dest_plain.name} (无损 PNG)", fg=fg_sub)
+
+    name_var.trace_add("write", refresh_hint)
+
+    def on_confirm(_ev=None):
+        clean, err = validate_stem(name_var.get())
+        if err:
+            hint_lbl.configure(text=err, fg=rose)
+            entry.focus_set()
+            return
+        result[0] = make_unique_path(target_dir, clean, ".png")
+        root.destroy()
+
+    # --- Footer Buttons ---
+    footer = tk.Frame(card, bg=bg_card)
+    footer.pack(fill="x")
+
+    cancel_btn = tk.Label(
+        footer,
+        text="取消 (Esc)",
+        bg=btn_idle_bg,
+        fg=fg_main,
+        font=("Microsoft YaHei UI", 9),
+        padx=14,
+        pady=5,
+        cursor="hand2",
+    )
+    cancel_btn.pack(side="left")
+    cancel_btn.bind("<Button-1>", on_cancel)
+    cancel_btn.bind("<Enter>", lambda _e: cancel_btn.configure(bg=btn_idle_hv))
+    cancel_btn.bind("<Leave>", lambda _e: cancel_btn.configure(bg=btn_idle_bg))
+
+    save_btn = tk.Label(
+        footer,
+        text="保存 PNG (Enter)",
+        bg=btn_rose_bg,
+        fg="#FFFFFF",
+        font=("Microsoft YaHei UI", 9, "bold"),
+        padx=16,
+        pady=5,
+        cursor="hand2",
+    )
+    save_btn.pack(side="right")
+    save_btn.bind("<Button-1>", on_confirm)
+    save_btn.bind("<Enter>", lambda _e: save_btn.configure(bg=btn_rose_hv))
+    save_btn.bind("<Leave>", lambda _e: refresh_hint())
+
+    refresh_hint()
+
+    root.bind("<Return>", on_confirm)
+    root.bind("<Escape>", on_cancel)
+    root.protocol("WM_DELETE_WINDOW", on_cancel)
+
+    # Position on the target monitor work area
+    root.update_idletasks()
+    win_w = max(430, root.winfo_reqwidth())
+    win_h = root.winfo_reqheight()
+    ax, ay, (wL, wT, wR, wB) = get_monitor_work_area(anchor_x, anchor_y)
+    pos_x = max(wL + 16, min(ax - win_w // 2, wR - win_w - 16))
+    pos_y = max(wT + 16, min(ay - win_h // 2, wB - win_h - 16))
+    root.geometry(f"{win_w}x{win_h}+{pos_x}+{pos_y}")
+
+    root.deiconify()
+    root.update_idletasks()
+
+    try:
+        wid = root.winfo_id()
+        parent = user32.GetParent(wid)
+        hwnd = parent if parent else wid
+        _apply_win11_round_corners(hwnd)
+        user32.SetForegroundWindow(hwnd)
+    except Exception:
+        pass
+
+    root.lift()
+    root.focus_force()
+    entry.focus_set()
+    entry.selection_range(0, "end")
+    entry.icursor("end")
+
+    try:
+        root.mainloop()
+    finally:
+        thumb_ref[0] = None
+        _active_root = None
+
+    return result[0]
+````
+
+---
+
+### 113. `Z-Modules\paste-image\paste_image_server.py`
+
+* **文件名**：`paste_image_server.py`
+* **相对路径**：`Z-Modules\paste-image\paste_image_server.py`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\paste-image\paste_image_server.py`
+* **文件类型**：Python 脚本 (`.py`)
+* **代码行数**：413 行
+
+````python
+# -*- coding: utf-8 -*-
+"""
+Ultra-lightweight resident clipboard-image-to-PNG service for Hotkey-R.
+Path: Z-Modules/paste-image/paste_image_server.py
+Port: 127.0.0.1:15062
+Architecture:
+  - Pure stdlib + ctypes at idle (no Qt / Pillow loaded until needed)
+  - ThreadingHTTPServer daemon thread + main-thread blocking Queue (0% idle CPU)
+  - Graceful /shutdown + Named Mutex + PID file for fast reload with main AHK
+"""
+
+from __future__ import annotations
+
+import atexit
+import ctypes
+from ctypes import wintypes
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import os
+from pathlib import Path
+import queue
+import sys
+import threading
+
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
+
+from paste_image_core import (
+    atomic_write_bytes,
+    load_config,
+    make_default_stem,
+    make_unique_path,
+    notify_shell_created,
+    notify_shell_dir_updated,
+    read_clipboard_payload,
+    resolve_valid_target_dir,
+    save_config_key,
+    save_image_file_as_png,
+    send_toast,
+    show_native_pick_folder_dialog,
+    show_native_save_png_dialog,
+    trim_working_set,
+)
+
+PORT = 15062
+MUTEX_NAME = "Local\\Raymond_PasteImageService_Mutex_15062"
+PID_FILE = SCRIPT_DIR / "paste_image.pid"
+MAX_BODY_BYTES = 16384
+
+kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+user32 = ctypes.WinDLL("user32", use_last_error=True)
+
+kernel32.CreateMutexW.argtypes = [wintypes.LPVOID, wintypes.BOOL, wintypes.LPCWSTR]
+kernel32.CreateMutexW.restype = wintypes.HANDLE
+kernel32.CloseHandle.argtypes = [wintypes.HANDLE]
+kernel32.CloseHandle.restype = wintypes.BOOL
+
+_g_mutex = None
+_g_task_queue: queue.Queue = queue.Queue()
+_g_busy_lock = threading.Lock()
+_g_is_busy = False
+_g_httpd: ThreadingHTTPServer | None = None
+
+
+def _enable_dpi_awareness() -> None:
+    try:
+        shcore = ctypes.WinDLL("shcore", use_last_error=True)
+        shcore.SetProcessDpiAwareness(2)  # Per-Monitor DPI aware
+    except Exception:
+        try:
+            user32.SetProcessDPIAware()
+        except Exception:
+            pass
+
+
+def _acquire_single_instance() -> bool:
+    global _g_mutex
+    handle = kernel32.CreateMutexW(None, True, MUTEX_NAME)
+    if not handle:
+        return True
+    if ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS
+        kernel32.CloseHandle(handle)
+        return False
+    _g_mutex = handle
+    try:
+        PID_FILE.write_text(str(os.getpid()), encoding="utf-8")
+    except OSError:
+        pass
+    return True
+
+
+def _cleanup_instance() -> None:
+    global _g_mutex
+    try:
+        if PID_FILE.is_file() and PID_FILE.read_text(encoding="utf-8").strip() == str(os.getpid()):
+            PID_FILE.unlink()
+    except OSError:
+        pass
+    if _g_mutex:
+        handle = _g_mutex
+        _g_mutex = None
+        try:
+            kernel32.CloseHandle(handle)
+        except Exception:
+            pass
+
+
+atexit.register(_cleanup_instance)
+
+
+def _focus_existing_dialog() -> None:
+    try:
+        dlg_mod = sys.modules.get("paste_image_dialog")
+        if dlg_mod is not None:
+            dlg_mod.focus_active_dialog()
+    except Exception:
+        pass
+
+
+def _set_busy(flag: bool) -> None:
+    global _g_is_busy
+    with _g_busy_lock:
+        _g_is_busy = flag
+
+
+def _try_acquire_busy() -> bool:
+    global _g_is_busy
+    with _g_busy_lock:
+        if _g_is_busy:
+            return False
+        _g_is_busy = True
+        return True
+
+
+def _handle_left_paste(raw_target_dir: str, ax: int, ay: int) -> None:
+    cfg = load_config()
+    target_dir, used_desktop = resolve_valid_target_dir(raw_target_dir)
+    payload = read_clipboard_payload(
+        compress_level=cfg["png_compress_level"],
+        raw_png_passthrough=cfg["raw_png_passthrough"],
+    )
+    kind = payload["kind"]
+
+    if kind == "empty":
+        send_toast(payload["reason"], 1800, "error")
+        return
+
+    where_tag = "桌面" if used_desktop else target_dir.name
+
+    if kind == "files":
+        src_paths: list[Path] = payload["paths"]
+        saved_count = 0
+        skipped_same = 0
+        errors = []
+        last_name = ""
+
+        for src in src_paths:
+            try:
+                dest = make_unique_path(target_dir, src.stem, ".png")
+                wrote, _note = save_image_file_as_png(
+                    src,
+                    dest,
+                    compress_level=cfg["png_compress_level"],
+                    raw_png_passthrough=cfg["raw_png_passthrough"],
+                )
+                if wrote:
+                    saved_count += 1
+                    last_name = dest.name
+                else:
+                    skipped_same += 1
+            except Exception as exc:
+                errors.append(f"{src.name}: {exc}")
+
+        if saved_count > 1:
+            notify_shell_dir_updated(target_dir)
+
+        if saved_count == 1 and not errors:
+            send_toast(f"已保存 PNG 到 [{where_tag}]: {last_name}", 1800, "info")
+        elif saved_count > 1:
+            msg = f"已保存 {saved_count} 张 PNG 到 [{where_tag}]"
+            if errors:
+                msg += f"（失败 {len(errors)} 张）"
+            send_toast(msg, 2200, "info" if not errors else "error")
+        elif skipped_same > 0 and not errors:
+            send_toast("源文件已在目标目录，未重复复制", 1600, "info")
+        else:
+            send_toast(f"保存失败: {errors[0] if errors else '未知错误'}", 2400, "error")
+        return
+
+    # kind == "image" (clipboard raw bitmap/PNG bytes) -> popup naming dialog
+    from paste_image_dialog import show_name_dialog
+
+    default_stem = make_default_stem(cfg["default_name_prefix"])
+    dest = show_name_dialog(
+        target_dir=target_dir,
+        default_stem=default_stem,
+        png_bytes=payload["png_bytes"],
+        img_width=payload["width"],
+        img_height=payload["height"],
+        source_fmt=payload["source_fmt"],
+        anchor_x=ax,
+        anchor_y=ay,
+        transparency=cfg["transparency"],
+        show_preview=cfg["show_preview"],
+    )
+    if dest is None:
+        return
+
+    try:
+        atomic_write_bytes(dest, payload["png_bytes"])
+        notify_shell_created(dest)
+        send_toast(f"已保存无损 PNG 到 [{where_tag}]: {dest.name}", 1800, "info")
+    except Exception as exc:
+        send_toast(f"保存失败: {exc}", 2400, "error")
+
+
+def _handle_right_save_as(raw_target_dir: str, ax: int, ay: int) -> None:
+    cfg = load_config()
+    init_dir, _used_desktop = resolve_valid_target_dir(raw_target_dir)
+    payload = read_clipboard_payload(
+        compress_level=cfg["png_compress_level"],
+        raw_png_passthrough=cfg["raw_png_passthrough"],
+    )
+    kind = payload["kind"]
+
+    if kind == "empty":
+        send_toast(payload["reason"], 1800, "error")
+        return
+
+    if kind == "files":
+        src_paths: list[Path] = payload["paths"]
+        if len(src_paths) == 1:
+            src = src_paths[0]
+            dest = show_native_save_png_dialog(init_dir, src.stem, ax, ay)
+            if dest is None:
+                return
+            try:
+                wrote, note = save_image_file_as_png(
+                    src,
+                    dest,
+                    compress_level=cfg["png_compress_level"],
+                    raw_png_passthrough=cfg["raw_png_passthrough"],
+                )
+                save_config_key("last_save_dir", str(dest.parent))
+                send_toast(note if not wrote else f"已保存: {dest.name}", 1800, "info")
+            except Exception as exc:
+                send_toast(f"保存失败: {exc}", 2400, "error")
+            return
+
+        # Multiple image files on right-click -> pick destination folder
+        chosen_dir = show_native_pick_folder_dialog(init_dir, f"选择保存 {len(src_paths)} 张 PNG 的目标文件夹")
+        if chosen_dir is None:
+            return
+        saved = 0
+        errors = []
+        for src in src_paths:
+            try:
+                dest = make_unique_path(chosen_dir, src.stem, ".png")
+                wrote, _ = save_image_file_as_png(
+                    src,
+                    dest,
+                    compress_level=cfg["png_compress_level"],
+                    raw_png_passthrough=cfg["raw_png_passthrough"],
+                )
+                if wrote:
+                    saved += 1
+            except Exception as exc:
+                errors.append(str(exc))
+        notify_shell_dir_updated(chosen_dir)
+        save_config_key("last_save_dir", str(chosen_dir))
+        msg = f"已保存 {saved} 张 PNG 到 [{chosen_dir.name}]"
+        if errors:
+            msg += f"（失败 {len(errors)} 张）"
+        send_toast(msg, 2200, "info" if not errors else "error")
+        return
+
+    # kind == "image" -> native Windows Explorer Save As dialog
+    default_stem = make_default_stem(cfg["default_name_prefix"])
+    dest = show_native_save_png_dialog(init_dir, default_stem, ax, ay)
+    if dest is None:
+        return
+
+    try:
+        atomic_write_bytes(dest, payload["png_bytes"])
+        notify_shell_created(dest)
+        save_config_key("last_save_dir", str(dest.parent))
+        send_toast(f"已保存无损 PNG: {dest.name}", 1800, "info")
+    except Exception as exc:
+        send_toast(f"保存失败: {exc}", 2400, "error")
+
+
+class ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
+class RequestHandler(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def _send(self, body: str, content_type: str = "text/plain; charset=utf-8", status: int = 200) -> None:
+        data = body.encode("utf-8")
+        try:
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
+        except OSError:
+            pass
+
+    def _read_json(self) -> dict:
+        try:
+            length = min(MAX_BODY_BYTES, max(0, int(self.headers.get("Content-Length", 0))))
+        except ValueError:
+            length = 0
+        raw = self.rfile.read(length).decode("utf-8", errors="ignore") if length > 0 else "{}"
+        try:
+            obj = json.loads(raw)
+            return obj if isinstance(obj, dict) else {}
+        except Exception:
+            return {}
+
+    def do_GET(self):
+        if self.path.startswith("/ping"):
+            body = json.dumps({"status": "OK", "pid": os.getpid()})
+            self._send(body, "application/json; charset=utf-8")
+        else:
+            self._send("READY")
+
+    def do_POST(self):
+        if self.path == "/shutdown":
+            self._send("OK")
+            _g_task_queue.put({"action": "shutdown"})
+            return
+
+        if self.path in ("/paste", "/save_as"):
+            payload = self._read_json()
+            if not _try_acquire_busy():
+                _focus_existing_dialog()
+                send_toast("请先完成当前的图片保存窗口", 1400, "info")
+                self._send("BUSY")
+                return
+
+            action = "left" if self.path == "/paste" else "right"
+            _g_task_queue.put({
+                "action": action,
+                "target_dir": str(payload.get("target_dir", "") or ""),
+                "x": int(payload.get("x", 0) or 0),
+                "y": int(payload.get("y", 0) or 0),
+            })
+            self._send("OK")
+            return
+
+        self._send("OK")
+
+
+def _run_http_server() -> None:
+    global _g_httpd
+    try:
+        server = ReusableThreadingHTTPServer(("127.0.0.1", PORT), RequestHandler)
+        _g_httpd = server
+        server.serve_forever()
+    except OSError:
+        _g_task_queue.put({"action": "shutdown"})
+
+
+def main() -> None:
+    _enable_dpi_awareness()
+    if not _acquire_single_instance():
+        sys.exit(0)
+
+    http_thread = threading.Thread(target=_run_http_server, daemon=True)
+    http_thread.start()
+
+    # Initial working-set trim for ultra-low idle RAM footprint
+    cfg_init = load_config()
+    if cfg_init["auto_trim_working_set"]:
+        trim_working_set()
+
+    try:
+        while True:
+            task = _g_task_queue.get()
+            action = task.get("action")
+            if action == "shutdown":
+                break
+
+            try:
+                if action == "left":
+                    _handle_left_paste(task["target_dir"], task["x"], task["y"])
+                elif action == "right":
+                    _handle_right_save_as(task["target_dir"], task["x"], task["y"])
+            except Exception as exc:
+                send_toast(f"粘贴图片异常: {exc}", 2400, "error")
+            finally:
+                _set_busy(False)
+                task.clear()
+                if load_config()["auto_trim_working_set"]:
+                    trim_working_set()
+    finally:
+        srv = _g_httpd
+        if srv is not None:
+            try:
+                srv.shutdown()
+                srv.server_close()
+            except Exception:
+                pass
+        _cleanup_instance()
+
+
+if __name__ == "__main__":
+    main()
+````
+
+---
+
+### 114. `Z-Modules\pwa-manager\PwaConfig.ahk`
 
 * **文件名**：`PwaConfig.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaConfig.ahk`
@@ -9629,7 +10416,7 @@ class PwaConfig {
 
 ---
 
-### 110. `Z-Modules\pwa-manager\PwaModeConverter.ahk`
+### 115. `Z-Modules\pwa-manager\PwaModeConverter.ahk`
 
 * **文件名**：`PwaModeConverter.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaModeConverter.ahk`
@@ -9759,7 +10546,7 @@ class PwaModeConverter {
 
 ---
 
-### 111. `Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
+### 116. `Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
 
 * **文件名**：`PwaSlotTransfer.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaSlotTransfer.ahk`
@@ -9961,7 +10748,7 @@ class PwaSlotTransfer {
 
 ---
 
-### 112. `Z-Modules\pwa-manager\PwaUiaHelper.ahk`
+### 117. `Z-Modules\pwa-manager\PwaUiaHelper.ahk`
 
 * **文件名**：`PwaUiaHelper.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaUiaHelper.ahk`
@@ -10114,7 +10901,7 @@ class PwaUiaHelper {
 
 ---
 
-### 113. `Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
+### 118. `Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
 
 * **文件名**：`PwaUrlExtractor.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaUrlExtractor.ahk`
@@ -10578,7 +11365,7 @@ class PwaUrlExtractor {
 
 ---
 
-### 114. `Z-Modules\pwa-manager\PwaWindowGuard.ahk`
+### 119. `Z-Modules\pwa-manager\PwaWindowGuard.ahk`
 
 * **文件名**：`PwaWindowGuard.ahk`
 * **相对路径**：`Z-Modules\pwa-manager\PwaWindowGuard.ahk`
@@ -10787,7 +11574,7 @@ class PwaWindowGuard {
 
 ---
 
-### 115. `Z-Modules\sitesearch\SsAiUpload.ahk`
+### 120. `Z-Modules\sitesearch\SsAiUpload.ahk`
 
 * **文件名**：`SsAiUpload.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsAiUpload.ahk`
@@ -11511,7 +12298,7 @@ TriggerOpenAIUploadNewWindow(customText := "", autoSend := false) {
 
 ---
 
-### 116. `Z-Modules\sitesearch\SsDesktopTools.ahk`
+### 121. `Z-Modules\sitesearch\SsDesktopTools.ahk`
 
 * **文件名**：`SsDesktopTools.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsDesktopTools.ahk`
@@ -11622,7 +12409,7 @@ SearchAnytxtWithClipboard() {
 
 ---
 
-### 117. `Z-Modules\sitesearch\SsEditorActions.ahk`
+### 122. `Z-Modules\sitesearch\SsEditorActions.ahk`
 
 * **文件名**：`SsEditorActions.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsEditorActions.ahk`
@@ -11960,7 +12747,7 @@ GetTargetWindowUnderMouse(screenX, screenY) {
 
 ---
 
-### 118. `Z-Modules\sitesearch\SsGoogleLens.ahk`
+### 123. `Z-Modules\sitesearch\SsGoogleLens.ahk`
 
 * **文件名**：`SsGoogleLens.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsGoogleLens.ahk`
@@ -12480,7 +13267,7 @@ GetClipboardImageFiles() {
 
 ---
 
-### 119. `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
+### 124. `Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
 
 * **文件名**：`SsTriggerAndPrompt.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsTriggerAndPrompt.ahk`
@@ -12878,7 +13665,7 @@ OpenPromptUI(*)              => OpenSitePromptManager("gemini")
 
 ---
 
-### 120. `Z-Modules\sitesearch\SsWebSearch.ahk`
+### 125. `Z-Modules\sitesearch\SsWebSearch.ahk`
 
 * **文件名**：`SsWebSearch.ahk`
 * **相对路径**：`Z-Modules\sitesearch\SsWebSearch.ahk`
@@ -13440,7 +14227,7 @@ TriggerYouGlish(*) {
 
 ---
 
-### 121. `Z-Modules\symbol-input\run_symbol.vbs`
+### 126. `Z-Modules\symbol-input\run_symbol.vbs`
 
 * **文件名**：`run_symbol.vbs`
 * **相对路径**：`Z-Modules\symbol-input\run_symbol.vbs`
@@ -13466,7 +14253,7 @@ WshShell.Run cmd, 0, False
 
 ---
 
-### 122. `Z-Modules\symbol-input\run_test_Python.bat`
+### 127. `Z-Modules\symbol-input\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\symbol-input\run_test_Python.bat`
@@ -13549,7 +14336,7 @@ exit
 
 ---
 
-### 123. `Z-Modules\symbol-input\symbol_input.py`
+### 128. `Z-Modules\symbol-input\symbol_input.py`
 
 * **文件名**：`symbol_input.py`
 * **相对路径**：`Z-Modules\symbol-input\symbol_input.py`
@@ -14673,7 +15460,7 @@ if __name__ == "__main__":
 
 ---
 
-### 124. `Z-Modules\symbol-input\symbols_config.json`
+### 129. `Z-Modules\symbol-input\symbols_config.json`
 
 * **文件名**：`symbols_config.json`
 * **相对路径**：`Z-Modules\symbol-input\symbols_config.json`

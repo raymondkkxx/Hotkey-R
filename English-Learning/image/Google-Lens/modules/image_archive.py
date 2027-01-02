@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """
 Image normalization, dynamic JPEG compression, clean Qt OLE clipboard writing,
-pause-mode PNG screenshot saver (<NNN>-<YYYYMMDD>.png), and ArchiveManager
-handling both [1] shared capture archiving (with custom folder, 001.png naming,
-<folder>.md, _2 rollover) and [2]~[5] independent batch archiving.
+pause-mode PNG screenshot saver (<NNN>-<YYYYMMDD>.png, atomic write + EXIF/ICC),
+and ArchiveManager handling both [1] shared capture archiving (with custom folder,
+001.png naming, <folder>.md, _2 rollover) and [2]~[5] independent batch archiving.
 """
 
 from __future__ import annotations
@@ -17,11 +17,12 @@ import urllib.parse
 from pathlib import Path
 
 try:
-    from PIL import Image, ImageGrab
+    from PIL import Image, ImageGrab, ImageOps
     HAS_PIL = True
 except ImportError:
     Image = None
     ImageGrab = None
+    ImageOps = None
     HAS_PIL = False
 
 from .config_store import (
@@ -48,6 +49,26 @@ from .config_store import (
     allocate_pause_screenshot_path,
 )
 from .qt_compat import QApplication, QImage, IMG_FORMAT_RGB888, g_bridge
+
+
+def _atomic_write_bytes(dest: Path, data: bytes) -> None:
+    tmp_path = dest.with_name(f".{dest.name}.{os.getpid()}.tmp")
+    try:
+        with open(tmp_path, "wb") as f:
+            f.write(data)
+            f.flush()
+        os.replace(str(tmp_path), str(dest))
+    except Exception:
+        _cleanup_tmp(tmp_path)
+        raise
+
+
+def _cleanup_tmp(tmp_path: Path) -> None:
+    try:
+        if tmp_path.exists():
+            tmp_path.unlink()
+    except OSError:
+        pass
 
 
 # ------------------------------------------------------------------------------
@@ -221,46 +242,65 @@ def save_paused_screenshot(
     """
     Save a paused-mode screenshot to the configured pause_save_dir (default: Desktop root)
     using sequential date naming: '<NNN>-<YYYYMMDD>.png'.
-    Non-PNG source files are converted to valid PNG data.
+    Uses atomic temp-file replacement and preserves EXIF orientation / ICC profile.
     Returns (saved_path_or_None, dir_info).
     """
     dir_info = resolve_pause_save_dir_info(create_if_missing=True)
     target_dir: Path = dir_info["dir_path"]
     dest = allocate_pause_screenshot_path(target_dir)
+    tmp_path = dest.with_name(f".{dest.name}.{os.getpid()}.tmp")
     saved_path: Path | None = None
 
-    if qimage_capture is not None and not qimage_capture.isNull():
-        if qimage_capture.save(str(dest), "PNG"):
-            saved_path = dest
-    elif clip_bitmap is not None:
-        work_im = (
-            clip_bitmap.convert("RGBA" if "A" in clip_bitmap.mode else "RGB")
-            if clip_bitmap.mode not in ("RGB", "RGBA", "L", "LA", "P", "1")
-            else clip_bitmap
-        )
-        work_im.save(dest, format="PNG")
-        if dest.is_file():
-            saved_path = dest
-    elif img_paths:
-        src = img_paths[0]
-        if src.is_file():
-            if src.suffix.lower() == ".png":
-                dest.write_bytes(src.read_bytes())
+    try:
+        if qimage_capture is not None and not qimage_capture.isNull():
+            if qimage_capture.save(str(tmp_path), "PNG") and tmp_path.is_file():
+                os.replace(str(tmp_path), str(dest))
                 saved_path = dest
-            else:
-                if HAS_PIL:
-                    try:
-                        with Image.open(src) as im:
-                            if im.mode not in ("RGB", "RGBA", "L", "LA", "P", "1"):
-                                im = im.convert("RGBA" if "A" in im.mode else "RGB")
-                            im.save(dest, format="PNG")
+        elif clip_bitmap is not None:
+            work_im = (
+                clip_bitmap.convert("RGBA" if "A" in clip_bitmap.mode else "RGB")
+                if clip_bitmap.mode not in ("RGB", "RGBA", "L", "LA", "P", "1")
+                else clip_bitmap
+            )
+            icc = work_im.info.get("icc_profile")
+            save_kwargs = {"format": "PNG"}
+            if icc:
+                save_kwargs["icc_profile"] = icc
+            work_im.save(tmp_path, **save_kwargs)
+            if tmp_path.is_file():
+                os.replace(str(tmp_path), str(dest))
+                saved_path = dest
+        elif img_paths:
+            src = img_paths[0]
+            if src.is_file():
+                if src.suffix.lower() == ".png":
+                    _atomic_write_bytes(dest, src.read_bytes())
+                    saved_path = dest
+                else:
+                    if HAS_PIL:
+                        try:
+                            with Image.open(src) as raw_im:
+                                raw_im.load()
+                                im = ImageOps.exif_transpose(raw_im)
+                                icc = im.info.get("icc_profile") or raw_im.info.get("icc_profile")
+                                if im.mode not in ("RGB", "RGBA", "L", "LA", "P", "1"):
+                                    im = im.convert("RGBA" if "A" in im.mode else "RGB")
+                                save_kwargs = {"format": "PNG"}
+                                if icc:
+                                    save_kwargs["icc_profile"] = icc
+                                im.save(tmp_path, **save_kwargs)
+                                os.replace(str(tmp_path), str(dest))
+                                saved_path = dest
+                        except Exception as e:
+                            _cleanup_tmp(tmp_path)
+                            log(f"save_paused_screenshot PIL convert warning: {e}")
+                    if saved_path is None:
+                        qimg = QImage(str(src.resolve()))
+                        if not qimg.isNull() and qimg.save(str(tmp_path), "PNG") and tmp_path.is_file():
+                            os.replace(str(tmp_path), str(dest))
                             saved_path = dest
-                    except Exception as e:
-                        log(f"save_paused_screenshot PIL convert warning: {e}")
-                if saved_path is None:
-                    qimg = QImage(str(src.resolve()))
-                    if not qimg.isNull() and qimg.save(str(dest), "PNG"):
-                        saved_path = dest
+    finally:
+        _cleanup_tmp(tmp_path)
 
     return saved_path, dir_info
 
@@ -355,6 +395,7 @@ class ArchiveManager:
         """
         Clean sequential numeric filenames without 'screenshot' prefix:
         001.png, 002.png, 003.png, ...
+        Strictly ignores non-image files and >6 digit stems.
         """
         ext = suffix.lower() if suffix else ".png"
         if not ext.startswith("."):
@@ -366,7 +407,9 @@ class ArchiveManager:
                 for entry in it:
                     if not entry.is_file():
                         continue
-                    stem = Path(entry.name).stem
+                    stem, entry_ext = os.path.splitext(entry.name)
+                    if entry_ext.lower() not in IMAGE_EXTENSIONS:
+                        continue
                     m = NUMERIC_IMG_RE.match(stem) or LEGACY_SCREENSHOT_IMG_RE.match(stem)
                     if m:
                         val = int(m.group(1))
@@ -439,7 +482,7 @@ class ArchiveManager:
                         else self._next_unique_filename(photo_dir, p.name)
                     )
                     target = photo_dir / fname
-                    target.write_bytes(p.read_bytes())
+                    _atomic_write_bytes(target, p.read_bytes())
                     copied_items.append({"name": fname, "path": target})
 
         if not copied_items:

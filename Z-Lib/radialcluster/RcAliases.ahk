@@ -151,3 +151,5 @@ ShowNewsTechIcon(duration := -1)      => RadialCluster.ShowItem("news_tech", dur
 HideNewsTechIcon(*)                     => RadialCluster.HideItem("news_tech")
 ShowCodePackIcon(duration := -1)      => RadialCluster.ShowItem("code_pack", duration)
 HideCodePackIcon(*)                     => RadialCluster.HideItem("code_pack")
+ShowPasteImageIcon(duration := -1)    => RadialCluster.ShowItem("paste_image", duration)
+HidePasteImageIcon(*)                   => RadialCluster.HideItem("paste_image")

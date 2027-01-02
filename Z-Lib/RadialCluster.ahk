@@ -279,6 +279,9 @@ class RadialCluster {
 
         ; 21. CodeContext 代码打包工具 (code-pack.png / F2 + c：运行 Z-Modules\code-pack\run.vbs 并锁定当前资源管理器目录)
         this.AddItem("code_pack",    "CodePackLauncher",        ICON_CodePack,    CFG_CodePackOffsetX,    CFG_CodePackOffsetY,    "TriggerCodePack",           "",                           "w44 h44", "打包")
+
+        ; 22. 剪贴板图片无损粘贴为 PNG (paste-image.png：左键粘贴至鼠标下资源管理器当前文件夹/桌面，右键另存为)
+        this.AddItem("paste_image",  "PasteImageToPng",         ICON_PasteImage,  CFG_PasteImageOffsetX,  CFG_PasteImageOffsetY,  "TriggerPasteImage",         "TriggerPasteImageSaveAs",    "w44 h44", "贴图PNG")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {

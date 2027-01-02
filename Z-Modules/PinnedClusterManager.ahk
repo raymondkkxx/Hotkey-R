@@ -296,6 +296,12 @@ class PinnedClusterManager {
                 }
             }
 
+            ; 从固定面板点击时清除临时圆盘的唤起坐标缓存，确保 paste-image.png 等按当前鼠标位置定位目标
+            if (IsSet(RcState)) {
+                RcState.hasLastInvokePos := false
+                RcState.lastInvokeTick   := 0
+            }
+
             RadialCluster.Init()
             if !RadialCluster.items.Has(itemId)
                 return

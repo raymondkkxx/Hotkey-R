@@ -1,0 +1,11 @@
+{
+  "png_compress_level": 1,
+  "raw_png_passthrough": true,
+  "name_date_format": "%Y%m%d",
+  "seq_digits": 3,
+  "seq_start": 0,
+  "seq_reset_daily": false,
+  "rename_copied_files": false,
+  "auto_trim_working_set": true,
+  "last_save_dir": ""
+}

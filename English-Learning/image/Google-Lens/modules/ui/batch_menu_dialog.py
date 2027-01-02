@@ -12,6 +12,7 @@ from ctypes import wintypes
 from pathlib import Path
 
 from ..config_store import (
+    IMAGE_EXTENSIONS,
     log,
     clamp_transparency,
     clamp_max_images,
@@ -368,8 +369,15 @@ class BatchLensMenuDialog(QWidget):
 
             folder_imgs = []
             try:
-                for ext in ("*.png", "*.jpg", "*.jpeg", "*.webp", "*.bmp"):
-                    folder_imgs.extend(Path(target_dir).glob(ext))
+                target_p = Path(target_dir)
+                if target_p.is_dir():
+                    with os.scandir(target_p) as it:
+                        for entry in it:
+                            if entry.is_file():
+                                _, ext = os.path.splitext(entry.name)
+                                if ext.lower() in IMAGE_EXTENSIONS:
+                                    folder_imgs.append(Path(entry.path))
+                    folder_imgs.sort(key=lambda p: p.name.lower())
             except Exception:
                 pass
             self.btn2.setText(f"[3] 当前目录全部 ({len(folder_imgs)} 张)")
@@ -465,11 +473,12 @@ class BatchLensMenuDialog(QWidget):
         self.is_file_dialog_open = True
         self.hide()
         try:
+            ext_patterns = " ".join(f"*{ext}" for ext in IMAGE_EXTENSIONS)
             files, _ = QFileDialog.getOpenFileNames(
                 None,
                 "选择需要 Google Lens 归档的图片",
                 str(get_pictures_dir()),
-                "Images (*.png *.jpg *.jpeg *.webp *.bmp *.gif)",
+                f"Images ({ext_patterns})",
             )
             if files:
                 self.main_app.process_archive([Path(x) for x in files], open_markdown=True)

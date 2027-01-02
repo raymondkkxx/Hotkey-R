@@ -154,3 +154,9 @@ global ICON_NewsTech      := ResolveIconPath(
 
 ; --- CodeContext 代码打包工具图标 ---
 global ICON_CodePack      := ResolveIconPath("code-pack.png")
+
+; --- 剪贴板图片无损粘贴为 PNG 图标 ---
+global ICON_PasteImage    := ResolveIconPath(
+    "paste-image.png",
+    A_ScriptDir "\Z-Modules\paste-image\paste-image.png"
+)

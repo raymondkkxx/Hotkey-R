@@ -33,7 +33,10 @@ CLIPBOARD_WATCH_TIMEOUT_SEC = 60.0
 CAPTURE_COOLDOWN_SEC = 0.85
 KEY_RELEASE_MAX_WAIT_SEC = 0.55
 
-IMAGE_EXTENSIONS = (".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif", ".jfif")
+IMAGE_EXTENSIONS = (
+    ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif",
+    ".jfif", ".tif", ".tiff", ".ico", ".avif",
+)
 WIN_RESERVED_NAMES = {
     "CON", "PRN", "AUX", "NUL",
     *(f"COM{i}" for i in range(1, 10)),
@@ -59,10 +62,13 @@ CONFIG_FILE = SCRIPT_DIR / "lens_config.json"
 MUTEX_NAME = "Local\\Raymond_GoogleLensService_Mutex_15056"
 
 MD_TABLE_ROW_RE = re.compile(r"^\|\s*\*\*(\d+)\*\*\s*\|")
-NUMERIC_IMG_RE = re.compile(r"^(\d+)$")
-LEGACY_SCREENSHOT_IMG_RE = re.compile(r"^screenshot_(\d+)$", re.IGNORECASE)
+NUMERIC_IMG_RE = re.compile(r"^(\d{1,6})$")
+LEGACY_SCREENSHOT_IMG_RE = re.compile(r"^screenshot_(\d{1,6})$", re.IGNORECASE)
 ROLLOVER_SUFFIX_RE = re.compile(r"^(.*)_([2-9]|[1-9]\d{1,2})$")
-PAUSE_IMG_SEQ_RE = re.compile(r"^(\d+)-\d{8}$")
+# Match 1-6 digit sequence + valid YYYYMMDD date + end or non-digit suffix (e.g. _1, " (1)")
+PAUSE_IMG_SEQ_RE = re.compile(
+    r"^(\d{1,6})-(?:19|20)\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\d|3[01])(?:$|[^0-9])"
+)
 
 
 # ------------------------------------------------------------------------------
@@ -145,7 +151,7 @@ def sanitize_folder_name(raw_name: str) -> str:
 def load_config_dict() -> dict:
     if CONFIG_FILE.exists():
         try:
-            data = json.loads(CONFIG_FILE.read_text(encoding="utf-8"))
+            data = json.loads(CONFIG_FILE.read_text(encoding="utf-8-sig"))
             if isinstance(data, dict):
                 return data
         except Exception:
@@ -154,11 +160,18 @@ def load_config_dict() -> dict:
 
 
 def update_config_dict(**kwargs):
+    tmp = CONFIG_FILE.with_suffix(".json.tmp")
     try:
         data = load_config_dict()
         data.update(kwargs)
-        CONFIG_FILE.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+        os.replace(str(tmp), str(CONFIG_FILE))
     except Exception as e:
+        try:
+            if tmp.exists():
+                tmp.unlink()
+        except OSError:
+            pass
         log(f"update_config_dict error: {e}")
 
 
@@ -198,15 +211,15 @@ def _get_known_folder_path(
                 ("Data1", wintypes.DWORD),
                 ("Data2", wintypes.WORD),
                 ("Data3", wintypes.WORD),
-                ("Data4", wintypes.BYTE * 8),
+                ("Data4", ctypes.c_ubyte * 8),
             ]
 
-        folder_id = GUID(d1, d2, d3, (wintypes.BYTE * 8)(*d4))
+        folder_id = GUID(d1, d2, d3, (ctypes.c_ubyte * 8)(*d4))
         p_path = ctypes.c_wchar_p()
         shell32 = ctypes.WinDLL("shell32", use_last_error=True)
         ole32 = ctypes.WinDLL("ole32", use_last_error=True)
         shell32.SHGetKnownFolderPath.argtypes = [
-            ctypes.POINTER(GUID), wintypes.DWORD, wintypes.HANDLE, ctypes.POINTER(wintypes.c_wchar_p)
+            ctypes.POINTER(GUID), wintypes.DWORD, wintypes.HANDLE, ctypes.POINTER(ctypes.c_wchar_p)
         ]
         shell32.SHGetKnownFolderPath.restype = ctypes.HRESULT
         ole32.CoTaskMemFree.argtypes = [wintypes.LPVOID]
@@ -463,7 +476,7 @@ def get_pause_save_dir(create_if_missing: bool = False) -> Path:
 def get_next_pause_image_index(target_dir: Path) -> int:
     """
     Scan target_dir directly and return max existing sequence number + 1
-    for image files matching '<seq>-<YYYYMMDD>.<ext>'.
+    for image files matching '<1..6 digits>-<YYYYMMDD>[non-digit suffix].<ext>'.
     Global cumulative increment across dates; deleted images never lower max index.
     """
     max_num = 0
@@ -509,7 +522,7 @@ def peek_next_pause_screenshot_name(target_dir: Path, date_str: str | None = Non
 
 
 # ------------------------------------------------------------------------------
-# Non-Paused Capture Config (Unchanged)
+# Non-Paused Capture Config
 # ------------------------------------------------------------------------------
 def load_capture_root_dir_raw() -> str:
     data = load_config_dict()
@@ -627,7 +640,7 @@ def reset_capture_defaults_plan_a():
 
 
 # ------------------------------------------------------------------------------
-# Archive Inspection, Naming & Real-Time Image Counting (Non-Paused Unchanged)
+# Archive Inspection, Naming & Real-Time Image Counting
 # ------------------------------------------------------------------------------
 def get_archive_md_path(archive_dir: Path) -> Path:
     """

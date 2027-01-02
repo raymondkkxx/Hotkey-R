@@ -37,7 +37,7 @@ AHK_DEADZONE_R = 90
 
 DEFAULT_IMAGE_MODE_IDS = {
     "prompt", "gemini", "claude", "openai",
-    "wechat", "google_lens", "snipaste_paste", "padlock",
+    "wechat", "google_lens", "snipaste_paste", "paste_image", "padlock",
 }
 DEFAULT_PURE_FILE_MODE_IDS = {
     "prompt", "gemini", "claude", "openai", "padlock",
@@ -133,6 +133,7 @@ FRIENDLY_LABELS = {
     "wps_tingji": "WPS 听记",
     "az": "AZNude 搜索",
     "code_pack": "CodeContext 代码打包",
+    "paste_image": "粘贴图片为 PNG",
 }
 
 # ------------------------------------------------------------------------------
