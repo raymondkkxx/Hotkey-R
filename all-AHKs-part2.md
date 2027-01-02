@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 2/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2027-01-01 16:50:15  
+> **生成时间**：2027-01-02 22:36:53  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part2.md`（序号 **37 ~ 73** | **37** 个文件 | **13805** 行 | 源码大小 **497.47 KB**）  
-> **全局总计**：共 **3** 卷 | **123** 个模块与脚本 | 总行数：**37534** 行 | 源码总大小：**1416.28 KB**  
+> **当前分卷**：`all-AHKs-part2.md`（序号 **38 ~ 73** | **36** 个文件 | **13610** 行 | 源码大小 **491.84 KB**）  
+> **全局总计**：共 **3** 卷 | **124** 个模块与脚本 | 总行数：**38095** 行 | 源码总大小：**1439.4 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` | 01 ~ 36 | 36 | 10146 | 432.63 |
-| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 37 ~ 73 | 37 | 13805 | 497.47 |
-| 3/3 | `all-AHKs-part3.md` | 74 ~ 123 | 50 | 13583 | 486.18 |
+| 1/3 | `all-AHKs-part1.md` | 01 ~ 37 | 37 | 10395 | 442.94 |
+| 2/3 | `all-AHKs-part2.md` **(当前卷)** | 38 ~ 73 | 36 | 13610 | 491.84 |
+| 3/3 | `all-AHKs-part3.md` | 74 ~ 124 | 51 | 14090 | 504.62 |
 
 ---
 
@@ -21,49 +21,48 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 37 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
-| 38 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 12.23 | 284 |
-| 39 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 15.28 | 565 |
-| 40 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 23.77 | 654 |
-| 41 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 1.51 | 57 |
-| 42 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.35 | 186 |
-| 43 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 10.1 | 285 |
-| 44 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 19.22 | 606 |
-| 45 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
-| 46 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
-| 47 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
-| 48 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
-| 49 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 39.29 | 1044 |
-| 50 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.25 | 554 |
-| 51 | `AzSearch.ahk` | `Z-Modules\browser\AzSearch.ahk` | AutoHotkey 脚本 | 5.21 | 145 |
-| 52 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
-| 53 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
-| 54 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
-| 55 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 14.79 | 355 |
-| 56 | `code_pack_config.json` | `Z-Modules\code-pack\code_pack_config.json` | JSON 配置文件 | 0.25 | 11 |
-| 57 | `codes_pack.py` | `Z-Modules\code-pack\codes_pack.py` | Python 脚本 | 6.69 | 187 |
-| 58 | `run.vbs` | `Z-Modules\code-pack\run.vbs` | VBScript 脚本 | 2.16 | 69 |
-| 59 | `run_test_Python.bat` | `Z-Modules\code-pack\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
-| 60 | `__init__.py` | `Z-Modules\code-pack\modules\__init__.py` | Python 脚本 | 0.41 | 9 |
-| 61 | `config.py` | `Z-Modules\code-pack\modules\config.py` | Python 脚本 | 5.74 | 218 |
-| 62 | `packager.py` | `Z-Modules\code-pack\modules\packager.py` | Python 脚本 | 15.57 | 442 |
-| 63 | `qt_compat.py` | `Z-Modules\code-pack\modules\qt_compat.py` | Python 脚本 | 10.43 | 362 |
-| 64 | `theme.py` | `Z-Modules\code-pack\modules\theme.py` | Python 脚本 | 16.63 | 512 |
-| 65 | `win_utils.py` | `Z-Modules\code-pack\modules\win_utils.py` | Python 脚本 | 14.78 | 428 |
-| 66 | `__init__.py` | `Z-Modules\code-pack\widgets\__init__.py` | Python 脚本 | 0.36 | 14 |
-| 67 | `drop_overlay.py` | `Z-Modules\code-pack\widgets\drop_overlay.py` | Python 脚本 | 3.72 | 116 |
-| 68 | `file_tree.py` | `Z-Modules\code-pack\widgets\file_tree.py` | Python 脚本 | 21.55 | 543 |
-| 69 | `setting_panel.py` | `Z-Modules\code-pack\widgets\setting_panel.py` | Python 脚本 | 7.56 | 198 |
-| 70 | `__init__.py` | `Z-Modules\code-pack\widgets\main_Windows\__init__.py` | Python 脚本 | 0.54 | 13 |
-| 71 | `drag_drop.py` | `Z-Modules\code-pack\widgets\main_Windows\drag_drop.py` | Python 脚本 | 11.16 | 313 |
-| 72 | `pack_actions.py` | `Z-Modules\code-pack\widgets\main_Windows\pack_actions.py` | Python 脚本 | 8.86 | 224 |
-| 73 | `ui_builder.py` | `Z-Modules\code-pack\widgets\main_Windows\ui_builder.py` | Python 脚本 | 18.0 | 502 |
+| 38 | `window_list_server.py` | `Z-Modules\window_list_server.py` | Python 脚本 | 93.93 | 2398 |
+| 39 | `HkAutoReload.ahk` | `Z-Modules\Hotkeys\HkAutoReload.ahk` | AutoHotkey 脚本 | 12.22 | 284 |
+| 40 | `HkFunctionKeys.ahk` | `Z-Modules\Hotkeys\HkFunctionKeys.ahk` | AutoHotkey 脚本 | 15.28 | 565 |
+| 41 | `HkMouseAndSideButtons.ahk` | `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk` | AutoHotkey 脚本 | 23.77 | 654 |
+| 42 | `HkMultiTap.ahk` | `Z-Modules\Hotkeys\HkMultiTap.ahk` | AutoHotkey 脚本 | 1.51 | 57 |
+| 43 | `HkPrefixLayers.ahk` | `Z-Modules\Hotkeys\HkPrefixLayers.ahk` | AutoHotkey 脚本 | 5.35 | 186 |
+| 44 | `HkState.ahk` | `Z-Modules\Hotkeys\HkState.ahk` | AutoHotkey 脚本 | 10.1 | 285 |
+| 45 | `HkWindowAndTile.ahk` | `Z-Modules\Hotkeys\HkWindowAndTile.ahk` | AutoHotkey 脚本 | 19.28 | 606 |
+| 46 | `WtmAutoTile.ahk` | `Z-Modules\WindowTileManager\WtmAutoTile.ahk` | AutoHotkey 脚本 | 28.14 | 743 |
+| 47 | `WtmGeometry.ahk` | `Z-Modules\WindowTileManager\WtmGeometry.ahk` | AutoHotkey 脚本 | 20.64 | 510 |
+| 48 | `WtmPinManager.ahk` | `Z-Modules\WindowTileManager\WtmPinManager.ahk` | AutoHotkey 脚本 | 15.17 | 433 |
+| 49 | `WtmState.ahk` | `Z-Modules\WindowTileManager\WtmState.ahk` | AutoHotkey 脚本 | 7.62 | 196 |
+| 50 | `WtmTileActions.ahk` | `Z-Modules\WindowTileManager\WtmTileActions.ahk` | AutoHotkey 脚本 | 39.29 | 1044 |
+| 51 | `WtmWinUtil.ahk` | `Z-Modules\WindowTileManager\WtmWinUtil.ahk` | AutoHotkey 脚本 | 18.25 | 554 |
+| 52 | `AzSearch.ahk` | `Z-Modules\browser\AzSearch.ahk` | AutoHotkey 脚本 | 5.21 | 145 |
+| 53 | `CalcPlot3DSearch.ahk` | `Z-Modules\browser\CalcPlot3DSearch.ahk` | AutoHotkey 脚本 | 9.73 | 263 |
+| 54 | `KuboSearch.ahk` | `Z-Modules\browser\KuboSearch.ahk` | AutoHotkey 脚本 | 6.48 | 177 |
+| 55 | `PcbSearch.ahk` | `Z-Modules\browser\PcbSearch.ahk` | AutoHotkey 脚本 | 4.36 | 114 |
+| 56 | `SemiconductorSearch.ahk` | `Z-Modules\browser\SemiconductorSearch.ahk` | AutoHotkey 脚本 | 14.79 | 355 |
+| 57 | `code_pack_config.json` | `Z-Modules\code-pack\code_pack_config.json` | JSON 配置文件 | 0.31 | 13 |
+| 58 | `codes_pack.py` | `Z-Modules\code-pack\codes_pack.py` | Python 脚本 | 6.69 | 187 |
+| 59 | `run.vbs` | `Z-Modules\code-pack\run.vbs` | VBScript 脚本 | 4.62 | 132 |
+| 60 | `run_test_Python.bat` | `Z-Modules\code-pack\run_test_Python.bat` | Windows 批处理 | 2.01 | 75 |
+| 61 | `__init__.py` | `Z-Modules\code-pack\modules\__init__.py` | Python 脚本 | 0.41 | 9 |
+| 62 | `config.py` | `Z-Modules\code-pack\modules\config.py` | Python 脚本 | 6.16 | 237 |
+| 63 | `packager.py` | `Z-Modules\code-pack\modules\packager.py` | Python 脚本 | 23.35 | 641 |
+| 64 | `qt_compat.py` | `Z-Modules\code-pack\modules\qt_compat.py` | Python 脚本 | 10.43 | 362 |
+| 65 | `theme.py` | `Z-Modules\code-pack\modules\theme.py` | Python 脚本 | 16.63 | 512 |
+| 66 | `win_utils.py` | `Z-Modules\code-pack\modules\win_utils.py` | Python 脚本 | 14.78 | 428 |
+| 67 | `__init__.py` | `Z-Modules\code-pack\widgets\__init__.py` | Python 脚本 | 0.36 | 14 |
+| 68 | `drop_overlay.py` | `Z-Modules\code-pack\widgets\drop_overlay.py` | Python 脚本 | 3.72 | 116 |
+| 69 | `file_tree.py` | `Z-Modules\code-pack\widgets\file_tree.py` | Python 脚本 | 21.55 | 543 |
+| 70 | `setting_panel.py` | `Z-Modules\code-pack\widgets\setting_panel.py` | Python 脚本 | 7.88 | 202 |
+| 71 | `__init__.py` | `Z-Modules\code-pack\widgets\main_Windows\__init__.py` | Python 脚本 | 0.54 | 13 |
+| 72 | `drag_drop.py` | `Z-Modules\code-pack\widgets\main_Windows\drag_drop.py` | Python 脚本 | 11.16 | 313 |
+| 73 | `pack_actions.py` | `Z-Modules\code-pack\widgets\main_Windows\pack_actions.py` | Python 脚本 | 10.12 | 244 |
 
 ---
 
 ## 💻 本卷代码正文详情 (Part 2/3)
 
-### 37. `Z-Modules\window_list_server.py`
+### 38. `Z-Modules\window_list_server.py`
 
 * **文件名**：`window_list_server.py`
 * **相对路径**：`Z-Modules\window_list_server.py`
@@ -2474,7 +2473,7 @@ if __name__ == "__main__":
 
 ---
 
-### 38. `Z-Modules\Hotkeys\HkAutoReload.ahk`
+### 39. `Z-Modules\Hotkeys\HkAutoReload.ahk`
 
 * **文件名**：`HkAutoReload.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkAutoReload.ahk`
@@ -2725,7 +2724,7 @@ ResolvePythonScriptPath(pyName, fullTitle) {
         A_ScriptDir "\Z-Modules\icon-layout\icon-layout.py",
         IsSet(APP_AssetsGalleryMd) ? APP_AssetsGalleryMd : "",
         IsSet(APP_CodePacker) ? APP_CodePacker : "",
-        A_ScriptDir "\Z-Python\codes\codes_pack\codes_pack.py",
+        A_ScriptDir "\Z-Modules\code-pack\codes_pack.py",
         IsSet(APP_CodePackGeneratorPy) ? APP_CodePackGeneratorPy : "",
         A_ScriptDir "\Z-Python\codes\code-pack-script-generator\code-pack-script-generator.py",
         IsSet(APP_CreateBlank) ? APP_CreateBlank : "",
@@ -2771,7 +2770,7 @@ RestartPythonProcessByScript(scriptName, scriptPath, workDir, restartIfNotFound 
 
 ---
 
-### 39. `Z-Modules\Hotkeys\HkFunctionKeys.ahk`
+### 40. `Z-Modules\Hotkeys\HkFunctionKeys.ahk`
 
 * **文件名**：`HkFunctionKeys.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkFunctionKeys.ahk`
@@ -3349,7 +3348,7 @@ $!Left::NavigateBackUnderMouse(false)
 
 ---
 
-### 40. `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
+### 41. `Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
 
 * **文件名**：`HkMouseAndSideButtons.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkMouseAndSideButtons.ahk`
@@ -4016,7 +4015,7 @@ TriggerCopyQByHotkey() {
 
 ---
 
-### 41. `Z-Modules\Hotkeys\HkMultiTap.ahk`
+### 42. `Z-Modules\Hotkeys\HkMultiTap.ahk`
 
 * **文件名**：`HkMultiTap.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkMultiTap.ahk`
@@ -4086,7 +4085,7 @@ TripleRButtonAction() {
 
 ---
 
-### 42. `Z-Modules\Hotkeys\HkPrefixLayers.ahk`
+### 43. `Z-Modules\Hotkeys\HkPrefixLayers.ahk`
 
 * **文件名**：`HkPrefixLayers.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkPrefixLayers.ahk`
@@ -4285,7 +4284,7 @@ ResetBackslashTapCount() {
 
 ---
 
-### 43. `Z-Modules\Hotkeys\HkState.ahk`
+### 44. `Z-Modules\Hotkeys\HkState.ahk`
 
 * **文件名**：`HkState.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkState.ahk`
@@ -4583,7 +4582,7 @@ NavigateBackUnderMouse(fromSideButton := false) {
 
 ---
 
-### 44. `Z-Modules\Hotkeys\HkWindowAndTile.ahk`
+### 45. `Z-Modules\Hotkeys\HkWindowAndTile.ahk`
 
 * **文件名**：`HkWindowAndTile.ahk`
 * **相对路径**：`Z-Modules\Hotkeys\HkWindowAndTile.ahk`
@@ -4661,7 +4660,7 @@ F2 & a::SysUtils.SmartRun(APP_QuickStart)
 F2 & w::RunChromePWA(URL_WpsSuji)
 F2 & p::Run('explorer.exe "' EnvGet("ProgramData") '\Microsoft\Windows\Start Menu\Programs"')
 F2 & r::Run('explorer.exe "' A_ScriptDir '"')
-F2 & c::LaunchCodePacker()
+F2 & c::TriggerCodePack()  ; 调用 Z-Modules\code-pack.ahk 启动 Z-Modules\code-pack\run.vbs
 
 ; --- 1.1 Win + D 仅最小化/恢复当前鼠标所在屏幕 & Win + H / S / C / G 打开桌面指定项目（$ 强制走键盘钩子，屏蔽系统原功能） ---
 #HotIf !(A_IsSuspended || A_IsPaused || g_IsScriptPaused)
@@ -5202,7 +5201,7 @@ OnArrowKeyDown(dir) {
 
 ---
 
-### 45. `Z-Modules\WindowTileManager\WtmAutoTile.ahk`
+### 46. `Z-Modules\WindowTileManager\WtmAutoTile.ahk`
 
 * **文件名**：`WtmAutoTile.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmAutoTile.ahk`
@@ -5958,7 +5957,7 @@ class WtmAutoTile {
 
 ---
 
-### 46. `Z-Modules\WindowTileManager\WtmGeometry.ahk`
+### 47. `Z-Modules\WindowTileManager\WtmGeometry.ahk`
 
 * **文件名**：`WtmGeometry.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmGeometry.ahk`
@@ -6481,7 +6480,7 @@ class WtmGeometry {
 
 ---
 
-### 47. `Z-Modules\WindowTileManager\WtmPinManager.ahk`
+### 48. `Z-Modules\WindowTileManager\WtmPinManager.ahk`
 
 * **文件名**：`WtmPinManager.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmPinManager.ahk`
@@ -6927,7 +6926,7 @@ class WtmPinManager {
 
 ---
 
-### 48. `Z-Modules\WindowTileManager\WtmState.ahk`
+### 49. `Z-Modules\WindowTileManager\WtmState.ahk`
 
 * **文件名**：`WtmState.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmState.ahk`
@@ -7136,7 +7135,7 @@ class WtmState {
 
 ---
 
-### 49. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
+### 50. `Z-Modules\WindowTileManager\WtmTileActions.ahk`
 
 * **文件名**：`WtmTileActions.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmTileActions.ahk`
@@ -8193,7 +8192,7 @@ class WtmTileActions {
 
 ---
 
-### 50. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
+### 51. `Z-Modules\WindowTileManager\WtmWinUtil.ahk`
 
 * **文件名**：`WtmWinUtil.ahk`
 * **相对路径**：`Z-Modules\WindowTileManager\WtmWinUtil.ahk`
@@ -8760,7 +8759,7 @@ class WtmWinUtil {
 
 ---
 
-### 51. `Z-Modules\browser\AzSearch.ahk`
+### 52. `Z-Modules\browser\AzSearch.ahk`
 
 * **文件名**：`AzSearch.ahk`
 * **相对路径**：`Z-Modules\browser\AzSearch.ahk`
@@ -8918,7 +8917,7 @@ TriggerAzHome(*)   => AzSearch.OpenHome()
 
 ---
 
-### 52. `Z-Modules\browser\CalcPlot3DSearch.ahk`
+### 53. `Z-Modules\browser\CalcPlot3DSearch.ahk`
 
 * **文件名**：`CalcPlot3DSearch.ahk`
 * **相对路径**：`Z-Modules\browser\CalcPlot3DSearch.ahk`
@@ -9194,7 +9193,7 @@ TriggerCalcPlot3DNewWindow(*) => CalcPlot3DSearch.Execute()
 
 ---
 
-### 53. `Z-Modules\browser\KuboSearch.ahk`
+### 54. `Z-Modules\browser\KuboSearch.ahk`
 
 * **文件名**：`KuboSearch.ahk`
 * **相对路径**：`Z-Modules\browser\KuboSearch.ahk`
@@ -9384,7 +9383,7 @@ TriggerKuboHome(*)   => KuboSearch.OpenHome()
 
 ---
 
-### 54. `Z-Modules\browser\PcbSearch.ahk`
+### 55. `Z-Modules\browser\PcbSearch.ahk`
 
 * **文件名**：`PcbSearch.ahk`
 * **相对路径**：`Z-Modules\browser\PcbSearch.ahk`
@@ -9511,7 +9510,7 @@ TriggerPcbSearchAll(*) => PcbSearch.Execute()  ; 兼容 RadialCluster.ahk 旧右
 
 ---
 
-### 55. `Z-Modules\browser\SemiconductorSearch.ahk`
+### 56. `Z-Modules\browser\SemiconductorSearch.ahk`
 
 * **文件名**：`SemiconductorSearch.ahk`
 * **相对路径**：`Z-Modules\browser\SemiconductorSearch.ahk`
@@ -9879,13 +9878,13 @@ TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
 
 ---
 
-### 56. `Z-Modules\code-pack\code_pack_config.json`
+### 57. `Z-Modules\code-pack\code_pack_config.json`
 
 * **文件名**：`code_pack_config.json`
 * **相对路径**：`Z-Modules\code-pack\code_pack_config.json`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\code_pack_config.json`
 * **文件类型**：JSON 配置文件 (`.json`)
-* **代码行数**：11 行
+* **代码行数**：13 行
 
 ````json
 {
@@ -9895,15 +9894,17 @@ TriggerSemiconductorSearch(*) => SemiconductorSearch.SearchFromClipboard()
   "toast_enabled": true,
   "scan_all_text": false,
   "reveal_prompt": false,
+  "include_dir_tree": true,
+  "include_image_index": true,
   "output_dir": "C:\\Users\\raymond\\Desktop",
-  "window_width": 980,
-  "window_height": 720
+  "window_width": 916,
+  "window_height": 703
 }
 ````
 
 ---
 
-### 57. `Z-Modules\code-pack\codes_pack.py`
+### 58. `Z-Modules\code-pack\codes_pack.py`
 
 * **文件名**：`codes_pack.py`
 * **相对路径**：`Z-Modules\code-pack\codes_pack.py`
@@ -10103,19 +10104,20 @@ if __name__ == "__main__":
 
 ---
 
-### 58. `Z-Modules\code-pack\run.vbs`
+### 59. `Z-Modules\code-pack\run.vbs`
 
 * **文件名**：`run.vbs`
 * **相对路径**：`Z-Modules\code-pack\run.vbs`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\run.vbs`
 * **文件类型**：VBScript 脚本 (`.vbs`)
-* **代码行数**：69 行
+* **代码行数**：132 行
 
 ````vbscript
 Option Explicit
 Dim ws, fso, currentDir, folder, file
 Dim pyFileCount, pyFiles(), i, targetPy
 Dim promptText, userInput, chosenIdx
+Dim argStr, argIdx, rawArg, customPy, customPyName, cmdLine
 
 Set ws = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
@@ -10175,17 +10177,79 @@ Else
     Loop
 End If
 
-' 4. 完全静默执行：输出直接丢弃到 nul，绝不生成、绝不弹出任何 log 文件
-ws.Run "cmd /c python """ & targetPy & """ > nul 2>&1", 0, False
+' 4. 解析并转发命令行参数：
+'    - 提取 AHK 传入的 --ahk-py=<路径>（不传给 codes_pack.py，兼容降权后无法继承进程环境变量的场景）
+'    - 其余参数（如资源管理器当前目录、--import 等）按原顺序安全转义并转发
+argStr = ""
+customPy = ""
+For argIdx = 0 To WScript.Arguments.Count - 1
+    rawArg = CStr(WScript.Arguments(argIdx))
+    If LCase(Left(rawArg, 9)) = "--ahk-py=" Then
+        customPy = Trim(Mid(rawArg, 10))
+        If Len(customPy) >= 2 And Left(customPy, 1) = """" And Right(customPy, 1) = """" Then
+            customPy = Mid(customPy, 2, Len(customPy) - 2)
+        End If
+    Else
+        argStr = argStr & " " & QuoteWinArg(rawArg)
+    End If
+Next
+
+' 若命令行未指定，回退读取进程环境变量（兼容外部脚本直接通过环境变量指定）
+If customPy = "" Then
+    customPy = Trim(ws.Environment("Process")("HOTKEYR_CODEPACK_PYTHON"))
+End If
+
+' 5. 优先使用有效 pythonw/pyw 直启（无 cmd 闪窗、规避 PATH 中精简版 Python 劫持）
+'    独立双击 run.vbs 运行时自动回退至默认 python 静默执行，绝不生成 log 文件
+If customPy <> "" And fso.FileExists(customPy) Then
+    customPyName = LCase(fso.GetFileName(customPy))
+    If InStr(customPyName, "pythonw") > 0 Or InStr(customPyName, "pyw") > 0 Then
+        cmdLine = QuoteWinArg(customPy) & " " & QuoteWinArg(targetPy) & argStr
+        ws.Run cmdLine, 0, False
+    Else
+        cmdLine = "cmd /c """ & QuoteWinArg(customPy) & " " & QuoteWinArg(targetPy) & argStr & " > nul 2>&1"""
+        ws.Run cmdLine, 0, False
+    End If
+Else
+    cmdLine = "cmd /c python " & QuoteWinArg(targetPy) & argStr & " > nul 2>&1"
+    ws.Run cmdLine, 0, False
+End If
 
 Set folder = Nothing
 Set fso = Nothing
 Set ws = Nothing
+
+' 按 Windows CommandLineToArgvW 规则转义反斜杠与双引号，避免 "C:\" 吞掉闭合引号
+Function QuoteWinArg(val)
+    Dim s, outStr, backslashes, idx, ch
+    s = CStr(val)
+    outStr = ""
+    backslashes = 0
+    For idx = 1 To Len(s)
+        ch = Mid(s, idx, 1)
+        If ch = "\" Then
+            backslashes = backslashes + 1
+        ElseIf ch = """" Then
+            outStr = outStr & String(backslashes * 2 + 1, "\") & """"
+            backslashes = 0
+        Else
+            If backslashes > 0 Then
+                outStr = outStr & String(backslashes, "\")
+                backslashes = 0
+            End If
+            outStr = outStr & ch
+        End If
+    Next
+    If backslashes > 0 Then
+        outStr = outStr & String(backslashes * 2, "\")
+    End If
+    QuoteWinArg = """" & outStr & """"
+End Function
 ````
 
 ---
 
-### 59. `Z-Modules\code-pack\run_test_Python.bat`
+### 60. `Z-Modules\code-pack\run_test_Python.bat`
 
 * **文件名**：`run_test_Python.bat`
 * **相对路径**：`Z-Modules\code-pack\run_test_Python.bat`
@@ -10273,7 +10337,7 @@ cmd /k
 
 ---
 
-### 60. `Z-Modules\code-pack\modules\__init__.py`
+### 61. `Z-Modules\code-pack\modules\__init__.py`
 
 * **文件名**：`__init__.py`
 * **相对路径**：`Z-Modules\code-pack\modules\__init__.py`
@@ -10295,13 +10359,13 @@ CodeContext 核心与基础设施模块包:
 
 ---
 
-### 61. `Z-Modules\code-pack\modules\config.py`
+### 62. `Z-Modules\code-pack\modules\config.py`
 
 * **文件名**：`config.py`
 * **相对路径**：`Z-Modules\code-pack\modules\config.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\modules\config.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：218 行
+* **代码行数**：237 行
 
 ````python
 # -*- coding: utf-8 -*-
@@ -10371,6 +10435,21 @@ IGNORE_DIRS = {
     "coverage",
     ".pytest_cache",
     ".mypy_cache",
+}
+
+# 常见图片资源后缀 (统一小写比对；.svg 强制仅归入图片索引，不作为代码打包)
+IMAGE_EXTS = {
+    ".png",
+    ".jpg",
+    ".jpeg",
+    ".webp",
+    ".gif",
+    ".ico",
+    ".bmp",
+    ".tif",
+    ".tiff",
+    ".avif",
+    ".svg",
 }
 
 # 扩展名 -> Markdown 代码块语言映射
@@ -10462,6 +10541,8 @@ class AppConfig:
     toast_enabled: bool = True
     scan_all_text: bool = False
     reveal_prompt: bool = False
+    include_dir_tree: bool = True
+    include_image_index: bool = True
     output_dir: str = ""
     window_width: int = DEFAULT_WINDOW_WIDTH
     window_height: int = DEFAULT_WINDOW_HEIGHT
@@ -10490,6 +10571,8 @@ def load_app_config(config_path: Path = CONFIG_FILE) -> AppConfig:
                 "toast_enabled",
                 "scan_all_text",
                 "reveal_prompt",
+                "include_dir_tree",
+                "include_image_index",
             ):
                 setattr(cfg, key, bool(value))
             elif key == "output_dir":
@@ -10526,22 +10609,22 @@ def save_app_config(cfg: AppConfig, config_path: Path = CONFIG_FILE) -> bool:
 
 ---
 
-### 62. `Z-Modules\code-pack\modules\packager.py`
+### 63. `Z-Modules\code-pack\modules\packager.py`
 
 * **文件名**：`packager.py`
 * **相对路径**：`Z-Modules\code-pack\modules\packager.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\modules\packager.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：442 行
+* **代码行数**：641 行
 
 ````python
 # -*- coding: utf-8 -*-
 """
 核心业务引擎 (无 GUI 依赖):
-1. 混合文件/文件夹导入与跨盘符层级保留
+1. 混合文件/文件夹导入与跨盘符层级保留 (代码与图片独立登记)
 2. 二进制检测、元数据统计与 Token 估算
-3. Trie 多级目录树构建与 A-Z 排序
-4. 动态围栏 Markdown 打包与序号命名
+3. Trie 多级目录树构建与 Markdown 混合目录树渲染 (A-Z)
+4. 动态围栏 Markdown 打包、图片资产索引与序号命名
 """
 
 import os
@@ -10551,10 +10634,11 @@ from datetime import datetime
 from pathlib import Path, PurePosixPath
 from typing import Iterable, Optional
 
-from modules.config import IGNORE_DIRS, LANG_MAP, SPECIAL_FILENAMES
+from modules.config import IGNORE_DIRS, IMAGE_EXTS, LANG_MAP, SPECIAL_FILENAMES
 
 _PACK_SEQ_RE = re.compile(r"^codes_pack_(\d+)")
 _IGNORE_DIRS_LOWER = {d.lower() for d in IGNORE_DIRS}
+_IMAGE_EXTS_LOWER = {ext.lower() for ext in IMAGE_EXTS}
 
 
 @dataclass
@@ -10571,6 +10655,16 @@ class CodeFileEntry:
 
 
 @dataclass
+class ImageFileEntry:
+    path: Path
+    name: str
+    rel_path: str
+    size_bytes: int
+    size_label: str
+    ext: str
+
+
+@dataclass
 class TrieNode:
     name: str
     node_key: str
@@ -10580,21 +10674,31 @@ class TrieNode:
 
 
 @dataclass
+class _RenderTreeNode:
+    dirs: dict[str, "_RenderTreeNode"] = field(default_factory=dict)
+    items: list[tuple[str, str]] = field(default_factory=list)  # (sort_name, display_label)
+
+
+@dataclass
 class ImportResult:
     added_count: int = 0
+    added_images_count: int = 0
     skipped_count: int = 0
     ignored_count: int = 0
     added_files: list[Path] = field(default_factory=list)
+    added_images: list[Path] = field(default_factory=list)
 
 
 @dataclass
 class PackMetrics:
     total_files: int = 0
     included_files: int = 0
+    total_images: int = 0
     total_lines: int = 0
     total_chars: int = 0
     total_bytes: int = 0
     est_tokens: int = 0
+    image_bytes: int = 0
 
 
 @dataclass
@@ -10602,6 +10706,7 @@ class PackResult:
     success: bool
     target_path: Optional[Path] = None
     file_count: int = 0
+    image_count: int = 0
     total_lines: int = 0
     content_bytes: int = 0
     error: str = ""
@@ -10626,6 +10731,11 @@ def is_probably_binary(path: Path, sample_size: int = 2048) -> bool:
         return True
 
 
+def is_image_file(path: Path) -> bool:
+    """判断文件后缀是否属于常见图片资源（含 .svg）"""
+    return path.suffix.lower() in _IMAGE_EXTS_LOWER
+
+
 def detect_language(path: Path) -> str:
     """根据后缀或工程文件名推断 Markdown 代码块语言标签"""
     ext = path.suffix.lower()
@@ -10635,7 +10745,9 @@ def detect_language(path: Path) -> str:
 
 
 def is_supported_code_file(path: Path, scan_all_text: bool = False) -> bool:
-    """判断目录扫描时是否收录该文件"""
+    """判断目录扫描时是否收录该代码文件（排除图片后缀，确保 .svg 仅走索引）"""
+    if is_image_file(path):
+        return False
     ext = path.suffix.lower()
     name_lower = path.name.lower()
     if ext in LANG_MAP or name_lower in SPECIAL_FILENAMES:
@@ -10653,6 +10765,72 @@ def choose_markdown_fence(content: str) -> str:
     return "`" * (max(len(m) for m in matches) + 1)
 
 
+def build_directory_tree_text(
+    code_entries: Iterable[CodeFileEntry],
+    image_entries: Iterable[ImageFileEntry] = (),
+) -> str:
+    """
+    构建用于 Markdown 展示的 Unicode 混合目录树（目录优先、同级 A-Z）：
+    - 代码文件直接显示文件名
+    - 图片文件附加 [IMG, 大小] 标识
+    - 自动折叠顶层单一空目录链路，避免冗余缩进
+    """
+    root = _RenderTreeNode()
+    has_any = False
+
+    def _insert(rel_path: str, sort_name: str, label: str) -> None:
+        nonlocal has_any
+        normalized = rel_path.replace("\\", "/")
+        parts = [p for p in PurePosixPath(normalized).parts if p not in ("", "/", ".")]
+        if not parts:
+            parts = [sort_name]
+        curr = root
+        for folder in parts[:-1]:
+            if folder not in curr.dirs:
+                curr.dirs[folder] = _RenderTreeNode()
+            curr = curr.dirs[folder]
+        curr.items.append((sort_name, label))
+        has_any = True
+
+    for entry in code_entries:
+        _insert(entry.rel_path, entry.name, entry.name)
+
+    for img in image_entries:
+        _insert(img.rel_path, img.name, f"{img.name}  [IMG, {img.size_label}]")
+
+    if not has_any:
+        return ""
+
+    curr = root
+    prefix_parts: list[str] = []
+    while len(curr.dirs) == 1 and not curr.items:
+        only_dir_name, only_dir_node = next(iter(curr.dirs.items()))
+        prefix_parts.append(only_dir_name)
+        curr = only_dir_node
+
+    root_label = f"{'/'.join(prefix_parts)}/" if prefix_parts else "."
+    lines: list[str] = [root_label]
+
+    def _walk(node: _RenderTreeNode, prefix: str = "") -> None:
+        children: list[tuple[str, str, Optional[_RenderTreeNode]]] = []
+        for d_name in sorted(node.dirs.keys(), key=str.lower):
+            children.append(("dir", f"{d_name}/", node.dirs[d_name]))
+        for _s_name, disp in sorted(node.items, key=lambda x: (x[0].lower(), x[1].lower())):
+            children.append(("file", disp, None))
+
+        total = len(children)
+        for idx, (kind, disp, sub_node) in enumerate(children):
+            is_last = idx == total - 1
+            connector = "└── " if is_last else "├── "
+            lines.append(f"{prefix}{connector}{disp}")
+            if kind == "dir" and sub_node is not None:
+                ext_prefix = "    " if is_last else "│   "
+                _walk(sub_node, prefix + ext_prefix)
+
+    _walk(curr)
+    return "\n".join(lines)
+
+
 class CodePackagerEngine:
     def __init__(self, project_root: Path, output_dir: Path):
         self.project_root = Path(project_root).resolve()
@@ -10660,6 +10838,7 @@ class CodePackagerEngine:
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
         self.entries: dict[Path, CodeFileEntry] = {}
+        self.image_entries: dict[Path, ImageFileEntry] = {}
         self.last_generated_file: Optional[Path] = None
 
     def set_project_root(self, new_root: Path) -> None:
@@ -10701,7 +10880,11 @@ class CodePackagerEngine:
                 pass
 
         candidate = file_path.name
-        existing_rels = {e.rel_path for p, e in self.entries.items() if p != file_path}
+        existing_rels = {
+            e.rel_path for p, e in self.entries.items() if p != file_path
+        } | {
+            e.rel_path for p, e in self.image_entries.items() if p != file_path
+        }
         if candidate not in existing_rels:
             return candidate
 
@@ -10711,15 +10894,13 @@ class CodePackagerEngine:
 
         return file_path.as_posix().replace(":", "")
 
-    def _register_file(
+    def _register_image(
         self,
         file_path: Path,
         anchor_dir: Optional[Path] = None,
-        allow_unknown_ext: bool = False,
-        scan_all_text: bool = False,
     ) -> str:
         """
-        注册单个文件。
+        注册单个图片资源（轻量版，仅记录路径、格式与大小，不读取文件内容）。
         返回值: "added" | "skipped" | "ignored"
         """
         try:
@@ -10728,6 +10909,47 @@ class CodePackagerEngine:
             return "ignored"
 
         if not resolved.is_file():
+            return "ignored"
+        if not is_image_file(resolved):
+            return "ignored"
+        if resolved in self.image_entries:
+            return "skipped"
+
+        try:
+            size_bytes = resolved.stat().st_size
+        except OSError:
+            return "ignored"
+
+        rel_path = self._resolve_rel_path(resolved, anchor_dir=anchor_dir)
+        self.image_entries[resolved] = ImageFileEntry(
+            path=resolved,
+            name=resolved.name,
+            rel_path=rel_path,
+            size_bytes=size_bytes,
+            size_label=format_size(size_bytes),
+            ext=resolved.suffix.lower(),
+        )
+        return "added"
+
+    def _register_file(
+        self,
+        file_path: Path,
+        anchor_dir: Optional[Path] = None,
+        allow_unknown_ext: bool = False,
+        scan_all_text: bool = False,
+    ) -> str:
+        """
+        注册单个代码/文本文件。
+        返回值: "added" | "skipped" | "ignored"
+        """
+        try:
+            resolved = file_path.resolve()
+        except Exception:
+            return "ignored"
+
+        if not resolved.is_file():
+            return "ignored"
+        if is_image_file(resolved):
             return "ignored"
         if resolved in self.entries:
             return "skipped"
@@ -10786,18 +11008,28 @@ class CodePackagerEngine:
                 continue
 
             if target.is_file():
-                status = self._register_file(
-                    target,
-                    anchor_dir=None,
-                    allow_unknown_ext=True,
-                )
-                if status == "added":
-                    res.added_count += 1
-                    res.added_files.append(target)
-                elif status == "skipped":
-                    res.skipped_count += 1
+                if is_image_file(target):
+                    status = self._register_image(target, anchor_dir=None)
+                    if status == "added":
+                        res.added_images_count += 1
+                        res.added_images.append(target)
+                    elif status == "skipped":
+                        res.skipped_count += 1
+                    else:
+                        res.ignored_count += 1
                 else:
-                    res.ignored_count += 1
+                    status = self._register_file(
+                        target,
+                        anchor_dir=None,
+                        allow_unknown_ext=True,
+                    )
+                    if status == "added":
+                        res.added_count += 1
+                        res.added_files.append(target)
+                    elif status == "skipped":
+                        res.skipped_count += 1
+                    else:
+                        res.ignored_count += 1
 
             elif target.is_dir():
                 for root_str, dirs, files in os.walk(target):
@@ -10809,24 +11041,34 @@ class CodePackagerEngine:
                     root_path = Path(root_str)
                     for fname in sorted(files, key=str.lower):
                         f_path = root_path / fname
-                        status = self._register_file(
-                            f_path,
-                            anchor_dir=target,
-                            allow_unknown_ext=False,
-                            scan_all_text=scan_all_text,
-                        )
-                        if status == "added":
-                            res.added_count += 1
-                            res.added_files.append(f_path.resolve())
-                        elif status == "skipped":
-                            res.skipped_count += 1
+                        if is_image_file(f_path):
+                            status = self._register_image(f_path, anchor_dir=target)
+                            if status == "added":
+                                res.added_images_count += 1
+                                res.added_images.append(f_path.resolve())
+                            elif status == "skipped":
+                                res.skipped_count += 1
+                            else:
+                                res.ignored_count += 1
                         else:
-                            res.ignored_count += 1
+                            status = self._register_file(
+                                f_path,
+                                anchor_dir=target,
+                                allow_unknown_ext=False,
+                                scan_all_text=scan_all_text,
+                            )
+                            if status == "added":
+                                res.added_count += 1
+                                res.added_files.append(f_path.resolve())
+                            elif status == "skipped":
+                                res.skipped_count += 1
+                            else:
+                                res.ignored_count += 1
 
         return res
 
     def build_trie(self) -> TrieNode:
-        """根据当前 entries 构建多级目录树数据结构 (供 UI 树形视图渲染)"""
+        """根据当前代码 entries 构建多级目录树数据结构 (供 UI 树形视图渲染)"""
         root = TrieNode(name="", node_key="")
 
         for p, entry in self.entries.items():
@@ -10850,18 +11092,21 @@ class CodePackagerEngine:
         return root
 
     def calculate_metrics(self) -> PackMetrics:
-        """计算当前已选中文件的数量、行数、字符数、字节数与 Token 估算"""
+        """计算当前已选中代码文件的行数/字符/字节/Token 估算及图片统计"""
         inc = [e for e in self.entries.values() if e.included]
         total_lines = sum(e.lines for e in inc)
         total_chars = sum(e.chars for e in inc)
         total_bytes = sum(e.size_bytes for e in inc)
+        image_bytes = sum(img.size_bytes for img in self.image_entries.values())
         return PackMetrics(
             total_files=len(self.entries),
             included_files=len(inc),
+            total_images=len(self.image_entries),
             total_lines=total_lines,
             total_chars=total_chars,
             total_bytes=total_bytes,
             est_tokens=int(total_chars / 3.2),
+            image_bytes=image_bytes,
         )
 
     def calculate_next_filename(self) -> str:
@@ -10890,8 +11135,13 @@ class CodePackagerEngine:
         )
         return existing[0] if existing else None
 
-    def generate_markdown_pack(self, target_path: Optional[Path] = None) -> PackResult:
-        """将所有已勾选项打包为单个 Markdown 文件"""
+    def generate_markdown_pack(
+        self,
+        target_path: Optional[Path] = None,
+        include_dir_tree: bool = True,
+        include_image_index: bool = True,
+    ) -> PackResult:
+        """将所有已勾选代码文件与可选的目录树、图片索引打包为单个 Markdown 文件"""
         active = [e for e in self.entries.values() if e.included]
         if not active:
             return PackResult(success=False, error="当前未勾选任何文件。")
@@ -10900,7 +11150,19 @@ class CodePackagerEngine:
         out_path = Path(target_path) if target_path else (self.output_dir / self.calculate_next_filename())
 
         sorted_active = sorted(active, key=lambda e: (e.rel_path.lower(), e.name.lower()))
+        sorted_images = (
+            sorted(self.image_entries.values(), key=lambda e: (e.rel_path.lower(), e.name.lower()))
+            if include_image_index
+            else []
+        )
         metrics = self.calculate_metrics()
+
+        summary_parts = [f"{metrics.included_files} files"]
+        if sorted_images:
+            summary_parts.append(f"{len(sorted_images)} images")
+        summary_parts.append(f"{metrics.total_lines:,} lines")
+        summary_parts.append(f"~{metrics.est_tokens:,} tokens")
+        summary_line = " · ".join(summary_parts)
 
         try:
             parts: list[str] = [
@@ -10908,10 +11170,28 @@ class CodePackagerEngine:
                 f"- **Generated At**: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n",
                 f"- **Root Workspace**: `{self.project_root.as_posix()}`\n",
                 f"- **Output Location**: `{out_path.as_posix()}`\n",
-                f"- **Summary**: {metrics.included_files} files · {metrics.total_lines:,} lines · ~{metrics.est_tokens:,} tokens\n\n",
-                "## Included Files Index (A-Z)\n",
+                f"- **Summary**: {summary_line}\n\n",
             ]
 
+            if include_dir_tree:
+                tree_text = build_directory_tree_text(sorted_active, sorted_images)
+                if tree_text:
+                    tree_fence = choose_markdown_fence(tree_text)
+                    parts.append("## Directory Structure\n\n")
+                    parts.append(f"{tree_fence}text\n{tree_text}\n{tree_fence}\n\n")
+
+            if include_image_index and sorted_images:
+                img_total_bytes = sum(img.size_bytes for img in sorted_images)
+                parts.append("## Image Assets Index\n\n")
+                parts.append(f"Total: {len(sorted_images)} images · {format_size(img_total_bytes)}\n\n")
+                parts.append("| # | Relative Path | Format | Size |\n")
+                parts.append("|---|---------------|--------|------|\n")
+                for idx, img in enumerate(sorted_images, 1):
+                    fmt = img.ext.lstrip(".").upper() or "IMAGE"
+                    parts.append(f"| {idx} | `{img.rel_path}` | `{fmt}` | {img.size_label} |\n")
+                parts.append("\n")
+
+            parts.append("## Included Files Index (A-Z)\n")
             for entry in sorted_active:
                 parts.append(f"- `{entry.rel_path}` ({entry.lines} lines, {entry.size_label})\n")
 
@@ -10938,6 +11218,7 @@ class CodePackagerEngine:
                 success=True,
                 target_path=out_path,
                 file_count=len(sorted_active),
+                image_count=len(sorted_images),
                 total_lines=metrics.total_lines,
                 content_bytes=len(full_content.encode("utf-8")),
             )
@@ -10977,11 +11258,12 @@ class CodePackagerEngine:
 
     def clear_all(self) -> None:
         self.entries.clear()
+        self.image_entries.clear()
 ````
 
 ---
 
-### 63. `Z-Modules\code-pack\modules\qt_compat.py`
+### 64. `Z-Modules\code-pack\modules\qt_compat.py`
 
 * **文件名**：`qt_compat.py`
 * **相对路径**：`Z-Modules\code-pack\modules\qt_compat.py`
@@ -11356,7 +11638,7 @@ def run_qt_app(app: QApplication) -> int:
 
 ---
 
-### 64. `Z-Modules\code-pack\modules\theme.py`
+### 65. `Z-Modules\code-pack\modules\theme.py`
 
 * **文件名**：`theme.py`
 * **相对路径**：`Z-Modules\code-pack\modules\theme.py`
@@ -11881,7 +12163,7 @@ def make_tree_icon(kind: str, is_dark: bool, active: bool = True) -> QIcon:
 
 ---
 
-### 65. `Z-Modules\code-pack\modules\win_utils.py`
+### 66. `Z-Modules\code-pack\modules\win_utils.py`
 
 * **文件名**：`win_utils.py`
 * **相对路径**：`Z-Modules\code-pack\modules\win_utils.py`
@@ -12322,7 +12604,7 @@ def send_toast_notification(
 
 ---
 
-### 66. `Z-Modules\code-pack\widgets\__init__.py`
+### 67. `Z-Modules\code-pack\widgets\__init__.py`
 
 * **文件名**：`__init__.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\__init__.py`
@@ -12349,7 +12631,7 @@ __all__ = [
 
 ---
 
-### 67. `Z-Modules\code-pack\widgets\drop_overlay.py`
+### 68. `Z-Modules\code-pack\widgets\drop_overlay.py`
 
 * **文件名**：`drop_overlay.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\drop_overlay.py`
@@ -12478,7 +12760,7 @@ class DropOverlay(QWidget):
 
 ---
 
-### 68. `Z-Modules\code-pack\widgets\file_tree.py`
+### 69. `Z-Modules\code-pack\widgets\file_tree.py`
 
 * **文件名**：`file_tree.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\file_tree.py`
@@ -13034,20 +13316,20 @@ class FileTreeWidget(QTreeWidget):
 
 ---
 
-### 69. `Z-Modules\code-pack\widgets\setting_panel.py`
+### 70. `Z-Modules\code-pack\widgets\setting_panel.py`
 
 * **文件名**：`setting_panel.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\setting_panel.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\widgets\setting_panel.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：198 行
+* **代码行数**：202 行
 
 ````python
 # -*- coding: utf-8 -*-
 """
 可折叠 Setting 设置面板 (参考 window_list_server.py):
 - 透明度滑块 (0% 白底实体 / 1%~95% 深灰黑通透玻璃) 与快捷预设
-- 常用行为开关: 置顶窗口 / 自动复制文件对象 / 扫描全部文本 / 15057 通知 / 完成后询问定位
+- 常用行为开关: 置顶窗口 / 自动复制文件对象 / 扫描全部文本 / 15057 通知 / 完成后询问定位 / 目录树 / 图片索引
 """
 
 from modules.config import AppConfig, clamp_transparency
@@ -13149,7 +13431,7 @@ class SettingPanel(QFrame):
         self.divider.setFixedHeight(1)
         root.addWidget(self.divider)
 
-        # ---- 行为开关组 (两行布局，适配最小窗口宽度) ----
+        # ---- 行为开关组 (三行布局，适配最小窗口宽度) ----
         self.option_checks: dict[str, QCheckBox] = {}
         options_rows = [
             [
@@ -13160,6 +13442,10 @@ class SettingPanel(QFrame):
             [
                 ("toast_enabled", "15057 Toast 通知", "向伴随通知服务推送状态提示"),
                 ("reveal_prompt", "打包后询问定位", "完成后弹窗询问是否在资源管理器选中文件"),
+            ],
+            [
+                ("include_dir_tree", "生成目录树", "在 Markdown 开头生成混合目录树（代码与 [IMG] 图片）"),
+                ("include_image_index", "生成图片索引", "扫描并独立列出图片索引表（含 .svg，仅索引不打包内容）"),
             ],
         ]
 
@@ -13245,7 +13531,7 @@ class SettingPanel(QFrame):
 
 ---
 
-### 70. `Z-Modules\code-pack\widgets\main_Windows\__init__.py`
+### 71. `Z-Modules\code-pack\widgets\main_Windows\__init__.py`
 
 * **文件名**：`__init__.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\__init__.py`
@@ -13271,7 +13557,7 @@ __all__ = ["CodePackMainWindow"]
 
 ---
 
-### 71. `Z-Modules\code-pack\widgets\main_Windows\drag_drop.py`
+### 72. `Z-Modules\code-pack\widgets\main_Windows\drag_drop.py`
 
 * **文件名**：`drag_drop.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\drag_drop.py`
@@ -13597,19 +13883,19 @@ class DragDropController:
 
 ---
 
-### 72. `Z-Modules\code-pack\widgets\main_Windows\pack_actions.py`
+### 73. `Z-Modules\code-pack\widgets\main_Windows\pack_actions.py`
 
 * **文件名**：`pack_actions.py`
 * **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\pack_actions.py`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\widgets\main_Windows\pack_actions.py`
 * **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：224 行
+* **代码行数**：244 行
 
 ````python
 # -*- coding: utf-8 -*-
 """
 业务交互动作控制器:
-- 文件夹/文件导入与树刷新
+- 文件夹/文件导入与树刷新 (同步展示图片索引数)
 - 工作区根目录与导出目录切换
 - 批量全选 / 全不选 / 反选 / 清空
 - Markdown 打包、CF_HDROP 文件对象自动写入剪贴板与资源管理器定位
@@ -13659,17 +13945,25 @@ class PackActionsController:
         self._tree.rebuild()
         self._on_refresh_metrics()
 
-        parts = [f"{source_label}新增 {res.added_count} 个文件"]
+        parts: list[str] = []
+        if res.added_count > 0 or res.added_images_count == 0:
+            parts.append(f"{source_label}新增 {res.added_count} 个文件")
+        if res.added_images_count > 0:
+            parts.append(f"索引图片 {res.added_images_count} 张")
         if res.skipped_count > 0:
             parts.append(f"跳过重复 {res.skipped_count}")
         if res.ignored_count > 0:
             parts.append(f"忽略不支持/二进制 {res.ignored_count}")
         msg = " · ".join(parts)
 
-        accent = "primary" if res.added_count > 0 else "orange"
+        accent = "primary" if (res.added_count > 0 or res.added_images_count > 0) else "orange"
         self._on_status(msg, accent)
-        if res.added_count > 0:
+        if res.added_count > 0 and res.added_images_count > 0:
+            self._on_notify(f"已导入 {res.added_count} 个文件 · 索引 {res.added_images_count} 张图片", "success")
+        elif res.added_count > 0:
             self._on_notify(f"已导入 {res.added_count} 个文件", "success")
+        elif res.added_images_count > 0:
+            self._on_notify(f"已索引 {res.added_images_count} 张图片", "info")
 
     def select_folder_dialog(self) -> None:
         target = QFileDialog.getExistingDirectory(
@@ -13701,14 +13995,20 @@ class PackActionsController:
             return
         new_root = Path(target).resolve()
         self._engine.set_project_root(new_root)
-        # 对落在新基准目录内的条目重算相对路径，外部目录保留原有层级
+        # 对落在新基准目录内的代码与图片条目重算相对路径，外部目录保留原有层级
         for p, entry in self._engine.entries.items():
             try:
                 entry.rel_path = p.relative_to(new_root).as_posix()
             except ValueError:
                 pass
+        for p, img_entry in self._engine.image_entries.items():
+            try:
+                img_entry.rel_path = p.relative_to(new_root).as_posix()
+            except ValueError:
+                pass
         self._on_refresh_workspace()
         self._tree.rebuild()
+        self._on_refresh_metrics()
         self._on_status(f"已切换基准目录: {new_root.name}", "primary")
 
     def change_output_directory(self) -> None:
@@ -13747,16 +14047,19 @@ class PackActionsController:
         self._on_status("已反转勾选状态", "primary")
 
     def clear_all(self) -> None:
-        if not self._engine.entries:
+        if not self._engine.entries and not self._engine.image_entries:
             return
         self._engine.clear_all()
         self._tree.rebuild()
         self._on_refresh_metrics()
-        self._on_status("列表已清空 · 可继续拖入新文件或文件夹", "normal")
+        self._on_status("列表与图片索引已清空 · 可继续拖入新文件或文件夹", "normal")
 
     # -------------------- 打包、剪贴板文件复制与定位 --------------------
     def generate_and_copy_pack(self) -> None:
-        result = self._engine.generate_markdown_pack()
+        result = self._engine.generate_markdown_pack(
+            include_dir_tree=self._config.include_dir_tree,
+            include_image_index=self._config.include_image_index,
+        )
         if not result.success or result.target_path is None:
             msg = result.error or "未知错误"
             self._on_status(f"打包失败: {msg}", "rose")
@@ -13769,10 +14072,11 @@ class PackActionsController:
             copied = copy_file_object_to_clipboard(target, hwnd=0)
 
         self._on_refresh_metrics()
+        img_suffix = f", {result.image_count} images" if result.image_count > 0 else ""
 
         if self._config.auto_copy_file:
             if copied:
-                msg = f"已生成并复制 .md 文件对象: {target.name} ({result.file_count} files) · 可直接 Ctrl+V"
+                msg = f"已生成并复制 .md 文件对象: {target.name} ({result.file_count} files{img_suffix}) · 可直接 Ctrl+V"
                 self._on_status(msg, "rose")
                 self._on_notify(f"已打包并复制文件: {target.name}", "success")
             else:
@@ -13780,7 +14084,7 @@ class PackActionsController:
                 self._on_status(msg, "orange")
                 self._on_notify(msg, "warning")
         else:
-            msg = f"已保存: {target.name} ({result.file_count} files)"
+            msg = f"已保存: {target.name} ({result.file_count} files{img_suffix})"
             self._on_status(msg, "primary")
             self._on_notify(msg, "info")
 
@@ -13790,12 +14094,14 @@ class PackActionsController:
                 if copied
                 else ("已关闭自动复制文件对象。" if not self._config.auto_copy_file else "文件已保存，但剪贴板写入失败。")
             )
+            img_line = f"索引图片: {result.image_count} 张\n" if result.image_count > 0 else ""
             ans = QMessageBox.question(
                 self._window,
                 "打包完成",
                 f"生成文件: {target.name}\n"
                 f"保存路径: {target.parent}\n"
-                f"包含文件: {result.file_count} 个 · {result.total_lines:,} 行\n\n"
+                f"包含文件: {result.file_count} 个 · {result.total_lines:,} 行\n"
+                f"{img_line}\n"
                 f"{copy_note}\n\n"
                 "是否在资源管理器中定位并选中该文件？",
                 MSG_YES | MSG_NO,
@@ -13830,521 +14136,6 @@ class PackActionsController:
     def reveal_target(self, target) -> None:
         if isinstance(target, Path):
             reveal_in_explorer(target)
-````
-
----
-
-### 73. `Z-Modules\code-pack\widgets\main_Windows\ui_builder.py`
-
-* **文件名**：`ui_builder.py`
-* **相对路径**：`Z-Modules\code-pack\widgets\main_Windows\ui_builder.py`
-* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack\widgets\main_Windows\ui_builder.py`
-* **文件类型**：Python 脚本 (`.py`)
-* **代码行数**：502 行
-
-````python
-# -*- coding: utf-8 -*-
-"""
-主窗口界面构建与主题应用模块:
-- 装配无边框卡片、标题栏、工作区信息条、Setting 面板、筛选栏、树视图、工具栏与底栏
-- 统一管理 ThemeTokens -> QSS 样式映射与状态文案/统计胶囊刷新
-"""
-
-from __future__ import annotations
-
-from dataclasses import dataclass
-from pathlib import Path
-
-from modules.config import APP_NAME, APP_SUBTITLE, AppConfig
-from modules.packager import CodePackagerEngine
-from modules.qt_compat import (
-    CURSOR_POINTER,
-    CURSOR_SIZEALL,
-    FOCUS_NO,
-    SP_EXPANDING,
-    SP_PREFERRED,
-    QColor,
-    QFrame,
-    QGraphicsDropShadowEffect,
-    QHBoxLayout,
-    QLabel,
-    QLineEdit,
-    QPushButton,
-    QVBoxLayout,
-    QWidget,
-    make_ui_font,
-)
-from modules.theme import (
-    ThemeTokens,
-    button_qss,
-    card_qss,
-    path_tag_qss,
-    pill_badge_qss,
-    search_input_qss,
-)
-from widgets.drop_overlay import DropOverlay
-from widgets.file_tree import FileTreeWidget
-from widgets.setting_panel import SettingPanel
-
-
-def elide_middle(text: str, max_len: int = 38) -> str:
-    """长路径中间省略，保留盘符头部与末端目录名"""
-    if len(text) <= max_len:
-        return text
-    keep = max(8, (max_len - 5) // 2)
-    return f"{text[:keep]} ... {text[-keep:]}"
-
-
-@dataclass
-class MainWindowUI:
-    outer_layout: QVBoxLayout
-    card: QWidget
-    shadow_effect: QGraphicsDropShadowEffect
-
-    header_bar: QWidget
-    lbl_title: QLabel
-    lbl_subtitle: QLabel
-    pill_target: QLabel
-    btn_pin: QPushButton
-    btn_setting: QPushButton
-    btn_min: QPushButton
-    btn_max: QPushButton
-    btn_close: QPushButton
-
-    workspace_bar: QWidget
-    lbl_root_key: QLabel
-    lbl_root_val: QLabel
-    btn_change_root: QPushButton
-    lbl_out_key: QLabel
-    lbl_out_val: QLabel
-    btn_change_out: QPushButton
-
-    setting_panel: SettingPanel
-
-    search_input: QLineEdit
-    pill_count: QLabel
-    pill_lines: QLabel
-    pill_tokens: QLabel
-
-    tree_frame: QFrame
-    tree: FileTreeWidget
-
-    btn_add_dir: QPushButton
-    btn_add_files: QPushButton
-    btn_expand: QPushButton
-    btn_collapse: QPushButton
-    btn_sel_all: QPushButton
-    btn_desel_all: QPushButton
-    btn_invert: QPushButton
-    btn_clear: QPushButton
-
-    bottom_divider: QFrame
-    lbl_status: QLabel
-    btn_reveal: QPushButton
-    btn_copy_latest: QPushButton
-    btn_pack: QPushButton
-
-    drop_overlay: DropOverlay
-
-
-def build_main_window_ui(
-    window: QWidget,
-    config: AppConfig,
-    engine: CodePackagerEngine,
-) -> MainWindowUI:
-    """构建主窗口全部子控件与布局，返回集中引用容器"""
-    outer_layout = QVBoxLayout(window)
-    outer_layout.setContentsMargins(10, 10, 10, 10)
-
-    card = QWidget(window)
-    card.setObjectName("mainCard")
-    card.setMouseTracking(True)
-
-    shadow_effect = QGraphicsDropShadowEffect(window)
-    shadow_effect.setBlurRadius(26)
-    shadow_effect.setOffset(0, 6)
-    shadow_effect.setColor(QColor(24, 24, 27, 48))
-    card.setGraphicsEffect(shadow_effect)
-
-    card_layout = QVBoxLayout(card)
-    card_layout.setContentsMargins(14, 12, 14, 12)
-    card_layout.setSpacing(8)
-
-    # ---------------- 1. 顶部可拖动标题栏 ----------------
-    header_bar = QWidget(card)
-    header_bar.setMouseTracking(True)
-    header_bar.setCursor(CURSOR_SIZEALL)
-    header_row = QHBoxLayout(header_bar)
-    header_row.setContentsMargins(2, 0, 0, 0)
-    header_row.setSpacing(7)
-
-    lbl_title = QLabel(APP_NAME, header_bar)
-    lbl_title.setFont(make_ui_font(12, bold=True))
-
-    lbl_subtitle = QLabel(APP_SUBTITLE, header_bar)
-    lbl_subtitle.setFont(make_ui_font(8, bold=False))
-
-    pill_target = QLabel("", header_bar)
-    pill_target.setFont(make_ui_font(8, bold=True))
-
-    btn_pin = QPushButton("Pin" if config.always_on_top else "Unpin", header_bar)
-    btn_pin.setCursor(CURSOR_POINTER)
-    btn_pin.setFocusPolicy(FOCUS_NO)
-    btn_pin.setFont(make_ui_font(8, bold=True))
-    btn_pin.setToolTip("切换窗口置顶状态 (默认置顶，方便连续拖放文件)")
-
-    btn_setting = QPushButton("setting", header_bar)
-    btn_setting.setCursor(CURSOR_POINTER)
-    btn_setting.setFocusPolicy(FOCUS_NO)
-    btn_setting.setFont(make_ui_font(8, bold=True))
-    btn_setting.setToolTip("展开/收起透明度与偏好设置")
-
-    btn_min = QPushButton("—", header_bar)
-    btn_min.setFixedSize(28, 24)
-    btn_min.setCursor(CURSOR_POINTER)
-    btn_min.setFocusPolicy(FOCUS_NO)
-    btn_min.setFont(make_ui_font(9, bold=True))
-    btn_min.setToolTip("最小化")
-
-    btn_max = QPushButton("□", header_bar)
-    btn_max.setFixedSize(28, 24)
-    btn_max.setCursor(CURSOR_POINTER)
-    btn_max.setFocusPolicy(FOCUS_NO)
-    btn_max.setFont(make_ui_font(9.5, bold=True))
-    btn_max.setToolTip("最大化 / 还原")
-
-    btn_close = QPushButton("×", header_bar)
-    btn_close.setFixedSize(30, 24)
-    btn_close.setCursor(CURSOR_POINTER)
-    btn_close.setFocusPolicy(FOCUS_NO)
-    btn_close.setFont(make_ui_font(12, bold=True))
-    btn_close.setToolTip("退出")
-
-    header_row.addWidget(lbl_title)
-    header_row.addWidget(lbl_subtitle)
-    header_row.addStretch(1)
-    header_row.addWidget(pill_target)
-    header_row.addWidget(btn_pin)
-    header_row.addWidget(btn_setting)
-    header_row.addWidget(btn_min)
-    header_row.addWidget(btn_max)
-    header_row.addWidget(btn_close)
-    card_layout.addWidget(header_bar)
-
-    # ---------------- 2. 工作区与导出目录信息条 ----------------
-    workspace_bar = QWidget(card)
-    ws_row = QHBoxLayout(workspace_bar)
-    ws_row.setContentsMargins(2, 0, 2, 0)
-    ws_row.setSpacing(6)
-
-    lbl_root_key = QLabel("Root:", workspace_bar)
-    lbl_root_key.setFont(make_ui_font(8, bold=True))
-    lbl_root_val = QLabel("", workspace_bar)
-    lbl_root_val.setFont(make_ui_font(8, bold=False))
-
-    btn_change_root = QPushButton("Switch", workspace_bar)
-    btn_change_root.setCursor(CURSOR_POINTER)
-    btn_change_root.setFocusPolicy(FOCUS_NO)
-    btn_change_root.setFont(make_ui_font(7.5, bold=True))
-    btn_change_root.setToolTip("切换工作区基准目录 (影响相对路径计算)")
-
-    lbl_out_key = QLabel("Export:", workspace_bar)
-    lbl_out_key.setFont(make_ui_font(8, bold=True))
-    lbl_out_val = QLabel("", workspace_bar)
-    lbl_out_val.setFont(make_ui_font(8, bold=False))
-
-    btn_change_out = QPushButton("Change", workspace_bar)
-    btn_change_out.setCursor(CURSOR_POINTER)
-    btn_change_out.setFocusPolicy(FOCUS_NO)
-    btn_change_out.setFont(make_ui_font(7.5, bold=True))
-    btn_change_out.setToolTip("更改生成的 Markdown 导出目录")
-
-    ws_row.addWidget(lbl_root_key)
-    ws_row.addWidget(lbl_root_val)
-    ws_row.addWidget(btn_change_root)
-    ws_row.addSpacing(10)
-    ws_row.addWidget(lbl_out_key)
-    ws_row.addWidget(lbl_out_val)
-    ws_row.addWidget(btn_change_out)
-    ws_row.addStretch(1)
-    card_layout.addWidget(workspace_bar)
-
-    # ---------------- 3. 可折叠 Setting 设置面板 ----------------
-    setting_panel = SettingPanel(config, card)
-    card_layout.addWidget(setting_panel)
-
-    # ---------------- 4. 无边框搜索框 + 统计胶囊 ----------------
-    filter_row = QHBoxLayout()
-    filter_row.setContentsMargins(0, 0, 0, 0)
-    filter_row.setSpacing(6)
-
-    search_input = QLineEdit(card)
-    search_input.setFont(make_ui_font(8.8, bold=False))
-    search_input.setPlaceholderText("filter files or folders (Ctrl+F)")
-    search_input.setClearButtonEnabled(True)
-
-    pill_count = QLabel("Selected: 0 / 0", card)
-    pill_count.setFont(make_ui_font(8, bold=True))
-
-    pill_lines = QLabel("Lines: 0", card)
-    pill_lines.setFont(make_ui_font(8, bold=True))
-
-    pill_tokens = QLabel("Tokens: ~0", card)
-    pill_tokens.setFont(make_ui_font(8, bold=True))
-
-    filter_row.addWidget(search_input, 1)
-    filter_row.addWidget(pill_count)
-    filter_row.addWidget(pill_lines)
-    filter_row.addWidget(pill_tokens)
-    card_layout.addLayout(filter_row)
-
-    # ---------------- 5. 多级可折叠三态勾选树 ----------------
-    tree_frame = QFrame(card)
-    tree_frame.setObjectName("treeContainer")
-    tree_box = QVBoxLayout(tree_frame)
-    tree_box.setContentsMargins(4, 4, 4, 4)
-
-    tree = FileTreeWidget(engine, tree_frame)
-    tree_box.addWidget(tree)
-    card_layout.addWidget(tree_frame, 1)
-
-    # ---------------- 6. 快捷导入与树操作工具栏 ----------------
-    toolbar_row = QHBoxLayout()
-    toolbar_row.setContentsMargins(0, 0, 0, 0)
-    toolbar_row.setSpacing(6)
-
-    btn_add_dir = QPushButton("导入文件夹", card)
-    btn_add_dir.setToolTip("选择目录递归扫描 (Ctrl+O) · 也支持直接拖入多个文件夹")
-
-    btn_add_files = QPushButton("添加文件", card)
-    btn_add_files.setToolTip("多选添加任意文本/代码文件 (Ctrl+Shift+O)")
-
-    btn_expand = QPushButton("展开", card)
-    btn_collapse = QPushButton("折叠", card)
-    btn_sel_all = QPushButton("全选", card)
-    btn_desel_all = QPushButton("全不选", card)
-    btn_invert = QPushButton("反选", card)
-    btn_clear = QPushButton("清空", card)
-
-    for btn in (
-        btn_add_dir,
-        btn_add_files,
-        btn_expand,
-        btn_collapse,
-        btn_sel_all,
-        btn_desel_all,
-        btn_invert,
-        btn_clear,
-    ):
-        btn.setCursor(CURSOR_POINTER)
-        btn.setFocusPolicy(FOCUS_NO)
-        btn.setFont(make_ui_font(8, bold=True))
-
-    toolbar_row.addWidget(btn_add_dir)
-    toolbar_row.addWidget(btn_add_files)
-    toolbar_row.addSpacing(4)
-    toolbar_row.addWidget(btn_expand)
-    toolbar_row.addWidget(btn_collapse)
-    toolbar_row.addSpacing(4)
-    toolbar_row.addWidget(btn_sel_all)
-    toolbar_row.addWidget(btn_desel_all)
-    toolbar_row.addWidget(btn_invert)
-    toolbar_row.addStretch(1)
-    toolbar_row.addWidget(btn_clear)
-    card_layout.addLayout(toolbar_row)
-
-    # ---------------- 7. 底部状态与打包执行栏 ----------------
-    bottom_divider = QFrame(card)
-    bottom_divider.setFixedHeight(1)
-    card_layout.addWidget(bottom_divider)
-
-    footer_row = QHBoxLayout()
-    footer_row.setContentsMargins(2, 0, 0, 0)
-    footer_row.setSpacing(8)
-
-    lbl_status = QLabel("就绪 · 可直接拖入文件夹或文件导入", card)
-    lbl_status.setFont(make_ui_font(8.2, bold=False))
-    lbl_status.setSizePolicy(SP_EXPANDING, SP_PREFERRED)
-    lbl_status.setMinimumWidth(100)
-
-    btn_reveal = QPushButton("定位文件", card)
-    btn_reveal.setToolTip("在资源管理器中选中最近生成的 .md 文件")
-
-    btn_copy_latest = QPushButton("复制文件", card)
-    btn_copy_latest.setToolTip("将最近生成的 .md 文件对象重新写入剪贴板 (Ctrl+Shift+C)")
-
-    btn_pack = QPushButton("打包并复制文件", card)
-    btn_pack.setToolTip("生成 Markdown 归档并自动将文件对象写入剪贴板 (Ctrl+Enter)")
-
-    for btn in (btn_reveal, btn_copy_latest, btn_pack):
-        btn.setCursor(CURSOR_POINTER)
-        btn.setFocusPolicy(FOCUS_NO)
-    btn_reveal.setFont(make_ui_font(8.2, bold=True))
-    btn_copy_latest.setFont(make_ui_font(8.2, bold=True))
-    btn_pack.setFont(make_ui_font(8.8, bold=True))
-
-    footer_row.addWidget(lbl_status, 1)
-    footer_row.addWidget(btn_reveal)
-    footer_row.addWidget(btn_copy_latest)
-    footer_row.addWidget(btn_pack)
-    card_layout.addLayout(footer_row)
-
-    outer_layout.addWidget(card)
-
-    # 全局拖拽高亮遮罩层 (覆盖在 mainCard 上，不拦截鼠标事件)
-    drop_overlay = DropOverlay(card)
-    drop_overlay.setGeometry(card.rect())
-
-    return MainWindowUI(
-        outer_layout=outer_layout,
-        card=card,
-        shadow_effect=shadow_effect,
-        header_bar=header_bar,
-        lbl_title=lbl_title,
-        lbl_subtitle=lbl_subtitle,
-        pill_target=pill_target,
-        btn_pin=btn_pin,
-        btn_setting=btn_setting,
-        btn_min=btn_min,
-        btn_max=btn_max,
-        btn_close=btn_close,
-        workspace_bar=workspace_bar,
-        lbl_root_key=lbl_root_key,
-        lbl_root_val=lbl_root_val,
-        btn_change_root=btn_change_root,
-        lbl_out_key=lbl_out_key,
-        lbl_out_val=lbl_out_val,
-        btn_change_out=btn_change_out,
-        setting_panel=setting_panel,
-        search_input=search_input,
-        pill_count=pill_count,
-        pill_lines=pill_lines,
-        pill_tokens=pill_tokens,
-        tree_frame=tree_frame,
-        tree=tree,
-        btn_add_dir=btn_add_dir,
-        btn_add_files=btn_add_files,
-        btn_expand=btn_expand,
-        btn_collapse=btn_collapse,
-        btn_sel_all=btn_sel_all,
-        btn_desel_all=btn_desel_all,
-        btn_invert=btn_invert,
-        btn_clear=btn_clear,
-        bottom_divider=bottom_divider,
-        lbl_status=lbl_status,
-        btn_reveal=btn_reveal,
-        btn_copy_latest=btn_copy_latest,
-        btn_pack=btn_pack,
-        drop_overlay=drop_overlay,
-    )
-
-
-def update_pin_button_style(ui: MainWindowUI, tokens: ThemeTokens, on_top: bool) -> None:
-    ui.btn_pin.setText("Pin" if on_top else "Unpin")
-    variant = "pin_active" if on_top else "neutral"
-    ui.btn_pin.setStyleSheet(button_qss(tokens, variant=variant, padding="3px 9px", radius=6))
-
-
-def update_setting_button_style(ui: MainWindowUI, tokens: ThemeTokens, is_open: bool) -> None:
-    variant = "toggle_active" if is_open else "neutral"
-    ui.btn_setting.setStyleSheet(button_qss(tokens, variant=variant, padding="3px 9px", radius=6))
-
-
-def apply_status_style(
-    ui: MainWindowUI,
-    tokens: ThemeTokens,
-    message: str,
-    accent: str = "normal",
-) -> None:
-    ui.lbl_status.setText(message)
-    ui.lbl_status.setToolTip(message)
-    if accent == "rose":
-        col = tokens.rose
-    elif accent == "orange":
-        col = tokens.orange
-    elif accent == "primary":
-        col = tokens.text_primary
-    else:
-        col = tokens.text_secondary
-    ui.lbl_status.setStyleSheet(f"color: {col}; background: transparent; border: none;")
-
-
-def apply_main_window_theme(
-    ui: MainWindowUI,
-    tokens: ThemeTokens,
-    always_on_top: bool,
-    is_setting_open: bool,
-    is_maximized: bool,
-) -> None:
-    """将 ThemeTokens 应用至主窗口全部控件与子组件"""
-    ui.shadow_effect.setEnabled((not tokens.is_dark) and (not is_maximized))
-    ui.card.setStyleSheet(card_qss(tokens, "mainCard"))
-
-    ui.lbl_title.setStyleSheet(f"color: {tokens.text_primary}; background: transparent; border: none;")
-    ui.lbl_subtitle.setStyleSheet(f"color: {tokens.text_muted}; background: transparent; border: none;")
-    ui.pill_target.setStyleSheet(pill_badge_qss(tokens, variant="dark"))
-
-    ui.lbl_root_key.setStyleSheet(f"color: {tokens.text_secondary}; background: transparent; border: none;")
-    ui.lbl_root_val.setStyleSheet(path_tag_qss(tokens, variant="neutral"))
-    ui.lbl_out_key.setStyleSheet(f"color: {tokens.text_secondary}; background: transparent; border: none;")
-    ui.lbl_out_val.setStyleSheet(path_tag_qss(tokens, variant="orange"))
-
-    ui.btn_change_root.setStyleSheet(button_qss(tokens, variant="neutral", padding="2px 7px", radius=5))
-    ui.btn_change_out.setStyleSheet(button_qss(tokens, variant="neutral", padding="2px 7px", radius=5))
-
-    update_pin_button_style(ui, tokens, always_on_top)
-    update_setting_button_style(ui, tokens, is_setting_open)
-
-    ui.btn_min.setStyleSheet(button_qss(tokens, variant="ghost", padding="2px 4px", radius=5))
-    ui.btn_max.setStyleSheet(button_qss(tokens, variant="ghost", padding="2px 4px", radius=5))
-    ui.btn_close.setStyleSheet(button_qss(tokens, variant="win_close", padding="2px 4px", radius=5))
-
-    ui.search_input.setStyleSheet(search_input_qss(tokens))
-    ui.pill_count.setStyleSheet(pill_badge_qss(tokens, variant="neutral"))
-    ui.pill_lines.setStyleSheet(pill_badge_qss(tokens, variant="orange"))
-    ui.pill_tokens.setStyleSheet(pill_badge_qss(tokens, variant="rose"))
-
-    ui.tree_frame.setStyleSheet(
-        f"QFrame#treeContainer {{ background-color: {tokens.panel_bg}; "
-        f"border: {tokens.panel_border}; border-radius: 9px; }}"
-    )
-
-    ui.btn_add_dir.setStyleSheet(button_qss(tokens, variant="soft_orange", padding="5px 12px", radius=6))
-    ui.btn_add_files.setStyleSheet(button_qss(tokens, variant="neutral", padding="5px 12px", radius=6))
-    for btn in (ui.btn_expand, ui.btn_collapse, ui.btn_sel_all, ui.btn_desel_all, ui.btn_invert):
-        btn.setStyleSheet(button_qss(tokens, variant="neutral", padding="5px 10px", radius=6))
-    ui.btn_clear.setStyleSheet(button_qss(tokens, variant="soft_rose", padding="5px 11px", radius=6))
-
-    ui.bottom_divider.setStyleSheet(f"background-color: {tokens.divider}; border: none;")
-    ui.lbl_status.setStyleSheet(f"color: {tokens.text_secondary}; background: transparent; border: none;")
-    ui.btn_reveal.setStyleSheet(button_qss(tokens, variant="neutral", padding="6px 12px", radius=7))
-    ui.btn_copy_latest.setStyleSheet(button_qss(tokens, variant="soft_orange", padding="6px 12px", radius=7))
-    ui.btn_pack.setStyleSheet(button_qss(tokens, variant="primary_rose", padding="7px 16px", radius=7))
-
-    ui.setting_panel.apply_theme(tokens)
-    ui.drop_overlay.apply_theme(tokens)
-    ui.tree.apply_theme(tokens)
-
-
-def refresh_workspace_labels(ui: MainWindowUI, project_root: Path, output_dir: Path) -> None:
-    root_str = str(project_root)
-    ui.lbl_root_val.setText(elide_middle(root_str, 34))
-    ui.lbl_root_val.setToolTip(root_str)
-
-    out_str = str(output_dir)
-    ui.lbl_out_val.setText(elide_middle(out_str, 34))
-    ui.lbl_out_val.setToolTip(out_str)
-
-
-def refresh_metrics_and_target(ui: MainWindowUI, engine: CodePackagerEngine) -> None:
-    m = engine.calculate_metrics()
-    ui.pill_count.setText(f"Selected: {m.included_files} / {m.total_files}")
-    ui.pill_lines.setText(f"Lines: {m.total_lines:,}")
-    ui.pill_tokens.setText(f"Tokens: ~{m.est_tokens:,}")
-
-    next_name = engine.calculate_next_filename()
-    ui.pill_target.setText(f"Target: {next_name}")
-    ui.pill_target.setToolTip(str(engine.output_dir / next_name))
 ````
 
 ---

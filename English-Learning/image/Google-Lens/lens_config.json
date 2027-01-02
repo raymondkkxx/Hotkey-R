@@ -1,5 +1,5 @@
 {
-  "transparency": 20,
+  "transparency": 32,
   "active_capture_folder": "英语作文速成",
   "max_images_per_md": 50,
   "active_capture_dir": "C:\\Users\\raymond\\Desktop\\英语作文速成",
@@ -17,5 +17,13 @@
   ],
   "capture_root_dir": "C:\\Users\\raymond\\Desktop",
   "custom_folder_name": "英语作文速成",
-  "pause_lens_upload": true
+  "pause_lens_upload": true,
+  "pause_save_dir": "C:\\Users\\raymond\\Desktop\\life-2027-01\\易达菱三实习\\电源基础知识\\问题",
+  "recent_pause_save_dirs": [
+    "C:\\Users\\raymond\\Desktop\\life-2027-01\\易达菱三实习\\电源基础知识\\问题"
+  ],
+  "recent_used_pause_dirs": [
+    "C:\\Users\\raymond\\Desktop\\life-2027-01\\易达菱三实习\\电源基础知识\\问题",
+    "C:\\Users\\raymond\\Desktop"
+  ]
 }

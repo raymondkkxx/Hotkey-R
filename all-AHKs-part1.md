@@ -1,9 +1,9 @@
 # Hotkey-R Codebase — 第 1/3 卷 (完整模块化代码归档)
 
-> **生成时间**：2027-01-01 16:50:15  
+> **生成时间**：2027-01-02 22:36:53  
 > **根目录位置**：`C:\Users\raymond\Desktop\Hotkey-R`  
-> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 36** | **36** 个文件 | **10146** 行 | 源码大小 **432.63 KB**）  
-> **全局总计**：共 **3** 卷 | **123** 个模块与脚本 | 总行数：**37534** 行 | 源码总大小：**1416.28 KB**  
+> **当前分卷**：`all-AHKs-part1.md`（序号 **01 ~ 37** | **37** 个文件 | **10395** 行 | 源码大小 **442.94 KB**）  
+> **全局总计**：共 **3** 卷 | **124** 个模块与脚本 | 总行数：**38095** 行 | 源码总大小：**1439.4 KB**  
 
 ---
 
@@ -11,9 +11,9 @@
 
 | 分卷 | 文件名 | 序号范围 | 文件数 | 代码行数 | 源码大小 (KB) |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 36 | 36 | 10146 | 432.63 |
-| 2/3 | `all-AHKs-part2.md` | 37 ~ 73 | 37 | 13805 | 497.47 |
-| 3/3 | `all-AHKs-part3.md` | 74 ~ 123 | 50 | 13583 | 486.18 |
+| 1/3 | `all-AHKs-part1.md` **(当前卷)** | 01 ~ 37 | 37 | 10395 | 442.94 |
+| 2/3 | `all-AHKs-part2.md` | 38 ~ 73 | 36 | 13610 | 491.84 |
+| 3/3 | `all-AHKs-part3.md` | 74 ~ 124 | 51 | 14090 | 504.62 |
 
 ---
 
@@ -21,18 +21,18 @@
 
 | 序号 | 文件名 | 相对路径 | 文件类型 | 大小 (KB) | 代码行数 |
 | :---: | :--- | :--- | :---: | :---: | :---: |
-| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.54 | 141 |
-| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 23.57 | 406 |
-| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 25.12 | 423 |
-| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 11.19 | 153 |
+| 01 | `Hotkey-R.ahk` | `Hotkey-R.ahk` | AutoHotkey 脚本 | 5.58 | 142 |
+| 02 | `Paths.ahk` | `Z-Config\Paths.ahk` | AutoHotkey 脚本 | 23.71 | 408 |
+| 03 | `Settings.ahk` | `Z-Config\Settings.ahk` | AutoHotkey 脚本 | 25.42 | 428 |
+| 04 | `SiteConfigs.ahk` | `Z-Config\SiteConfigs.ahk` | AutoHotkey 脚本 | 11.3 | 156 |
 | 05 | `launcher_configs.json` | `Z-Config\launcher_configs.json` | JSON 配置文件 | 0.89 | 42 |
 | 06 | `pwa_configs.json` | `Z-Config\pwa_configs.json` | JSON 配置文件 | 2.52 | 121 |
 | 07 | `HttpHelper.ahk` | `Z-Lib\HttpHelper.ahk` | AutoHotkey 脚本 | 4.28 | 105 |
 | 08 | `MultiTap.ahk` | `Z-Lib\MultiTap.ahk` | AutoHotkey 脚本 | 2.93 | 86 |
-| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 23.57 | 287 |
+| 09 | `RadialCluster.ahk` | `Z-Lib\RadialCluster.ahk` | AutoHotkey 脚本 | 23.92 | 290 |
 | 10 | `SysUtils.ahk` | `Z-Lib\SysUtils.ahk` | AutoHotkey 脚本 | 52.13 | 1296 |
 | 11 | `WindowCycle.ahk` | `Z-Lib\WindowCycle.ahk` | AutoHotkey 脚本 | 49.63 | 1293 |
-| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 11.88 | 151 |
+| 12 | `RcAliases.ahk` | `Z-Lib\radialcluster\RcAliases.ahk` | AutoHotkey 脚本 | 12.04 | 153 |
 | 13 | `RcController.ahk` | `Z-Lib\radialcluster\RcController.ahk` | AutoHotkey 脚本 | 8.85 | 254 |
 | 14 | `RcGdipRenderer.ahk` | `Z-Lib\radialcluster\RcGdipRenderer.ahk` | AutoHotkey 脚本 | 14.12 | 330 |
 | 15 | `RcHotkeys.ahk` | `Z-Lib\radialcluster\RcHotkeys.ahk` | AutoHotkey 脚本 | 1.84 | 50 |
@@ -53,10 +53,11 @@
 | 30 | `TranslateService.ahk` | `Z-Modules\TranslateService.ahk` | AutoHotkey 脚本 | 9.53 | 294 |
 | 31 | `WindowListManager.ahk` | `Z-Modules\WindowListManager.ahk` | AutoHotkey 脚本 | 3.12 | 88 |
 | 32 | `WindowTileManager.ahk` | `Z-Modules\WindowTileManager.ahk` | AutoHotkey 脚本 | 11.1 | 146 |
-| 33 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
-| 34 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
-| 35 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
-| 36 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
+| 33 | `code-pack.ahk` | `Z-Modules\code-pack.ahk` | AutoHotkey 脚本 | 9.21 | 233 |
+| 34 | `notification_server.py` | `Z-Modules\notification_server.py` | Python 脚本 | 21.82 | 576 |
+| 35 | `pinned_cluster_config.json` | `Z-Modules\pinned_cluster_config.json` | JSON 配置文件 | 0.03 | 3 |
+| 36 | `pinned_cluster_server.py` | `Z-Modules\pinned_cluster_server.py` | Python 脚本 | 44.63 | 1215 |
+| 37 | `window_list_config.json` | `Z-Modules\window_list_config.json` | JSON 配置文件 | 0.05 | 4 |
 
 ---
 
@@ -68,7 +69,7 @@
 * **相对路径**：`Hotkey-R.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Hotkey-R.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：141 行
+* **代码行数**：142 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -108,7 +109,7 @@ if !A_IsAdmin {
 #Include "Z-Modules\FastEscCloseMonitorWindows.ahk"
 #Include "Z-Modules\WindowTileManager.ahk"  ; 分屏平铺与新窗口自适应模块
 
-; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager, NewsManager) ---
+; --- 3. 业务服务层 (ClipboardWatcher, TranslateService, SiteSearch, browser\[SemiconductorSearch, CalcPlot3DSearch, PcbSearch, KuboSearch, AzSearch], ExternalTools, PWAManager, WindowListManager, PromptManager, PinnedClusterManager, NewsManager, code-pack) ---
 #Include Z-Modules\ClipboardWatcher.ahk
 #Include Z-Modules\TranslateService.ahk
 #Include Z-Modules\SiteSearch.ahk
@@ -123,6 +124,7 @@ if !A_IsAdmin {
 #Include Z-Modules\PromptManager.ahk
 #Include Z-Modules\PinnedClusterManager.ahk
 #Include Z-Modules\NewsManager.ahk
+#Include "Z-Modules\code-pack.ahk"
 
 ; --- 4. 键盘/鼠标与快捷键总表 (Hotkeys) ---
 #Include Z-Modules\Hotkeys.ahk
@@ -222,7 +224,7 @@ InitGoogleLensTrayListener() {
 * **相对路径**：`Z-Config\Paths.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Paths.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：406 行
+* **代码行数**：408 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -568,7 +570,9 @@ global APP_TranslatorCnPy        := A_ScriptDir "\English-Learning\translator\tr
 global APP_TranslateReplacePy    := A_ScriptDir "\English-Learning\translator\replace\replace.py"
 
 global APP_AssetsGalleryMd       := A_ScriptDir "\all_for_ahk\pic-md\assets_gallery_md.py"
-global APP_CodePacker            := A_ScriptDir "\Z-Python\codes\codes_pack\codes_pack.py"
+global APP_CodePackDir           := A_ScriptDir "\Z-Modules\code-pack"
+global APP_CodePackVbs           := A_ScriptDir "\Z-Modules\code-pack\run.vbs"
+global APP_CodePacker            := A_ScriptDir "\Z-Modules\code-pack\codes_pack.py"
 global APP_CodePackGeneratorVBS  := A_ScriptDir "\Z-Python\codes\code-pack-script-generator\run.vbs"
 global APP_CodePackGeneratorPy   := A_ScriptDir "\Z-Python\codes\code-pack-script-generator\code-pack-script-generator.py"
 global APP_BatLauncherBuilderVBS := A_ScriptDir "\Z-Python\launcher\bat_launcher_builder\run.vbs"
@@ -641,7 +645,7 @@ if !FileExist(APP_WeType) {
 * **相对路径**：`Z-Config\Settings.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\Settings.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：423 行
+* **代码行数**：428 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -726,11 +730,11 @@ global CFG_RedditSize           := "w41 h42"
 global CFG_DouYinOffsetX        := 51       ; 抖音 (h44)：2点半方向
 global CFG_DouYinOffsetY        := -55
 global CFG_DouYinSize           := "w38 h42"
-global CFG_GoogleOffsetX        := 149      ; Google 搜索 (37x37)：3点半方向
-global CFG_GoogleOffsetY        := 35
+global CFG_GoogleOffsetX        := 148      ; Google 搜索 (37x37)：3点半方向
+global CFG_GoogleOffsetY        := 32
 global CFG_GoogleSize           := "w46 h46"
-global CFG_GoogleImageOffsetX   := 99      ; Google 图片 (h52)：4点钟方向
-global CFG_GoogleImageOffsetY   := 35
+global CFG_GoogleImageOffsetX   := 200      ; Google 图片 (h52)：4点钟方向
+global CFG_GoogleImageOffsetY   := 32
 global CFG_GoogleImageSize      := "w46 h46"
 
 global CFG_GoogleLensOffsetX    := -210     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
@@ -738,9 +742,9 @@ global CFG_GoogleLensOffsetY    := -155
 global CFG_GoogleLensSize       := "w45 h45"
 
 ; [Edge 与 Firefox 默认引擎浏览器搜索 (紧邻 Google 附近布局)]
-global CFG_EdgeOffsetX          := 200      ; Edge 搜索：位于 Google 顺时针外侧
-global CFG_EdgeOffsetY          := 36
-global CFG_EdgeSize             := "w44 h44"
+global CFG_EdgeOffsetX          := -55      ; Edge 搜索：位于 Google 顺时针外侧
+global CFG_EdgeOffsetY          := 85
+global CFG_EdgeSize             := "w40 h40"
 global CFG_FirefoxOffsetX       := 311      ; Firefox 搜索：位于 Edge 下方，与全网搜索组呼应
 global CFG_FirefoxOffsetY       := 640
 global CFG_FirefoxSize          := "w43 h44"
@@ -856,9 +860,9 @@ global CFG_PauseOffsetY         := 0
 global CFG_PauseSize            := "w29 h28"
 
 ; [桌面分屏与窗口控制组 (Maximize / Pin / Desktop / 1~6分屏)]
-global CFG_MaximizeOffsetX      := -56      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
-global CFG_MaximizeOffsetY      := 86
-global CFG_MaximizeSize         := "w39 h39"
+global CFG_MaximizeOffsetX      := 100      ; 最大化鼠标所在窗口 (maximize.png)：位于 PinWindow 左侧
+global CFG_MaximizeOffsetY      := 36
+global CFG_MaximizeSize         := "w41 h42"
 
 global CFG_PinWindowOffsetX     := -105
 global CFG_PinWindowOffsetY     := 130
@@ -907,7 +911,7 @@ global CFG_PowerShellSize       := "w44 h34"
 
 ; [浏览器标签页快捷关闭/恢复 (close-session.png)：左键 Ctrl+W / 右键 Ctrl+Shift+T，支持 PWA 窗口，可通过 icon_layout.py 拖动微调]
 global CFG_CloseSessionOffsetX  := 55
-global CFG_CloseSessionOffsetY  := 40
+global CFG_CloseSessionOffsetY  := 39
 global CFG_CloseSessionSize     := "w39 h39"
 
 ; [百度网盘 PWA 独立网页窗口 (baidunetdisk.png)：位于顶部 WeChat 与 DouYin 之间、Github 上方空位，可通过 icon_layout.py 拖动微调]
@@ -944,6 +948,11 @@ global CFG_GoogleScholarSize    := "w53 h49"
 global CFG_NewsTechOffsetX      := -155
 global CFG_NewsTechOffsetY      := 130
 global CFG_NewsTechSize         := "w44 h44"
+
+; [CodeContext 代码打包工具 (code-pack.png / F2 + c)：运行 Z-Modules\code-pack\run.vbs 并锁定当前资源管理器目录，可通过 icon_layout.py 拖动微调]
+global CFG_CodePackOffsetX      := -205
+global CFG_CodePackOffsetY      := 130
+global CFG_CodePackSize         := "w44 h44"
 
 ; --- 拖拽与长按阈值 ---
 global MIN_DRAG_X                   := 35
@@ -1077,7 +1086,7 @@ global g_CycleMonitor           := 0
 * **相对路径**：`Z-Config\SiteConfigs.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Config\SiteConfigs.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：153 行
+* **代码行数**：156 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1233,6 +1242,9 @@ global ICON_NewsTech      := ResolveIconPath(
     A_ScriptDir "\Z-Modules\news\tech\news-tech.png",
     A_ScriptDir "\Z-Modules\news\news-tech.png"
 )
+
+; --- CodeContext 代码打包工具图标 ---
+global ICON_CodePack      := ResolveIconPath("code-pack.png")
 ````
 
 ---
@@ -1649,7 +1661,7 @@ RegisterMultiTap(key, targetCount, callback, maxInterval := 280, maxHoldTime := 
 * **相对路径**：`Z-Lib\RadialCluster.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\RadialCluster.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：287 行
+* **代码行数**：290 行
 
 ````autohotkey
 ﻿#Requires AutoHotkey v2.0
@@ -1844,7 +1856,7 @@ class RadialCluster {
         this.AddItem("google_scholar", "GoogleScholarSearcher",   ICON_GoogleScholar, CFG_GoogleScholarOffsetX, CFG_GoogleScholarOffsetY, "TriggerGoogleScholarSearch", "OpenGoogleScholarPromptUI", "w53 h49", "学术")
 
         ; 5. Edge 与 Firefox 悬浮搜索
-        this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "w44 h44", "Edge")
+        this.AddItem("edge",         "EdgeSearcher",            ICON_Edge,        CFG_EdgeOffsetX,        CFG_EdgeOffsetY,        "TriggerEdgeSearch",         "OpenEdgePromptUI",        "w40 h40", "Edge")
         this.AddItem("firefox",      "FirefoxSearcher",         ICON_Firefox,     CFG_FirefoxOffsetX,     CFG_FirefoxOffsetY,     "TriggerFirefoxSearch",      "OpenFirefoxPromptUI",     "w43 h44", "FF")
 
         ; 6. 国内三大电商比价搜索
@@ -1896,7 +1908,7 @@ class RadialCluster {
         this.AddItem("pause",        "PauseScriptLauncher",     ICON_Pause,       CFG_PauseOffsetX,       CFG_PauseOffsetY,       "TriggerPauseScript",        "",                        "w29 h28", "暂停")
 
         ; 12. 桌面全量分屏与窗口控制
-        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "w39 h39", "最大")
+        this.AddItem("maximize_win", "MaximizeHoverWindow",     ICON_Maximize,    CFG_MaximizeOffsetX,    CFG_MaximizeOffsetY,    "TriggerMaximizeWindow",     "TriggerMinimizeWindow",   "w41 h42", "最大")
         this.AddItem("pin_window",   "TogglePinHoverWindow",    ICON_PinWindow,   CFG_PinWindowOffsetX,   CFG_PinWindowOffsetY,   "TriggerTogglePinWindow",    "",                        "w44 h44", "钉")
         this.AddItem("show_desktop", "MinimizeMonitorWindows",  ICON_Desktop,     CFG_DesktopOffsetX,     CFG_DesktopOffsetY,     "TriggerMinimizeMonitorAll", "",                        "w43 h42", "桌面")
         this.AddItem("tile_1",       "TileMaximizeAll",         ICON_Tile1,       CFG_Tile1OffsetX,       CFG_Tile1OffsetY,       "TriggerTile1",              "",                        "w23 h38", "1")
@@ -1930,6 +1942,9 @@ class RadialCluster {
 
         ; 20. Tech 新闻网站集合 (news-tech.png：左键在普通网页窗口打开全部启用网站，右键呼出管理面板)
         this.AddItem("news_tech",    "NewsTechLauncher",        ICON_NewsTech,    CFG_NewsTechOffsetX,    CFG_NewsTechOffsetY,    "TriggerNewsTech",           "TriggerNewsTechManage",      "w44 h44", "新闻")
+
+        ; 21. CodeContext 代码打包工具 (code-pack.png / F2 + c：运行 Z-Modules\code-pack\run.vbs 并锁定当前资源管理器目录)
+        this.AddItem("code_pack",    "CodePackLauncher",        ICON_CodePack,    CFG_CodePackOffsetX,    CFG_CodePackOffsetY,    "TriggerCodePack",           "",                           "w44 h44", "打包")
     }
 
     static AddItem(id, title, iconPath, offX, offY, action, rAction := "", sizeOpt := "h44 w-1", fallbackText := "", isSpecialAlign := false) {
@@ -4565,7 +4580,7 @@ TriggerMinimizeMonitorAll(*) {
 * **相对路径**：`Z-Lib\radialcluster\RcAliases.ahk`
 * **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Lib\radialcluster\RcAliases.ahk`
 * **文件类型**：AutoHotkey 脚本 (`.ahk`)
-* **代码行数**：151 行
+* **代码行数**：153 行
 
 ````autohotkey
 #Requires AutoHotkey v2.0
@@ -4719,6 +4734,8 @@ ShowAzIcon(duration := -1)            => RadialCluster.ShowItem("az", duration)
 HideAzIcon(*)                           => RadialCluster.HideItem("az")
 ShowNewsTechIcon(duration := -1)      => RadialCluster.ShowItem("news_tech", duration)
 HideNewsTechIcon(*)                     => RadialCluster.HideItem("news_tech")
+ShowCodePackIcon(duration := -1)      => RadialCluster.ShowItem("code_pack", duration)
+HideCodePackIcon(*)                     => RadialCluster.HideItem("code_pack")
 ````
 
 ---
@@ -8832,7 +8849,253 @@ TriggerTile6(*) => WindowTileManager.Tile(6)
 
 ---
 
-### 33. `Z-Modules\notification_server.py`
+### 33. `Z-Modules\code-pack.ahk`
+
+* **文件名**：`code-pack.ahk`
+* **相对路径**：`Z-Modules\code-pack.ahk`
+* **绝对路径**：`C:\Users\raymond\Desktop\Hotkey-R\Z-Modules\code-pack.ahk`
+* **文件类型**：AutoHotkey 脚本 (`.ahk`)
+* **代码行数**：233 行
+
+````autohotkey
+#Requires AutoHotkey v2.0
+; ==============================================================================
+; 文件: Z-Modules\code-pack.ahk
+; 说明: CodeContext 代码打包工具调度模块
+;       - 悬浮图标 code-pack.png 或快捷键 F2 + c 触发 Z-Modules\code-pack\run.vbs
+;       - 自动锁定当前资源管理器目录（无有效窗口时回退桌面），通过命令行参数传给 run.vbs
+;       - 以普通用户权限降权启动（匹配手动双击 run.vbs），使 CodeContext 走原生 Qt OLE 拖放
+;       - 通过 --ahk-py= 命令行参数传递 SysUtils.ResolveValidPythonw() 解析到的有效 pythonw，
+;         规避 PATH 中精简版 Python 劫持，同时兼容降权后的进程环境隔离
+; ==============================================================================
+
+class CodePack {
+    static GetVbsPath() {
+        global APP_CodePackVbs
+        return (IsSet(APP_CodePackVbs) && APP_CodePackVbs != "")
+            ? APP_CodePackVbs
+            : (A_ScriptDir "\Z-Modules\code-pack\run.vbs")
+    }
+
+    static NormalizeDisplayDir(rawPath) {
+        cleaned := Trim(String(rawPath), ' "`t`r`n')
+        if (cleaned == "")
+            cleaned := A_Desktop
+        cleaned := RTrim(cleaned, "\")
+        if RegExMatch(cleaned, "^[A-Za-z]:$")
+            cleaned .= "\"
+        return cleaned
+    }
+
+    static FormatQuotedArg(rawValue) {
+        val := String(rawValue)
+        if (val == "")
+            return ""
+        ; Windows CommandLineToArgvW 规则：闭合引号前的反斜杠需成对转义，防止 "C:\" 吞掉引号
+        argVal := RegExReplace(val, "(\\+)$", "$1$1")
+        return '"' . argVal . '"'
+    }
+
+    static ResolveTargetDir() {
+        rawDir := ""
+        try rawDir := GetBestExplorerPath()
+        displayDir := this.NormalizeDisplayDir(rawDir)
+        if !DirExist(displayDir)
+            displayDir := this.NormalizeDisplayDir(A_Desktop)
+        return displayDir
+    }
+
+    static BuildLaunchArgs(vbsPath, workDir, targetDir) {
+        args := this.FormatQuotedArg(vbsPath)
+
+        pywExe := Trim(SysUtils.ResolveValidPythonw(workDir), ' "`t`r`n')
+        if (pywExe != "" && InStr(pywExe, "\") && FileExist(pywExe))
+            args .= " " . this.FormatQuotedArg("--ahk-py=" . pywExe)
+
+        if (targetDir != "")
+            args .= " " . this.FormatQuotedArg(targetDir)
+
+        return args
+    }
+
+    ; --- 降权通道 1：通过桌面 Explorer 的 IShellWindows -> ShellExecute 以普通用户权限启动 ---
+    static RunUnelevatedViaShell(exePath, args, workDir, show := 1) {
+        try {
+            shellWindows := ComObject("Shell.Application").Windows
+            ; SWC_DESKTOP = 8, SWFO_NEEDDISPATCH = 1, VT_BYREF|VT_I4 = 0x4003
+            hwndBuf := Buffer(8, 0)
+            desktop := shellWindows.FindWindowSW(0, ComValue(0, 0), 8, ComValue(0x4003, hwndBuf.Ptr), 1)
+            if (!desktop)
+                return false
+
+            ; 优先直接通过桌面对象调用 ShellExecute
+            try {
+                desktop.Document.Application.ShellExecute(exePath, args, workDir, "open", show)
+                return true
+            }
+
+            ; 备用：SID_STopLevelBrowser -> IShellBrowser::QueryActiveShellView -> GetItemObject
+            pBrowser := ComObjQuery(
+                desktop,
+                "{4C96BE40-915C-11CF-99D3-00AA004AE837}",
+                "{000214E2-0000-0000-C000-000000000046}"
+            )
+            if (!pBrowser)
+                return false
+
+            pView := 0
+            if (ComCall(15, pBrowser, "Ptr*", &pView) != 0 || !pView)
+                return false
+
+            try {
+                iidDisp := Buffer(16, 0)
+                DllCall("ole32\CLSIDFromString", "WStr", "{00020400-0000-0000-C000-000000000046}", "Ptr", iidDisp)
+                pDisp := 0
+                ; IShellView::GetItemObject(SVGIO_BACKGROUND = 0, IID_IDispatch, &pDisp)
+                if (ComCall(15, pView, "UInt", 0, "Ptr", iidDisp, "Ptr*", &pDisp) != 0 || !pDisp)
+                    return false
+                viewDisp := ComValue(9, pDisp)
+                viewDisp.Application.ShellExecute(exePath, args, workDir, "open", show)
+                return true
+            } finally {
+                ObjRelease(pView)
+            }
+        } catch {
+            return false
+        }
+    }
+
+    ; --- 降权通道 2：复制 explorer.exe 的普通用户主令牌调用 CreateProcessWithTokenW ---
+    static RunUnelevatedViaToken(exePath, args, workDir) {
+        shellHwnd := DllCall("User32\GetShellWindow", "Ptr")
+        if (!shellHwnd)
+            return false
+
+        shellPid := 0
+        DllCall("User32\GetWindowThreadProcessId", "Ptr", shellHwnd, "UInt*", &shellPid)
+        if (!shellPid)
+            return false
+
+        ; PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
+        hProc := DllCall("Kernel32\OpenProcess", "UInt", 0x1000, "Int", 0, "UInt", shellPid, "Ptr")
+        if (!hProc)
+            return false
+
+        hToken := 0
+        hDupToken := 0
+        try {
+            ; TOKEN_DUPLICATE = 0x0002
+            if !DllCall("Advapi32\OpenProcessToken", "Ptr", hProc, "UInt", 0x0002, "Ptr*", &hToken)
+                return false
+
+            ; MAXIMUM_ALLOWED = 0x02000000, SecurityImpersonation = 2, TokenPrimary = 1
+            if !DllCall("Advapi32\DuplicateTokenEx", "Ptr", hToken, "UInt", 0x02000000, "Ptr", 0, "Int", 2, "Int", 1, "Ptr*", &hDupToken)
+                return false
+
+            fullCmd := this.FormatQuotedArg(exePath) . (args != "" ? (" " . args) : "")
+            cmdBuf := Buffer(StrPut(fullCmd, "UTF-16"), 0)
+            StrPut(fullCmd, cmdBuf, "UTF-16")
+
+            siSize := (A_PtrSize == 8) ? 104 : 68
+            si := Buffer(siSize, 0)
+            NumPut("UInt", siSize, si, 0)
+            ; STARTF_USESHOWWINDOW = 0x1, SW_SHOWNORMAL = 1
+            NumPut("UInt", 0x1, si, (A_PtrSize == 8) ? 60 : 44)
+            NumPut("UShort", 1, si, (A_PtrSize == 8) ? 64 : 48)
+            pi := Buffer((A_PtrSize == 8) ? 24 : 16, 0)
+
+            ok := DllCall("Advapi32\CreateProcessWithTokenW"
+                , "Ptr", hDupToken
+                , "UInt", 0
+                , "Ptr", 0
+                , "Ptr", cmdBuf.Ptr
+                , "UInt", 0
+                , "Ptr", 0
+                , "WStr", workDir
+                , "Ptr", si.Ptr
+                , "Ptr", pi.Ptr
+                , "Int")
+            if (!ok)
+                return false
+
+            hNewProc := NumGet(pi, 0, "Ptr")
+            hNewThread := NumGet(pi, A_PtrSize, "Ptr")
+            if (hNewThread)
+                DllCall("Kernel32\CloseHandle", "Ptr", hNewThread)
+            if (hNewProc)
+                DllCall("Kernel32\CloseHandle", "Ptr", hNewProc)
+            return true
+        } catch {
+            return false
+        } finally {
+            if (hDupToken)
+                DllCall("Kernel32\CloseHandle", "Ptr", hDupToken)
+            if (hToken)
+                DllCall("Kernel32\CloseHandle", "Ptr", hToken)
+            DllCall("Kernel32\CloseHandle", "Ptr", hProc)
+        }
+    }
+
+    static Launch(hidePanel := true) {
+        if (hidePanel)
+            RadialCluster.HideAll()
+
+        vbsPath := this.GetVbsPath()
+        if !FileExist(vbsPath) {
+            SysUtils.ShowTip("❌ 未找到代码打包启动脚本：`n" . vbsPath, -2500)
+            return false
+        }
+
+        SplitPath(vbsPath, , &workDir)
+        targetDir := this.ResolveTargetDir()
+        wscriptExe := A_WinDir "\System32\wscript.exe"
+        if !FileExist(wscriptExe)
+            wscriptExe := "wscript.exe"
+
+        args := this.BuildLaunchArgs(vbsPath, workDir, targetDir)
+        cmdLine := this.FormatQuotedArg(wscriptExe) . " " . args
+        usedElevatedFallback := false
+
+        try {
+            ; 放行新启动的普通权限进程获取前台焦点
+            DllCall("User32\AllowSetForegroundWindow", "Int", -1)
+
+            if (A_IsAdmin) {
+                launched := this.RunUnelevatedViaShell(wscriptExe, args, workDir, 1)
+                if (!launched)
+                    launched := this.RunUnelevatedViaToken(wscriptExe, args, workDir)
+                if (!launched) {
+                    Run(cmdLine, workDir)
+                    usedElevatedFallback := true
+                }
+            } else {
+                Run(cmdLine, workDir)
+            }
+
+            isDesktop := (StrLower(RTrim(targetDir, "\")) == StrLower(RTrim(A_Desktop, "\")))
+            if (usedElevatedFallback) {
+                tipMsg := "⚠️ 降权启动失败，已按管理员权限启动（拖放可能受限）`n" . targetDir
+            } else {
+                tipMsg := isDesktop
+                    ? "🚀 代码打包工作台已启动 (默认桌面)"
+                    : ("📁 已锁定目录：`n" . targetDir)
+            }
+            SysUtils.ShowTip(tipMsg, usedElevatedFallback ? -3000 : -2000)
+            return true
+        } catch as err {
+            SysUtils.ShowTip("❌ 启动失败：" . err.Message, -2500)
+            return false
+        }
+    }
+}
+
+; 全局触发入口（供 RadialCluster 悬浮图标 code-pack.png、固定面板与 F2 + c 调用）
+TriggerCodePack(*) => CodePack.Launch(true)
+````
+
+---
+
+### 34. `Z-Modules\notification_server.py`
 
 * **文件名**：`notification_server.py`
 * **相对路径**：`Z-Modules\notification_server.py`
@@ -9421,7 +9684,7 @@ if __name__ == "__main__":
 
 ---
 
-### 34. `Z-Modules\pinned_cluster_config.json`
+### 35. `Z-Modules\pinned_cluster_config.json`
 
 * **文件名**：`pinned_cluster_config.json`
 * **相对路径**：`Z-Modules\pinned_cluster_config.json`
@@ -9437,7 +9700,7 @@ if __name__ == "__main__":
 
 ---
 
-### 35. `Z-Modules\pinned_cluster_server.py`
+### 36. `Z-Modules\pinned_cluster_server.py`
 
 * **文件名**：`pinned_cluster_server.py`
 * **相对路径**：`Z-Modules\pinned_cluster_server.py`
@@ -10665,7 +10928,7 @@ if __name__ == "__main__":
 
 ---
 
-### 36. `Z-Modules\window_list_config.json`
+### 37. `Z-Modules\window_list_config.json`
 
 * **文件名**：`window_list_config.json`
 * **相对路径**：`Z-Modules\window_list_config.json`

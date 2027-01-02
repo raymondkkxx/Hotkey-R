@@ -2,18 +2,28 @@
 """
 Local HTTP Backend Microservice (127.0.0.1:15056).
 Handles AHK bridge endpoints: /ping, /show_menu, /capture, /toggle_pause,
+/show_pause_mgr, /pause_save_dir, /open_pause_dir,
 /compress_clipboard, /lens, /toast, and /hide_toast.
 """
 
 from __future__ import annotations
 
+import os
 import json
 import threading
 import urllib.parse
 from pathlib import Path
 from http.server import HTTPServer, BaseHTTPRequestHandler
 
-from .config_store import PORT, MAX_BYTES, log
+from .config_store import (
+    PORT,
+    MAX_BYTES,
+    log,
+    load_pause_lens_upload,
+    load_recent_used_pause_dirs,
+    record_recent_used_pause_dir,
+    resolve_pause_save_dir_info,
+)
 from .qt_compat import g_bridge, run_on_main_sync
 from .win32_browser import launch_lens_new_window_and_paste
 from .image_archive import (
@@ -31,6 +41,19 @@ def register_toggle_pause_handler(handler):
     _toggle_pause_handler = handler
 
 
+def _is_truthy(val) -> bool:
+    if isinstance(val, bool):
+        return val
+    return str(val or "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _safe_int(val, default: int = 0) -> int:
+    try:
+        return int(val)
+    except Exception:
+        return default
+
+
 class ReusableHTTPServer(HTTPServer):
     allow_reuse_address = True
 
@@ -43,6 +66,14 @@ class LensHttpHandler(BaseHTTPRequestHandler):
         data = body.encode("utf-8")
         self.send_response(status_code)
         self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _send_json(self, status_code: int, payload: dict, ensure_ascii: bool = True):
+        data = json.dumps(payload, ensure_ascii=ensure_ascii).encode("utf-8")
+        self.send_response(status_code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)
@@ -70,8 +101,46 @@ class LensHttpHandler(BaseHTTPRequestHandler):
             log(f"/toggle_pause error: {e}")
             self._send_text(500, "ERROR")
 
+    def _build_pause_dir_payload(self, create_if_missing: bool = False, record_used: bool = False) -> dict:
+        info = resolve_pause_save_dir_info(create_if_missing=create_if_missing)
+        dir_path: Path = info["dir_path"]
+        if record_used and dir_path.is_dir():
+            record_recent_used_pause_dir(dir_path)
+            g_bridge.pause_dir_changed_signal.emit()
+        return {
+            "ok": True,
+            "path": str(dir_path),
+            "display_name": info["display_name"],
+            "configured_raw": info["configured_raw"],
+            "is_default": bool(info["is_default"]),
+            "fallback": bool(info["fallback"]),
+            "paused": bool(load_pause_lens_upload()),
+            "recent_used": load_recent_used_pause_dirs(),
+        }
+
+    def _handle_open_pause_dir(self, raw_target: str = ""):
+        try:
+            target: Path | None = None
+            clean_raw = str(raw_target or "").strip()
+            if clean_raw:
+                cand = Path(clean_raw)
+                if cand.is_dir():
+                    target = cand
+            if target is None:
+                info = resolve_pause_save_dir_info(create_if_missing=True)
+                target = info["dir_path"]
+            record_recent_used_pause_dir(target)
+            g_bridge.pause_dir_changed_signal.emit()
+            os.startfile(str(target))
+            self._send_json(200, {"ok": True, "path": str(target)}, ensure_ascii=True)
+        except Exception as e:
+            log(f"/open_pause_dir error: {e}")
+            self._send_json(500, {"ok": False, "error": str(e)}, ensure_ascii=True)
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
+        query = urllib.parse.parse_qs(parsed.query)
+
         if parsed.path in ("/ping", "/health"):
             self._send_ok("OK")
             return
@@ -79,6 +148,34 @@ class LensHttpHandler(BaseHTTPRequestHandler):
         if parsed.path == "/show_menu":
             g_bridge.show_menu_signal.emit({})
             self._send_ok("OK")
+            return
+
+        if parsed.path == "/show_pause_mgr":
+            payload = {}
+            if "x" in query or "y" in query:
+                payload["x"] = _safe_int((query.get("x") or ["0"])[0], 0)
+                payload["y"] = _safe_int((query.get("y") or ["0"])[0], 0)
+            g_bridge.show_pause_mgr_signal.emit(payload)
+            self._send_ok("OK")
+            return
+
+        if parsed.path == "/pause_save_dir":
+            try:
+                create_flag = _is_truthy((query.get("create") or ["0"])[0])
+                record_flag = _is_truthy((query.get("record") or ["0"])[0])
+                payload = self._build_pause_dir_payload(
+                    create_if_missing=create_flag,
+                    record_used=record_flag,
+                )
+                self._send_json(200, payload, ensure_ascii=True)
+            except Exception as e:
+                log(f"/pause_save_dir error: {e}")
+                self._send_json(500, {"ok": False, "error": str(e)}, ensure_ascii=True)
+            return
+
+        if parsed.path == "/open_pause_dir":
+            raw_path = (query.get("path") or [""])[0]
+            self._handle_open_pause_dir(raw_path)
             return
 
         if parsed.path in ("/capture", "/screenshot"):
@@ -91,7 +188,6 @@ class LensHttpHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path == "/compress_clipboard":
-            query = urllib.parse.parse_qs(parsed.query)
             max_kb_raw = (query.get("max_kb") or ["1024"])[0]
             try:
                 max_kb = max(64, min(10240, int(max_kb_raw)))
@@ -117,7 +213,6 @@ class LensHttpHandler(BaseHTTPRequestHandler):
             return
 
         if parsed.path == "/lens":
-            query = urllib.parse.parse_qs(parsed.query)
             p_list = query.get("path") or query.get("file")
             if p_list:
                 img_path = Path(p_list[0])
@@ -191,6 +286,44 @@ class LensHttpHandler(BaseHTTPRequestHandler):
             except Exception:
                 g_bridge.show_menu_signal.emit({})
             self._send_ok("OK")
+            return
+
+        if parsed.path == "/show_pause_mgr":
+            try:
+                data = json.loads(post_body)
+                if not isinstance(data, dict):
+                    data = {}
+            except Exception:
+                data = {}
+            g_bridge.show_pause_mgr_signal.emit(data)
+            self._send_ok("OK")
+            return
+
+        if parsed.path == "/pause_save_dir":
+            try:
+                data = json.loads(post_body)
+                if not isinstance(data, dict):
+                    data = {}
+            except Exception:
+                data = {}
+            try:
+                payload = self._build_pause_dir_payload(
+                    create_if_missing=_is_truthy(data.get("create", False)),
+                    record_used=_is_truthy(data.get("record", False)),
+                )
+                self._send_json(200, payload, ensure_ascii=True)
+            except Exception as e:
+                log(f"/pause_save_dir POST error: {e}")
+                self._send_json(500, {"ok": False, "error": str(e)}, ensure_ascii=True)
+            return
+
+        if parsed.path == "/open_pause_dir":
+            try:
+                data = json.loads(post_body)
+                raw_path = data.get("path", "") if isinstance(data, dict) else ""
+            except Exception:
+                raw_path = ""
+            self._handle_open_pause_dir(raw_path)
             return
 
         if parsed.path in ("/capture", "/screenshot"):

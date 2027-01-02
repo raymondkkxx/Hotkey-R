@@ -28,6 +28,7 @@ DEFAULT_TRANSPARENCY = 0          # 0% = pure white opaque, 1%~95% = dark transl
 DEFAULT_MAX_IMAGES_PER_MD = 50    # Auto-rollover to _2/_3 folder when count reaches this limit
 MAX_RECENT_DIRS = 12
 MAX_RECENT_PAUSE_DIRS = 8
+MAX_COMMON_PAUSE_DIRS = 5
 CLIPBOARD_WATCH_TIMEOUT_SEC = 60.0
 CAPTURE_COOLDOWN_SEC = 0.85
 KEY_RELEASE_MAX_WAIT_SEC = 0.55
@@ -240,7 +241,7 @@ def get_desktop_dir() -> Path:
 
 
 # ------------------------------------------------------------------------------
-# Pause-Mode Save Directory & Sequential Date Naming (Gray Icon Only)
+# Pause-Mode Save Directory, Common MRU-5 Folders & Sequential Date Naming
 # ------------------------------------------------------------------------------
 def load_pause_save_dir_raw() -> str:
     data = load_config_dict()
@@ -282,29 +283,113 @@ def record_recent_pause_save_dir(dir_path: Path):
         log(f"record_recent_pause_save_dir error: {e}")
 
 
+def load_recent_used_pause_dirs() -> list[str]:
+    """
+    Load the MRU-5 common/frequently-used folders for pause-mode quick jump.
+    Allows Desktop root. On first migration (key absent), seeds from active
+    pause_save_dir and recent_pause_save_dirs without overwriting disk.
+    """
+    data = load_config_dict()
+    if "recent_used_pause_dirs" in data and isinstance(data.get("recent_used_pause_dirs"), list):
+        out = []
+        seen = set()
+        for item in data["recent_used_pause_dirs"]:
+            s = str(item).strip()
+            if not s:
+                continue
+            norm = _norm_path(s)
+            if norm not in seen:
+                seen.add(norm)
+                out.append(s)
+        return out[:MAX_COMMON_PAUSE_DIRS]
+
+    seed = []
+    seen = set()
+
+    def _add(val: str):
+        s = str(val or "").strip()
+        if not s:
+            return
+        norm = _norm_path(s)
+        if norm not in seen:
+            seen.add(norm)
+            seed.append(s)
+
+    raw_cur = str(data.get("pause_save_dir", "") or "").strip()
+    if raw_cur:
+        _add(raw_cur)
+    else:
+        _add(str(get_desktop_dir()))
+
+    raw_recent = data.get("recent_pause_save_dirs", [])
+    if isinstance(raw_recent, list):
+        for item in raw_recent:
+            _add(str(item))
+
+    return seed[:MAX_COMMON_PAUSE_DIRS]
+
+
+def record_recent_used_pause_dir(dir_path: Path):
+    """Promote dir_path to the front of the MRU-5 common folders list."""
+    try:
+        try:
+            target = dir_path.resolve()
+        except Exception:
+            target = dir_path
+        norm_target = _norm_path(target)
+        existing = load_recent_used_pause_dirs()
+        new_list = [str(target)]
+        for item in existing:
+            if _norm_path(item) != norm_target:
+                new_list.append(item)
+        update_config_dict(recent_used_pause_dirs=new_list[:MAX_COMMON_PAUSE_DIRS])
+    except Exception as e:
+        log(f"record_recent_used_pause_dir error: {e}")
+
+
+def remove_recent_used_pause_dir(raw_path: str):
+    """Remove one entry from the MRU-5 common folders list without affecting pause_save_dir."""
+    norm_del = _norm_path(raw_path)
+    kept = [p for p in load_recent_used_pause_dirs() if _norm_path(p) != norm_del]
+    update_config_dict(recent_used_pause_dirs=kept)
+
+
+def clear_recent_used_pause_dirs():
+    """Explicitly clear the MRU-5 common folders list (prevents auto re-seeding)."""
+    update_config_dict(recent_used_pause_dirs=[])
+
+
 def save_pause_save_dir(path_str: str, record_recent: bool = True):
     """Persist custom pause-mode save directory; Desktop root resets to default ''."""
     raw = str(path_str or "").strip()
+    desktop_dir = get_desktop_dir()
     if not raw:
         update_config_dict(pause_save_dir="")
+        if record_recent:
+            record_recent_used_pause_dir(desktop_dir)
         return
     try:
         target = Path(raw).resolve()
     except Exception:
         target = Path(raw)
 
-    if _norm_path(target) == _norm_path(get_desktop_dir()):
+    if _norm_path(target) == _norm_path(desktop_dir):
         update_config_dict(pause_save_dir="")
+        if record_recent:
+            record_recent_used_pause_dir(desktop_dir)
         return
 
     update_config_dict(pause_save_dir=str(target))
     if record_recent and target.is_dir():
         record_recent_pause_save_dir(target)
+        record_recent_used_pause_dir(target)
 
 
-def reset_pause_save_dir():
+def reset_pause_save_dir(record_recent: bool = True):
     """One-click restore of paused screenshot location back to Desktop root."""
     update_config_dict(pause_save_dir="")
+    if record_recent:
+        record_recent_used_pause_dir(get_desktop_dir())
 
 
 def resolve_pause_save_dir_info(create_if_missing: bool = False) -> dict:

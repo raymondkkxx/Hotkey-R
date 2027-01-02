@@ -464,10 +464,11 @@ RButton:: {
     holdMs := IsSet(HOME_RBUTTON_HOLD_MS) ? HOME_RBUTTON_HOLD_MS : 350
     isShortClick := KeyWait("RButton", "T" . (holdMs / 1000.0))
     if (!isShortClick) {
+        ; 长按：打开「暂停保存位置管理」面板
         if (!g_HomePromptFiredThisHold) {
             g_HomePromptFiredThisHold := true
             g_LastHomePromptTick := A_TickCount
-            SetTimer(() => TriggerCopyQByHotkey(), -1)
+            SetTimer(() => OpenPauseSaveManagerByHotkey(), -1)
         }
         KeyWait("RButton", "T10.0")
         g_LastHomePromptTick := A_TickCount
@@ -480,7 +481,8 @@ RButton:: {
     g_HomePromptFiredThisHold := true
     g_LastHomePromptTick := A_TickCount
 
-    SetTimer(() => PromptManager.Show(), -1)
+    ; 短按：用文件资源管理器打开暂停时保存的目标文件夹
+    SetTimer(() => OpenPauseSaveDirByHotkey(), -1)
 }
 
 #HotIf
@@ -589,6 +591,275 @@ HandleHomeKey(*) {
         g_LastHomeDownTick          := 0
         g_LastHomeUpTick            := A_TickCount
     }
+}
+
+; --- 4. 侧键 (Home) + 右键：打开暂停保存目录 / 唤起暂停保存位置管理面板 ---
+OpenPauseSaveDirByHotkey() {
+    global PORT_GoogleLensService
+    RadialCluster.HideAll()
+
+    port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
+    targetPath    := ""
+    dispName      := ""
+    usedFallback  := false
+    gotFromServer := false
+
+    ; 1. 优先通过 Google Lens 本地服务解析当前生效目录并记录至常用文件夹(最近 5 个)
+    try {
+        http := ComObject("WinHttp.WinHttpRequest.5.1")
+        http.Open("GET", "http://127.0.0.1:" . port . "/pause_save_dir?create=1&record=1", false)
+        http.SetTimeouts(120, 150, 200, 350)
+        http.Send()
+        if (http.Status == 200) {
+            resp := http.ResponseText
+            if (ParsePauseDirJson(resp, &targetPath, &dispName, &usedFallback)) {
+                gotFromServer := true
+            }
+        }
+    }
+
+    ; 2. 服务未响应时直接读取 lens_config.json 离线解析，并后台静默唤醒服务
+    if (!gotFromServer || targetPath == "") {
+        cfgInfo      := ResolvePauseSaveDirFromConfig()
+        targetPath   := cfgInfo.path
+        dispName     := cfgInfo.displayName
+        usedFallback := cfgInfo.fallback
+        SetTimer(() => EnsurePauseLensServerQuiet(false), -30)
+    }
+
+    if (targetPath == "") {
+        targetPath := A_Desktop
+        dispName   := "桌面根目录"
+    }
+
+    if !DirExist(targetPath) {
+        try DirCreate(targetPath)
+    }
+    if !DirExist(targetPath) {
+        targetPath   := A_Desktop
+        dispName     := "桌面根目录"
+        usedFallback := true
+    }
+
+    OpenFolderWindowTop(targetPath, dispName)
+    if (usedFallback) {
+        SysUtils.ShowTip("📁 原暂停保存目录不可用，已打开桌面根目录", 1800)
+    }
+}
+
+OpenPauseSaveManagerByHotkey() {
+    global PORT_GoogleLensService
+    RadialCluster.HideAll()
+
+    port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
+
+    oldCoord := A_CoordModeMouse
+    CoordMode("Mouse", "Screen")
+    MouseGetPos(&mX, &mY)
+    CoordMode("Mouse", oldCoord)
+
+    payload := '{"x": ' . mX . ', "y": ' . mY . '}'
+    DllCall("User32\AllowSetForegroundWindow", "Int", -1)
+
+    res := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show_pause_mgr", payload, false, 250)
+    if (res != "" && InStr(res, "OK"))
+        return
+
+    if EnsurePauseLensServerQuiet(true) {
+        res2 := HttpHelper.PostJson("http://127.0.0.1:" . port . "/show_pause_mgr", payload, false, 600)
+        if (res2 != "" && InStr(res2, "OK"))
+            return
+    }
+
+    SysUtils.ShowTip("⚠️ Google Lens 服务未响应 (端口 " . port . ")，无法打开暂停保存位置管理面板", -2200)
+}
+
+ParsePauseDirJson(jsonStr, &outPath, &outDisp, &outFallback) {
+    outPath     := ""
+    outDisp     := ""
+    outFallback := false
+    if (Trim(String(jsonStr), " `t`r`n") == "")
+        return false
+
+    try {
+        html := ComObject("htmlfile")
+        html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+        obj := html.parentWindow.JSON.parse(jsonStr)
+        try {
+            if (Type(obj.path) == "String")
+                outPath := Trim(obj.path, " `t`r`n")
+        }
+        try {
+            if (Type(obj.display_name) == "String")
+                outDisp := Trim(obj.display_name, " `t`r`n")
+        }
+        try outFallback := (obj.fallback == true)
+        if (outPath != "")
+            return true
+    }
+
+    if RegExMatch(jsonStr, '"path"\s*:\s*"((?:\\.|[^"\\])*)"', &mP)
+        outPath := Trim(UnescapeSimpleJsonStr(mP[1]), " `t`r`n")
+    if RegExMatch(jsonStr, '"display_name"\s*:\s*"((?:\\.|[^"\\])*)"', &mD)
+        outDisp := Trim(UnescapeSimpleJsonStr(mD[1]), " `t`r`n")
+    if RegExMatch(jsonStr, 'i)"fallback"\s*:\s*true')
+        outFallback := true
+    return (outPath != "")
+}
+
+UnescapeSimpleJsonStr(str) {
+    out := ""
+    len := StrLen(str)
+    i := 1
+    while (i <= len) {
+        ch := SubStr(str, i, 1)
+        if (ch == "\" && i < len) {
+            nxt := SubStr(str, i + 1, 1)
+            if (nxt == "\") {
+                out .= "\"
+                i += 2
+                continue
+            } else if (nxt == '"') {
+                out .= '"'
+                i += 2
+                continue
+            } else if (nxt == "/") {
+                out .= "/"
+                i += 2
+                continue
+            } else if (nxt == "n") {
+                out .= "`n"
+                i += 2
+                continue
+            } else if (nxt == "r") {
+                out .= "`r"
+                i += 2
+                continue
+            } else if (nxt == "t") {
+                out .= "`t"
+                i += 2
+                continue
+            } else if (nxt == "u" && i + 5 <= len) {
+                hexStr := SubStr(str, i + 2, 4)
+                if RegExMatch(hexStr, "i)^[0-9a-f]{4}$") {
+                    out .= Chr(Integer("0x" . hexStr))
+                    i += 6
+                    continue
+                }
+            }
+        }
+        out .= ch
+        i += 1
+    }
+    return out
+}
+
+ResolvePauseSaveDirFromConfig() {
+    global APP_GoogleLensServerPy
+    res := { path: A_Desktop, displayName: "桌面根目录", fallback: false }
+
+    lensDir := A_ScriptDir "\English-Learning\image\Google-lens"
+    if (IsSet(APP_GoogleLensServerPy) && APP_GoogleLensServerPy != "") {
+        SplitPath(APP_GoogleLensServerPy, , &tmpDir)
+        if (tmpDir != "")
+            lensDir := tmpDir
+    }
+    cfgPath := RTrim(lensDir, "\") "\lens_config.json"
+    if !FileExist(cfgPath)
+        return res
+
+    rawJson := ""
+    try rawJson := FileRead(cfgPath, "UTF-8")
+    if (Trim(rawJson, " `t`r`n") == "")
+        return res
+
+    rawDir := ""
+    try {
+        html := ComObject("htmlfile")
+        html.write("<meta http-equiv='X-UA-Compatible' content='IE=edge'>")
+        obj := html.parentWindow.JSON.parse(rawJson)
+        try {
+            if (Type(obj.pause_save_dir) == "String")
+                rawDir := Trim(obj.pause_save_dir, " `t`r`n")
+        }
+    } catch {
+        if RegExMatch(rawJson, '"pause_save_dir"\s*:\s*"((?:\\.|[^"\\])*)"', &mDir) {
+            rawDir := Trim(UnescapeSimpleJsonStr(mDir[1]), " `t`r`n")
+        }
+    }
+
+    if (rawDir == "")
+        return res
+
+    cleanDesk := RTrim(A_Desktop, "\/")
+    cleanRaw  := RTrim(rawDir, "\/")
+    if (StrLower(cleanRaw) == StrLower(cleanDesk))
+        return res
+
+    if DirExist(rawDir) {
+        folderName := ""
+        if RegExMatch(cleanRaw, "^[A-Za-z]:$")
+            folderName := cleanRaw "\"
+        else
+            SplitPath(cleanRaw, &folderName)
+        return { path: rawDir, displayName: (folderName != "" ? folderName : rawDir), fallback: false }
+    }
+
+    return { path: A_Desktop, displayName: "桌面根目录", fallback: true }
+}
+
+EnsurePauseLensServerQuiet(waitReady := true) {
+    global PORT_GoogleLensService, APP_GoogleLensServerPy
+    static lastLaunchTick := 0
+    cooldownMs := 10000
+
+    port := IsSet(PORT_GoogleLensService) ? PORT_GoogleLensService : "15056"
+    try {
+        http := ComObject("WinHttp.WinHttpRequest.5.1")
+        http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+        http.SetTimeouts(80, 80, 80, 120)
+        http.Send()
+        if (http.Status == 200) {
+            lastLaunchTick := 0
+            return true
+        }
+    }
+
+    if (lastLaunchTick > 0 && (A_TickCount - lastLaunchTick < cooldownMs))
+        return false
+
+    serverScript := (IsSet(APP_GoogleLensServerPy) && APP_GoogleLensServerPy != "")
+        ? APP_GoogleLensServerPy
+        : (A_ScriptDir "\English-Learning\image\Google-lens\lens_server.py")
+    if !FileExist(serverScript)
+        return false
+
+    lastLaunchTick := A_TickCount
+    SplitPath(serverScript, , &workDir)
+    pywExe := SysUtils.ResolveValidPythonw(workDir)
+
+    try {
+        Run('"' pywExe '" "' serverScript '"', workDir, "Hide")
+        if (!waitReady)
+            return false
+
+        Loop 25 {
+            Sleep(120)
+            try {
+                http := ComObject("WinHttp.WinHttpRequest.5.1")
+                http.Open("GET", "http://127.0.0.1:" . port . "/ping", false)
+                http.SetTimeouts(80, 80, 80, 120)
+                http.Send()
+                if (http.Status == 200) {
+                    lastLaunchTick := 0
+                    return true
+                }
+            }
+        }
+    } catch {
+        return false
+    }
+    return false
 }
 
 TriggerCopyQByHotkey() {

@@ -153,6 +153,8 @@ class AppBridge(QtCore.QObject):
     show_center_toast_signal = Signal(str, int, str)
     hide_toast_signal = Signal()
     show_menu_signal = Signal(dict)
+    show_pause_mgr_signal = Signal(dict)
+    pause_dir_changed_signal = Signal()
     start_capture_signal = Signal()
     set_clipboard_signal = Signal(str)
     run_on_main_signal = Signal(object)

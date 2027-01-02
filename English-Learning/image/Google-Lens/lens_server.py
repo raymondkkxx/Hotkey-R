@@ -19,10 +19,11 @@ from modules.config_store import (
     log, install_global_exception_hooks,
     load_pause_lens_upload, save_pause_lens_upload,
     resolve_pause_save_dir_info, peek_next_pause_screenshot_name,
+    record_recent_used_pause_dir,
     get_active_capture_status,
 )
 from modules.qt_compat import (
-    QApplication, QTimer, QSystemTrayIcon, QMenu, QCursor,
+    QApplication, QTimer, QSystemTrayIcon, QMenu, QCursor, QPoint,
     TRAY_TRIGGER, FONT_STYLE_BASE, PALETTE_ROSE, PALETTE_ROSE_LIGHT,
     make_ui_font, g_bridge,
 )
@@ -126,6 +127,8 @@ class LensMainApp:
         g_bridge.show_center_toast_signal.connect(self.toast.display_center)
         g_bridge.hide_toast_signal.connect(self.toast.hide)
         g_bridge.show_menu_signal.connect(self.menu_dialog.open_menu)
+        g_bridge.show_pause_mgr_signal.connect(self._open_pause_save_manager_at)
+        g_bridge.pause_dir_changed_signal.connect(self._refresh_pause_mgr_if_visible)
         g_bridge.start_capture_signal.connect(self.start_alt_semicolon_capture)
         g_bridge.set_clipboard_signal.connect(self._set_clipboard_from_path_str)
         g_bridge.run_on_main_signal.connect(self._execute_on_main)
@@ -190,19 +193,33 @@ class LensMainApp:
 
     def _refresh_pause_save_menu_entry(self):
         paused = self._pause_lens_upload
-        self.act_tray_pause_save_mgr.setEnabled(paused)
-        if not paused:
-            self.act_tray_pause_save_mgr.setText("暂停保存位置 (仅暂停状态可改)")
-            return
+        self.act_tray_pause_save_mgr.setEnabled(True)
         info = resolve_pause_save_dir_info(create_if_missing=False)
         disp = _elide_text(info["display_name"], 20)
-        self.act_tray_pause_save_mgr.setText(f"暂停保存位置: {disp} ...")
+        if paused:
+            self.act_tray_pause_save_mgr.setText(f"暂停保存位置: {disp} ...")
+        else:
+            self.act_tray_pause_save_mgr.setText(f"暂停保存位置(预设): {disp} ...")
 
     def _open_pause_save_manager_from_tray(self):
-        if not self._pause_lens_upload:
-            return
         click_pos = QCursor.pos()
         QTimer.singleShot(0, lambda p=click_pos: self.pause_mgr_dialog.open_panel(anchor_pos=p))
+
+    def _open_pause_save_manager_at(self, payload: dict):
+        try:
+            anchor = None
+            if isinstance(payload, dict) and ("x" in payload or "y" in payload):
+                px = int(payload.get("x", 0))
+                py = int(payload.get("y", 0))
+                if px != 0 or py != 0:
+                    anchor = QPoint(px, py)
+            self.pause_mgr_dialog.open_panel(anchor_pos=anchor)
+        except Exception as e:
+            log(f"_open_pause_save_manager_at error: {e}")
+
+    def _refresh_pause_mgr_if_visible(self):
+        if hasattr(self, "pause_mgr_dialog") and self.pause_mgr_dialog.isVisible():
+            self.pause_mgr_dialog.refresh_view(force=True)
 
     def on_pause_save_dir_changed(self):
         self._refresh_pause_save_menu_entry()
@@ -212,7 +229,10 @@ class LensMainApp:
     def _open_current_target_from_tray(self):
         try:
             if self._pause_lens_upload:
-                os.startfile(str(resolve_pause_save_dir_info(create_if_missing=True)["dir_path"]))
+                target = resolve_pause_save_dir_info(create_if_missing=True)["dir_path"]
+                record_recent_used_pause_dir(target)
+                self._refresh_pause_mgr_if_visible()
+                os.startfile(str(target))
                 return
             st = get_active_capture_status()
             target = st["dir_path"]
@@ -250,9 +270,7 @@ class LensMainApp:
             self.act_tray_pause_lens.setChecked(paused)
             self.act_tray_pause_lens.blockSignals(False)
 
-        if not paused and hasattr(self, "pause_mgr_dialog") and self.pause_mgr_dialog.isVisible():
-            self.pause_mgr_dialog.hide()
-
+        self._refresh_pause_mgr_if_visible()
         self._refresh_pause_save_menu_entry()
         self._last_tray_state = None
         self.sync_tray_badge_from_disk()
@@ -417,6 +435,7 @@ class LensMainApp:
                 g_bridge.show_toast_signal.emit("暂停截图保存失败", 1800, "error")
                 return
 
+            record_recent_used_pause_dir(dir_info["dir_path"])
             self._last_tray_state = None
             self.sync_tray_badge_from_disk()
             if self.pause_mgr_dialog.isVisible():

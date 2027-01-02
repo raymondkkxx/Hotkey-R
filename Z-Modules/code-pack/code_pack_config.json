@@ -5,7 +5,9 @@
   "toast_enabled": true,
   "scan_all_text": false,
   "reveal_prompt": false,
+  "include_dir_tree": true,
+  "include_image_index": true,
   "output_dir": "C:\\Users\\raymond\\Desktop",
-  "window_width": 1279,
+  "window_width": 916,
   "window_height": 703
 }
