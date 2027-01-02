@@ -86,8 +86,8 @@
       "name": "淘宝",
       "url": "https://s.taobao.com/search?q={q}",
       "app": true,
-      "icon": "shopping.png",
       "enabled": false,
+      "icon": "shopping.png",
       "is_gemini": false
     },
     {
@@ -95,8 +95,8 @@
       "name": "闲鱼",
       "url": "https://www.goofish.com/search?q={q}",
       "app": true,
-      "icon": "shopping.png",
       "enabled": false,
+      "icon": "shopping.png",
       "is_gemini": false
     },
     {
@@ -104,8 +104,8 @@
       "name": "京东",
       "url": "https://search.jd.com/Search?keyword={q}",
       "app": true,
-      "icon": "shopping.png",
       "enabled": false,
+      "icon": "shopping.png",
       "is_gemini": false
     },
     {
@@ -113,8 +113,8 @@
       "name": "小红书",
       "url": "https://www.xiaohongshu.com/search_result/?keyword={q}",
       "app": true,
-      "icon": "search.png",
       "enabled": false,
+      "icon": "search.png",
       "is_gemini": false
     },
     {
@@ -127,7 +127,7 @@
       "is_gemini": true
     }
   ],
-  "active_index": 0,
+  "active_index": 3,
   "presets": [
     {
       "name": "全网原生检索 (无前后缀)",
@@ -149,5 +149,88 @@
       "mode": "suffix",
       "content": "最新动态 进展 2026"
     }
-  ]
+  ],
+  "active_profile_id": "profile_72a1cceb",
+  "profiles": [
+    {
+      "id": "profile_migrated",
+      "name": "当前默认组合",
+      "enabled_ids": [
+        "douyin",
+        "bilibili",
+        "zhihu",
+        "google"
+      ],
+      "desc": "从旧版配置自动迁移的勾选组合"
+    },
+    {
+      "id": "profile_all",
+      "name": "全平台聚合",
+      "enabled_ids": [
+        "douyin",
+        "x",
+        "bilibili",
+        "reddit",
+        "zhihu",
+        "google",
+        "google_image",
+        "youtube",
+        "github",
+        "gemini"
+      ],
+      "desc": "开启全部常用搜索窗口"
+    },
+    {
+      "id": "profile_dev",
+      "name": "开发排查组",
+      "enabled_ids": [
+        "google",
+        "github",
+        "reddit",
+        "youtube",
+        "gemini"
+      ],
+      "desc": "适合源码排查与技术文档检索"
+    },
+    {
+      "id": "profile_cn",
+      "name": "中文社区组",
+      "enabled_ids": [
+        "douyin",
+        "bilibili",
+        "zhihu",
+        "gemini"
+      ],
+      "desc": "国内体验评测与视频教程聚合"
+    },
+    {
+      "id": "profile_global",
+      "name": "海外资讯组",
+      "enabled_ids": [
+        "x",
+        "reddit",
+        "google",
+        "youtube",
+        "gemini"
+      ],
+      "desc": "关注海外实时动态与口碑讨论"
+    },
+    {
+      "id": "profile_72a1cceb",
+      "name": "4pwa-通用",
+      "enabled_ids": [
+        "douyin",
+        "bilibili",
+        "zhihu",
+        "google"
+      ],
+      "desc": ""
+    }
+  ],
+  "ui": {
+    "transparency": 9,
+    "always_on_top": false,
+    "width": 1140,
+    "height": 750
+  }
 }
