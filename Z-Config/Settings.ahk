@@ -36,8 +36,8 @@ global CFG_GeminiSize           := "w44 h44"
 global CFG_ClaudeOffsetX        := -160     ; Claude (cladue.png)：复刻 Gemini 功能，可通过 icon_layout.py 拖动微调
 global CFG_ClaudeOffsetY        := -110
 global CFG_ClaudeSize           := "w44 h44"
-global CFG_PadlockOffsetX       := -63     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
-global CFG_PadlockOffsetY       := -106
+global CFG_PadlockOffsetX       := -255     ; 固定置顶锁 (padlock.png)：位于右上角，紧邻 setting 左侧
+global CFG_PadlockOffsetY       := -105
 global CFG_PadlockSize          := "w43 h43"
 
 ; [聚合多功能全网搜索中心]
@@ -245,7 +245,7 @@ global CFG_Tile5Size            := "w30 h39"
 global CFG_Stack5SideGap        := 15   ; 每个窗口在其 1/3 槽位内左右各留白 (px)
 
 ; [6 槽位居中叠加分屏 (等同于 F2 + 6，紧邻 5.png 右侧)]
-global CFG_Tile6OffsetX         := 99
+global CFG_Tile6OffsetX         := 100
 global CFG_Tile6OffsetY         := 134
 global CFG_Tile6Size            := "w32 h36"
 
@@ -285,7 +285,7 @@ global CFG_WpsTingjiOffsetY     := -152
 global CFG_WpsTingjiSize        := "w39 h39"
 
 ; [AZNude 站点搜索 (az.png)：位于顶部 wps-tingji 与 semiconductor 之间空位，可通过 icon_layout.py 拖动微调]
-global CFG_AzOffsetX            := 135
+global CFG_AzOffsetX            := 136
 global CFG_AzOffsetY            := 133
 global CFG_AzSize               := "w38 h38"
 
@@ -295,13 +295,13 @@ global CFG_GoogleScholarOffsetY := -158
 global CFG_GoogleScholarSize    := "w53 h49"
 
 ; [Tech 新闻网站集合 (news-tech.png)：左键打开全部启用网站，右键呼出管理面板，可通过 icon_layout.py 拖动微调]
-global CFG_NewsTechOffsetX      := -155
-global CFG_NewsTechOffsetY      := 130
+global CFG_NewsTechOffsetX      := -61
+global CFG_NewsTechOffsetY      := -105
 global CFG_NewsTechSize         := "w44 h44"
 
 ; [CodeContext 代码打包工具 (code-pack.png / F2 + c)：运行 Z-Modules\code-pack\run.vbs 并锁定当前资源管理器目录，可通过 icon_layout.py 拖动微调]
-global CFG_CodePackOffsetX      := -205
-global CFG_CodePackOffsetY      := 130
+global CFG_CodePackOffsetX      := -248
+global CFG_CodePackOffsetY      := 80
 global CFG_CodePackSize         := "w44 h44"
 
 ; [剪贴板图片无损粘贴为 PNG (paste-image.png)：紧邻 google_lens 左侧，左键粘贴至鼠标下资源管理器/桌面，右键另存为，可通过 icon_layout.py 拖动微调]
