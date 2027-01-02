@@ -80,11 +80,11 @@ global CFG_RedditSize           := "w41 h42"
 global CFG_DouYinOffsetX        := 51       ; 抖音 (h44)：2点半方向
 global CFG_DouYinOffsetY        := -55
 global CFG_DouYinSize           := "w38 h42"
-global CFG_GoogleOffsetX        := 148      ; Google 搜索 (37x37)：3点半方向
-global CFG_GoogleOffsetY        := 32
+global CFG_GoogleOffsetX        := 200      ; Google 搜索 (37x37)：3点半方向
+global CFG_GoogleOffsetY        := 34
 global CFG_GoogleSize           := "w46 h46"
-global CFG_GoogleImageOffsetX   := 200      ; Google 图片 (h52)：4点钟方向
-global CFG_GoogleImageOffsetY   := 32
+global CFG_GoogleImageOffsetX   := 148      ; Google 图片 (h52)：4点钟方向
+global CFG_GoogleImageOffsetY   := 34
 global CFG_GoogleImageSize      := "w46 h46"
 
 global CFG_GoogleLensOffsetX    := -210     ; Google Lens 独立镜头：紧邻 Google 图片内侧 (等间距 54px)
